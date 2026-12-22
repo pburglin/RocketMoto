@@ -1,0 +1,86 @@
+import type { SupabaseClient, User } from '@supabase/supabase-js';
+import type { AppState, RiderProfile, RoutePhoto } from '../types.ts';
+import { readRoute, validPoint } from './legacy.ts';
+
+export async function checked<T>(query: PromiseLike<{ data: T; error: { message: string; code?: string } | null }>) {
+  const { data, error } = await query;
+  if (error) throw Object.assign(new Error(error.message), { code: error.code });
+  return data;
+}
+
+// Page with a stable order even if the project's row cap is lower than ours.
+async function rows(client: SupabaseClient, table: string, fields: string, filter?: [string, string], order = 'id') {
+  const result = [];
+  for (; ;) {
+    let query = client.from(table).select(fields, { count: 'exact' }).order(order);
+    if (filter) query = query.eq(...filter);
+    const { data, count, error } = await query.range(result.length, result.length + 499);
+    if (error) throw Object.assign(new Error(error.message), { code: error.code });
+    if (!data?.length) break;
+    result.push(...data);
+    if (count !== null && result.length >= count) break;
+  }
+  return result as Record<string, any>[];
+}
+
+export async function photosFor(client: SupabaseClient, id: string): Promise<RoutePhoto[]> {
+  const photos = await rows(client, 'route_photos', 'id,photo_blob,photo_url,caption,created_at,order', ['route_id', id]);
+  return photos.sort((a, b) => a.order - b.order).map(p => ({
+    id: p.id, routeId: id, url: p.photo_blob || p.photo_url || '', caption: p.caption ?? '', uploadedBy: '', createdAt: p.created_at,
+  })).filter(p => /^(https?:\/\/|data:image\/(png|jpe?g|gif|webp|avif);base64,)/i.test(p.url));
+}
+
+export async function loadState(client: SupabaseClient, user: User | null): Promise<AppState> {
+  const mine = (table: string, fields: string) => user ? rows(client, table, fields, ['user_id', user.id]) : [];
+  const [routes, extras, users, profile, ratings, marks, rides, comments, reports] = await Promise.all([
+    rows(client, 'routes', 'id,title,description,start_point,end_point,distance,duration,created_by,created_at,upvotes,downvotes,route_tags(tag)'),
+    rows(client, 'route_stages', 'route_id,details', undefined, 'route_id').catch(e => {
+      if (['42P01', 'PGRST205'].includes(e.code)) return null;
+      throw e;
+    }),
+    rows(client, 'users', 'id,username,created_at'),
+    user ? checked(client.from('users').select('location,theme,distance_unit').eq('id', user.id).maybeSingle()) : null,
+    mine('route_ratings', 'id,route_id,rating,rating_type'), mine('route_bookmarks', 'id,route_id'),
+    rows(client, 'completed_routes', 'id,route_id,user_id,completed_at'),
+    rows(client, 'route_comments', 'id,route_id,user_id,content,created_at'),
+    mine('route_reports', 'id,route_id,details,created_at'),
+  ]);
+  if (user && !profile) throw new Error('Profile missing');
+  const meta = user?.user_metadata ?? {};
+  const [lat, lng] = String(profile?.location ?? '').split(',').map(Number);
+  const coords = validPoint({ lat, lng }) ? { lat, lng } : null;
+  const details = new Map(extras?.map(x => [x.route_id, x.details]));
+  return {
+    version: 2, activeUserId: user?.id ?? null, manualLocation: null, stageSupport: extras !== null,
+    routes: routes.sort((a, b) => b.created_at.localeCompare(a.created_at))
+      .map((r, i) => readRoute(r as Parameters<typeof readRoute>[0], i, details.get(r.id) ?? {})),
+    users: users.map(u => {
+      const own = user?.id === u.id;
+      const label = (name: string) => own && typeof meta[name] === 'string' ? meta[name] : '';
+      return {
+        id: u.id, username: u.username, displayName: label('displayName') || u.username,
+        avatarInitials: u.username.slice(0, 2).toUpperCase(), accentColor: '#996127', createdAt: u.created_at,
+        homeCoords: own ? coords : null, homeBase: own ? (label('homeBase') || profile?.location || '') : '',
+        bike: label('bike'), bio: label('bio'), theme: own && profile?.theme === 'light' ? 'light' : 'dark',
+        distanceUnit: own && profile?.distance_unit === 'km' ? 'km' : 'mi'
+      };
+    }),
+    ratings: ratings.map(r => ({ routeId: r.route_id, userId: user!.id, value: (r.rating_type ? r.rating_type === 'up' : r.rating) ? 1 : -1 })),
+    bookmarks: user ? { [user.id]: marks.map(m => m.route_id) } : {},
+    completions: rides.map(r => ({ id: r.id, routeId: r.route_id, userId: r.user_id, completedAt: r.completed_at })),
+    comments: comments.map(c => ({ id: c.id, routeId: c.route_id, userId: c.user_id, createdAt: c.created_at, content: c.content })),
+    reports: reports.map(r => ({ id: r.id, routeId: r.route_id, userId: user!.id, reason: 'other', details: r.details, createdAt: r.created_at })),
+    photos: [],
+  };
+}
+
+export async function saveProfile(client: SupabaseClient, id: string, p: Partial<RiderProfile>) {
+  const { theme, distanceUnit, homeCoords, ...data } = p;
+  const fields: Record<string, string | null> = {};
+  if (homeCoords === null) fields.location = null;
+  if (theme) fields.theme = theme;
+  if (distanceUnit) fields.distance_unit = distanceUnit;
+  if (homeCoords) fields.location = homeCoords.lat.toFixed(6) + ', ' + homeCoords.lng.toFixed(6);
+  if (Object.keys(fields).length) await checked(client.from('users').update(fields).eq('id', id).select('id').single());
+  if (Object.keys(data).length) { const { error } = await client.auth.updateUser({ data }); if (error) throw error; }
+}

@@ -1,130 +1,107 @@
-import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-
-interface TopRoute {
-  id: string;
-  title: string;
-  likes_count: number;
-}
-
-interface TopAuthor {
-  id: string;
-  username: string;
-  avatar_url: string | null;
-  location: string | null;
-  routes_count: number;
-  created_at: string;
-}
+import { Award, ThumbsUp } from 'lucide-react';
+import { useApp } from '../context/AppStore';
+import { formatDistance } from '../lib/geo';
 
 export function Leaderboards() {
-  const [topRoutes, setTopRoutes] = useState<TopRoute[]>([]);
-  const [topAuthors, setTopAuthors] = useState<TopAuthor[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { state, distanceUnit, getRouteStats } = useApp();
 
-  useEffect(() => {
-    async function fetchLeaderboards() {
-      try {
-        // Fetch top 5 routes by likes
-        const { data: routesData, error: routesError } = await supabase
-          .rpc('get_top_routes', { limit_count: 5 });
+  const topRoutes = state.routes
+    .map((route) => ({ route, stats: getRouteStats(route) }))
+    .sort((a, b) => b.stats.score - a.stats.score);
 
-        if (routesError) throw routesError;
-
-        // Fetch top 10 authors by route count
-        const { data: authorsData, error: authorsError } = await supabase
-          .rpc('get_top_authors', { limit_count: 10 });
-
-        if (authorsError) throw authorsError;
-
-        setTopRoutes(routesData || []);
-        console.log('Authors data:', authorsData);
-        setTopAuthors(authorsData || []);
-      } catch (error) {
-        console.error('Error fetching leaderboards:', error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchLeaderboards();
-  }, []);
+  const topRiders = state.users
+    .map((user) => {
+      const routesCreated = state.routes.filter((r) => r.createdBy === user.id).length;
+      const completions = state.completions.filter((c) => c.userId === user.id).length;
+      const notes = state.comments.filter((c) => c.userId === user.id).length;
+      return { user, routesCreated, completions, notes };
+    })
+    .sort((a, b) => b.routesCreated - a.routesCreated || b.completions - a.completions);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
-        Leaderboards
-      </h1>
+    <div className="container section">
+      <div className="section-header">
+        <div>
+          <h1 className="section-title">Leaderboards</h1>
+          <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
+            Rankings based on rides and rider contributions.
+          </p>
+        </div>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Top Routes Section */}
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-            Most Popular Routes
+      <div className="detail-grid" style={{ alignItems: 'start' }}>
+        <div className="panel" style={{ overflowX: 'auto' }}>
+          <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <ThumbsUp size={18} color="var(--course)" aria-hidden="true" />
+            Top stages by score
           </h2>
-          {loading ? (
-            <p className="text-gray-600 dark:text-gray-300">Loading...</p>
-          ) : (
-            <ul className="space-y-4">
-              {topRoutes.map((route) => (
-                <li key={route.id} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-0">
-                  <Link
-                    to={`/routes/${route.id}`}
-                    className="text-lg font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-500"
-                  >
-                    {route.title}
-                  </Link>
-                  <p className="text-gray-600 dark:text-gray-300">
-                    {route.likes_count} {route.likes_count === 1 ? 'like' : 'likes'}
-                  </p>
-                </li>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Stage</th>
+                <th>Length</th>
+                <th>Score</th>
+                <th>Ridden</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topRoutes.map(({ route, stats }, i) => (
+                <tr key={route.id}>
+                  <td className="tabular font-display" style={{ fontWeight: 800, color: i === 0 ? 'var(--course)' : 'var(--ink-dim)' }}>
+                    {String(i + 1).padStart(2, '0')}
+                  </td>
+                  <td>
+                    <Link to={`/routes/${route.id}`} style={{ fontWeight: 700, color: 'var(--ink)' }}>
+                      {route.title}
+                    </Link>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>{route.region}</div>
+                  </td>
+                  <td className="tabular">{formatDistance(route.distanceKm, distanceUnit)}</td>
+                  <td className="tabular" style={{ fontWeight: 700, color: 'var(--course)' }}>{stats.score}</td>
+                  <td className="tabular">{stats.completionCount}</td>
+                </tr>
               ))}
-            </ul>
-          )}
+            </tbody>
+          </table>
         </div>
 
-        {/* Top Contributors Section */}
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
-            Top Community Contributors
+        <div className="panel" style={{ overflowX: 'auto' }}>
+          <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Award size={18} color="var(--course)" aria-hidden="true" />
+            Top contributors
           </h2>
-          {loading ? (
-            <p className="text-gray-600 dark:text-gray-300">Loading...</p>
-          ) : (
-            <ul className="space-y-4">
-              {topAuthors.map((author) => (
-                <li key={author.id} className="border-b border-gray-200 dark:border-gray-700 pb-4 last:border-0">
-                  <div className="flex items-center">
-                    {author.avatar_url && (
-                      <img
-                        src={author.avatar_url}
-                        alt={author.username}
-                        className="w-10 h-10 rounded-full mr-3"
-                      />
-                    )}
-                    <div>
-                      <span className="text-lg font-medium text-gray-900 dark:text-white">
-                        {author.username}
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Rider</th>
+                <th>Stages</th>
+                <th>Ridden</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topRiders.map(({ user, routesCreated, completions, notes }) => (
+                <tr key={user.id}>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                      <span className="avatar-dot" style={{ backgroundColor: user.accentColor }} aria-hidden="true">
+                        {user.avatarInitials}
                       </span>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        {author.routes_count} {author.routes_count === 1 ? 'route' : 'routes'} shared
-                        {author.location && ` • ${author.location}`}
-                      </p>
-                      {author.created_at && (
-                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                          Member since {new Intl.DateTimeFormat('en-US', {
-                            year: 'numeric',
-                            month: 'long',
-                            timeZone: 'UTC'
-                          }).format(new Date(author.created_at))}
-                        </p>
-                      )}
+                      <div>
+                        <div style={{ fontWeight: 700 }}>{user.displayName}</div>
+                        <div style={{ fontSize: '0.76rem', color: 'var(--ink-dim)' }}>{user.homeBase}</div>
+                      </div>
                     </div>
-                  </div>
-                </li>
+                  </td>
+                  <td className="tabular" style={{ fontWeight: 700 }}>{routesCreated}</td>
+                  <td className="tabular">{completions}</td>
+                  <td className="tabular">{notes}</td>
+                </tr>
               ))}
-            </ul>
-          )}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

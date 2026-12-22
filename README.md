@@ -1,90 +1,58 @@
-# Motorcycle Route Explorer 🏍️
+# RocketMoto v2
 
-A modern web application for motorcycle enthusiasts to discover, share, and explore scenic routes. Built with React, TypeScript, and Supabase.
+A desert rally stage selector for Arizona motorcyclists, rebuilt from scratch with React 19, TypeScript, Vite 8, and Leaflet. Uses the v1 Supabase project when configured. Local development without credentials uses an isolated demo.
 
-## Features
+## Running locally
 
-- 🗺️ Interactive route mapping with OpenStreetMap integration
-- 📍 Create routes by clicking on the map or entering addresses
-- 🏷️ Tag routes with categories (scenic, curves, mountain, etc.)
-- 📸 Add photos to document route highlights
-- 👍 Rate and comment on routes
-- 🌓 Dark/Light theme support
-- 📱 Responsive design for all devices
-- 🔍 Advanced route search and filtering
-- 📏 Support for both kilometers and miles
-- 🧭 Direct navigation integration with Google Maps
+```bash
+npm install
+npm run dev        # development server on http://127.0.0.1:4187
+npm run typecheck  # TypeScript strict check
+npm run build      # production bundle in dist/
+npm run preview    # serves dist/ on http://127.0.0.1:4187
+```
 
-## Tech Stack
+## Demo features
 
-- **Frontend:**
-  - React 18
-  - TypeScript
-  - Tailwind CSS
-  - React Router v6
-  - Leaflet & Leaflet Routing Machine
-  - Lucide React Icons
+- **Full-bleed desert rally stage selector (`/`):** Features Yarnell Hill (AZ-89) by default with warm ivory condensed racing typography on the dark left cliff, rider framed at `75% 60%`, tight telemetry (distance, estimated ride time, climb, surface/difficulty), and a keyboard-navigable numbered strip covering 9 Arizona stages:
+  1. Yarnell Hill (AZ-89)
+  2. Bartlett Lake Road
+  3. Seven Springs & Cave Creek
+  4. Castle Hot Springs Road
+  5. Oak Creek Canyon (AZ-89A)
+  6. Mingus Mountain & Jerome (AZ-89A)
+  7. Apache Trail to Tortilla Flat (AZ-88)
+  8. Catalina Highway (Mt. Lemmon)
+  9. Beeline Rim Run (AZ-87)
+- **Search, origin, and filters (`/search`):** Keyword search, Near me browser GPS lookup, manual Arizona city / ZIP / `lat,lng` origin, tag filtering (multi-tag match), surface filter, max distance from origin, max stage length, hide completed, and sorting by distance, length, popularity, or newest.
+- **Stage detail (`/routes/:id`):** Interactive Leaflet map with numbered markers and yellow corridor line, terrain and elevation stats, Google Maps directions (multi-waypoint stage route and directions to start point), upvotes/downvotes, favorites, completion toggle, comments, photo upload/URL gallery, and local issue reports.
+- **Author-only create, edit, and delete (`/routes/new`, `/routes/:id/edit`):** Plot waypoints by clicking directly on the interactive map or placing Arizona cities/coordinates, preview straight-line distance and estimated ride time, choose stage artwork, tags, surface, and difficulty. Only the creating rider can edit or delete a stage.
+- **Multi-rider demo & persistence:** Switch between four seeded demo riders (or guest mode) from the top bar. All state persists in `localStorage` under `rocketmoto_v2_local_state_v2`, with a one-click reset option in the rider menu and profile page.
+- **Profile, favorites, leaderboards, FAQ, and terms:** Miles/kilometers unit toggle, dark/light theme toggle, completion history management, saved stages, live route and contributor leaderboards, safety-first FAQ, and Terms of Service.
 
-- **Backend:**
-  - Supabase (PostgreSQL + PostGIS)
-  - Row Level Security (RLS)
-  - Real-time subscriptions
-  - Secure authentication
+## Preserved assets and history
 
-## Getting Started
+- **`supabase/migrations/`:** Original migrations preserved. One additional migration provides the v2 extension.
+- **`public/*.webp` and `art/*.png`:** All production stage illustrations and source artwork are preserved and wired directly into the stage selector, cards, and detail heroes.
+- **`.agents/skills/`:** Project-local inert markdown skills installed from official repositories (`anthropics/skills` `frontend-design`, `pbakaus/impeccable`, `blader/humanizer`). No third-party scripts were executed.
+- **Original frontend:** Replaced in the working tree on `rewrite/rocketmoto-v2`; git history preserves the prior implementation.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/motorcycle-route-explorer.git
-   cd motorcycle-route-explorer
-   ```
+## Limitations & road guidance notice
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+- **Illustrative corridors:** Demo stage waypoints outline general highway and forest-road corridors rather than turn-by-turn road geometry. Straight-line preview distances in the route editor underestimate actual switchback mileage.
+- **Demo browser storage:** All edits, comments, photos, votes, completions, and reports stay inside browser `localStorage` on your machine. Demo riders share the same browser storage. There is no authentication or Supabase connection.
+- **External map tiles & opt-in geocoding/routing:** Basemap tiles load from OpenStreetMap / CARTO when online. Address lookup runs only on explicit submit (no autocomplete), is serialized to ≤1 request/second with caching and an 8-second timeout, uses a configurable endpoint (`VITE_GEOCODER_URL`, defaulting to Nominatim), and follows the [OpenStreetMap Nominatim Usage Policy](https://operations.osmfoundation.org/policies/nominatim/). Road route calculation is strictly opt-in via the **Calculate road route** button on route detail and editor screens, disclosing that waypoints are sent to the public OSRM demo server (`router.project-osrm.org`), with timeout and straight-line fallback.
+- **Cache retirement:** Existing workers update through `/sw.js`, remove versioned RocketMoto caches and unregister. V2 registers no worker.
+- **Always verify before riding:** Check ADOT closures, weather, wildfire restrictions, and surface conditions before departing. Never operate your phone while moving.
 
-3. Create a `.env` file based on `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
+## Supabase and Netlify rollout
 
-4. Add your Supabase credentials to `.env`:
-   ```
-   VITE_SUPABASE_URL=your-supabase-url
-   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-   ```
+Use this checkout as the repository root. Use Node 24 and npm ci. Existing v1 browser variables VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY activate Supabase and the existing sb-auth-token session key. Never use a service key. In development omit both variables for the local demo. A compiled offline demo requires VITE_LOCAL_DEMO=true and both values absent. VITE_GEOCODER_URL remains optional.
 
-5. Start the development server:
-   ```bash
-   npm run dev
-   ```
+1. Restore a recent backup into a separate staging project. Check the v1 tables, PostGIS, photo_blob text, user locations, interval durations and rating_type. Confirm the three v1 vote counter functions exist and update_route_rating_counts_trigger is absent. Do not replay old migrations on an existing database.
+2. Run only [20261222000100_v2_stages.sql](supabase/migrations/20261222000100_v2_stages.sql) in the staging SQL editor. This transaction adds route_stages, save_stage, delete_stage and vote_stage. It adds self-profile creation and owner route deletion policies. Review those permissions before applying. Other riders' references can block deletion. Existing rows need no conversion. Without this extension browsing works but editing and voting require the migration.
+3. Set preview credentials to staging. Test guest deep links, old logins, registration with confirmation, sign-out, profile units, old photos and two-way v1/v2 edits. Use two riders to verify ownership, private bookmarks and reports, counters, completions and photo contributions. Check Supabase redirect URLs and email delivery. Review public access to v1 profile locations before inviting users.
+4. Back up production, preserve the verified remote v1 commit, and record the previous Netlify deployment. Apply the same reviewed migration before promoting v2. Production uses the original two public variables. The build checks the public route schema with HEAD requests, then runs type checks, tests and Vite. This does not validate authenticated policies. No LLM or image generation credentials are used.
+5. To roll back the UI, restore the prior deploy. Leave the additive table intact to preserve stops. Review the new policies separately if reverting database access. V1 only displays endpoints. If a v1 route moves, v2 ignores mismatched intermediate points.
 
-## Database Schema
-
-The application uses the following main tables:
-
-- `users` - User profiles and preferences
-- `routes` - Route details with PostGIS geometry
-- `route_tags` - Tags associated with routes
-- `route_photos` - Photos attached to routes
-- `route_ratings` - User ratings for routes
-- `route_comments` - User comments on routes
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- OpenStreetMap for map data
-- Leaflet for map visualization
-- Supabase for backend infrastructure
+Run npm test for the adapter fixtures. Run node scripts/test-migration.mjs with the absolute path to a local PGlite ESM entry as its argument to exercise SQL in a disposable database. The latter substitutes point functions and auth.uid() and does not contact Supabase.

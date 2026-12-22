@@ -1,0 +1,58 @@
+import { Link } from 'react-router-dom';
+import { Bookmark } from 'lucide-react';
+import { useApp } from '../context/AppStore';
+import { RouteCard } from '../components/RouteCard';
+
+export function Favorites() {
+  const { state, activeUser } = useApp();
+
+  if (!activeUser) {
+    return (
+      <div className="container section">
+        <div className="panel" style={{ maxWidth: 520, margin: '2rem auto', textAlign: 'center', display: 'grid', gap: '0.75rem', justifyItems: 'center' }}>
+          <Bookmark size={28} color="var(--course)" aria-hidden="true" />
+          <h1 className="panel-title" style={{ marginBottom: 0 }}>Select a rider to view favorites</h1>
+          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
+            Sign in from the top bar to save and revisit favorite stages.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const savedIds = state.bookmarks[activeUser.id] ?? [];
+  const savedRoutes = state.routes.filter((r) => savedIds.includes(r.id));
+
+  return (
+    <div className="container section">
+      <div className="section-header">
+        <div>
+          <h1 className="section-title">Saved Stages</h1>
+          <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
+            {savedRoutes.length} bookmarked for {activeUser.displayName}.
+          </p>
+        </div>
+        <Link to="/search" className="btn btn-secondary btn-sm">
+          Explore more
+        </Link>
+      </div>
+
+      {savedRoutes.length > 0 ? (
+        <div className="route-grid">
+          {savedRoutes.map((route) => (
+            <RouteCard key={route.id} route={route} />
+          ))}
+        </div>
+      ) : (
+        <div className="panel" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
+          <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>
+            No stages saved yet. Bookmark a stage from the hero selector or detail page.
+          </p>
+          <Link to="/search" className="btn btn-primary">
+            Browse stages
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}

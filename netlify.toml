@@ -1,0 +1,6 @@
+[build]
+  command = "npm run typecheck && npm test && npm run build"
+  publish = "dist"
+
+[context.production]
+  command = "node scripts/check-production.mjs && npm run typecheck && npm test && npm run build"

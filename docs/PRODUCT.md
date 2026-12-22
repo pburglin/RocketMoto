@@ -1,3 +1,5 @@
+> The local review below documents the original design. See [the deployment guide](../README.md#supabase-and-netlify-rollout) for the current Supabase implementation.
+
 # RocketMoto • Rider experience
 
 ## The promise

@@ -1,11 +1,11 @@
 {
   "name": "RocketMoto.US",
   "short_name": "RocketMoto",
-  "description": "Discover and share the best motorcycle routes across the United States",
+  "description": "Discover and share motorcycle rides",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#4f46e5",
+  "theme_color": "#0d0c0b",
   "icons": [
     {
       "src": "/icon.png",
