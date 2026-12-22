@@ -1,0 +1,201 @@
+import { live, db } from '../lib/backend';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, Moon, Plus, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
+import { useApp } from '../context/AppStore';
+
+export function TopBar() {
+  const { state, activeUser, theme, setTheme, switchUser, resetDemoData } = useApp();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [riderOpen, setRiderOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setRiderOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    function handleOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setRiderOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  const navItems = [
+    { to: '/', label: 'Stages', end: true },
+    { to: '/search', label: 'Explore' },
+    { to: '/favorites', label: 'Favorites' },
+    { to: '/leaderboards', label: 'Leaderboards' },
+    { to: '/faq', label: 'FAQ' },
+  ];
+
+  return (
+    <header className="topbar">
+      <div className="topbar-inner">
+        <Link to="/" className="brand" aria-label="RocketMoto home">
+          <span className="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="square">
+              <path d="M4 18 L11 6 L15 13 L20 6" />
+              <path d="M4 18 H20" strokeOpacity="0.65" />
+            </svg>
+          </span>
+          <span>RocketMoto</span>
+        </Link>
+
+        <nav className="nav-links" aria-label="Primary navigation">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="topbar-actions">
+          <Link to="/routes/new" className="btn btn-primary btn-sm" aria-label="Create route">
+            <Plus size={16} aria-hidden="true" />
+            <span className="rider-pill-name">Add route</span>
+          </Link>
+
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
+          <div className="dropdown-wrap" ref={dropdownRef}>
+            <button
+              type="button"
+              className="rider-pill"
+              onClick={() => setRiderOpen((open) => !open)}
+              aria-expanded={riderOpen}
+              aria-haspopup="menu"
+              aria-label={live?"Account":"Switch demo rider"}
+            >
+              {activeUser ? (
+                <>
+                  <span className="avatar-dot" style={{ backgroundColor: activeUser.accentColor }} aria-hidden="true">
+                    {activeUser.avatarInitials}
+                  </span>
+                  <span className="rider-pill-name">{activeUser.username}</span>
+                </>
+              ) : (
+                <>
+                  <User size={15} aria-hidden="true" />
+                  <span>{live?'Sign in':'Guest'}</span>
+                </>
+              )}
+              <ChevronDown size={14} aria-hidden="true" />
+            </button>
+
+            {live && riderOpen && <div className="dropdown-menu">
+              <Link className="dropdown-item" to="/profile" onClick={()=>setRiderOpen(false)}>{activeUser?'Profile & preferences':'Sign in or register'}</Link>
+              {activeUser && <button className="dropdown-item" onClick={async()=>{
+                const {error}=await db!.auth.signOut();
+                if(error) window.alert(error.message);
+                setRiderOpen(false);
+              }}>Sign out</button>}
+            </div>}
+            {!live && riderOpen && (
+              <div className="dropdown-menu" role="menu">
+                <div style={{ padding: '0.35rem 0.6rem', fontSize: '0.72rem', color: 'var(--ink-dim)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  Local demo rider
+                </div>
+                {state.users.map((rider) => (
+                  <button
+                    key={rider.id}
+                    type="button"
+                    role="menuitem"
+                    className={`dropdown-item${activeUser?.id === rider.id ? ' active' : ''}`}
+                    onClick={() => {
+                      switchUser(rider.id);
+                      setRiderOpen(false);
+                    }}
+                  >
+                    <span className="avatar-dot" style={{ backgroundColor: rider.accentColor }}>
+                      {rider.avatarInitials}
+                    </span>
+                    <span style={{ display: 'grid', lineHeight: 1.2 }}>
+                      <strong style={{ fontSize: '0.85rem' }}>{rider.displayName}</strong>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--ink-dim)' }}>{rider.homeBase}</span>
+                    </span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`dropdown-item${!activeUser ? ' active' : ''}`}
+                  onClick={() => {
+                    switchUser(null);
+                    setRiderOpen(false);
+                  }}
+                >
+                  <User size={16} aria-hidden="true" />
+                  <span>Browse as guest</span>
+                </button>
+                <div style={{ borderTop: '1px solid var(--line)', marginTop: '0.25rem', paddingTop: '0.35rem', display: 'grid', gap: '0.2rem' }}>
+                  <Link to="/profile" className="dropdown-item" role="menuitem">
+                    <User size={15} aria-hidden="true" />
+                    <span>Profile &amp; preferences</span>
+                  </Link>
+                  <button
+                    type="button"
+                    className="dropdown-item"
+                    role="menuitem"
+                    onClick={() => {
+                      resetDemoData();
+                      setRiderOpen(false);
+                    }}
+                  >
+                    <RotateCcw size={15} aria-hidden="true" />
+                    <span>Reset local demo data</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-label="Toggle navigation menu"
+          >
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav className="mobile-drawer" aria-label="Mobile navigation" style={{ position: 'absolute', top: '64px', left: 0, right: 0 }}>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => (isActive ? 'active' : '')}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          <Link to="/profile">Profile &amp; history</Link>
+          <Link to="/terms">Terms of service</Link>
+        </nav>
+      )}
+    </header>
+  );
+}

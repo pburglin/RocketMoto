@@ -1,73 +1,48 @@
-import React from 'react';
+import { live } from '../lib/backend';
 import { Link } from 'react-router-dom';
-import { HelpCircle, Github, Trophy } from 'lucide-react';
-import { AddToHomescreen } from './AddToHomescreen';
+import { AlertTriangle } from 'lucide-react';
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">About</h3>
-            <p className="text-gray-600 dark:text-gray-300">
-              RocketMoto.US helps motorcycle enthusiasts discover and share the best riding routes across the United States.
-            </p>
+    <footer className="site-footer">
+      <div className="container footer-grid">
+        <div style={{ maxWidth: '46ch', display: 'grid', gap: '0.5rem' }}>
+          <div className="font-display" style={{ fontSize: '1.25rem', fontWeight: 900, textTransform: 'uppercase', color: 'var(--ink)' }}>
+            RocketMoto
           </div>
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  to="/faq"
-                  onClick={() => window.scrollTo(0, 0)}
-                  className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center"
-                >
-                  <HelpCircle className="h-5 w-5 mr-2" />
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/leaderboards"
-                  className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center"
-                >
-                  <Trophy className="h-5 w-5 mr-2" />
-                  Leaderboards
-                </Link>
-              </li>
-              <li>
-                <a 
-                  href="https://github.com/pburglin/RocketMoto"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center"
-                >
-                  <Github className="h-5 w-5 mr-2" />
-                  GitHub
-                </a>
-                <AddToHomescreen className="mt-2" />
-              </li>
-            </ul>
+          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
+            This preview saves rides in this browser. The lines on the map show the general route. Check the actual roads before you go.
+          </p>
+          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ink-dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <AlertTriangle size={14} aria-hidden="true" />
+            <span>Check ADOT closures, weather, and surface conditions before every ride. Never operate your phone while moving.</span>
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem 2.25rem' }}>
+          <div style={{ display: 'grid', gap: '0.35rem' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--ink-dim)' }}>
+              Navigate
+            </span>
+            <Link to="/">Stages</Link>
+            <Link to="/search">Explore &amp; filter</Link>
+            <Link to="/favorites">Favorites</Link>
+            <Link to="/leaderboards">Leaderboards</Link>
           </div>
-          <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Legal</h3>
-            <div className="space-y-2">
-              <Link
-                to="/terms"
-                onClick={() => window.scrollTo(0, 0)}
-                className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 block"
-              >
-                Terms of Service
-              </Link>
-              <p className="text-gray-600 dark:text-gray-300">
-                © {currentYear} RocketMoto.US. All rights reserved.
-              </p>
-            </div>
+          <div style={{ display: 'grid', gap: '0.35rem' }}>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--ink-dim)' }}>
+              Rider
+            </span>
+            <Link to="/routes/new">Add route</Link>
+            <Link to="/profile">Profile &amp; preferences</Link>
+            <Link to="/faq">FAQ &amp; safety</Link>
+            <Link to="/terms">Terms of service</Link>
           </div>
         </div>
+      </div>
+      <div className="container" style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid var(--line)', fontSize: '0.75rem', color: 'var(--ink-dim)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem' }}>
+        <span>Map tiles © OpenStreetMap contributors, © CARTO.</span>
+        <span>{live?'RocketMoto community rides':'Arizona ride collection · Local preview'}</span>
       </div>
     </footer>
   );

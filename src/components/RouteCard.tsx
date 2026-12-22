@@ -1,141 +1,92 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../lib/auth';
-import { Loader as Road, ThumbsUp, ThumbsDown, Bookmark, CrownIcon } from 'lucide-react';
-import { useBookmark } from '../lib/useBookmark';
-import { useCompletion } from '../lib/useCompletion';
-import { formatDistance, formatDuration, generateRandomColorImage } from '../lib/utils';
+import { Link } from 'react-router-dom';
+import { Bookmark, Check, ThumbsUp, Navigation } from 'lucide-react';
+import { useApp } from '../context/AppStore';
+import { formatDistance, formatDuration, formatElevation } from '../lib/geo';
+import type { RouteItem } from '../types';
 
-export type Route = {
-  id: string;
-  title: string;
-  description: string;
-  distance: number;
-  duration: string | null;
-  created_by: string | null;
-  route_photos?: {
-    photo_url: string;
-    photo_blob: string | null;
-    order: number;
-    created_at: string;
-  }[];
-  route_tags?: { tag: string }[];
-  upvotes: number;
-  downvotes: number;
-};
-
-type RouteCardProps = {
-  route: Route;
+interface RouteCardProps {
+  route: RouteItem;
   showEdit?: boolean;
-};
-
-const DEFAULT_PHOTO = generateRandomColorImage();
+}
 
 export function RouteCard({ route, showEdit = false }: RouteCardProps) {
-  const { user } = useAuth();
-  const { distanceUnit } = useAuth();
-  const navigate = useNavigate();
-  const isAuthor = user?.id === route.created_by;
-  const { isBookmarked } = useBookmark(route.id);
-  const { isCompleted } = useCompletion(route.id);
-
-  const [coverPhotoUrl, setCoverPhotoUrl] = useState<string>(DEFAULT_PHOTO);
-
-  useEffect(() => {
-    // If no photos are available, use default
-    if (!route.route_photos?.length) {
-      setCoverPhotoUrl(DEFAULT_PHOTO);
-      return;
-    }
-
-    // Create a new array and sort by date (newest first)
-    const photos = [...route.route_photos];
-    photos.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-
-    // Use the first available photo
-    const firstPhoto = photos[0];
-    const photoUrl = firstPhoto?.photo_url || firstPhoto?.photo_blob;
-
-    if (photoUrl) {
-      setCoverPhotoUrl(photoUrl);
-    } else {
-      setCoverPhotoUrl(DEFAULT_PHOTO);
-    }
-  }, [route.route_photos]);
+  const { distanceUnit, getRouteStats, activeUser } = useApp();
+  const stats = getRouteStats(route);
+  const isAuthor = activeUser?.id === route.createdBy;
 
   return (
-    <Link
-      to={`/routes/${route.id}`}
-      className="group bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 block"
-    >
-      <div className="relative h-48 overflow-hidden">
+    <article className="route-card">
+      <Link to={`/routes/${route.id}`} className="route-card-media" aria-label={`Open stage ${route.stageNumber}: ${route.title}`}>
         <img
-          src={coverPhotoUrl}
-          alt={route.title}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 bg-gray-100 dark:bg-gray-700"
-          onError={(e) => {
-            e.currentTarget.src = DEFAULT_PHOTO;
-          }}
+          src={route.heroImage}
+          alt={`${route.title} — ${route.region}`}
+          style={{ objectPosition: route.heroObjectPosition }}
+          loading="lazy"
         />
-        {!route.route_photos?.length && (
-          <Road className="absolute inset-0 m-auto h-12 w-12 text-gray-400" />
-        )}
-        {isBookmarked && (
-          <div className="absolute top-2 right-2">
-            <Bookmark className="h-6 w-6 text-red-500 fill-current" />
-          </div>
-        )}
-        {isCompleted && (
-          <div className="absolute top-2 left-2">
-            <CrownIcon className="h-6 w-6 text-green-500 fill-current" />
-          </div>
-        )}
-      </div>
-      <div className="p-4">
-        <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">{route.title}</h3>
-        <div className="flex flex-wrap gap-2 mb-3">
-          {route.route_tags?.map(({ tag }) => (
-            <span
-              key={tag}
-              className="px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 text-sm rounded-full"
-            >
+        <span className="route-card-stage tabular">STG {route.stageNumber}</span>
+        <span className="route-card-surface">{route.surface} · {route.difficulty}</span>
+      </Link>
+
+      <div className="route-card-body">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
+          <Link to={`/routes/${route.id}`}>
+            <h3 className="route-card-title">{route.title}</h3>
+          </Link>
+        </div>
+
+        <p className="route-card-desc">{route.subtitle}</p>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+          {route.tags.slice(0, 4).map((tag) => (
+            <span key={tag} className="tag-chip">
               {tag}
             </span>
           ))}
         </div>
-        <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
-          {route.description}
-        </p>
-        <div className="flex justify-between items-center text-sm">
-          <span className="text-sm text-gray-500 dark:text-gray-400">
-            {formatDistance(route.distance, distanceUnit)} • {formatDuration(route.duration)}
-          </span>
-          <div className="flex items-center gap-4 text-gray-500 dark:text-gray-400">
-            <span className="flex items-center">
-              <ThumbsUp className="h-4 w-4 mr-1 text-green-600" />
-              {route.upvotes}
+
+        <div className="route-card-stats">
+          <span>{formatDistance(route.distanceKm, distanceUnit)}</span>
+          <span>{formatDuration(route.durationMinutes)}</span>
+          <span>+{formatElevation(route.elevationGainFt, distanceUnit)}</span>
+          {stats.distanceFromUserKm !== null && (
+            <span style={{ color: 'var(--course)', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+              <Navigation size={12} aria-hidden="true" />
+              {formatDistance(stats.distanceFromUserKm, distanceUnit, 0)} away
             </span>
-            <span className="flex items-center">
-              <ThumbsDown className="h-4 w-4 mr-1 text-red-600" />
-              {route.downvotes}
-            </span>
-          </div>
-          <div className="relative z-10">
-            {showEdit && isAuthor && (
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  navigate(`/routes/${route.id}/edit`);
-                }}
-                className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-sm font-medium transition-colors"
-              >
-                Edit
-              </button>
-            )}
-          </div>
+          )}
         </div>
       </div>
-    </Link>
+
+      <div className="route-card-footer">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', color: 'var(--ink-muted)' }} className="tabular">
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+            <ThumbsUp size={13} aria-hidden="true" />
+            {stats.score}
+          </span>
+          {stats.isBookmarked && (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: 'var(--course)' }}>
+              <Bookmark size={13} fill="currentColor" aria-hidden="true" />
+              Saved
+            </span>
+          )}
+          {stats.isCompleted && (
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', color: 'var(--ok)' }}>
+              <Check size={13} aria-hidden="true" />
+              Ridden
+            </span>
+          )}
+        </div>
+
+        {showEdit && isAuthor ? (
+          <Link to={`/routes/${route.id}/edit`} className="btn btn-ghost btn-sm">
+            Edit
+          </Link>
+        ) : (
+          <Link to={`/routes/${route.id}`} style={{ fontWeight: 700, color: 'var(--course)', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            View stage
+          </Link>
+        )}
+      </div>
+    </article>
   );
 }
