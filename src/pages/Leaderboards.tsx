@@ -84,7 +84,6 @@ export function Leaderboards() {
   const routesPage = paginateRows(topRoutes, routesVisible);
   const ridersPage = paginateRows(allContributorRows, contributorsVisible);
   const contributorPage = paginateRows(contributorRoutes, contributorRoutesVisible);
-  const hasVisibleSampleNames = ridersPage.items.some((row) => row.kind === 'demo');
 
   return (
     <div className="container section">
@@ -259,19 +258,21 @@ export function Leaderboards() {
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0 }}>
                             <span
                               className="avatar-dot"
-                              style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--ink-dim)', border: '1px solid var(--line-strong)' }}
+                              style={{ backgroundColor: '#996127' }}
                               aria-hidden="true"
                             >
                               {row.username.slice(0, 2).toUpperCase()}
                             </span>
-                            <span style={{ fontWeight: 700, color: 'var(--ink-muted)' }}>
-                              {row.username}
-                            </span>
+                            <div style={{ minWidth: 0 }}>
+                              <span style={{ fontWeight: 700, color: 'var(--ink)' }}>
+                                {row.username}
+                              </span>
+                            </div>
                           </div>
                         </td>
-                        <td className="tabular" style={{ color: 'var(--ink-dim)' }}>0</td>
-                        <td className="tabular" style={{ color: 'var(--ink-dim)' }}>0</td>
-                        <td className="tabular" style={{ color: 'var(--ink-dim)' }}>0</td>
+                        <td className="tabular" style={{ fontWeight: 700 }}>0</td>
+                        <td className="tabular">0</td>
+                        <td className="tabular">0</td>
                       </tr>
                     );
                   }
@@ -307,11 +308,6 @@ export function Leaderboards() {
               </tbody>
             </table>
           </div>
-          {hasVisibleSampleNames && (
-            <p style={{ margin: '0.75rem 0 0', fontSize: '0.75rem', color: 'var(--ink-dim)' }}>
-              Example names fill out the contributors list.
-            </p>
-          )}
           {ridersPage.hasMore && (
             <div className="leaderboard-more-wrap">
               <button
