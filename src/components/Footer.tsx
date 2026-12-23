@@ -1,6 +1,7 @@
 import { live } from '../lib/backend';
 import { Link } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
+import { InstallRocketMotoButton } from './InstallRocketMoto';
 
 export function Footer() {
   return (
@@ -40,9 +41,12 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="container" style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid var(--line)', fontSize: '0.75rem', color: 'var(--ink-dim)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem' }}>
+      <div className="container" style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid var(--line)', fontSize: '0.75rem', color: 'var(--ink-dim)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem 1rem' }}>
         <span>Map tiles © OpenStreetMap contributors, © CARTO.</span>
-        <span>{live ? 'RocketMoto community routes' : 'RocketMoto · Demo mode (in-memory)'}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+          <InstallRocketMotoButton variant="footer" />
+          <span>{live ? 'RocketMoto community routes' : 'RocketMoto · Demo mode (in-memory)'}</span>
+        </div>
       </div>
     </footer>
   );

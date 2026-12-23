@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppStore';
+import { PwaProvider } from './context/PwaContext';
+import { InstallInstructionsDialog } from './components/InstallRocketMoto';
 import { TopBar } from './components/TopBar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
@@ -60,6 +62,7 @@ function AppShell() {
         </Suspense>
       </main>
       <Footer />
+      <InstallInstructionsDialog />
       <ToastHost />
     </div>
   );
@@ -68,9 +71,11 @@ function AppShell() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppProvider>
-        <AppShell />
-      </AppProvider>
+      <PwaProvider>
+        <AppProvider>
+          <AppShell />
+        </AppProvider>
+      </PwaProvider>
     </BrowserRouter>
   );
 }

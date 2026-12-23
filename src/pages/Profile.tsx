@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { Check, Moon, Sun, Trash2 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteCard } from '../components/RouteCard';
+import { InstallRocketMotoButton } from '../components/InstallRocketMoto';
 import { formatDateShort, formatDistance, lookupLocalPlace } from '../lib/geo';
 
 export function Profile() {
@@ -209,6 +210,10 @@ export function Profile() {
                   style={{ width: 18, height: 18, marginTop: 2, accentColor: 'var(--accent)', flexShrink: 0 }}
                 />
               </label>
+
+              <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem' }}>
+                <InstallRocketMotoButton variant="profile" />
+              </div>
             </div>
           </div>
 

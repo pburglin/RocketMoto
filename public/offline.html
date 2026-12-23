@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0c0b" />
+    <title>Offline — RocketMoto</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d0c0b;
+        --card: #1a1714;
+        --line: #2e2923;
+        --ink: #f4ece1;
+        --muted: #b8ac9c;
+        --accent: #df3d1c;
+        --course: #e8b83a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        line-height: 1.5;
+      }
+      main {
+        width: min(460px, 100%);
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 1.75rem;
+        text-align: center;
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--course);
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+      }
+      h1 {
+        margin: 0 0 0.65rem;
+        font-size: 1.6rem;
+        line-height: 1.15;
+      }
+      p {
+        margin: 0 0 1.25rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 1.25rem;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff8f2;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--course);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">RocketMoto</div>
+      <h1>You are offline</h1>
+      <p>Check your internet connection and try again to load the latest routes and rider updates.</p>
+      <button type="button" onclick="window.location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
