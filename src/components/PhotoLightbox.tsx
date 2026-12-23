@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, ImageOff, X } from 'lucide-react';
 
 export interface LightboxPhoto {
@@ -106,7 +107,7 @@ export function PhotoLightbox({
 
   const isBroken = Boolean(broken[current.url]);
 
-  return (
+  return createPortal(
     <div
       ref={dialogRef}
       className="lightbox-backdrop"
@@ -188,6 +189,7 @@ export function PhotoLightbox({
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
