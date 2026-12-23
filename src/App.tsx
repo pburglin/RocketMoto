@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppStore';
 import { PwaProvider } from './context/PwaContext';
+import { RideQueueProvider } from './context/RideQueueContext';
 import { InstallInstructionsDialog } from './components/InstallRocketMoto';
 import { TopBar } from './components/TopBar';
 import { Footer } from './components/Footer';
@@ -9,6 +10,7 @@ import { Home } from './pages/Home';
 import { SearchResults } from './pages/SearchResults';
 import { lazy, Suspense } from 'react';
 import { Favorites } from './pages/Favorites';
+import { MyList } from './pages/MyList';
 import { Profile } from './pages/Profile';
 import { Leaderboards } from './pages/Leaderboards';
 import { FAQ } from './pages/FAQ';
@@ -53,6 +55,7 @@ function AppShell() {
             <Route path="/routes/:id/edit" element={<RouteEditor mode="edit" />} />
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/bookmarks" element={<Favorites />} />
+            <Route path="/my-list" element={<MyList />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/leaderboards" element={<Leaderboards />} />
             <Route path="/faq" element={<FAQ />} />
@@ -73,7 +76,9 @@ export default function App() {
     <BrowserRouter>
       <PwaProvider>
         <AppProvider>
-          <AppShell />
+          <RideQueueProvider>
+            <AppShell />
+          </RideQueueProvider>
         </AppProvider>
       </PwaProvider>
     </BrowserRouter>

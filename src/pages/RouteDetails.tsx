@@ -11,6 +11,7 @@ import {
   ExternalLink,
   Flag,
   ImageOff,
+  ListOrdered,
   Maximize2,
   MessageSquare,
   Navigation,
@@ -21,6 +22,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
+import { useRideQueue } from '../context/RideQueueContext';
 import { RouteMap } from '../components/RouteMap';
 import { RouteImage } from '../components/RouteImage';
 import { PhotoLightbox, type LightboxPhoto } from '../components/PhotoLightbox';
@@ -68,6 +70,8 @@ export function RouteDetails() {
   } = useApp();
 
   const route = state.routes.find((r) => r.id === id);
+  const { isInList, addRoute: addRouteToMyList, saving: queueSaving, loading: queueLoading, canMutate: queueCanMutate } = useRideQueue();
+  const inMyList = route ? isInList(route.id) : false;
   const waypointsKey = route
     ? route.waypoints.map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`).join(';')
     : '';
@@ -423,6 +427,18 @@ export function RouteDetails() {
                 >
                   <Bookmark size={15} fill={stats.isBookmarked ? 'currentColor' : 'none'} aria-hidden="true" />
                   <span>{stats.isBookmarked ? 'Saved' : 'Save'}</span>
+                </button>
+                <button
+                  type="button"
+                  className={`btn ${inMyList ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                  onClick={() => {
+                    if (!inMyList) void addRouteToMyList(route.id);
+                  }}
+                  disabled={queueSaving || queueLoading || inMyList || (Boolean(activeUser) && !queueCanMutate)}
+                  aria-pressed={inMyList}
+                >
+                  <ListOrdered size={15} aria-hidden="true" />
+                  <span>{inMyList ? 'In My list' : queueLoading ? 'Loading list...' : 'Add to My list'}</span>
                 </button>
                 <button
                   type="button"

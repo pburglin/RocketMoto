@@ -1,7 +1,7 @@
 import { live, db } from '../lib/backend';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, Moon, Plus, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
+import { ListOrdered, Menu, Moon, Plus, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 
 export function TopBar() {
@@ -101,9 +101,13 @@ export function TopBar() {
               <ChevronDown size={14} aria-hidden="true" />
             </button>
 
-            {live && riderOpen && <div className="dropdown-menu">
-              <Link className="dropdown-item" to="/profile" onClick={()=>setRiderOpen(false)}>{activeUser?'Profile & preferences':'Sign in or register'}</Link>
-              {activeUser && <button className="dropdown-item" onClick={async()=>{
+            {live && riderOpen && <div className="dropdown-menu" role="menu">
+              {activeUser && <Link className="dropdown-item" role="menuitem" to="/my-list" onClick={()=>setRiderOpen(false)}>
+                <ListOrdered size={15} aria-hidden="true" />
+                <span>My list</span>
+              </Link>}
+              <Link className="dropdown-item" role="menuitem" to="/profile" onClick={()=>setRiderOpen(false)}>{activeUser?'Profile & preferences':'Sign in or register'}</Link>
+              {activeUser && <button className="dropdown-item" role="menuitem" onClick={async()=>{
                 const {error}=await db!.auth.signOut();
                 if(error) window.alert(error.message);
                 setRiderOpen(false);
@@ -147,6 +151,12 @@ export function TopBar() {
                   <span>Browse as guest</span>
                 </button>
                 <div style={{ borderTop: '1px solid var(--line)', marginTop: '0.25rem', paddingTop: '0.35rem', display: 'grid', gap: '0.2rem' }}>
+                  {activeUser && (
+                    <Link to="/my-list" className="dropdown-item" role="menuitem" onClick={() => setRiderOpen(false)}>
+                      <ListOrdered size={15} aria-hidden="true" />
+                      <span>My list</span>
+                    </Link>
+                  )}
                   <Link to="/profile" className="dropdown-item" role="menuitem">
                     <User size={15} aria-hidden="true" />
                     <span>Profile &amp; preferences</span>

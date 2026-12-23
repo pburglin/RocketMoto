@@ -1806,6 +1806,136 @@ button.tag-chip:hover {
   }
 }
 
+/* My list (private ride queue) */
+.queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.queue-item {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.queue-item-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.queue-rank {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--course);
+  line-height: 1;
+  min-width: 2rem;
+}
+
+.queue-item-main {
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.queue-route-link {
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+}
+
+.queue-route-link:hover,
+.queue-route-link:focus-visible {
+  color: var(--course);
+  text-decoration-color: var(--course);
+}
+
+.queue-route-unavailable {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+.queue-route-meta {
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+.queue-move-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.queue-icon-btn {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+
+.queue-note-area {
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+
+.queue-note-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.queue-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.queue-note-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.queue-note-empty {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+.queue-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+@media (max-width: 560px) {
+  .queue-item-header {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .queue-move-controls {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    margin-top: 0.2rem;
+  }
+  .queue-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
