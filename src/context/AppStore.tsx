@@ -1,8 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Session } from '../components/Account';
+import type { User } from '@supabase/supabase-js';
 import { db } from '../lib/backend';
-import { checked, coverPhotoFor, loadState, photosFor, saveProfile } from '../lib/repository';
+import { isSearchRoute } from '../lib/explore';
+import { checked, coverPhotoFor, loadOwnProfile, loadState, photosFor, saveProfile } from '../lib/repository';
 import { createSeedState } from '../data/seed';
 import { haversineKm, lookupLocalPlace, nextStageNumber } from '../lib/geo';
 import { normalizePhotoSource } from '../lib/artwork';
@@ -85,16 +87,44 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  return <Session>{initial => <Store key={initial?.activeUserId ?? 'guest'} initial={initial}>{children}</Store>}</Session>;
+  return (
+    <Session>
+      {(session) => (
+        <Store
+          key={session?.state.activeUserId ?? 'guest'}
+          initial={session?.state}
+          initialScope={session?.scope ?? 'full'}
+          sessionUser={session?.user ?? null}
+        >
+          {children}
+        </Store>
+      )}
+    </Session>
+  );
 }
 
-function Store({ children, initial }: { children: React.ReactNode; initial?: AppState }) {
+function Store({
+  children,
+  initial,
+  initialScope = 'full',
+  sessionUser = null,
+}: {
+  children: React.ReactNode;
+  initial?: AppState;
+  initialScope?: 'minimal' | 'full';
+  sessionUser?: User | null;
+}) {
   // Memory-only state for demo mode (no localStorage for app data).
   // Supabase auth session persistence stays intact in backend.ts.
   const [state, setState] = useState<AppState>(() => initial ?? createSeedState());
   const [gpsLocation, setGpsLocation] = useState<LatLng | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
   const autoGpsAttemptedRef = useRef(false);
+  const fullLoadedRef = useRef<boolean>(!db || initialScope === 'full');
+  const needsFullReloadRef = useRef<boolean>(false);
+  const [hydrating, setHydrating] = useState<boolean>(false);
+  const [hydrateError, setHydrateError] = useState<string>('');
+  const [hydrateRetry, setHydrateRetry] = useState<number>(0);
 
   const notify = useCallback((message: string) => {
     const id = Date.now();
@@ -658,6 +688,42 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
 
   const busy = useRef(false);
   const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+  const onSearch = isSearchRoute(pathname);
+
+  useEffect(() => {
+    if (!db || onSearch) return;
+    if (fullLoadedRef.current && !needsFullReloadRef.current) return;
+    const client = db;
+    let current = true;
+    setHydrating(true);
+    setHydrateError('');
+    (async () => {
+      try {
+        const activeSession = (await client.auth.getSession()).data.session;
+        const targetUser = activeSession?.user ?? sessionUser;
+        const fresh = await loadState(client, targetUser);
+        if (!current) return;
+        fullLoadedRef.current = true;
+        needsFullReloadRef.current = false;
+        setState((s) => ({
+          ...fresh,
+          manualLocation: s.manualLocation,
+          photos: s.photos.length > 0 ? s.photos : fresh.photos,
+        }));
+      } catch (e) {
+        if (!current) return;
+        setHydrateError(e instanceof Error ? e.message : 'Unable to load routes');
+      } finally {
+        if (current) setHydrating(false);
+      }
+    })();
+    return () => {
+      current = false;
+    };
+  }, [onSearch, sessionUser, hydrateRetry]);
+
   const photoId = pathname.match(/^\/routes\/([^/]+)\/?$/)?.[1];
   useEffect(() => {
     if (!db || !photoId || !state.routes.some(r => r.id === photoId)) return;
@@ -676,7 +742,12 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
   if (db) {
     const client = db;
     const userId = activeUser?.id;
-    async function write(operation: (id: string) => Promise<unknown>, message: string, after?: () => void) {
+    async function write(
+      operation: (id: string) => Promise<unknown>,
+      message: string,
+      after?: () => void,
+      options?: { profileOnly?: boolean },
+    ) {
       if (!userId) { notify('Sign in from the rider menu first'); return false; }
       if (busy.current) { notify('Please wait for the previous save'); return false; }
       busy.current = true;
@@ -689,8 +760,26 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
         after?.();
         const current = (await client.auth.getSession()).data.session;
         if (current?.user.id !== userId) return false;
-        const fresh = await loadState(client, current.user);
-        setState(s => ({ ...fresh, manualLocation: s.manualLocation, photos: s.photos }));
+        if (isSearchRoute(pathnameRef.current)) {
+          if (!options?.profileOnly) {
+            needsFullReloadRef.current = true;
+          }
+          const updatedProfile = await loadOwnProfile(client, current.user);
+          setState(s => {
+            const exists = s.users.some(u => u.id === updatedProfile.id);
+            return {
+              ...s,
+              users: exists
+                ? s.users.map(u => (u.id === updatedProfile.id ? updatedProfile : u))
+                : [updatedProfile, ...s.users],
+            };
+          });
+        } else {
+          const fresh = await loadState(client, current.user);
+          fullLoadedRef.current = true;
+          needsFullReloadRef.current = false;
+          setState(s => ({ ...fresh, manualLocation: s.manualLocation, photos: s.photos }));
+        }
         notify(message);
         return true;
       } catch (e) {
@@ -710,7 +799,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
     }
     value.switchUser = () => { };
     value.resetDemoData = () => { };
-    value.updateProfile = p => write(id => saveProfile(client, id, p), 'Profile updated');
+    value.updateProfile = p => write(id => saveProfile(client, id, p), 'Profile updated', undefined, { profileOnly: true });
     value.setTheme = theme => userId ? value.updateProfile({ theme }) : setGuestTheme(theme);
     value.setDistanceUnit = distanceUnit => value.updateProfile({ distanceUnit });
     value.setUseCurrentLocation = enabled => {
@@ -721,7 +810,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
         notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);
         return true;
       }
-      return write(id => saveProfile(client, id, { useCurrentLocation: enabled }), `Current location ${enabled ? 'enabled' : 'disabled'}`);
+      return write(id => saveProfile(client, id, { useCurrentLocation: enabled }), `Current location ${enabled ? 'enabled' : 'disabled'}`, undefined, { profileOnly: true });
     };
     value.setAutoRoadRouting = enabled => {
       if (!userId) {
@@ -729,7 +818,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
         notify(`Automatic road routing ${enabled ? 'enabled' : 'disabled'}`);
         return true;
       }
-      return write(id => saveProfile(client, id, { autoRoadRouting: enabled }), `Automatic road routing ${enabled ? 'enabled' : 'disabled'}`);
+      return write(id => saveProfile(client, id, { autoRoadRouting: enabled }), `Automatic road routing ${enabled ? 'enabled' : 'disabled'}`, undefined, { profileOnly: true });
     };
     value.toggleVote = (id, v) => write(() => checked(client.rpc('vote_stage', { p_id: id, p_up: v === 1 })), 'Vote updated');
     value.toggleBookmark = id => toggle('route_bookmarks', id, state.bookmarks[userId ?? '']?.includes(id) ?? false);
@@ -759,6 +848,33 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
       return write(() => checked(client.rpc('save_stage', { p_id: id, p_data: stamped })), 'Route updated');
     };
     value.deleteRoute = id => write(() => checked(client.rpc('delete_stage', { p_id: id })), 'Route deleted', () => invalidateCoverPhoto(id));
+  }
+
+  const needsBlockingHydrate = Boolean(db && !onSearch && (!fullLoadedRef.current || needsFullReloadRef.current));
+
+  if (needsBlockingHydrate) {
+    return (
+      <AppContext.Provider value={value}>
+        <main className="container section">
+          <div className="panel" role="status" aria-live="polite">
+            {hydrateError ? (
+              <>
+                <p role="alert" style={{ marginTop: 0 }}>Could not load RocketMoto. {hydrateError}</p>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => setHydrateRetry((n) => n + 1)}
+                >
+                  Retry
+                </button>
+              </>
+            ) : (
+              hydrating ? 'Restoring full route catalog…' : 'Loading rides…'
+            )}
+          </div>
+        </main>
+      </AppContext.Provider>
+    );
   }
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

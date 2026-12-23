@@ -119,6 +119,61 @@ export async function loadServerActivity(client: SupabaseClient): Promise<Record
   return map;
 }
 
+function mapOwnProfile(user: User, profile: Record<string, any>): RiderProfile {
+  const meta = user.user_metadata ?? {};
+  const [lat, lng] = String(profile.location ?? '').split(',').map(Number);
+  const coords = validPoint({ lat, lng }) ? { lat, lng } : null;
+  const label = (name: string) => typeof meta[name] === 'string' ? meta[name] : '';
+  const username = typeof profile.username === 'string' && profile.username.trim()
+    ? profile.username
+    : (typeof meta.username === 'string' ? meta.username : 'rider');
+  return {
+    id: user.id,
+    username,
+    displayName: label('displayName') || username,
+    avatarInitials: username.slice(0, 2).toUpperCase(),
+    accentColor: '#996127',
+    createdAt: typeof profile.created_at === 'string' ? profile.created_at : user.created_at,
+    homeCoords: coords,
+    homeBase: label('homeBase') || profile.location || '',
+    bike: label('bike'),
+    bio: label('bio'),
+    theme: profile.theme === 'light' ? 'light' : 'dark',
+    distanceUnit: profile.distance_unit === 'km' ? 'km' : 'mi',
+    useCurrentLocation: typeof meta.useCurrentLocation === 'boolean' ? meta.useCurrentLocation : true,
+    autoRoadRouting: typeof meta.autoRoadRouting === 'boolean' ? meta.autoRoadRouting : false,
+  };
+}
+
+/**
+ * Minimal scoped loader for Explore (/search) so direct loads and writes there
+ * never pull global routes, route_stages, server activity, or all user profiles.
+ */
+export async function loadOwnProfile(client: SupabaseClient, user: User): Promise<RiderProfile> {
+  const profile = await checked(
+    client.from('users').select('id,username,created_at,location,theme,distance_unit').eq('id', user.id).maybeSingle(),
+  );
+  if (!profile) throw new Error('Profile missing');
+  return mapOwnProfile(user, profile);
+}
+
+export async function loadMinimalState(client: SupabaseClient, user: User | null): Promise<AppState> {
+  const ownProfile = user ? await loadOwnProfile(client, user) : null;
+  return {
+    version: 2,
+    activeUserId: user?.id ?? null,
+    manualLocation: null,
+    routes: [],
+    users: ownProfile ? [ownProfile] : [],
+    ratings: [],
+    bookmarks: {},
+    completions: [],
+    comments: [],
+    reports: [],
+    photos: [],
+  };
+}
+
 export async function loadState(client: SupabaseClient, user: User | null): Promise<AppState> {
   const mine = (table: string, fields: string) => user ? rows(client, table, fields, ['user_id', user.id]) : [];
   const [routes, extras, users, profile, ratings, marks, rides, comments, reports, serverActivity] = await Promise.all([

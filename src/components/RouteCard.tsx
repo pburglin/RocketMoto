@@ -5,17 +5,18 @@ import { RouteImage } from './RouteImage';
 import { formatDistance, formatDuration, formatElevation } from '../lib/geo';
 import { formatSurfaceDifficulty, normalizeDisplayText } from '../lib/artwork';
 import { formatActivityLabel } from '../lib/nearby';
-import type { RouteActivityInfo, RouteItem } from '../types';
+import type { ComputedRouteStats, RouteActivityInfo, RouteItem } from '../types';
 
 interface RouteCardProps {
   route: RouteItem;
   showEdit?: boolean;
   activity?: RouteActivityInfo;
+  statsOverride?: ComputedRouteStats;
 }
 
-export function RouteCard({ route, showEdit = false, activity }: RouteCardProps) {
+export function RouteCard({ route, showEdit = false, activity, statsOverride }: RouteCardProps) {
   const { distanceUnit, getRouteStats, activeUser } = useApp();
-  const stats = getRouteStats(route);
+  const stats = statsOverride ?? getRouteStats(route);
   const isAuthor = activeUser?.id === route.createdBy;
   const metaBadge = formatSurfaceDifficulty(route.surface, route.difficulty);
   const activityLabel = formatActivityLabel(activity);

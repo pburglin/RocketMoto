@@ -1,9 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { LocateFixed, MapPin, Search, X } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteCard } from '../components/RouteCard';
-import { lookupAddressOnline, milesToKm } from '../lib/geo';
+import { db } from '../lib/backend';
+import {
+  createExploreRequestGuard,
+  dedupeExploreEntries,
+  EXPLORE_DEBOUNCE_MS,
+  EXPLORE_PAGE_SIZE,
+  fetchExplorePage,
+  paginateExploreMemory,
+  type ExploreFilters,
+  type ExploreRouteEntry,
+  type ExploreSortOption,
+  type ExploreSurfaceFilter,
+} from '../lib/explore';
+import { lookupAddressOnline } from '../lib/geo';
 import type { RouteTag } from '../types';
 
 const ALL_TAGS: RouteTag[] = [
@@ -19,8 +32,6 @@ const ALL_TAGS: RouteTag[] = [
   'water',
 ];
 
-type SortOption = 'distance' | 'routeDistance' | 'popularity' | 'newest';
-
 export function SearchResults() {
   const {
     state,
@@ -35,22 +46,62 @@ export function SearchResults() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
+  const [debouncedQuery, setDebouncedQuery] = useState(searchParams.get('q') ?? '');
   const [selectedTags, setSelectedTags] = useState<Set<RouteTag>>(() => {
     const raw = searchParams.getAll('tag') as RouteTag[];
     return new Set(raw.filter((t) => ALL_TAGS.includes(t)));
   });
   const [maxFromUser, setMaxFromUser] = useState(searchParams.get('radius') ?? '');
   const [maxRouteLength, setMaxRouteLength] = useState(searchParams.get('maxLen') ?? '');
-  const [surface, setSurface] = useState<'all' | 'paved' | 'mixed' | 'gravel'>(
-    (searchParams.get('surface') as 'all' | 'paved' | 'mixed' | 'gravel') || 'all',
+  const [surface, setSurface] = useState<ExploreSurfaceFilter>(
+    (searchParams.get('surface') as ExploreSurfaceFilter) || 'all',
   );
-  const [sortBy, setSortBy] = useState<SortOption>(
-    (searchParams.get('sort') as SortOption) || 'distance',
+  const [sortBy, setSortBy] = useState<ExploreSortOption>(
+    (searchParams.get('sort') as ExploreSortOption) || 'distance',
   );
   const [hideCompleted, setHideCompleted] = useState(searchParams.get('hideDone') === '1');
   const [locationInput, setLocationInput] = useState('');
   const [locationMsg, setLocationMsg] = useState<string | null>(null);
 
+  // Paginated feed state
+  const [items, setItems] = useState<ExploreRouteEntry[]>([]);
+  const [total, setTotal] = useState(0);
+  const [nextOffset, setNextOffset] = useState(0);
+  const [hasMore, setHasMore] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
+
+  const requestGuardRef = useRef(createExploreRequestGuard());
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const filterGenerationRef = useRef(0);
+  const loadingRef = useRef(loading);
+  const loadingMoreRef = useRef(loadingMore);
+  const hasMoreRef = useRef(hasMore);
+  const nextOffsetRef = useRef(nextOffset);
+  loadingRef.current = loading;
+  loadingMoreRef.current = loadingMore;
+  hasMoreRef.current = hasMore;
+  nextOffsetRef.current = nextOffset;
+
+  const activeUserId = activeUser?.id ?? null;
+  const signedIn = activeUserId !== null;
+
+  // Debounce keyword search
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      setDebouncedQuery('');
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(query);
+    }, EXPLORE_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
+  // Sync URL query params
   useEffect(() => {
     const next = new URLSearchParams();
     if (query.trim()) next.set('q', query.trim());
@@ -63,6 +114,176 @@ export function SearchResults() {
     setSearchParams(next, { replace: true });
   }, [query, maxFromUser, maxRouteLength, surface, sortBy, hideCompleted, selectedTags, setSearchParams]);
 
+  const originLat = activeLocation?.coords.lat ?? null;
+  const originLng = activeLocation?.coords.lng ?? null;
+  const originCoords = useMemo(
+    () => (originLat !== null && originLng !== null ? { lat: originLat, lng: originLng } : null),
+    [originLat, originLng],
+  );
+
+  const sortedTags = useMemo(() => Array.from(selectedTags).sort(), [selectedTags]);
+  const tagsKey = sortedTags.join(',');
+
+  const activeFilters = useMemo<ExploreFilters>(
+    () => ({
+      query: debouncedQuery,
+      tags: sortedTags,
+      surface,
+      maxFromUser,
+      maxRouteLength,
+      sortBy,
+      hideCompleted,
+      distanceUnit,
+      signedIn,
+    }),
+    [debouncedQuery, tagsKey, surface, maxFromUser, maxRouteLength, sortBy, hideCompleted, distanceUnit, signedIn],
+  );
+
+  const demoEntries = useMemo<ExploreRouteEntry[]>(() => {
+    if (db) return [];
+    return state.routes.map((route) => ({ route, stats: getRouteStats(route) }));
+  }, [state.routes, getRouteStats]);
+
+  const demoEntriesRef = useRef(demoEntries);
+  demoEntriesRef.current = demoEntries;
+  const demoCatalogKey = db ? 'live' : `${demoEntries.length}:${demoEntries.map((e) => e.route.id).join(',')}`;
+
+  const filterKey = useMemo(
+    () =>
+      JSON.stringify({
+        q: debouncedQuery.trim(),
+        tags: tagsKey,
+        surface,
+        maxFromUser,
+        maxRouteLength,
+        sortBy,
+        hideCompleted: Boolean(signedIn && hideCompleted),
+        distanceUnit,
+        originLat,
+        originLng,
+        userId: activeUserId,
+      }),
+    [debouncedQuery, tagsKey, surface, maxFromUser, maxRouteLength, sortBy, hideCompleted, signedIn, distanceUnit, originLat, originLng, activeUserId],
+  );
+
+  const filterKeyRef = useRef(filterKey);
+  filterKeyRef.current = filterKey;
+
+  const loadPage = useCallback(
+    async (offset: number, append: boolean, expectedGen: number) => {
+      if (expectedGen !== filterGenerationRef.current) return;
+      const token = requestGuardRef.current.next();
+      if (append) {
+        loadingMoreRef.current = true;
+        setLoadingMore(true);
+        setLoadMoreError(null);
+      } else {
+        loadingRef.current = true;
+        loadingMoreRef.current = false;
+        setLoading(true);
+        setLoadingMore(false);
+        setError(null);
+        setLoadMoreError(null);
+      }
+
+      try {
+        const result = db
+          ? await fetchExplorePage(db, {
+              filters: activeFilters,
+              origin: originCoords,
+              offset,
+              limit: EXPLORE_PAGE_SIZE,
+            })
+          : paginateExploreMemory(demoEntriesRef.current, activeFilters, offset, EXPLORE_PAGE_SIZE);
+
+        if (!requestGuardRef.current.isCurrent(token) || expectedGen !== filterGenerationRef.current) {
+          return;
+        }
+
+        const updatedOffset = offset + result.items.length;
+        nextOffsetRef.current = updatedOffset;
+        hasMoreRef.current = result.hasMore;
+        setItems((prev) => (append ? dedupeExploreEntries(prev, result.items) : result.items));
+        setTotal(result.total);
+        setNextOffset(updatedOffset);
+        setHasMore(result.hasMore);
+      } catch (e) {
+        if (!requestGuardRef.current.isCurrent(token) || expectedGen !== filterGenerationRef.current) {
+          return;
+        }
+        const msg = e instanceof Error ? e.message : 'Unable to load routes. Please try again.';
+        if (append) {
+          setLoadMoreError(msg);
+        } else {
+          nextOffsetRef.current = 0;
+          hasMoreRef.current = false;
+          setItems([]);
+          setTotal(0);
+          setNextOffset(0);
+          setHasMore(false);
+          setError(msg);
+        }
+      } finally {
+        if (requestGuardRef.current.isCurrent(token) && expectedGen === filterGenerationRef.current) {
+          if (append) {
+            loadingMoreRef.current = false;
+            setLoadingMore(false);
+          } else {
+            loadingRef.current = false;
+            setLoading(false);
+          }
+        }
+      }
+    },
+    [activeFilters, originCoords],
+  );
+
+  // Reset and load first page whenever filters/sort/origin/unit/demo catalog change
+  useEffect(() => {
+    filterGenerationRef.current += 1;
+    const gen = filterGenerationRef.current;
+    void loadPage(0, false, gen);
+    return () => {
+      requestGuardRef.current.invalidate();
+    };
+  }, [filterKey, demoCatalogKey, loadPage]);
+
+  const handleLoadMore = useCallback(() => {
+    if (loadingRef.current || loadingMoreRef.current || !hasMoreRef.current) return;
+    void loadPage(nextOffsetRef.current, true, filterGenerationRef.current);
+  }, [loadPage]);
+
+  // Infinite scroll near bottom (stops on error, end, or active request; guards against stale callbacks)
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || !hasMore || loading || loadingMore || error || loadMoreError) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const capturedFilterKey = filterKey;
+    const capturedGen = filterGenerationRef.current;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          capturedFilterKey !== filterKeyRef.current ||
+          capturedGen !== filterGenerationRef.current ||
+          loadingRef.current ||
+          loadingMoreRef.current ||
+          !hasMoreRef.current
+        ) {
+          observer.disconnect();
+          return;
+        }
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          void loadPage(nextOffsetRef.current, true, capturedGen);
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [filterKey, hasMore, loading, loadingMore, error, loadMoreError, loadPage]);
+
   const toggleTag = (tag: RouteTag) => {
     setSelectedTags((prev) => {
       const next = new Set(prev);
@@ -74,6 +295,7 @@ export function SearchResults() {
 
   const resetFilters = () => {
     setQuery('');
+    setDebouncedQuery('');
     setSelectedTags(new Set());
     setMaxFromUser('');
     setMaxRouteLength('');
@@ -94,57 +316,6 @@ export function SearchResults() {
     setLocationInput('');
   };
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const maxFromKm = maxFromUser
-      ? distanceUnit === 'mi'
-        ? milesToKm(Number(maxFromUser))
-        : Number(maxFromUser)
-      : null;
-    const maxLenKm = maxRouteLength
-      ? distanceUnit === 'mi'
-        ? milesToKm(Number(maxRouteLength))
-        : Number(maxRouteLength)
-      : null;
-
-    const list = state.routes
-      .map((route) => ({ route, stats: getRouteStats(route) }))
-      .filter(({ route, stats }) => {
-        if (q) {
-          const hay = `${route.title} ${route.subtitle} ${route.region} ${route.description} ${route.surface} ${route.tags.join(' ')}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        if (surface !== 'all' && route.surface !== surface) return false;
-        if (selectedTags.size > 0 && ![...selectedTags].every((tag) => route.tags.includes(tag))) {
-          return false;
-        }
-        if (maxLenKm !== null && !Number.isNaN(maxLenKm) && route.distanceKm > maxLenKm) {
-          return false;
-        }
-        if (
-          maxFromKm !== null &&
-          !Number.isNaN(maxFromKm) &&
-          stats.distanceFromUserKm !== null &&
-          stats.distanceFromUserKm > maxFromKm
-        ) {
-          return false;
-        }
-        if (hideCompleted && activeUser && stats.isCompleted) return false;
-        return true;
-      });
-
-    list.sort((a, b) => {
-      if (sortBy === 'distance') {
-        return (a.stats.distanceFromUserKm ?? Infinity) - (b.stats.distanceFromUserKm ?? Infinity);
-      }
-      if (sortBy === 'routeDistance') return a.route.distanceKm - b.route.distanceKm;
-      if (sortBy === 'popularity') return b.stats.score - a.stats.score;
-      return new Date(b.route.createdAt).getTime() - new Date(a.route.createdAt).getTime();
-    });
-
-    return list;
-  }, [state.routes, query, selectedTags, maxFromUser, maxRouteLength, surface, sortBy, hideCompleted, activeUser, distanceUnit, getRouteStats]);
-
   const hasFilters =
     Boolean(query) ||
     selectedTags.size > 0 ||
@@ -158,9 +329,16 @@ export function SearchResults() {
       <div className="section-header">
         <div>
           <h1 className="section-title">Explore Routes</h1>
-          <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            Showing <strong className="tabular">{filtered.length}</strong> of {state.routes.length} routes
-            {activeLocation && ` · Origin: ${activeLocation.label}`}
+          <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }} aria-live="polite">
+            {loading && items.length === 0 ? (
+              'Loading routes…'
+            ) : (
+              <>
+                Showing <strong className="tabular">{items.length}</strong> of{' '}
+                <strong className="tabular">{total}</strong> routes
+                {activeLocation && ` · Origin: ${activeLocation.label}`}
+              </>
+            )}
           </p>
         </div>
         {hasFilters && (
@@ -194,7 +372,7 @@ export function SearchResults() {
               id="search-sort"
               className="select"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              onChange={(e) => setSortBy(e.target.value as ExploreSortOption)}
             >
               <option value="distance">Distance from origin</option>
               <option value="routeDistance">Route length (shortest first)</option>
@@ -209,7 +387,7 @@ export function SearchResults() {
               id="search-surface"
               className="select"
               value={surface}
-              onChange={(e) => setSurface(e.target.value as 'all' | 'paved' | 'mixed' | 'gravel')}
+              onChange={(e) => setSurface(e.target.value as ExploreSurfaceFilter)}
             >
               <option value="all">All surfaces</option>
               <option value="paved">Paved</option>
@@ -317,12 +495,65 @@ export function SearchResults() {
         </div>
       </div>
 
-      {filtered.length > 0 ? (
-        <div className="route-grid">
-          {filtered.map(({ route }) => (
-            <RouteCard key={route.id} route={route} />
-          ))}
+      {error ? (
+        <div className="panel" role="alert" style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
+          <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>
+            Could not load routes. {error}
+          </p>
+          <button type="button" className="btn btn-primary" onClick={() => void loadPage(0, false, filterGenerationRef.current)}>
+            Retry
+          </button>
         </div>
+      ) : loading && items.length === 0 ? (
+        <div className="panel" role="status" aria-live="polite" style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--ink-muted)' }}>
+          Loading routes…
+        </div>
+      ) : items.length > 0 ? (
+        <>
+          <div className="route-grid" aria-busy={loading || loadingMore}>
+            {items.map(({ route, stats }) => (
+              <RouteCard key={route.id} route={route} statsOverride={stats} />
+            ))}
+          </div>
+
+          <div
+            key={filterKey}
+            ref={sentinelRef}
+            aria-hidden="true"
+            style={{ height: 1, marginTop: '1.5rem' }}
+          />
+
+          <div style={{ display: 'grid', justifyItems: 'center', gap: '0.65rem', marginTop: '1rem' }}>
+            {loadMoreError && (
+              <div role="alert" style={{ textAlign: 'center', color: 'var(--course)', fontSize: '0.9rem' }}>
+                Could not load more routes. {loadMoreError}
+              </div>
+            )}
+
+            {hasMore ? (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={handleLoadMore}
+                disabled={loadingMore}
+                aria-busy={loadingMore}
+              >
+                {loadingMore
+                  ? 'Loading more routes…'
+                  : loadMoreError
+                    ? 'Retry loading more'
+                    : 'Load more routes'}
+              </button>
+            ) : (
+              <p
+                role="status"
+                style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-dim)' }}
+              >
+                You&apos;ve reached the end — showing all <strong className="tabular">{items.length}</strong> routes.
+              </p>
+            )}
+          </div>
+        </>
       ) : (
         <div className="panel" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
           <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>

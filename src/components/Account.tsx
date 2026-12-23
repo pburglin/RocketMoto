@@ -1,8 +1,18 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
 import { db, invalidConfig } from '../lib/backend';
-import { checked, loadState } from '../lib/repository';
+import { isSearchRoute } from '../lib/explore';
+import { checked, loadMinimalState, loadState } from '../lib/repository';
 import type { AppState } from '../types';
+
+export type SessionScope = 'minimal' | 'full';
+
+export interface SessionInit {
+  state: AppState;
+  scope: SessionScope;
+  user: User | null;
+}
 
 export function Account() {
   const [signup, setSignup] = useState(false);
@@ -31,9 +41,13 @@ export function Account() {
   </form>;
 }
 
-export function Session({ children }: { children: (initial?: AppState) => ReactNode }) {
+export function Session({ children }: { children: (session?: SessionInit) => ReactNode }) {
+  const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+
   const [user, setUser] = useState<User | null | undefined>(undefined);
-  const [initial, setInitial] = useState<AppState>();
+  const [sessionInit, setSessionInit] = useState<SessionInit>();
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -43,7 +57,7 @@ export function Session({ children }: { children: (initial?: AppState) => ReactN
       const id = session?.user.id ?? null;
       if (id === previous) return;
       previous = id;
-      setInitial(undefined);
+      setSessionInit(undefined);
       setError('');
       setUser(session?.user ?? null);
     });
@@ -52,14 +66,17 @@ export function Session({ children }: { children: (initial?: AppState) => ReactN
   useEffect(() => {
     if (!db || user === undefined) return;
     let current = true;
+    const scope: SessionScope = isSearchRoute(pathnameRef.current) ? 'minimal' : 'full';
     setError('');
-    loadState(db, user).then(state => { if (current) setInitial(state) })
+    const loader = scope === 'minimal' ? loadMinimalState(db, user) : loadState(db, user);
+    loader
+      .then(state => { if (current) setSessionInit({ state, scope, user }) })
       .catch(e => { if (current) setError(e.message || 'Connection failed') });
     return () => { current = false };
   }, [user, retry]);
   if (invalidConfig) return <p role="alert">Set both RocketMoto Supabase environment variables before starting the app.</p>;
   if (!db) return children();
-  if (initial) return children(initial);
+  if (sessionInit) return children(sessionInit);
   return <main className="container section"><div className="panel">
     {!error ? 'Loading rides…' : <>
       {error === 'Profile missing' && user ? <form className="field" onSubmit={async e => {
