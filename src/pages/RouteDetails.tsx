@@ -39,6 +39,11 @@ import {
   normalizeDisplayText,
   normalizePhotoSource,
 } from '../lib/artwork';
+import {
+  POPULAR_NEARBY_RADIUS_KM,
+  selectPopularNearbyRoutes,
+  type NearbyRouteOverlay,
+} from '../lib/routeProximity';
 import { fetchRoadRoute, type RoadRouteResult } from '../lib/routing';
 import type { RouteReport } from '../types';
 
@@ -132,11 +137,53 @@ export function RouteDetails() {
     setRoutingError(null);
     setBrokenGallery({});
     setLightboxIndex(null);
+    setCommentText('');
+    setPhotoUrl('');
+    setPhotoCaption('');
+    setPhotoError(null);
+    setShowPhotoForm(false);
+    setShowReportForm(false);
+    setReportReason('surface');
+    setReportDetails('');
+    setConfirmDelete(false);
     cancelPendingRoute();
+    window.scrollTo?.({ top: 0, behavior: 'auto' });
     return () => {
       cancelPendingRoute();
     };
   }, [id, cancelPendingRoute]);
+
+  const handleSelectNearbyRoute = useCallback(
+    (routeId: string) => {
+      if (!routeId || routeId === id) return;
+      cancelPendingRoute();
+      setCalculatedRoad(null);
+      setRoutingError(null);
+      navigate(`/routes/${routeId}`);
+      window.scrollTo?.({ top: 0, behavior: 'auto' });
+    },
+    [cancelPendingRoute, id, navigate],
+  );
+
+  const popularNearbyRoutes = useMemo(() => {
+    if (!route) return [];
+    return selectPopularNearbyRoutes(route, state.routes, getRouteStats);
+  }, [route, state.routes, getRouteStats]);
+
+  const nearbyMapOverlays: NearbyRouteOverlay[] = useMemo(
+    () =>
+      popularNearbyRoutes.map((nr) => ({
+        id: nr.route.id,
+        title: normalizeDisplayText(nr.route.title),
+        rank: nr.rank,
+        color: nr.color,
+        points: nr.points,
+        isApproximate: nr.isApproximate,
+        distanceKm: nr.distanceKm,
+        score: nr.stats.score,
+      })),
+    [popularNearbyRoutes],
+  );
 
   // Automatically calculate road geometry when the rider toggle is enabled.
   useEffect(() => {
@@ -420,12 +467,15 @@ export function RouteDetails() {
 
             <div style={{ display: 'grid', gap: '0.6rem' }}>
               <RouteMap
+                key={route.id}
                 waypoints={route.waypoints}
                 roadGeometry={calculatedRoad?.geometry ?? null}
                 userLocation={activeLocation?.coords ?? null}
+                nearbyRoutes={nearbyMapOverlays}
+                onSelectNearbyRoute={handleSelectNearbyRoute}
                 theme={theme}
                 height={430}
-                label={`Interactive map for ${route.title}`}
+                label={`Interactive map for ${normalizeDisplayText(route.title)}`}
               />
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
                 <span style={{ flex: '1 1 240px' }}>
@@ -516,6 +566,51 @@ export function RouteDetails() {
                 </p>
               )}
             </div>
+
+            {popularNearbyRoutes.length > 0 && (
+              <section className="panel" style={{ display: 'grid', gap: '0.85rem' }} aria-label="Popular nearby routes">
+                <div style={{ display: 'grid', gap: '0.2rem' }}>
+                  <h2 className="panel-title" style={{ marginBottom: 0 }}>
+                    Popular nearby routes
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--ink-dim)' }}>
+                    Routes with a waypoint within {formatDistance(POPULAR_NEARBY_RADIUS_KM, distanceUnit, 0)} of this ride. Dashed lines show approximate paths.
+                  </p>
+                </div>
+
+                <ol className="nearby-list">
+                  {popularNearbyRoutes.map((nr) => {
+                    const displayTitle = normalizeDisplayText(nr.route.title);
+                    const distLabel = formatDistance(nr.distanceKm, distanceUnit, 1);
+                    return (
+                      <li key={nr.route.id} className="nearby-item">
+                        <Link
+                          to={`/routes/${nr.route.id}`}
+                          className="nearby-link"
+                          aria-label={`${nr.rank}. ${displayTitle}, ${distLabel} away, score ${nr.stats.score}`}
+                        >
+                          <span
+                            className="nearby-badge tabular"
+                            style={{ backgroundColor: nr.color }}
+                            aria-hidden="true"
+                          >
+                            {nr.rank}
+                          </span>
+                          <span className="nearby-title detail-wrap">{displayTitle}</span>
+                          <span className="nearby-meta tabular">
+                            <span>{distLabel} away</span>
+                            <span className="nearby-score" title={`Score ${nr.stats.score}`}>
+                              <ThumbsUp size={12} aria-hidden="true" />
+                              {nr.stats.score}
+                            </span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            )}
           </div>
 
           <aside style={{ display: 'grid', gap: '1.25rem', minWidth: 0 }}>
