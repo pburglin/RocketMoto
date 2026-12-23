@@ -2,14 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Award, ThumbsUp, X } from 'lucide-react';
 import { useApp } from '../context/AppStore';
+import { db } from '../lib/backend';
+import { loadLeaderboardDemoRiders } from '../lib/repository';
 import { formatDistance } from '../lib/geo';
 import { normalizeDisplayText } from '../lib/artwork';
 import {
   LEADERBOARD_PAGE_SIZE,
+  appendDemoContributors,
   paginateRows,
   rankContributorRoutes,
   rankTopContributors,
   rankTopRoutes,
+  type LeaderboardDemoRider,
 } from '../lib/leaderboards';
 
 export function Leaderboards() {
@@ -20,8 +24,27 @@ export function Leaderboards() {
   const [routesVisible, setRoutesVisible] = useState(LEADERBOARD_PAGE_SIZE);
   const [contributorsVisible, setContributorsVisible] = useState(LEADERBOARD_PAGE_SIZE);
   const [contributorRoutesVisible, setContributorRoutesVisible] = useState(LEADERBOARD_PAGE_SIZE);
+  const [demoRiders, setDemoRiders] = useState<LeaderboardDemoRider[]>([]);
   const contributorPanelRef = useRef<HTMLElement | null>(null);
   const contributorHeadingRef = useRef<HTMLHeadingElement | null>(null);
+
+  useEffect(() => {
+    if (!db) {
+      setDemoRiders([]);
+      return;
+    }
+    let active = true;
+    loadLeaderboardDemoRiders(db)
+      .then((rows) => {
+        if (active) setDemoRiders(rows);
+      })
+      .catch(() => {
+        if (active) setDemoRiders([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     setContributorRoutesVisible(LEADERBOARD_PAGE_SIZE);
@@ -53,8 +76,13 @@ export function Leaderboards() {
     [state.routes, selectedContributorId, getRouteStats],
   );
 
+  const allContributorRows = useMemo(
+    () => appendDemoContributors(topRiders, db ? demoRiders : []),
+    [topRiders, demoRiders],
+  );
+
   const routesPage = paginateRows(topRoutes, routesVisible);
-  const ridersPage = paginateRows(topRiders, contributorsVisible);
+  const ridersPage = paginateRows(allContributorRows, contributorsVisible);
   const contributorPage = paginateRows(contributorRoutes, contributorRoutesVisible);
 
   return (
@@ -222,7 +250,36 @@ export function Leaderboards() {
                 </tr>
               </thead>
               <tbody>
-                {ridersPage.items.map(({ user, routesCreated, completions, notes }) => {
+                {ridersPage.items.map((row) => {
+                  if (row.kind === 'demo') {
+                    return (
+                      <tr key={row.id}>
+                        <td>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0 }}>
+                            <span
+                              className="avatar-dot"
+                              style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--ink-dim)', border: '1px solid var(--line-strong)' }}
+                              aria-hidden="true"
+                            >
+                              {row.username.slice(0, 2).toUpperCase()}
+                            </span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', minWidth: 0 }}>
+                              <span style={{ fontWeight: 700, color: 'var(--ink-muted)' }}>
+                                {row.username}
+                              </span>
+                              <span className="tag-chip" style={{ fontSize: '0.68rem', padding: '0.1rem 0.4rem' }}>
+                                Demo
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="tabular" style={{ color: 'var(--ink-dim)' }}>0</td>
+                        <td className="tabular" style={{ color: 'var(--ink-dim)' }}>0</td>
+                        <td className="tabular" style={{ color: 'var(--ink-dim)' }}>0</td>
+                      </tr>
+                    );
+                  }
+                  const { user, routesCreated, completions, notes } = row;
                   const isSelected = user.id === selectedContributorId;
                   return (
                     <tr key={user.id} className={isSelected ? 'leaderboard-row-active' : undefined}>

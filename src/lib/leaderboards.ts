@@ -20,6 +20,23 @@ export interface RankedContributor {
   notes: number;
 }
 
+export interface LeaderboardDemoRider {
+  position: number;
+  username: string;
+}
+
+export type ContributorRow =
+  | ({ kind: 'real' } & RankedContributor)
+  | {
+      kind: 'demo';
+      id: string;
+      position: number;
+      username: string;
+      routesCreated: 0;
+      completions: 0;
+      notes: 0;
+    };
+
 function compareText(a: string, b: string): number {
   return a.localeCompare(b, 'en', { sensitivity: 'base' });
 }
@@ -77,6 +94,46 @@ export function rankContributorRoutes(
         compareText(a.route.title, b.route.title) ||
         a.route.id.localeCompare(b.route.id),
     );
+}
+
+/**
+ * Appends leaderboard-only fictional demo riders after ALL ranked real users
+ * (before pagination), skipping any case-insensitive username collisions.
+ */
+export function appendDemoContributors(
+  rankedReal: RankedContributor[],
+  demoRiders: LeaderboardDemoRider[],
+): ContributorRow[] {
+  const realRows: ContributorRow[] = rankedReal.map((entry) => ({
+    kind: 'real',
+    ...entry,
+  }));
+
+  if (demoRiders.length === 0) return realRows;
+
+  const taken = new Set(
+    rankedReal.map((entry) => entry.user.username.trim().toLowerCase()),
+  );
+  const demoRows: ContributorRow[] = [];
+
+  for (const demo of [...demoRiders].sort((a, b) => a.position - b.position)) {
+    const clean = demo.username.trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (taken.has(key)) continue;
+    taken.add(key);
+    demoRows.push({
+      kind: 'demo',
+      id: `demo-${demo.position}-${key}`,
+      position: demo.position,
+      username: clean,
+      routesCreated: 0,
+      completions: 0,
+      notes: 0,
+    });
+  }
+
+  return [...realRows, ...demoRows];
 }
 
 export function paginateRows<T>(rows: T[], visibleCount: number): {

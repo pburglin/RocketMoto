@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   LEADERBOARD_PAGE_SIZE,
+  appendDemoContributors,
   paginateRows,
   rankContributorRoutes,
   rankTopContributors,
   rankTopRoutes,
 } from '../src/lib/leaderboards.ts';
+import { loadLeaderboardDemoRiders } from '../src/lib/repository.ts';
 import type { ComputedRouteStats, RiderProfile, RouteItem } from '../src/types.ts';
 
 function makeUser(id: string, displayName: string): RiderProfile {
@@ -158,4 +160,94 @@ test('rankTopContributors sorts by routes, completions, notes, displayName, and 
     ranked.map((r) => r.user.id),
     ['u-1', 'u-3', 'u-2'],
   );
+});
+
+test('appendDemoContributors appends after ALL real users before pagination and skips case-insensitive collisions', () => {
+  const realUsers = [
+    { ...makeUser('u-1', 'Real Alpha'), username: 'apexjuniper' },
+    { ...makeUser('u-2', 'Real Zero'), username: 'realzero' },
+  ];
+  const routes = [makeRoute('r1', 'One', 'u-1')];
+  const rankedReal = rankTopContributors(realUsers, routes, [], []);
+
+  const combined = appendDemoContributors(rankedReal, [
+    { position: 2, username: 'MesaThrottle' },
+    { position: 1, username: 'ApexJuniper' }, // collides with real user 'apexjuniper'
+    { position: 3, username: 'CinderSwitch' },
+    { position: 4, username: 'mesathrottle' }, // duplicate demo collision
+  ]);
+
+  assert.equal(combined.length, 4);
+  assert.equal(combined[0].kind, 'real');
+  assert.equal(combined[1].kind, 'real');
+  assert.equal(combined[2].kind, 'demo');
+  assert.equal(combined[3].kind, 'demo');
+  if (combined[2].kind === 'demo' && combined[3].kind === 'demo') {
+    assert.equal(combined[2].username, 'MesaThrottle');
+    assert.equal(combined[2].routesCreated, 0);
+    assert.equal(combined[2].completions, 0);
+    assert.equal(combined[2].notes, 0);
+    assert.equal(combined[3].username, 'CinderSwitch');
+  }
+
+  // Real rows stay untouched when demo list is empty
+  const realOnly = appendDemoContributors(rankedReal, []);
+  assert.equal(realOnly.length, 2);
+  assert.ok(realOnly.every((r) => r.kind === 'real'));
+
+  // Pagination happens after appending demo riders
+  const manyReal = Array.from({ length: 9 }, (_, i) => ({
+    kind: 'real' as const,
+    user: makeUser(`u-${i}`, `Rider ${i}`),
+    routesCreated: 1,
+    completions: 0,
+    notes: 0,
+  }));
+  const withDemos = appendDemoContributors(
+    manyReal.map(({ user, routesCreated, completions, notes }) => ({ user, routesCreated, completions, notes })),
+    [
+      { position: 1, username: 'ApexJuniper' },
+      { position: 2, username: 'MesaThrottle' },
+    ],
+  );
+  const page1 = paginateRows(withDemos, 10);
+  assert.equal(page1.items.length, 10);
+  assert.equal(page1.items[9].kind, 'demo');
+  assert.equal(page1.hasMore, true);
+  assert.equal(page1.remaining, 1);
+});
+
+test('loadLeaderboardDemoRiders returns rows and gracefully falls back to [] when unavailable', async () => {
+  const okClient = {
+    from: (table: string) => {
+      assert.equal(table, 'leaderboard_demo_riders');
+      return {
+        select: () => ({
+          order: async () => ({
+            data: [
+              { position: 1, username: 'ApexJuniper' },
+              { position: 2, username: 'MesaThrottle' },
+            ],
+            error: null,
+          }),
+        }),
+      };
+    },
+  } as Parameters<typeof loadLeaderboardDemoRiders>[0];
+
+  const rows = await loadLeaderboardDemoRiders(okClient);
+  assert.deepEqual(rows, [
+    { position: 1, username: 'ApexJuniper' },
+    { position: 2, username: 'MesaThrottle' },
+  ]);
+
+  const missingClient = {
+    from: () => ({
+      select: () => ({
+        order: async () => ({ data: null, error: { code: 'PGRST205', message: 'table not found' } }),
+      }),
+    }),
+  } as Parameters<typeof loadLeaderboardDemoRiders>[0];
+
+  assert.deepEqual(await loadLeaderboardDemoRiders(missingClient), []);
 });

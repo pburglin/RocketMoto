@@ -71,6 +71,29 @@ export async function coverPhotoFor(client: SupabaseClient, routeId: string): Pr
   };
 }
 
+export async function loadLeaderboardDemoRiders(
+  client: SupabaseClient,
+): Promise<Array<{ position: number; username: string }>> {
+  try {
+    const { data, error } = await client
+      .from('leaderboard_demo_riders')
+      .select('position,username')
+      .order('position', { ascending: true });
+    if (error || !Array.isArray(data)) return [];
+    return (data as Record<string, unknown>[])
+      .filter(
+        (row): row is { position: number; username: string } =>
+          typeof row?.position === 'number' &&
+          Number.isFinite(row.position) &&
+          typeof row?.username === 'string' &&
+          row.username.trim().length > 0,
+      )
+      .map((row) => ({ position: row.position, username: row.username.trim() }));
+  } catch {
+    return [];
+  }
+}
+
 export async function loadServerActivity(client: SupabaseClient): Promise<Record<string, RouteActivityInfo> | null> {
   const { data, error } = await client.rpc('route_activity_timestamps');
   if (error) {
