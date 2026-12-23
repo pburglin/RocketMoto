@@ -15,11 +15,9 @@ export function Profile() {
     distanceUnit,
     theme,
     useCurrentLocation,
-    autoRoadRouting,
     setDistanceUnit,
     setTheme,
     setUseCurrentLocation,
-    setAutoRoadRouting,
     updateProfile,
     removeCompletion,
     resetDemoData,
@@ -196,20 +194,12 @@ export function Profile() {
                 />
               </label>
 
-              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer' }}>
-                <span style={{ display: 'grid', gap: '0.18rem' }}>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Automatic road routing</span>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
-                    Automatically fetches road geometry when opening a route detail page. Privacy notice: sends ordered route waypoints to the public OSRM server (router.project-osrm.org).
-                  </span>
+              <div style={{ display: 'grid', gap: '0.18rem' }}>
+                <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Road routing cache</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
+                  Road geometry is calculated once when a route is created or its ordered waypoints are edited, then saved for all riders. Viewing routes loads the cached path without calling OSRM. Privacy notice: sends ordered route waypoints to the public OSRM server (router.project-osrm.org).
                 </span>
-                <input
-                  type="checkbox"
-                  checked={autoRoadRouting}
-                  onChange={(e) => void setAutoRoadRouting(e.target.checked)}
-                  style={{ width: 18, height: 18, marginTop: 2, accentColor: 'var(--accent)', flexShrink: 0 }}
-                />
-              </label>
+              </div>
 
               <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem' }}>
                 <InstallRocketMotoButton variant="profile" />

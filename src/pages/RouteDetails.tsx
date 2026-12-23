@@ -15,8 +15,6 @@ import {
   Maximize2,
   MessageSquare,
   Navigation,
-  RefreshCw,
-  Route,
   ThumbsDown,
   ThumbsUp,
   Trash2,
@@ -46,7 +44,8 @@ import {
   selectPopularNearbyRoutes,
   type NearbyRouteOverlay,
 } from '../lib/routeProximity';
-import { fetchRoadRoute, type RoadRouteResult } from '../lib/routing';
+import { loadRouteRoadCache } from '../lib/roadCache';
+import type { RoadRouteResult } from '../lib/routing';
 import type { RouteReport } from '../types';
 
 export function RouteDetails() {
@@ -57,7 +56,6 @@ export function RouteDetails() {
     activeUser,
     distanceUnit,
     theme,
-    autoRoadRouting,
     activeLocation,
     getRouteStats,
     toggleVote,
@@ -88,57 +86,14 @@ export function RouteDetails() {
   const [reportDetails, setReportDetails] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [calculatedRoad, setCalculatedRoad] = useState<RoadRouteResult | null>(null);
-  const [routingLoading, setRoutingLoading] = useState(false);
-  const [routingError, setRoutingError] = useState<string | null>(null);
   const [brokenGallery, setBrokenGallery] = useState<Record<string, true>>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const routeAbortRef = useRef<AbortController | null>(null);
-  const routeRequestSeqRef = useRef(0);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  const cancelPendingRoute = useCallback(() => {
-    routeRequestSeqRef.current += 1;
-    if (routeAbortRef.current) {
-      routeAbortRef.current.abort();
-      routeAbortRef.current = null;
-    }
-    setRoutingLoading(false);
-  }, []);
-
-  const runRoadRouting = useCallback(
-    async (waypoints: { lat: number; lng: number }[]) => {
-      cancelPendingRoute();
-      const seq = routeRequestSeqRef.current;
-      const controller = new AbortController();
-      routeAbortRef.current = controller;
-      setRoutingLoading(true);
-      setRoutingError(null);
-
-      const outcome = await fetchRoadRoute(waypoints, { signal: controller.signal });
-
-      // Ignore stale or cancelled results.
-      if (seq !== routeRequestSeqRef.current || controller.signal.aborted || (!outcome.ok && outcome.aborted)) {
-        return;
-      }
-
-      routeAbortRef.current = null;
-      if (outcome.ok) {
-        setCalculatedRoad(outcome.route);
-        setRoutingError(null);
-      } else {
-        setCalculatedRoad(null);
-        setRoutingError(outcome.error);
-      }
-      setRoutingLoading(false);
-    },
-    [cancelPendingRoute],
-  );
-
-  // Cancel in-flight requests and reset state when route changes or unmounts.
+  // Reset state when route changes.
   useEffect(() => {
     setCalculatedRoad(null);
-    setRoutingError(null);
     setBrokenGallery({});
     setLightboxIndex(null);
     setCommentText('');
@@ -150,23 +105,17 @@ export function RouteDetails() {
     setReportReason('surface');
     setReportDetails('');
     setConfirmDelete(false);
-    cancelPendingRoute();
     window.scrollTo?.({ top: 0, behavior: 'auto' });
-    return () => {
-      cancelPendingRoute();
-    };
-  }, [id, cancelPendingRoute]);
+  }, [id]);
 
   const handleSelectNearbyRoute = useCallback(
     (routeId: string) => {
       if (!routeId || routeId === id) return;
-      cancelPendingRoute();
       setCalculatedRoad(null);
-      setRoutingError(null);
       navigate(`/routes/${routeId}`);
       window.scrollTo?.({ top: 0, behavior: 'auto' });
     },
-    [cancelPendingRoute, id, navigate],
+    [id, navigate],
   );
 
   const popularNearbyRoutes = useMemo(() => {
@@ -189,18 +138,27 @@ export function RouteDetails() {
     [popularNearbyRoutes],
   );
 
-  // Automatically calculate road geometry when the rider toggle is enabled.
+  // Lazily load cached road geometry for this route by ID.
+  // Never calls OSRM when viewing routes.
   useEffect(() => {
     if (!route?.id || !waypointsKey) return;
-    if (!autoRoadRouting) {
-      cancelPendingRoute();
-      return;
-    }
-    void runRoadRouting(waypointsRef.current);
+    const controller = new AbortController();
+    let cancelled = false;
+    loadRouteRoadCache(route.id, waypointsRef.current, { signal: controller.signal })
+      .then((cached) => {
+        if (cancelled || controller.signal.aborted) return;
+        if (cached) {
+          setCalculatedRoad(cached);
+        }
+      })
+      .catch(() => {
+        // Ignore cache read failures; keep approximate waypoint corridor.
+      });
     return () => {
-      cancelPendingRoute();
+      cancelled = true;
+      controller.abort();
     };
-  }, [route?.id, waypointsKey, autoRoadRouting, runRoadRouting, cancelPendingRoute]);
+  }, [route?.id, waypointsKey]);
 
   const photos = useMemo(() => {
     if (!route) return [];
@@ -496,33 +454,12 @@ export function RouteDetails() {
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
                 <span style={{ flex: '1 1 240px' }}>
                   {calculatedRoad
-                    ? `Road route via OSRM: ${formatDistance(calculatedRoad.distanceKm, distanceUnit)} · ${formatDuration(calculatedRoad.durationMinutes)} (OpenStreetMap data).`
-                    : autoRoadRouting
-                      ? 'Automatic road routing is enabled. Waypoints are sent to the public OSRM demo server (router.project-osrm.org).'
-                      : 'Road routing sends these waypoints to the public OSRM demo server (router.project-osrm.org). You can toggle automatic routing in your profile.'}
+                    ? `Saved road route: ${formatDistance(calculatedRoad.distanceKm, distanceUnit)} · ${formatDuration(calculatedRoad.durationMinutes)} (OpenStreetMap data).`
+                    : isAuthor
+                      ? 'Showing approximate waypoint corridor. Use Edit to calculate and save road geometry.'
+                      : 'Showing approximate waypoint corridor. Road geometry is calculated when the route owner creates or edits this route.'}
                 </span>
-                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                  {routingLoading && (
-                    <button type="button" className="btn btn-ghost btn-sm" onClick={cancelPendingRoute}>
-                      Cancel
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    disabled={routingLoading}
-                    onClick={() => void runRoadRouting(route.waypoints)}
-                  >
-                    {routingError ? <RefreshCw size={14} aria-hidden="true" /> : <Route size={14} aria-hidden="true" />}
-                    {routingLoading ? 'Calculating...' : routingError ? 'Retry road route' : 'Calculate road route'}
-                  </button>
-                </div>
               </div>
-              {routingError && (
-                <p role="alert" style={{ margin: 0, fontSize: '0.82rem', color: 'var(--accent)' }}>
-                  {routingError}
-                </p>
-              )}
             </div>
 
             <div className="panel" style={{ display: 'grid', gap: '1rem' }}>

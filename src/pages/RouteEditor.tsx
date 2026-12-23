@@ -13,6 +13,8 @@ import {
   polylineDistanceKm,
 } from '../lib/geo';
 import { ART_OPTIONS, pickRouteIllustration } from '../lib/artwork';
+import { buildRoadCachePayload } from '../lib/polyline';
+import { loadRouteRoadCache } from '../lib/roadCache';
 import {
   fetchRoadRoute,
   hasDistinctWaypoints,
@@ -61,15 +63,30 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const [tags, setTags] = useState<Set<RouteTag>>(new Set(existing?.tags ?? ['scenic', 'curves']));
   const [waypoints, setWaypoints] = useState<LatLng[]>(existing?.waypoints ?? []);
   const [calculatedRoad, setCalculatedRoad] = useState<RoadRouteResult | null>(null);
+  const [calculatedForKey, setCalculatedForKey] = useState<string>('');
+  const [manualCalculatedKey, setManualCalculatedKey] = useState<string>('');
+  const [cacheLoading, setCacheLoading] = useState(false);
   const [routingLoading, setRoutingLoading] = useState(false);
   const [routingError, setRoutingError] = useState<string | null>(null);
+  const [needsApproxConfirm, setNeedsApproxConfirm] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [startQuery, setStartQuery] = useState('');
   const [endQuery, setEndQuery] = useState('');
   const [geoMsg, setGeoMsg] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   const routingAbortRef = useRef<AbortController | null>(null);
+  const cacheAbortRef = useRef<AbortController | null>(null);
   const routingSeqRef = useRef(0);
+  const waypointsKeyRef = useRef('');
+
+  const cancelCacheLoad = useCallback(() => {
+    if (cacheAbortRef.current) {
+      cacheAbortRef.current.abort();
+      cacheAbortRef.current = null;
+    }
+    setCacheLoading(false);
+  }, []);
 
   const cancelRouting = useCallback(() => {
     routingSeqRef.current += 1;
@@ -85,6 +102,12 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       cancelRouting();
     };
   }, [cancelRouting]);
+
+  const waypointsKey = useMemo(
+    () => waypoints.map((p) => `${p.lat},${p.lng}`).join(';'),
+    [waypoints],
+  );
+  waypointsKeyRef.current = waypointsKey;
 
   useEffect(() => {
     if (mode === 'edit' && existing) {
@@ -103,10 +126,42 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       setTags(new Set(existing.tags));
       setWaypoints(existing.waypoints);
       setCalculatedRoad(null);
+      setCalculatedForKey('');
+      setManualCalculatedKey('');
       setRoutingError(null);
+      setNeedsApproxConfirm(false);
       cancelRouting();
+      cancelCacheLoad();
+      setCacheLoading(true);
+
+      const controller = new AbortController();
+      cacheAbortRef.current = controller;
+      let cancelled = false;
+      const existingKey = existing.waypoints.map((p) => `${p.lat},${p.lng}`).join(';');
+      waypointsKeyRef.current = existingKey;
+      loadRouteRoadCache(existing.id, existing.waypoints, { signal: controller.signal })
+        .then((cached) => {
+          if (cancelled || controller.signal.aborted || waypointsKeyRef.current !== existingKey) return;
+          if (cached) {
+            setCalculatedRoad(cached);
+            setCalculatedForKey(existingKey);
+          }
+          cacheAbortRef.current = null;
+          setCacheLoading(false);
+        })
+        .catch(() => {
+          if (!cancelled && !controller.signal.aborted) {
+            cacheAbortRef.current = null;
+            setCacheLoading(false);
+          }
+        });
+      return () => {
+        cancelled = true;
+        controller.abort();
+        cacheAbortRef.current = null;
+      };
     }
-  }, [mode, existing?.id, cancelRouting]);
+  }, [mode, existing?.id, cancelRouting, cancelCacheLoad]);
 
   // Auto-select the best illustration while creating unless the rider explicitly chose one.
   const recommendedArtwork = useMemo(
@@ -131,10 +186,19 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
 
   const updateWaypoints = (updater: (prev: LatLng[]) => LatLng[]) => {
     cancelRouting();
+    cancelCacheLoad();
     setWaypoints(updater);
     setCalculatedRoad(null);
+    setCalculatedForKey('');
+    setManualCalculatedKey('');
     setRoutingError(null);
+    setNeedsApproxConfirm(false);
   };
+
+  const activeCalculatedRoad =
+    calculatedRoad && calculatedForKey === waypointsKey ? calculatedRoad : null;
+  const hasMatchingCalculation = Boolean(activeCalculatedRoad);
+  const hasManualCalculation = Boolean(activeCalculatedRoad && manualCalculatedKey === waypointsKey);
 
   const waypointsUnchanged =
     mode === 'edit' && Boolean(existing) && waypointsEqual(waypoints, existing!.waypoints);
@@ -224,15 +288,19 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     routingAbortRef.current = null;
     if (outcome.ok) {
       setCalculatedRoad(outcome.route);
+      setCalculatedForKey(waypointsKey);
+      setManualCalculatedKey(waypointsKey);
+      setNeedsApproxConfirm(false);
     } else {
       setCalculatedRoad(null);
+      setCalculatedForKey('');
+      setManualCalculatedKey('');
       setRoutingError(outcome.error);
     }
     setRoutingLoading(false);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const persistRoute = async (opts: { allowApproximate?: boolean } = {}) => {
     setFormError(null);
 
     if (!title.trim()) {
@@ -244,13 +312,58 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       return;
     }
 
+    const needRoadCalc = mode === 'create' || !waypointsUnchanged;
+    let roadForSave: RoadRouteResult | null = hasMatchingCalculation ? calculatedRoad : null;
+    let roadCachePayload: RouteItem['roadCache'] = undefined;
+
+    if (hasManualCalculation && calculatedRoad) {
+      // Save manually calculated geometry even on an unchanged legacy route with no prior cache.
+      roadCachePayload = buildRoadCachePayload(waypoints, calculatedRoad);
+    } else if (needRoadCalc) {
+      if (roadForSave) {
+        roadCachePayload = buildRoadCachePayload(waypoints, roadForSave);
+      } else if (opts.allowApproximate) {
+        roadCachePayload = null;
+      } else {
+        setSaving(true);
+        setRoutingError(null);
+        setRoutingLoading(true);
+        const controller = new AbortController();
+        routingAbortRef.current = controller;
+        const seq = ++routingSeqRef.current;
+        const outcome = await fetchRoadRoute(waypoints, { signal: controller.signal });
+        if (seq !== routingSeqRef.current || controller.signal.aborted) {
+          setSaving(false);
+          return;
+        }
+        routingAbortRef.current = null;
+        setRoutingLoading(false);
+        if (outcome.ok) {
+          roadForSave = outcome.route;
+          setCalculatedRoad(outcome.route);
+          setCalculatedForKey(waypointsKey);
+          setManualCalculatedKey(waypointsKey);
+          setNeedsApproxConfirm(false);
+          roadCachePayload = buildRoadCachePayload(waypoints, outcome.route);
+        } else {
+          setCalculatedRoad(null);
+          setCalculatedForKey('');
+          setManualCalculatedKey('');
+          setSaving(false);
+          setRoutingError(outcome.error);
+          setNeedsApproxConfirm(true);
+          return;
+        }
+      }
+    }
+
     const metrics = resolveSaveMetrics({
       mode,
       waypoints,
       originalWaypoints: existing?.waypoints,
       originalDistanceKm: existing?.distanceKm,
       originalDurationMinutes: existing?.durationMinutes,
-      calculatedRoad,
+      calculatedRoad: needRoadCalc || hasManualCalculation ? roadForSave : null,
       previewDistanceKm,
       previewDurationMinutes: previewDurationMin,
     });
@@ -276,15 +389,26 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       hasCustomArtwork,
       heroObjectPosition: '75% 60%',
       tags: Array.from(tags),
+      ...(roadCachePayload !== undefined ? { roadCache: roadCachePayload } : {}),
     };
 
-    if (mode === 'create') {
-      const created = await createRoute(payload);
-      if (created) navigate(`/routes/${created.id}`);
-    } else if (existing) {
-      const ok = await updateRoute(existing.id, payload);
-      if (ok) navigate(`/routes/${existing.id}`);
+    setSaving(true);
+    try {
+      if (mode === 'create') {
+        const created = await createRoute(payload);
+        if (created) navigate(`/routes/${created.id}`);
+      } else if (existing) {
+        const ok = await updateRoute(existing.id, payload);
+        if (ok) navigate(`/routes/${existing.id}`);
+      }
+    } finally {
+      setSaving(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await persistRoute({ allowApproximate: false });
   };
 
   const handleDelete = async () => {
@@ -349,12 +473,12 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
               <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--course)' }}>{geoMsg}</p>
             )}
             <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--ink-dim)' }}>
-              Address lookup runs only on click via OpenStreetMap Nominatim (no autocomplete). Road routing sends these waypoints to the public OSRM demo server (router.project-osrm.org).
+              Address lookup runs only on click via OpenStreetMap Nominatim (no autocomplete). Road geometry is calculated once on create or waypoint edit (sending ordered waypoints to router.project-osrm.org) and cached for all riders so viewing routes never calls OSRM.
             </p>
 
             <RouteMap
               waypoints={waypoints}
-              roadGeometry={calculatedRoad?.geometry ?? null}
+              roadGeometry={activeCalculatedRoad?.geometry ?? null}
               interactive
               theme={theme}
               height={390}
@@ -364,15 +488,15 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
               <div className="tabular" style={{ fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
-                {calculatedRoad ? (
+                {activeCalculatedRoad ? (
                   <>
                     Road route (OSRM):{' '}
                     <strong style={{ color: 'var(--course)' }}>
-                      {formatDistance(calculatedRoad.distanceKm, distanceUnit)}
+                      {formatDistance(activeCalculatedRoad.distanceKm, distanceUnit)}
                     </strong>{' '}
                     · Est.{' '}
                     <strong style={{ color: 'var(--course)' }}>
-                      {formatDuration(calculatedRoad.durationMinutes)}
+                      {formatDuration(activeCalculatedRoad.durationMinutes)}
                     </strong>
                   </>
                 ) : waypointsUnchanged && existing ? (
@@ -405,10 +529,16 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                   type="button"
                   className="btn btn-secondary btn-sm"
                   onClick={handleCalculateRoad}
-                  disabled={routingLoading || !hasDistinctWaypoints(waypoints)}
+                  disabled={routingLoading || cacheLoading || hasMatchingCalculation || !hasDistinctWaypoints(waypoints)}
                 >
                   {routingError ? <RefreshCw size={14} aria-hidden="true" /> : <Route size={14} aria-hidden="true" />}
-                  {routingLoading ? 'Calculating...' : routingError ? 'Retry road route' : 'Calculate road route'}
+                  {routingLoading
+                    ? 'Calculating...'
+                    : cacheLoading
+                      ? 'Loading cache...'
+                      : routingError
+                        ? 'Retry road route'
+                        : 'Calculate road route'}
                 </button>
                 <button
                   type="button"
@@ -618,12 +748,39 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             </div>
           )}
 
+          {needsApproxConfirm && routingError && (
+            <div className="notice notice-warn" role="alert" style={{ display: 'grid', gap: '0.6rem' }}>
+              <span>
+                Could not calculate road geometry from OSRM ({routingError}). You can retry, or save this route as an approximate waypoint corridor without caching fallback geometry.
+              </span>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => void persistRoute({ allowApproximate: false })}
+                  disabled={saving || routingLoading}
+                >
+                  <RefreshCw size={14} aria-hidden="true" />
+                  Retry road route
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-danger btn-sm"
+                  onClick={() => void persistRoute({ allowApproximate: true })}
+                  disabled={saving || routingLoading}
+                >
+                  Save as approximate
+                </button>
+              </div>
+            </div>
+          )}
+
           <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
             <Link to={existing ? `/routes/${existing.id}` : '/search'} className="btn btn-ghost">
               Cancel
             </Link>
-            <button type="submit" className="btn btn-primary">
-              {mode === 'create' ? 'Save route' : 'Save changes'}
+            <button type="submit" className="btn btn-primary" disabled={saving || routingLoading}>
+              {saving ? 'Saving...' : mode === 'create' ? 'Save route' : 'Save changes'}
             </button>
           </div>
         </div>

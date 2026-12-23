@@ -218,7 +218,7 @@ test('RouteDetails places Popular nearby routes after Rider notes, before Photos
   assert.ok(source.includes('key={route.id}'));
   assert.ok(source.includes('onSelectNearbyRoute={handleSelectNearbyRoute}'));
   assert.ok(source.includes('window.scrollTo?.({ top: 0'));
-  assert.ok(source.includes('cancelPendingRoute()'));
+  assert.ok(source.includes('controller.abort()'));
   assert.ok(source.includes("setCommentText('')"));
   assert.ok(source.includes("setPhotoUrl('')"));
   assert.ok(source.includes("setPhotoCaption('')"));

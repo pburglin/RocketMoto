@@ -121,6 +121,12 @@ export interface RouteItem {
   baseUpvotes: number;
   baseDownvotes: number;
   featured?: boolean;
+  roadCache?: {
+    waypoints: LatLng[];
+    polyline: string;
+    distanceKm: number;
+    durationMinutes: number;
+  } | null;
 }
 
 export interface AppState {
