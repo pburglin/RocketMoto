@@ -36,6 +36,7 @@ import {
   formatDifficultyLabel,
   formatRouteMeta,
   formatSurfaceLabel,
+  normalizeDisplayText,
   normalizePhotoSource,
 } from '../lib/artwork';
 import { fetchRoadRoute, type RoadRouteResult } from '../lib/routing';
@@ -192,7 +193,7 @@ export function RouteDetails() {
 
   const surfaceLabel = formatSurfaceLabel(route.surface);
   const difficultyLabel = formatDifficultyLabel(route.difficulty);
-  const metaLine = formatRouteMeta([route.region, surfaceLabel, difficultyLabel]);
+  const metaLine = formatRouteMeta([normalizeDisplayText(route.region), surfaceLabel, difficultyLabel]);
 
   const googleRouteUrl = buildGoogleDirectionsUrl(route.waypoints);
   const googleToStartUrl = activeLocation
@@ -297,11 +298,11 @@ export function RouteDetails() {
             {metaLine && <span>{metaLine}</span>}
           </div>
           <h1 className="hero-title" style={{ fontSize: 'clamp(1.95rem, 5.2vw, 4.25rem)' }}>
-            {route.title}
+            {normalizeDisplayText(route.title)}
           </h1>
           {route.subtitle && (
-            <p className="hero-subtitle" style={{ marginBottom: 0, marginTop: '0.6rem' }}>
-              {route.subtitle}
+            <p className="hero-subtitle detail-wrap" style={{ marginBottom: 0, marginTop: '0.6rem' }}>
+              {normalizeDisplayText(route.subtitle)}
             </p>
           )}
           {photos.length > 0 && (
@@ -333,18 +334,18 @@ export function RouteDetails() {
               )}
 
               {route.description && (
-                <p style={{ margin: 0, color: 'var(--ink)', lineHeight: 1.6, maxWidth: '72ch' }}>
-                  {route.description}
+                <p className="detail-wrap" style={{ margin: 0, color: 'var(--ink)', lineHeight: 1.6, maxWidth: '72ch' }}>
+                  {normalizeDisplayText(route.description)}
                 </p>
               )}
 
               <div className="notice notice-warn" style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
                 <AlertTriangle size={17} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
-                <div>
+                <div className="detail-wrap">
                   <strong style={{ color: 'var(--ink)', display: 'block', marginBottom: '0.2rem' }}>
                     Road guidance notice
                   </strong>
-                  <span>{route.roadNotes}</span>
+                  <span>{normalizeDisplayText(route.roadNotes)}</span>
                 </div>
               </div>
 
@@ -496,13 +497,13 @@ export function RouteDetails() {
                         >
                           {author?.avatarInitials ?? '?'}
                         </span>
-                        <div style={{ display: 'grid', gap: '0.2rem', minWidth: 0 }}>
+                        <div className="detail-wrap" style={{ display: 'grid', gap: '0.2rem' }}>
                           <div style={{ fontSize: '0.84rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                             <strong>{author?.displayName ?? 'Rider'}</strong>
                             <span style={{ color: 'var(--ink-dim)' }}>{formatDateShort(comment.createdAt)}</span>
                           </div>
-                          <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: '0.92rem' }}>
-                            {comment.content}
+                          <p className="detail-wrap" style={{ margin: 0, color: 'var(--ink-muted)', fontSize: '0.92rem' }}>
+                            {normalizeDisplayText(comment.content)}
                           </p>
                         </div>
                       </div>
@@ -680,8 +681,8 @@ export function RouteDetails() {
                           )}
                         </button>
                         {photo.caption && (
-                          <figcaption style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                            {photo.caption}
+                          <figcaption className="detail-wrap" style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                            {normalizeDisplayText(photo.caption)}
                           </figcaption>
                         )}
                       </figure>

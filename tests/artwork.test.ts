@@ -7,6 +7,7 @@ import {
   formatSurfaceLabel,
   isSafeImageUrl,
   normalizeDifficulty,
+  normalizeDisplayText,
   normalizePhotoSource,
   pickRouteIllustration,
 } from '../src/lib/artwork.ts';
@@ -153,4 +154,25 @@ test('loadCoverPhotoBounded caps concurrency, caches results, retries transient 
   // Invalidate clears cache for updated route
   invalidateCoverPhoto('r1');
   assert.equal(getCachedCoverPhoto('r1'), undefined);
+});
+
+test('normalizeDisplayText converts U+00A0 nonbreaking spaces to ordinary spaces without mutating input', () => {
+  const nbsp = '\u00A0';
+  const rawTitle = `Death${nbsp}Valley${nbsp}National${nbsp}Park`;
+  const summaryWords = [
+    'Long', 'desert', 'highway', 'winding', 'past', 'colorful', 'canyons',
+    'salt', 'flats', 'sand', 'dunes', 'and', 'dramatic', 'views', 'across',
+    'Death', 'Valley', 'National', 'Park',
+  ];
+  assert.equal(summaryWords.length - 1, 18);
+  const rawSummary = summaryWords.join(nbsp);
+  const rawDescription = `Start${nbsp}before${nbsp}dawn${nbsp}and${nbsp}carry${nbsp}extra${nbsp}water.`;
+
+  assert.equal(normalizeDisplayText(rawTitle), 'Death Valley National Park');
+  assert.equal(normalizeDisplayText(rawSummary), summaryWords.join(' '));
+  assert.equal(normalizeDisplayText(rawSummary).includes(nbsp), false);
+  assert.equal(normalizeDisplayText(rawDescription), 'Start before dawn and carry extra water.');
+  assert.equal(rawSummary.includes(nbsp), true);
+  assert.equal(normalizeDisplayText(null), '');
+  assert.equal(normalizeDisplayText(undefined), '');
 });

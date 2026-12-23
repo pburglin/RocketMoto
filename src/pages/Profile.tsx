@@ -199,7 +199,7 @@ export function Profile() {
                 <span style={{ display: 'grid', gap: '0.18rem' }}>
                   <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Automatic road routing</span>
                   <span style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
-                    Automatically fetches road geometry when opening a route detail page. Privacy notice: sends ordered route waypoints to the public OSRM demo server (router.project-osrm.org).
+                    Automatically fetches road geometry when opening a route detail page. Privacy notice: sends ordered route waypoints to the public OSRM server (router.project-osrm.org).
                   </span>
                 </span>
                 <input

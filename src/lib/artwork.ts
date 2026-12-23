@@ -212,3 +212,12 @@ export function formatRouteMeta(parts: Array<string | null | undefined>): string
 export function formatSurfaceDifficulty(surface?: string | null, difficulty?: string | null): string {
   return formatRouteMeta([formatSurfaceLabel(surface), formatDifficultyLabel(difficulty)]);
 }
+
+/**
+ * Normalizes U+00A0 nonbreaking spaces to ordinary spaces at render time so
+ * copy wraps cleanly on word boundaries without mutating stored data.
+ */
+export function normalizeDisplayText(value?: string | null): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\u00A0/g, ' ');
+}

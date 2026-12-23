@@ -3,7 +3,7 @@ import { Bookmark, Check, ThumbsUp, Navigation } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteImage } from './RouteImage';
 import { formatDistance, formatDuration, formatElevation } from '../lib/geo';
-import { formatSurfaceDifficulty } from '../lib/artwork';
+import { formatSurfaceDifficulty, normalizeDisplayText } from '../lib/artwork';
 import { formatActivityLabel } from '../lib/nearby';
 import type { RouteActivityInfo, RouteItem } from '../types';
 
@@ -19,17 +19,20 @@ export function RouteCard({ route, showEdit = false, activity }: RouteCardProps)
   const isAuthor = activeUser?.id === route.createdBy;
   const metaBadge = formatSurfaceDifficulty(route.surface, route.difficulty);
   const activityLabel = formatActivityLabel(activity);
+  const displayTitle = normalizeDisplayText(route.title);
+  const displaySubtitle = normalizeDisplayText(route.subtitle);
+  const displayRegion = normalizeDisplayText(route.region);
 
   return (
     <article className="route-card">
       <Link
         to={`/routes/${route.id}`}
         className="route-card-media"
-        aria-label={`Open route ${route.stageNumber}: ${route.title}`}
+        aria-label={`Open route ${route.stageNumber}: ${displayTitle}`}
       >
         <RouteImage
           route={route}
-          alt={route.region ? `${route.title} — ${route.region}` : route.title}
+          alt={displayRegion ? `${displayTitle} — ${displayRegion}` : displayTitle}
           style={{ objectPosition: route.heroObjectPosition }}
         />
         <span className="route-card-stage tabular">RTE {route.stageNumber}</span>
@@ -39,11 +42,11 @@ export function RouteCard({ route, showEdit = false, activity }: RouteCardProps)
       <div className="route-card-body">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', minWidth: 0 }}>
           <Link to={`/routes/${route.id}`} style={{ minWidth: 0 }}>
-            <h3 className="route-card-title">{route.title}</h3>
+            <h3 className="route-card-title">{displayTitle}</h3>
           </Link>
         </div>
 
-        {route.subtitle && <p className="route-card-desc">{route.subtitle}</p>}
+        {displaySubtitle && <p className="route-card-desc">{displaySubtitle}</p>}
 
         {route.tags.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>

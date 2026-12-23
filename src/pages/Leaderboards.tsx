@@ -1,23 +1,61 @@
-import { Link } from 'react-router-dom';
-import { Award, ThumbsUp } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Award, ThumbsUp, X } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { formatDistance } from '../lib/geo';
+import { normalizeDisplayText } from '../lib/artwork';
+import {
+  LEADERBOARD_PAGE_SIZE,
+  paginateRows,
+  rankContributorRoutes,
+  rankTopContributors,
+  rankTopRoutes,
+} from '../lib/leaderboards';
 
 export function Leaderboards() {
   const { state, distanceUnit, getRouteStats } = useApp();
+  const [searchParams] = useSearchParams();
+  const selectedContributorId = searchParams.get('contributor')?.trim() || '';
 
-  const topRoutes = state.routes
-    .map((route) => ({ route, stats: getRouteStats(route) }))
-    .sort((a, b) => b.stats.score - a.stats.score);
+  const [routesVisible, setRoutesVisible] = useState(LEADERBOARD_PAGE_SIZE);
+  const [contributorsVisible, setContributorsVisible] = useState(LEADERBOARD_PAGE_SIZE);
+  const [contributorRoutesVisible, setContributorRoutesVisible] = useState(LEADERBOARD_PAGE_SIZE);
+  const contributorPanelRef = useRef<HTMLElement | null>(null);
+  const contributorHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
-  const topRiders = state.users
-    .map((user) => {
-      const routesCreated = state.routes.filter((r) => r.createdBy === user.id).length;
-      const completions = state.completions.filter((c) => c.userId === user.id).length;
-      const notes = state.comments.filter((c) => c.userId === user.id).length;
-      return { user, routesCreated, completions, notes };
-    })
-    .sort((a, b) => b.routesCreated - a.routesCreated || b.completions - a.completions);
+  useEffect(() => {
+    setContributorRoutesVisible(LEADERBOARD_PAGE_SIZE);
+    if (!selectedContributorId) return;
+    const rafId = window.requestAnimationFrame(() => {
+      contributorHeadingRef.current?.focus({ preventScroll: true });
+      contributorPanelRef.current?.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [selectedContributorId]);
+
+  const topRoutes = useMemo(
+    () => rankTopRoutes(state.routes, getRouteStats),
+    [state.routes, getRouteStats],
+  );
+
+  const topRiders = useMemo(
+    () => rankTopContributors(state.users, state.routes, state.completions, state.comments),
+    [state.users, state.routes, state.completions, state.comments],
+  );
+
+  const selectedContributor = useMemo(
+    () => (selectedContributorId ? state.users.find((u) => u.id === selectedContributorId) ?? null : null),
+    [state.users, selectedContributorId],
+  );
+
+  const contributorRoutes = useMemo(
+    () => (selectedContributorId ? rankContributorRoutes(state.routes, selectedContributorId, getRouteStats) : []),
+    [state.routes, selectedContributorId, getRouteStats],
+  );
+
+  const routesPage = paginateRows(topRoutes, routesVisible);
+  const ridersPage = paginateRows(topRiders, contributorsVisible);
+  const contributorPage = paginateRows(contributorRoutes, contributorRoutesVisible);
 
   return (
     <div className="container section">
@@ -30,79 +68,205 @@ export function Leaderboards() {
         </div>
       </div>
 
+      {selectedContributorId && (
+        <section
+          ref={contributorPanelRef}
+          className="panel leaderboard-contributor-panel"
+          style={{ marginBottom: '1.5rem' }}
+          aria-label="Selected contributor routes"
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '1rem' }}>
+            <h2
+              ref={contributorHeadingRef}
+              tabIndex={-1}
+              className="panel-title"
+              style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+            >
+              <Award size={18} color="var(--course)" aria-hidden="true" />
+              {selectedContributor
+                ? `Routes by ${selectedContributor.displayName}`
+                : 'Contributor routes'}
+            </h2>
+            <Link to="/leaderboards" className="btn btn-ghost btn-sm">
+              <X size={14} aria-hidden="true" />
+              Clear
+            </Link>
+          </div>
+
+          {!selectedContributor ? (
+            <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
+              No rider was found for that ID.
+            </p>
+          ) : contributorRoutes.length === 0 ? (
+            <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
+              {selectedContributor.displayName} has not created any routes yet.
+            </p>
+          ) : (
+            <>
+              <div className="table-scroll">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Route</th>
+                      <th scope="col">Length</th>
+                      <th scope="col">Votes</th>
+                      <th scope="col">Ridden</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {contributorPage.items.map(({ route, stats }, i) => (
+                      <tr key={route.id}>
+                        <td className="tabular font-display" style={{ fontWeight: 800, color: i === 0 ? 'var(--course)' : 'var(--ink-dim)' }}>
+                          {String(i + 1).padStart(2, '0')}
+                        </td>
+                        <td>
+                          <Link to={`/routes/${route.id}`} className="leaderboard-link">
+                            {normalizeDisplayText(route.title)}
+                          </Link>
+                          {route.region && (
+                            <div style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>{normalizeDisplayText(route.region)}</div>
+                          )}
+                        </td>
+                        <td className="tabular">{formatDistance(route.distanceKm, distanceUnit)}</td>
+                        <td className="tabular" style={{ fontWeight: 700, color: 'var(--course)' }}>{stats.score}</td>
+                        <td className="tabular">{stats.completionCount}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {contributorPage.hasMore && (
+                <div className="leaderboard-more-wrap">
+                  <button
+                    type="button"
+                    className="leaderboard-more-btn"
+                    onClick={() => setContributorRoutesVisible((prev) => prev + LEADERBOARD_PAGE_SIZE)}
+                    aria-label={`Show more routes by ${selectedContributor.displayName}`}
+                  >
+                    More
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      )}
+
       <div className="detail-grid" style={{ alignItems: 'start' }}>
-        <div className="panel" style={{ overflowX: 'auto' }}>
+        <section className="panel" aria-label="Top routes by score">
           <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <ThumbsUp size={18} color="var(--course)" aria-hidden="true" />
             Top routes by score
           </h2>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Route</th>
-                <th>Length</th>
-                <th>Score</th>
-                <th>Ridden</th>
-              </tr>
-            </thead>
-            <tbody>
-              {topRoutes.map(({ route, stats }, i) => (
-                <tr key={route.id}>
-                  <td className="tabular font-display" style={{ fontWeight: 800, color: i === 0 ? 'var(--course)' : 'var(--ink-dim)' }}>
-                    {String(i + 1).padStart(2, '0')}
-                  </td>
-                  <td>
-                    <Link to={`/routes/${route.id}`} style={{ fontWeight: 700, color: 'var(--ink)' }}>
-                      {route.title}
-                    </Link>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>{route.region}</div>
-                  </td>
-                  <td className="tabular">{formatDistance(route.distanceKm, distanceUnit)}</td>
-                  <td className="tabular" style={{ fontWeight: 700, color: 'var(--course)' }}>{stats.score}</td>
-                  <td className="tabular">{stats.completionCount}</td>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Route</th>
+                  <th scope="col">Length</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Ridden</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {routesPage.items.map(({ route, stats }, i) => (
+                  <tr key={route.id}>
+                    <td className="tabular font-display" style={{ fontWeight: 800, color: i === 0 ? 'var(--course)' : 'var(--ink-dim)' }}>
+                      {String(i + 1).padStart(2, '0')}
+                    </td>
+                    <td>
+                      <Link to={`/routes/${route.id}`} className="leaderboard-link">
+                        {normalizeDisplayText(route.title)}
+                      </Link>
+                      {route.region && (
+                        <div style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>{normalizeDisplayText(route.region)}</div>
+                      )}
+                    </td>
+                    <td className="tabular">{formatDistance(route.distanceKm, distanceUnit)}</td>
+                    <td className="tabular" style={{ fontWeight: 700, color: 'var(--course)' }}>{stats.score}</td>
+                    <td className="tabular">{stats.completionCount}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {routesPage.hasMore && (
+            <div className="leaderboard-more-wrap">
+              <button
+                type="button"
+                className="leaderboard-more-btn"
+                onClick={() => setRoutesVisible((prev) => prev + LEADERBOARD_PAGE_SIZE)}
+                aria-label="Show more top routes"
+              >
+                More
+              </button>
+            </div>
+          )}
+        </section>
 
-        <div className="panel" style={{ overflowX: 'auto' }}>
+        <section className="panel" aria-label="Top contributors">
           <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Award size={18} color="var(--course)" aria-hidden="true" />
             Top contributors
           </h2>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Rider</th>
-                <th>Routes</th>
-                <th>Ridden</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {topRiders.map(({ user, routesCreated, completions, notes }) => (
-                <tr key={user.id}>
-                  <td>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                      <span className="avatar-dot" style={{ backgroundColor: user.accentColor }} aria-hidden="true">
-                        {user.avatarInitials}
-                      </span>
-                      <div>
-                        <div style={{ fontWeight: 700 }}>{user.displayName}</div>
-                        <div style={{ fontSize: '0.76rem', color: 'var(--ink-dim)' }}>{user.homeBase}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="tabular" style={{ fontWeight: 700 }}>{routesCreated}</td>
-                  <td className="tabular">{completions}</td>
-                  <td className="tabular">{notes}</td>
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Rider</th>
+                  <th scope="col">Routes</th>
+                  <th scope="col">Ridden</th>
+                  <th scope="col">Notes</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {ridersPage.items.map(({ user, routesCreated, completions, notes }) => {
+                  const isSelected = user.id === selectedContributorId;
+                  return (
+                    <tr key={user.id} className={isSelected ? 'leaderboard-row-active' : undefined}>
+                      <td>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0 }}>
+                          <span className="avatar-dot" style={{ backgroundColor: user.accentColor }} aria-hidden="true">
+                            {user.avatarInitials}
+                          </span>
+                          <div style={{ minWidth: 0 }}>
+                            <Link
+                              to={`/leaderboards?contributor=${encodeURIComponent(user.id)}`}
+                              className="leaderboard-link"
+                              aria-current={isSelected ? 'true' : undefined}
+                            >
+                              {user.displayName}
+                            </Link>
+                            {user.homeBase && (
+                              <div style={{ fontSize: '0.76rem', color: 'var(--ink-dim)' }}>{user.homeBase}</div>
+                            )}
+                          </div>
+                        </div>
+                      </td>
+                      <td className="tabular" style={{ fontWeight: 700 }}>{routesCreated}</td>
+                      <td className="tabular">{completions}</td>
+                      <td className="tabular">{notes}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          {ridersPage.hasMore && (
+            <div className="leaderboard-more-wrap">
+              <button
+                type="button"
+                className="leaderboard-more-btn"
+                onClick={() => setContributorsVisible((prev) => prev + LEADERBOARD_PAGE_SIZE)}
+                aria-label="Show more top contributors"
+              >
+                More
+              </button>
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );
