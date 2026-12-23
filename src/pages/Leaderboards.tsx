@@ -84,6 +84,7 @@ export function Leaderboards() {
   const routesPage = paginateRows(topRoutes, routesVisible);
   const ridersPage = paginateRows(allContributorRows, contributorsVisible);
   const contributorPage = paginateRows(contributorRoutes, contributorRoutesVisible);
+  const hasVisibleSampleNames = ridersPage.items.some((row) => row.kind === 'demo');
 
   return (
     <div className="container section">
@@ -263,14 +264,9 @@ export function Leaderboards() {
                             >
                               {row.username.slice(0, 2).toUpperCase()}
                             </span>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', minWidth: 0 }}>
-                              <span style={{ fontWeight: 700, color: 'var(--ink-muted)' }}>
-                                {row.username}
-                              </span>
-                              <span className="tag-chip" style={{ fontSize: '0.68rem', padding: '0.1rem 0.4rem' }}>
-                                Demo
-                              </span>
-                            </div>
+                            <span style={{ fontWeight: 700, color: 'var(--ink-muted)' }}>
+                              {row.username}
+                            </span>
                           </div>
                         </td>
                         <td className="tabular" style={{ color: 'var(--ink-dim)' }}>0</td>
@@ -311,6 +307,11 @@ export function Leaderboards() {
               </tbody>
             </table>
           </div>
+          {hasVisibleSampleNames && (
+            <p style={{ margin: '0.75rem 0 0', fontSize: '0.75rem', color: 'var(--ink-dim)' }}>
+              Example names fill out the contributors list.
+            </p>
+          )}
           {ridersPage.hasMore && (
             <div className="leaderboard-more-wrap">
               <button
