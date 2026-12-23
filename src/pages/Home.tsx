@@ -1,37 +1,57 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Bookmark, Check, LocateFixed, MapPin, Search, Navigation } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteCard } from '../components/RouteCard';
+import { RouteImage } from '../components/RouteImage';
 import { formatDistance, formatDuration, formatElevation, lookupAddressOnline } from '../lib/geo';
+import {
+  formatDifficultyLabel,
+  formatRouteMeta,
+  formatSurfaceLabel,
+} from '../lib/artwork';
+import { HOME_RADIUS_KM, HOME_RADIUS_MILES, selectHomeRoutes } from '../lib/nearby';
 
 export function Home() {
   const {
     state,
     distanceUnit,
     activeLocation,
+    activityMap,
+    useCurrentLocation,
     getRouteStats,
     toggleBookmark,
     setManualLocation,
     requestGpsLocation,
+    tryAutoGpsOnHome,
   } = useApp();
   const navigate = useNavigate();
 
-  const [selectedId, setSelectedId] = useState<string>(
-    state.routes.find((r) => r.featured)?.id ?? state.routes[0]?.id ?? '',
-  );
+  const [selectedId, setSelectedId] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
   const [locationInput, setLocationInput] = useState('');
   const [locationFeedback, setLocationFeedback] = useState<string | null>(null);
   const [gpsLoading, setGpsLoading] = useState(false);
 
-  const selectedStage =
-    state.routes.find((r) => r.id === selectedId) ?? state.routes[0];
-  const stageStats = selectedStage ? getRouteStats(selectedStage) : null;
+  // Request browser GPS once when landing on Home if the rider toggle is enabled.
+  useEffect(() => {
+    tryAutoGpsOnHome();
+  }, [tryAutoGpsOnHome]);
 
-  const sortedPopular = [...state.routes]
-    .sort((a, b) => getRouteStats(b).score - getRouteStats(a).score)
-    .slice(0, 6);
+  const homeSelection = useMemo(
+    () => selectHomeRoutes(state.routes, activeLocation?.coords ?? null, activityMap),
+    [state.routes, activeLocation, activityMap],
+  );
+
+  const nearbyRoutes = homeSelection.nearest;
+  const boardRoutes = homeSelection.board;
+
+  const selectedRoute =
+    nearbyRoutes.find((r) => r.id === selectedId) ?? nearbyRoutes[0] ?? null;
+  const selectedIndex = selectedRoute
+    ? nearbyRoutes.findIndex((r) => r.id === selectedRoute.id)
+    : -1;
+  const routeStats = selectedRoute ? getRouteStats(selectedRoute) : null;
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,9 +61,11 @@ export function Home() {
 
   const handleLocationSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const match = await lookupAddressOnline(locationInput);
+    const trimmed = locationInput.trim();
+    if (!trimmed) return;
+    const match = await lookupAddressOnline(trimmed);
     if (!match) {
-      setLocationFeedback('Try an Arizona city (Peoria, Phoenix, Prescott, Sedona, Yarnell), ZIP code, street address, or lat,lng.');
+      setLocationFeedback('Enter a city (e.g. Phoenix, Prescott, Sedona, Yarnell), ZIP code, street address, or lat,lng.');
       return;
     }
     setManualLocation(match.label, match.coords);
@@ -54,34 +76,45 @@ export function Home() {
   const handleUseGps = async () => {
     setGpsLoading(true);
     setLocationFeedback(null);
-    const res = await requestGpsLocation();
+    const res = await requestGpsLocation({ auto: false });
     if (!res.ok) setLocationFeedback(res.message);
     setGpsLoading(false);
   };
 
   const handleStripKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (nearbyRoutes.length === 0) return;
     if (e.key === 'ArrowRight') {
       e.preventDefault();
-      const next = state.routes[(idx + 1) % state.routes.length];
+      const next = nearbyRoutes[(idx + 1) % nearbyRoutes.length];
       setSelectedId(next.id);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      const prev = state.routes[(idx - 1 + state.routes.length) % state.routes.length];
+      const prev = nearbyRoutes[(idx - 1 + nearbyRoutes.length) % nearbyRoutes.length];
       setSelectedId(prev.id);
     }
   };
 
+  const radiusLabel =
+    distanceUnit === 'mi'
+      ? `${HOME_RADIUS_MILES} mi`
+      : `${HOME_RADIUS_KM} km`;
+
+  const surfaceLabel = selectedRoute ? formatSurfaceLabel(selectedRoute.surface) : null;
+  const difficultyLabel = selectedRoute ? formatDifficultyLabel(selectedRoute.difficulty) : null;
+  const hasSurfaceOrDifficulty = Boolean(surfaceLabel || difficultyLabel);
+
   return (
     <div>
-      {selectedStage && stageStats && (
-        <section className="hero-stage" aria-label="Featured rally stage">
+      {selectedRoute && routeStats ? (
+        <section className="hero-stage" aria-label="Featured nearby route">
           <div className="hero-bg-layer" aria-hidden="true">
-            <img
-              key={selectedStage.id}
-              src={selectedStage.heroImage}
+            <RouteImage
+              key={selectedRoute.id}
+              route={selectedRoute}
               alt=""
+              eager
               className="hero-bg-img"
-              style={{ position: 'absolute', inset: 0, objectPosition: selectedStage.heroObjectPosition }}
+              style={{ position: 'absolute', inset: 0, objectPosition: selectedRoute.heroObjectPosition }}
             />
           </div>
           <div className="hero-scrim" aria-hidden="true" />
@@ -90,49 +123,61 @@ export function Home() {
             <div className="hero-copy">
               <div className="stage-index-line tabular">
                 <span className="stage-rule" aria-hidden="true" />
-                <span>Stage {selectedStage.stageNumber} / {String(state.routes.length).padStart(2, '0')}</span>
-                <span>{selectedStage.region}</span>
+                <span>
+                  Route {String(selectedIndex + 1).padStart(2, '0')} / {String(nearbyRoutes.length).padStart(2, '0')}
+                </span>
+                {selectedRoute.region && <span>{selectedRoute.region}</span>}
               </div>
 
-              <h1 className="hero-title">{selectedStage.shortTitle}</h1>
+              <h1 className="hero-title">{selectedRoute.shortTitle || selectedRoute.title}</h1>
 
-              <p className="hero-subtitle">{selectedStage.subtitle}</p>
+              {selectedRoute.subtitle && (
+                <p className="hero-subtitle">{selectedRoute.subtitle}</p>
+              )}
 
-              <div className="hero-telemetry" aria-label="Stage metrics">
+              <div className="hero-telemetry" aria-label="Route metrics">
                 <div className="telemetry-cell">
-                  <div className="telemetry-value">{formatDistance(selectedStage.distanceKm, distanceUnit)}</div>
+                  <div className="telemetry-value">{formatDistance(selectedRoute.distanceKm, distanceUnit)}</div>
                   <div className="telemetry-label">Distance</div>
                 </div>
                 <div className="telemetry-cell">
-                  <div className="telemetry-value">{formatDuration(selectedStage.durationMinutes)}</div>
+                  <div className="telemetry-value">{formatDuration(selectedRoute.durationMinutes)}</div>
                   <div className="telemetry-label">Est. time</div>
                 </div>
-                <div className="telemetry-cell">
-                  <div className="telemetry-value">{selectedStage.elevationGainFt?'+'+formatElevation(selectedStage.elevationGainFt,distanceUnit):'—'}</div>
-                  <div className="telemetry-label">Climb</div>
-                </div>
-                <div className="telemetry-cell">
-                  <div className="telemetry-value" style={{ textTransform: 'uppercase' }}>{selectedStage.surface}</div>
-                  <div className="telemetry-label">{selectedStage.difficulty}</div>
-                </div>
+                {selectedRoute.elevationGainFt > 0 && (
+                  <div className="telemetry-cell">
+                    <div className="telemetry-value">+{formatElevation(selectedRoute.elevationGainFt, distanceUnit)}</div>
+                    <div className="telemetry-label">Climb</div>
+                  </div>
+                )}
+                {hasSurfaceOrDifficulty && (
+                  <div className="telemetry-cell">
+                    <div className="telemetry-value" style={{ textTransform: 'uppercase' }}>
+                      {surfaceLabel ?? difficultyLabel}
+                    </div>
+                    <div className="telemetry-label">
+                      {surfaceLabel && difficultyLabel ? difficultyLabel : surfaceLabel ? 'Surface' : 'Difficulty'}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="hero-actions">
-                <Link to={`/routes/${selectedStage.id}`} className="btn btn-primary">
-                  Open stage briefing
+                <Link to={`/routes/${selectedRoute.id}`} className="btn btn-primary">
+                  Open route details
                 </Link>
                 <button
                   type="button"
                   className="btn btn-hero-secondary"
-                  onClick={() => toggleBookmark(selectedStage.id)}
+                  onClick={() => toggleBookmark(selectedRoute.id)}
                 >
-                  <Bookmark size={16} fill={stageStats.isBookmarked ? 'currentColor' : 'none'} aria-hidden="true" />
-                  <span>{stageStats.isBookmarked ? 'Saved' : 'Save stage'}</span>
+                  <Bookmark size={16} fill={routeStats.isBookmarked ? 'currentColor' : 'none'} aria-hidden="true" />
+                  <span>{routeStats.isBookmarked ? 'Saved' : 'Save route'}</span>
                 </button>
-                {stageStats.distanceFromUserKm !== null && (
+                {routeStats.distanceFromUserKm !== null && (
                   <span className="btn btn-hero-secondary" style={{ cursor: 'default' }}>
                     <Navigation size={15} aria-hidden="true" />
-                    <span className="tabular">{formatDistance(stageStats.distanceFromUserKm, distanceUnit, 0)} from you</span>
+                    <span className="tabular">{formatDistance(routeStats.distanceFromUserKm, distanceUnit, 0)} from origin</span>
                   </span>
                 )}
               </div>
@@ -140,10 +185,14 @@ export function Home() {
           </div>
 
           <div className="stage-strip-wrap">
-            <div className="stage-strip" role="tablist" aria-label="Select stage">
-              {state.routes.map((route, idx) => {
-                const isActive = route.id === selectedStage.id;
+            <div className="stage-strip" role="tablist" aria-label="Select nearby route">
+              {nearbyRoutes.map((route, idx) => {
+                const isActive = route.id === selectedRoute.id;
                 const rStats = getRouteStats(route);
+                const stripMeta = formatRouteMeta([
+                  formatDistance(route.distanceKm, distanceUnit, 0),
+                  formatSurfaceLabel(route.surface),
+                ]);
                 return (
                   <button
                     key={route.id}
@@ -155,11 +204,17 @@ export function Home() {
                     onKeyDown={(e) => handleStripKeyDown(e, idx)}
                   >
                     <span className="stage-strip-num">
-                      {route.stageNumber} {rStats.isCompleted && <Check size={12} style={{ display: 'inline', marginLeft: 4 }} aria-label="Completed" />}
+                      {String(idx + 1).padStart(2, '0')}{' '}
+                      {rStats.isCompleted && (
+                        <Check size={12} style={{ display: 'inline', marginLeft: 4 }} aria-label="Completed" />
+                      )}
                     </span>
-                    <span className="stage-strip-name">{route.shortTitle}</span>
+                    <span className="stage-strip-name">{route.shortTitle || route.title}</span>
                     <span className="stage-strip-meta">
-                      {formatDistance(route.distanceKm, distanceUnit, 0)} · {route.surface}
+                      {stripMeta}
+                      {rStats.distanceFromUserKm !== null
+                        ? ` · ${formatDistance(rStats.distanceFromUserKm, distanceUnit, 0)} away`
+                        : ''}
                     </span>
                   </button>
                 );
@@ -167,25 +222,55 @@ export function Home() {
             </div>
           </div>
         </section>
+      ) : (
+        <section className="hero-empty" aria-label="Set location to discover nearby routes">
+          <div className="container" style={{ maxWidth: 720, textAlign: 'center', display: 'grid', gap: '1rem', justifyItems: 'center' }}>
+            <div className="stage-index-line" style={{ justifyContent: 'center', marginBottom: 0 }}>
+              <span className="stage-rule" aria-hidden="true" />
+              <span>Local Routes · Within {radiusLabel}</span>
+            </div>
+            <h1 className="hero-title" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
+              {homeSelection.hasOrigin
+                ? `No routes within ${radiusLabel} of ${activeLocation?.label}`
+                : 'Set your location to see nearby routes'}
+            </h1>
+            <p style={{ margin: 0, color: 'rgba(244, 236, 225, 0.82)', maxWidth: '52ch' }}>
+              {homeSelection.hasOrigin
+                ? `Home only shows routes starting within ${radiusLabel} of your chosen origin. Try another city or ZIP code below, or browse every route in Explore.`
+                : useCurrentLocation
+                  ? `Allow browser location, enter a city or ZIP code below, or save a home base in your profile to load routes within ${radiusLabel}.`
+                  : 'Automatic current location is turned off in your profile. Enter a city or ZIP code below, tap Near me, or browse every route in Explore.'}
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'center' }}>
+              <button type="button" className="btn btn-primary" onClick={handleUseGps} disabled={gpsLoading}>
+                <LocateFixed size={15} aria-hidden="true" />
+                <span>{gpsLoading ? 'Locating...' : 'Use current location'}</span>
+              </button>
+              <Link to="/search" className="btn btn-hero-secondary">
+                Explore all routes
+              </Link>
+            </div>
+          </div>
+        </section>
       )}
 
-      <section className="search-band" aria-label="Search stages and set rider location">
+      <section className="search-band" aria-label="Search routes and set rider location">
         <div className="container">
           <form onSubmit={handleSearchSubmit} className="search-band-grid">
-            <div className="input-icon-wrap">
+            <div className="input-icon-wrap" style={{ minWidth: 0 }}>
               <Search size={16} aria-hidden="true" />
               <input
                 type="search"
                 className="input"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search stages (Yarnell, Bartlett, Seven Springs, gravel...)"
-                aria-label="Search stages"
+                placeholder="Search routes (Yarnell, Bartlett, Seven Springs, gravel...)"
+                aria-label="Search routes"
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <div className="input-icon-wrap" style={{ flex: 1 }}>
+            <div style={{ display: 'flex', gap: '0.5rem', minWidth: 0 }}>
+              <div className="input-icon-wrap" style={{ flex: 1, minWidth: 0 }}>
                 <MapPin size={16} aria-hidden="true" />
                 <input
                   type="text"
@@ -201,7 +286,7 @@ export function Home() {
               </button>
             </div>
 
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className="btn btn-secondary"
@@ -212,7 +297,7 @@ export function Home() {
                 <span>{gpsLoading ? 'Locating...' : 'Near me'}</span>
               </button>
               <button type="submit" className="btn btn-primary">
-                Find stages
+                Find routes
               </button>
             </div>
           </form>
@@ -229,21 +314,44 @@ export function Home() {
         <div className="container">
           <div className="section-header">
             <div>
-              <h2 className="section-title">Stage Board</h2>
+              <h2 className="section-title">Route Board</h2>
               <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.92rem' }}>
-                {state.routes.length} rides to choose from. Compare the most popular ones below.
+                {!homeSelection.hasOrigin
+                  ? `Set your origin above to view local community activity within ${radiusLabel}.`
+                  : homeSelection.inRadiusCount === 0
+                    ? `No routes start within ${radiusLabel} of ${activeLocation?.label}.`
+                    : `Latest community activity across ${homeSelection.inRadiusCount} route${homeSelection.inRadiusCount === 1 ? '' : 's'} within ${radiusLabel} of ${activeLocation?.label}.`}
               </p>
             </div>
             <Link to="/search" className="btn btn-secondary btn-sm">
-              Filter all stages
+              Explore all routes
             </Link>
           </div>
 
-          <div className="route-grid">
-            {sortedPopular.map((route) => (
-              <RouteCard key={route.id} route={route} />
-            ))}
-          </div>
+          {boardRoutes.length > 0 ? (
+            <div className="route-grid">
+              {boardRoutes.map((route) => (
+                <RouteCard key={route.id} route={route} activity={activityMap[route.id]} />
+              ))}
+            </div>
+          ) : (
+            <div className="panel" style={{ textAlign: 'center', padding: '2.5rem 1rem', display: 'grid', gap: '0.85rem', justifyItems: 'center' }}>
+              <p style={{ margin: 0, color: 'var(--ink-muted)', maxWidth: '48ch' }}>
+                {homeSelection.hasOrigin
+                  ? `We did not find routes starting within ${radiusLabel} of ${activeLocation?.label}. Change your origin or browse all routes without distance limits in Explore.`
+                  : 'Choose a city, ZIP code, or allow location access to see routes near you.'}
+              </p>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                <button type="button" className="btn btn-secondary btn-sm" onClick={handleUseGps} disabled={gpsLoading}>
+                  <LocateFixed size={14} aria-hidden="true" />
+                  Near me
+                </button>
+                <Link to="/search" className="btn btn-primary btn-sm">
+                  Open Explore
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </div>

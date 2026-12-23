@@ -13,6 +13,8 @@ export const SEED_USERS: RiderProfile[] = [
     accentColor: '#df3d1c',
     distanceUnit: 'mi',
     theme: 'dark',
+    useCurrentLocation: true,
+    autoRoadRouting: false,
     createdAt: '2024-03-14T15:00:00Z',
   },
   {
@@ -27,6 +29,8 @@ export const SEED_USERS: RiderProfile[] = [
     accentColor: '#b88412',
     distanceUnit: 'mi',
     theme: 'dark',
+    useCurrentLocation: true,
+    autoRoadRouting: false,
     createdAt: '2024-01-22T18:30:00Z',
   },
   {
@@ -41,6 +45,8 @@ export const SEED_USERS: RiderProfile[] = [
     accentColor: '#2d7a9c',
     distanceUnit: 'km',
     theme: 'dark',
+    useCurrentLocation: true,
+    autoRoadRouting: false,
     createdAt: '2024-06-05T12:15:00Z',
   },
   {
@@ -55,6 +61,8 @@ export const SEED_USERS: RiderProfile[] = [
     accentColor: '#3f8a5b',
     distanceUnit: 'mi',
     theme: 'light',
+    useCurrentLocation: true,
+    autoRoadRouting: false,
     createdAt: '2024-09-10T10:00:00Z',
   },
 ];

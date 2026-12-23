@@ -9,6 +9,7 @@ import type { RouteTag } from '../types';
 const ALL_TAGS: RouteTag[] = [
   'curves',
   'mountain',
+  'coastal',
   'scenic',
   'desert',
   'forest',
@@ -156,9 +157,9 @@ export function SearchResults() {
     <div className="container section">
       <div className="section-header">
         <div>
-          <h1 className="section-title">Explore Stages</h1>
+          <h1 className="section-title">Explore Routes</h1>
           <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            Showing <strong className="tabular">{filtered.length}</strong> of {state.routes.length} stages
+            Showing <strong className="tabular">{filtered.length}</strong> of {state.routes.length} routes
             {activeLocation && ` · Origin: ${activeLocation.label}`}
           </p>
         </div>
@@ -182,7 +183,7 @@ export function SearchResults() {
                 className="input"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Stage name, region, keyword..."
+                placeholder="Route name, region, keyword..."
               />
             </div>
           </div>
@@ -196,7 +197,7 @@ export function SearchResults() {
               onChange={(e) => setSortBy(e.target.value as SortOption)}
             >
               <option value="distance">Distance from origin</option>
-              <option value="routeDistance">Stage length (shortest first)</option>
+              <option value="routeDistance">Route length (shortest first)</option>
               <option value="popularity">Highest rated</option>
               <option value="newest">Newest added</option>
             </select>
@@ -231,7 +232,7 @@ export function SearchResults() {
           </div>
 
           <div className="field">
-            <label htmlFor="search-maxlen">Max stage length ({distanceUnit})</label>
+            <label htmlFor="search-maxlen">Max route length ({distanceUnit})</label>
             <input
               id="search-maxlen"
               type="number"
@@ -282,7 +283,7 @@ export function SearchResults() {
                 checked={hideCompleted}
                 onChange={(e) => setHideCompleted(e.target.checked)}
               />
-              Hide ridden stages
+              Hide ridden routes
             </label>
           )}
         </form>
@@ -295,7 +296,7 @@ export function SearchResults() {
 
         <div>
           <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--ink-muted)', marginBottom: '0.45rem' }}>
-            Filter by terrain &amp; riding tags (must match all selected)
+            Filter by terrain &amp; riding tags (match all selected)
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
             {ALL_TAGS.map((tag) => {
@@ -325,7 +326,7 @@ export function SearchResults() {
       ) : (
         <div className="panel" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
           <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>
-            No stages match your current filters.
+            No routes match your current filters.
           </p>
           <button type="button" className="btn btn-primary" onClick={resetFilters}>
             Reset filters

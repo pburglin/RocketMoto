@@ -34,7 +34,7 @@ export function Terms() {
         <section>
           <h2 className="panel-title">4. Account and ride data</h2>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            {live?'Supabase stores account and ride data. Public contributions, profile information, ride history and saved home coordinates may be visible to others. Sign out on shared devices.':'Demo data stays in browser storage and anyone using this browser can switch riders.'} Map and photo providers receive requests when images load. Online address searches send your query to the geocoder. Road calculations send waypoints to OSRM, and opening Google Maps shares directions with Google.
+            {live ? 'Supabase stores account and ride data. Public contributions, profile information, ride history and saved home coordinates may be visible to others. Sign out on shared devices.' : 'Demo mode keeps all app data strictly in memory for the current session (no localStorage).'} Map and photo providers receive requests when images load. Online address searches send your query to the geocoder. Road calculations send waypoints to OSRM (automatically when enabled in your profile, or on click), and opening Google Maps shares directions with Google.
           </p>
         </section>
 

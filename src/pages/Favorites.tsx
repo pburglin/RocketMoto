@@ -13,7 +13,7 @@ export function Favorites() {
           <Bookmark size={28} color="var(--course)" aria-hidden="true" />
           <h1 className="panel-title" style={{ marginBottom: 0 }}>Select a rider to view favorites</h1>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Sign in from the top bar to save and revisit favorite stages.
+            Sign in from the top bar to save and revisit favorite routes.
           </p>
         </div>
       </div>
@@ -27,7 +27,7 @@ export function Favorites() {
     <div className="container section">
       <div className="section-header">
         <div>
-          <h1 className="section-title">Saved Stages</h1>
+          <h1 className="section-title">Saved Routes</h1>
           <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
             {savedRoutes.length} bookmarked for {activeUser.displayName}.
           </p>
@@ -46,10 +46,10 @@ export function Favorites() {
       ) : (
         <div className="panel" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
           <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>
-            No stages saved yet. Bookmark a stage from the hero selector or detail page.
+            No routes saved yet. Bookmark a route from the hero selector or detail page.
           </p>
           <Link to="/search" className="btn btn-primary">
-            Browse stages
+            Browse routes
           </Link>
         </div>
       )}

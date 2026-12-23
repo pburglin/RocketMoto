@@ -1,53 +1,66 @@
 import { Link } from 'react-router-dom';
 import { Bookmark, Check, ThumbsUp, Navigation } from 'lucide-react';
 import { useApp } from '../context/AppStore';
+import { RouteImage } from './RouteImage';
 import { formatDistance, formatDuration, formatElevation } from '../lib/geo';
-import type { RouteItem } from '../types';
+import { formatSurfaceDifficulty } from '../lib/artwork';
+import { formatActivityLabel } from '../lib/nearby';
+import type { RouteActivityInfo, RouteItem } from '../types';
 
 interface RouteCardProps {
   route: RouteItem;
   showEdit?: boolean;
+  activity?: RouteActivityInfo;
 }
 
-export function RouteCard({ route, showEdit = false }: RouteCardProps) {
+export function RouteCard({ route, showEdit = false, activity }: RouteCardProps) {
   const { distanceUnit, getRouteStats, activeUser } = useApp();
   const stats = getRouteStats(route);
   const isAuthor = activeUser?.id === route.createdBy;
+  const metaBadge = formatSurfaceDifficulty(route.surface, route.difficulty);
+  const activityLabel = formatActivityLabel(activity);
 
   return (
     <article className="route-card">
-      <Link to={`/routes/${route.id}`} className="route-card-media" aria-label={`Open stage ${route.stageNumber}: ${route.title}`}>
-        <img
-          src={route.heroImage}
-          alt={`${route.title} — ${route.region}`}
+      <Link
+        to={`/routes/${route.id}`}
+        className="route-card-media"
+        aria-label={`Open route ${route.stageNumber}: ${route.title}`}
+      >
+        <RouteImage
+          route={route}
+          alt={route.region ? `${route.title} — ${route.region}` : route.title}
           style={{ objectPosition: route.heroObjectPosition }}
-          loading="lazy"
         />
-        <span className="route-card-stage tabular">STG {route.stageNumber}</span>
-        <span className="route-card-surface">{route.surface} · {route.difficulty}</span>
+        <span className="route-card-stage tabular">RTE {route.stageNumber}</span>
+        {metaBadge && <span className="route-card-surface">{metaBadge}</span>}
       </Link>
 
       <div className="route-card-body">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
-          <Link to={`/routes/${route.id}`}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', minWidth: 0 }}>
+          <Link to={`/routes/${route.id}`} style={{ minWidth: 0 }}>
             <h3 className="route-card-title">{route.title}</h3>
           </Link>
         </div>
 
-        <p className="route-card-desc">{route.subtitle}</p>
+        {route.subtitle && <p className="route-card-desc">{route.subtitle}</p>}
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
-          {route.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className="tag-chip">
-              {tag}
-            </span>
-          ))}
-        </div>
+        {route.tags.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+            {route.tags.slice(0, 4).map((tag) => (
+              <span key={tag} className="tag-chip">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
 
         <div className="route-card-stats">
           <span>{formatDistance(route.distanceKm, distanceUnit)}</span>
           <span>{formatDuration(route.durationMinutes)}</span>
-          <span>+{formatElevation(route.elevationGainFt, distanceUnit)}</span>
+          {route.elevationGainFt > 0 && (
+            <span>+{formatElevation(route.elevationGainFt, distanceUnit)}</span>
+          )}
           {stats.distanceFromUserKm !== null && (
             <span style={{ color: 'var(--course)', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
               <Navigation size={12} aria-hidden="true" />
@@ -55,10 +68,16 @@ export function RouteCard({ route, showEdit = false }: RouteCardProps) {
             </span>
           )}
         </div>
+
+        {activityLabel && (
+          <div style={{ fontSize: '0.75rem', color: 'var(--ink-dim)' }} className="tabular">
+            {activityLabel}
+          </div>
+        )}
       </div>
 
       <div className="route-card-footer">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', color: 'var(--ink-muted)' }} className="tabular">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', color: 'var(--ink-muted)', minWidth: 0, flexWrap: 'wrap' }} className="tabular">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
             <ThumbsUp size={13} aria-hidden="true" />
             {stats.score}
@@ -82,8 +101,11 @@ export function RouteCard({ route, showEdit = false }: RouteCardProps) {
             Edit
           </Link>
         ) : (
-          <Link to={`/routes/${route.id}`} style={{ fontWeight: 700, color: 'var(--course)', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            View stage
+          <Link
+            to={`/routes/${route.id}`}
+            style={{ fontWeight: 700, color: 'var(--course)', fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.04em', whiteSpace: 'nowrap' }}
+          >
+            View route
           </Link>
         )}
       </div>

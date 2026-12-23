@@ -1,64 +1,78 @@
-import { useRef } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Session } from '../components/Account';
 import { db } from '../lib/backend';
-import { checked, loadState, photosFor, saveProfile } from '../lib/repository';
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { checked, coverPhotoFor, loadState, photosFor, saveProfile } from '../lib/repository';
 import { createSeedState } from '../data/seed';
-import { haversineKm, nextStageNumber } from '../lib/geo';
+import { haversineKm, lookupLocalPlace, nextStageNumber } from '../lib/geo';
+import { normalizePhotoSource } from '../lib/artwork';
+import { buildRouteActivityMap, resolveEffectiveOrigin, type ActiveLocation } from '../lib/nearby';
+import {
+  invalidateCoverPhoto,
+  loadCoverPhotoBounded,
+  resetCoverPhotoCache,
+  type CoverPhotoEntry,
+} from '../lib/photoLoader';
 import type {
   AppState,
   ComputedRouteStats,
   DistanceUnit,
   LatLng,
   RiderProfile,
+  RouteActivityInfo,
   RouteItem,
   RouteReport,
   ThemeMode,
 } from '../types';
-
-const STORAGE_KEY = 'rocketmoto_v2_local_state_v2';
-
-function loadInitialState(): AppState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createSeedState();
-    const parsed = JSON.parse(raw) as AppState;
-    if (!parsed || parsed.version !== 2 || !Array.isArray(parsed.routes) || !Array.isArray(parsed.users)) {
-      return createSeedState();
-    }
-    return parsed;
-  } catch {
-    return createSeedState();
-  }
-}
 
 interface ToastState {
   message: string;
   id: number;
 }
 
+type ProfilePatch = Partial<
+  Pick<
+    RiderProfile,
+    | 'displayName'
+    | 'bike'
+    | 'bio'
+    | 'homeBase'
+    | 'homeCoords'
+    | 'distanceUnit'
+    | 'theme'
+    | 'useCurrentLocation'
+    | 'autoRoadRouting'
+  >
+>;
+
 interface AppContextValue {
   state: AppState;
   activeUser: RiderProfile | null;
   distanceUnit: DistanceUnit;
   theme: ThemeMode;
-  activeLocation: { label: string; coords: LatLng; source: 'gps' | 'manual' | 'profile' } | null;
+  useCurrentLocation: boolean;
+  autoRoadRouting: boolean;
+  activeLocation: ActiveLocation | null;
+  activityMap: Record<string, RouteActivityInfo>;
   toast: ToastState | null;
   notify: (message: string) => void;
   dismissToast: () => void;
   switchUser: (userId: string | null) => void;
-  updateProfile: (patch: Partial<Pick<RiderProfile, 'displayName' | 'bike' | 'bio' | 'homeBase' | 'homeCoords' | 'distanceUnit' | 'theme'>>) => void | Promise<boolean>;
+  updateProfile: (patch: ProfilePatch) => void | Promise<boolean>;
   setTheme: (theme: ThemeMode) => void;
   setDistanceUnit: (unit: DistanceUnit) => void;
+  setUseCurrentLocation: (enabled: boolean) => boolean | Promise<boolean>;
+  setAutoRoadRouting: (enabled: boolean) => boolean | Promise<boolean>;
   setManualLocation: (label: string, coords: LatLng) => void;
   clearManualLocation: () => void;
-  requestGpsLocation: () => Promise<{ ok: boolean; message: string }>;
+  requestGpsLocation: (options?: { auto?: boolean }) => Promise<{ ok: boolean; message: string }>;
+  tryAutoGpsOnHome: () => void;
+  loadRouteCover: (routeId: string) => Promise<CoverPhotoEntry | null>;
   getRouteStats: (route: RouteItem) => ComputedRouteStats;
-  toggleVote: (routeId: string, value: 1 | -1) => void;
-  toggleBookmark: (routeId: string) => void;
-  toggleCompletion: (routeId: string, note?: string) => void;
-  removeCompletion: (completionId: string) => void;
+  toggleVote: (routeId: string, value: 1 | -1) => void | Promise<boolean>;
+  toggleBookmark: (routeId: string) => void | Promise<boolean>;
+  toggleCompletion: (routeId: string, note?: string) => void | Promise<boolean>;
+  removeCompletion: (completionId: string) => void | Promise<boolean>;
   addComment: (routeId: string, content: string) => void | Promise<boolean>;
   addPhoto: (routeId: string, url: string, caption: string) => void | Promise<boolean>;
   addReport: (routeId: string, reason: RouteReport['reason'], details: string) => void | Promise<boolean>;
@@ -75,11 +89,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 }
 
 function Store({ children, initial }: { children: React.ReactNode; initial?: AppState }) {
-  const [state, setState] = useState<AppState>(() => initial ?? loadInitialState());
+  // Memory-only state for demo mode (no localStorage for app data).
+  // Supabase auth session persistence stays intact in backend.ts.
+  const [state, setState] = useState<AppState>(() => initial ?? createSeedState());
   const [gpsLocation, setGpsLocation] = useState<LatLng | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
-
-  const [storageWarningShown, setStorageWarningShown] = useState(false);
+  const autoGpsAttemptedRef = useRef(false);
 
   const notify = useCallback((message: string) => {
     const id = Date.now();
@@ -90,17 +105,11 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
   }, []);
 
   useEffect(() => {
-    if (db) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (storageWarningShown) setStorageWarningShown(false);
-    } catch {
-      if (!storageWarningShown) {
-        setStorageWarningShown(true);
-        notify('Browser storage full — latest changes were not persisted.');
-      }
-    }
-  }, [state, storageWarningShown, notify]);
+    resetCoverPhotoCache();
+    return () => {
+      resetCoverPhotoCache();
+    };
+  }, [state.activeUserId]);
 
   const activeUser = useMemo(
     () => state.users.find((u) => u.id === state.activeUserId) ?? null,
@@ -108,8 +117,13 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
   );
 
   const [guestTheme, setGuestTheme] = useState<ThemeMode>('dark');
+  const [guestUseCurrentLocation, setGuestUseCurrentLocation] = useState<boolean>(true);
+  const [guestAutoRoadRouting, setGuestAutoRoadRouting] = useState<boolean>(false);
+
   const theme: ThemeMode = activeUser?.theme ?? guestTheme;
   const distanceUnit: DistanceUnit = activeUser?.distanceUnit ?? 'mi';
+  const useCurrentLocation: boolean = activeUser ? activeUser.useCurrentLocation : guestUseCurrentLocation;
+  const autoRoadRouting: boolean = activeUser ? activeUser.autoRoadRouting : guestAutoRoadRouting;
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -119,27 +133,53 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
     }
   }, [theme]);
 
-  const activeLocation = useMemo(() => {
-    if (state.manualLocation) {
-      return { label: state.manualLocation.label, coords: state.manualLocation.coords, source: 'manual' as const };
-    }
-    if (gpsLocation) {
-      return { label: 'Current GPS location', coords: gpsLocation, source: 'gps' as const };
-    }
-    if (activeUser?.homeCoords) {
-      return { label: activeUser.homeBase, coords: activeUser.homeCoords, source: 'profile' as const };
-    }
-    return null;
-  }, [state.manualLocation, gpsLocation, activeUser]);
+  const activeLocation = useMemo(
+    () =>
+      resolveEffectiveOrigin({
+        manualLocation: state.manualLocation,
+        gpsLocation,
+        useCurrentLocation,
+        profileCoords: activeUser?.homeCoords ?? null,
+        profileHomeBase: activeUser?.homeBase ?? null,
+        lookupPlace: lookupLocalPlace,
+      }),
+    [state.manualLocation, gpsLocation, useCurrentLocation, activeUser],
+  );
+
+  const activityMap = useMemo(
+    () =>
+      buildRouteActivityMap({
+        routes: state.routes,
+        comments: state.comments,
+        completions: state.completions,
+        photos: state.photos,
+        ratings: state.ratings,
+        bookmarks: state.bookmarks,
+        bookmarkTimestamps: state.bookmarkTimestamps,
+        serverActivity: state.serverActivity,
+      }),
+    [
+      state.routes,
+      state.comments,
+      state.completions,
+      state.photos,
+      state.ratings,
+      state.bookmarks,
+      state.bookmarkTimestamps,
+      state.serverActivity,
+    ],
+  );
 
   const dismissToast = useCallback(() => setToast(null), []);
 
   const switchUser = useCallback(
     (userId: string | null) => {
+      autoGpsAttemptedRef.current = false;
+      setGpsLocation(null);
       setState((prev) => ({ ...prev, activeUserId: userId }));
       if (userId) {
         const rider = state.users.find((u) => u.id === userId);
-        notify(`Signed in as ${rider?.displayName ?? 'rider'} (local demo)`);
+        notify(`Signed in as ${rider?.displayName ?? 'rider'} (demo)`);
       } else {
         notify('Viewing as guest');
       }
@@ -148,7 +188,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
   );
 
   const updateProfile = useCallback(
-    (patch: Partial<Pick<RiderProfile, 'displayName' | 'bike' | 'bio' | 'homeBase' | 'homeCoords' | 'distanceUnit' | 'theme'>>) => {
+    (patch: ProfilePatch) => {
       setState((prev) => {
         if (!prev.activeUserId) return prev;
         return {
@@ -163,15 +203,16 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
 
   const setTheme = useCallback(
     (nextTheme: ThemeMode) => {
-      setState((prev) => {
-        if (!prev.activeUserId) return prev;
-        return {
-          ...prev,
-          users: prev.users.map((u) => (u.id === prev.activeUserId ? { ...u, theme: nextTheme } : u)),
-        };
-      });
+      if (!activeUser) {
+        setGuestTheme(nextTheme);
+        return;
+      }
+      setState((prev) => ({
+        ...prev,
+        users: prev.users.map((u) => (u.id === prev.activeUserId ? { ...u, theme: nextTheme } : u)),
+      }));
     },
-    [],
+    [activeUser],
   );
 
   const setDistanceUnit = useCallback(
@@ -188,6 +229,45 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
     [notify],
   );
 
+  const setUseCurrentLocation = useCallback(
+    (enabled: boolean) => {
+      if (!enabled) {
+        setGpsLocation(null);
+      } else {
+        autoGpsAttemptedRef.current = false;
+      }
+      if (!activeUser) {
+        setGuestUseCurrentLocation(enabled);
+        notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);
+        return true;
+      }
+      setState((prev) => ({
+        ...prev,
+        users: prev.users.map((u) => (u.id === prev.activeUserId ? { ...u, useCurrentLocation: enabled } : u)),
+      }));
+      notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);
+      return true;
+    },
+    [activeUser, notify],
+  );
+
+  const setAutoRoadRouting = useCallback(
+    (enabled: boolean) => {
+      if (!activeUser) {
+        setGuestAutoRoadRouting(enabled);
+        notify(`Automatic road routing ${enabled ? 'enabled' : 'disabled'}`);
+        return true;
+      }
+      setState((prev) => ({
+        ...prev,
+        users: prev.users.map((u) => (u.id === prev.activeUserId ? { ...u, autoRoadRouting: enabled } : u)),
+      }));
+      notify(`Automatic road routing ${enabled ? 'enabled' : 'disabled'}`);
+      return true;
+    },
+    [activeUser, notify],
+  );
+
   const setManualLocation = useCallback(
     (label: string, coords: LatLng) => {
       setState((prev) => ({ ...prev, manualLocation: { label, coords } }));
@@ -202,29 +282,71 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
     notify('Custom location cleared');
   }, [notify]);
 
-  const requestGpsLocation = useCallback(async (): Promise<{ ok: boolean; message: string }> => {
-    if (!('geolocation' in navigator)) {
-      return { ok: false, message: 'Geolocation is not supported in this browser. Enter an Arizona city or ZIP instead.' };
-    }
-    return new Promise((resolve) => {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-          setGpsLocation(coords);
-          setState((prev) => ({ ...prev, manualLocation: null }));
-          notify('Using your current location');
-          resolve({ ok: true, message: 'Location updated from browser GPS.' });
-        },
-        () => {
-          resolve({
-            ok: false,
-            message: 'Location permission denied. Enter an Arizona city, ZIP code, or lat,lng pair.',
-          });
-        },
-        { timeout: 6000, enableHighAccuracy: false },
-      );
-    });
-  }, [notify]);
+  const requestGpsLocation = useCallback(
+    async (options?: { auto?: boolean }): Promise<{ ok: boolean; message: string }> => {
+      const isAuto = Boolean(options?.auto);
+      if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
+        return {
+          ok: false,
+          message: 'Geolocation is not supported in this browser. Enter a city, ZIP code, or lat,lng instead.',
+        };
+      }
+      return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            setGpsLocation(coords);
+            // Manual "Near me" is a one-time user action that works even when auto-GPS is disabled.
+            // Automatic GPS lookups never overwrite an existing manual override.
+            if (!isAuto) {
+              setState((prev) => ({
+                ...prev,
+                manualLocation: { label: 'Current GPS location', coords },
+              }));
+              notify('Using your current location');
+            }
+            resolve({ ok: true, message: 'Location updated from browser GPS.' });
+          },
+          () => {
+            resolve({
+              ok: false,
+              message: 'Location permission denied. Using your profile home location if set, or enter a city, ZIP code, or lat,lng.',
+            });
+          },
+          { timeout: 6000, enableHighAccuracy: false },
+        );
+      });
+    },
+    [notify],
+  );
+
+  const tryAutoGpsOnHome = useCallback(() => {
+    if (autoGpsAttemptedRef.current) return;
+    if (!useCurrentLocation) return;
+    if (state.manualLocation) return;
+    autoGpsAttemptedRef.current = true;
+    void requestGpsLocation({ auto: true });
+  }, [useCurrentLocation, state.manualLocation, requestGpsLocation]);
+
+  const loadRouteCover = useCallback(
+    async (routeId: string): Promise<CoverPhotoEntry | null> => {
+      const existing = state.photos
+        .filter((p) => p.routeId === routeId)
+        .map((p) => ({ url: normalizePhotoSource(p.url), caption: p.caption }))
+        .filter((p): p is { url: string; caption: string } => Boolean(p.url));
+      if (existing.length > 0) {
+        return {
+          url: existing[0].url,
+          caption: existing[0].caption,
+          candidates: existing.map((p) => p.url),
+        };
+      }
+      if (!db) return null;
+      const client = db;
+      return loadCoverPhotoBounded(routeId, (id) => coverPhotoFor(client, id));
+    },
+    [state.photos],
+  );
 
   const getRouteStats = useCallback(
     (route: RouteItem): ComputedRouteStats => {
@@ -264,11 +386,12 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
         notify('Select a demo rider to vote on routes');
         return;
       }
+      const now = new Date().toISOString();
       setState((prev) => {
         const existing = prev.ratings.find((r) => r.routeId === routeId && r.userId === activeUser.id);
         let nextRatings = prev.ratings.filter((r) => !(r.routeId === routeId && r.userId === activeUser.id));
         if (!existing || existing.value !== value) {
-          nextRatings = [...nextRatings, { routeId, userId: activeUser.id, value }];
+          nextRatings = [...nextRatings, { routeId, userId: activeUser.id, value, createdAt: now }];
         }
         return { ...prev, ratings: nextRatings };
       });
@@ -282,6 +405,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
         notify('Select a demo rider to save favorites');
         return;
       }
+      const now = new Date().toISOString();
       setState((prev) => {
         const current = prev.bookmarks[activeUser.id] ?? [];
         const has = current.includes(routeId);
@@ -293,6 +417,9 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
             ...prev.bookmarks,
             [activeUser.id]: nextList,
           },
+          bookmarkTimestamps: has
+            ? prev.bookmarkTimestamps
+            : { ...(prev.bookmarkTimestamps ?? {}), [routeId]: now },
         };
       });
     },
@@ -360,21 +487,27 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
           ...prev.comments,
         ],
       }));
-      notify('Comment posted');
+      notify('Note posted');
     },
     [activeUser, notify],
   );
 
   const addPhoto = useCallback(
     (routeId: string, url: string, caption: string) => {
-      if (!activeUser || !url.trim()) return;
+      if (!activeUser) return;
+      const safe = normalizePhotoSource(url);
+      if (!safe) {
+        notify('Use a valid image URL or uploaded photo');
+        return;
+      }
+      invalidateCoverPhoto(routeId);
       setState((prev) => ({
         ...prev,
         photos: [
           {
             id: `p-${Date.now()}`,
             routeId,
-            url: url.trim(),
+            url: safe,
             caption: caption.trim(),
             uploadedBy: activeUser.id,
             createdAt: new Date().toISOString(),
@@ -382,7 +515,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
           ...prev.photos,
         ],
       }));
-      notify('Photo added to stage');
+      notify('Photo added to route');
     },
     [activeUser, notify],
   );
@@ -404,7 +537,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
           ...prev.reports,
         ],
       }));
-      notify('Report saved locally for review');
+      notify('Report saved in memory for review');
     },
     [activeUser, notify],
   );
@@ -417,23 +550,25 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
       }
       const nextNum = nextStageNumber(state.routes);
       const id = `route-${Date.now()}`;
+      const now = new Date().toISOString();
       const created: RouteItem = {
         ...payload,
         id,
         stageNumber: nextNum,
         createdBy: activeUser.id,
-        createdAt: new Date().toISOString(),
-        baseUpvotes: 1,
+        createdAt: now,
+        updatedAt: now,
+        baseUpvotes: 0,
         baseDownvotes: 0,
       };
       setState((prev) => ({
         ...prev,
         routes: [...prev.routes, created],
       }));
-      notify(`Created stage ${nextNum}: ${created.shortTitle}`);
+      notify(`Created route ${nextNum}: ${created.shortTitle}`);
       return created;
     },
-    [activeUser, notify, state.routes.length],
+    [activeUser, notify, state.routes],
   );
 
   const updateRoute = useCallback(
@@ -441,9 +576,10 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
       if (!activeUser) return false;
       const existing = state.routes.find((r) => r.id === routeId);
       if (!existing || existing.createdBy !== activeUser.id) return false;
+      const now = new Date().toISOString();
       setState((prev) => ({
         ...prev,
-        routes: prev.routes.map((r) => (r.id === routeId ? { ...r, ...patch } : r)),
+        routes: prev.routes.map((r) => (r.id === routeId ? { ...r, ...patch, updatedAt: now } : r)),
       }));
       notify('Route updated');
       return true;
@@ -456,6 +592,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
       if (!activeUser) return false;
       const existing = state.routes.find((r) => r.id === routeId);
       if (!existing || existing.createdBy !== activeUser.id) return false;
+      invalidateCoverPhoto(routeId);
       setState((prev) => ({
         ...prev,
         routes: prev.routes.filter((r) => r.id !== routeId),
@@ -475,10 +612,11 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
   );
 
   const resetDemoData = useCallback(() => {
-    const fresh = createSeedState();
-    setState(fresh);
+    resetCoverPhotoCache();
+    autoGpsAttemptedRef.current = false;
+    setState(createSeedState());
     setGpsLocation(null);
-    notify('Local demo data reset');
+    notify('Demo data reset');
   }, [notify]);
 
   const value: AppContextValue = {
@@ -486,7 +624,10 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
     activeUser,
     distanceUnit,
     theme,
+    useCurrentLocation,
+    autoRoadRouting,
     activeLocation,
+    activityMap,
     toast,
     notify,
     dismissToast,
@@ -494,9 +635,13 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
     updateProfile,
     setTheme,
     setDistanceUnit,
+    setUseCurrentLocation,
+    setAutoRoadRouting,
     setManualLocation,
     clearManualLocation,
     requestGpsLocation,
+    tryAutoGpsOnHome,
+    loadRouteCover,
     getRouteStats,
     toggleVote,
     toggleBookmark,
@@ -518,15 +663,20 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
     if (!db || !photoId || !state.routes.some(r => r.id === photoId)) return;
     let current = true;
     photosFor(db, photoId).then(photos => {
-      if (current) setState(s => ({ ...s, photos }));
-    }).catch(() => { if (current) notify('Could not load photos') });
-    return () => { current = false };
+      if (current) {
+        setState(s => ({
+          ...s,
+          photos: [...s.photos.filter(p => p.routeId !== photoId), ...photos],
+        }));
+      }
+    }).catch(() => { if (current) notify('Could not load photos'); });
+    return () => { current = false; };
   }, [photoId, state.routes, notify]);
 
   if (db) {
     const client = db;
     const userId = activeUser?.id;
-    async function write(operation: (id: string) => Promise<unknown>, message: string) {
+    async function write(operation: (id: string) => Promise<unknown>, message: string, after?: () => void) {
       if (!userId) { notify('Sign in from the rider menu first'); return false; }
       if (busy.current) { notify('Please wait for the previous save'); return false; }
       busy.current = true;
@@ -536,6 +686,7 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
         if (session?.user.id !== userId) throw new Error('Sign in again to continue');
         await operation(userId);
         saved = true;
+        after?.();
         const current = (await client.auth.getSession()).data.session;
         if (current?.user.id !== userId) return false;
         const fresh = await loadState(client, current.user);
@@ -562,25 +713,52 @@ function Store({ children, initial }: { children: React.ReactNode; initial?: App
     value.updateProfile = p => write(id => saveProfile(client, id, p), 'Profile updated');
     value.setTheme = theme => userId ? value.updateProfile({ theme }) : setGuestTheme(theme);
     value.setDistanceUnit = distanceUnit => value.updateProfile({ distanceUnit });
+    value.setUseCurrentLocation = enabled => {
+      if (!enabled) setGpsLocation(null);
+      else autoGpsAttemptedRef.current = false;
+      if (!userId) {
+        setGuestUseCurrentLocation(enabled);
+        notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);
+        return true;
+      }
+      return write(id => saveProfile(client, id, { useCurrentLocation: enabled }), `Current location ${enabled ? 'enabled' : 'disabled'}`);
+    };
+    value.setAutoRoadRouting = enabled => {
+      if (!userId) {
+        setGuestAutoRoadRouting(enabled);
+        notify(`Automatic road routing ${enabled ? 'enabled' : 'disabled'}`);
+        return true;
+      }
+      return write(id => saveProfile(client, id, { autoRoadRouting: enabled }), `Automatic road routing ${enabled ? 'enabled' : 'disabled'}`);
+    };
     value.toggleVote = (id, v) => write(() => checked(client.rpc('vote_stage', { p_id: id, p_up: v === 1 })), 'Vote updated');
     value.toggleBookmark = id => toggle('route_bookmarks', id, state.bookmarks[userId ?? '']?.includes(id) ?? false);
     value.toggleCompletion = id => toggle('completed_routes', id, state.completions.some(c => c.userId === userId && c.routeId === id));
     value.removeCompletion = id => write(uid => checked(client.from('completed_routes').delete().match({ id, user_id: uid }).select('id').single()), 'Ride removed');
-    value.addComment = (route_id, content) => write(user_id => checked(client.from('route_comments').insert({ user_id, route_id, content: content.trim() })), 'Comment posted');
+    value.addComment = (route_id, content) => write(user_id => checked(client.from('route_comments').insert({ user_id, route_id, content: content.trim() })), 'Note posted');
     value.addPhoto = (route_id, url, caption) => write(() => {
-      const image = url.trim();
-      if (!/^(https?:\/\/|data:image\/(png|jpeg|gif|webp|avif);base64,)/i.test(image)) throw new Error('Use a web image URL or upload a photo');
+      const image = normalizePhotoSource(url);
+      if (!image || image.startsWith('blob:')) throw new Error('Use a web image URL or upload a photo');
       const photo = image.startsWith('data:') ? { photo_blob: image } : { photo_url: image };
-      return checked(client.from('route_photos').insert({ route_id, caption, order: state.photos.length, ...photo }));
-    }, 'Photo saved');
+      return checked(client.from('route_photos').insert({ route_id, caption, order: state.photos.filter(p => p.routeId === route_id).length, ...photo }));
+    }, 'Photo saved', () => {
+      invalidateCoverPhoto(route_id);
+      photosFor(client, route_id)
+        .then(photos => setState(s => ({ ...s, photos: [...s.photos.filter(p => p.routeId !== route_id), ...photos] })))
+        .catch(() => { });
+    });
     value.addReport = (route_id, reason, text) => write(user_id => checked(client.from('route_reports').insert({ route_id, user_id, details: '[' + reason + '] ' + text.trim() })), 'Report submitted');
     value.createRoute = async payload => {
       let id = '';
-      const ok = await write(async () => { id = await checked(client.rpc('save_stage', { p_id: null, p_data: payload })); }, 'Route created');
+      const stamped = { ...payload, updatedAt: new Date().toISOString() };
+      const ok = await write(async () => { id = await checked(client.rpc('save_stage', { p_id: null, p_data: stamped })); }, 'Route created');
       return ok && id ? { id } : null;
     };
-    value.updateRoute = (id, payload) => write(() => checked(client.rpc('save_stage', { p_id: id, p_data: payload })), 'Route updated');
-    value.deleteRoute = id => write(() => checked(client.rpc('delete_stage', { p_id: id })), 'Route deleted');
+    value.updateRoute = (id, payload) => {
+      const stamped = { ...payload, updatedAt: new Date().toISOString() };
+      return write(() => checked(client.rpc('save_stage', { p_id: id, p_data: stamped })), 'Route updated');
+    };
+    value.deleteRoute = id => write(() => checked(client.rpc('delete_stage', { p_id: id })), 'Route deleted', () => invalidateCoverPhoto(id));
   }
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

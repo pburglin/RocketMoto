@@ -10,7 +10,7 @@ export interface RoadRouteResult {
 
 export type RoadRouteOutcome =
   | { ok: true; route: RoadRouteResult }
-  | { ok: false; error: string };
+  | { ok: false; error: string; aborted?: boolean };
 
 const MIN_DISTINCT_DISTANCE_KM = 0.05; // 50 meters
 
@@ -78,16 +78,25 @@ export function resolveSaveMetrics(params: {
 interface FetchRoadOptions {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+  signal?: AbortSignal;
 }
 
 /**
- * Explicit opt-in call to the public OSRM driving demo server.
- * Only invoke after direct user click. Sends ordered waypoints in lon,lat format.
+ * Call to the public OSRM driving demo server.
+ * Sends ordered waypoints in lon,lat format. Supports external AbortSignal for stale cancellation.
  */
 export async function fetchRoadRoute(
   waypoints: LatLng[],
   options: FetchRoadOptions = {},
 ): Promise<RoadRouteOutcome> {
+  if (options.signal?.aborted) {
+    return {
+      ok: false,
+      aborted: true,
+      error: 'Road routing cancelled.',
+    };
+  }
+
   if (!hasDistinctWaypoints(waypoints)) {
     return {
       ok: false,
@@ -105,7 +114,15 @@ export async function fetchRoadRoute(
 
   const timeoutMs = options.timeoutMs ?? 10000;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  const onExternalAbort = () => controller.abort();
+  if (options.signal) {
+    options.signal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
 
   try {
     const coordParam = waypoints.map((p) => `${p.lng},${p.lat}`).join(';');
@@ -115,6 +132,14 @@ export async function fetchRoadRoute(
       signal: controller.signal,
       headers: { Accept: 'application/json' },
     });
+
+    if (options.signal?.aborted) {
+      return {
+        ok: false,
+        aborted: true,
+        error: 'Road routing cancelled.',
+      };
+    }
 
     if (!res.ok) {
       return {
@@ -131,6 +156,14 @@ export async function fetchRoadRoute(
         geometry?: { type?: string; coordinates?: Array<[number, number]> };
       }>;
     };
+
+    if (options.signal?.aborted) {
+      return {
+        ok: false,
+        aborted: true,
+        error: 'Road routing cancelled.',
+      };
+    }
 
     const first = data?.routes?.[0];
     const coords = first?.geometry?.coordinates;
@@ -159,14 +192,24 @@ export async function fetchRoadRoute(
       },
     };
   } catch (err) {
+    if (options.signal?.aborted && !timedOut) {
+      return {
+        ok: false,
+        aborted: true,
+        error: 'Road routing cancelled.',
+      };
+    }
     const isAbort = err instanceof Error && err.name === 'AbortError';
     return {
       ok: false,
-      error: isAbort
+      error: isAbort || timedOut
         ? 'Road routing timed out. Showing straight-line waypoints instead.'
         : 'Could not reach the OSRM demo server. Check your connection or keep the straight-line preview.',
     };
   } finally {
     clearTimeout(timer);
+    if (options.signal) {
+      options.signal.removeEventListener('abort', onExternalAbort);
+    }
   }
 }

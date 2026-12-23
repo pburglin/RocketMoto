@@ -111,3 +111,27 @@ test('resolveSaveMetrics preserves existing length/time on title-only edits', ()
   });
   assert.deepEqual(recalc, { distanceKm: 67.5, durationMinutes: 72 });
 });
+
+test('fetchRoadRoute cancels cleanly with external AbortSignal', async () => {
+  const controller = new AbortController();
+  const slowFetch = (async (_input: string | URL | Request, init?: RequestInit) =>
+    new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener('abort', () => {
+        const err = new Error('Aborted');
+        err.name = 'AbortError';
+        reject(err);
+      });
+    })) as typeof fetch;
+
+  const promise = fetchRoadRoute([WICKENBURG, YARNELL], {
+    fetchImpl: slowFetch,
+    signal: controller.signal,
+    timeoutMs: 5000,
+  });
+  controller.abort();
+  const result = await promise;
+  assert.equal(result.ok, false);
+  if (!result.ok) {
+    assert.equal(result.aborted, true);
+  }
+});

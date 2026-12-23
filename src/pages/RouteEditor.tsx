@@ -1,7 +1,7 @@
 import { live } from '../lib/backend';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertTriangle, MapPin, Route, Trash2, Undo2 } from 'lucide-react';
+import { AlertTriangle, MapPin, RefreshCw, Route, Trash2, Undo2 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteMap } from '../components/RouteMap';
 import {
@@ -12,6 +12,7 @@ import {
   lookupAddressOnline,
   polylineDistanceKm,
 } from '../lib/geo';
+import { ART_OPTIONS, pickRouteIllustration } from '../lib/artwork';
 import {
   fetchRoadRoute,
   hasDistinctWaypoints,
@@ -19,11 +20,12 @@ import {
   waypointsEqual,
   type RoadRouteResult,
 } from '../lib/routing';
-import type { LatLng, RouteTag, SurfaceType } from '../types';
+import type { LatLng, RouteItem, RouteTag, SurfaceType } from '../types';
 
 const ALL_TAGS: RouteTag[] = [
   'curves',
   'mountain',
+  'coastal',
   'scenic',
   'desert',
   'forest',
@@ -31,18 +33,6 @@ const ALL_TAGS: RouteTag[] = [
   'dirt',
   'touring',
   'water',
-];
-
-const ART_OPTIONS = [
-  { label: 'Yarnell Sunset Switchbacks', value: '/yarnell.webp' },
-  { label: 'Bartlett Desert Lake', value: '/bartlett.webp' },
-  { label: 'Seven Springs / Gravel Wash', value: '/gravel.webp' },
-  { label: 'Castle Hot Springs Canyon', value: '/castle.webp' },
-  { label: 'Oak Creek Pines', value: '/pines.webp' },
-  { label: 'Mingus Mountain', value: '/mingus.webp' },
-  { label: 'Apache Trail', value: '/apache.webp' },
-  { label: 'Mount Lemmon', value: '/lemmon.webp' },
-  { label: 'Beeline Rim Run', value: '/beeline.webp' },
 ];
 
 export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
@@ -55,18 +45,19 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const [title, setTitle] = useState(existing?.title ?? '');
   const [shortTitle, setShortTitle] = useState(existing?.shortTitle ?? '');
   const [subtitle, setSubtitle] = useState(existing?.subtitle ?? '');
-  const [region, setRegion] = useState(existing?.region ?? (live?'':'Central Arizona'));
+  const [region, setRegion] = useState(existing?.region ?? (live ? '' : 'Central Arizona'));
   const [description, setDescription] = useState(existing?.description ?? '');
   const [roadNotes, setRoadNotes] = useState(
     existing?.roadNotes ?? 'Verify live road closures, weather, and surface conditions before departing.',
   );
   const [surface, setSurface] = useState<SurfaceType>(existing?.surface ?? 'paved');
-  const [difficulty, setDifficulty] = useState<'Moderate' | 'Technical' | 'Backcountry' | 'Unknown'>(
+  const [difficulty, setDifficulty] = useState<RouteItem['difficulty']>(
     existing?.difficulty ?? 'Moderate',
   );
-  const [elevationGainFt, setElevationGainFt] = useState(String(existing?.elevationGainFt ?? (live?0:1200)));
-  const [peakElevationFt, setPeakElevationFt] = useState(String(existing?.peakElevationFt ?? (live?0:4500)));
+  const [elevationGainFt, setElevationGainFt] = useState(String(existing?.elevationGainFt ?? 0));
+  const [peakElevationFt, setPeakElevationFt] = useState(String(existing?.peakElevationFt ?? 0));
   const [heroImage, setHeroImage] = useState(existing?.heroImage ?? '/yarnell.webp');
+  const [hasCustomArtwork, setHasCustomArtwork] = useState<boolean>(Boolean(existing?.hasCustomArtwork));
   const [tags, setTags] = useState<Set<RouteTag>>(new Set(existing?.tags ?? ['scenic', 'curves']));
   const [waypoints, setWaypoints] = useState<LatLng[]>(existing?.waypoints ?? []);
   const [calculatedRoad, setCalculatedRoad] = useState<RoadRouteResult | null>(null);
@@ -76,6 +67,24 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const [endQuery, setEndQuery] = useState('');
   const [geoMsg, setGeoMsg] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+
+  const routingAbortRef = useRef<AbortController | null>(null);
+  const routingSeqRef = useRef(0);
+
+  const cancelRouting = useCallback(() => {
+    routingSeqRef.current += 1;
+    if (routingAbortRef.current) {
+      routingAbortRef.current.abort();
+      routingAbortRef.current = null;
+    }
+    setRoutingLoading(false);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cancelRouting();
+    };
+  }, [cancelRouting]);
 
   useEffect(() => {
     if (mode === 'edit' && existing) {
@@ -90,14 +99,38 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       setElevationGainFt(String(existing.elevationGainFt));
       setPeakElevationFt(String(existing.peakElevationFt));
       setHeroImage(existing.heroImage);
+      setHasCustomArtwork(Boolean(existing.hasCustomArtwork));
       setTags(new Set(existing.tags));
       setWaypoints(existing.waypoints);
       setCalculatedRoad(null);
       setRoutingError(null);
+      cancelRouting();
     }
-  }, [mode, existing?.id]);
+  }, [mode, existing?.id, cancelRouting]);
+
+  // Auto-select the best illustration while creating unless the rider explicitly chose one.
+  const recommendedArtwork = useMemo(
+    () =>
+      pickRouteIllustration({
+        surface,
+        difficulty,
+        tags: Array.from(tags),
+        title,
+        subtitle,
+        description,
+        region,
+      }),
+    [surface, difficulty, tags, title, subtitle, description, region],
+  );
+
+  useEffect(() => {
+    if (mode === 'create' && !hasCustomArtwork) {
+      setHeroImage(recommendedArtwork);
+    }
+  }, [mode, hasCustomArtwork, recommendedArtwork]);
 
   const updateWaypoints = (updater: (prev: LatLng[]) => LatLng[]) => {
+    cancelRouting();
     setWaypoints(updater);
     setCalculatedRoad(null);
     setRoutingError(null);
@@ -112,7 +145,14 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     [previewDistanceKm, surface],
   );
 
-  if (live && !state.stageSupport) return <p className="container section">Route editing requires the v2 database migration. Existing rides are still available.</p>;
+  if (live && !state.stageSupport) {
+    return (
+      <p className="container section">
+        Route editing requires the v2 database migration. Existing routes are still available.
+      </p>
+    );
+  }
+
   if (!activeUser) {
     return (
       <div className="container section">
@@ -122,7 +162,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             Open the rider menu to continue.
           </p>
           <Link to="/" className="btn btn-primary">
-            Back to stages
+            Back to routes
           </Link>
         </div>
       </div>
@@ -136,11 +176,11 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
           <h1 className="panel-title">Author-only edit</h1>
           <p style={{ color: 'var(--ink-muted)' }}>
             {existing
-              ? 'Only the rider who created this stage can edit or delete it. Switch to that rider in the top bar to modify it.'
-              : 'Stage not found.'}
+              ? 'Only the rider who created this route can edit or delete it.'
+              : 'Route not found.'}
           </p>
           <Link to={existing ? `/routes/${existing.id}` : '/search'} className="btn btn-primary">
-            {existing ? 'Return to stage' : 'Explore stages'}
+            {existing ? 'Return to route' : 'Explore routes'}
           </Link>
         </div>
       </div>
@@ -163,7 +203,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       lookupAddressOnline(endQuery),
     ]);
     if (!startMatch || !endMatch) {
-      setGeoMsg('Could not resolve one or both places. Enter an exact Arizona city, ZIP code, street address, or lat,lng pair.');
+      setGeoMsg('Could not resolve one or both places. Enter a city, ZIP code, street address, or lat,lng pair.');
       return;
     }
     updateWaypoints(() => [startMatch.coords, endMatch.coords]);
@@ -171,9 +211,17 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   };
 
   const handleCalculateRoad = async () => {
+    cancelRouting();
+    const seq = routingSeqRef.current;
+    const controller = new AbortController();
+    routingAbortRef.current = controller;
     setRoutingError(null);
     setRoutingLoading(true);
-    const outcome = await fetchRoadRoute(waypoints);
+    const outcome = await fetchRoadRoute(waypoints, { signal: controller.signal });
+    if (seq !== routingSeqRef.current || controller.signal.aborted || (!outcome.ok && outcome.aborted)) {
+      return;
+    }
+    routingAbortRef.current = null;
     if (outcome.ok) {
       setCalculatedRoad(outcome.route);
     } else {
@@ -188,7 +236,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     setFormError(null);
 
     if (!title.trim()) {
-      setFormError('Enter a stage title.');
+      setFormError('Enter a route title.');
       return;
     }
     if (!hasDistinctWaypoints(waypoints)) {
@@ -207,11 +255,12 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       previewDurationMinutes: previewDurationMin,
     });
 
+    const chosenArtwork = hasCustomArtwork ? heroImage : recommendedArtwork;
     const payload = {
       title: title.trim(),
-      shortTitle: shortTitle.trim() || title.trim().slice(0, 22),
-      subtitle: subtitle.trim() || `${region} motorcycle stage.`,
-      region: region.trim() || (live?'Community ride':'Arizona'),
+      shortTitle: shortTitle.trim() || title.trim().slice(0, 28),
+      subtitle: subtitle.trim() || (region.trim() ? `${region.trim()} motorcycle route.` : 'Community motorcycle route.'),
+      region: region.trim(),
       description: description.trim() || subtitle.trim() || title.trim(),
       roadNotes: roadNotes.trim() || 'Check road closures and weather before riding.',
       surface,
@@ -223,7 +272,8 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       waypoints,
       startPoint: waypoints[0],
       endPoint: waypoints[waypoints.length - 1],
-      heroImage,
+      heroImage: chosenArtwork,
+      hasCustomArtwork,
       heroObjectPosition: '75% 60%',
       tags: Array.from(tags),
     };
@@ -238,7 +288,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   };
 
   const handleDelete = async () => {
-    if (existing && window.confirm("Delete this route? This cannot be undone.") && await deleteRoute(existing.id)) {
+    if (existing && window.confirm('Delete this route? This cannot be undone.') && (await deleteRoute(existing.id))) {
       navigate('/profile');
     }
   };
@@ -247,23 +297,24 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     <div className="container section">
       <div className="section-header">
         <div>
-          <h1 className="section-title">{mode === 'create' ? 'Add Stage' : 'Edit Stage'}</h1>
+          <h1 className="section-title">{mode === 'create' ? 'Add Route' : 'Edit Route'}</h1>
           <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            Plot waypoints by clicking the map or entering Arizona cities / coordinates. {live?'Save to share this ride with the community.':'Changes save to your browser.'}
+            Plot waypoints by clicking the map or entering cities / coordinates.{' '}
+            {live ? 'Save to share this route with the community.' : 'Demo changes stay in memory for this session.'}
           </p>
         </div>
         {mode === 'edit' && existing && (
           <button type="button" className="btn btn-danger btn-sm" onClick={handleDelete}>
             <Trash2 size={14} aria-hidden="true" />
-            Delete stage
+            Delete route
           </button>
         )}
       </div>
 
       <form onSubmit={handleSubmit} className="detail-grid">
-        <div style={{ display: 'grid', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gap: '1.25rem', minWidth: 0 }}>
           <div className="panel" style={{ display: 'grid', gap: '0.9rem' }}>
-            <h2 className="panel-title" style={{ marginBottom: 0 }}>Stage waypoints</h2>
+            <h2 className="panel-title" style={{ marginBottom: 0 }}>Route waypoints</h2>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.65rem', alignItems: 'end' }}>
               <div className="field">
@@ -298,7 +349,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
               <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--course)' }}>{geoMsg}</p>
             )}
             <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--ink-dim)' }}>
-              Address lookup runs only on click via OpenStreetMap Nominatim (no autocomplete). Road routing is opt-in and sends these waypoints to the public OSRM demo server.
+              Address lookup runs only on click via OpenStreetMap Nominatim (no autocomplete). Road routing sends these waypoints to the public OSRM demo server (router.project-osrm.org).
             </p>
 
             <RouteMap
@@ -326,7 +377,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                   </>
                 ) : waypointsUnchanged && existing ? (
                   <>
-                    Saved stage:{' '}
+                    Saved route:{' '}
                     <strong style={{ color: 'var(--ink)' }}>
                       {formatDistance(existing.distanceKm, distanceUnit)}
                     </strong>{' '}
@@ -356,8 +407,8 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                   onClick={handleCalculateRoad}
                   disabled={routingLoading || !hasDistinctWaypoints(waypoints)}
                 >
-                  <Route size={14} aria-hidden="true" />
-                  {routingLoading ? 'Calculating...' : 'Calculate road route'}
+                  {routingError ? <RefreshCw size={14} aria-hidden="true" /> : <Route size={14} aria-hidden="true" />}
+                  {routingLoading ? 'Calculating...' : routingError ? 'Retry road route' : 'Calculate road route'}
                 </button>
                 <button
                   type="button"
@@ -394,11 +445,11 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
           </div>
         </div>
 
-        <div className="panel" style={{ display: 'grid', gap: '0.95rem' }}>
+        <div className="panel" style={{ display: 'grid', gap: '0.95rem', minWidth: 0 }}>
           <h2 className="panel-title" style={{ marginBottom: 0 }}>Details</h2>
 
           <div className="field">
-            <label htmlFor="route-title">Stage title *</label>
+            <label htmlFor="route-title">Route title *</label>
             <input
               id="route-title"
               type="text"
@@ -410,9 +461,9 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.75rem' }}>
             <div className="field">
-              <label htmlFor="route-short">Short strip label</label>
+              <label htmlFor="route-short">Short label</label>
               <input
                 id="route-short"
                 type="text"
@@ -453,7 +504,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
               className="textarea"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="What riders should expect along the stage..."
+              placeholder="What riders should expect along the route..."
             />
           </div>
 
@@ -468,7 +519,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.75rem' }}>
             <div className="field">
               <label htmlFor="route-surface">Surface</label>
               <select
@@ -477,7 +528,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                 value={surface}
                 onChange={(e) => setSurface(e.target.value as SurfaceType)}
               >
-                <option value="unknown">Unknown</option>
+                <option value="unknown">Not specified</option>
                 <option value="paved">Paved</option>
                 <option value="mixed">Mixed</option>
                 <option value="gravel">Gravel</option>
@@ -489,9 +540,9 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                 id="route-diff"
                 className="select"
                 value={difficulty}
-                onChange={(e) => setDifficulty(e.target.value as 'Moderate' | 'Technical' | 'Backcountry' | 'Unknown')}
+                onChange={(e) => setDifficulty(e.target.value as RouteItem['difficulty'])}
               >
-                <option value="Unknown">Unknown</option>
+                <option value="Unknown">Not specified</option>
                 <option value="Moderate">Moderate</option>
                 <option value="Technical">Technical</option>
                 <option value="Backcountry">Backcountry</option>
@@ -499,7 +550,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.75rem' }}>
             <div className="field">
               <label htmlFor="route-gain">Elevation gain (ft)</label>
               <input
@@ -525,12 +576,15 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
           </div>
 
           <div className="field">
-            <label htmlFor="route-art">Stage artwork</label>
+            <label htmlFor="route-art">Route artwork</label>
             <select
               id="route-art"
               className="select"
               value={heroImage}
-              onChange={(e) => setHeroImage(e.target.value)}
+              onChange={(e) => {
+                setHeroImage(e.target.value);
+                setHasCustomArtwork(true);
+              }}
             >
               {ART_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -564,12 +618,12 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end' }}>
+          <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
             <Link to={existing ? `/routes/${existing.id}` : '/search'} className="btn btn-ghost">
               Cancel
             </Link>
             <button type="submit" className="btn btn-primary">
-              {mode === 'create' ? 'Save stage' : 'Save changes'}
+              {mode === 'create' ? 'Save route' : 'Save changes'}
             </button>
           </div>
         </div>

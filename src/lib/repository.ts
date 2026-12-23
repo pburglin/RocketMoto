@@ -1,6 +1,8 @@
 import type { SupabaseClient, User } from '@supabase/supabase-js';
-import type { AppState, RiderProfile, RoutePhoto } from '../types.ts';
+import type { AppState, RiderProfile, RouteActivityInfo, RouteActivityKind, RoutePhoto } from '../types.ts';
 import { readRoute, validPoint } from './legacy.ts';
+import { normalizePhotoSource } from './artwork.ts';
+import type { CoverPhotoEntry } from './photoLoader.ts';
 
 export async function checked<T>(query: PromiseLike<{ data: T; error: { message: string; code?: string } | null }>) {
   const { data, error } = await query;
@@ -23,16 +25,80 @@ async function rows(client: SupabaseClient, table: string, fields: string, filte
   return result as Record<string, any>[];
 }
 
+const ACTIVITY_KINDS = new Set<RouteActivityKind>([
+  'completed', 'comment', 'save', 'vote', 'photo', 'updated', 'created',
+]);
+
 export async function photosFor(client: SupabaseClient, id: string): Promise<RoutePhoto[]> {
   const photos = await rows(client, 'route_photos', 'id,photo_blob,photo_url,caption,created_at,order', ['route_id', id]);
-  return photos.sort((a, b) => a.order - b.order).map(p => ({
-    id: p.id, routeId: id, url: p.photo_blob || p.photo_url || '', caption: p.caption ?? '', uploadedBy: '', createdAt: p.created_at,
-  })).filter(p => /^(https?:\/\/|data:image\/(png|jpe?g|gif|webp|avif);base64,)/i.test(p.url));
+  return photos
+    .sort((a, b) => (Number(a.order ?? 0) - Number(b.order ?? 0)))
+    .map(p => ({
+      id: p.id,
+      routeId: id,
+      url: normalizePhotoSource(p.photo_blob) ?? normalizePhotoSource(p.photo_url) ?? '',
+      caption: p.caption ?? '',
+      uploadedBy: '',
+      createdAt: p.created_at,
+    }))
+    .filter(p => p.url.length > 0);
+}
+
+/**
+ * Bounded single-photo fetch for card/hero photo-first display.
+ * Avoids pulling all route photos or large blobs eagerly at startup.
+ */
+export async function coverPhotoFor(client: SupabaseClient, routeId: string): Promise<CoverPhotoEntry | null> {
+  const { data, error } = await client
+    .from('route_photos')
+    .select('id,photo_blob,photo_url,caption,created_at,order')
+    .eq('route_id', routeId)
+    .order('order', { ascending: true })
+    .limit(5);
+  if (error) throw Object.assign(new Error(error.message), { code: error.code });
+  const list = (data as Record<string, any>[] | null) ?? [];
+  const valid = list
+    .map((row) => ({
+      url: normalizePhotoSource(row.photo_blob) ?? normalizePhotoSource(row.photo_url),
+      caption: typeof row.caption === 'string' ? row.caption : '',
+    }))
+    .filter((item): item is { url: string; caption: string } => Boolean(item.url));
+  if (valid.length === 0) return null;
+  return {
+    url: valid[0].url,
+    caption: valid[0].caption,
+    candidates: valid.map((item) => item.url),
+  };
+}
+
+export async function loadServerActivity(client: SupabaseClient): Promise<Record<string, RouteActivityInfo> | null> {
+  const { data, error } = await client.rpc('route_activity_timestamps');
+  if (error) {
+    if (['42883', '42P01', 'PGRST202', 'PGRST205'].includes(error.code ?? '')) {
+      return null;
+    }
+    throw Object.assign(new Error(error.message), { code: error.code });
+  }
+  if (!Array.isArray(data)) return {};
+  const map: Record<string, RouteActivityInfo> = {};
+  for (const row of data as Record<string, any>[]) {
+    if (typeof row?.route_id !== 'string') continue;
+    const rawKind = typeof row.last_activity_kind === 'string' ? row.last_activity_kind : undefined;
+    const kind = rawKind && ACTIVITY_KINDS.has(rawKind as RouteActivityKind)
+      ? (rawKind as RouteActivityKind)
+      : undefined;
+    map[row.route_id] = {
+      lastActivityAt: typeof row.last_activity_at === 'string' ? row.last_activity_at : null,
+      kind,
+      hasPhotos: typeof row.has_photos === 'boolean' ? row.has_photos : undefined,
+    };
+  }
+  return map;
 }
 
 export async function loadState(client: SupabaseClient, user: User | null): Promise<AppState> {
   const mine = (table: string, fields: string) => user ? rows(client, table, fields, ['user_id', user.id]) : [];
-  const [routes, extras, users, profile, ratings, marks, rides, comments, reports] = await Promise.all([
+  const [routes, extras, users, profile, ratings, marks, rides, comments, reports, serverActivity] = await Promise.all([
     rows(client, 'routes', 'id,title,description,start_point,end_point,distance,duration,created_by,created_at,upvotes,downvotes,route_tags(tag)'),
     rows(client, 'route_stages', 'route_id,details', undefined, 'route_id').catch(e => {
       if (['42P01', 'PGRST205'].includes(e.code)) return null;
@@ -44,14 +110,25 @@ export async function loadState(client: SupabaseClient, user: User | null): Prom
     rows(client, 'completed_routes', 'id,route_id,user_id,completed_at'),
     rows(client, 'route_comments', 'id,route_id,user_id,content,created_at'),
     mine('route_reports', 'id,route_id,details,created_at'),
+    loadServerActivity(client).catch(e => {
+      if (['42883', '42P01', 'PGRST202', 'PGRST205'].includes(e.code)) return null;
+      throw e;
+    }),
   ]);
   if (user && !profile) throw new Error('Profile missing');
   const meta = user?.user_metadata ?? {};
   const [lat, lng] = String(profile?.location ?? '').split(',').map(Number);
   const coords = validPoint({ lat, lng }) ? { lat, lng } : null;
   const details = new Map(extras?.map(x => [x.route_id, x.details]));
+  const useCurrentLocation = typeof meta.useCurrentLocation === 'boolean' ? meta.useCurrentLocation : true;
+  const autoRoadRouting = typeof meta.autoRoadRouting === 'boolean' ? meta.autoRoadRouting : false;
   return {
-    version: 2, activeUserId: user?.id ?? null, manualLocation: null, stageSupport: extras !== null,
+    version: 2,
+    activeUserId: user?.id ?? null,
+    manualLocation: null,
+    stageSupport: extras !== null,
+    activitySupport: serverActivity !== null,
+    serverActivity: serverActivity ?? undefined,
     routes: routes.sort((a, b) => b.created_at.localeCompare(a.created_at))
       .map((r, i) => readRoute(r as Parameters<typeof readRoute>[0], i, details.get(r.id) ?? {})),
     users: users.map(u => {
@@ -62,7 +139,9 @@ export async function loadState(client: SupabaseClient, user: User | null): Prom
         avatarInitials: u.username.slice(0, 2).toUpperCase(), accentColor: '#996127', createdAt: u.created_at,
         homeCoords: own ? coords : null, homeBase: own ? (label('homeBase') || profile?.location || '') : '',
         bike: label('bike'), bio: label('bio'), theme: own && profile?.theme === 'light' ? 'light' : 'dark',
-        distanceUnit: own && profile?.distance_unit === 'km' ? 'km' : 'mi'
+        distanceUnit: own && profile?.distance_unit === 'km' ? 'km' : 'mi',
+        useCurrentLocation: own ? useCurrentLocation : true,
+        autoRoadRouting: own ? autoRoadRouting : false,
       };
     }),
     ratings: ratings.map(r => ({ routeId: r.route_id, userId: user!.id, value: (r.rating_type ? r.rating_type === 'up' : r.rating) ? 1 : -1 })),

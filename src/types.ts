@@ -5,6 +5,7 @@ export type RouteTag =
   | 'scenic'
   | 'curves'
   | 'mountain'
+  | 'coastal'
   | 'desert'
   | 'forest'
   | 'street'
@@ -19,6 +20,21 @@ export interface LatLng {
   lng: number;
 }
 
+export type RouteActivityKind =
+  | 'completed'
+  | 'comment'
+  | 'save'
+  | 'vote'
+  | 'photo'
+  | 'updated'
+  | 'created';
+
+export interface RouteActivityInfo {
+  lastActivityAt: string | null;
+  kind?: RouteActivityKind;
+  hasPhotos?: boolean;
+}
+
 export interface RiderProfile {
   id: string;
   username: string;
@@ -31,6 +47,8 @@ export interface RiderProfile {
   accentColor: string;
   distanceUnit: DistanceUnit;
   theme: ThemeMode;
+  useCurrentLocation: boolean;
+  autoRoadRouting: boolean;
   createdAt: string;
 }
 
@@ -64,6 +82,7 @@ export interface RouteRating {
   routeId: string;
   userId: string;
   value: 1 | -1;
+  createdAt?: string;
 }
 
 export interface RouteCompletion {
@@ -94,9 +113,11 @@ export interface RouteItem {
   endPoint: LatLng;
   heroImage: string;
   heroObjectPosition: string;
+  hasCustomArtwork?: boolean;
   tags: RouteTag[];
   createdBy: string;
   createdAt: string;
+  updatedAt?: string;
   baseUpvotes: number;
   baseDownvotes: number;
   featured?: boolean;
@@ -104,6 +125,7 @@ export interface RouteItem {
 
 export interface AppState {
   stageSupport?: boolean;
+  activitySupport?: boolean;
   version: number;
   activeUserId: string | null;
   users: RiderProfile[];
@@ -113,6 +135,8 @@ export interface AppState {
   reports: RouteReport[];
   ratings: RouteRating[];
   bookmarks: Record<string, string[]>; // userId -> routeIds[]
+  bookmarkTimestamps?: Record<string, string>; // routeId -> latest save ISO
+  serverActivity?: Record<string, RouteActivityInfo>;
   completions: RouteCompletion[];
   manualLocation: {
     label: string;
