@@ -34,13 +34,13 @@ export function Leaderboards() {
         <div className="panel" style={{ overflowX: 'auto' }}>
           <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <ThumbsUp size={18} color="var(--course)" aria-hidden="true" />
-            Top stages by score
+            Top routes by score
           </h2>
           <table className="data-table">
             <thead>
               <tr>
                 <th>#</th>
-                <th>Stage</th>
+                <th>Route</th>
                 <th>Length</th>
                 <th>Score</th>
                 <th>Ridden</th>
@@ -76,7 +76,7 @@ export function Leaderboards() {
             <thead>
               <tr>
                 <th>Rider</th>
-                <th>Stages</th>
+                <th>Routes</th>
                 <th>Ridden</th>
                 <th>Notes</th>
               </tr>

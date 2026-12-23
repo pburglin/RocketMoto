@@ -166,7 +166,7 @@ export function RouteMap({
             ? 'Road geometry calculated via OSRM public driving API (OpenStreetMap data). Verify closures before riding.'
             : interactive
               ? 'Click anywhere on the map to append a waypoint. Dashed yellow line shows straight-line segment preview.'
-              : 'Yellow corridor connects illustrative stage waypoints. Verify live roads before departing.'}
+              : 'Yellow corridor connects illustrative route waypoints. Verify live roads before departing.'}
         </span>
         <span className="tabular">{waypoints.length} waypoint{waypoints.length === 1 ? '' : 's'}</span>
       </div>

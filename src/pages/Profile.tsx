@@ -13,8 +13,12 @@ export function Profile() {
     activeUser,
     distanceUnit,
     theme,
+    useCurrentLocation,
+    autoRoadRouting,
     setDistanceUnit,
     setTheme,
+    setUseCurrentLocation,
+    setAutoRoadRouting,
     updateProfile,
     removeCompletion,
     resetDemoData,
@@ -26,14 +30,20 @@ export function Profile() {
   const [homeBase, setHomeBase] = useState(activeUser?.homeBase ?? '');
   const [bio, setBio] = useState(activeUser?.bio ?? '');
 
-  if (live && !activeUser) return <main className="container section" style={{maxWidth:500}}><Account /></main>;
+  if (live && !activeUser) {
+    return (
+      <main className="container section" style={{ maxWidth: 500 }}>
+        <Account />
+      </main>
+    );
+  }
   if (!activeUser) {
     return (
       <div className="container section">
         <div className="panel" style={{ maxWidth: 520, margin: '2rem auto', textAlign: 'center' }}>
           <h1 className="panel-title">Guest mode</h1>
           <p style={{ color: 'var(--ink-muted)' }}>
-            Pick a demo rider in the top bar to manage profile details, units, theme, and ride history.
+            Pick a demo rider in the top bar to manage profile details, preferences, and ride history.
           </p>
         </div>
       </div>
@@ -66,7 +76,7 @@ export function Profile() {
       homeBase: matched ? matched.label : homeBase.trim(),
       homeCoords: matched ? matched.coords : homeBase.trim() ? activeUser.homeCoords : null,
     });
-    if(saved!==false) setEditing(false);
+    if (saved !== false) setEditing(false);
   };
 
   return (
@@ -75,37 +85,46 @@ export function Profile() {
         <div>
           <h1 className="section-title">Rider Profile</h1>
           <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            {live?'Preferences and history are saved to your account.':'Preferences and history persist locally in this browser.'}
+            {live
+              ? 'Preferences and history are saved to your account.'
+              : 'Demo mode keeps changes in memory only for this session.'}
           </p>
         </div>
-        {!live && <button type="button" className="btn btn-ghost btn-sm" onClick={resetDemoData}>
-          Reset demo data
-        </button>}
+        {!live && (
+          <button type="button" className="btn btn-ghost btn-sm" onClick={resetDemoData}>
+            Reset demo data
+          </button>
+        )}
       </div>
 
       <div className="detail-grid" style={{ alignItems: 'start' }}>
-        <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
+        <div className="panel" style={{ display: 'grid', gap: '1rem', minWidth: 0 }}>
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
             <div className="avatar-dot avatar-lg" style={{ backgroundColor: activeUser.accentColor }} aria-hidden="true">
               {activeUser.avatarInitials}
             </div>
-            <div>
+            <div style={{ minWidth: 0 }}>
               <h2 className="font-display" style={{ margin: 0, fontSize: '1.85rem', textTransform: 'uppercase', lineHeight: 1 }}>
                 {activeUser.displayName}
               </h2>
               <div style={{ fontSize: '0.85rem', color: 'var(--ink-muted)', marginTop: '0.2rem' }}>
-                @{activeUser.username} · {activeUser.homeBase}
+                @{activeUser.username}
+                {activeUser.homeBase ? ` · ${activeUser.homeBase}` : ''}
               </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--course)' }}>{activeUser.bike}</div>
+              {activeUser.bike && (
+                <div style={{ fontSize: '0.82rem', color: 'var(--course)' }}>{activeUser.bike}</div>
+              )}
             </div>
           </div>
 
-          <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: '0.92rem' }}>{activeUser.bio}</p>
+          {activeUser.bio && (
+            <p style={{ margin: 0, color: 'var(--ink-muted)', fontSize: '0.92rem' }}>{activeUser.bio}</p>
+          )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '0.75rem 0', textAlign: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '0.75rem 0', textAlign: 'center' }}>
             <div>
               <div className="font-display tabular" style={{ fontSize: '1.6rem', fontWeight: 800 }}>{myRoutes.length}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--ink-dim)', textTransform: 'uppercase' }}>Stages</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--ink-dim)', textTransform: 'uppercase' }}>Routes</div>
             </div>
             <div>
               <div className="font-display tabular" style={{ fontSize: '1.6rem', fontWeight: 800 }}>{myCompletions.length}</div>
@@ -117,8 +136,8 @@ export function Profile() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gap: '0.85rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Distance units</span>
               <div style={{ display: 'flex', gap: '0.35rem' }}>
                 <button
@@ -138,7 +157,7 @@ export function Profile() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Interface theme</span>
               <div style={{ display: 'flex', gap: '0.35rem' }}>
                 <button
@@ -159,6 +178,38 @@ export function Profile() {
                 </button>
               </div>
             </div>
+
+            <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem', display: 'grid', gap: '0.85rem' }}>
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer' }}>
+                <span style={{ display: 'grid', gap: '0.18rem' }}>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Use current location</span>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
+                    Requests browser GPS once on Routes home. Manual location always wins; falls back to your profile home base or ZIP if denied.
+                  </span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={useCurrentLocation}
+                  onChange={(e) => void setUseCurrentLocation(e.target.checked)}
+                  style={{ width: 18, height: 18, marginTop: 2, accentColor: 'var(--accent)', flexShrink: 0 }}
+                />
+              </label>
+
+              <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', cursor: 'pointer' }}>
+                <span style={{ display: 'grid', gap: '0.18rem' }}>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Automatic road routing</span>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
+                    Automatically fetches road geometry when opening a route detail page. Privacy notice: sends ordered route waypoints to the public OSRM demo server (router.project-osrm.org).
+                  </span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={autoRoadRouting}
+                  onChange={(e) => void setAutoRoadRouting(e.target.checked)}
+                  style={{ width: 18, height: 18, marginTop: 2, accentColor: 'var(--accent)', flexShrink: 0 }}
+                />
+              </label>
+            </div>
           </div>
 
           {!editing ? (
@@ -176,7 +227,8 @@ export function Profile() {
                 <input id="prof-bike" className="input" value={bike} onChange={(e) => setBike(e.target.value)} />
               </div>
               <div className="field">
-                {live && <small>Saved coordinates may be public. Use a nearby city instead of a home address.</small>}<label htmlFor="prof-home">Home base (AZ city or ZIP)</label>
+                {live && <small>Saved coordinates may be public. Use a nearby city instead of a home address.</small>}
+                <label htmlFor="prof-home">Home base (AZ city or ZIP)</label>
                 <input id="prof-home" className="input" value={homeBase} onChange={(e) => setHomeBase(e.target.value)} />
               </div>
               <div className="field">
@@ -191,7 +243,7 @@ export function Profile() {
           )}
         </div>
 
-        <div className="panel" style={{ display: 'grid', gap: '0.85rem' }}>
+        <div className="panel" style={{ display: 'grid', gap: '0.85rem', minWidth: 0 }}>
           <h2 className="panel-title" style={{ marginBottom: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <Check size={18} color="var(--ok)" aria-hidden="true" />
             Completion history ({myCompletions.length})
@@ -213,13 +265,13 @@ export function Profile() {
                       borderBottom: '1px solid var(--line)',
                     }}
                   >
-                    <div>
+                    <div style={{ minWidth: 0 }}>
                       {route ? (
                         <Link to={`/routes/${route.id}`} style={{ fontWeight: 700, color: 'var(--ink)' }}>
-                          STG {route.stageNumber}: {route.title}
+                          RTE {route.stageNumber}: {route.title}
                         </Link>
                       ) : (
-                        <span>Deleted stage</span>
+                        <span>Deleted route</span>
                       )}
                       <div style={{ fontSize: '0.8rem', color: 'var(--ink-dim)' }} className="tabular">
                         {formatDateShort(comp.completedAt)}
@@ -241,7 +293,7 @@ export function Profile() {
             </div>
           ) : (
             <p style={{ margin: 0, color: 'var(--ink-dim)', fontSize: '0.9rem' }}>
-              You have not logged any completed stages yet.
+              You have not logged any completed routes yet.
             </p>
           )}
         </div>
@@ -249,9 +301,9 @@ export function Profile() {
 
       <section style={{ marginTop: '2.5rem' }}>
         <div className="section-header">
-          <h2 className="section-title">My Created Stages</h2>
+          <h2 className="section-title">My Created Routes</h2>
           <Link to="/routes/new" className="btn btn-primary btn-sm">
-            Add stage
+            Add route
           </Link>
         </div>
 
@@ -263,7 +315,7 @@ export function Profile() {
           </div>
         ) : (
           <div className="panel" style={{ textAlign: 'center', padding: '2rem' }}>
-            <p style={{ margin: 0, color: 'var(--ink-muted)' }}>No stages created yet under this rider.</p>
+            <p style={{ margin: 0, color: 'var(--ink-muted)' }}>No routes created yet under this rider.</p>
           </div>
         )}
       </section>

@@ -48,6 +48,11 @@ function mock(authenticated: boolean) {
           assert.deepEqual(JSON.parse(String(init.body)), { theme: 'dark', distance_unit: 'mi', location: '33.000000, -112.000000' });
           return Response.json({ id: 'owner' });
         }
+        if (url.pathname.includes('/rpc/route_activity_timestamps')) {
+          return authenticated
+            ? Response.json([{ route_id: ride.id, last_activity_at: ride.created_at, last_activity_kind: 'created', has_photos: true }])
+            : Response.json({ code: 'PGRST202', message: 'Missing function' }, { status: 404 });
+        }
         if (table === 'route_stages' && !authenticated) return Response.json({ code: 'PGRST205', message: 'Missing extension' }, { status: 404 });
         if (['route_ratings', 'route_bookmarks', 'route_reports'].includes(table)) assert.equal(params.get('user_id'), 'eq.owner');
         if (table === 'users' && params.get('id')) {

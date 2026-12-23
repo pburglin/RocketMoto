@@ -1,4 +1,10 @@
 import type { LatLng, RouteItem, RouteTag } from '../types.ts';
+import {
+  isAllowedIllustration,
+  normalizeDifficulty,
+  normalizeSurface,
+  pickRouteIllustration,
+} from './artwork.ts';
 
 export function validPoint(value: unknown): value is LatLng {
   const p = value as LatLng;
@@ -33,16 +39,37 @@ export function readRoute(row: LegacyRoute, index: number, extra: Partial<RouteI
     && matches(stops[0], startPoint) && matches(stops[stops.length - 1], endPoint);
   const meta = aligned ? extra : {};
   const text = (v: unknown, fallback = '') => typeof v === 'string' ? v : fallback;
+  const surface = normalizeSurface(meta.surface);
+  const difficulty = normalizeDifficulty(meta.difficulty);
+  const tags = row.route_tags.map(t => t.tag as RouteTag);
+  const rawHero = text(meta.heroImage);
+  const hasExplicitArt = Boolean(meta.hasCustomArtwork) && isAllowedIllustration(rawHero);
+  const computedArt = pickRouteIllustration({
+    surface,
+    difficulty,
+    tags,
+    title: row.title,
+    subtitle: text(meta.subtitle, row.description?.slice(0, 140) ?? ''),
+    description: row.description ?? '',
+    region: text(meta.region, ''),
+  });
+  const heroImage = hasExplicitArt
+    ? rawHero
+    : (isAllowedIllustration(rawHero) && rawHero !== '/yarnell.webp' ? rawHero : computedArt);
   return {
-    id: row.id, createdBy: row.created_by, createdAt: row.created_at, title: row.title,
+    id: row.id, createdBy: row.created_by, createdAt: row.created_at,
+    updatedAt: typeof extra.updatedAt === 'string' ? extra.updatedAt : undefined,
+    title: row.title,
     stageNumber: String(index + 1).padStart(2, '0'), description: row.description ?? '',
     shortTitle: text(meta.shortTitle, row.title), subtitle: text(meta.subtitle, row.description?.slice(0, 140) ?? ''),
-    region: text(meta.region, 'Community ride'), roadNotes: text(meta.roadNotes, 'Only endpoints are recorded. Verify the road before riding.'),
-    surface: meta.surface && ['mixed', 'gravel', 'paved'].includes(meta.surface) ? meta.surface : 'unknown',
-    difficulty: meta.difficulty && ['Technical', 'Moderate', 'Backcountry'].includes(meta.difficulty) ? meta.difficulty : 'Unknown',
+    region: text(meta.region, ''),
+    roadNotes: text(meta.roadNotes, 'Only endpoints are recorded. Verify the road before riding.'),
+    surface,
+    difficulty,
     elevationGainFt: Number(meta.elevationGainFt ?? 0), peakElevationFt: Number(meta.peakElevationFt ?? 0),
-    heroImage: /^\/[a-z0-9-]+\.webp$/i.test(text(meta.heroImage)) ? meta.heroImage! : '/yarnell.webp',
-    heroObjectPosition: '75% 60%', tags: row.route_tags.map(t => t.tag as RouteTag),
+    heroImage,
+    hasCustomArtwork: hasExplicitArt,
+    heroObjectPosition: '75% 60%', tags,
     startPoint, endPoint, waypoints: aligned ? stops : [startPoint, endPoint],
     distanceKm: Number(row.distance), durationMinutes: minutes(row.duration),
     baseUpvotes: row.upvotes ?? 0, baseDownvotes: row.downvotes ?? 0,

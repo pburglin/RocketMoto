@@ -35,14 +35,14 @@ export function FAQ() {
 
       <div style={{ display: 'grid', gap: '1.5rem' }}>
         <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>How do I find stages near me?</h2>
+          <h2 className="panel-title" style={{ marginBottom: 0 }}>How do I find routes near me?</h2>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Use the Near me button to read your browser GPS location, or type an Arizona city, ZIP code (such as 85331, 86301, or 85701), or a lat,lng pair into the origin field. Distances sort straight-line to each stage start point.
+            Use the Near me button to read your browser GPS location, or type an Arizona city, ZIP code (such as 85331, 86301, or 85701), or a lat,lng pair into the origin field. Distances sort straight-line to each route start point.
           </p>
         </section>
 
         <section className="panel" style={{ display: 'grid', gap: '0.75rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>What do the stage tags mean?</h2>
+          <h2 className="panel-title" style={{ marginBottom: 0 }}>What do the route tags mean?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.65rem' }}>
             {TAG_GLOSSARY.map((item) => (
               <div key={item.name} style={{ borderLeft: '2px solid var(--course)', paddingLeft: '0.65rem' }}>
@@ -56,28 +56,28 @@ export function FAQ() {
         <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
           <h2 className="panel-title" style={{ marginBottom: 0 }}>How do Google Maps directions work?</h2>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Each stage briefing includes two links: one opens the stage waypoints in Google Maps as a multi-stop route, and the other routes from your active origin directly to the start point. Always confirm the path Google proposes before leaving—avoid unpaved detours on street tires.
+            Each route page includes two links: one opens the route waypoints in Google Maps as a multi-stop route, and the other routes from your active origin directly to the start point. Always confirm the path Google proposes before leaving—avoid unpaved detours on street tires.
           </p>
         </section>
 
         <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
           <h2 className="panel-title" style={{ marginBottom: 0 }}>Where is my data stored?</h2>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            {live?'RocketMoto uses Supabase for accounts and ride data. Routes, comments, photos and ride completions can be public. Keep sensitive information out of your profile and ride details.':'RocketMoto v2 runs completely in your browser with no external keys or database connection required. New routes, edits, comments, photos, favorites, completions, votes, reports, and rider preferences persist in localStorage. Switch demo riders from the top bar to test author-only editing, or reset demo data anytime from your profile menu.'}
+            {live ? 'RocketMoto uses Supabase for accounts and ride data. Routes, comments, photos and ride completions can be public. Keep sensitive information out of your profile and ride details.' : 'In demo mode, RocketMoto keeps all app data strictly in memory for the current session (no localStorage). Refreshing resets demo changes. Switch demo riders from the top bar to test author-only editing.'}
           </p>
         </section>
 
         <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>Can I add or edit my own stages?</h2>
+          <h2 className="panel-title" style={{ marginBottom: 0 }}>Can I add or edit my own routes?</h2>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Yes. Open <Link to="/routes/new" style={{ color: 'var(--course)', textDecoration: 'underline' }}>Add route</Link>, click points directly on the interactive map or enter Arizona cities to seed start and end coordinates, preview straight-line distance and estimated time, and save. Only the creator can edit the stage. Linked contributions can prevent deletion.
+            Yes. Open <Link to="/routes/new" style={{ color: 'var(--course)', textDecoration: 'underline' }}>Add route</Link>, click points directly on the interactive map or enter cities to seed start and end coordinates, preview straight-line distance and estimated time, and save. Only the creator can edit the route. Linked contributions can prevent deletion.
           </p>
         </section>
 
         <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
           <h2 className="panel-title" style={{ marginBottom: 0 }}>How do I report inaccurate or unsafe routes?</h2>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            On any stage detail page, open the Report issue section, pick a reason (closure, surface hazard, inaccurate waypoints, or safety), and submit details. {live?'Reports are saved for review. For emergencies, contact local emergency services.':'In demo mode reports stay on this device.'}
+            On any route detail page, open the Report issue section, pick a reason (closure, surface hazard, inaccurate waypoints, or safety), and submit details. {live ? 'Reports are saved for review. For emergencies, contact local emergency services.' : 'In demo mode reports stay in memory only.'}
           </p>
         </section>
 

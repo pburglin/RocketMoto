@@ -27,7 +27,7 @@ export function TopBar() {
   }, []);
 
   const navItems = [
-    { to: '/', label: 'Stages', end: true },
+    { to: '/', label: 'Routes', end: true },
     { to: '/search', label: 'Explore' },
     { to: '/favorites', label: 'Favorites' },
     { to: '/leaderboards', label: 'Leaderboards' },
@@ -37,14 +37,14 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <Link to="/" className="brand" aria-label="RocketMoto home">
+          <Link to="/" className="brand" aria-label="RocketMoto home">
           <span className="brand-mark" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="square">
               <path d="M4 18 L11 6 L15 13 L20 6" />
               <path d="M4 18 H20" strokeOpacity="0.65" />
             </svg>
           </span>
-          <span>RocketMoto</span>
+          <span className="brand-name">RocketMoto</span>
         </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
@@ -95,7 +95,7 @@ export function TopBar() {
               ) : (
                 <>
                   <User size={15} aria-hidden="true" />
-                  <span>{live?'Sign in':'Guest'}</span>
+                  <span className="rider-pill-name">{live ? 'Sign in' : 'Guest'}</span>
                 </>
               )}
               <ChevronDown size={14} aria-hidden="true" />
@@ -112,7 +112,7 @@ export function TopBar() {
             {!live && riderOpen && (
               <div className="dropdown-menu" role="menu">
                 <div style={{ padding: '0.35rem 0.6rem', fontSize: '0.72rem', color: 'var(--ink-dim)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                  Local demo rider
+                  Demo rider (in-memory)
                 </div>
                 {state.users.map((rider) => (
                   <button
@@ -161,7 +161,7 @@ export function TopBar() {
                     }}
                   >
                     <RotateCcw size={15} aria-hidden="true" />
-                    <span>Reset local demo data</span>
+                    <span>Reset demo data</span>
                   </button>
                 </div>
               </div>

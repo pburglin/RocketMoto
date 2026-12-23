@@ -1,5 +1,5 @@
 import { live } from '../lib/backend';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -10,8 +10,11 @@ import {
   Edit3,
   ExternalLink,
   Flag,
+  ImageOff,
+  Maximize2,
   MessageSquare,
   Navigation,
+  RefreshCw,
   Route,
   ThumbsDown,
   ThumbsUp,
@@ -19,6 +22,8 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteMap } from '../components/RouteMap';
+import { RouteImage } from '../components/RouteImage';
+import { PhotoLightbox, type LightboxPhoto } from '../components/PhotoLightbox';
 import {
   buildGoogleDirectionsUrl,
   formatCoord,
@@ -27,6 +32,12 @@ import {
   formatDuration,
   formatElevation,
 } from '../lib/geo';
+import {
+  formatDifficultyLabel,
+  formatRouteMeta,
+  formatSurfaceLabel,
+  normalizePhotoSource,
+} from '../lib/artwork';
 import { fetchRoadRoute, type RoadRouteResult } from '../lib/routing';
 import type { RouteReport } from '../types';
 
@@ -38,6 +49,7 @@ export function RouteDetails() {
     activeUser,
     distanceUnit,
     theme,
+    autoRoadRouting,
     activeLocation,
     getRouteStats,
     toggleVote,
@@ -50,10 +62,16 @@ export function RouteDetails() {
   } = useApp();
 
   const route = state.routes.find((r) => r.id === id);
+  const waypointsKey = route
+    ? route.waypoints.map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`).join(';')
+    : '';
+  const waypointsRef = useRef(route?.waypoints ?? []);
+  waypointsRef.current = route?.waypoints ?? [];
 
   const [commentText, setCommentText] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
   const [photoCaption, setPhotoCaption] = useState('');
+  const [photoError, setPhotoError] = useState<string | null>(null);
   const [showPhotoForm, setShowPhotoForm] = useState(false);
   const [showReportForm, setShowReportForm] = useState(false);
   const [reportReason, setReportReason] = useState<RouteReport['reason']>('surface');
@@ -62,22 +80,104 @@ export function RouteDetails() {
   const [calculatedRoad, setCalculatedRoad] = useState<RoadRouteResult | null>(null);
   const [routingLoading, setRoutingLoading] = useState(false);
   const [routingError, setRoutingError] = useState<string | null>(null);
+  const [brokenGallery, setBrokenGallery] = useState<Record<string, true>>({});
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const routeAbortRef = useRef<AbortController | null>(null);
+  const routeRequestSeqRef = useRef(0);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const cancelPendingRoute = useCallback(() => {
+    routeRequestSeqRef.current += 1;
+    if (routeAbortRef.current) {
+      routeAbortRef.current.abort();
+      routeAbortRef.current = null;
+    }
+    setRoutingLoading(false);
+  }, []);
+
+  const runRoadRouting = useCallback(
+    async (waypoints: { lat: number; lng: number }[]) => {
+      cancelPendingRoute();
+      const seq = routeRequestSeqRef.current;
+      const controller = new AbortController();
+      routeAbortRef.current = controller;
+      setRoutingLoading(true);
+      setRoutingError(null);
+
+      const outcome = await fetchRoadRoute(waypoints, { signal: controller.signal });
+
+      // Ignore stale or cancelled results.
+      if (seq !== routeRequestSeqRef.current || controller.signal.aborted || (!outcome.ok && outcome.aborted)) {
+        return;
+      }
+
+      routeAbortRef.current = null;
+      if (outcome.ok) {
+        setCalculatedRoad(outcome.route);
+        setRoutingError(null);
+      } else {
+        setCalculatedRoad(null);
+        setRoutingError(outcome.error);
+      }
+      setRoutingLoading(false);
+    },
+    [cancelPendingRoute],
+  );
+
+  // Cancel in-flight requests and reset state when route changes or unmounts.
   useEffect(() => {
     setCalculatedRoad(null);
     setRoutingError(null);
-  }, [id]);
+    setBrokenGallery({});
+    setLightboxIndex(null);
+    cancelPendingRoute();
+    return () => {
+      cancelPendingRoute();
+    };
+  }, [id, cancelPendingRoute]);
+
+  // Automatically calculate road geometry when the rider toggle is enabled.
+  useEffect(() => {
+    if (!route?.id || !waypointsKey) return;
+    if (!autoRoadRouting) {
+      cancelPendingRoute();
+      return;
+    }
+    void runRoadRouting(waypointsRef.current);
+    return () => {
+      cancelPendingRoute();
+    };
+  }, [route?.id, waypointsKey, autoRoadRouting, runRoadRouting, cancelPendingRoute]);
+
+  const photos = useMemo(() => {
+    if (!route) return [];
+    return state.photos
+      .filter((p) => p.routeId === route.id)
+      .map((p) => ({ ...p, url: normalizePhotoSource(p.url) ?? '' }))
+      .filter((p) => p.url.length > 0);
+  }, [state.photos, route]);
+
+  const lightboxPhotos: LightboxPhoto[] = useMemo(() => {
+    if (!route) return [];
+    return photos.map((p) => ({
+      id: p.id,
+      url: p.url,
+      caption: p.caption || undefined,
+      alt: p.caption || route.title,
+    }));
+  }, [photos, route]);
 
   if (!route) {
     return (
       <div className="container section">
         <div className="panel" style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center' }}>
-          <h1 className="panel-title">Stage not found</h1>
+          <h1 className="panel-title">Route not found</h1>
           <p style={{ color: 'var(--ink-muted)' }}>
-            This stage may have been removed or is unavailable.
+            This route may have been removed or is unavailable.
           </p>
           <Link to="/" className="btn btn-primary">
-            Back to stages
+            Back to routes
           </Link>
         </div>
       </div>
@@ -88,10 +188,13 @@ export function RouteDetails() {
   const creator = state.users.find((u) => u.id === route.createdBy);
   const isAuthor = activeUser?.id === route.createdBy;
   const comments = state.comments.filter((c) => c.routeId === route.id);
-  const photos = state.photos.filter((p) => p.routeId === route.id);
   const reports = state.reports.filter((rep) => rep.routeId === route.id && rep.userId === activeUser?.id);
 
-  const googleStageUrl = buildGoogleDirectionsUrl(route.waypoints);
+  const surfaceLabel = formatSurfaceLabel(route.surface);
+  const difficultyLabel = formatDifficultyLabel(route.difficulty);
+  const metaLine = formatRouteMeta([route.region, surfaceLabel, difficultyLabel]);
+
+  const googleRouteUrl = buildGoogleDirectionsUrl(route.waypoints);
   const googleToStartUrl = activeLocation
     ? buildGoogleDirectionsUrl([route.startPoint], activeLocation.coords)
     : `https://www.google.com/maps/dir/?api=1&destination=${route.startPoint.lat},${route.startPoint.lng}&travelmode=driving`;
@@ -99,14 +202,19 @@ export function RouteDetails() {
   const handleCommentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!commentText.trim()) return;
-    if(await addComment(route.id, commentText)===false) return;
+    if ((await addComment(route.id, commentText)) === false) return;
     setCommentText('');
   };
 
   const handlePhotoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!photoUrl.trim()) return;
-    if(await addPhoto(route.id, photoUrl, photoCaption)===false) return;
+    setPhotoError(null);
+    const normalized = normalizePhotoSource(photoUrl);
+    if (!normalized) {
+      setPhotoError('Enter a valid image URL (https://, blob:, or data:image) or pick an image file.');
+      return;
+    }
+    if ((await addPhoto(route.id, normalized, photoCaption)) === false) return;
     setPhotoUrl('');
     setPhotoCaption('');
     setShowPhotoForm(false);
@@ -114,11 +222,14 @@ export function RouteDetails() {
 
   const handlePhotoFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    setPhotoError(null);
     if (!file) return;
     if (!file.type.startsWith('image/')) {
+      setPhotoError('Select an image file (JPEG, PNG, WebP, GIF, or AVIF).');
       return;
     }
     if (file.size > 8 * 1024 * 1024) {
+      setPhotoError('Image must be 8 MB or smaller.');
       return;
     }
     const reader = new FileReader();
@@ -139,6 +250,9 @@ export function RouteDetails() {
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         setPhotoUrl(canvas.toDataURL('image/jpeg', 0.78));
       };
+      img.onerror = () => {
+        setPhotoError('Could not read that image file.');
+      };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
@@ -147,7 +261,7 @@ export function RouteDetails() {
   const handleReportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!reportDetails.trim()) return;
-    if(await addReport(route.id, reportReason, reportDetails)===false) return;
+    if ((await addReport(route.id, reportReason, reportDetails)) === false) return;
     setReportDetails('');
     setShowReportForm(false);
   };
@@ -158,49 +272,71 @@ export function RouteDetails() {
     }
   };
 
+  const openLightbox = (idx: number, triggerEl: HTMLElement | null) => {
+    lastTriggerRef.current = triggerEl;
+    setLightboxIndex(idx);
+  };
+
   return (
     <div>
       <section className="detail-hero">
-        <img
-          src={route.heroImage}
+        <RouteImage
+          route={route}
           alt={route.title}
+          eager
           style={{ objectPosition: route.heroObjectPosition }}
         />
         <div className="detail-hero-scrim" aria-hidden="true" />
         <div className="detail-hero-inner">
           <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem', color: '#e8b83a', fontWeight: 700, marginBottom: '0.75rem' }}>
             <ArrowLeft size={14} aria-hidden="true" />
-            All stages
+            All routes
           </Link>
-          <div className="stage-index-line tabular" style={{ marginBottom: '0.35rem' }}>
-            <span>Stage {route.stageNumber}</span>
-            <span>{route.region}</span>
-            <span>{route.surface} · {route.difficulty}</span>
+          <div className="stage-index-line tabular" style={{ marginBottom: '0.35rem', flexWrap: 'wrap' }}>
+            <span>Route {route.stageNumber}</span>
+            {metaLine && <span>{metaLine}</span>}
           </div>
-          <h1 className="hero-title" style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.25rem)' }}>
+          <h1 className="hero-title" style={{ fontSize: 'clamp(1.95rem, 5.2vw, 4.25rem)' }}>
             {route.title}
           </h1>
-          <p className="hero-subtitle" style={{ marginBottom: 0, marginTop: '0.6rem' }}>
-            {route.subtitle}
-          </p>
+          {route.subtitle && (
+            <p className="hero-subtitle" style={{ marginBottom: 0, marginTop: '0.6rem' }}>
+              {route.subtitle}
+            </p>
+          )}
+          {photos.length > 0 && (
+            <button
+              type="button"
+              className="btn btn-hero-secondary btn-sm"
+              style={{ marginTop: '0.9rem' }}
+              onClick={(e) => openLightbox(0, e.currentTarget)}
+            >
+              <Maximize2 size={14} aria-hidden="true" />
+              <span>View photos ({photos.length})</span>
+            </button>
+          )}
         </div>
       </section>
 
       <div className="container section">
         <div className="detail-grid">
-          <div style={{ display: 'grid', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gap: '1.5rem', minWidth: 0 }}>
             <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                {route.tags.map((tag) => (
-                  <Link key={tag} to={`/search?tag=${tag}`} className="tag-chip">
-                    {tag}
-                  </Link>
-                ))}
-              </div>
+              {route.tags.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                  {route.tags.map((tag) => (
+                    <Link key={tag} to={`/search?tag=${tag}`} className="tag-chip">
+                      {tag}
+                    </Link>
+                  ))}
+                </div>
+              )}
 
-              <p style={{ margin: 0, color: 'var(--ink)', lineHeight: 1.6, maxWidth: '72ch' }}>
-                {route.description}
-              </p>
+              {route.description && (
+                <p style={{ margin: 0, color: 'var(--ink)', lineHeight: 1.6, maxWidth: '72ch' }}>
+                  {route.description}
+                </p>
+              )}
 
               <div className="notice notice-warn" style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
                 <AlertTriangle size={17} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
@@ -242,7 +378,7 @@ export function RouteDetails() {
                 </button>
                 <button
                   type="button"
-                  className={`btn ${stats.isCompleted ? 'btn-secondary' : 'btn-secondary'} btn-sm`}
+                  className="btn btn-secondary btn-sm"
                   style={stats.isCompleted ? { borderColor: 'var(--ok)', color: 'var(--ok)' } : undefined}
                   onClick={() => toggleCompletion(route.id)}
                   aria-pressed={stats.isCompleted}
@@ -252,7 +388,7 @@ export function RouteDetails() {
                 </button>
 
                 {isAuthor && (
-                  <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.45rem' }}>
+                  <div style={{ marginLeft: 'auto', display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
                     <Link to={`/routes/${route.id}/edit`} className="btn btn-secondary btn-sm">
                       <Edit3 size={14} aria-hidden="true" />
                       Edit
@@ -267,7 +403,7 @@ export function RouteDetails() {
                         Delete
                       </button>
                     ) : (
-                      <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+                      <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' }}>
                         <button type="button" className="btn btn-danger btn-sm" onClick={handleDelete}>
                           Confirm delete
                         </button>
@@ -291,30 +427,29 @@ export function RouteDetails() {
                 label={`Interactive map for ${route.title}`}
               />
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
-                <span>
+                <span style={{ flex: '1 1 240px' }}>
                   {calculatedRoad
                     ? `Road route via OSRM: ${formatDistance(calculatedRoad.distanceKm, distanceUnit)} · ${formatDuration(calculatedRoad.durationMinutes)} (OpenStreetMap data).`
-                    : 'Opt-in only: clicking Calculate road route sends these waypoints to the public OSRM demo server (router.project-osrm.org).'}
+                    : autoRoadRouting
+                      ? 'Automatic road routing is enabled. Waypoints are sent to the public OSRM demo server (router.project-osrm.org).'
+                      : 'Road routing sends these waypoints to the public OSRM demo server (router.project-osrm.org). You can toggle automatic routing in your profile.'}
                 </span>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  disabled={routingLoading}
-                  onClick={async () => {
-                    setRoutingLoading(true);
-                    setRoutingError(null);
-                    const outcome = await fetchRoadRoute(route.waypoints);
-                    if (outcome.ok) setCalculatedRoad(outcome.route);
-                    else {
-                      setCalculatedRoad(null);
-                      setRoutingError(outcome.error);
-                    }
-                    setRoutingLoading(false);
-                  }}
-                >
-                  <Route size={14} aria-hidden="true" />
-                  {routingLoading ? 'Calculating...' : 'Calculate road route'}
-                </button>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  {routingLoading && (
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={cancelPendingRoute}>
+                      Cancel
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={routingLoading}
+                    onClick={() => void runRoadRouting(route.waypoints)}
+                  >
+                    {routingError ? <RefreshCw size={14} aria-hidden="true" /> : <Route size={14} aria-hidden="true" />}
+                    {routingLoading ? 'Calculating...' : routingError ? 'Retry road route' : 'Calculate road route'}
+                  </button>
+                </div>
               </div>
               {routingError && (
                 <p role="alert" style={{ margin: 0, fontSize: '0.82rem', color: 'var(--accent)' }}>
@@ -361,7 +496,7 @@ export function RouteDetails() {
                         >
                           {author?.avatarInitials ?? '?'}
                         </span>
-                        <div style={{ display: 'grid', gap: '0.2rem' }}>
+                        <div style={{ display: 'grid', gap: '0.2rem', minWidth: 0 }}>
                           <div style={{ fontSize: '0.84rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                             <strong>{author?.displayName ?? 'Rider'}</strong>
                             <span style={{ color: 'var(--ink-dim)' }}>{formatDateShort(comment.createdAt)}</span>
@@ -376,16 +511,16 @@ export function RouteDetails() {
                 </div>
               ) : (
                 <p style={{ margin: 0, color: 'var(--ink-dim)', fontSize: '0.88rem' }}>
-                  No rider notes yet for this stage.
+                  No rider notes yet for this route.
                 </p>
               )}
             </div>
           </div>
 
-          <aside style={{ display: 'grid', gap: '1.25rem' }}>
+          <aside style={{ display: 'grid', gap: '1.25rem', minWidth: 0 }}>
             <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
-              <h2 className="panel-title" style={{ marginBottom: 0 }}>Stage telemetry</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+              <h2 className="panel-title" style={{ marginBottom: 0 }}>Route telemetry</h2>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.85rem' }}>
                 <div>
                   <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Distance</div>
                   <div className="font-display tabular" style={{ fontSize: '1.65rem', fontWeight: 800 }}>
@@ -401,15 +536,31 @@ export function RouteDetails() {
                 <div>
                   <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Elevation gain</div>
                   <div className="font-display tabular" style={{ fontSize: '1.45rem', fontWeight: 800 }}>
-                    {route.elevationGainFt?'+'+formatElevation(route.elevationGainFt,distanceUnit):'—'}
+                    {route.elevationGainFt > 0 ? `+${formatElevation(route.elevationGainFt, distanceUnit)}` : '—'}
                   </div>
                 </div>
                 <div>
                   <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Peak elevation</div>
                   <div className="font-display tabular" style={{ fontSize: '1.45rem', fontWeight: 800 }}>
-                    {route.peakElevationFt?formatElevation(route.peakElevationFt,distanceUnit):'—'}
+                    {route.peakElevationFt > 0 ? formatElevation(route.peakElevationFt, distanceUnit) : '—'}
                   </div>
                 </div>
+                {surfaceLabel && (
+                  <div>
+                    <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Surface</div>
+                    <div className="font-display" style={{ fontSize: '1.35rem', fontWeight: 800, textTransform: 'uppercase' }}>
+                      {surfaceLabel}
+                    </div>
+                  </div>
+                )}
+                {difficultyLabel && (
+                  <div>
+                    <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Difficulty</div>
+                    <div className="font-display" style={{ fontSize: '1.35rem', fontWeight: 800, textTransform: 'uppercase' }}>
+                      {difficultyLabel}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {stats.distanceFromUserKm !== null && (
@@ -422,7 +573,7 @@ export function RouteDetails() {
               )}
 
               <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem', display: 'grid', gap: '0.5rem' }}>
-                <a href={googleStageUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                <a href={googleRouteUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                   <ExternalLink size={15} aria-hidden="true" />
                   Open route in Google Maps
                 </a>
@@ -438,14 +589,15 @@ export function RouteDetails() {
                 <div><strong>Stats:</strong> {!live && <>{stats.bookmarkCount} saved · </>}{stats.completionCount} completed</div>
                 {creator && (
                   <div>
-                    <strong>Shared by:</strong> {creator.displayName} ({creator.bike})
+                    <strong>Shared by:</strong> {creator.displayName}
+                    {creator.bike ? ` (${creator.bike})` : ''}
                   </div>
                 )}
               </div>
             </div>
 
             <div className="panel" style={{ display: 'grid', gap: '0.85rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                 <h2 className="panel-title" style={{ marginBottom: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                   <Camera size={17} aria-hidden="true" />
                   Photos ({photos.length})
@@ -489,6 +641,11 @@ export function RouteDetails() {
                       placeholder="Landmark or road note"
                     />
                   </div>
+                  {photoError && (
+                    <p role="alert" style={{ margin: 0, fontSize: '0.8rem', color: 'var(--accent)' }}>
+                      {photoError}
+                    </p>
+                  )}
                   <button type="submit" className="btn btn-primary btn-sm" disabled={!photoUrl.trim()}>
                     Save photo
                   </button>
@@ -497,20 +654,39 @@ export function RouteDetails() {
 
               {photos.length > 0 ? (
                 <div style={{ display: 'grid', gap: '0.75rem' }}>
-                  {photos.map((photo) => (
-                    <figure key={photo.id} style={{ margin: 0, display: 'grid', gap: '0.35rem' }}>
-                      <img
-                        src={photo.url}
-                        alt={photo.caption || route.title}
-                        style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', border: '1px solid var(--line)' }}
-                      />
-                      {photo.caption && (
-                        <figcaption style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                          {photo.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  ))}
+                  {photos.map((photo, idx) => {
+                    const isBroken = Boolean(brokenGallery[photo.id]);
+                    return (
+                      <figure key={photo.id} style={{ margin: 0, display: 'grid', gap: '0.35rem' }}>
+                        <button
+                          type="button"
+                          className="gallery-thumb-btn"
+                          onClick={(e) => openLightbox(idx, e.currentTarget)}
+                          aria-label={`Open photo ${idx + 1} of ${photos.length}${photo.caption ? `: ${photo.caption}` : ''}`}
+                        >
+                          {isBroken ? (
+                            <span className="gallery-thumb-fallback">
+                              <ImageOff size={20} aria-hidden="true" />
+                              <span>Photo unavailable</span>
+                            </span>
+                          ) : (
+                            <img
+                              src={photo.url}
+                              alt={photo.caption || route.title}
+                              loading="lazy"
+                              decoding="async"
+                              onError={() => setBrokenGallery((prev) => ({ ...prev, [photo.id]: true }))}
+                            />
+                          )}
+                        </button>
+                        {photo.caption && (
+                          <figcaption style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                            {photo.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  })}
                 </div>
               ) : (
                 <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-dim)' }}>
@@ -545,7 +721,7 @@ export function RouteDetails() {
               {activeUser && showReportForm && (
                 <form onSubmit={handleReportSubmit} style={{ display: 'grid', gap: '0.6rem' }}>
                   <div className="field">
-                    {!live && <p>This demo saves reports on this device. No moderator receives them. Anyone using this browser can switch riders.</p>}
+                    {!live && <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--ink-dim)' }}>Demo reports are kept in memory only and are not sent to a moderator.</p>}
                     <label htmlFor="report-reason">Reason</label>
                     <select
                       id="report-reason"
@@ -572,20 +748,30 @@ export function RouteDetails() {
                     />
                   </div>
                   <button type="submit" className="btn btn-danger btn-sm">
-                    {live?'Submit report':'Save report locally'}
+                    {live ? 'Submit report' : 'Save report'}
                   </button>
                 </form>
               )}
 
               {reports.length > 0 && (
                 <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', borderTop: '1px solid var(--line)', paddingTop: '0.65rem' }}>
-                  {reports.length} report{reports.length === 1 ? '' : 's'} saved for this stage.
+                  {reports.length} report{reports.length === 1 ? '' : 's'} saved for this route.
                 </div>
               )}
             </div>
           </aside>
         </div>
       </div>
+
+      {lightboxIndex !== null && lightboxPhotos.length > 0 && (
+        <PhotoLightbox
+          photos={lightboxPhotos}
+          index={lightboxIndex}
+          onIndexChange={setLightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          returnFocusRef={lastTriggerRef}
+        />
+      )}
     </div>
   );
 }

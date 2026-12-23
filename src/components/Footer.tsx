@@ -11,7 +11,7 @@ export function Footer() {
             RocketMoto
           </div>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            This preview saves rides in this browser. The lines on the map show the general route. Check the actual roads before you go.
+            Discover, map, and share motorcycle routes. Map lines show the general corridor; verify actual road conditions before you ride.
           </p>
           <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ink-dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <AlertTriangle size={14} aria-hidden="true" />
@@ -24,7 +24,7 @@ export function Footer() {
             <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--ink-dim)' }}>
               Navigate
             </span>
-            <Link to="/">Stages</Link>
+            <Link to="/">Routes</Link>
             <Link to="/search">Explore &amp; filter</Link>
             <Link to="/favorites">Favorites</Link>
             <Link to="/leaderboards">Leaderboards</Link>
@@ -42,7 +42,7 @@ export function Footer() {
       </div>
       <div className="container" style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid var(--line)', fontSize: '0.75rem', color: 'var(--ink-dim)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem' }}>
         <span>Map tiles © OpenStreetMap contributors, © CARTO.</span>
-        <span>{live?'RocketMoto community rides':'Arizona ride collection · Local preview'}</span>
+        <span>{live ? 'RocketMoto community routes' : 'RocketMoto · Demo mode (in-memory)'}</span>
       </div>
     </footer>
   );

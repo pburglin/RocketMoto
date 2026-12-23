@@ -23,7 +23,22 @@ try {
   await run(sql('dark_poetry'));
   await run(sql('add_route_rating_functions'));
   await run(`
-    create table route_photos(route_id uuid references routes(id) on delete cascade);
+    create table if not exists completed_routes(
+      id uuid primary key default gen_random_uuid(),
+      route_id uuid references routes(id) on delete cascade,
+      user_id uuid references users(id) on delete cascade,
+      completed_at timestamptz default now()
+    );
+    create table if not exists route_bookmarks(
+      id uuid primary key default gen_random_uuid(),
+      route_id uuid references routes(id) on delete cascade,
+      user_id uuid references users(id) on delete cascade,
+      created_at timestamptz default now()
+    );
+    create table route_photos(
+      route_id uuid references routes(id) on delete cascade,
+      created_at timestamptz default now()
+    );
     grant select on all tables in schema public to anon;
     grant select,insert,delete,update on all tables in schema public to authenticated;
     create policy public_read on routes for select using(true);
@@ -32,6 +47,7 @@ try {
       values ('Legacy',point(1,2),point(3,4),45,'1 hour','${a}');
   `);
   await run(sql('v2_stages'));
+  await run(sql('route_activity'));
   assert.equal((await first('select title from routes')).title, 'Legacy');
   await rider(a);
   const data = {
@@ -52,8 +68,30 @@ try {
     await run("select vote_stage('" + id + "'," + vote + ")");
     assert.deepEqual(await first("select upvotes,downvotes from routes where id='" + id + "'"), { upvotes: up, downvotes: down });
   }
-  await run('reset role; set role anon');
+  // Verify re-applying route_activity migration over an existing RPC/trigger is idempotent.
+  await run('reset role');
+  await run(sql('route_activity'));
+  await rider(b);
+  // Verify vote changes update route_activity_timestamps() across riders and beat 'updated' on timestamp ties.
+  await run("select vote_stage('" + id + "', true)");
+  await run("reset role; update route_ratings set created_at = '2020-01-01T00:00:00Z', updated_at = '2020-01-01T00:00:00Z' where route_id = '" + id + "'; update routes set created_at = '2020-01-01T00:00:00Z', updated_at = '2020-01-01T00:00:00Z' where id = '" + id + "'");
+  await rider(b);
+  await run("select vote_stage('" + id + "', false)");
+  await run("reset role; set role anon");
   assert.equal((await first('select count(*)::int n from route_stages')).n, 1);
+  const activityRow = await first("select * from route_activity_timestamps() where route_id = '" + id + "'");
+  assert.deepEqual(Object.keys(activityRow).sort(), ['has_photos', 'last_activity_at', 'last_activity_kind', 'route_id']);
+  assert.equal(activityRow.last_activity_kind, 'vote');
+  assert.ok(new Date(activityRow.last_activity_at).getUTCFullYear() >= 2025, 'Vote change should bump activity timestamp');
+  // Test exact timestamp tie: 'vote' must beat 'updated'.
+  await run("reset role; update routes set updated_at = '2026-05-05T12:00:00Z' where id = '" + id + "'; update route_ratings set updated_at = '2026-05-05T12:00:00Z' where route_id = '" + id + "'");
+  await run("set role anon");
+  const tieRow = await first("select * from route_activity_timestamps() where route_id = '" + id + "'");
+  assert.equal(tieRow.last_activity_kind, 'vote');
+  // Withdraw test vote before testing delete_stage.
+  await rider(b);
+  await run("select vote_stage('" + id + "', false)");
+  await run("reset role; set role anon");
   await assert.rejects(save(null, data), /permission denied/);
   await rider(a);
   await run("select delete_stage('" + id + "')");
