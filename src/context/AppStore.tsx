@@ -705,8 +705,18 @@ function Store({
     // Immediately invalidate previous user's cached role and fail closed while checking.
     setModeration({ isAdmin: false, isTrusted: false, supported: true });
     void refreshModerationStatus();
+
+    const onFocus = () => {
+      if (document.visibilityState === 'visible') {
+        void refreshModerationStatus();
+      }
+    };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onFocus);
     return () => {
       moderationTokenRef.current += 1;
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onFocus);
     };
   }, [state.activeUserId, refreshModerationStatus]);
 
@@ -950,8 +960,19 @@ function Store({
     value.toggleCompletion = id => toggle('completed_routes', id, state.completions.some(c => c.userId === userId && c.routeId === id));
     value.removeCompletion = id => write(uid => checked(client.from('completed_routes').delete().match({ id, user_id: uid }).select('id').single()), 'Ride removed');
     const requiresModeration = moderation.supported && !moderation.isTrusted;
-    value.addComment = (route_id, content) =>
-      requiresModeration
+    async function checkRequiresModeration(): Promise<boolean> {
+      if (!requiresModeration) return false;
+      try {
+        const fresh = await loadModerationStatus(client);
+        setModeration(fresh);
+        return fresh.supported && !fresh.isTrusted;
+      } catch {
+        setModeration({ isAdmin: false, isTrusted: false, supported: true });
+        return true;
+      }
+    }
+    value.addComment = async (route_id, content) =>
+      (await checkRequiresModeration())
         ? write(
             () => submitPendingContribution(client, { kind: 'comment', targetRouteId: route_id, payload: { content: content.trim() } }),
             'Submitted for review. Your note will appear publicly once approved.',
@@ -959,16 +980,16 @@ function Store({
             { profileOnly: true },
           )
         : write(user_id => checked(client.from('route_comments').insert({ user_id, route_id, content: content.trim() })), 'Note posted');
-    value.addPhoto = (route_id, url, caption) => {
+    value.addPhoto = async (route_id, url, caption) => {
       const media = normalizeMediaSource(url);
       if (!media || media.url.startsWith('blob:')) {
         notify('Use a web image URL, HTTPS YouTube link, or upload a photo');
-        return Promise.resolve(false);
+        return false;
       }
       const photo = media.kind === 'photo' && media.url.startsWith('data:')
         ? { photo_blob: media.url }
         : { photo_url: media.url };
-      if (requiresModeration) {
+      if (await checkRequiresModeration()) {
         return write(
           () => submitPendingContribution(client, {
             kind: 'photo',
@@ -995,7 +1016,7 @@ function Store({
     value.createRoute = async payload => {
       let id = '';
       const stamped = { ...payload, updatedAt: new Date().toISOString() };
-      if (requiresModeration) {
+      if (await checkRequiresModeration()) {
         const ok = await write(
           async () => {
             await submitPendingContribution(client, { kind: 'route_create', payload: stamped });
@@ -1009,9 +1030,9 @@ function Store({
       const ok = await write(async () => { id = await checked(client.rpc('save_stage', { p_id: null, p_data: stamped })); }, 'Route created');
       return ok && id ? { id } : null;
     };
-    value.updateRoute = (id, payload) => {
+    value.updateRoute = async (id, payload) => {
       const stamped = { ...payload, updatedAt: new Date().toISOString() };
-      if (requiresModeration) {
+      if (await checkRequiresModeration()) {
         return write(
           () => submitPendingContribution(client, { kind: 'route_edit', targetRouteId: id, payload: stamped }),
           'Edit submitted for review. The current public route stays live until approved.',

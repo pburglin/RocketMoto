@@ -279,7 +279,10 @@ declare
   v_raw jsonb := coalesce(p_payload, '{}'::jsonb);
   v_clean jsonb;
   v_stops jsonb;
+  v_clean_stops jsonb;
   v_tags jsonb;
+  v_cache_obj jsonb;
+  v_clean_cache jsonb := null;
   v_photo_url text;
   v_photo_blob text;
   v_content text;
@@ -307,7 +310,7 @@ begin
   end if;
 
   if p_kind in ('route_create', 'route_edit') then
-    if pg_catalog.octet_length(v_raw::text) > 131072 then
+    if pg_catalog.octet_length(v_raw::text) > 262144 then
       raise exception 'Route submission exceeds maximum allowed size';
     end if;
     if p_kind = 'route_create' and p_target_route_id is not null then
@@ -358,6 +361,29 @@ begin
       raise exception 'Too many tags (max 20)';
     end if;
 
+    v_clean_stops := (
+      select pg_catalog.jsonb_agg(
+        pg_catalog.jsonb_build_object('lat', (s->>'lat')::double precision, 'lng', (s->>'lng')::double precision)
+      )
+      from pg_catalog.jsonb_array_elements(v_stops) s
+    );
+
+    -- Retain validated, bounded roadCache with exact ordered waypoint match.
+    v_cache_obj := v_raw->'roadCache';
+    if pg_catalog.jsonb_typeof(v_cache_obj) = 'object'
+       and pg_catalog.jsonb_typeof(v_cache_obj->'waypoints') = 'array'
+       and v_cache_obj->'waypoints' is not distinct from v_stops
+       and coalesce(pg_catalog.length(v_cache_obj->>'polyline'), 0) between 1 and 120000
+       and coalesce((v_cache_obj->>'distanceKm')::numeric, -1) >= 0
+       and coalesce((v_cache_obj->>'durationMinutes')::int, -1) >= 0 then
+      v_clean_cache := pg_catalog.jsonb_build_object(
+        'waypoints', v_clean_stops,
+        'polyline', v_cache_obj->>'polyline',
+        'distanceKm', (v_cache_obj->>'distanceKm')::numeric,
+        'durationMinutes', (v_cache_obj->>'durationMinutes')::int
+      );
+    end if;
+
     -- Explicitly construct sanitized schema payload (drops all arbitrary/privileged keys).
     v_clean := pg_catalog.jsonb_build_object(
       'title', pg_catalog.left(pg_catalog.btrim(v_raw->>'title'), 160),
@@ -368,21 +394,19 @@ begin
       'roadNotes', pg_catalog.left(pg_catalog.btrim(coalesce(v_raw->>'roadNotes', '')), 2000),
       'surface', case when v_raw->>'surface' in ('unknown', 'paved', 'mixed', 'gravel') then v_raw->>'surface' else 'unknown' end,
       'difficulty', case when v_raw->>'difficulty' in ('Moderate', 'Technical', 'Backcountry', 'Unknown') then v_raw->>'difficulty' else 'Unknown' end,
-      'elevationGainFt', pg_catalog.greatest(0, coalesce((v_raw->>'elevationGainFt')::numeric, 0)),
-      'peakElevationFt', pg_catalog.greatest(0, coalesce((v_raw->>'peakElevationFt')::numeric, 0)),
+      'elevationGainFt', greatest(0, coalesce((v_raw->>'elevationGainFt')::numeric, 0)),
+      'peakElevationFt', greatest(0, coalesce((v_raw->>'peakElevationFt')::numeric, 0)),
       'distanceKm', (v_raw->>'distanceKm')::numeric,
       'durationMinutes', (v_raw->>'durationMinutes')::int,
-      'waypoints', (
-        select pg_catalog.jsonb_agg(
-          pg_catalog.jsonb_build_object('lat', (s->>'lat')::double precision, 'lng', (s->>'lng')::double precision)
-        )
-        from pg_catalog.jsonb_array_elements(v_stops) s
-      ),
+      'waypoints', v_clean_stops,
       'heroImage', pg_catalog.left(pg_catalog.btrim(coalesce(v_raw->>'heroImage', '')), 200),
       'hasCustomArtwork', coalesce((v_raw->>'hasCustomArtwork')::boolean, false),
       'heroObjectPosition', pg_catalog.left(pg_catalog.btrim(coalesce(v_raw->>'heroObjectPosition', '75% 60%')), 32),
       'tags', v_tags
     );
+    if v_clean_cache is not null then
+      v_clean := v_clean || pg_catalog.jsonb_build_object('roadCache', v_clean_cache);
+    end if;
 
   elsif p_kind = 'photo' then
     if pg_catalog.octet_length(v_raw::text) > 2097152 then
@@ -463,6 +487,7 @@ declare
   v_last_pt geometry;
   v_minutes interval;
   v_km numeric;
+  v_cache_obj jsonb;
   v_stage_data jsonb;
   v_next_order integer;
 begin
@@ -537,7 +562,8 @@ begin
           start_point = v_first_pt,
           end_point = v_last_pt,
           distance = v_km,
-          duration = v_minutes
+          duration = v_minutes,
+          updated_at = pg_catalog.now()
       where id = v_published_id and created_by = v_sub.author_id;
     end if;
 
@@ -552,9 +578,33 @@ begin
     values (v_published_id, v_stage_data)
     on conflict (route_id) do update set details = excluded.details;
 
-    delete from public.route_road_cache
-    where route_id = v_published_id
-      and waypoints is distinct from v_stops;
+    v_cache_obj := v_sub.payload->'roadCache';
+    if pg_catalog.jsonb_typeof(v_cache_obj) = 'object'
+       and pg_catalog.jsonb_typeof(v_cache_obj->'waypoints') = 'array'
+       and v_cache_obj->'waypoints' is not distinct from v_stops
+       and coalesce(pg_catalog.length(v_cache_obj->>'polyline'), 0) between 1 and 120000
+       and coalesce((v_cache_obj->>'distanceKm')::numeric, -1) >= 0
+       and coalesce((v_cache_obj->>'durationMinutes')::int, -1) >= 0 then
+      insert into public.route_road_cache(route_id, waypoints, polyline, distance_km, duration_minutes, updated_at)
+      values (
+        v_published_id,
+        v_stops,
+        v_cache_obj->>'polyline',
+        (v_cache_obj->>'distanceKm')::numeric,
+        (v_cache_obj->>'durationMinutes')::int,
+        pg_catalog.now()
+      )
+      on conflict (route_id) do update set
+        waypoints = excluded.waypoints,
+        polyline = excluded.polyline,
+        distance_km = excluded.distance_km,
+        duration_minutes = excluded.duration_minutes,
+        updated_at = excluded.updated_at;
+    else
+      delete from public.route_road_cache
+      where route_id = v_published_id
+        and waypoints is distinct from v_stops;
+    end if;
 
   elsif v_sub.kind = 'photo' then
     select coalesce(max("order") + 1, 0) into v_next_order

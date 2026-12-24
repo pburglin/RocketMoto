@@ -89,6 +89,8 @@ function mapSubmissionRow(row: Record<string, any>): PendingSubmission {
   };
 }
 
+export const MODERATION_PAGE_SIZE = 20;
+
 export async function loadMySubmissions(
   client: SupabaseClient,
   userId: string,
@@ -98,7 +100,7 @@ export async function loadMySubmissions(
     .select('id,author_id,kind,target_route_id,payload,status,review_note,reviewed_by,reviewed_at,published_id,created_at')
     .eq('author_id', userId)
     .order('created_at', { ascending: false })
-    .limit(100);
+    .limit(MODERATION_PAGE_SIZE);
   if (error) {
     throw Object.assign(new Error(error.message), { code: error.code });
   }
@@ -114,7 +116,7 @@ export async function loadAdminPendingQueue(
     .eq('status', 'pending')
     .order('created_at', { ascending: true })
     .order('id', { ascending: true })
-    .limit(100);
+    .limit(MODERATION_PAGE_SIZE);
   if (error) {
     throw Object.assign(new Error(error.message), { code: error.code });
   }

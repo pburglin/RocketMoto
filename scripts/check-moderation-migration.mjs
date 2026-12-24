@@ -10,8 +10,10 @@ import { readFileSync } from 'node:fs';
 const MIGRATION_PATH = 'supabase/migrations/20261224000100_first_contribution_moderation.sql';
 const sql = readFileSync(MIGRATION_PATH, 'utf8');
 
-// 1. Forbidden invalid pg_catalog calls
+// 1. Forbidden invalid pg_catalog calls (SQL grammar constructs, not pg_catalog functions)
 assert.doesNotMatch(sql, /pg_catalog\.coalesce\s*\(/i, 'Use COALESCE(...), not pg_catalog.coalesce');
+assert.doesNotMatch(sql, /pg_catalog\.greatest\s*\(/i, 'Use GREATEST(...), not pg_catalog.greatest');
+assert.doesNotMatch(sql, /pg_catalog\.least\s*\(/i, 'Use LEAST(...), not pg_catalog.least');
 assert.doesNotMatch(sql, /pg_catalog\.trim\s*\(/i, 'Use pg_catalog.btrim(...), not pg_catalog.trim');
 assert.match(sql, /pg_catalog\.btrim\s*\(/i, 'Expected pg_catalog.btrim');
 

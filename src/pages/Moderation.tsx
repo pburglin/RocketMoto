@@ -6,6 +6,7 @@ import { RouteMap } from '../components/RouteMap';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
 import { formatCoord, formatDateShort, formatDistance, formatDuration, formatElevation } from '../lib/geo';
+import { parseRoadCacheRow, type RoadCacheRow } from '../lib/polyline';
 import {
   formatSubmissionKindLabel,
   loadAdminPendingQueue,
@@ -59,6 +60,18 @@ function SubmissionPreview({
     const elevationGainFt = typeof p.elevationGainFt === 'number' ? p.elevationGainFt : 0;
     const peakElevationFt = typeof p.peakElevationFt === 'number' ? p.peakElevationFt : 0;
     const waypoints = parseWaypoints(p.waypoints);
+    const rawCache = p.roadCache && typeof p.roadCache === 'object' ? (p.roadCache as Record<string, unknown>) : null;
+    const cachedRoad = rawCache
+      ? parseRoadCacheRow(
+          {
+            waypoints: rawCache.waypoints,
+            polyline: typeof rawCache.polyline === 'string' ? rawCache.polyline : '',
+            distance_km: typeof rawCache.distanceKm === 'number' ? rawCache.distanceKm : 0,
+            duration_minutes: typeof rawCache.durationMinutes === 'number' ? rawCache.durationMinutes : 0,
+          } as RoadCacheRow,
+          waypoints,
+        )
+      : null;
     const tags = Array.isArray(p.tags) ? p.tags.filter((t): t is string => typeof t === 'string') : [];
     const description = typeof p.description === 'string' ? p.description : '';
     const roadNotes = typeof p.roadNotes === 'string' ? p.roadNotes : '';
@@ -118,6 +131,7 @@ function SubmissionPreview({
             {showMap && (
               <RouteMap
                 waypoints={waypoints}
+                roadGeometry={cachedRoad?.geometry ?? null}
                 theme={theme}
                 height={260}
                 label={`Pending route preview: ${title}`}
