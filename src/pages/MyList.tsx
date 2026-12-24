@@ -9,14 +9,15 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Account } from '../components/Account';
+import { RouteImage } from '../components/RouteImage';
 import { useApp } from '../context/AppStore';
 import { useRideQueue } from '../context/RideQueueContext';
-import { normalizeDisplayText } from '../lib/artwork';
+import { formatSurfaceDifficulty, normalizeDisplayText } from '../lib/artwork';
 import { live } from '../lib/backend';
-import { formatDistance } from '../lib/geo';
+import { formatDistance, formatDuration, formatElevation } from '../lib/geo';
 
 export function MyList() {
-  const { state, activeUser, distanceUnit } = useApp();
+  const { state, activeUser, distanceUnit, getRouteStats } = useApp();
   const {
     queue,
     loading,
@@ -167,6 +168,10 @@ export function MyList() {
           {queue.items.map((item, idx) => {
             const route = state.routes.find((r) => r.id === item.routeId);
             const displayTitle = route ? normalizeDisplayText(route.title) : 'Unavailable route';
+            const displaySubtitle = route ? normalizeDisplayText(route.subtitle) : '';
+            const displayRegion = route ? normalizeDisplayText(route.region) : '';
+            const metaBadge = route ? formatSurfaceDifficulty(route.surface, route.difficulty) : '';
+            const stats = route ? getRouteStats(route) : null;
             const hasNote = item.note.trim().length > 0;
             const isEditing = editingId === item.routeId;
             const isConfirmingRemove = confirmRemoveId === item.routeId;
@@ -182,15 +187,38 @@ export function MyList() {
 
                   <div className="queue-item-main">
                     {route ? (
-                      <>
-                        <Link to={`/routes/${route.id}`} className="queue-route-link detail-wrap">
-                          {displayTitle}
+                      <div className="queue-route-card">
+                        <Link
+                          to={`/routes/${route.id}`}
+                          className="queue-route-thumb"
+                          aria-label={`Open ${displayTitle}`}
+                        >
+                          <RouteImage
+                            route={route}
+                            alt={displayRegion ? `${displayTitle} — ${displayRegion}` : displayTitle}
+                            style={{ objectPosition: route.heroObjectPosition }}
+                          />
+                          <span className="queue-route-stage tabular">RTE {route.stageNumber}</span>
                         </Link>
-                        <div className="queue-route-meta tabular">
-                          {formatDistance(route.distanceKm, distanceUnit)}
-                          {route.region ? ` · ${normalizeDisplayText(route.region)}` : ''}
+                        <div className="queue-route-info">
+                          <Link to={`/routes/${route.id}`} className="queue-route-link detail-wrap">
+                            {displayTitle}
+                          </Link>
+                          {displaySubtitle && (
+                            <p className="queue-route-subtitle">{displaySubtitle}</p>
+                          )}
+                          <div className="queue-route-meta tabular">
+                            <span>{formatDistance(route.distanceKm, distanceUnit)}</span>
+                            <span>{formatDuration(route.durationMinutes)}</span>
+                            {route.elevationGainFt > 0 && (
+                              <span>+{formatElevation(route.elevationGainFt, distanceUnit)}</span>
+                            )}
+                            {metaBadge && <span>{metaBadge}</span>}
+                            {displayRegion && <span>{displayRegion}</span>}
+                            {stats && <span>{stats.score} votes</span>}
+                          </div>
                         </div>
-                      </>
+                      </div>
                     ) : (
                       <>
                         <div className="queue-route-unavailable">Unavailable route</div>

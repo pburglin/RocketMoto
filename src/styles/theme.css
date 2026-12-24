@@ -1841,9 +1841,64 @@ button.tag-chip:hover {
   gap: 0.15rem;
 }
 
+.queue-route-card {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.queue-route-thumb {
+  position: relative;
+  display: block;
+  width: 124px;
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.queue-route-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.queue-route-stage {
+  position: absolute;
+  left: 0.35rem;
+  bottom: 0.35rem;
+  background: rgba(13, 12, 11, 0.78);
+  color: #f3ede4;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.32rem;
+  border-radius: 3px;
+}
+
+.queue-route-info {
+  min-width: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.queue-route-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .queue-route-link {
   font-weight: 800;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -1863,8 +1918,11 @@ button.tag-chip:hover {
 }
 
 .queue-route-meta {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--ink-dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.65rem;
 }
 
 .queue-move-controls {
@@ -1924,6 +1982,14 @@ button.tag-chip:hover {
   .queue-item-header {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
+  }
+  .queue-route-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: start;
+  }
+  .queue-route-thumb {
+    width: 96px;
   }
   .queue-move-controls {
     grid-column: 1 / -1;

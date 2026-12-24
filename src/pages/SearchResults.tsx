@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { LocateFixed, MapPin, Search, X } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteCard } from '../components/RouteCard';
@@ -26,6 +26,12 @@ import {
   saveExplorePrefs,
   type ExploreOriginPref,
 } from '../lib/explorePreferences';
+import {
+  clearExploreScrollSnapshot,
+  loadExploreScrollSnapshot,
+  saveExploreScrollSnapshot,
+  type ExploreScrollSnapshot,
+} from '../lib/exploreScroll';
 import { lookupAddressOnline } from '../lib/geo';
 import type { RouteTag } from '../types';
 
@@ -74,6 +80,7 @@ function SearchResultsInner({
   } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
+  const navigationType = useNavigationType();
   const signedIn = activeUserId !== null;
 
   // Restore persisted preferences synchronously for THIS rider only.
@@ -138,10 +145,23 @@ function SearchResultsInner({
   const loadingMoreRef = useRef(loadingMore);
   const hasMoreRef = useRef(hasMore);
   const nextOffsetRef = useRef(nextOffset);
+  const itemsLengthRef = useRef(items.length);
   loadingRef.current = loading;
   loadingMoreRef.current = loadingMore;
   hasMoreRef.current = hasMore;
   nextOffsetRef.current = nextOffset;
+  itemsLengthRef.current = items.length;
+
+  // On browser Back (POP) to Explore, remember the saved scroll position and loaded item count
+  // so we can fetch enough pages and restore vertical scroll seamlessly.
+  const pendingScrollRestoreRef = useRef<ExploreScrollSnapshot | null>(null);
+  const scrollInitCheckedRef = useRef(false);
+  if (!scrollInitCheckedRef.current) {
+    scrollInitCheckedRef.current = true;
+    if (navigationType === 'POP' && !switchedUser) {
+      pendingScrollRestoreRef.current = loadExploreScrollSnapshot(activeUserId);
+    }
+  }
 
   // Apply persisted origin once on mount without overwriting an explicit manual origin with GPS/profile.
   // If we just switched users and the new user has no manual origin, clear the previous user's manualLocation.
@@ -303,26 +323,58 @@ function SearchResultsInner({
       }
 
       try {
-        const result = db
-          ? await fetchExplorePage(db, {
-              filters: activeFilters,
-              origin: originCoords,
-              offset,
-              limit: EXPLORE_PAGE_SIZE,
-            })
-          : paginateExploreMemory(demoEntriesRef.current, activeFilters, offset, EXPLORE_PAGE_SIZE);
+        const pendingRestore = !append ? pendingScrollRestoreRef.current : null;
+        const shouldRestoreCount =
+          pendingRestore &&
+          pendingRestore.filterKey === filterKeyRef.current &&
+          pendingRestore.loadedCount > EXPLORE_PAGE_SIZE
+            ? pendingRestore.loadedCount
+            : EXPLORE_PAGE_SIZE;
 
-        if (!requestGuardRef.current.isCurrent(token) || expectedGen !== filterGenerationRef.current) {
-          return;
+        const fetchSinglePage = (pageOffset: number) =>
+          db
+            ? fetchExplorePage(db, {
+                filters: activeFilters,
+                origin: originCoords,
+                offset: pageOffset,
+                limit: EXPLORE_PAGE_SIZE,
+              })
+            : Promise.resolve(
+                paginateExploreMemory(demoEntriesRef.current, activeFilters, pageOffset, EXPLORE_PAGE_SIZE),
+              );
+
+        let collected: ExploreRouteEntry[] = [];
+        let pageTotal = 0;
+        let pageHasMore = false;
+        let cursor = offset;
+
+        for (;;) {
+          const result = await fetchSinglePage(cursor);
+          if (!requestGuardRef.current.isCurrent(token) || expectedGen !== filterGenerationRef.current) {
+            return;
+          }
+          collected = dedupeExploreEntries(collected, result.items);
+          pageTotal = result.total;
+          pageHasMore = result.hasMore;
+          cursor += result.items.length;
+
+          if (
+            append ||
+            !pageHasMore ||
+            result.items.length === 0 ||
+            collected.length >= shouldRestoreCount
+          ) {
+            break;
+          }
         }
 
-        const updatedOffset = offset + result.items.length;
+        const updatedOffset = cursor;
         nextOffsetRef.current = updatedOffset;
-        hasMoreRef.current = result.hasMore;
-        setItems((prev) => (append ? dedupeExploreEntries(prev, result.items) : result.items));
-        setTotal(result.total);
+        hasMoreRef.current = pageHasMore;
+        setItems((prev) => (append ? dedupeExploreEntries(prev, collected) : collected));
+        setTotal(pageTotal);
         setNextOffset(updatedOffset);
-        setHasMore(result.hasMore);
+        setHasMore(pageHasMore);
       } catch (e) {
         if (!requestGuardRef.current.isCurrent(token) || expectedGen !== filterGenerationRef.current) {
           return;
@@ -363,6 +415,52 @@ function SearchResultsInner({
       requestGuardRef.current.invalidate();
     };
   }, [filterKey, demoCatalogKey, loadPage]);
+
+  // Apply pending scroll restoration once restored items are rendered in the DOM.
+  useEffect(() => {
+    const pending = pendingScrollRestoreRef.current;
+    if (!pending || loading) return;
+    if (pending.filterKey !== filterKey) {
+      pendingScrollRestoreRef.current = null;
+      return;
+    }
+    const targetY = pending.scrollY;
+    pendingScrollRestoreRef.current = null;
+    if (targetY <= 0) return;
+    const raf1 = window.requestAnimationFrame(() => {
+      window.scrollTo?.({ top: targetY, behavior: 'auto' });
+      window.requestAnimationFrame(() => {
+        window.scrollTo?.({ top: targetY, behavior: 'auto' });
+      });
+    });
+    return () => window.cancelAnimationFrame(raf1);
+  }, [loading, items.length, filterKey]);
+
+  // Continuously save vertical scroll position and loaded page count for Back navigation.
+  useEffect(() => {
+    let rafId: number | null = null;
+    const persistScroll = () => {
+      if (pendingScrollRestoreRef.current || loadingRef.current || itemsLengthRef.current === 0) return;
+      saveExploreScrollSnapshot(activeUserId, {
+        filterKey: filterKeyRef.current,
+        scrollY: window.scrollY || 0,
+        loadedCount: Math.max(EXPLORE_PAGE_SIZE, itemsLengthRef.current),
+      });
+    };
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        persistScroll();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      persistScroll();
+    };
+  }, [activeUserId]);
 
   const handleLoadMore = useCallback(() => {
     if (loadingRef.current || loadingMoreRef.current || !hasMoreRef.current) return;
@@ -413,6 +511,7 @@ function SearchResultsInner({
   const resetFilters = () => {
     originLookupTokenRef.current += 1;
     shouldPersistRef.current = false;
+    pendingScrollRestoreRef.current = null;
     setQuery('');
     setDebouncedQuery('');
     setSelectedTags(new Set());
@@ -426,6 +525,7 @@ function SearchResultsInner({
     setLocationMsg(null);
     clearManualLocation({ silent: true });
     clearExplorePrefs(activeUserId);
+    clearExploreScrollSnapshot(activeUserId);
   };
 
   const handleSetLocation = async (e: React.FormEvent) => {
