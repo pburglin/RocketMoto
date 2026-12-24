@@ -52,6 +52,7 @@ import {
   buildGpxTrackXml,
   GOOGLE_MAPS_MAX_INTERMEDIATE,
   isUnverifiedTrailEstimate,
+  isVerifiedTrailTrack,
   sanitizeGpxFilename,
 } from '../lib/trailFidelity';
 import { normalizeMediaSource, youTubeThumbnailUrl } from '../lib/video';
@@ -318,6 +319,7 @@ export function RouteDetails() {
 
   const mapsSegments = buildGoogleMapsSegments(route.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
   const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
+  const isVerifiedTrail = isVerifiedTrailTrack(route, calculatedRoad?.geometry);
   const isTrailEstimate = isUnverifiedTrailEstimate(route, calculatedRoad?.geometry);
   const googleToStartUrl = activeLocation
     ? buildGoogleDirectionsUrl([route.startPoint], activeLocation.coords)
@@ -752,6 +754,11 @@ export function RouteDetails() {
               )}
 
               <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem', display: 'grid', gap: '0.5rem' }}>
+                {isVerifiedTrail && (
+                  <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ok)', fontWeight: 600 }}>
+                    Verified trail track — matches saved shaping points and cached geometry.
+                  </p>
+                )}
                 {isTrailEstimate && (
                   <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--course)', fontWeight: 600 }}>
                     Estimated trail corridor — path is unverified. Download the GPX and verify local forest/BLM maps before riding.

@@ -121,6 +121,7 @@ export interface RouteItem {
   baseUpvotes: number;
   baseDownvotes: number;
   featured?: boolean;
+  trailVerified?: boolean;
   roadCache?: {
     waypoints: LatLng[];
     polyline: string;

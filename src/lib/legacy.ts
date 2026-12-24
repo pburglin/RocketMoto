@@ -73,5 +73,6 @@ export function readRoute(row: LegacyRoute, index: number, extra: Partial<RouteI
     startPoint, endPoint, waypoints: aligned ? stops : [startPoint, endPoint],
     distanceKm: Number(row.distance), durationMinutes: minutes(row.duration),
     baseUpvotes: row.upvotes ?? 0, baseDownvotes: row.downvotes ?? 0,
+    ...(meta.trailVerified === true ? { trailVerified: true } : {}),
   };
 }

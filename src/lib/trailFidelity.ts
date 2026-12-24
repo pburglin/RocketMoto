@@ -23,17 +23,35 @@ export function isTrailRoute(
   );
 }
 
+/**
+ * A trail track is displayed as verified ONLY when the datastore explicitly marks
+ * `route_stages.details.trailVerified === true` AND a matching cached road track
+ * is loaded for the route's exact ordered shaping points.
+ */
+export function isVerifiedTrailTrack(
+  route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified'>,
+  roadGeometry: LatLng[] | null | undefined,
+): boolean {
+  return (
+    isTrailRoute(route) &&
+    route.trailVerified === true &&
+    Array.isArray(roadGeometry) &&
+    roadGeometry.length >= 2
+  );
+}
+
 export function isUnverifiedTrailEstimate(
-  route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty'>,
+  route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified'>,
   roadGeometry: LatLng[] | null | undefined,
 ): boolean {
   if (!isTrailRoute(route)) return false;
-  return !(Array.isArray(roadGeometry) && roadGeometry.length >= 2);
+  return !isVerifiedTrailTrack(route, roadGeometry);
 }
 
 export function shouldPreserveVerifiedTrail(params: {
   mode: 'create' | 'edit';
   isTrail: boolean;
+  trailVerified?: boolean;
   hasCachedGeometry: boolean;
   waypointsUnchanged: boolean;
   manualRecalc: boolean;
@@ -41,7 +59,7 @@ export function shouldPreserveVerifiedTrail(params: {
   if (params.mode !== 'edit' || !params.isTrail || params.manualRecalc) {
     return false;
   }
-  return params.hasCachedGeometry || params.waypointsUnchanged;
+  return (params.trailVerified === true && params.hasCachedGeometry) || (params.hasCachedGeometry && params.waypointsUnchanged);
 }
 
 function formatPointParam(p: LatLng): string {

@@ -316,6 +316,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     const preserveTrail = shouldPreserveVerifiedTrail({
       mode,
       isTrail: isTrailRoute({ surface, difficulty, tags: Array.from(tags) }),
+      trailVerified: existing?.trailVerified,
       hasCachedGeometry: hasMatchingCalculation && !hasManualCalculation,
       waypointsUnchanged,
       manualRecalc: hasManualCalculation,
@@ -400,6 +401,11 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       hasCustomArtwork,
       heroObjectPosition: '75% 60%',
       tags: Array.from(tags),
+      // Never allow arbitrary client creation of trailVerified=true; preserve only when
+      // editing metadata on an already-verified route with unchanged waypoints.
+      ...(mode === 'edit' && existing?.trailVerified === true && waypointsUnchanged && !hasManualCalculation
+        ? { trailVerified: true }
+        : { trailVerified: false }),
       ...(roadCachePayload !== undefined ? { roadCache: roadCachePayload } : {}),
     };
 
