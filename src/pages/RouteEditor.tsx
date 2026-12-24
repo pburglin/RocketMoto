@@ -15,6 +15,7 @@ import {
 import { ART_OPTIONS, pickRouteIllustration } from '../lib/artwork';
 import { buildRoadCachePayload } from '../lib/polyline';
 import { loadRouteRoadCache } from '../lib/roadCache';
+import { isTrailRoute, shouldPreserveVerifiedTrail } from '../lib/trailFidelity';
 import {
   fetchRoadRoute,
   hasDistinctWaypoints,
@@ -312,11 +313,21 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       return;
     }
 
-    const needRoadCalc = mode === 'create' || !waypointsUnchanged;
+    const preserveTrail = shouldPreserveVerifiedTrail({
+      mode,
+      isTrail: isTrailRoute({ surface, difficulty, tags: Array.from(tags) }),
+      hasCachedGeometry: hasMatchingCalculation && !hasManualCalculation,
+      waypointsUnchanged,
+      manualRecalc: hasManualCalculation,
+    });
+    const needRoadCalc = !preserveTrail && (mode === 'create' || !waypointsUnchanged);
     let roadForSave: RoadRouteResult | null = hasMatchingCalculation ? calculatedRoad : null;
     let roadCachePayload: RouteItem['roadCache'] = undefined;
 
-    if (hasManualCalculation && calculatedRoad) {
+    if (preserveTrail) {
+      // Never auto-recalculate or overwrite verified trail geometry with paved shortcuts.
+      roadCachePayload = undefined;
+    } else if (hasManualCalculation && calculatedRoad) {
       // Save manually calculated geometry even on an unchanged legacy route with no prior cache.
       roadCachePayload = buildRoadCachePayload(waypoints, calculatedRoad);
     } else if (needRoadCalc) {

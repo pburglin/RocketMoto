@@ -7,6 +7,7 @@ import {
   Bookmark,
   Camera,
   Check,
+  Download,
   Edit3,
   ExternalLink,
   Flag,
@@ -46,6 +47,13 @@ import {
   type NearbyRouteOverlay,
 } from '../lib/routeProximity';
 import { loadRouteRoadCache } from '../lib/roadCache';
+import {
+  buildGoogleMapsSegments,
+  buildGpxTrackXml,
+  GOOGLE_MAPS_MAX_INTERMEDIATE,
+  isUnverifiedTrailEstimate,
+  sanitizeGpxFilename,
+} from '../lib/trailFidelity';
 import { normalizeMediaSource, youTubeThumbnailUrl } from '../lib/video';
 import {
   createMissingRouteLookupManager,
@@ -308,10 +316,28 @@ export function RouteDetails() {
   const difficultyLabel = formatDifficultyLabel(route.difficulty);
   const metaLine = formatRouteMeta([normalizeDisplayText(route.region), surfaceLabel, difficultyLabel]);
 
-  const googleRouteUrl = buildGoogleDirectionsUrl(route.waypoints);
+  const mapsSegments = buildGoogleMapsSegments(route.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
+  const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
+  const isTrailEstimate = isUnverifiedTrailEstimate(route, calculatedRoad?.geometry);
   const googleToStartUrl = activeLocation
     ? buildGoogleDirectionsUrl([route.startPoint], activeLocation.coords)
     : `https://www.google.com/maps/dir/?api=1&destination=${route.startPoint.lat},${route.startPoint.lng}&travelmode=driving`;
+
+  const handleDownloadGpx = () => {
+    const trackPoints = hasSavedRoadTrack ? calculatedRoad!.geometry : route.waypoints;
+    const xml = buildGpxTrackXml(route, trackPoints, route.waypoints, {
+      isEstimate: isTrailEstimate,
+    });
+    const blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = sanitizeGpxFilename(route.title);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   const handleCommentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -726,10 +752,50 @@ export function RouteDetails() {
               )}
 
               <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem', display: 'grid', gap: '0.5rem' }}>
-                <a href={googleRouteUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  <ExternalLink size={15} aria-hidden="true" />
-                  Open route in Google Maps
-                </a>
+                {isTrailEstimate && (
+                  <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--course)', fontWeight: 600 }}>
+                    Estimated trail corridor — path is unverified. Download the GPX and verify local forest/BLM maps before riding.
+                  </p>
+                )}
+
+                {mapsSegments.length === 1 ? (
+                  <a href={mapsSegments[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                    <ExternalLink size={15} aria-hidden="true" />
+                    Open route in Google Maps
+                  </a>
+                ) : (
+                  <div style={{ display: 'grid', gap: '0.4rem' }}>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
+                      Segmented Google Maps ({mapsSegments.length} legs · preserves all {route.waypoints.length} stops)
+                    </div>
+                    {mapsSegments.map((seg) => (
+                      <a
+                        key={seg.index}
+                        href={seg.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={seg.index === 0 ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
+                      >
+                        <ExternalLink size={14} aria-hidden="true" />
+                        {seg.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={handleDownloadGpx}
+                >
+                  <Download size={15} aria-hidden="true" />
+                  Download GPX track
+                </button>
+
+                <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--ink-dim)', lineHeight: 1.4 }}>
+                  Google Maps may reroute onto faster paved roads. Use the GPX track for precise route following.
+                </p>
+
                 <a href={googleToStartUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                   <Navigation size={15} aria-hidden="true" />
                   Directions to start point
