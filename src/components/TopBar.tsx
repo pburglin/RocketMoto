@@ -1,11 +1,11 @@
 import { live, db } from '../lib/backend';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ListOrdered, Menu, Moon, Plus, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
+import { Clock, ListOrdered, Menu, Moon, Plus, Shield, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 
 export function TopBar() {
-  const { state, activeUser, theme, setTheme, switchUser, resetDemoData } = useApp();
+  const { state, activeUser, moderation, theme, setTheme, switchUser, resetDemoData } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
   const [riderOpen, setRiderOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -105,6 +105,14 @@ export function TopBar() {
               {activeUser && <Link className="dropdown-item" role="menuitem" to="/my-list" onClick={()=>setRiderOpen(false)}>
                 <ListOrdered size={15} aria-hidden="true" />
                 <span>My list</span>
+              </Link>}
+              {activeUser && <Link className="dropdown-item" role="menuitem" to="/submissions" onClick={()=>setRiderOpen(false)}>
+                <Clock size={15} aria-hidden="true" />
+                <span>My submissions</span>
+              </Link>}
+              {activeUser && moderation.isAdmin && <Link className="dropdown-item" role="menuitem" to="/admin/moderation" onClick={()=>setRiderOpen(false)}>
+                <Shield size={15} aria-hidden="true" />
+                <span>Moderation queue</span>
               </Link>}
               <Link className="dropdown-item" role="menuitem" to="/profile" onClick={()=>setRiderOpen(false)}>{activeUser?'Profile & preferences':'Sign in or register'}</Link>
               {activeUser && <button className="dropdown-item" role="menuitem" onClick={async()=>{

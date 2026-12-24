@@ -41,7 +41,7 @@ const ALL_TAGS: RouteTag[] = [
 export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { state, activeUser, distanceUnit, theme, createRoute, updateRoute, deleteRoute } = useApp();
+  const { state, activeUser, moderation, distanceUnit, theme, createRoute, updateRoute, deleteRoute } = useApp();
 
   const existing = mode === 'edit' ? state.routes.find((r) => r.id === id) : undefined;
 
@@ -413,7 +413,9 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     try {
       if (mode === 'create') {
         const created = await createRoute(payload);
-        if (created) navigate(`/routes/${created.id}`);
+        if (created) {
+          navigate(created.id === 'pending' ? '/submissions' : `/routes/${created.id}`);
+        }
       } else if (existing) {
         const ok = await updateRoute(existing.id, payload);
         if (ok) navigate(`/routes/${existing.id}`);
@@ -451,6 +453,14 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
           </button>
         )}
       </div>
+
+      {live && moderation.supported && !moderation.isTrusted && (
+        <div role="note" className="notice notice-warn" style={{ marginBottom: '1.25rem' }}>
+          <strong>First-contribution review:</strong> Your submission will be sent to the private moderation queue.
+          {mode === 'edit' ? ' The existing public route stays live until approved.' : ' Once approved, future contributions publish directly.'}
+          {' '}<Link to="/submissions" style={{ color: 'var(--course)', fontWeight: 600 }}>View My submissions</Link>.
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="detail-grid">
         <div style={{ display: 'grid', gap: '1.25rem', minWidth: 0 }}>

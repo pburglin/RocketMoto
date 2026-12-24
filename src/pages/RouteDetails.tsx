@@ -72,6 +72,7 @@ export function RouteDetails() {
   const {
     state,
     activeUser,
+    moderation,
     distanceUnit,
     theme,
     activeLocation,
@@ -841,6 +842,11 @@ export function RouteDetails() {
 
               {showPhotoForm && (
                 <form onSubmit={handlePhotoSubmit} style={{ display: 'grid', gap: '0.6rem', borderBottom: '1px solid var(--line)', paddingBottom: '0.85rem' }}>
+                  {live && moderation.supported && !moderation.isTrusted && (
+                    <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--course)' }}>
+                      First-contribution review: this media item will be held privately until approved.
+                    </p>
+                  )}
                   <div className="field">
                     <label htmlFor="photo-url">Photo or YouTube URL</label>
                     <input

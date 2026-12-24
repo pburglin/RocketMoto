@@ -4,6 +4,12 @@ import { Session } from '../components/Account';
 import type { User } from '@supabase/supabase-js';
 import { db } from '../lib/backend';
 import { isSearchRoute } from '../lib/explore';
+import {
+  DEFAULT_MODERATION_STATUS,
+  loadModerationStatus,
+  submitPendingContribution,
+  type ModerationStatus,
+} from '../lib/moderation';
 import { checked, coverPhotoFor, loadOwnProfile, loadState, photosFor, routeExistsById, saveProfile } from '../lib/repository';
 import type { EnsureRouteResult } from '../lib/routeRefresh';
 import { createSeedState } from '../data/seed';
@@ -73,6 +79,9 @@ interface AppContextValue {
   tryAutoGpsOnHome: () => void;
   loadRouteCover: (routeId: string) => Promise<CoverPhotoEntry | null>;
   ensureRouteLoaded: (routeId: string) => Promise<EnsureRouteResult>;
+  refreshState: () => Promise<void>;
+  moderation: ModerationStatus;
+  refreshModerationStatus: () => Promise<void>;
   getRouteStats: (route: RouteItem) => ComputedRouteStats;
   toggleVote: (routeId: string, value: 1 | -1) => void | Promise<boolean>;
   toggleBookmark: (routeId: string) => void | Promise<boolean>;
@@ -129,6 +138,7 @@ function Store({
   const [hydrating, setHydrating] = useState<boolean>(false);
   const [hydrateError, setHydrateError] = useState<string>('');
   const [hydrateRetry, setHydrateRetry] = useState<number>(0);
+  const [moderation, setModeration] = useState<ModerationStatus>(DEFAULT_MODERATION_STATUS);
 
   const notify = useCallback((message: string) => {
     const id = Date.now();
@@ -664,6 +674,32 @@ function Store({
     return 'not_found';
   }, []);
 
+  const refreshState = useCallback(async () => {
+    // No-op in memory-only demo mode; overridden below when Supabase is live.
+  }, []);
+
+  const refreshModerationStatus = useCallback(async () => {
+    if (!db || !state.activeUserId) {
+      setModeration(DEFAULT_MODERATION_STATUS);
+      return;
+    }
+    try {
+      const next = await loadModerationStatus(db);
+      setModeration(next);
+    } catch {
+      // Fail closed on read error so UI never assumes trust.
+      setModeration({ isAdmin: false, isTrusted: false, supported: true });
+    }
+  }, [state.activeUserId]);
+
+  useEffect(() => {
+    if (!db || !state.activeUserId) {
+      setModeration(DEFAULT_MODERATION_STATUS);
+      return;
+    }
+    void refreshModerationStatus();
+  }, [state.activeUserId, refreshModerationStatus]);
+
   const value: AppContextValue = {
     state,
     activeUser,
@@ -688,6 +724,9 @@ function Store({
     tryAutoGpsOnHome,
     loadRouteCover,
     ensureRouteLoaded,
+    refreshState,
+    moderation,
+    refreshModerationStatus,
     getRouteStats,
     toggleVote,
     toggleBookmark,
@@ -792,10 +831,32 @@ function Store({
     return fresh.routes.some((r) => r.id === routeId) ? 'found' : 'not_found';
   }, [activeUser?.id]);
 
+  const currentRefreshState = useCallback(async () => {
+    if (!db) return;
+    const client = db;
+    const token = ++refreshTokenRef.current;
+    const expectedUserId = activeUser?.id ?? null;
+    const activeSession = (await client.auth.getSession()).data.session;
+    const targetUser = activeSession?.user ?? null;
+    if (token !== refreshTokenRef.current || (targetUser?.id ?? null) !== expectedUserId) return;
+    const fresh = await loadState(client, targetUser);
+    if (token !== refreshTokenRef.current) return;
+    const postSession = (await client.auth.getSession()).data.session;
+    if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
+    fullLoadedRef.current = true;
+    needsFullReloadRef.current = false;
+    setState((s) => ({
+      ...fresh,
+      manualLocation: s.manualLocation,
+      photos: s.photos.length > 0 ? s.photos : fresh.photos,
+    }));
+  }, [activeUser?.id]);
+
   if (db) {
     const client = db;
     const userId = activeUser?.id;
     value.ensureRouteLoaded = currentEnsureRouteLoaded;
+    value.refreshState = currentRefreshState;
     async function write(
       operation: (id: string) => Promise<unknown>,
       message: string,
@@ -878,33 +939,76 @@ function Store({
     value.toggleBookmark = id => toggle('route_bookmarks', id, state.bookmarks[userId ?? '']?.includes(id) ?? false);
     value.toggleCompletion = id => toggle('completed_routes', id, state.completions.some(c => c.userId === userId && c.routeId === id));
     value.removeCompletion = id => write(uid => checked(client.from('completed_routes').delete().match({ id, user_id: uid }).select('id').single()), 'Ride removed');
-    value.addComment = (route_id, content) => write(user_id => checked(client.from('route_comments').insert({ user_id, route_id, content: content.trim() })), 'Note posted');
-    value.addPhoto = (route_id, url, caption) => write(() => {
+    const requiresModeration = moderation.supported && !moderation.isTrusted;
+    value.addComment = (route_id, content) =>
+      requiresModeration
+        ? write(
+            () => submitPendingContribution(client, { kind: 'comment', targetRouteId: route_id, payload: { content: content.trim() } }),
+            'Submitted for review. Your note will appear publicly once approved.',
+            undefined,
+            { profileOnly: true },
+          )
+        : write(user_id => checked(client.from('route_comments').insert({ user_id, route_id, content: content.trim() })), 'Note posted');
+    value.addPhoto = (route_id, url, caption) => {
       const media = normalizeMediaSource(url);
       if (!media || media.url.startsWith('blob:')) {
-        throw new Error('Use a web image URL, HTTPS YouTube link, or upload a photo');
+        notify('Use a web image URL, HTTPS YouTube link, or upload a photo');
+        return Promise.resolve(false);
       }
       const photo = media.kind === 'photo' && media.url.startsWith('data:')
         ? { photo_blob: media.url }
         : { photo_url: media.url };
-      return checked(client.from('route_photos').insert({ route_id, caption, order: state.photos.filter(p => p.routeId === route_id).length, ...photo }));
-    }, 'Saved to route gallery', () => {
-      if (!isYouTubeUrl(url)) {
-        invalidateCoverPhoto(route_id);
+      if (requiresModeration) {
+        return write(
+          () => submitPendingContribution(client, {
+            kind: 'photo',
+            targetRouteId: route_id,
+            payload: { ...photo, caption: caption.trim() },
+          }),
+          'Submitted for review. Your media will appear publicly once approved.',
+          undefined,
+          { profileOnly: true },
+        );
       }
-      photosFor(client, route_id)
-        .then(photos => setState(s => ({ ...s, photos: [...s.photos.filter(p => p.routeId !== route_id), ...photos] })))
-        .catch(() => { });
-    });
+      return write(() => {
+        return checked(client.from('route_photos').insert({ route_id, caption, order: state.photos.filter(p => p.routeId === route_id).length, ...photo }));
+      }, 'Saved to route gallery', () => {
+        if (!isYouTubeUrl(url)) {
+          invalidateCoverPhoto(route_id);
+        }
+        photosFor(client, route_id)
+          .then(photos => setState(s => ({ ...s, photos: [...s.photos.filter(p => p.routeId !== route_id), ...photos] })))
+          .catch(() => { });
+      });
+    };
     value.addReport = (route_id, reason, text) => write(user_id => checked(client.from('route_reports').insert({ route_id, user_id, details: '[' + reason + '] ' + text.trim() })), 'Report submitted');
     value.createRoute = async payload => {
       let id = '';
       const stamped = { ...payload, updatedAt: new Date().toISOString() };
+      if (requiresModeration) {
+        const ok = await write(
+          async () => {
+            await submitPendingContribution(client, { kind: 'route_create', payload: stamped });
+          },
+          'Route submitted for review before publishing.',
+          undefined,
+          { profileOnly: true },
+        );
+        return ok ? { id: 'pending' } : null;
+      }
       const ok = await write(async () => { id = await checked(client.rpc('save_stage', { p_id: null, p_data: stamped })); }, 'Route created');
       return ok && id ? { id } : null;
     };
     value.updateRoute = (id, payload) => {
       const stamped = { ...payload, updatedAt: new Date().toISOString() };
+      if (requiresModeration) {
+        return write(
+          () => submitPendingContribution(client, { kind: 'route_edit', targetRouteId: id, payload: stamped }),
+          'Edit submitted for review. The current public route stays live until approved.',
+          undefined,
+          { profileOnly: true },
+        );
+      }
       return write(() => checked(client.rpc('save_stage', { p_id: id, p_data: stamped })), 'Route updated');
     };
     value.deleteRoute = id => write(() => checked(client.rpc('delete_stage', { p_id: id })), 'Route deleted', () => invalidateCoverPhoto(id));

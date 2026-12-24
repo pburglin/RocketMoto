@@ -18,6 +18,7 @@ import { Terms } from './pages/Terms';
 
 const RouteDetails = lazy(async () => ({ default: (await import('./pages/RouteDetails')).RouteDetails }));
 const RouteEditor = lazy(async () => ({ default: (await import('./pages/RouteEditor')).RouteEditor }));
+const Moderation = lazy(async () => ({ default: (await import('./pages/Moderation')).Moderation }));
 
 function ToastHost() {
   const { toast, dismissToast } = useApp();
@@ -56,6 +57,8 @@ function AppShell() {
             <Route path="/favorites" element={<Favorites />} />
             <Route path="/bookmarks" element={<Favorites />} />
             <Route path="/my-list" element={<MyList />} />
+            <Route path="/submissions" element={<Moderation mode="mine" />} />
+            <Route path="/admin/moderation" element={<Moderation mode="admin" />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/leaderboards" element={<Leaderboards />} />
             <Route path="/faq" element={<FAQ />} />
