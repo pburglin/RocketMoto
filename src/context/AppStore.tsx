@@ -66,8 +66,8 @@ interface AppContextValue {
   setDistanceUnit: (unit: DistanceUnit) => void;
   setUseCurrentLocation: (enabled: boolean) => boolean | Promise<boolean>;
   setAutoRoadRouting: (enabled: boolean) => boolean | Promise<boolean>;
-  setManualLocation: (label: string, coords: LatLng) => void;
-  clearManualLocation: () => void;
+  setManualLocation: (label: string, coords: LatLng, options?: { silent?: boolean }) => void;
+  clearManualLocation: (options?: { silent?: boolean }) => void;
   requestGpsLocation: (options?: { auto?: boolean }) => Promise<{ ok: boolean; message: string }>;
   tryAutoGpsOnHome: () => void;
   loadRouteCover: (routeId: string) => Promise<CoverPhotoEntry | null>;
@@ -302,17 +302,21 @@ function Store({
   );
 
   const setManualLocation = useCallback(
-    (label: string, coords: LatLng) => {
+    (label: string, coords: LatLng, options?: { silent?: boolean }) => {
       setState((prev) => ({ ...prev, manualLocation: { label, coords } }));
-      notify(`Location set to ${label}`);
+      if (!options?.silent) {
+        notify(`Location set to ${label}`);
+      }
     },
     [notify],
   );
 
-  const clearManualLocation = useCallback(() => {
+  const clearManualLocation = useCallback((options?: { silent?: boolean }) => {
     setState((prev) => ({ ...prev, manualLocation: null }));
     setGpsLocation(null);
-    notify('Custom location cleared');
+    if (!options?.silent) {
+      notify('Custom location cleared');
+    }
   }, [notify]);
 
   const requestGpsLocation = useCallback(

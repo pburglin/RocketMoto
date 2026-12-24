@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { LocateFixed, MapPin, Search, X } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteCard } from '../components/RouteCard';
@@ -16,21 +16,19 @@ import {
   type ExploreSortOption,
   type ExploreSurfaceFilter,
 } from '../lib/explore';
+import {
+  clearExplorePrefs,
+  defaultExplorePrefs,
+  EXPLORE_ALLOWED_TAGS,
+  loadExplorePrefs,
+  resolveInitialExplorePrefs,
+  saveExplorePrefs,
+  type ExploreOriginPref,
+} from '../lib/explorePreferences';
 import { lookupAddressOnline } from '../lib/geo';
 import type { RouteTag } from '../types';
 
-const ALL_TAGS: RouteTag[] = [
-  'curves',
-  'mountain',
-  'coastal',
-  'scenic',
-  'desert',
-  'forest',
-  'street',
-  'dirt',
-  'touring',
-  'water',
-];
+const ALL_TAGS: readonly RouteTag[] = EXPLORE_ALLOWED_TAGS;
 
 export function SearchResults() {
   const {
@@ -44,24 +42,38 @@ export function SearchResults() {
     requestGpsLocation,
   } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
 
-  const [query, setQuery] = useState(searchParams.get('q') ?? '');
-  const [debouncedQuery, setDebouncedQuery] = useState(searchParams.get('q') ?? '');
-  const [selectedTags, setSelectedTags] = useState<Set<RouteTag>>(() => {
-    const raw = searchParams.getAll('tag') as RouteTag[];
-    return new Set(raw.filter((t) => ALL_TAGS.includes(t)));
-  });
-  const [maxFromUser, setMaxFromUser] = useState(searchParams.get('radius') ?? '');
-  const [maxRouteLength, setMaxRouteLength] = useState(searchParams.get('maxLen') ?? '');
-  const [surface, setSurface] = useState<ExploreSurfaceFilter>(
-    (searchParams.get('surface') as ExploreSurfaceFilter) || 'all',
-  );
-  const [sortBy, setSortBy] = useState<ExploreSortOption>(
-    (searchParams.get('sort') as ExploreSortOption) || 'distance',
-  );
-  const [hideCompleted, setHideCompleted] = useState(searchParams.get('hideDone') === '1');
+  const activeUserId = activeUser?.id ?? null;
+  const signedIn = activeUserId !== null;
+
+  // Restore persisted preferences synchronously so Back, reload, and new visits
+  // never flash unfiltered routes or lose an explicit manual origin.
+  const initialPrefsRef = useRef<ReturnType<typeof resolveInitialExplorePrefs> | null>(null);
+  if (initialPrefsRef.current === null) {
+    initialPrefsRef.current = resolveInitialExplorePrefs(
+      searchParams,
+      loadExplorePrefs(activeUserId),
+      { historyState: location.state, activeUserId },
+    );
+  }
+  const initialPrefs = initialPrefsRef.current;
+
+  const [query, setQuery] = useState(initialPrefs.query);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialPrefs.query);
+  const [selectedTags, setSelectedTags] = useState<Set<RouteTag>>(() => new Set(initialPrefs.tags));
+  const [maxFromUser, setMaxFromUser] = useState(initialPrefs.maxFromUser);
+  const [maxRouteLength, setMaxRouteLength] = useState(initialPrefs.maxRouteLength);
+  const [surface, setSurface] = useState<ExploreSurfaceFilter>(initialPrefs.surface);
+  const [sortBy, setSortBy] = useState<ExploreSortOption>(initialPrefs.sortBy);
+  const [hideCompleted, setHideCompleted] = useState(initialPrefs.hideCompleted);
+  const [originPref, setOriginPref] = useState<ExploreOriginPref>(initialPrefs.origin);
   const [locationInput, setLocationInput] = useState('');
   const [locationMsg, setLocationMsg] = useState<string | null>(null);
+
+  // Track which rider/guest scope we last initialized from so user switches isolate preferences.
+  const syncedUserIdRef = useRef<string | null>(activeUserId);
+  const restoringOriginRef = useRef(false);
 
   // Paginated feed state
   const [items, setItems] = useState<ExploreRouteEntry[]>([]);
@@ -85,8 +97,48 @@ export function SearchResults() {
   hasMoreRef.current = hasMore;
   nextOffsetRef.current = nextOffset;
 
-  const activeUserId = activeUser?.id ?? null;
-  const signedIn = activeUserId !== null;
+  // Apply persisted origin once on mount without overwriting an explicit manual origin with GPS/profile.
+  useEffect(() => {
+    if (restoringOriginRef.current) return;
+    restoringOriginRef.current = true;
+    if (originPref?.mode === 'manual') {
+      const sameLabel = state.manualLocation?.label === originPref.label;
+      const sameCoords =
+        state.manualLocation &&
+        Math.abs(state.manualLocation.coords.lat - originPref.coords.lat) < 1e-6 &&
+        Math.abs(state.manualLocation.coords.lng - originPref.coords.lng) < 1e-6;
+      if (!sameLabel || !sameCoords) {
+        setManualLocation(originPref.label, originPref.coords, { silent: true });
+      }
+    } else if (originPref?.mode === 'near_me' && !state.manualLocation) {
+      void requestGpsLocation({ auto: true });
+    }
+  }, [originPref, state.manualLocation, setManualLocation, requestGpsLocation]);
+
+  // Isolate preferences when active rider changes (sign-in, sign-out, or demo rider switch).
+  useEffect(() => {
+    if (syncedUserIdRef.current === activeUserId) return;
+    syncedUserIdRef.current = activeUserId;
+    const nextPrefs = loadExplorePrefs(activeUserId) ?? defaultExplorePrefs();
+    setQuery(nextPrefs.query);
+    setDebouncedQuery(nextPrefs.query);
+    setSelectedTags(new Set(nextPrefs.tags));
+    setMaxFromUser(nextPrefs.maxFromUser);
+    setMaxRouteLength(nextPrefs.maxRouteLength);
+    setSurface(nextPrefs.surface);
+    setSortBy(nextPrefs.sortBy);
+    setHideCompleted(nextPrefs.hideCompleted);
+    setOriginPref(nextPrefs.origin);
+    setLocationMsg(null);
+    if (nextPrefs.origin?.mode === 'manual') {
+      setManualLocation(nextPrefs.origin.label, nextPrefs.origin.coords, { silent: true });
+    } else {
+      clearManualLocation({ silent: true });
+      if (nextPrefs.origin?.mode === 'near_me') {
+        void requestGpsLocation({ auto: true });
+      }
+    }
+  }, [activeUserId, setManualLocation, clearManualLocation, requestGpsLocation]);
 
   // Debounce keyword search
   useEffect(() => {
@@ -101,7 +153,26 @@ export function SearchResults() {
     return () => window.clearTimeout(timer);
   }, [query]);
 
-  // Sync URL query params
+  const sortedTags = useMemo(() => Array.from(selectedTags).sort(), [selectedTags]);
+  const tagsKey = sortedTags.join(',');
+
+  // Persist explicit criteria immediately for the active rider/guest (never stores exact GPS coords).
+  useEffect(() => {
+    if (syncedUserIdRef.current !== activeUserId) return;
+    saveExplorePrefs(activeUserId, {
+      query,
+      tags: sortedTags,
+      surface,
+      maxFromUser,
+      maxRouteLength,
+      sortBy,
+      hideCompleted,
+      origin: originPref,
+    });
+  }, [activeUserId, query, tagsKey, surface, maxFromUser, maxRouteLength, sortBy, hideCompleted, originPref, sortedTags]);
+
+  // Sync URL query params with a user-scoped history marker so returning via Back
+  // never lets an obsolete URL overwrite newer preferences or resurrect cleared filters.
   useEffect(() => {
     const next = new URLSearchParams();
     if (query.trim()) next.set('q', query.trim());
@@ -110,19 +181,34 @@ export function SearchResults() {
     if (surface !== 'all') next.set('surface', surface);
     if (sortBy !== 'distance') next.set('sort', sortBy);
     if (hideCompleted) next.set('hideDone', '1');
-    selectedTags.forEach((tag) => next.append('tag', tag));
-    setSearchParams(next, { replace: true });
-  }, [query, maxFromUser, maxRouteLength, surface, sortBy, hideCompleted, selectedTags, setSearchParams]);
+    sortedTags.forEach((tag) => next.append('tag', tag));
+    const currentState = (location.state && typeof location.state === 'object'
+      ? location.state
+      : {}) as Record<string, unknown>;
+    const alreadyMarked =
+      currentState.exploreSynced === true && currentState.userId === activeUserId;
+    if (next.toString() !== searchParams.toString() || !alreadyMarked) {
+      setSearchParams(next, {
+        replace: true,
+        state: { exploreSynced: true, userId: activeUserId },
+      });
+    }
+  }, [query, maxFromUser, maxRouteLength, surface, sortBy, hideCompleted, sortedTags, searchParams, setSearchParams, activeUserId, location.state]);
 
-  const originLat = activeLocation?.coords.lat ?? null;
-  const originLng = activeLocation?.coords.lng ?? null;
+  // Synchronous effective origin: explicit persisted manual origin wins immediately on mount.
+  const effectiveOrigin = useMemo(() => {
+    if (originPref?.mode === 'manual') {
+      return { label: originPref.label, coords: originPref.coords };
+    }
+    return activeLocation;
+  }, [originPref, activeLocation]);
+
+  const originLat = effectiveOrigin?.coords.lat ?? null;
+  const originLng = effectiveOrigin?.coords.lng ?? null;
   const originCoords = useMemo(
     () => (originLat !== null && originLng !== null ? { lat: originLat, lng: originLng } : null),
     [originLat, originLng],
   );
-
-  const sortedTags = useMemo(() => Array.from(selectedTags).sort(), [selectedTags]);
-  const tagsKey = sortedTags.join(',');
 
   const activeFilters = useMemo<ExploreFilters>(
     () => ({
@@ -302,6 +388,11 @@ export function SearchResults() {
     setSurface('all');
     setSortBy('distance');
     setHideCompleted(false);
+    setOriginPref(null);
+    setLocationInput('');
+    setLocationMsg(null);
+    clearManualLocation({ silent: true });
+    clearExplorePrefs(activeUserId);
   };
 
   const handleSetLocation = async (e: React.FormEvent) => {
@@ -312,8 +403,26 @@ export function SearchResults() {
       return;
     }
     setManualLocation(match.label, match.coords);
+    setOriginPref({ mode: 'manual', label: match.label, coords: match.coords });
     setLocationMsg(null);
     setLocationInput('');
+  };
+
+  const handleResetOrigin = () => {
+    clearManualLocation();
+    setOriginPref(null);
+    setLocationMsg(null);
+  };
+
+  const handleNearMe = async () => {
+    const res = await requestGpsLocation();
+    if (!res.ok) {
+      setLocationMsg(res.message);
+      return;
+    }
+    // Store only Near me mode — never persist exact GPS coordinates.
+    setOriginPref({ mode: 'near_me' });
+    setLocationMsg(null);
   };
 
   const hasFilters =
@@ -322,7 +431,10 @@ export function SearchResults() {
     Boolean(maxFromUser) ||
     Boolean(maxRouteLength) ||
     surface !== 'all' ||
-    hideCompleted;
+    sortBy !== 'distance' ||
+    hideCompleted ||
+    originPref !== null ||
+    Boolean(state.manualLocation);
 
   return (
     <div className="container section">
@@ -336,7 +448,7 @@ export function SearchResults() {
               <>
                 Showing <strong className="tabular">{items.length}</strong> of{' '}
                 <strong className="tabular">{total}</strong> routes
-                {activeLocation && ` · Origin: ${activeLocation.label}`}
+                {effectiveOrigin && ` · Origin: ${effectiveOrigin.label}`}
               </>
             )}
           </p>
@@ -441,16 +553,13 @@ export function SearchResults() {
           <button
             type="button"
             className="btn btn-secondary btn-sm"
-            onClick={async () => {
-              const res = await requestGpsLocation();
-              if (!res.ok) setLocationMsg(res.message);
-            }}
+            onClick={() => void handleNearMe()}
           >
             <LocateFixed size={14} aria-hidden="true" />
             Near me
           </button>
-          {state.manualLocation && (
-            <button type="button" className="btn btn-ghost btn-sm" onClick={clearManualLocation}>
+          {(state.manualLocation || originPref !== null) && (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={handleResetOrigin}>
               Reset origin
             </button>
           )}
