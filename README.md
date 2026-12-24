@@ -1,5 +1,7 @@
 # RocketMoto v2
 
+[Persistent task pipeline](docs/TASKS.md) · [Standing responsibilities](AGENTS.md)
+
 A desert rally stage selector for Arizona motorcyclists, rebuilt from scratch with React 19, TypeScript, Vite 8, and Leaflet. Uses the v1 Supabase project when configured. Local development without credentials uses an isolated demo.
 
 ## Running locally
