@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, ChevronRight, ImageOff, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ImageOff, Play, Video, X } from 'lucide-react';
+import { youTubeEmbedUrl, youTubeThumbnailUrl } from '../lib/video';
 
 export interface LightboxPhoto {
   id: string;
   url: string;
+  kind?: 'photo' | 'youtube';
+  videoId?: string;
   caption?: string;
   alt: string;
 }
@@ -31,19 +34,32 @@ export function PhotoLightbox({
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const [broken, setBroken] = useState<Record<string, true>>({});
+  const [playingId, setPlayingId] = useState<string | null>(null);
 
   const safeIndex = Math.min(Math.max(0, index), Math.max(0, photos.length - 1));
   const current = photos[safeIndex];
   const hasMultiple = photos.length > 1;
 
+  // Always stop video playback when navigating between items or closing.
+  useEffect(() => {
+    setPlayingId(null);
+  }, [safeIndex, current?.id]);
+
   const goPrev = () => {
     if (!hasMultiple) return;
+    setPlayingId(null);
     onIndexChange((safeIndex - 1 + photos.length) % photos.length);
   };
 
   const goNext = () => {
     if (!hasMultiple) return;
+    setPlayingId(null);
     onIndexChange((safeIndex + 1) % photos.length);
+  };
+
+  const handleClose = () => {
+    setPlayingId(null);
+    onClose();
   };
 
   useEffect(() => {
@@ -53,6 +69,7 @@ export function PhotoLightbox({
     closeBtnRef.current?.focus();
 
     return () => {
+      setPlayingId(null);
       document.body.style.overflow = prevOverflow;
       const target = returnFocusRef?.current ?? previousFocusRef.current;
       target?.focus?.();
@@ -63,12 +80,14 @@ export function PhotoLightbox({
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         e.preventDefault();
+        setPlayingId(null);
         onClose();
         return;
       }
       if (e.key === 'ArrowLeft') {
         if (hasMultiple) {
           e.preventDefault();
+          setPlayingId(null);
           onIndexChange((safeIndex - 1 + photos.length) % photos.length);
         }
         return;
@@ -76,6 +95,7 @@ export function PhotoLightbox({
       if (e.key === 'ArrowRight') {
         if (hasMultiple) {
           e.preventDefault();
+          setPlayingId(null);
           onIndexChange((safeIndex + 1) % photos.length);
         }
         return;
@@ -83,7 +103,7 @@ export function PhotoLightbox({
       if (e.key === 'Tab' && dialogRef.current) {
         const focusables = Array.from(
           dialogRef.current.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+            'button:not([disabled]), [href], iframe, [tabindex]:not([tabindex="-1"])',
           ),
         );
         if (focusables.length === 0) return;
@@ -105,7 +125,11 @@ export function PhotoLightbox({
 
   if (!current) return null;
 
-  const isBroken = Boolean(broken[current.url]);
+  const isVideo = current.kind === 'youtube' && Boolean(current.videoId);
+  const videoId = isVideo ? current.videoId! : '';
+  const thumbUrl = isVideo ? youTubeThumbnailUrl(videoId) : current.url;
+  const isBroken = Boolean(broken[thumbUrl]);
+  const isPlaying = isVideo && playingId === current.id;
 
   return createPortal(
     <div
@@ -113,9 +137,9 @@ export function PhotoLightbox({
       className="lightbox-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Route photo viewer"
+      aria-label={isVideo ? 'Route video viewer' : 'Route photo viewer'}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) handleClose();
       }}
       onTouchStart={(e) => {
         const touch = e.changedTouches[0];
@@ -125,7 +149,7 @@ export function PhotoLightbox({
         const start = touchStartRef.current;
         const touch = e.changedTouches[0];
         touchStartRef.current = null;
-        if (!start || !touch || !hasMultiple) return;
+        if (!start || !touch || !hasMultiple || isPlaying) return;
         const dx = touch.clientX - start.x;
         const dy = touch.clientY - start.y;
         if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
@@ -142,8 +166,8 @@ export function PhotoLightbox({
           ref={closeBtnRef}
           type="button"
           className="lightbox-btn"
-          onClick={onClose}
-          aria-label="Close photo viewer"
+          onClick={handleClose}
+          aria-label="Close media viewer"
         >
           <X size={20} aria-hidden="true" />
         </button>
@@ -155,14 +179,56 @@ export function PhotoLightbox({
             type="button"
             className="lightbox-btn lightbox-arrow lightbox-arrow-prev"
             onClick={goPrev}
-            aria-label="Previous photo"
+            aria-label="Previous item"
           >
             <ChevronLeft size={26} aria-hidden="true" />
           </button>
         )}
 
         <figure className="lightbox-figure">
-          {isBroken ? (
+          {isVideo ? (
+            isPlaying ? (
+              <div className="lightbox-video-wrap">
+                <iframe
+                  key={current.id}
+                  src={youTubeEmbedUrl(videoId)}
+                  title={current.caption || current.alt || 'Route YouTube video'}
+                  className="lightbox-video-iframe"
+                  allow="encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="lightbox-video-poster"
+                onClick={() => setPlayingId(current.id)}
+                aria-label={`Play YouTube video${current.caption ? `: ${current.caption}` : ''}`}
+              >
+                {!isBroken ? (
+                  <img
+                    src={thumbUrl}
+                    alt={current.alt}
+                    className="lightbox-img"
+                    onError={() => setBroken((prev) => ({ ...prev, [thumbUrl]: true }))}
+                  />
+                ) : (
+                  <div className="lightbox-fallback">
+                    <Video size={36} aria-hidden="true" />
+                    <span>Video thumbnail unavailable</span>
+                  </div>
+                )}
+                <span className="gallery-video-badge">
+                  <Video size={12} aria-hidden="true" />
+                  Video
+                </span>
+                <span className="gallery-video-play" aria-hidden="true">
+                  <Play size={26} fill="currentColor" />
+                </span>
+              </button>
+            )
+          ) : isBroken ? (
             <div className="lightbox-fallback" role="img" aria-label="Photo could not be loaded">
               <ImageOff size={36} aria-hidden="true" />
               <span>Photo unavailable</span>
@@ -183,7 +249,7 @@ export function PhotoLightbox({
             type="button"
             className="lightbox-btn lightbox-arrow lightbox-arrow-next"
             onClick={goNext}
-            aria-label="Next photo"
+            aria-label="Next item"
           >
             <ChevronRight size={26} aria-hidden="true" />
           </button>

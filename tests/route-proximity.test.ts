@@ -211,7 +211,7 @@ test('RouteDetails places Popular nearby routes after Rider notes, before Photos
   );
   const notesIdx = source.indexOf('Rider notes');
   const nearbyIdx = source.indexOf('Popular nearby routes');
-  const photosIdx = source.indexOf('Photos ({photos.length})');
+  const photosIdx = source.indexOf('Photos & Videos');
 
   assert.ok(notesIdx > 0 && nearbyIdx > notesIdx && photosIdx > nearbyIdx);
   assert.ok(source.includes('popularNearbyRoutes.length > 0'));

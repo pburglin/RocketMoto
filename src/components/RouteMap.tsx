@@ -105,6 +105,9 @@ export function RouteMap({
       zoom: 9,
       zoomControl: true,
       scrollWheelZoom: false,
+      fadeAnimation: false,
+      zoomAnimation: false,
+      markerZoomAnimation: false,
     });
 
     // Nearby layer group added FIRST so the primary route always renders above it.
@@ -122,14 +125,23 @@ export function RouteMap({
     map.on('click', mapClickHandler);
 
     return () => {
-      map.off('click', mapClickHandler);
-      nearbyGroup.clearLayers();
-      group.clearLayers();
-      map.remove();
       mapRef.current = null;
       tileRef.current = null;
       nearbyLayerGroupRef.current = null;
       layerGroupRef.current = null;
+      map.off('click', mapClickHandler);
+      try {
+        map.stop();
+      } catch {
+        // Ignore if map panes are already tearing down.
+      }
+      try {
+        nearbyGroup.clearLayers();
+        group.clearLayers();
+        map.remove();
+      } catch {
+        // Ignore late Leaflet pane errors during rapid unmount/navigation.
+      }
     };
   }, []);
 
@@ -357,9 +369,21 @@ export function RouteMap({
 
     if (targetPoints.length >= 2) {
       const bounds = L.latLngBounds(targetPoints.map((p) => [p.lat, p.lng] as [number, number]));
-      map.fitBounds(bounds, { padding: [44, 44], maxZoom: showNearbyOverview ? 11 : 12 });
+      try {
+        map.fitBounds(bounds, {
+          animate: false,
+          padding: [44, 44],
+          maxZoom: showNearbyOverview ? 11 : 12,
+        });
+      } catch {
+        // Guard against unmount races during rapid route navigation.
+      }
     } else if (targetPoints.length === 1) {
-      map.setView([targetPoints[0].lat, targetPoints[0].lng], 11);
+      try {
+        map.setView([targetPoints[0].lat, targetPoints[0].lng], 11, { animate: false });
+      } catch {
+        // Guard against unmount races during rapid route navigation.
+      }
     }
   }, [waypoints, roadGeometry, nearbyKey, showNearbyOverview]);
 

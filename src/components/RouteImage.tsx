@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../context/AppStore';
 import { normalizePhotoSource, resolveFallbackIllustration } from '../lib/artwork';
+import { isYouTubeUrl } from '../lib/video';
 import { getCachedCoverPhoto } from '../lib/photoLoader';
 import type { RouteItem } from '../types';
 
@@ -39,7 +40,7 @@ export function RouteImage({
 
   const inStatePhotos = useMemo(() => {
     return state.photos
-      .filter((p) => p.routeId === route.id)
+      .filter((p) => p.routeId === route.id && !isYouTubeUrl(p.url))
       .map((p) => normalizePhotoSource(p.url))
       .filter((u): u is string => Boolean(u));
   }, [state.photos, route.id]);

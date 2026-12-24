@@ -2,6 +2,7 @@ import type { SupabaseClient, User } from '@supabase/supabase-js';
 import type { AppState, RiderProfile, RouteActivityInfo, RouteActivityKind, RoutePhoto } from '../types.ts';
 import { readRoute, validPoint } from './legacy.ts';
 import { normalizePhotoSource } from './artwork.ts';
+import { isYouTubeUrl, normalizeMediaSource } from './video.ts';
 import type { CoverPhotoEntry } from './photoLoader.ts';
 
 export async function checked<T>(query: PromiseLike<{ data: T; error: { message: string; code?: string } | null }>) {
@@ -36,7 +37,7 @@ export async function photosFor(client: SupabaseClient, id: string): Promise<Rou
     .map(p => ({
       id: p.id,
       routeId: id,
-      url: normalizePhotoSource(p.photo_blob) ?? normalizePhotoSource(p.photo_url) ?? '',
+      url: normalizePhotoSource(p.photo_blob) ?? normalizeMediaSource(p.photo_url)?.url ?? '',
       caption: p.caption ?? '',
       uploadedBy: '',
       createdAt: p.created_at,
@@ -45,8 +46,9 @@ export async function photosFor(client: SupabaseClient, id: string): Promise<Rou
 }
 
 /**
- * Bounded single-photo fetch for card/hero photo-first display.
- * Avoids pulling all route photos or large blobs eagerly at startup.
+ * Bounded cover-photo fetch for card/hero photo-first display.
+ * Skips YouTube video links so real photos are always preferred as covers,
+ * falling back to route illustrations when only videos exist.
  */
 export async function coverPhotoFor(client: SupabaseClient, routeId: string): Promise<CoverPhotoEntry | null> {
   const { data, error } = await client
@@ -54,7 +56,7 @@ export async function coverPhotoFor(client: SupabaseClient, routeId: string): Pr
     .select('id,photo_blob,photo_url,caption,created_at,order')
     .eq('route_id', routeId)
     .order('order', { ascending: true })
-    .limit(5);
+    .limit(20);
   if (error) throw Object.assign(new Error(error.message), { code: error.code });
   const list = (data as Record<string, any>[] | null) ?? [];
   const valid = list
@@ -62,12 +64,12 @@ export async function coverPhotoFor(client: SupabaseClient, routeId: string): Pr
       url: normalizePhotoSource(row.photo_blob) ?? normalizePhotoSource(row.photo_url),
       caption: typeof row.caption === 'string' ? row.caption : '',
     }))
-    .filter((item): item is { url: string; caption: string } => Boolean(item.url));
+    .filter((item): item is { url: string; caption: string } => Boolean(item.url) && !isYouTubeUrl(item.url));
   if (valid.length === 0) return null;
   return {
     url: valid[0].url,
     caption: valid[0].caption,
-    candidates: valid.map((item) => item.url),
+    candidates: valid.slice(0, 5).map((item) => item.url),
   };
 }
 

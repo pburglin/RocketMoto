@@ -15,9 +15,11 @@ import {
   Maximize2,
   MessageSquare,
   Navigation,
+  Play,
   ThumbsDown,
   ThumbsUp,
   Trash2,
+  Video,
 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { useRideQueue } from '../context/RideQueueContext';
@@ -37,7 +39,6 @@ import {
   formatRouteMeta,
   formatSurfaceLabel,
   normalizeDisplayText,
-  normalizePhotoSource,
 } from '../lib/artwork';
 import {
   POPULAR_NEARBY_RADIUS_KM,
@@ -45,6 +46,7 @@ import {
   type NearbyRouteOverlay,
 } from '../lib/routeProximity';
 import { loadRouteRoadCache } from '../lib/roadCache';
+import { normalizeMediaSource, youTubeThumbnailUrl } from '../lib/video';
 import {
   createMissingRouteLookupManager,
   isValidRouteId,
@@ -203,15 +205,28 @@ export function RouteDetails() {
     if (!route) return [];
     return state.photos
       .filter((p) => p.routeId === route.id)
-      .map((p) => ({ ...p, url: normalizePhotoSource(p.url) ?? '' }))
-      .filter((p) => p.url.length > 0);
+      .map((p) => {
+        const media = normalizeMediaSource(p.url);
+        if (!media) return null;
+        return {
+          ...p,
+          url: media.url,
+          kind: media.kind,
+          videoId: media.videoId,
+        };
+      })
+      .filter((p): p is NonNullable<typeof p> => p !== null);
   }, [state.photos, route]);
+
+  const videoCount = useMemo(() => photos.filter((p) => p.kind === 'youtube').length, [photos]);
 
   const lightboxPhotos: LightboxPhoto[] = useMemo(() => {
     if (!route) return [];
     return photos.map((p) => ({
       id: p.id,
       url: p.url,
+      kind: p.kind,
+      videoId: p.videoId,
       caption: p.caption || undefined,
       alt: p.caption || route.title,
     }));
@@ -308,12 +323,12 @@ export function RouteDetails() {
   const handlePhotoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setPhotoError(null);
-    const normalized = normalizePhotoSource(photoUrl);
-    if (!normalized) {
-      setPhotoError('Enter a valid image URL (https://, blob:, or data:image) or pick an image file.');
+    const media = normalizeMediaSource(photoUrl);
+    if (!media) {
+      setPhotoError('Enter a valid HTTPS image URL, HTTPS YouTube link (watch, shorts, embed, or youtu.be), or pick an image file.');
       return;
     }
-    if ((await addPhoto(route.id, normalized, photoCaption)) === false) return;
+    if ((await addPhoto(route.id, media.url, photoCaption)) === false) return;
     setPhotoUrl('');
     setPhotoCaption('');
     setShowPhotoForm(false);
@@ -411,7 +426,7 @@ export function RouteDetails() {
               onClick={(e) => openLightbox(0, e.currentTarget)}
             >
               <Maximize2 size={14} aria-hidden="true" />
-              <span>View photos ({photos.length})</span>
+              <span>{videoCount > 0 ? `View media (${photos.length})` : `View photos (${photos.length})`}</span>
             </button>
           )}
         </div>
@@ -738,7 +753,7 @@ export function RouteDetails() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                 <h2 className="panel-title" style={{ marginBottom: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                   <Camera size={17} aria-hidden="true" />
-                  Photos ({photos.length})
+                  {videoCount > 0 ? `Photos & Videos (${photos.length})` : `Photos (${photos.length})`}
                 </h2>
                 {activeUser && (
                   <button
@@ -746,7 +761,7 @@ export function RouteDetails() {
                     className="btn btn-ghost btn-sm"
                     onClick={() => setShowPhotoForm((s) => !s)}
                   >
-                    {showPhotoForm ? 'Cancel' : 'Add photo'}
+                    {showPhotoForm ? 'Cancel' : 'Add media'}
                   </button>
                 )}
               </div>
@@ -754,14 +769,14 @@ export function RouteDetails() {
               {showPhotoForm && (
                 <form onSubmit={handlePhotoSubmit} style={{ display: 'grid', gap: '0.6rem', borderBottom: '1px solid var(--line)', paddingBottom: '0.85rem' }}>
                   <div className="field">
-                    <label htmlFor="photo-url">Photo URL</label>
+                    <label htmlFor="photo-url">Photo or YouTube URL</label>
                     <input
                       id="photo-url"
                       type="text"
                       className="input"
                       value={photoUrl}
                       onChange={(e) => setPhotoUrl(e.target.value)}
-                      placeholder="https://... or upload below"
+                      placeholder="https://... image, YouTube link, or upload below"
                     />
                   </div>
                   <div className="field">
@@ -785,7 +800,7 @@ export function RouteDetails() {
                     </p>
                   )}
                   <button type="submit" className="btn btn-primary btn-sm" disabled={!photoUrl.trim()}>
-                    Save photo
+                    Save to gallery
                   </button>
                 </form>
               )}
@@ -793,6 +808,8 @@ export function RouteDetails() {
               {photos.length > 0 ? (
                 <div style={{ display: 'grid', gap: '0.75rem' }}>
                   {photos.map((photo, idx) => {
+                    const isVideo = photo.kind === 'youtube' && Boolean(photo.videoId);
+                    const thumbSrc = isVideo ? youTubeThumbnailUrl(photo.videoId!) : photo.url;
                     const isBroken = Boolean(brokenGallery[photo.id]);
                     return (
                       <figure key={photo.id} style={{ margin: 0, display: 'grid', gap: '0.35rem' }}>
@@ -800,21 +817,36 @@ export function RouteDetails() {
                           type="button"
                           className="gallery-thumb-btn"
                           onClick={(e) => openLightbox(idx, e.currentTarget)}
-                          aria-label={`Open photo ${idx + 1} of ${photos.length}${photo.caption ? `: ${photo.caption}` : ''}`}
+                          aria-label={
+                            isVideo
+                              ? `Open video ${idx + 1} of ${photos.length}${photo.caption ? `: ${photo.caption}` : ''}`
+                              : `Open photo ${idx + 1} of ${photos.length}${photo.caption ? `: ${photo.caption}` : ''}`
+                          }
                         >
                           {isBroken ? (
                             <span className="gallery-thumb-fallback">
-                              <ImageOff size={20} aria-hidden="true" />
-                              <span>Photo unavailable</span>
+                              {isVideo ? <Video size={20} aria-hidden="true" /> : <ImageOff size={20} aria-hidden="true" />}
+                              <span>{isVideo ? 'Video unavailable' : 'Photo unavailable'}</span>
                             </span>
                           ) : (
                             <img
-                              src={photo.url}
+                              src={thumbSrc}
                               alt={photo.caption || route.title}
                               loading="lazy"
                               decoding="async"
                               onError={() => setBrokenGallery((prev) => ({ ...prev, [photo.id]: true }))}
                             />
+                          )}
+                          {isVideo && (
+                            <>
+                              <span className="gallery-video-badge">
+                                <Video size={11} aria-hidden="true" />
+                                Video
+                              </span>
+                              <span className="gallery-video-play gallery-video-play-sm" aria-hidden="true">
+                                <Play size={18} fill="currentColor" />
+                              </span>
+                            </>
                           )}
                         </button>
                         {photo.caption && (
@@ -828,7 +860,7 @@ export function RouteDetails() {
                 </div>
               ) : (
                 <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-dim)' }}>
-                  No rider photos uploaded yet.
+                  No rider photos or videos added yet.
                 </p>
               )}
             </div>

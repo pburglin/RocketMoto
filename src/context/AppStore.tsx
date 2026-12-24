@@ -9,6 +9,7 @@ import type { EnsureRouteResult } from '../lib/routeRefresh';
 import { createSeedState } from '../data/seed';
 import { haversineKm, lookupLocalPlace, nextStageNumber } from '../lib/geo';
 import { normalizePhotoSource } from '../lib/artwork';
+import { isYouTubeUrl, normalizeMediaSource } from '../lib/video';
 import { buildRouteActivityMap, resolveEffectiveOrigin, type ActiveLocation } from '../lib/nearby';
 import {
   invalidateCoverPhoto,
@@ -368,7 +369,7 @@ function Store({
   const loadRouteCover = useCallback(
     async (routeId: string): Promise<CoverPhotoEntry | null> => {
       const existing = state.photos
-        .filter((p) => p.routeId === routeId)
+        .filter((p) => p.routeId === routeId && !isYouTubeUrl(p.url))
         .map((p) => ({ url: normalizePhotoSource(p.url), caption: p.caption }))
         .filter((p): p is { url: string; caption: string } => Boolean(p.url));
       if (existing.length > 0) {
@@ -532,19 +533,21 @@ function Store({
   const addPhoto = useCallback(
     (routeId: string, url: string, caption: string) => {
       if (!activeUser) return;
-      const safe = normalizePhotoSource(url);
-      if (!safe) {
-        notify('Use a valid image URL or uploaded photo');
+      const media = normalizeMediaSource(url);
+      if (!media) {
+        notify('Use a valid image URL, HTTPS YouTube link, or uploaded photo');
         return;
       }
-      invalidateCoverPhoto(routeId);
+      if (media.kind === 'photo') {
+        invalidateCoverPhoto(routeId);
+      }
       setState((prev) => ({
         ...prev,
         photos: [
           {
             id: `p-${Date.now()}`,
             routeId,
-            url: safe,
+            url: media.url,
             caption: caption.trim(),
             uploadedBy: activeUser.id,
             createdAt: new Date().toISOString(),
@@ -552,7 +555,7 @@ function Store({
           ...prev.photos,
         ],
       }));
-      notify('Photo added to route');
+      notify(media.kind === 'youtube' ? 'YouTube video added to route' : 'Photo added to route');
     },
     [activeUser, notify],
   );
@@ -877,12 +880,18 @@ function Store({
     value.removeCompletion = id => write(uid => checked(client.from('completed_routes').delete().match({ id, user_id: uid }).select('id').single()), 'Ride removed');
     value.addComment = (route_id, content) => write(user_id => checked(client.from('route_comments').insert({ user_id, route_id, content: content.trim() })), 'Note posted');
     value.addPhoto = (route_id, url, caption) => write(() => {
-      const image = normalizePhotoSource(url);
-      if (!image || image.startsWith('blob:')) throw new Error('Use a web image URL or upload a photo');
-      const photo = image.startsWith('data:') ? { photo_blob: image } : { photo_url: image };
+      const media = normalizeMediaSource(url);
+      if (!media || media.url.startsWith('blob:')) {
+        throw new Error('Use a web image URL, HTTPS YouTube link, or upload a photo');
+      }
+      const photo = media.kind === 'photo' && media.url.startsWith('data:')
+        ? { photo_blob: media.url }
+        : { photo_url: media.url };
       return checked(client.from('route_photos').insert({ route_id, caption, order: state.photos.filter(p => p.routeId === route_id).length, ...photo }));
-    }, 'Photo saved', () => {
-      invalidateCoverPhoto(route_id);
+    }, 'Saved to route gallery', () => {
+      if (!isYouTubeUrl(url)) {
+        invalidateCoverPhoto(route_id);
+      }
       photosFor(client, route_id)
         .then(photos => setState(s => ({ ...s, photos: [...s.photos.filter(p => p.routeId !== route_id), ...photos] })))
         .catch(() => { });
