@@ -1,6 +1,6 @@
 import { live } from '../lib/backend';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -45,11 +45,18 @@ import {
   type NearbyRouteOverlay,
 } from '../lib/routeProximity';
 import { loadRouteRoadCache } from '../lib/roadCache';
+import {
+  createMissingRouteLookupManager,
+  isValidRouteId,
+  makeRouteRefreshKey,
+  type MissingRouteLookupStatus,
+} from '../lib/routeRefresh';
 import type { RoadRouteResult } from '../lib/routing';
 import type { RouteReport } from '../types';
 
 export function RouteDetails() {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
   const navigate = useNavigate();
   const {
     state,
@@ -57,6 +64,7 @@ export function RouteDetails() {
     distanceUnit,
     theme,
     activeLocation,
+    ensureRouteLoaded,
     getRouteStats,
     toggleVote,
     toggleBookmark,
@@ -88,8 +96,39 @@ export function RouteDetails() {
   const [calculatedRoad, setCalculatedRoad] = useState<RoadRouteResult | null>(null);
   const [brokenGallery, setBrokenGallery] = useState<Record<string, true>>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lookupState, setLookupState] = useState<{ key: string; status: MissingRouteLookupStatus } | null>(null);
+  const [lookupRetryCount, setLookupRetryCount] = useState(0);
 
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const lookupManagerRef = useRef(createMissingRouteLookupManager());
+  const navKey = location.key || 'default';
+  const currentLookupKey = id ? makeRouteRefreshKey(navKey, id) : '';
+
+  // On missing valid route ID in live mode, check existence via indexed query and
+  // hydrate full state only if present. Shares in-flight promises across StrictMode
+  // remounts; cleanup only unsubscribes so second mount never hangs forever.
+  useEffect(() => {
+    if (route) {
+      setLookupState(null);
+      return;
+    }
+    if (!live || !isValidRouteId(id)) {
+      setLookupState(currentLookupKey ? { key: currentLookupKey, status: 'not_found' } : null);
+      return;
+    }
+
+    const keyForRun = currentLookupKey;
+    const unsubscribe = lookupManagerRef.current.run(
+      navKey,
+      id,
+      () => ensureRouteLoaded(id),
+      (nextStatus) => {
+        setLookupState({ key: keyForRun, status: nextStatus });
+      },
+    );
+
+    return unsubscribe;
+  }, [route, id, navKey, currentLookupKey, lookupRetryCount, ensureRouteLoaded]);
 
   // Reset state when route changes.
   useEffect(() => {
@@ -179,6 +218,56 @@ export function RouteDetails() {
   }, [photos, route]);
 
   if (!route) {
+    const trackedStatus = live && isValidRouteId(id)
+      ? lookupManagerRef.current.getStatus(navKey, id)
+      : 'not_found';
+    const keyMatchedStatus = lookupState?.key === currentLookupKey ? lookupState.status : 'idle';
+    const effectiveStatus = keyMatchedStatus !== 'idle' ? keyMatchedStatus : trackedStatus;
+    const isChecking =
+      live && isValidRouteId(id) && (effectiveStatus === 'loading' || effectiveStatus === 'idle' || effectiveStatus === 'found');
+
+    if (isChecking) {
+      return (
+        <div className="container section">
+          <div className="panel" role="status" aria-live="polite" style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center' }}>
+            <h1 className="panel-title">Loading route…</h1>
+            <p style={{ color: 'var(--ink-muted)' }}>
+              Checking the latest route catalog.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    if (effectiveStatus === 'error') {
+      return (
+        <div className="container section">
+          <div className="panel" role="alert" style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center' }}>
+            <h1 className="panel-title">Could not load route</h1>
+            <p style={{ color: 'var(--ink-muted)' }}>
+              Unable to check the latest route catalog right now. Please check your connection and try again.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => {
+                  if (id) lookupManagerRef.current.clear(navKey, id);
+                  setLookupState(currentLookupKey ? { key: currentLookupKey, status: 'idle' } : null);
+                  setLookupRetryCount((n) => n + 1);
+                }}
+              >
+                Retry
+              </button>
+              <Link to="/" className="btn btn-secondary">
+                Back to routes
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="container section">
         <div className="panel" style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center' }}>

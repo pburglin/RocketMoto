@@ -4,7 +4,8 @@ import { Session } from '../components/Account';
 import type { User } from '@supabase/supabase-js';
 import { db } from '../lib/backend';
 import { isSearchRoute } from '../lib/explore';
-import { checked, coverPhotoFor, loadOwnProfile, loadState, photosFor, saveProfile } from '../lib/repository';
+import { checked, coverPhotoFor, loadOwnProfile, loadState, photosFor, routeExistsById, saveProfile } from '../lib/repository';
+import type { EnsureRouteResult } from '../lib/routeRefresh';
 import { createSeedState } from '../data/seed';
 import { haversineKm, lookupLocalPlace, nextStageNumber } from '../lib/geo';
 import { normalizePhotoSource } from '../lib/artwork';
@@ -70,6 +71,7 @@ interface AppContextValue {
   requestGpsLocation: (options?: { auto?: boolean }) => Promise<{ ok: boolean; message: string }>;
   tryAutoGpsOnHome: () => void;
   loadRouteCover: (routeId: string) => Promise<CoverPhotoEntry | null>;
+  ensureRouteLoaded: (routeId: string) => Promise<EnsureRouteResult>;
   getRouteStats: (route: RouteItem) => ComputedRouteStats;
   toggleVote: (routeId: string, value: 1 | -1) => void | Promise<boolean>;
   toggleBookmark: (routeId: string) => void | Promise<boolean>;
@@ -122,6 +124,7 @@ function Store({
   const autoGpsAttemptedRef = useRef(false);
   const fullLoadedRef = useRef<boolean>(!db || initialScope === 'full');
   const needsFullReloadRef = useRef<boolean>(false);
+  const refreshTokenRef = useRef(0);
   const [hydrating, setHydrating] = useState<boolean>(false);
   const [hydrateError, setHydrateError] = useState<string>('');
   const [hydrateRetry, setHydrateRetry] = useState<number>(0);
@@ -649,6 +652,11 @@ function Store({
     notify('Demo data reset');
   }, [notify]);
 
+  const ensureRouteLoaded = useCallback(async (_routeId: string): Promise<EnsureRouteResult> => {
+    // Memory-only demo mode has no remote datastore to refresh.
+    return 'not_found';
+  }, []);
+
   const value: AppContextValue = {
     state,
     activeUser,
@@ -672,6 +680,7 @@ function Store({
     requestGpsLocation,
     tryAutoGpsOnHome,
     loadRouteCover,
+    ensureRouteLoaded,
     getRouteStats,
     toggleVote,
     toggleBookmark,
@@ -696,6 +705,7 @@ function Store({
     if (!db || onSearch) return;
     if (fullLoadedRef.current && !needsFullReloadRef.current) return;
     const client = db;
+    const token = ++refreshTokenRef.current;
     let current = true;
     setHydrating(true);
     setHydrateError('');
@@ -704,7 +714,7 @@ function Store({
         const activeSession = (await client.auth.getSession()).data.session;
         const targetUser = activeSession?.user ?? sessionUser;
         const fresh = await loadState(client, targetUser);
-        if (!current) return;
+        if (!current || token !== refreshTokenRef.current) return;
         fullLoadedRef.current = true;
         needsFullReloadRef.current = false;
         setState((s) => ({
@@ -713,10 +723,10 @@ function Store({
           photos: s.photos.length > 0 ? s.photos : fresh.photos,
         }));
       } catch (e) {
-        if (!current) return;
+        if (!current || token !== refreshTokenRef.current) return;
         setHydrateError(e instanceof Error ? e.message : 'Unable to load routes');
       } finally {
-        if (current) setHydrating(false);
+        if (current && token === refreshTokenRef.current) setHydrating(false);
       }
     })();
     return () => {
@@ -739,9 +749,46 @@ function Store({
     return () => { current = false; };
   }, [photoId, state.routes, notify]);
 
+  const currentEnsureRouteLoaded = useCallback(async (routeId: string): Promise<EnsureRouteResult> => {
+    if (!db) return 'not_found';
+    const client = db;
+    const token = ++refreshTokenRef.current;
+    const expectedUserId = activeUser?.id ?? null;
+
+    // 1. Check indexed primary key first so bad links never refetch the full catalog.
+    const exists = await routeExistsById(client, routeId);
+    if (token !== refreshTokenRef.current) return 'stale';
+    if (!exists) return 'not_found';
+
+    // 2. Route exists remotely: hydrate full state once so nearby/bookmarks/stats stay complete.
+    const activeSession = (await client.auth.getSession()).data.session;
+    if (token !== refreshTokenRef.current) return 'stale';
+    const targetUser = activeSession?.user ?? null;
+    if ((targetUser?.id ?? null) !== expectedUserId) return 'stale';
+
+    const fresh = await loadState(client, targetUser);
+    if (token !== refreshTokenRef.current) return 'stale';
+
+    const postSession = (await client.auth.getSession()).data.session;
+    if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
+      return 'stale';
+    }
+
+    fullLoadedRef.current = true;
+    needsFullReloadRef.current = false;
+    setState((s) => ({
+      ...fresh,
+      manualLocation: s.manualLocation,
+      photos: s.photos.length > 0 ? s.photos : fresh.photos,
+    }));
+
+    return fresh.routes.some((r) => r.id === routeId) ? 'found' : 'not_found';
+  }, [activeUser?.id]);
+
   if (db) {
     const client = db;
     const userId = activeUser?.id;
+    value.ensureRouteLoaded = currentEnsureRouteLoaded;
     async function write(
       operation: (id: string) => Promise<unknown>,
       message: string,

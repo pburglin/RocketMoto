@@ -174,6 +174,17 @@ export async function loadMinimalState(client: SupabaseClient, user: User | null
   };
 }
 
+/**
+ * Lightweight indexed primary-key check so missing/bad links do not trigger
+ * a full catalog refetch. Throws on backend errors so callers can offer Retry.
+ */
+export async function routeExistsById(client: SupabaseClient, id: string): Promise<boolean> {
+  const row = await checked(
+    client.from('routes').select('id').eq('id', id).maybeSingle(),
+  );
+  return Boolean(row && typeof row.id === 'string');
+}
+
 export async function loadState(client: SupabaseClient, user: User | null): Promise<AppState> {
   const mine = (table: string, fields: string) => user ? rows(client, table, fields, ['user_id', user.id]) : [];
   const [routes, extras, users, profile, ratings, marks, rides, comments, reports, serverActivity] = await Promise.all([
