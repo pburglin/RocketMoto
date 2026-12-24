@@ -14,7 +14,7 @@ test('moderation migration enforces RLS isolation, restrictive bypass guards, tr
   const sql = readFileSync('supabase/migrations/20261224000100_first_contribution_moderation.sql', 'utf8');
 
   // Reversible rollback documentation present
-  assert.match(sql, /Reversible rollback summary/i);
+  assert.match(sql, /Reversible rollback SQL/i);
 
   // Private tables with RLS enabled and no anon access
   for (const tbl of ['moderation_admins', 'trusted_contributors', 'pending_submissions']) {
@@ -25,6 +25,11 @@ test('moderation migration enforces RLS isolation, restrictive bypass guards, tr
 
   // Only author + admin can SELECT pending_submissions
   assert.match(sql, /author_id = auth\.uid\(\) or public\.is_moderation_admin\(\)/i);
+
+  // Zero invalid pg_catalog.coalesce / pg_catalog.trim calls
+  assert.doesNotMatch(sql, /pg_catalog\.coalesce\s*\(/i);
+  assert.doesNotMatch(sql, /pg_catalog\.trim\s*\(/i);
+  assert.match(sql, /pg_catalog\.btrim\s*\(/i);
 
   // Restrictive RLS policies block direct REST & save_stage bypasses on all writable public tables
   for (const policyName of [
@@ -40,22 +45,30 @@ test('moderation migration enforces RLS isolation, restrictive bypass guards, tr
     'mod_restrict_route_road_cache_update',
     'mod_restrict_route_road_cache_delete',
     'mod_restrict_route_photos_insert',
+    'mod_restrict_route_photos_update',
     'mod_restrict_route_comments_insert',
     'mod_restrict_route_comments_update',
   ]) {
     assert.match(sql, new RegExp(`create policy ${policyName}[\\s\\S]*?as restrictive`, 'i'));
   }
 
+  // is_trusted_contributor restricted to self or admin
+  assert.match(sql, /p_user_id = auth\.uid\(\) or public\.is_moderation_admin\(\)/i);
+
   // Never seeds trust automatically — only ONE insert into trusted_contributors (inside approve path)
   const trustInserts = sql.match(/insert into public\.trusted_contributors/gi) ?? [];
   assert.equal(trustInserts.length, 1);
 
-  // Submit RPC forces auth.uid() and strips client-controlled flags
+  // Submit RPC forces auth.uid(), enforces queue/size limits, strict raster-only blobs, and sanitizes schema
   assert.match(sql, /v_author uuid := auth\.uid\(\)/i);
-  assert.match(sql, /'createdBy', 'authorId', 'trailVerified', 'status', 'reviewedBy', 'reviewedAt'/i);
+  assert.match(sql, /v_pending_count >= 20/);
+  assert.match(sql, /data:image\/\(png\|jpe\?g\|gif\|webp\|avif\);base64,/);
+  assert.match(sql, /base_updated_at/i);
 
-  // Review RPC checks admin, locks row FOR UPDATE, prevents duplicate review, preserves author_id
+  // Review RPC checks admin, rejects NULL decision, locks row FOR UPDATE, blocks stale edits, preserves author_id
   assert.match(sql, /if not public\.is_moderation_admin\(\) then/i);
+  assert.match(sql, /if p_decision is null or p_decision not in \('approve', 'reject'\) then/i);
+  assert.match(sql, /v_current_route_updated_at is distinct from v_sub\.base_updated_at/i);
   assert.match(sql, /for update;/i);
   assert.match(sql, /if v_sub\.status <> 'pending' then/i);
   assert.match(sql, /v_sub\.author_id/i);
@@ -165,8 +178,15 @@ test('UI and AppStore wire moderation fail-closed, menu links, and pending redir
   const store = readFileSync('src/context/AppStore.tsx', 'utf8');
   assert.match(store, /submitPendingContribution/);
   assert.match(store, /requiresModeration = moderation\.supported && !moderation\.isTrusted/);
-  // Fail closed on moderation status read error
+  // Fail closed on moderation status read error and immediately invalidate on user switch
+  assert.match(store, /moderationTokenRef/);
   assert.match(store, /isAdmin: false, isTrusted: false, supported: true/);
+
+  const modPage = readFileSync('src/pages/Moderation.tsx', 'utf8');
+  assert.match(modPage, /requireOptInMedia=\{mode === 'admin'\}/);
+  assert.match(modPage, /Load preview/);
+  assert.match(modPage, /<RouteMap/);
+  assert.match(modPage, /Preview stops on map/);
 
   const editor = readFileSync('src/pages/RouteEditor.tsx', 'utf8');
   assert.match(editor, /created\.id === 'pending' \? '\/submissions'/);

@@ -678,15 +678,19 @@ function Store({
     // No-op in memory-only demo mode; overridden below when Supabase is live.
   }, []);
 
+  const moderationTokenRef = useRef(0);
   const refreshModerationStatus = useCallback(async () => {
+    const token = ++moderationTokenRef.current;
     if (!db || !state.activeUserId) {
       setModeration(DEFAULT_MODERATION_STATUS);
       return;
     }
     try {
       const next = await loadModerationStatus(db);
+      if (token !== moderationTokenRef.current) return;
       setModeration(next);
     } catch {
+      if (token !== moderationTokenRef.current) return;
       // Fail closed on read error so UI never assumes trust.
       setModeration({ isAdmin: false, isTrusted: false, supported: true });
     }
@@ -694,10 +698,16 @@ function Store({
 
   useEffect(() => {
     if (!db || !state.activeUserId) {
+      moderationTokenRef.current += 1;
       setModeration(DEFAULT_MODERATION_STATUS);
       return;
     }
+    // Immediately invalidate previous user's cached role and fail closed while checking.
+    setModeration({ isAdmin: false, isTrusted: false, supported: true });
     void refreshModerationStatus();
+    return () => {
+      moderationTokenRef.current += 1;
+    };
   }, [state.activeUserId, refreshModerationStatus]);
 
   const value: AppContextValue = {

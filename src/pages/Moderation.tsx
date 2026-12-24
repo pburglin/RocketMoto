@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Clock, Shield, X } from 'lucide-react';
+import { Check, Clock, Eye, Map as MapIcon, Shield, X } from 'lucide-react';
 import { Account } from '../components/Account';
+import { RouteMap } from '../components/RouteMap';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
-import { formatDateShort, formatDistance } from '../lib/geo';
+import { formatCoord, formatDateShort, formatDistance, formatDuration, formatElevation } from '../lib/geo';
 import {
   formatSubmissionKindLabel,
   loadAdminPendingQueue,
@@ -13,31 +14,116 @@ import {
   type PendingSubmission,
 } from '../lib/moderation';
 import { normalizeMediaSource, youTubeThumbnailUrl } from '../lib/video';
+import type { LatLng } from '../types';
 
-function SubmissionPreview({ item }: { item: PendingSubmission }) {
-  const { distanceUnit } = useApp();
+function parseWaypoints(raw: unknown): LatLng[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((pt) => {
+      const obj = pt as Partial<LatLng> | null;
+      if (
+        !obj ||
+        typeof obj.lat !== 'number' ||
+        typeof obj.lng !== 'number' ||
+        !Number.isFinite(obj.lat) ||
+        !Number.isFinite(obj.lng)
+      ) {
+        return null;
+      }
+      return { lat: obj.lat, lng: obj.lng };
+    })
+    .filter((pt): pt is LatLng => pt !== null);
+}
+
+function SubmissionPreview({
+  item,
+  requireOptInMedia,
+}: {
+  item: PendingSubmission;
+  requireOptInMedia: boolean;
+}) {
+  const { distanceUnit, theme } = useApp();
+  const [mediaLoaded, setMediaLoaded] = useState(!requireOptInMedia);
+  const [showMap, setShowMap] = useState(false);
   const p = item.payload;
 
   if (item.kind === 'route_create' || item.kind === 'route_edit') {
     const title = typeof p.title === 'string' ? p.title : 'Untitled route';
+    const shortTitle = typeof p.shortTitle === 'string' ? p.shortTitle : '';
+    const subtitle = typeof p.subtitle === 'string' ? p.subtitle : '';
     const region = typeof p.region === 'string' ? p.region : '';
     const surface = typeof p.surface === 'string' ? p.surface : '';
+    const difficulty = typeof p.difficulty === 'string' ? p.difficulty : '';
     const distanceKm = typeof p.distanceKm === 'number' ? p.distanceKm : 0;
-    const waypoints = Array.isArray(p.waypoints) ? p.waypoints : [];
+    const durationMinutes = typeof p.durationMinutes === 'number' ? p.durationMinutes : 0;
+    const elevationGainFt = typeof p.elevationGainFt === 'number' ? p.elevationGainFt : 0;
+    const peakElevationFt = typeof p.peakElevationFt === 'number' ? p.peakElevationFt : 0;
+    const waypoints = parseWaypoints(p.waypoints);
+    const tags = Array.isArray(p.tags) ? p.tags.filter((t): t is string => typeof t === 'string') : [];
     const description = typeof p.description === 'string' ? p.description : '';
+    const roadNotes = typeof p.roadNotes === 'string' ? p.roadNotes : '';
+
     return (
-      <div style={{ display: 'grid', gap: '0.35rem' }}>
-        <div style={{ fontWeight: 700, fontSize: '1rem' }}>{title}</div>
-        <div className="tabular" style={{ fontSize: '0.8rem', color: 'var(--ink-dim)' }}>
-          {distanceKm > 0 ? formatDistance(distanceKm, distanceUnit) : 'Distance TBD'}
-          {surface ? ` · ${surface}` : ''}
-          {region ? ` · ${region}` : ''}
-          {waypoints.length > 0 ? ` · ${waypoints.length} waypoints` : ''}
+      <div style={{ display: 'grid', gap: '0.5rem' }}>
+        <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>{title}</div>
+        {shortTitle && shortTitle !== title && (
+          <div style={{ fontSize: '0.8rem', color: 'var(--ink-dim)' }}>Short title: {shortTitle}</div>
+        )}
+        {subtitle && (
+          <div style={{ fontSize: '0.88rem', color: 'var(--ink-muted)' }}>{subtitle}</div>
+        )}
+        <div className="tabular" style={{ fontSize: '0.8rem', color: 'var(--ink-dim)', display: 'flex', flexWrap: 'wrap', gap: '0.3rem 0.7rem' }}>
+          <span>{distanceKm > 0 ? formatDistance(distanceKm, distanceUnit) : 'Distance TBD'}</span>
+          {durationMinutes > 0 && <span>{formatDuration(durationMinutes)}</span>}
+          {elevationGainFt > 0 && <span>+{formatElevation(elevationGainFt, distanceUnit)} gain</span>}
+          {peakElevationFt > 0 && <span>{formatElevation(peakElevationFt, distanceUnit)} peak</span>}
+          {surface && <span>{surface}</span>}
+          {difficulty && <span>{difficulty}</span>}
+          {region && <span>{region}</span>}
+          <span>{waypoints.length} stops</span>
         </div>
+        {tags.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+            {tags.map((tag) => (
+              <span key={tag} className="tag-chip">{tag}</span>
+            ))}
+          </div>
+        )}
         {description && (
-          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
-            {description.slice(0, 260)}
+          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink)', whiteSpace: 'pre-wrap' }}>
+            {description}
           </p>
+        )}
+        {roadNotes && (
+          <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-muted)', whiteSpace: 'pre-wrap' }}>
+            <strong>Road notes:</strong> {roadNotes}
+          </p>
+        )}
+        {waypoints.length >= 2 && (
+          <div style={{ display: 'grid', gap: '0.45rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setShowMap((s) => !s)}
+                aria-expanded={showMap}
+              >
+                <MapIcon size={14} aria-hidden="true" />
+                {showMap ? 'Hide map preview' : 'Preview stops on map'}
+              </button>
+              <span className="tabular" style={{ fontSize: '0.76rem', color: 'var(--ink-dim)' }}>
+                Start {formatCoord(waypoints[0])} → End {formatCoord(waypoints[waypoints.length - 1])}
+              </span>
+            </div>
+            {showMap && (
+              <RouteMap
+                waypoints={waypoints}
+                theme={theme}
+                height={260}
+                label={`Pending route preview: ${title}`}
+              />
+            )}
+          </div>
         )}
       </div>
     );
@@ -47,23 +133,41 @@ function SubmissionPreview({ item }: { item: PendingSubmission }) {
     const raw = (typeof p.photo_url === 'string' && p.photo_url) || (typeof p.photo_blob === 'string' && p.photo_blob) || '';
     const media = normalizeMediaSource(raw);
     const caption = typeof p.caption === 'string' ? p.caption : '';
+    const isExternal = media?.kind === 'youtube' || Boolean(media?.url.startsWith('https://'));
     const thumbSrc = media?.kind === 'youtube' && media.videoId ? youTubeThumbnailUrl(media.videoId) : media?.url ?? '';
+
     return (
-      <div style={{ display: 'grid', gap: '0.4rem' }}>
-        {thumbSrc ? (
+      <div style={{ display: 'grid', gap: '0.45rem' }}>
+        {media ? (
+          <div style={{ fontSize: '0.8rem', color: 'var(--ink-dim)', wordBreak: 'break-all' }}>
+            <strong>{media.kind === 'youtube' ? 'YouTube URL:' : 'Media source:'}</strong>{' '}
+            {media.url.startsWith('data:') ? 'Uploaded raster image (base64 data URI)' : media.url}
+          </div>
+        ) : (
+          <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-dim)' }}>Invalid or unavailable media source.</p>
+        )}
+
+        {media && isExternal && !mediaLoaded ? (
+          <div>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setMediaLoaded(true)}
+            >
+              <Eye size={14} aria-hidden="true" />
+              Load preview
+            </button>
+          </div>
+        ) : thumbSrc ? (
           <img
             src={thumbSrc}
             alt={caption || 'Pending media preview'}
+            loading="lazy"
+            referrerPolicy="no-referrer"
             style={{ width: '100%', maxWidth: 280, aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 6, border: '1px solid var(--line)' }}
           />
-        ) : (
-          <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-dim)' }}>Media preview unavailable.</p>
-        )}
-        {media?.kind === 'youtube' && (
-          <span style={{ fontSize: '0.78rem', color: 'var(--course)', fontWeight: 600 }}>
-            YouTube video: {media.url}
-          </span>
-        )}
+        ) : null}
+
         {caption && <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-muted)' }}>{caption}</p>}
       </div>
     );
@@ -246,7 +350,7 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
                   )}
                 </div>
 
-                <SubmissionPreview item={item} />
+                <SubmissionPreview item={item} requireOptInMedia={mode === 'admin'} />
 
                 {item.reviewNote && (
                   <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--ink-muted)', borderTop: '1px solid var(--line)', paddingTop: '0.5rem' }}>
