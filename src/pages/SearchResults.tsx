@@ -18,8 +18,9 @@ import {
 } from '../lib/explore';
 import {
   clearExplorePrefs,
-  defaultExplorePrefs,
   EXPLORE_ALLOWED_TAGS,
+  hasExplicitExploreUrlParams,
+  isExploreSyncedHistoryState,
   loadExplorePrefs,
   resolveInitialExplorePrefs,
   saveExplorePrefs,
@@ -30,10 +31,40 @@ import type { RouteTag } from '../types';
 
 const ALL_TAGS: readonly RouteTag[] = EXPLORE_ALLOWED_TAGS;
 
+/**
+ * Outer wrapper keys the inner Explore view by active rider ID (or 'guest').
+ * Switching users physically unmounts the previous rider's state so old criteria,
+ * URL state, or in-flight origin lookups can never leak into the new user's key.
+ */
 export function SearchResults() {
+  const { activeUser } = useApp();
+  const activeUserId = activeUser?.id ?? null;
+  const riderKey = activeUserId ?? 'guest';
+  const prevRiderKeyRef = useRef<string>(riderKey);
+  const switchedUser = prevRiderKeyRef.current !== riderKey;
+
+  useEffect(() => {
+    prevRiderKeyRef.current = riderKey;
+  }, [riderKey]);
+
+  return (
+    <SearchResultsInner
+      key={riderKey}
+      activeUserId={activeUserId}
+      switchedUser={switchedUser}
+    />
+  );
+}
+
+function SearchResultsInner({
+  activeUserId,
+  switchedUser,
+}: {
+  activeUserId: string | null;
+  switchedUser: boolean;
+}) {
   const {
     state,
-    activeUser,
     distanceUnit,
     activeLocation,
     getRouteStats,
@@ -43,21 +74,28 @@ export function SearchResults() {
   } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
-
-  const activeUserId = activeUser?.id ?? null;
   const signedIn = activeUserId !== null;
 
-  // Restore persisted preferences synchronously so Back, reload, and new visits
-  // never flash unfiltered routes or lose an explicit manual origin.
-  const initialPrefsRef = useRef<ReturnType<typeof resolveInitialExplorePrefs> | null>(null);
-  if (initialPrefsRef.current === null) {
-    initialPrefsRef.current = resolveInitialExplorePrefs(
-      searchParams,
-      loadExplorePrefs(activeUserId),
-      { historyState: location.state, activeUserId },
-    );
+  // Restore persisted preferences synchronously for THIS rider only.
+  const initialMountRef = useRef<{
+    prefs: ReturnType<typeof resolveInitialExplorePrefs>;
+    shouldPersistOnMount: boolean;
+  } | null>(null);
+  if (initialMountRef.current === null) {
+    const incomingParams = switchedUser ? new URLSearchParams() : searchParams;
+    const incomingHistoryState = switchedUser ? null : location.state;
+    const isSyncedHistory = isExploreSyncedHistoryState(incomingHistoryState);
+    const hasIncomingUrl = !isSyncedHistory && hasExplicitExploreUrlParams(incomingParams);
+    initialMountRef.current = {
+      prefs: resolveInitialExplorePrefs(
+        incomingParams,
+        loadExplorePrefs(activeUserId),
+        { historyState: incomingHistoryState, activeUserId },
+      ),
+      shouldPersistOnMount: hasIncomingUrl,
+    };
   }
-  const initialPrefs = initialPrefsRef.current;
+  const initialPrefs = initialMountRef.current.prefs;
 
   const [query, setQuery] = useState(initialPrefs.query);
   const [debouncedQuery, setDebouncedQuery] = useState(initialPrefs.query);
@@ -71,9 +109,17 @@ export function SearchResults() {
   const [locationInput, setLocationInput] = useState('');
   const [locationMsg, setLocationMsg] = useState<string | null>(null);
 
-  // Track which rider/guest scope we last initialized from so user switches isolate preferences.
-  const syncedUserIdRef = useRef<string | null>(activeUserId);
+  // Only persist when the user explicitly changes criteria or arrives with an explicit incoming query.
+  const shouldPersistRef = useRef(initialMountRef.current.shouldPersistOnMount);
   const restoringOriginRef = useRef(false);
+  const originLookupTokenRef = useRef(0);
+
+  // Invalidate any in-flight origin lookup on unmount.
+  useEffect(() => {
+    return () => {
+      originLookupTokenRef.current += 1;
+    };
+  }, []);
 
   // Paginated feed state
   const [items, setItems] = useState<ExploreRouteEntry[]>([]);
@@ -98,6 +144,7 @@ export function SearchResults() {
   nextOffsetRef.current = nextOffset;
 
   // Apply persisted origin once on mount without overwriting an explicit manual origin with GPS/profile.
+  // If we just switched users and the new user has no manual origin, clear the previous user's manualLocation.
   useEffect(() => {
     if (restoringOriginRef.current) return;
     restoringOriginRef.current = true;
@@ -110,35 +157,15 @@ export function SearchResults() {
       if (!sameLabel || !sameCoords) {
         setManualLocation(originPref.label, originPref.coords, { silent: true });
       }
+    } else if (switchedUser) {
+      clearManualLocation({ silent: true });
+      if (originPref?.mode === 'near_me') {
+        void requestGpsLocation({ auto: true });
+      }
     } else if (originPref?.mode === 'near_me' && !state.manualLocation) {
       void requestGpsLocation({ auto: true });
     }
-  }, [originPref, state.manualLocation, setManualLocation, requestGpsLocation]);
-
-  // Isolate preferences when active rider changes (sign-in, sign-out, or demo rider switch).
-  useEffect(() => {
-    if (syncedUserIdRef.current === activeUserId) return;
-    syncedUserIdRef.current = activeUserId;
-    const nextPrefs = loadExplorePrefs(activeUserId) ?? defaultExplorePrefs();
-    setQuery(nextPrefs.query);
-    setDebouncedQuery(nextPrefs.query);
-    setSelectedTags(new Set(nextPrefs.tags));
-    setMaxFromUser(nextPrefs.maxFromUser);
-    setMaxRouteLength(nextPrefs.maxRouteLength);
-    setSurface(nextPrefs.surface);
-    setSortBy(nextPrefs.sortBy);
-    setHideCompleted(nextPrefs.hideCompleted);
-    setOriginPref(nextPrefs.origin);
-    setLocationMsg(null);
-    if (nextPrefs.origin?.mode === 'manual') {
-      setManualLocation(nextPrefs.origin.label, nextPrefs.origin.coords, { silent: true });
-    } else {
-      clearManualLocation({ silent: true });
-      if (nextPrefs.origin?.mode === 'near_me') {
-        void requestGpsLocation({ auto: true });
-      }
-    }
-  }, [activeUserId, setManualLocation, clearManualLocation, requestGpsLocation]);
+  }, [originPref, switchedUser, state.manualLocation, setManualLocation, clearManualLocation, requestGpsLocation]);
 
   // Debounce keyword search
   useEffect(() => {
@@ -158,7 +185,7 @@ export function SearchResults() {
 
   // Persist explicit criteria immediately for the active rider/guest (never stores exact GPS coords).
   useEffect(() => {
-    if (syncedUserIdRef.current !== activeUserId) return;
+    if (!shouldPersistRef.current) return;
     saveExplorePrefs(activeUserId, {
       query,
       tags: sortedTags,
@@ -200,8 +227,11 @@ export function SearchResults() {
     if (originPref?.mode === 'manual') {
       return { label: originPref.label, coords: originPref.coords };
     }
+    if (switchedUser && !originPref) {
+      return null;
+    }
     return activeLocation;
-  }, [originPref, activeLocation]);
+  }, [originPref, switchedUser, activeLocation]);
 
   const originLat = effectiveOrigin?.coords.lat ?? null;
   const originLng = effectiveOrigin?.coords.lng ?? null;
@@ -371,6 +401,7 @@ export function SearchResults() {
   }, [filterKey, hasMore, loading, loadingMore, error, loadMoreError, loadPage]);
 
   const toggleTag = (tag: RouteTag) => {
+    shouldPersistRef.current = true;
     setSelectedTags((prev) => {
       const next = new Set(prev);
       if (next.has(tag)) next.delete(tag);
@@ -380,6 +411,8 @@ export function SearchResults() {
   };
 
   const resetFilters = () => {
+    originLookupTokenRef.current += 1;
+    shouldPersistRef.current = false;
     setQuery('');
     setDebouncedQuery('');
     setSelectedTags(new Set());
@@ -397,11 +430,14 @@ export function SearchResults() {
 
   const handleSetLocation = async (e: React.FormEvent) => {
     e.preventDefault();
+    const token = ++originLookupTokenRef.current;
     const match = await lookupAddressOnline(locationInput);
+    if (token !== originLookupTokenRef.current) return;
     if (!match) {
       setLocationMsg('Enter an exact Arizona city, ZIP code (e.g. 85383, 86301), street address, or lat,lng.');
       return;
     }
+    shouldPersistRef.current = true;
     setManualLocation(match.label, match.coords);
     setOriginPref({ mode: 'manual', label: match.label, coords: match.coords });
     setLocationMsg(null);
@@ -409,18 +445,23 @@ export function SearchResults() {
   };
 
   const handleResetOrigin = () => {
+    originLookupTokenRef.current += 1;
+    shouldPersistRef.current = true;
     clearManualLocation();
     setOriginPref(null);
     setLocationMsg(null);
   };
 
   const handleNearMe = async () => {
+    const token = ++originLookupTokenRef.current;
     const res = await requestGpsLocation();
+    if (token !== originLookupTokenRef.current) return;
     if (!res.ok) {
       setLocationMsg(res.message);
       return;
     }
     // Store only Near me mode — never persist exact GPS coordinates.
+    shouldPersistRef.current = true;
     setOriginPref({ mode: 'near_me' });
     setLocationMsg(null);
   };
@@ -472,7 +513,10 @@ export function SearchResults() {
                 type="search"
                 className="input"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  shouldPersistRef.current = true;
+                  setQuery(e.target.value);
+                }}
                 placeholder="Route name, region, keyword..."
               />
             </div>
@@ -484,7 +528,10 @@ export function SearchResults() {
               id="search-sort"
               className="select"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as ExploreSortOption)}
+              onChange={(e) => {
+                shouldPersistRef.current = true;
+                setSortBy(e.target.value as ExploreSortOption);
+              }}
             >
               <option value="distance">Distance from origin</option>
               <option value="routeDistance">Route length (shortest first)</option>
@@ -499,7 +546,10 @@ export function SearchResults() {
               id="search-surface"
               className="select"
               value={surface}
-              onChange={(e) => setSurface(e.target.value as ExploreSurfaceFilter)}
+              onChange={(e) => {
+                shouldPersistRef.current = true;
+                setSurface(e.target.value as ExploreSurfaceFilter);
+              }}
             >
               <option value="all">All surfaces</option>
               <option value="paved">Paved</option>
@@ -516,7 +566,10 @@ export function SearchResults() {
               min="1"
               className="input"
               value={maxFromUser}
-              onChange={(e) => setMaxFromUser(e.target.value)}
+              onChange={(e) => {
+                shouldPersistRef.current = true;
+                setMaxFromUser(e.target.value);
+              }}
               placeholder={distanceUnit === 'mi' ? 'e.g. 80' : 'e.g. 130'}
             />
           </div>
@@ -529,7 +582,10 @@ export function SearchResults() {
               min="1"
               className="input"
               value={maxRouteLength}
-              onChange={(e) => setMaxRouteLength(e.target.value)}
+              onChange={(e) => {
+                shouldPersistRef.current = true;
+                setMaxRouteLength(e.target.value);
+              }}
               placeholder={distanceUnit === 'mi' ? 'e.g. 40' : 'e.g. 65'}
             />
           </div>
@@ -563,12 +619,15 @@ export function SearchResults() {
               Reset origin
             </button>
           )}
-          {activeUser && (
+          {signedIn && (
             <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', marginLeft: 'auto', fontSize: '0.85rem', color: 'var(--ink-muted)', cursor: 'pointer' }}>
               <input
                 type="checkbox"
                 checked={hideCompleted}
-                onChange={(e) => setHideCompleted(e.target.checked)}
+                onChange={(e) => {
+                  shouldPersistRef.current = true;
+                  setHideCompleted(e.target.checked);
+                }}
               />
               Hide ridden routes
             </label>

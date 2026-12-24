@@ -202,7 +202,9 @@ test('EXPLORE_ALLOWED_TAGS covers every RouteTag in types.ts and SearchResults e
   assert.deepEqual([...EXPLORE_ALLOWED_TAGS].sort(), typeTags);
 
   const searchSrc = readFileSync('src/pages/SearchResults.tsx', 'utf8');
-  assert.match(searchSrc, /syncedUserIdRef\.current !== activeUserId/);
+  assert.match(searchSrc, /<SearchResultsInner\s+key=\{riderKey\}/);
+  assert.match(searchSrc, /shouldPersistRef\.current/);
+  assert.match(searchSrc, /originLookupTokenRef\.current/);
   assert.match(searchSrc, /exploreSynced: true, userId: activeUserId/);
   assert.match(searchSrc, /clearExplorePrefs\(activeUserId\)/);
   assert.match(searchSrc, /mode: 'near_me'/);
