@@ -1,0 +1,198 @@
+[
+  {
+    "state": "TR",
+    "title": "Safranbolu to Kastamonu via Araç",
+    "highway": "D030",
+    "start": {
+      "lat": 41.224224,
+      "lng": 32.721091
+    },
+    "via": [
+      {
+        "lat": 41.227059,
+        "lng": 33.116639
+      },
+      {
+        "lat": 41.242003,
+        "lng": 33.326512
+      }
+    ],
+    "end": {
+      "lat": 41.363053,
+      "lng": 33.76689
+    },
+    "description": "Follow D030 east through the Araç area to the junction south of Kastamonu. The ride starts outside Safranbolu’s old town.",
+    "accessNote": "Allow extra time for town traffic. Both historic centres are outside this track.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.youtube.com/watch?v=6UsEPorCp3s",
+      "https://www.openstreetmap.org/#map=10/41.253/33.278"
+    ],
+    "photos": [
+      {
+        "title": "Safranbolu Old Town - 2014.10 - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Safranbolu_Old_Town_-_2014.10_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Safranbolu_Old_Town_-_2014.10_-_panoramio.jpg",
+        "attribution": "rheins",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Safranbolu old town, off route — rheins, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 101.51,
+    "durationMinutes": 72,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 101.51,
+      "durationMinutes": 72,
+      "polyline": "krrzFyyufE?U?gAD}@LsAXyANo@Rw@\\oAf@kAz@uA`AkA~@y@LKvE{CjJeF~AiApAaB`A}AbA_ChAwDhAsFr@_FZcFJgGGmFc@qFqAkKOcAqAoIkAmLImKv@mKtAsHvCoKzBeKpAiLt@iLf@mLF{ABw@D}@G}F]}DsA_GgAqCaBqCmAkBS]yC{BgBq@kUiFsAe@mBqAyAiB}@{Bq@_DKgBBmEf@eEjByPpCcYv@gGXqALk@n@aCZw@d@gA`AyA~@yAtBuBd@]vBmAnKoERQ~BkBtCiDtAqCfAiC|S}q@dDcGfA}Ax@gAxE{E~AgBjAaBx@_BbAqCrC{Kn@gBl@mAlAoB`AeA|BwBVOf@[rC}BdCcCjAeBp@sA|E_Ox@yCj@}C^mFBgDUuKFyEz@oOnB}JbNqf@nAgFp@wEXgEHmDGwDIwACs@{@}H_AyEyAqE_FiM_AoDoAeJ@KAMCKEGw@qFg@qEgB__@Y_Ea@}C_AeFyAsFsCaMgC}L]sDI_CGqC@qADqAJsARoBfCkTz@oMR}M@sIy@mNgBmNoBeNs@qGEW[sGCqGJ_H\\iYJuGBmEDsFSyEkAuHmA_Gc@sDSyC?gEJsC^sDlAyF|AoEdD_FfO_O`@]bCsB~@eAvAyA~AkB~BsE|AgGfAuG\\aFDmBIiCKsB]iC_AoEgAsEiCwJs@}Bk@yBo@iCg@kBgAgEy@}Ca@cB[eBUwBQuBEiB@wBFyBJiBd@iEb@oDV}BF{ABuAC}ACcBKkAQiBa@}E_@gDUaBg@oCm@uCaAkE_AoEs@gDi@iCe@eBu@cC}@yCy@oCiAeDk@gBo@{Be@aBm@{BgAcD}@sCkAoDm@eBiAaCg@}@yAgDi@iA{@iBAKEKGGU]cAaBaBiC}AoCs@aBg@kAeAyCs@iCk@kCo@mEaAgLk@iGm@_FaAyEqAsEyAsD}A_D_O{VeCkEgBgEq@{Ba@uAg@iCa@gDqC}Us@_GUsBcBaOiCkRaA}E_BsF{AmDaC}E{DeIsBgF{DeJ{DsIcEsI_EwIcB{Dy@qBcAcDsA}EiBmJaAsHi@{GUiHH_L?q@EuC?_FCaC?mDTgJFyC@_@HqPLqMBcDCcDWaEk@qFOgAKq@EW[aBgBwGgA{GEa@OwAKaCMaEIeHQ_Hq@sIyBkMMs@]cBOs@Qq@Mc@eBiFi@wBu@oDgCgLgCyLwAuFsBgIm@{C[kB[gDIaCHsEZuCj@mCvCqInCaG~CgIlBiFx@kDt@}Db@{EVmFf@iJR}ERkCXaBpAoGnDoNz@qF`@aDp@iGF_AJyDV_D`@_DxAoMTuCHqC^s\\R}QDqEFsFNcLReETwCx@yIv@eJ|@{MVmGR_GVwM@kHD{D?aAAyAC_HEaN@{PCaP?oEI{BQmBYkBe@sBo@uBw@sBkAyB{@uAwCaFs@sAe@oAg@kBUaB[eDCqB?kBDkAPcCZuBl@uBz@cCjAoCnAiDhD}I~FkOlCgHjD}Hx@uBVm@rA}DlA{DxIcf@fCcLZyA`E{QvCcKzBqHDMRm@`@mAhCeIbAqDrAuHp@iG`@sFVgJm@oPeBePmBoRMaAo@iEkBwL_B_MoAqK}AmL}AwLg@mEk@eIIsC@_FHeFx@iRP{DDeAF{CFgCL}EBeGBqD@eD@{B?gGE}HGgDU_DQyBYuBuCqOsC{N{@qEYuBUcCOmBc@cJ_Bm\\MiCk@}E{@}EqCsKgNue@u@}Ck@sCq@sE}@_L}@iMg@cH]yEIgASgCEk@[oEQsBa@qGy@_Lo@wKIiC?uA@aCf@sGdAgLnEyc@`Dw[h@}IHeB@}@FeF?uAKcGYwFa@aGgEim@[qEC_@_@sFWqCk@cDm@sB]{@c@}@e@aA_FcHkBsCo@kAe@eAw@wBe@_BUqA[mBYuBI}BIgFIyF?wACsCF{E?Kb@iGlAsLjCcQHi@h@sD`@gDNyBG{FWaB{@aDo@_Be@u@iA}@o@e@{Ak@qHQkAPuA`@mAn@oCxAYJm@Ti@Ls@Ja@JcBL_@HoCZy@Dm@KSGYWa@m@Ws@gAmEEQYgAeBaHaAgEYuA[kA[sAUeAu@sDo@gD_@mBc@{Aw@mAaFkGyBqC_@i@}BeDk@aBMq@GYEYC_A?i@HyAZiERsBJqD@}BG}AEkAYsCw@}CyAgDuAaCc@c@o@q@iCwAySsK{BqAwBcCaBeCqAyC{AkEkBqGqB{HgAyCO_@}AsDqDqG{E{IyCeFyCeE_IyIiBkAcBk@mKyBiBs@iB}As@w@m@}@a@{@]}@Qg@Qi@Ow@Iq@OeAG_AEeABeD`@sXCoCSqDq@iLIsEC{FZwGTsEAsCWiGi@}JWmDo@oIUgDgA{Na@_G}@cGoAcEgBwEYe@oBcDeSq[kNcS}AkC}@cCw@oCUgEAgBE{LKqCg@eEyB_Nm@qFu@kP}@kMi@wDeG_c@mA}HyAwEkEaIgFkI{DsGkAeDm@wCiBcKaAqD}CkIy@sEk@mFMiHFgCXyBv@_CpA{B`AgAb@e@vBuBn@wAf@{BFoAEcCe@uECaCLaB`@iBvJiXjBuEvAuE|@qFx@oHVwFI}Fi@gG}@gGkCcI}@cCkBaDgBwBwBoByEqDwDwCoAw@[USE}@WeDwA_FiCkFeDkCkCoB{C}CwGqCmGw@sCs@eEsCwVcAkFwA{Fy@cCiC}Hs@yDa@_FCyFT}FtBeXF_B@oAEgAEiAOwAQ}AScAe@iByB_Ha@cBYuAUqAOuAOkBGwAEqA?wADwAr@kTDoB@cP?]C]IwB{@gLyAyO_A{Jk@aJWwHMgKG{JQuDo@gEw@sCsBcHe@wCKcCPwBZ}BdC{JZkCDkCMgCYcCq@eC}@eBsAcBqE_DuBgBOQMOq@y@aAwBk@iBa@kByC}X}@cGe@{Bc@}CM_BIsB?}BF_BR}AVqAhCgJn@aCd@qCTkBHaCCiCQ_C{Bs`@q@{HY{B]oBm@wBo@oBeBeDgDuFaAiCs@_DUuCIoCNuDTwBn@iCjAgDxDcNl@eEd@qEPwGAeH[mQUsNA]Aq@CSa@{GUiC[}BYwAi@eBk@mAkAiBgAiAy@w@y@m@iAq@wAo@aB]kC_@wBi@{Ao@uA}@{ZsWaEwCkJ}HgC}BaGcF_D_DsAgBkAgB}B}DgBiEwEeLsA{C_C_EeCkDmEeGeHeJaEkF}JuNo@}@c@g@mKkMsBoCcBgCoBeEyAcEgA{Eq@wDa@wEQsF?_DFeDXcEl@eFpAwHXuCRwC?oB?mAI_CU}Ca@mCaAsEaEmOqAwDy@yBwB}DsCgEmD{DaDiCwByAcKoFyWsNsH}D_EyBmCaBsD{CaCaCkC_EqByDoBkFyAyEiA_HKq@QcA_AiGw@_GoFu_@y@qFiAeFcBmFyFsO{BmGsAcGSmAW{A[oEGaEFcERqD`@yDp@oFj@cFL_ECyDSmEeAyIa@wEIcEDsGPaLf@k]EaEMaEMyAOwBg@uDyBqLmBuJ_BmIiAsHe@iEQ}EAcF@qG?gFGwCUeDe@eDq@oFg@_FG}@SkCQwB]wEY_EIwDAwGFaS?yA?kEGaD[{Eo@oFq@oDkKk_@uByHgA{FqAwI_@gEq@mKc@uKI}CDy@F{@NeARcAp@qB|DsGdAeAtAo@dBO~APtAd@jAhAx@~Ah@zBh@vDx@jHd@dBbAbB|Az@~ADpAWnAkA|@mBTsBGsBa@iBu@}C_@eCU{DQcE[{BwAaISu@y@yBa@uCg@sHUaCGu@I}AdA{@"
+    },
+    "details": {
+      "shortTitle": "Safranbolu to Kastamonu via Araç",
+      "subtitle": "D030 — Safranbolu approach to Kastamonu approach",
+      "region": "Karabük and Kastamonu, Türkiye",
+      "highway": "D030",
+      "state": "TR",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Allow extra time for town traffic. Both historic centres are outside this track.",
+      "waypoints": [
+        {
+          "lat": 41.224224,
+          "lng": 32.721091
+        },
+        {
+          "lat": 41.227059,
+          "lng": 33.116639
+        },
+        {
+          "lat": 41.242003,
+          "lng": 33.326512
+        },
+        {
+          "lat": 41.363053,
+          "lng": 33.76689
+        }
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=6UsEPorCp3s",
+        "https://www.openstreetmap.org/#map=10/41.253/33.278"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Safranbolu approach",
+      "endName": "Kastamonu approach"
+    }
+  },
+  {
+    "state": "TR",
+    "title": "Urla area to Çeşme",
+    "highway": "D300",
+    "start": {
+      "lat": 38.321673,
+      "lng": 26.717138
+    },
+    "via": [
+      {
+        "lat": 38.319403,
+        "lng": 26.64638
+      },
+      {
+        "lat": 38.30673,
+        "lng": 26.582331
+      },
+      {
+        "lat": 38.301168,
+        "lng": 26.481009
+      },
+      {
+        "lat": 38.298343,
+        "lng": 26.389641
+      }
+    ],
+    "end": {
+      "lat": 38.320913,
+      "lng": 26.310032
+    },
+    "description": "Follow the old İzmir–Çeşme road west past the Gülbahçe junction toward Çeşme. The route finishes inland from the harbour.",
+    "accessNote": "Stay on D300 at motorway junctions. Check navigation before departure to avoid a reroute onto O-32.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.youtube.com/watch?v=Y5DZ36WzeOA",
+      "https://www.openstreetmap.org/#map=11/38.307/26.512"
+    ],
+    "photos": [
+      {
+        "title": "Cesme Harbour, Turkey - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Cesme_Harbour%2C_Turkey_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Cesme_Harbour%2C_Turkey_-_panoramio.jpg",
+        "attribution": "David Broad",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Çeşme harbour — David Broad, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 43.1,
+    "durationMinutes": 37,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 43.1,
+      "durationMinutes": 37,
+      "polyline": "mu{hFceabDpArDpM~_@nCfIh@|AvD|KfEbMl@lA^b@`@b@d@\\lDzAVLtBx@`KdE|Ax@vAhAjAtAdAlBh@rA^jANn@d@`BlCrKh@|BRfAHl@Dh@DfA?z@C~@MbAQbAStACXERIt@SvBIbCC|BDp^GtDMpDS|CO`CEdA?dA?nC@b@F~EAtA?l@AFAFUjAm@jBe@tB_@hCc@pEa@tD_@rE_@pCMv@{@xCkAjE_AtC}@lCwBnEyAjDUn@e@bB_@`BShAIv@OzBEfB@fAH`FIxCMlAQtAo@jC_AjC[v@q@rAcC`FgC`FkBrDS^aAtBgBpDaCdFuBnE}@rBa@rA_@hBS|AUbCInAA|@@fBH~ARdC@VRtAJd@HXBLBDHXRb@Zp@|BnDnAtA`DtCl@l@x@bAnAxARZdBxCfBlE@BX~@jCfJV|@FP\\jArCvJ|AjF`AzCh@hBb@xAd@pB|FdSz@jC~@jCn@rA`EjHt@bBh@jBb@nBVlBLrBHnJJ~BNvBv@|EpAjH`@zC`@lDTzFLdFZ~IFzBTpH?xCInCYfEu@dFkApEsChLq@hDe@dDWdE[hJY`BkB~HIhACfANpBjB`ItAfIf@tExBpX|@bLb@rEZlBRpAbA~DzArEx@tBx@lA`Av@pAr@tCpAdAr@hCrC`Al@~@Tv@Bt@Kh@WtDmCrC}Bz@g@j@Ul@Kz@?v@PxBdAdB`AhAd@fG~@p@P|@\\~AfA`AdAv@xAv@|B`@fCdEl\\xEh_@ZtCl@bFXhCF`@rBvNLdA`Hri@lBzNj@pErArK|@zGpC~Tv@xFh@fGNjEDvEC~AWfIiBl^o@vI{@~EiAvEa@jAy@~BqBbE_CpDgCxCGJyCjCc[lVuCdDkAjBo@dAy@|Aa@dA}@bCmCfJkFzQ{FbSuAlF_AlFm@`FeGfu@cA|LSjFEpFPvJB`@f@vHhArIdBnIrAvE~AhE|EpMzR~h@FNnZby@`DbHbErH\\l@nFvJbBvCtH~MfAlBbIpNlAtBvQ|[~CdHfC~Hv@~Cr@bD~@nFV~AlAvI@JXdDZrDTpFJxBvCji@dBn[|@pP^tG|@zOh@rJLfB`@xGDtBC|@Ex@Gz@k@jFMz@Mz@Sp@Ut@wAxCcAtBGL_@v@iFxK_AhB_IbPSPWRWJWHa@B[A_@I_@OwEuC_DwBYMWGQCQAe_@`B{HB_AH_AN}@^qAt@eA`AcAxA{DnJcAlCcF~LkCxG_BpEiA|B}@fCmAvDmCnJw@|D[hBe@tC[rBe@bDyArOANCTEZc@bEs@`HcCdVeHxp@[dEMnAm@bFObAEZCXO`BQtAc@nCg@tCw@fDo@nCoApE}@hCcAlCgBfEmCpGaEjJcJzSmAnCmBxDUd@[l@KZYr@kCxG{FlMeGjNYl@uGpOmD|Ho@xAIPaAdC_ItQuIjSsB~EcAbC{@bB[h@KPKPeAhB{@nAqArB}IrLw@jAmGrIg@l@cArAoCdEYl@i@nAq@nBc@jB[nBgAdKE~@?bA?TBp@PzB^~BNbADZVfAPz@XG\\Kb@QNEP?VFjCt@l@Pr@FhBJjBRz@RxBf@|Ab@~@Vx@\\pAh@z@h@l@h@ZZXd@^p@T`@Xp@^`AJT\\x@"
+    },
+    "details": {
+      "shortTitle": "Urla area to Çeşme",
+      "subtitle": "D300 — West of Urla to Çeşme",
+      "region": "İzmir, Türkiye",
+      "highway": "D300",
+      "state": "TR",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Stay on D300 at motorway junctions. Check navigation before departure to avoid a reroute onto O-32.",
+      "waypoints": [
+        {
+          "lat": 38.321673,
+          "lng": 26.717138
+        },
+        {
+          "lat": 38.319403,
+          "lng": 26.64638
+        },
+        {
+          "lat": 38.30673,
+          "lng": 26.582331
+        },
+        {
+          "lat": 38.301168,
+          "lng": 26.481009
+        },
+        {
+          "lat": 38.298343,
+          "lng": 26.389641
+        },
+        {
+          "lat": 38.320913,
+          "lng": 26.310032
+        }
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=Y5DZ36WzeOA",
+        "https://www.openstreetmap.org/#map=11/38.307/26.512"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "West of Urla",
+      "endName": "Çeşme"
+    }
+  }
+]

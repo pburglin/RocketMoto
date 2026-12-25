@@ -170,6 +170,7 @@ const expectedBatches = {
   'nevada-highways.json': { routes: 5, photos: 10, tags: 15 },
   'nevadasr225.json': { routes: 1, photos: 2, tags: 3 },
   'scotland-highways.json': { routes: 4, photos: 4, tags: 12 },
+  'turkey-highways.json': { routes: 2, photos: 2, tags: 6 },
 };
 
 function readBatch(name: string) {
@@ -187,6 +188,7 @@ for (const [name, code] of [
   ['indonesia-highways.json', 'ID'],
   ['morocco-highways.json', 'MA'],
   ['scotland-highways.json', 'GB'],
+  ['turkey-highways.json', 'TR'],
 ]) {
   test(`${code} reviewed routes require at least one photo each`, () => {
     for (const route of readBatch(name)) {

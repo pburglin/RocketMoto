@@ -127,3 +127,9 @@ Distances measure the nearest track segment to each Commons geotag, rounded up t
 | [Trikora coast](https://sisparnas.kemenpar.go.id/p/24837) | 34.35 km | 915 |
 
 Reviewed three Commons photos and compared the routes against 359 public tracks, 19 earlier proposals and each other. No duplicate surfaced. Rider descriptions support the destinations. Driving estimates do not verify motorcycle access or current restrictions. Confirm local signage before riding.
+
+## Turkey · December 24, 2026
+
+[Two proposed rides](turkey-highways.json) replace the [research waypoints](../historical-review.md#turkey-corrections--december-24-2026) with complete import candidates. The [Safranbolu and Kastamonu ride description](https://www.youtube.com/watch?v=6UsEPorCp3s) names both towns. The [old Çeşme road ride description](https://www.youtube.com/watch?v=Y5DZ36WzeOA) describes using the old road toward Alaçatı. Only the indexed descriptions were reviewed. Neither verifies the complete alignment or current motorcycle access.
+
+D030 covers 101.51 km with four stops. The old-town photo is 3,082 m from the track and labelled off-route. D300 covers 43.10 km with six stops. The harbour image is 101 m from the path. Both Commons images were visually inspected and carry CC BY 3.0 attribution. Confirm current restrictions before publication.

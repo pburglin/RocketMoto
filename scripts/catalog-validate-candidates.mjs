@@ -52,6 +52,9 @@ const EXACT_RIDER_SOURCES = new Set([
   ESTEREL_MOTORCYCLE_ITINERARY + '#page=1',
   'https://www.youtube.com/watch?v=lvaixhDUWmI',
   'https://www.youtube.com/watch?v=DPuugT1_N_Y',
+  // Turkish destination reports provide rider context only. Verify the route geometry separately.
+  'https://www.youtube.com/watch?v=6UsEPorCp3s',
+  'https://www.youtube.com/watch?v=Y5DZ36WzeOA',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

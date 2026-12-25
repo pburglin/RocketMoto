@@ -743,11 +743,14 @@ test('Commons geotag checks measure the nearest route segment and warn only beyo
   assert.equal((await check(0, 0)).status, 'needs_review');
 });
 
-test('Indonesian ride descriptions qualify only at the two exact reviewed YouTube URLs', () => {
+test('Indonesian ride descriptions and Turkish destination reports require exact reviewed YouTube URLs', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
-  for (const id of ['lvaixhDUWmI', 'DPuugT1_N_Y']) {
+  for (const [state, id] of [
+    ['ID', 'lvaixhDUWmI'], ['ID', 'DPuugT1_N_Y'],
+    ['TR', '6UsEPorCp3s'], ['TR', 'Y5DZ36WzeOA'],
+  ]) {
     const url = `https://www.youtube.com/watch?v=${id}`;
-    const route = makeCandidate({ state: 'ID', sources: [url], photos: ['File:Ride.jpg'] });
+    const route = makeCandidate({ state, sources: [url], photos: ['File:Ride.jpg'] });
     assert.equal(evaluateCandidateOffline(route, existing).status, 'ready');
     for (const other of [
       url + '&t=1', url + '#part', url + ' ', ' ' + url, url.toLowerCase(),
