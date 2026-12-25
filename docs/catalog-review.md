@@ -320,3 +320,9 @@ The complete index contains 437 unique public IDs, no duplicates. The earlier 41
 ### SR 228 and SR 290 · December 25, 2026
 
 The 415-route sweep and 24 individual additions cover all 439 unique public IDs through Explore and direct links. No duplicate IDs. Repeat the full sweep after the last import. The 95% threshold is 418 rides per field. Distance and duration each cover 439, surface 312, difficulty 302, elevation gain, peak and profile 260 each, direction 42, surface breakdown 39 and technical sections 21.
+
+### Pinal Pioneer Parkway · December 25, 2026
+
+The 415-route sweep and 25 individual additions cover all 440 unique public IDs through Explore and direct links. Repeat the full sweep after final import. The 95% threshold is 418 rides per field. Distance and duration each cover 440, surface 313, difficulty 302, elevation gain, peak and profile 261 each, direction 43, surface breakdown 40 and technical sections 21.
+
+Next Arizona lead: [Motorcyclist](https://www.motorcyclistonline.com/reviews/bmw-k1600gt-vs-kawasaki-concours-14-vs-triumph-trophy-se-vs-yamaha-fjr1300-conquering-divide/) describes traveling from Globe past Safford. Match the road against ADOT U 070. Check access and current construction at mileposts 308–310 and 330–336. Commons 51069618 and 80316404 are proximity leads only. Verify relevance and licensing before selection.
