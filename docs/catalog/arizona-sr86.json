@@ -1,0 +1,136 @@
+[
+  {
+    "state": "AZ",
+    "title": "Ajo Highway from Tucson to Why",
+    "highway": "AZ-86",
+    "start": {
+      "lat": 32.17792,
+      "lng": -111.011645
+    },
+    "via": [
+      {
+        "lat": 32.134604,
+        "lng": -111.169296
+      },
+      {
+        "lat": 32.066117,
+        "lng": -111.368388
+      },
+      {
+        "lat": 32.01236,
+        "lng": -111.65116
+      },
+      {
+        "lat": 31.927444,
+        "lng": -111.90244
+      },
+      {
+        "lat": 32.171368,
+        "lng": -112.150888
+      },
+      {
+        "lat": 32.183656,
+        "lng": -112.356699
+      }
+    ],
+    "end": {
+      "lat": 32.265537,
+      "lng": -112.739778
+    },
+    "description": "Head west past Kennedy Park and Ryan Field on the Tucson–Ajo Highway. Follow SR 86 through Sells and the Tohono O’odham Nation to the junction with SR 85 in Why.",
+    "accessNote": "Stay on the public highway and respect tribal land and photography restrictions. Plan fuel and water before leaving Tucson. Check AZ 511 for weather and road closures.",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "sources": [
+      "https://ridermagazine.com/riding-a-thousand-miles-of-arizona-highways/",
+      "https://azdot.gov/planning/transportation-studies/completed-transportation-studies/state-route-86-sandario-road-kinney",
+      "https://www.tonation-nsn.gov/st-francis-celebration/increased-traffic/"
+    ],
+    "photos": [
+      {
+        "title": "Kennedy Lake (Arizona).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Kennedy_Lake_%28Arizona%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Kennedy_Lake_(Arizona).jpg",
+        "attribution": "Brent Myers",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Kennedy Lake near the Tucson approach — Brent Myers, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "Why-Not Travel Store 1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Why-Not_Travel_Store_1.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Why-Not_Travel_Store_1.jpg",
+        "attribution": "https://www.flickr.com/photos/venturist/",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Why-Not Travel Store near the SR 85 junction — https://www.flickr.com/photos/venturist/, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 187.28,
+    "durationMinutes": 140,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 187.28,
+      "durationMinutes": 140,
+      "polyline": "_wkcEx}pdT?X@dB@tBHfCF~AXlERzBCt@XzBBLRvAHn@F^\\hC@HNnAL`AHl@^lDTzCN|CJdD?t@@dCCbDAr@_@fOQdGEhAErAWvJa@rNAr@m@rT_@|LObHU`ISfHAhD?RAbDBzB@t@TfEFrALdBZlCZdCvBfM`AzFf@xClBfKHf@lDfRpBvKr@|D@FH^Hb@hDnRv@jEd@dCDVDXdAvFNx@dAxFP`A@DJl@Jf@lA|GJr@\\lBxBlMhC`O`AhFP~@Nv@b@zBtArHbB`Jh@rC`BbJl@hDH\\TjAhAzGzAxIRdAzAfIbAbGtAhGj@hBlA`DRh@bAbC`DfGhFrJ~EbJt@rA|DbIP\\hEbKnBxFlErMbE|LnAdElBtFTp@|FbRVv@pDzMjFbPrFzPRn@rCvIhBtFvDtKz@bCpFfPf@vAhEnNxAvFzAzFrC~K|AlHxAlHrA|FpD~PfD|OzA|HH\\r@hD`AlEbAtEjCdLjAnEvAdEtDdMNp@j@jCpCrMFTf@|BfAhFLp@zBnKpBdKrA|HbBtJV~AbF~QbFvPn@tBV|@lUnw@`Ln_@xCdJtAnDz@lB`EdJzItSxEdLlDpJvCvIjI~XxAvEnSlr@HX~CvKj@bBrPpj@zY~aApAlE~HzWBFrEzOdQ`m@|E`PjCrId\\fhAtL`a@fBdGhAxDj@fBhBfGlBjGFP^lAv@tCrArEb@rAbAlDj@rBb@pAzAfFPn@\\fANf@r@`CRn@bBtFRp@p@|BfAvD\\fAtHbWrEpOvA~EDLv@jCpBzGxA`FnA~DJ^lAnE^tAH\\b@xB\\lDPpCN|BFlBHhCt@~T^jJj@`SRpGThFPtFr@|THbEEbDUnDe@xFi@zHYnDaAjJM~DCfEJfEp@~Fx@nEfKfZdK`ZdDbJbCvHfGpQvIxVpBjIfA|HbFhb@@N~@rHjBtNfCxTnC~T`BfNlDlXvBlLpAdGjHbWz@zCzLlb@vBlHv]xmAxe@daBvJl]fB|HbAfGl@zHF`CRhMr@da@BdBJbFDxCDdB~C~jBvAj{@~@hg@lAxr@ZtQf@tKx@zK~BrX^~FZ|Ip@``@b@lVjBliAd@pXj@fNDv@HlAJlALfBFr@Ht@JlANlAFr@NjATfBTfB^~BVbBZfBh@tCR`Ad@bCf@lC@Lv@~D^lBf@nCt@xDtJnh@dApFnAxGbCjMpBzKzClSjCjULdANtAJv@\\vCj@tEtB|PnArLD^vPfyARdB`@fDZlCRfBRfBTdBHv@v@vGzHnp@dPlvAr@nGtBdQ|Jh{@xJf{@x@dHX`CV~B`@rDTfBLlAX`Cb@rD\\zCb@rDb@rD\\zCh@lEl@hF?@X|BV~BX~Bh@nE\\zCX~BV`CX~Bb@tDl@fFb@rD\\xCRfBNlAX~BRfBRdBRfBTjBLhANfAT~AHp@`AbGr@vDbAzEtAvF`BdGhB`GvB`GtCdHfGnNdHdPtFpMdE~J~AjEdDnJhSfp@zGfRda@f_A`DlHfGnNlf@rhAvEfKhEpIfEdHbEhGhB`ChB|BvCfDjBrBnBnB`d@xb@dP~NzEbFfZdZb\\dZbAbAvT|SpIdI|NvMbGnGtElEtWxVn^j]dAbAdBhBbC|CxChEr@hAvAlCz@dBv@hBxC|HdB`GrCpRlFba@\\fB|MpaAxFza@fRrtAlBlN`BpNjQ~{Bt@vLD\\NtBd@zF|AlVB`HBfKYvMElBAj@SbDi@hIC^uFly@qApLmBnOmC|N[bBo@fDoIhe@cD`N_BnFaAdDaE|KkE`KWh@kA~B]p@yJxPmIrNwM`UwHlMaE~GkB|Cm\\zj@g`@rp@{h@j}@gN|UyFjJ{ItMuMnPiFrFgIfIib@h`@eMnLmt@jq@qBlBwIdIcMjLcIfHcHrFuSpOiF|DaS|NcXfSqP|L{p@|f@OLs`@zY_GlEmXhS_w@~k@agAtx@oBzAai@t`@}NvKqNlKkDjC_TzOeT|OoG|E{SrOq_@dYyUbQoyArgAcLpIkBtAqEhDybAnu@mb@n[eE~Cg]fWcf@l^w[`VgRrNia@lZ{DtCeDfCwJlHoQvMuG`FyEpDqAz@eB`AcFrCsIzEsHfEwDrBgGhD}A`AaKtFcD|AaDvA{BdA{E~B_Bz@o@d@y@l@eA`AqBfB{EpEg@d@_Az@sCnC}BxBmBjBqBtBqAxAwAjByAzBkBrCcAbBqAjBiAlBu@|Ac@bAc@|AYfASfAUhBOfAM`CKzEWrEwAtLSfBO|@[pAi@bBqBjFeApCSf@Of@WlAMt@En@IvAEh@mAdRSvC_@|FYpEMhBCfAAh@CdAKdCo@rJcAjPi@bIc@xGAPQpBUtBU~AUtAk@hC_@tAiAlDcAhCoB`EaBzCmBrDYh@wAtCkA|Cw@dCc@xBWzA[`CQdCIlDAxBBnBP`CNdBT`BRnAbBbIR|ANfAHpAF`ABbA@fA?|BIhCaDbjA[`Ik@~JiA|N[|EQlBWvA]`BwBdIUlAG~@@v@LhAf@nDd@fClAzEbBjH`@vCXlD^|CTnANt@Rr@bAfCb@jA^bAf@~ANv@F~@BjAFr@Fr@\\dBrB`IVpALbAB`AOlB]bCYbDUvEWxF_@dHUzFApAL|AT~BRvBBdACdAc@dDe@pCuB|MWbBOhBItBg@`Mk@xPGfBSdBa@dCc@|BiAnGWpB}AhTWtDGzA@dBFfBBnB@lBIzAIjB{A|\\MbEYtb@@v_@LbCDl@ZjB`ApCj@`Bh@zBLtAHzBUfCgA~JWnBmAhLeA`PgBzWQ~AUfAa@vAyR`h@i@bB[pAO~@OfAKjBe@xUaE|eBDrNt@`OzA|KrEj]t@xILxCBfNgI`tDoCzc@gA~PY|D_@zHYhEE\\yBx^u@~LCb@q@jL_@`GkAvR[hFuApUeLjmBu@lN_@pFkA~R_G|aAq@|Kc@~Gq@`LC^iL`nBkDvk@wBr]qErv@ySzlD_OrdCoCtd@k@dJ}@hPq@lKeBzYu@nLeDdj@O~BE~@EvABrCJfBjAdO\\nEZdDRpC?tDK|DmA~c@w@bVkC`}@{@tY{@xY{Aze@MdCq@nVWfIq@|UiAt^YfKo@bTuAng@qAlb@{Alf@cAd^GtAWrBw@rCwCnJqExNoE`Oo@rC[pBw@rFe]`aC}R~tA{@tGw@dIcCv[UlC[~DSbDC|A@xAFlAnAl[RvCr@~F\\bCJ~ABjBa@jn@IdHKxCk@`DgB`H_ChJ_@rA_A`Co@vAgG~MeEjJi@nAqBpEcA|BmBxDmAnB_CvCeL~MoA|AmOdRsIdKwHhJqFlGoEvFkCxC_BrBwDvEsDjEe@f@iAbAoAt@mF|Be^bMyo@bUeFfBkFhBgIpCwFnB_Cx@yAhA{@vA]lAyAtHId@"
+    },
+    "details": {
+      "shortTitle": "Ajo Highway from Tucson to Why",
+      "subtitle": "AZ-86 — Tucson through Sells to Why",
+      "region": "Pima County, Arizona",
+      "highway": "AZ-86",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "roadNotes": "Stay on the public highway and respect tribal land and photography restrictions. Plan fuel and water before leaving Tucson. Check AZ 511 for weather and road closures.",
+      "waypoints": [
+        {
+          "lat": 32.17792,
+          "lng": -111.011645
+        },
+        {
+          "lat": 32.134604,
+          "lng": -111.169296
+        },
+        {
+          "lat": 32.066117,
+          "lng": -111.368388
+        },
+        {
+          "lat": 32.01236,
+          "lng": -111.65116
+        },
+        {
+          "lat": 31.927444,
+          "lng": -111.90244
+        },
+        {
+          "lat": 32.171368,
+          "lng": -112.150888
+        },
+        {
+          "lat": 32.183656,
+          "lng": -112.356699
+        },
+        {
+          "lat": 32.265537,
+          "lng": -112.739778
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/riding-a-thousand-miles-of-arizona-highways/",
+        "https://azdot.gov/planning/transportation-studies/completed-transportation-studies/state-route-86-sandario-road-kinney",
+        "https://www.tonation-nsn.gov/st-francis-celebration/increased-traffic/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "West Ajo Highway at South Opha Road",
+      "endName": "SR 85 junction in Why"
+    }
+  }
+]

@@ -171,6 +171,7 @@ const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-sr85.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-sr86.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-echo-cliffs.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },
@@ -569,7 +570,7 @@ test('southeast Arizona routes end on the reviewed highway without the Douglas s
   }
 });
 
-test('SR 85 ends within 10 m of the Lukeville checkpoint without going south of 31.9537', () => {
+test('SR 85 ends within 10 m of the Kris Eggle Visitor Center turnoff without going south of 31.9537', () => {
   const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-sr85.json'), owner).sql);
   const endpoint = { lat: 31.953838, lng: -112.799798 };
   const path = decodePolyline5(ride.roadCache.polyline);
@@ -577,6 +578,18 @@ test('SR 85 ends within 10 m of the Lukeville checkpoint without going south of 
   assert.equal(ride.details.waypoints.length, 7);
   assert.ok(haversineMeters(path.at(-1), endpoint) <= 10);
   assert.ok(path.every(point => point.lat >= 31.9537));
+});
+
+test('SR 86 starts near Tucson, has 8 waypoints, and ends at the SR 85 junction in Why without turning north', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-sr86.json'), owner).sql);
+  const start = { lat: 32.17792, lng: -111.011645 };
+  const junction = { lat: 32.265537, lng: -112.739778 };
+  const path = decodePolyline5(ride.roadCache.polyline);
+  assert.ok(path.length >= 2);
+  assert.equal(ride.details.waypoints.length, 8);
+  assert.ok(haversineMeters(path[0], start) <= 10);
+  assert.ok(haversineMeters(path.at(-1), junction) <= 10);
+  assert.ok(path.every(point => point.lng > -112.7 || point.lat <= 32.2656));
 });
 
 test('SR 92 starts southbound clear of the East Busby Drive spur and ends before the Lowell junction', () => {

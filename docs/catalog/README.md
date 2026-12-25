@@ -411,3 +411,9 @@ Save each validation report under its input filename in a separate private repor
 [Ajo to Organ Pipe](arizona-sr85.json) follows SR 85 through Why. [Rider Magazine](https://ridermagazine.com/riding-a-thousand-miles-of-arizona-highways/) describes riding south from Why into the monument. [NPS directions](https://www.nps.gov/orpi/planyourvisit/directions.htm) confirm paved vehicle access. Stop at the Puerto Blanco Drive junction. A separate OSRM calculation to the visitor center confirmed the turn at 31.953838, −112.799798. The route omits the side roads and ends north of Lukeville.
 
 OSRM reported 53.43 km entirely on AZ 85 with no U-turns and less than one metre of snap. The 350 m corridor check found no overlaps against 359 live and 57 staged paths. Driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Visually reviewed the downtown Ajo and visitor center images. Commons geotags are 1 m and 141 m from the ride. The center lies west of the finish. Recheck access with the park before publishing.
+
+### Tucson to Why · December 25, 2026
+
+[SR 86](arizona-sr86.json) follows the [Rider Magazine account](https://ridermagazine.com/riding-a-thousand-miles-of-arizona-highways/) west through Sells to Why. OSRM returned 187.28 km entirely on AZ 86 with no reversal. Omit the original Opha Road approach and SR 85 extension. The 350 m proximity screen across 417 tracks found 6.02 km near the Kitt Peak route (17 shared vertices before the observatory climb) and 0.50 km around Why near the SR 85 proposal. Both have distinct endpoints and destinations. Driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+Reviewed both CC BY 2.0 context photos. Kennedy Lake is 312 m from the line and the Why store 96 m. No fuel availability is inferred. Recheck traffic restrictions and weather before promotion.
