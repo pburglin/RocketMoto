@@ -1,0 +1,689 @@
+[
+  {
+    "state": "AZ",
+    "highway": "Oatman Highway",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Topock through Golden Shores on Historic Route 66",
+    "description": "Head north from Topock on Oatman Highway. Pass the vintage Phillips 66 sign in Golden Shores and follow the desert curves toward the Black Mountains. This segment ends south of Boundary Cone Road, before Oatman.",
+    "accessNote": "Watch for wild burros, loose gravel and water in washes. Check Mohave County road closures before leaving. The historic station in the photo is not a fuel stop. The end pin marks the route limit, not a pullout.",
+    "start": {
+      "lat": 34.718919,
+      "lng": -114.480853
+    },
+    "via": [
+      {
+        "lat": 34.757173,
+        "lng": -114.479119
+      },
+      {
+        "lat": 34.793777,
+        "lng": -114.480751
+      },
+      {
+        "lat": 34.84273,
+        "lng": -114.456475
+      },
+      {
+        "lat": 34.918132,
+        "lng": -114.425943
+      },
+      {
+        "lat": 34.970433,
+        "lng": -114.415046
+      }
+    ],
+    "end": {
+      "lat": 34.990338,
+      "lng": -114.417968
+    },
+    "sources": [
+      "https://ridermagazine.com/flagstaff-to-barstow-on-historic-route-66-favorite-ride/",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/20",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://www.blm.gov/visit/route-66-historic-back-country-byway",
+      "https://az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "BLM Historic Route 66 sign Topock AZ 2026-04-05 17-50-05.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/BLM_Historic_Route_66_sign_Topock_AZ_2026-04-05_17-50-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:BLM_Historic_Route_66_sign_Topock_AZ_2026-04-05_17-50-05.jpg",
+        "attribution": "G. Edward Johnson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "Historic Route 66 byway sign near Topock — G. Edward Johnson, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "Old Phillips 66 gas station Golden Shores AZ 2026-04-05 17-47-17.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Old_Phillips_66_gas_station_Golden_Shores_AZ_2026-04-05_17-47-17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Old_Phillips_66_gas_station_Golden_Shores_AZ_2026-04-05_17-47-17.jpg",
+        "attribution": "G. Edward Johnson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "Former Phillips 66 station in Golden Shores — G. Edward Johnson, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 33.71,
+    "durationMinutes": 37,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "polyline": "a`|rEfpvyTACKWMYMYOUOWe@m@o@m@g@g@i@c@e@]o@c@k@_@m@]k@[q@]u@[e@M_@Ic@E}@Gu@Gu@E_P_Ay@GmBKoAG{FYiG_@yDYuAC}@BiBN[F_@J]JMDo@Za@X_@^]l@Yv@_@dAw@`DUz@a@dAa@|@GLg@~@[b@KHYRe@T_Bf@iB`@aBXuEp@cARo@Rw@^aAj@yErDk@^e@PoAPaANy@Re@R{BhAq@Rm@H_@?OCo@Kw@Y}@c@aI_EqCsAcAk@aBoAk@]s@Yu@Q}Du@aHoAmDq@mFcAwCk@QE}Ba@eHuAsEy@aCg@mBk@KE{Ai@wBw@sAa@cAMiFYsMq@wG]yAIyBAmA@cA@_ABa@Bo@BoAJaAFo@Fq@Hg@F}@LYDk@FyCb@yHfAaDd@wP~BaANmJpAy@Jk@H_@FUD{Fv@q@HuAT_AL]FkAPuARaALy@J_ANcANUB[BmAH}B@wQ_@yKY{KY{KWuDGeBIWAgAMgAWy@YcAi@aAy@aAaAaAqAw@uAw@kBc@qAQ}@G_AAgAVsN@uAGgAI{@QaAU{@_@}@_@s@g@s@m@o@{@o@cAe@qMmDoAUqAKw@C{@Ak@BsAL{NnCaAJuAB{WJo@Gq@Mi@QsAw@}FuDgAi@_AYcXwFo_@mFyAKgAAub@Ee@C_@K[Qa@[Ya@Wi@w@yBYc@WY[U]Oa@MeDe@e@Oc@Qe@W_w@{j@iAs@aCsAcAc@qh@qUoAq@}AcA}MwJmAs@mAm@{NsFoAi@eB}@s@e@[YYa@O_@M_@u@uFUs@Q[SU[S_@Qgq@eVsOsF}B}@uGyC}XyMcAa@}@Y}@Uss@{Kk]mG_AW[K]SmAiA_@WUKQCO?WBOFaAl@YHQ@OCOE}@a@_@I_BM}JaBo@O_@Oo@YwCeBmE{CoCoBa@UcCaAq@_@a@Y]a@qAeB[W_@Wa@S_@Ki@KqIy@s@Ag@@g@H_@La@Tc@ZWV[`@aD`G[`@WT[PYH]FU@UCc@EcHqBwMyDi_@uKsAWs@K{BS{Fa@eAGgCCa@?g@Ey@OgD{@aASo@I]Ca@?kCJq@@sAAuDQ{@GaAMcUaEgHwAcAQu@Iy@EoEGk@Em@Ki@KqQcHyT{Iig@}RcAg@u@k@c@c@c@g@w@mASSWMYKqBg@q@YcDcBqEkB{JsDeAg@eAq@[Wi@c@{AyAkIkIk@k@SMOIi@USEQGe@Gq@Cm@?gE?k@Ci@IwBg@k@Kc@AY@YDcBn@_@J]B]?YC]Ka@QcDeB}ByAa@Qc@M[G]CW?c@DqB\\eEv@k@Pa@Pa@Xc@`@Y\\[b@GLyArCc@r@c@j@a@b@uAbAi@XiEdBqAf@_@Tc@Zi@d@eBfB{@r@q@`@qDxAaAj@qBrAUHC@UDcAF}IJc@D_@JYNSPORQZO^K^G\\Cd@E`GCd@G^GXKRMNOJKDMDQ@cBE[@[Fm@TwIpEQJ]Ts@f@qDbDa@f@c@h@}@pAm@l@_@h@uBfDKL_CtCQNQJQFQBO@eAEU?UBWD{@V[Du@BSBSFQF[NOBM@YAc@EWA[@YFWJk@\\w@h@cAz@ULKFM@O?SCQIa@Wg@a@QSS]Uo@OSKMOGMEUAW?k@DS?SCOGWKWSQSMSS_@uKuZa@u@]o@g@q@e@c@g@a@",
+      "distanceKm": 33.71,
+      "durationMinutes": 37
+    },
+    "details": {
+      "state": "AZ",
+      "highway": "Oatman Highway",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "shortTitle": "Topock through Golden Shores on Historic Route 66",
+      "subtitle": "Oatman Highway — Topock to south of Boundary Cone Road",
+      "region": "Mohave County, Arizona",
+      "roadNotes": "Watch for wild burros, loose gravel and water in washes. Check Mohave County road closures before leaving. The historic station in the photo is not a fuel stop. The end pin marks the route limit, not a pullout.",
+      "waypoints": [
+        {
+          "lat": 34.718919,
+          "lng": -114.480853
+        },
+        {
+          "lat": 34.757173,
+          "lng": -114.479119
+        },
+        {
+          "lat": 34.793777,
+          "lng": -114.480751
+        },
+        {
+          "lat": 34.84273,
+          "lng": -114.456475
+        },
+        {
+          "lat": 34.918132,
+          "lng": -114.425943
+        },
+        {
+          "lat": 34.970433,
+          "lng": -114.415046
+        },
+        {
+          "lat": 34.990338,
+          "lng": -114.417968
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/flagstaff-to-barstow-on-historic-route-66-favorite-ride/",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/20",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://www.blm.gov/visit/route-66-historic-back-country-byway",
+        "https://az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Topock north of I-40",
+      "endName": "Oatman Highway south of Boundary Cone Road",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 469
+        },
+        {
+          "distanceKm": 0.249704,
+          "elevationFt": 468
+        },
+        {
+          "distanceKm": 0.499407,
+          "elevationFt": 465
+        },
+        {
+          "distanceKm": 0.749111,
+          "elevationFt": 469
+        },
+        {
+          "distanceKm": 0.998815,
+          "elevationFt": 470
+        },
+        {
+          "distanceKm": 1.248519,
+          "elevationFt": 471
+        },
+        {
+          "distanceKm": 1.498222,
+          "elevationFt": 469
+        },
+        {
+          "distanceKm": 1.747926,
+          "elevationFt": 479
+        },
+        {
+          "distanceKm": 1.99763,
+          "elevationFt": 471
+        },
+        {
+          "distanceKm": 2.247333,
+          "elevationFt": 469
+        },
+        {
+          "distanceKm": 2.497037,
+          "elevationFt": 462
+        },
+        {
+          "distanceKm": 2.746741,
+          "elevationFt": 467
+        },
+        {
+          "distanceKm": 2.996444,
+          "elevationFt": 479
+        },
+        {
+          "distanceKm": 3.246148,
+          "elevationFt": 514
+        },
+        {
+          "distanceKm": 3.495852,
+          "elevationFt": 504
+        },
+        {
+          "distanceKm": 3.745556,
+          "elevationFt": 495
+        },
+        {
+          "distanceKm": 3.995259,
+          "elevationFt": 498
+        },
+        {
+          "distanceKm": 4.244963,
+          "elevationFt": 502
+        },
+        {
+          "distanceKm": 4.494667,
+          "elevationFt": 515
+        },
+        {
+          "distanceKm": 4.74437,
+          "elevationFt": 551
+        },
+        {
+          "distanceKm": 4.994074,
+          "elevationFt": 599
+        },
+        {
+          "distanceKm": 5.243778,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 5.493481,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 5.743185,
+          "elevationFt": 642
+        },
+        {
+          "distanceKm": 5.992889,
+          "elevationFt": 641
+        },
+        {
+          "distanceKm": 6.242593,
+          "elevationFt": 641
+        },
+        {
+          "distanceKm": 6.492296,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 6.742,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 6.991704,
+          "elevationFt": 635
+        },
+        {
+          "distanceKm": 7.241407,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 7.491111,
+          "elevationFt": 641
+        },
+        {
+          "distanceKm": 7.740815,
+          "elevationFt": 642
+        },
+        {
+          "distanceKm": 7.990519,
+          "elevationFt": 658
+        },
+        {
+          "distanceKm": 8.240222,
+          "elevationFt": 655
+        },
+        {
+          "distanceKm": 8.489926,
+          "elevationFt": 662
+        },
+        {
+          "distanceKm": 8.73963,
+          "elevationFt": 661
+        },
+        {
+          "distanceKm": 8.989333,
+          "elevationFt": 671
+        },
+        {
+          "distanceKm": 9.239037,
+          "elevationFt": 666
+        },
+        {
+          "distanceKm": 9.488741,
+          "elevationFt": 673
+        },
+        {
+          "distanceKm": 9.738444,
+          "elevationFt": 657
+        },
+        {
+          "distanceKm": 9.988148,
+          "elevationFt": 665
+        },
+        {
+          "distanceKm": 10.237852,
+          "elevationFt": 657
+        },
+        {
+          "distanceKm": 10.487556,
+          "elevationFt": 658
+        },
+        {
+          "distanceKm": 10.737259,
+          "elevationFt": 676
+        },
+        {
+          "distanceKm": 10.986963,
+          "elevationFt": 682
+        },
+        {
+          "distanceKm": 11.236667,
+          "elevationFt": 680
+        },
+        {
+          "distanceKm": 11.48637,
+          "elevationFt": 687
+        },
+        {
+          "distanceKm": 11.736074,
+          "elevationFt": 716
+        },
+        {
+          "distanceKm": 11.985778,
+          "elevationFt": 721
+        },
+        {
+          "distanceKm": 12.235481,
+          "elevationFt": 724
+        },
+        {
+          "distanceKm": 12.485185,
+          "elevationFt": 723
+        },
+        {
+          "distanceKm": 12.734889,
+          "elevationFt": 738
+        },
+        {
+          "distanceKm": 12.984593,
+          "elevationFt": 761
+        },
+        {
+          "distanceKm": 13.234296,
+          "elevationFt": 765
+        },
+        {
+          "distanceKm": 13.484,
+          "elevationFt": 775
+        },
+        {
+          "distanceKm": 13.733704,
+          "elevationFt": 799
+        },
+        {
+          "distanceKm": 13.983407,
+          "elevationFt": 810
+        },
+        {
+          "distanceKm": 14.233111,
+          "elevationFt": 826
+        },
+        {
+          "distanceKm": 14.482815,
+          "elevationFt": 839
+        },
+        {
+          "distanceKm": 14.732519,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 14.982222,
+          "elevationFt": 869
+        },
+        {
+          "distanceKm": 15.231926,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 15.48163,
+          "elevationFt": 890
+        },
+        {
+          "distanceKm": 15.731333,
+          "elevationFt": 911
+        },
+        {
+          "distanceKm": 15.981037,
+          "elevationFt": 922
+        },
+        {
+          "distanceKm": 16.230741,
+          "elevationFt": 948
+        },
+        {
+          "distanceKm": 16.480444,
+          "elevationFt": 957
+        },
+        {
+          "distanceKm": 16.730148,
+          "elevationFt": 972
+        },
+        {
+          "distanceKm": 16.979852,
+          "elevationFt": 966
+        },
+        {
+          "distanceKm": 17.229556,
+          "elevationFt": 961
+        },
+        {
+          "distanceKm": 17.479259,
+          "elevationFt": 980
+        },
+        {
+          "distanceKm": 17.728963,
+          "elevationFt": 993
+        },
+        {
+          "distanceKm": 17.978667,
+          "elevationFt": 1012
+        },
+        {
+          "distanceKm": 18.22837,
+          "elevationFt": 1030
+        },
+        {
+          "distanceKm": 18.478074,
+          "elevationFt": 1042
+        },
+        {
+          "distanceKm": 18.727778,
+          "elevationFt": 1064
+        },
+        {
+          "distanceKm": 18.977481,
+          "elevationFt": 1074
+        },
+        {
+          "distanceKm": 19.227185,
+          "elevationFt": 1084
+        },
+        {
+          "distanceKm": 19.476889,
+          "elevationFt": 1103
+        },
+        {
+          "distanceKm": 19.726593,
+          "elevationFt": 1108
+        },
+        {
+          "distanceKm": 19.976296,
+          "elevationFt": 1108
+        },
+        {
+          "distanceKm": 20.226,
+          "elevationFt": 1125
+        },
+        {
+          "distanceKm": 20.475704,
+          "elevationFt": 1144
+        },
+        {
+          "distanceKm": 20.725407,
+          "elevationFt": 1180
+        },
+        {
+          "distanceKm": 20.975111,
+          "elevationFt": 1218
+        },
+        {
+          "distanceKm": 21.224815,
+          "elevationFt": 1213
+        },
+        {
+          "distanceKm": 21.474519,
+          "elevationFt": 1188
+        },
+        {
+          "distanceKm": 21.724222,
+          "elevationFt": 1209
+        },
+        {
+          "distanceKm": 21.973926,
+          "elevationFt": 1257
+        },
+        {
+          "distanceKm": 22.22363,
+          "elevationFt": 1291
+        },
+        {
+          "distanceKm": 22.473333,
+          "elevationFt": 1303
+        },
+        {
+          "distanceKm": 22.723037,
+          "elevationFt": 1279
+        },
+        {
+          "distanceKm": 22.972741,
+          "elevationFt": 1243
+        },
+        {
+          "distanceKm": 23.222444,
+          "elevationFt": 1236
+        },
+        {
+          "distanceKm": 23.472148,
+          "elevationFt": 1237
+        },
+        {
+          "distanceKm": 23.721852,
+          "elevationFt": 1253
+        },
+        {
+          "distanceKm": 23.971556,
+          "elevationFt": 1264
+        },
+        {
+          "distanceKm": 24.221259,
+          "elevationFt": 1281
+        },
+        {
+          "distanceKm": 24.470963,
+          "elevationFt": 1325
+        },
+        {
+          "distanceKm": 24.720667,
+          "elevationFt": 1358
+        },
+        {
+          "distanceKm": 24.97037,
+          "elevationFt": 1406
+        },
+        {
+          "distanceKm": 25.220074,
+          "elevationFt": 1434
+        },
+        {
+          "distanceKm": 25.469778,
+          "elevationFt": 1432
+        },
+        {
+          "distanceKm": 25.719481,
+          "elevationFt": 1442
+        },
+        {
+          "distanceKm": 25.969185,
+          "elevationFt": 1458
+        },
+        {
+          "distanceKm": 26.218889,
+          "elevationFt": 1473
+        },
+        {
+          "distanceKm": 26.468593,
+          "elevationFt": 1490
+        },
+        {
+          "distanceKm": 26.718296,
+          "elevationFt": 1513
+        },
+        {
+          "distanceKm": 26.968,
+          "elevationFt": 1527
+        },
+        {
+          "distanceKm": 27.217704,
+          "elevationFt": 1564
+        },
+        {
+          "distanceKm": 27.467407,
+          "elevationFt": 1597
+        },
+        {
+          "distanceKm": 27.717111,
+          "elevationFt": 1641
+        },
+        {
+          "distanceKm": 27.966815,
+          "elevationFt": 1689
+        },
+        {
+          "distanceKm": 28.216519,
+          "elevationFt": 1713
+        },
+        {
+          "distanceKm": 28.466222,
+          "elevationFt": 1764
+        },
+        {
+          "distanceKm": 28.715926,
+          "elevationFt": 1785
+        },
+        {
+          "distanceKm": 28.96563,
+          "elevationFt": 1793
+        },
+        {
+          "distanceKm": 29.215333,
+          "elevationFt": 1801
+        },
+        {
+          "distanceKm": 29.465037,
+          "elevationFt": 1786
+        },
+        {
+          "distanceKm": 29.714741,
+          "elevationFt": 1798
+        },
+        {
+          "distanceKm": 29.964444,
+          "elevationFt": 1787
+        },
+        {
+          "distanceKm": 30.214148,
+          "elevationFt": 1791
+        },
+        {
+          "distanceKm": 30.463852,
+          "elevationFt": 1807
+        },
+        {
+          "distanceKm": 30.713556,
+          "elevationFt": 1836
+        },
+        {
+          "distanceKm": 30.963259,
+          "elevationFt": 1850
+        },
+        {
+          "distanceKm": 31.212963,
+          "elevationFt": 1865
+        },
+        {
+          "distanceKm": 31.462667,
+          "elevationFt": 1884
+        },
+        {
+          "distanceKm": 31.71237,
+          "elevationFt": 1892
+        },
+        {
+          "distanceKm": 31.962074,
+          "elevationFt": 1892
+        },
+        {
+          "distanceKm": 32.211778,
+          "elevationFt": 1887
+        },
+        {
+          "distanceKm": 32.461481,
+          "elevationFt": 1909
+        },
+        {
+          "distanceKm": 32.711185,
+          "elevationFt": 1951
+        },
+        {
+          "distanceKm": 32.960889,
+          "elevationFt": 1950
+        },
+        {
+          "distanceKm": 33.210593,
+          "elevationFt": 1945
+        },
+        {
+          "distanceKm": 33.460296,
+          "elevationFt": 1968
+        },
+        {
+          "distanceKm": 33.71,
+          "elevationFt": 1980
+        }
+      ],
+      "direction": "either"
+    }
+  }
+]
