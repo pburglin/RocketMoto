@@ -157,6 +157,14 @@ RM_PGLITE_DIR=<path-to-node_modules-containing-@electric-sql> node scripts/revie
 
 `scripts/test-migration.mjs` uses stand-ins for PostGIS point functions, `auth.uid()`, and missing v1 tables (`completed_routes`, `route_bookmarks`, `route_photos`). `scripts/review-migrations.mjs --postgis` runs migrations verbatim against real PostGIS via `@electric-sql/pglite-postgis` (defaulting to stand-ins without `--postgis`), while `auth.uid()` remains a local stand-in. Neither script replaces testing on a real PostGIS staging project with authentication.
 
+### Verify the offline release
+
+Vite embeds the SHA-256 of the exact offline page in the built worker. Publish the complete build directory together. Avoid HTML rewriting and script injection on these two files. A failed update leaves the prior working fallback in place. A first installation needs a successful online visit.
+
+Run `node scripts/check-offline-release.mjs` after building. After promotion, run `node scripts/check-offline-release.mjs --origin https://rocketmoto.us` from the same checkout. Both files must match, including the worker revision. An earlier release will fail this comparison. Check DNS, deployment status and any response transformations before diagnosing a cache issue.
+
+Run `node scripts/test-offline-restart.cjs` with Chrome installed and Playwright on NODE_PATH to simulate an interrupted update, stop the local preview and launch a fresh browser process offline using the saved test profile. This is a desktop browser simulation. Repeat airplane-mode and GPS checks on physical supported devices.
+
 ## 7. Backup and rollback
 
 ### Before every production promotion

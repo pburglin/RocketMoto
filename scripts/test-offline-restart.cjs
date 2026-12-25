@@ -1,5 +1,6 @@
 // RM-301. Run with Chrome and Playwright on NODE_PATH. Uses a disposable local demo.
 const { chromium } = require('playwright');
+const { createHash } = require('node:crypto');
 const assert = require('node:assert/strict');
 const { mkdtempSync, readFileSync, rmSync } = require('node:fs');
 const { tmpdir } = require('node:os');
@@ -82,9 +83,35 @@ async function checkGps(page, offline) {
         'import.meta.env.VITE_LOCAL_DEMO': '"true"',
       }, build: { outDir }, logLevel: 'error',
     });
+    const worker = readFileSync(join(outDir, 'sw.js'), 'utf8');
+    const html = readFileSync(join(outDir, 'offline.html'), 'utf8');
+    const revision = createHash('sha256').update(html).digest('hex');
+    assert.ok(worker.includes(revision));
     for (const width of [390, 1366]) {
       const profile = join(temp, String(width));
-      server = await preview({ configFile: false, build: { outDir }, preview: { host: '127.0.0.1', port: 0 } });
+      let simulatePartialDeploy = false;
+      let mismatchedFetches = 0;
+      server = await preview({
+        configFile: false, build: { outDir }, preview: { host: '127.0.0.1', port: 0 },
+        plugins: [{
+          name: 'simulate-partial-deploy',
+          configurePreviewServer(instance) {
+            instance.middlewares.use((req, res, next) => {
+              if (!simulatePartialDeploy) return next();
+              if (req.url === '/sw.js') {
+                res.setHeader('Content-Type', 'text/javascript');
+                return res.end(worker + '\n// New deployment');
+              }
+              if (req.url === '/offline.html') {
+                mismatchedFetches++;
+                res.setHeader('Content-Type', 'text/html');
+                return res.end(html.replace('<body>', '<body data-wrong-version>'));
+              }
+              next();
+            });
+          },
+        }],
+      });
       const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/routes/yarnell-hill';
       ctx = await launch(profile, width, false);
       const page = await ctx.newPage();
@@ -95,6 +122,19 @@ async function checkGps(page, offline) {
       await page.getByText('Update offline package', { exact: true }).waitFor();
       await page.getByText('Enter Ride Mode', { exact: true }).click();
       await checkGps(page, false);
+      simulatePartialDeploy = true;
+      await page.evaluate(async () => {
+        const reg = await navigator.serviceWorker.ready;
+        window.installResult = 'pending';
+        reg.addEventListener('updatefound', () => {
+          const candidate = reg.installing;
+          candidate.addEventListener('statechange', () => { window.installResult = candidate.state; });
+        }, { once: true });
+        await reg.update();
+      });
+      await page.waitForFunction(() => ['redundant', 'activated'].includes(window.installResult));
+      assert.equal(await page.evaluate(() => window.installResult), 'redundant');
+      assert.ok(mismatchedFetches > 0);
       await ctx.close();
       await new Promise(resolve => server.httpServer.close(resolve));
       server = null;
@@ -102,6 +142,7 @@ async function checkGps(page, offline) {
       const reopened = await ctx.newPage();
       const response = await reopened.goto(url);
       assert.ok(response.fromServiceWorker());
+      assert.equal(await reopened.locator('body').getAttribute('data-wrong-version'), null);
       assert.equal(await reopened.evaluate(() => navigator.onLine), false);
       await reopened.getByRole('button', { name: 'Open Ride Mode', exact: true }).click();
       assert.match(await reopened.locator('#ride-route-title').innerText(), /Yarnell/i);

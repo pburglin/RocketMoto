@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash, webcrypto } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import {
   detectInstallPlatform,
@@ -60,7 +61,9 @@ test('sw.js uses network-first navigation without caching runtime HTML, API, map
   const handlers: Record<string, (e: unknown) => void> = {};
   const cachePutCalls: string[] = [];
   const cached = new Map<string, unknown>();
-  const offlinePage = { ok: true, redirected: false, body: 'STATIC_OFFLINE' };
+  const offlinePage = new Response(fs.readFileSync('public/offline.html'), {
+    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  });
 
   let fetchBehavior: (req: unknown) => Promise<unknown> = async () => offlinePage;
 
@@ -150,4 +153,81 @@ test('Footer and Profile expose Install RocketMoto and main.tsx registers SW onl
   assert.ok(installUi.includes('Add to Home Screen'));
   assert.ok(installUi.includes('Install app'));
   assert.ok(installUi.includes('Add to Home screen'));
+});
+
+function simulateInstall(response: Response, digest?: string, failWrite = false) {
+  const source = fs.readFileSync('public/sw.js', 'utf8');
+  const worker = digest === undefined ? source : source.replace('__ROCKETMOTO_OFFLINE_SHA256__', digest);
+  const handlers: Record<string, (event: unknown) => void> = {};
+  const actions: string[] = [];
+  const previous = new Response('previous offline fallback');
+  const cache = new Map([['/offline.html', previous]]);
+  runInNewContext(worker, {
+    self: {
+      addEventListener: (type: string, fn: (event: unknown) => void) => { handlers[type] = fn; },
+      skipWaiting: async () => { actions.push('skipWaiting'); },
+    },
+    fetch: async () => response,
+    crypto: webcrypto,
+    caches: {
+      open: async () => ({
+        put: async (key: string, value: Response) => {
+          actions.push('put');
+          if (failWrite) throw new Error('Quota exceeded');
+          cache.set(key, value);
+        },
+      }),
+    },
+  });
+  let pending!: Promise<void>;
+  handlers.install({ waitUntil: (promise: Promise<void>) => { pending = promise; } });
+  return { pending, actions, cache, previous };
+}
+
+test('RM-301: invalid fallback responses reject installation before replacing a working offline page', async () => {
+  const html = fs.readFileSync('public/offline.html', 'utf8');
+  const headers = { 'Content-Type': 'text/html; charset=utf-8' };
+  const redirected = new Response(html, { headers });
+  Object.defineProperty(redirected, 'redirected', { value: true });
+  for (const response of [
+    new Response(html, { status: 503, headers }),
+    new Response(html, { status: 206, headers }),
+    redirected,
+    new Response(html, { headers: { 'Content-Type': 'text/html-malformed' } }),
+    new Response(html, { headers: { 'Content-Type': 'text/plain' } }),
+    new Response(fs.readFileSync('index.html'), { headers }),
+    new Response(html.slice(0, -100), { headers }),
+    new Response(html.replace('id="ride-mode-panel"', 'id="other"'), { headers }),
+    new Response(html.replace('Offline Ride Mode — RocketMoto', 'Sign in'), { headers }),
+  ]) {
+    const install = simulateInstall(response);
+    await assert.rejects(install.pending, /offline page/);
+    assert.deepEqual(install.actions, []);
+    assert.equal(install.cache.get('/offline.html'), install.previous);
+  }
+});
+
+test('RM-301: built worker checks exact bytes and promotes only after the cache write succeeds', async () => {
+  const html = fs.readFileSync('public/offline.html');
+  const digest = createHash('sha256').update(html).digest('hex');
+  const headers = { 'Content-Type': 'text/html; charset=UTF-8' };
+  const changed = new Response(Buffer.concat([html, Buffer.from('\n')]), { headers });
+  for (const [response, expected] of [
+    [changed, digest],
+    [new Response(html, { headers }), 'bad-digest'],
+  ] as const) {
+    const install = simulateInstall(response, expected);
+    await assert.rejects(install.pending, /digest/);
+    assert.deepEqual(install.actions, []);
+    assert.equal(install.cache.get('/offline.html'), install.previous);
+  }
+  const full = simulateInstall(new Response(html, { headers }), digest, true);
+  await assert.rejects(full.pending, /Quota exceeded/);
+  assert.deepEqual(full.actions, ['put']);
+  assert.equal(full.cache.get('/offline.html'), full.previous);
+
+  const valid = simulateInstall(new Response(html, { headers }), digest);
+  await valid.pending;
+  assert.deepEqual(valid.actions, ['put', 'skipWaiting']);
+  assert.deepEqual(Buffer.from(await valid.cache.get('/offline.html')!.arrayBuffer()), html);
 });

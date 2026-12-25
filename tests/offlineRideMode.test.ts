@@ -339,7 +339,9 @@ test('RM-301: sw.js upgrades offline cache to v2, evicts v1 and preserves pack c
       ],
       delete: async (name: string) => { deletedCaches.push(name); return true; },
     },
-    fetch: async () => ({ ok: true, redirected: false, body: 'UPDATED_OFFLINE_HTML' }),
+    fetch: async () => new Response(fs.readFileSync(OFFLINE_HTML_PATH), {
+      headers: { 'Content-Type': 'text/html' },
+    }),
     URL,
     Response,
   });

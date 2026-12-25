@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Offline update protection · 20:55 Arizona
+
+- RM-301. [Worker and fallback release checks](SELF-HOSTING.md#verify-the-offline-release) reject mixed versions, redirects, truncated responses and incorrect HTML. Chrome at 390 and 1366 px rejected a mismatched update and still reopened the saved ride offline after restarting. Local build and HTTP comparison passed. Production still serves the previous offline page, confirmed by the new comparison. Run again after deployment. 439 tests, app and Node typechecks and build passed.
+
 ### Offline restart and GPS loss · 20:52 Arizona
 
 - RM-301. Online Ride Mode retained a 0 m offset after a simulated signal failure. Offline telemetry could replace the loss alert with an old fix. Clear guidance after loss, ignore retired callbacks and suppress course cues on stale or weak fixes. [Chrome restart test](../scripts/test-offline-restart.cjs) passed at 390 and 1366 px. Run `node scripts/test-offline-restart.cjs` with Chrome installed and Playwright on NODE_PATH. The test downloads a local Yarnell demo ride, closes the browser and server, starts Chrome offline with the same temporary profile, verifies a service worker response, tests GPS loss, retry, late callbacks and off-course recovery, and downloads GPX. 437 tests, typecheck and build passed. Verify physical GPS and airplane mode on supported devices before closing.

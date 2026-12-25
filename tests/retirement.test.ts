@@ -7,7 +7,9 @@ test('v2 worker cleans up targeted legacy caches without unregistering or cleari
   const handlers = {};
   const actions = [];
   const stored = new Map();
-  const offlineResponse = { ok: true, redirected: false, body: 'offline-html' };
+  const offlineResponse = new Response(readFileSync(new URL('../public/offline.html', import.meta.url)), {
+    headers: { 'Content-Type': 'text/html' },
+  });
 
   runInNewContext(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8'), {
     self: {
