@@ -910,5 +910,217 @@
       "distanceKm": 9.13,
       "durationMinutes": 7
     }
+  },
+  {
+    "title": "Rhenen to the Zeist approach",
+    "waypoints": [
+      {
+        "lat": 51.96181,
+        "lng": 5.55651
+      },
+      {
+        "lat": 52.035386,
+        "lng": 5.334085
+      },
+      {
+        "lat": 52.05444,
+        "lng": 5.278262
+      },
+      {
+        "lat": 52.06683,
+        "lng": 5.259364
+      }
+    ],
+    "hash": "8af9e4ffa6d9b69773d2210971f604040cebaff4827c475345fc670c175038d7",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 52.06683,
+          "lng": 5.259364
+        },
+        {
+          "lat": 52.05444,
+          "lng": 5.278262
+        },
+        {
+          "lat": 52.035386,
+          "lng": 5.334085
+        },
+        {
+          "lat": 51.96181,
+          "lng": 5.55651
+        }
+      ],
+      "polyline": "uhx|H_fb_@NRXYVWJOb@g@j@u@j@{@n@}@b@g@x@cAFKDEHMJKl@w@rBoCRYz@mAZg@j@{@p@aAHKR[f@o@RUPWPWf@y@x@sAr@qAd@}@Ta@Vg@Vg@LYL[L[Tu@Z}@Xk@BEDGHSXe@JSLWLWJW^_AFMh@oAFWBMHOLYBEnAgCDG@ER_@Re@@EBE|AiD`A{BRa@BGL[\\y@Zm@BGHSHOPa@hA_CbAoBP[`@y@t@uAx@_BLSLUTa@T_@HOt@oAFILSl@cAh@}@FKRYR[FMR[f@w@h@{@T_@bA{AP_@V_@Vk@h@qAXw@Ni@Ng@JYDKFMDIFIHOBG@?@GJW\\_APi@DKBI@IBGJ]H_@J_@DMDQFU@EZoAZoAlAcFDOBMJc@Jc@XkAPu@He@DQBOBMD]BM@KD]@Q@S@I@OHuA@o@@S@UDmAN_CHy@Fe@Jc@FWFSHWHU\\aAHSPa@tBiFb@m@@EJWDKNw@Tk@t@iBBKJWBBBBD?DADGBE@IAIAICGJ[DK`@eAZaABKLe@BIBKP]HSHWBG@EvB_GxBeGBGv@qBb@eAd@eAd@}@pA_BdCuCRWb@o@Xe@Vg@Ra@N[Tk@Pc@l@_BN_@L]pAqDBEl@iBlAgD\\cAL_@f@qAFSHW|@iCf@{A^gA`@iAHWTi@LWFMp@uAJQdBgDdAuB\\u@HWRk@Le@Po@N{@b@oCXsB|@aGf@{C|@cFHe@^qBPgAd@wCNmAh@cEJs@^eDR_CDq@NiB@OT{D@KJeBBi@B_ABcA?iA@cA?m@?a@?e@?_A?qA?mA?_@?aC@i@?q@@iF@uA?{A@[@S?QBS@SNsBFi@PyCFy@Bi@Dq@Do@FwBVwHNuCBWVcCHu@@I^uCDc@Fi@v@sGj@sED]NmAJy@Fg@Fi@PyABQD]VcBd@gD?GBKJs@BU@K@M@I@_@?Q?W@gE?]ASAOC[Is@Eg@AMAIa@qCEa@GSGc@SmA[sBGo@AGEa@Gi@EcAGmB@]?EAm@CgA?SEMKsG?AAgBCiE?GAsH?[JsDRuFFuB@_@LgCPkC^uD^{Bp@uCl@cCj@cC`@uAd@kBDUJi@h@mCPoAb@}Cf@qDfA}HXoBnAoJn@oEd@wDD[Jo@ZeBjAuFdCqKRw@h@kBnA_ENg@xBgH|AoF`CgIJ_@j@oBdBgGxB_I@E~@gDpAeGDOnC_NhBcJBO\\eBp@qDxBiLLm@pCyMlEyQ@GfAeEzCmL`D{KHSBGlAcDfBiEx@kBxAkDHQDDDBD@D?FADEBGBI@K?KAIAKEGHSBGDMLc@FYLi@Ns@H]XqAVqA\\_B@IJg@hCcLPu@Jg@x@uDDO|AeHH]Nm@r@wCNi@h@cCh@{BJe@Nq@Jm@Lw@Py@d@wDn@uEx@oGD]D[Fc@ZmA@Ct@uB^_ARk@JW@GHSBDB@D?B?DABCBE@EBE?G?I?GAGCECEFUBEr@yBn@qB@G~@wC^eBXqAHc@TgAHc@J]JYRk@LWPa@TWDKFMFSb@y@bAkB`AmBZm@Ve@HGFKDS`AiBJIFOJYh@cA\\q@P]NM^s@Xo@L[`B}C`@u@lBmDrAgCFM|AyCfBmDzBgEf@_AbAoB`@aAVu@Rw@RgAFWDQDSJQHUFUD@FADADEBGBI@I?KAMEKEGGE?YAWGe@?W@WB]FcAD_@BWHMBe@?UJ{ALyAXqDTkCB]FSDa@Ds@@KAWPwBH_@BQBc@BUB_@@I?GAY?QNyC\\mG@OHaBFaAFi@?M@W?KBADCBEBG@E?E?KAKCGEG?KBW@Y?]D[@WBg@LoCb@{HHc@Bc@Da@@M?_@RoBLiAHu@FSBMB_@@IBSASBSHq@J}@BSH[Dc@Fm@JmA?W@K@KDQDW?G@G?SHy@BYTyBTmBFOFW^uALg@L_@Je@bBsDDIPMBGR[FDF?FEDGDI@M?MAKJ[FMBUNYJU|@gBzAoC`AqArGkHLQlBuBtL{M~@cAbAqANMNIJI\\_@LUpAyAj@m@PSdBqBfAkAnEaF^i@PKFIZo@Ng@L_@Py@Jq@^gCP{@Rw@~@}CX}@Pq@p@uDV_Bb@_Cp@oEHg@NiAZqBT_BD[dAcHNgAx@wF@GD[x@yFZwBFg@FkAJiCBg@HeADg@Fw@Dy@DWJo@Je@VgA^wAZoATkATwAXqBh@sEJw@LmANyAFu@D]Fk@@KHBFCFGBIBMAMCMEIGC@K@W@QBi@Be@NcBNgBDc@P_CPwA\\eDToAfAgG|AeJjAwGlAaHr@sDb@qBj@qCL]F[D_@H[HY@EBGFW@M@O\\}A|@gElAwFNo@b@sAZs@b@eAj@oA~@gB^k@^g@TSj@k@NMJEFFFBHAFGFKBM?OFMNOLMn@w@`A}@zBoBhB_BzAwAjAgAnBgCLK~@aA~@oAVc@Ve@Rg@Xm@HS\\_AT}@Ro@J[Pa@Xq@r@}A\\u@Xy@Rw@Nq@VyAPeAl@eEp@yEHq@PyARyAXqBRyADWBc@DgAJAHEDMBO?OCOEMXs@Lc@F_@X_BLk@Tw@XaAjDaLh@eBxBcHZ{@Xy@d@iAv@aBdAwBHQZq@x@gB\\m@Zm@\\q@d@aAVo@Tk@L]L]FYJc@D_@P{APeBJo@Je@FQRq@b@uAVs@ZeAV}@x@cCd@wA^gAdA_DN_@",
+      "distanceKm": 24.54,
+      "durationMinutes": 37
+    }
+  },
+  {
+    "title": "Oldenzaal outskirts to Ootmarsum",
+    "waypoints": [
+      {
+        "lat": 52.33274,
+        "lng": 6.93385
+      },
+      {
+        "lat": 52.35537,
+        "lng": 6.92669
+      },
+      {
+        "lat": 52.373975,
+        "lng": 6.90526
+      },
+      {
+        "lat": 52.408548,
+        "lng": 6.8913
+      }
+    ],
+    "hash": "8d9c10bf6409de610a4a9616f4533d1c34543eeb548cb718caee257717d48772",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 52.408548,
+          "lng": 6.8913
+        },
+        {
+          "lat": 52.373975,
+          "lng": 6.90526
+        },
+        {
+          "lat": 52.35537,
+          "lng": 6.92669
+        },
+        {
+          "lat": 52.33274,
+          "lng": 6.93385
+        }
+      ],
+      "polyline": "m`{~Hs}`i@LGTK^WV]BGP_@BENm@Jm@FYDUDQBKJY@ARa@BC\\o@JQLWHMDKHQDK@CPg@FOLc@Pk@Lc@FKFGLEf@Uj@YFCDCLEDAZIFABADADA??LEb@KZOHILI?ALId@[PMTQJGNKHG|@m@PMLADCLCROTQFGHMHULY`@m@RYf@o@\\_@\\]`@[HGPMz@u@l@u@v@_Af@m@XYt@s@b@[NCRIZSh@_@DGBCJQp@c@RMfB{@|@[VIhA]RCVIXIBDDBD@D?DADEBG@GVEb@GNIh@G~Cs@hFkAvKeCzCo@^Eb@?b@F\\JhC~@dFjBvGbCf@Lb@Jl@Jf@DlCR`@BbDRvEd@~Gn@xXjC^Dr@HD?jDZp@@^Eb@G^M`@Ob@WZWZWd@m@\\i@Zo@n@{A|BsFhEeKj@kA~@}A^g@nC_DbF_Gx@aA`BkBr@q@l@e@tDiCpJsGhD{BJItBqAfAu@TU\\[T[PYZk@^y@Xq@Zo@\\c@nC{CbAiAnEaFlE_Fn@y@b@y@Vs@X_AVsALkAFmANkCJuAR_BTcARm@Pe@d@_Al@y@x@u@rBcBhHeGv@m@BJHFF@HEDIBK@OCMpIkH^[r@c@r@]bAg@bEgA`AWb@K~@UVIf@Qz@c@p@c@TITKLIVUZ]XU\\]VWPYvDsDpBmBlCeCf@a@x@e@`Ag@NGVItAg@lMkEfBm@VK|Ae@jAYfAMnACl@@v@FvIjBvBd@D@tCf@b@HrCd@B@l@H^Bf@B`AApAMpASjAYDAhFcBz@OlH]",
+      "distanceKm": 9.52,
+      "durationMinutes": 10
+    }
+  },
+  {
+    "title": "Franeker to Harlingen harbour",
+    "waypoints": [
+      {
+        "lat": 53.1843,
+        "lng": 5.5269
+      },
+      {
+        "lat": 53.183911,
+        "lng": 5.506978
+      },
+      {
+        "lat": 53.18458,
+        "lng": 5.44197
+      },
+      {
+        "lat": 53.174793,
+        "lng": 5.414106
+      }
+    ],
+    "hash": "5990f41457f7d1b9d9e76a9c4c94a94db9f5588974c0ff3827f1229c77adb013",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 53.174793,
+          "lng": 5.414106
+        },
+        {
+          "lat": 53.18458,
+          "lng": 5.44197
+        },
+        {
+          "lat": 53.183911,
+          "lng": 5.506978
+        },
+        {
+          "lat": 53.1843,
+          "lng": 5.5269
+        }
+      ],
+      "polyline": "mupcIem``@QBC@KFQNCGECEAEAg@?S?Y?Q?A?O@U@KAGAICECEAMMGKIMEQEMGc@Mq@CIEUG]GUKa@Mc@K[EIEMO[MWEIMSMQOSMIKQe@u@OUQ]MYOa@KYGUIYEWGa@E]Ec@Gu@Ei@Eg@CQEOCKCGGKEGCCEEGEEC??GCEAGAE?G@C?IBMD{@\\SHEBKDK@SBS@C@E?EGCACCECAGAGCEECCAE?E@EDCFEBE?C@EBCAKEMGKIUOUWOQMQ]o@Yw@c@uBm@yG_@kDUuA_@uAqCqIaAaD{AkFe@kBy@cDm@oCYsAk@qCOu@Ku@Iw@[oDSoCA_@O_BMgBKsAEm@McAI}@Ee@CaA?mA@mADoAHwAN{BJu@H{@DADEDG@I@K?I?ICGAGCEBu@?i@VaDHcAFoA@u@@e@?}@?aACcACs@GgAIkAEk@MqAOaBMkAMcAc@sDU{BGoAAi@Ai@?a@@m@@o@Bi@B_@Di@Fs@Ju@rCkUJa@PeA@EH?HEHGFMBM@O?SCQEMEIAI@WV_CLyAJ_ABm@b@aE`@wDb@aELs@VsBNqARgBFe@@EDAFADEFGBGDK@I@K?KAKAKCKCIEGGE?G?i@?k@C_@CuBAo@CkAGmBGyCGeCCs@CwA[iMCsAMoEC{AYqLkA}g@YuLIqDQ_H[}M?SMuE?OYcMKqD?CGgCCgAAa@?YA_@@[?WBaAHgA?I@IJ{A@O@M@IDo@Ba@@G@IBWDc@D[H_@Ha@Be@DM@KNc@Hc@BUBKBUD[D_@D_@BWDm@@_@Ba@?_@?y@?k@?k@EqH?IEkGAcAGiMMaRAuAI_OGgOEyFA_DG}IAwDAI?}@Ci@?e@?qACsF?Q?QCaHKeNAeBCaE?OCeCAmCAk@",
+      "distanceKm": 8.29,
+      "durationMinutes": 10
+    }
+  },
+  {
+    "title": "IJssel valley via Olst and Wijhe",
+    "waypoints": [
+      {
+        "lat": 52.2744,
+        "lng": 6.13673
+      },
+      {
+        "lat": 52.315206,
+        "lng": 6.104958
+      },
+      {
+        "lat": 52.336359,
+        "lng": 6.103536
+      },
+      {
+        "lat": 52.35774,
+        "lng": 6.109099
+      },
+      {
+        "lat": 52.379661,
+        "lng": 6.125128
+      },
+      {
+        "lat": 52.416588,
+        "lng": 6.142878
+      },
+      {
+        "lat": 52.458734,
+        "lng": 6.131812
+      },
+      {
+        "lat": 52.48442,
+        "lng": 6.12998
+      }
+    ],
+    "hash": "d7773126c2cef11fe9bb1acea6ce6374160b9ead08f581607068ac44646f28ec",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 52.48442,
+          "lng": 6.12998
+        },
+        {
+          "lat": 52.458734,
+          "lng": 6.131812
+        },
+        {
+          "lat": 52.416588,
+          "lng": 6.142878
+        },
+        {
+          "lat": 52.379661,
+          "lng": 6.125128
+        },
+        {
+          "lat": 52.35774,
+          "lng": 6.109099
+        },
+        {
+          "lat": 52.336359,
+          "lng": 6.103536
+        },
+        {
+          "lat": 52.315206,
+          "lng": 6.104958
+        },
+        {
+          "lat": 52.2744,
+          "lng": 6.13673
+        }
+      ],
+      "polyline": "szi_Ikgld@~NkX~AcCd@c@h@m@ZW^ONITMHENKn@[h@]x@WtCe@`SqCrAOnADjAN~Ah@t@b@r@n@pRlTvA~Aj@d@TNVPf@V`@Lj@Pl@H~AFtZYxCCvBFnCJlABz@AbGa@|AGp@C`@@N?r@@ZDVBb@FfEp@jCr@hGzBx@Lx@PjAFh@?l@EpAQvDu@vD_A|@[dAk@|@k@rAcAlB}AlAgA\\ONI^U`@Sf@]NIbAk@VOh@]TQb@OjEsBhHcCx@Q~@UfAUbAc@hL}EvAm@vA_AzTyNfAy@fAy@lCuBdGqEnDiCpWyG|Co@~Ci@xK}BfKsBzE{@h@ItASnAUvAQ^Ej@@f@Df@NPFNHVLVNVRVTX\\V^Zf@l@bApAvBf@v@d@n@TVFFv@z@^ZZR\\Rb@Tb@Rb@Lj@Nd@HfCP~DAtB@pBBR@F@N@XBX@LBN@TDXBd@J^Fd@LVFVFf@Nz@TlF|AdHzBrCt@vRlFbANdBd@zH~Ax@Pb@H`Ez@dNtCzAr@x@h@v@n@XXXX~ThWjApAjD~DzEpFTVl@p@XVPPRNXPXRLFTL\\LNFNDVHXFd@FRBN@T@v@@nJLpADbAHvANZF@N@LDJFFHBHCFEDMBMD@r@P`NhDvC|@|BjAhAl@TRfAz@EN?NBNFLFDJ?HEDKbB`CXZZZ`@ZRLPHl@VrCbAd@T`@T`@X\\XXZd@j@\\j@^p@jAdCZr@FNHP^|@Pb@JVRl@N`@Xv@`FvPl@bBTd@Vb@RZRV`@d@d@`@j@`@v@f@bAh@v@^l@Tb@Lj@L`@Hv@F^@b@Aj@Ap@EjAI@?Z?zACP@r@Hf@Fh@NpA\\|O~ExAr@jAn@LFlAh@|Al@tFzAnBb@PJVHVJRL\\TB@VNZVb@d@TNxBzCJVFJLJRJVVn@f@l@`@xBx@zBv@zBt@zBt@D@|ClAd@NxAd@\\Fr@Vf@RlDxAr@Tj@Jj@Fr@@x@GdA[VK\\Sv@g@p@k@fBwAb@Wb@Od@Ml@KtBK~@C`AAbCFjGJ`GLb@?n@ArACl@Cd@Bx@AtAHdCH`CFJ?z@J^Jn@VhAf@TJrA|@z@h@tBxAfBlANH`At@v@t@b@f@dBlC@?JN|@tAbAhAHHh@d@r@f@ZP\\Pt@^FBDDLJHDHBD@H@N@LBNDxAb@bMxDj@RvVdI^Nd@Hf@Bd@?\\GZGn@SV?ZM@FHJHDJCHIDM\\DXCb@H`@Dh@D\\Bb@H~@NZBb@?`@EfDcAbEuA`Be@bAC^FrH|B`@Hn@BF?N?J?\\CZIp@UDCXOZSh@e@j@m@x@}@fGqG`CcCdCmCx@o@p@Y|Aa@hAYd@WXUZWrFcHTUXWZUf@Uf@O~A[vLeCfA[b@Q\\MtEqDtAcApAs@vAa@nCq@nLcDz@Ob@AzDIhFUl@EzDUfAOdAYdAa@z@c@`Ak@`A{@TSd@c@vMoM~DiE|UsUJKdCaChB{AHIbTsQnAiAz@q@rC_CtCqBxAkA~CoCxCyCnF_FlHkG^]`@]RQd@c@JOTQ^_@LOJIJCFGFENQJOJSPYXk@Xe@~@{AfCsEvAcCDItDuG`AeBj@cA",
+      "distanceKm": 25.38,
+      "durationMinutes": 26
+    }
   }
 ]

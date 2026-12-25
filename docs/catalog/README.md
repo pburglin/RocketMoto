@@ -146,9 +146,9 @@ D030 covers 101.51 km with four stops. The old-town photo is 3,082 m from the tr
 
 | Route | Distance | GPX points | Photo location relative to track |
 | --- | ---: | ---: | --- |
-| N225 toward Driebergen-Rijsenburg | 24.85 km | 932 | Huis Doorn grounds, 343 m |
+| N225 toward Driebergen-Rijsenburg | 24.52 km | 918 | Huis Doorn grounds, 343 m |
 | N736 toward Ootmarsum | 9.53 km | 270 | Old town hall, 187 m |
-| Franeker to Zuiderhaven | 8.46 km | 348 | Harbour, 52 m |
+| Franeker to Zuiderhaven | 8.28 km | 341 | Harbour, 52 m |
 
 The N736 proposal ends on the approach to the centre, omitting Molenstraat, Molendwarsstraat and Kapelstraat. No corridor matches against the other proposals or 359 public tracks. All three landscape photographs were inspected visually.
 
@@ -286,7 +286,7 @@ The final paths use sampled highway points in place of initial town-centre detou
 [Two Dutch proposals](netherlands-veluwe-ijssel.json) use calculated tracks. Neither matched the 359 public or 51 previously staged corridors. The rider references in the JSON establish regional context only.
 
 - Veluwe, 52.76 km. Removed a turnaround south of Otterlo. The N304 and N310 are connected by roads including the N302. Check [Gelderland works](https://www.gelderland.nl/wegwerkzaamheden/n310) near Uddel before publication.
-- IJssel valley, 25.83 km. All calculated distance follows N337. The [provincial filing](https://zoek.officielebekendmakingen.nl/prb-2026-4691.html) concerns diversion signs for dike work. Confirm current restrictions separately.
+- IJssel valley, 25.40 km. All calculated distance follows N337. The [provincial filing](https://zoek.officielebekendmakingen.nl/prb-2026-4691.html) concerns diversion signs for dike work. Confirm current restrictions separately.
 
 Both tracks had zero reported U-turns. The Harskamp mill and Olst church photos were taken roughly 450 and 425 metres from the respective tracks. Neither is a route stop.
 
@@ -677,3 +677,20 @@ Use scripts/audit-dutch-signs.mjs and scripts/audit-bgt.mjs with the [NDW curren
 Of 316 distinct signs, no C sign mapped to the N361 main carriageway. The unassigned C1 near Bantswei was 47 m from the eastbound track and within 5 m of a [private service road](https://www.openstreetmap.org/way/169494168). Stay on N361. In both directions, 8,612 samples matched motor road, 591 regional road and six overlapping functions. Reclassifying by fysiek_voorkomen gave 9,209 of 9,209 closed-pavement samples per direction. Both Baykedevries photographs were visually reviewed and geolocated along the crossing. Retain attribution and the Dutch CC BY-SA 3.0 license.
 
 **Direction evidence.** The initial HR/NRB comparison above omitted Eanjum's TRB arcs. For the direction check include all N361 HR, NRB and TRB features, interpreting [NWB traffic direction](https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/) as H along the stored line, T against it and B either way. Exclude unknowns. Subdivide each decoded OSRM segment into equal steps of at most two metres, including both ends per segment. Scale longitude by cosine of latitude. Compare only edges within 60 degrees of travel and use projectPointToSegment for lateral distance. Maximum offsets were 4.44 m eastbound (4,847 samples) and 3.79 m westbound (4,849 samples). Both routed directions used 11 matched sections each. The direction field applies only to this section west of the Kustweg works.
+
+### Four Dutch return tracks · December 25, 2026
+
+[Three highways](netherlands-highways.json) and [IJssel valley](netherlands-veluwe-ijssel.json) now use separate return paths. Compare with 2ad3c26. The prior reverse previews included partial turns because some pins sat on the roundabouts. Move these to two-way approaches. The N337 draft finishes before the Zwolle roundabout. All pins snapped within 0.31 m. Both OSRM driving previews for each row had no U-turns and every roundabout instruction included an exit. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+| Road | Forward / return km | Ordered return offset, max | Roundabouts each way | NWB samples forward / return | Direction-matched maximum, metres |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| N225 | 24.52 / 24.54 | 31.68 m | 5 | 13,628 / 13,634 | 6.95 / 5.82 |
+| N736 | 9.53 / 9.52 | 26.70 m | 1 | 5,163 / 5,148 | See below |
+| Franeker to Harlingen | 8.28 / 8.29 | 45.02 m | 4 | 4,641 / 4,633 | 7.73 / 7.73 |
+| N337 | 25.40 / 25.38 | 31.58 m | 2 | 13,448 / 13,433 | 7.50 / 7.12 |
+
+Use each candidate's NWB link, following all pages. Select HR, RB, NRB, TRB and GRB sections with a matching highway number or a road name from either OSRM step list. Include roundabout arcs independently of names. Run auditNwb from scripts/audit-nwb.mjs against both decoded tracks. This compares [permitted direction](https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/) and distance every two metres or less, counting both ends of each segment. It cannot confirm current access.
+
+N736 has two unmatched samples per direction on the same 0.68 m precision-5 step at 52.40519 N between 6.89551 and 6.89550 E. The step points across bidirectional Oldenzaalsestraat 600421986. Checking the surrounding heading by omitting only the latter point for a second audit gave zero misses and maxima of 6.11 and 6.13 m. Preserve the original routed geometry in both GPX tracks.
+
+Regenerated 278 forward terrain samples at zoom 12 using the international terrain method above. No new corridor matches at 350 m. The [municipality confirmed the N337 reopening](https://www.olst-wijhe.nl/bestuur/nieuws/nieuwsberichten/n337-tussen-olst-en-den-nul-eerder-open) on December 11. Recheck [dike work](https://www.ijsselwerken.nl/over-het-project/veelgestelde-vragen) before publication. Veluwe still needs a separate Elspeet review.

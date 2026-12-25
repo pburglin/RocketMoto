@@ -4,8 +4,8 @@
     "title": "Rhenen to the Zeist approach",
     "highway": "N225",
     "start": {
-      "lat": 51.959798,
-      "lng": 5.560006
+      "lat": 51.96181,
+      "lng": 5.55651
     },
     "via": [
       {
@@ -28,7 +28,9 @@
     "sources": [
       "https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/",
       "https://www.openstreetmap.org/#map=11/52.013/5.407",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.258260,51.958590,5.561320,52.067830",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
     ],
     "photos": [
       {
@@ -42,7 +44,7 @@
         "caption": "Huis Doorn grounds — Ziko van Dijk, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
       }
     ],
-    "distanceKm": 24.85,
+    "distanceKm": 24.52,
     "durationMinutes": 37,
     "tags": [
       "street",
@@ -50,9 +52,9 @@
       "countryside"
     ],
     "roadCache": {
-      "distanceKm": 24.85,
+      "distanceKm": 24.52,
       "durationMinutes": 37,
-      "polyline": "wkc|Ha}|`@ETKb@IL]^s@z@o@`Ai@~@i@dAQ`@]t@_@bAk@bB]bAEJO^eA~C_@fAe@vAy@bCW|@[dAWr@c@tASp@GPKd@Kn@QdBQzAE^Kb@GXM\\M\\Uj@Wn@e@`A]p@[l@]l@y@fB[p@IPeAvBw@`Be@hAYx@[z@yBbHi@dBkD`LY`AUv@Mj@Y~AG^Mb@Yr@IEIAKDGHCLAL?LDNFJHDEfACb@EVSxAYpBSxAQxAIp@q@xEm@dEQdAWxAOp@Sv@Yx@]t@s@|AYp@Q`@KZSn@U|@]~@IRYl@Sf@Wd@Wb@_AnA_A`AMJoBfCkAfA{AvAiB~A{BnBaA|@u@f@MHKHMJGEECGAIBGHCFAJAJ?HSVo@x@OX_@f@_@j@_AfBk@nAc@dA[r@c@rAOn@mAvF}@fE]|AMZIXABKXCLCNGn@Kp@k@pCc@pBs@rDmA`HkAvG}AdJgAfGUnA]dDQvAQ~BEb@OfBObBCd@Ch@APAVAJI?GBEJCJAJ@JBHBFDBAJGj@E\\Gt@OxAMlAKv@i@rEYpBUvAUjA[nA_@vAWfAKd@Kn@EVEx@Gv@Ef@IdACf@KhCGjAGf@[vBy@xFEZAFy@vFOfAeAbHEZU~A[pBOhAIf@q@nEc@~BW~Aq@tDQp@Y|@_A|CSv@Qz@_@fCKp@Qx@M^S\\OVORGLIT_@h@oE`FgAjAeBpBQRk@l@qAxASFCDYXIJKTOLcApA_AbAuLzMmBtBMPsGjHaApA{AnC}@fBKTOXKHEFQZECE?E?EBCBEHCH?J?J@JMZEHIZEHcBrDQXMZQd@GTK`@Ib@EXAXUlBUxBCXIx@CNENGVCHAF?BAJAX?JEd@E`@CVCTCRAn@CRK|@Ip@CRGNCP?JGn@?TIt@MhASnBI\\AHE`@Ef@@d@c@zHMnCCf@AVEZI\\CTCV?JE@EBEDAFAF?H?H@HBFDF?J?X?LBh@G`AI`BAN]lGOxCCPERAH?HEd@ARC^AN?d@QvBGTAHC^Gr@@XC\\UjCYpDMxAKzAGPGd@@PCVE^GbAC\\AV?VEb@?X?\\GFCHCJ?L@LBJGXETCZEREPGVSfASv@Wt@a@`AcAnBg@~@{BfEgBlD}AxCGLsAfCmBlDa@t@aB|CSLYRIJELITMd@ATQ\\]p@i@bAQLINCTaAhBMFGNANWd@[l@aAlBcAjBc@x@MJGJGHMb@Q`@MVSj@KXK\\Ib@UfAIb@YpA_@dB_AvCAFo@pBs@xBCDGTAACCC?CAA@C?C@ABCBABABAD?DAD?D@D?D@D@BBBIRAFKVSj@_@~@u@tBAB[lAGb@EZE\\y@nGo@tEe@vDQx@Mv@Kl@Op@Kd@i@zBi@bCOh@s@vCOl@I\\}AdHENy@tDKf@Qt@iCbLKf@AH]~AWpAYpAI\\Or@Mh@GXMb@ELCFIREEGCE?GBEDEFCJAJ@J@JBJIPyAjDy@jBgBhEmAbDCFIRaDzK{ClLgAdEAFmExQqCxMMl@yBhLq@pD]dBCNiBbJoC~MENqAdG_AfDADyB~HeBfGk@nBK^aCfI}AnFyBfHOf@oA~Di@jBSv@eCpKkAtF[dBKn@EZe@vDo@nEoAnJYnBgA|Hg@pDc@|CQnAi@lCKh@ETe@jBa@tAk@bCm@bCq@tC_@zB_@tDQjCMfCA^GtBStFKrD?Z@rH?FBhE@fB?@JrGAN?RDnB?DD`@FlBDbAFh@D`@@FFn@ZrBRlAFb@FRD`@`@pC@H@LDf@Hr@BZ@N@R?\\AfE?V?PA^AHALAJCTKr@CJ?Fe@fDWbBE\\CPQxAGh@Gf@Kx@OlAE\\k@rEw@rGGh@Eb@_@tCAHIt@WbCCVOtCWvHGvBEn@Ep@Ch@Gx@QxCGh@OrBARCR?PARAZ?zAAtAAhF?p@Ah@?`C?^?lA?pA?~@?d@?`@?l@AbA?hACbAC~@Ch@KdBAJUzDANOhBEp@S~B_@dDKr@i@bEOlAe@vCQfA_@pBId@}@bFg@zC}@`GYrBc@nCOz@Qn@Md@Sj@IV]t@eAtBeBfDKPq@tAGLMVUh@IVa@hA_@fAg@zA}@hCIVGRg@pAM^]bAmAfDm@hBCDqApDM\\O^m@~AQb@Uj@OZS`@Wf@Yd@c@n@SVeCtCqA~Ae@|@e@dAc@dAw@pBCFyBdGwB~FADCFIVIRQ\\CJCHMd@CJ[`Aa@dAEJKZECGAEBCDCFAF?F@FBF?@KVCJu@hBUj@]h@CFENGLW~@uBhFQ`@IR]`AITIVGRGVKb@Gd@Ix@O~BElAATARAn@ItAANAHARAPE\\AJCLE\\CLCNEPId@Qt@YjAKb@Kb@CLENmAbF[nA[nAADGTEPELK^I^K\\CFAHCHEJQh@]~@KVAFA?CFINGHEHGLEJKXU^MVGNYr@e@rAGPQf@M\\Q^cAzAU^i@z@g@v@SZGLSZSXGJi@|@m@bAMRGHu@nAINU^U`@MTMRy@~Au@tAa@x@QZcAnBiA~BQ`@INIRCF[l@]x@MZCFS`@aAzB}AhDCDADSd@S^ADEFoAfCCDMXINQREDk@tA]v@MRq@nAKRIPOXa@v@A@IP_@r@ADkAdCIRw@lBs@vAu@vAU^Y^OTWZe@l@W\\SXUZUZi@v@IJINKPILg@r@i@t@cArAsAlBIJY^y@dAqCtDQRk@p@q@t@Y\\"
+      "polyline": "ixc|Heg|`@O^eA~C_@fAe@vAy@bCW|@[dAWr@c@tASp@GPKd@Kn@QdBQzAE^Kb@GXM\\M\\Uj@Wn@e@`A]p@[l@]l@y@fB[p@IPeAvBw@`Be@hAYx@[z@yBbHi@dBkD`LY`AUv@Mj@Y~AG^Mb@Yr@IEIAKDGHCLAL?LDNFJHDEfACb@EVSxAYpBSxAQxAIp@q@xEm@dEQdAWxAOp@Sv@Yx@]t@s@|AYp@Q`@KZSn@U|@]~@IRYl@Sf@Wd@Wb@_AnA_A`AMJoBfCkAfA{AvAiB~A{BnBaA|@u@f@MHKHMJGEECGAIBGHCFAJAJ?HSVo@x@OX_@f@_@j@_AfBk@nAc@dA[r@c@rAOn@mAvF}@fE]|AMZIXABKXCLCNGn@Kp@k@pCc@pBs@rDmA`HkAvG}AdJgAfGUnA]dDQvAQ~BEb@OfBObBCd@Ch@APAVAJI?GBEJCJAJ@JBHBFDBAJGj@E\\Gt@OxAMlAKv@i@rEYpBUvAUjA[nA_@vAWfAKd@Kn@EVEx@Gv@Ef@IdACf@KhCGjAGf@[vBy@xFEZAFy@vFOfAeAbHEZU~A[pBOhAIf@q@nEc@~BW~Aq@tDQp@Y|@_A|CSv@Qz@_@fCKp@Qx@M^S\\OVORGLIT_@h@oE`FgAjAeBpBQRk@l@qAxASFCDYXIJKTOLcApA_AbAuLzMmBtBMPsGjHaApA{AnC}@fBKTOXKHEFQZECE?E?EBCBEHCH?J?J@JMZEHIZEHcBrDQXMZQd@GTK`@Ib@EXAXUlBUxBCXIx@CNENGVCHAF?BAJAX?JEd@E`@CVCTCRAn@CRK|@Ip@CRGNCP?JGn@?TIt@MhASnBI\\AHE`@Ef@@d@c@zHMnCCf@AVEZI\\CTCV?JE@EBEDAFAF?H?H@HBFDF?J?X?LBh@G`AI`BAN]lGOxCCPERAH?HEd@ARC^AN?d@QvBGTAHC^Gr@@XC\\UjCYpDMxAKzAGPGd@@PCVE^GbAC\\AV?VEb@?X?\\GFCHCJ?L@LBJGXETCZEREPGVSfASv@Wt@a@`AcAnBg@~@{BfEgBlD}AxCGLsAfCmBlDa@t@aB|CSLYRIJELITMd@ATQ\\]p@i@bAQLINCTaAhBMFGNANWd@[l@aAlBcAjBc@x@MJGJGHMb@Q`@MVSj@KXK\\Ib@UfAIb@YpA_@dB_AvCAFo@pBs@xBCDGTAACCC?CAA@C?C@ABCBABABAD?DAD?D@D?D@D@BBBIRAFKVSj@_@~@u@tBAB[lAGb@EZE\\y@nGo@tEe@vDQx@Mv@Kl@Op@Kd@i@zBi@bCOh@s@vCOl@I\\}AdHENy@tDKf@Qt@iCbLKf@AH]~AWpAYpAI\\Or@Mh@GXMb@ELCFIREEGCE?GBEDEFCJAJ@J@JBJIPyAjDy@jBgBhEmAbDCFIRaDzK{ClLgAdEAFmExQqCxMMl@yBhLq@pD]dBCNiBbJoC~MENqAdG_AfDADyB~HeBfGk@nBK^aCfI}AnFyBfHOf@oA~Di@jBSv@eCpKkAtF[dBKn@EZe@vDo@nEoAnJYnBgA|Hg@pDc@|CQnAi@lCKh@ETe@jBa@tAk@bCm@bCq@tC_@zB_@tDQjCMfCA^GtBStFKrD?Z@rH?FBhE@fB?@JrGAN?RDnB?DD`@FlBDbAFh@D`@@FFn@ZrBRlAFb@FRD`@`@pC@H@LDf@Hr@BZ@N@R?\\AfE?V?PA^AHALAJCTKr@CJ?Fe@fDWbBE\\CPQxAGh@Gf@Kx@OlAE\\k@rEw@rGGh@Eb@_@tCAHIt@WbCCVOtCWvHGvBEn@Ep@Ch@Gx@QxCGh@OrBARCR?PARAZ?zAAtAAhF?p@Ah@?`C?^?lA?pA?~@?d@?`@?l@AbA?hACbAC~@Ch@KdBAJUzDANOhBEp@S~B_@dDKr@i@bEOlAe@vCQfA_@pBId@}@bFg@zC}@`GYrBc@nCOz@Qn@Md@Sj@IV]t@eAtBeBfDKPq@tAGLMVUh@IVa@hA_@fAg@zA}@hCIVGRg@pAM^]bAmAfDm@hBCDqApDM\\O^m@~AQb@Uj@OZS`@Wf@Yd@c@n@SVeCtCqA~Ae@|@e@dAc@dAw@pBCFyBdGwB~FADCFIVIRQ\\CJCHMd@CJ[`Aa@dAEJKZECGAEBCDCFAF?F@FBF?@KVCJu@hBUj@]h@CFENGLW~@uBhFQ`@IR]`AITIVGRGVKb@Gd@Ix@O~BElAATARAn@ItAANAHARAPE\\AJCLE\\CLCNEPId@Qt@YjAKb@Kb@CLENmAbF[nA[nAADGTEPELK^I^K\\CFAHCHEJQh@]~@KVAFA?CFINGHEHGLEJKXU^MVGNYr@e@rAGPQf@M\\Q^cAzAU^i@z@g@v@SZGLSZSXGJi@|@m@bAMRGHu@nAINU^U`@MTMRy@~Au@tAa@x@QZcAnBiA~BQ`@INIRCF[l@]x@MZCFS`@aAzB}AhDCDADSd@S^ADEFoAfCCDMXINQREDk@tA]v@MRq@nAKRIPOXa@v@A@IP_@r@ADkAdCIRw@lBs@vAu@vAU^Y^OTWZe@l@W\\SXUZUZi@v@IJINKPILg@r@i@t@cArAsAlBIJY^y@dAqCtDQRk@p@q@t@Y\\"
     },
     "details": {
       "shortTitle": "Rhenen to the Zeist approach",
@@ -65,8 +67,8 @@
       "roadNotes": "Stay on the N225 through the villages. The route ends before central Zeist.",
       "waypoints": [
         {
-          "lat": 51.959798,
-          "lng": 5.560006
+          "lat": 51.96181,
+          "lng": 5.55651
         },
         {
           "lat": 52.035386,
@@ -84,116 +86,118 @@
       "sources": [
         "https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/",
         "https://www.openstreetmap.org/#map=11/52.013/5.407",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.258260,51.958590,5.561320,52.067830",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Rhenen",
       "endName": "Driebergen-Rijsenburg",
       "elevationProfile": [
-        {"distanceKm":0,"elevationFt":57},
-        {"distanceKm":0.2485,"elevationFt":59},
-        {"distanceKm":0.497,"elevationFt":71},
-        {"distanceKm":0.7455,"elevationFt":57},
-        {"distanceKm":0.994,"elevationFt":56},
-        {"distanceKm":1.2425,"elevationFt":44},
-        {"distanceKm":1.491,"elevationFt":36},
-        {"distanceKm":1.7395,"elevationFt":33},
-        {"distanceKm":1.988,"elevationFt":28},
-        {"distanceKm":2.2365,"elevationFt":30},
-        {"distanceKm":2.485,"elevationFt":33},
-        {"distanceKm":2.7335,"elevationFt":35},
-        {"distanceKm":2.982,"elevationFt":41},
-        {"distanceKm":3.2305,"elevationFt":38},
-        {"distanceKm":3.479,"elevationFt":36},
-        {"distanceKm":3.7275,"elevationFt":39},
-        {"distanceKm":3.976,"elevationFt":49},
-        {"distanceKm":4.2245,"elevationFt":46},
-        {"distanceKm":4.473,"elevationFt":52},
-        {"distanceKm":4.7215,"elevationFt":49},
-        {"distanceKm":4.97,"elevationFt":47},
-        {"distanceKm":5.2185,"elevationFt":39},
-        {"distanceKm":5.467,"elevationFt":38},
-        {"distanceKm":5.7155,"elevationFt":34},
-        {"distanceKm":5.964,"elevationFt":31},
-        {"distanceKm":6.2125,"elevationFt":34},
-        {"distanceKm":6.461,"elevationFt":33},
-        {"distanceKm":6.7095,"elevationFt":34},
-        {"distanceKm":6.958,"elevationFt":48},
-        {"distanceKm":7.2065,"elevationFt":42},
-        {"distanceKm":7.455,"elevationFt":41},
-        {"distanceKm":7.7035,"elevationFt":56},
-        {"distanceKm":7.952,"elevationFt":64},
-        {"distanceKm":8.2005,"elevationFt":65},
-        {"distanceKm":8.449,"elevationFt":63},
-        {"distanceKm":8.6975,"elevationFt":58},
-        {"distanceKm":8.946,"elevationFt":48},
-        {"distanceKm":9.1945,"elevationFt":48},
-        {"distanceKm":9.443,"elevationFt":46},
-        {"distanceKm":9.6915,"elevationFt":67},
-        {"distanceKm":9.94,"elevationFt":35},
-        {"distanceKm":10.1885,"elevationFt":32},
-        {"distanceKm":10.437,"elevationFt":32},
-        {"distanceKm":10.6855,"elevationFt":32},
-        {"distanceKm":10.934,"elevationFt":26},
-        {"distanceKm":11.1825,"elevationFt":34},
-        {"distanceKm":11.431,"elevationFt":36},
-        {"distanceKm":11.6795,"elevationFt":44},
-        {"distanceKm":11.928,"elevationFt":43},
-        {"distanceKm":12.1765,"elevationFt":39},
-        {"distanceKm":12.425,"elevationFt":55},
-        {"distanceKm":12.6735,"elevationFt":56},
-        {"distanceKm":12.922,"elevationFt":51},
-        {"distanceKm":13.1705,"elevationFt":61},
-        {"distanceKm":13.419,"elevationFt":75},
-        {"distanceKm":13.6675,"elevationFt":81},
-        {"distanceKm":13.916,"elevationFt":72},
-        {"distanceKm":14.1645,"elevationFt":59},
-        {"distanceKm":14.413,"elevationFt":62},
-        {"distanceKm":14.6615,"elevationFt":63},
-        {"distanceKm":14.91,"elevationFt":60},
-        {"distanceKm":15.1585,"elevationFt":59},
-        {"distanceKm":15.407,"elevationFt":76},
-        {"distanceKm":15.6555,"elevationFt":72},
-        {"distanceKm":15.904,"elevationFt":60},
-        {"distanceKm":16.1525,"elevationFt":72},
-        {"distanceKm":16.401,"elevationFt":82},
-        {"distanceKm":16.6495,"elevationFt":74},
-        {"distanceKm":16.898,"elevationFt":73},
-        {"distanceKm":17.1465,"elevationFt":42},
-        {"distanceKm":17.395,"elevationFt":34},
-        {"distanceKm":17.6435,"elevationFt":34},
-        {"distanceKm":17.892,"elevationFt":43},
-        {"distanceKm":18.1405,"elevationFt":48},
-        {"distanceKm":18.389,"elevationFt":42},
-        {"distanceKm":18.6375,"elevationFt":41},
-        {"distanceKm":18.886,"elevationFt":40},
-        {"distanceKm":19.1345,"elevationFt":31},
-        {"distanceKm":19.383,"elevationFt":27},
-        {"distanceKm":19.6315,"elevationFt":20},
-        {"distanceKm":19.88,"elevationFt":38},
-        {"distanceKm":20.1285,"elevationFt":34},
-        {"distanceKm":20.377,"elevationFt":33},
-        {"distanceKm":20.6255,"elevationFt":32},
-        {"distanceKm":20.874,"elevationFt":22},
-        {"distanceKm":21.1225,"elevationFt":29},
-        {"distanceKm":21.371,"elevationFt":27},
-        {"distanceKm":21.6195,"elevationFt":21},
-        {"distanceKm":21.868,"elevationFt":30},
-        {"distanceKm":22.1165,"elevationFt":29},
-        {"distanceKm":22.365,"elevationFt":22},
-        {"distanceKm":22.6135,"elevationFt":22},
-        {"distanceKm":22.862,"elevationFt":37},
-        {"distanceKm":23.1105,"elevationFt":26},
-        {"distanceKm":23.359,"elevationFt":31},
-        {"distanceKm":23.6075,"elevationFt":31},
-        {"distanceKm":23.856,"elevationFt":24},
-        {"distanceKm":24.1045,"elevationFt":25},
-        {"distanceKm":24.353,"elevationFt":39},
-        {"distanceKm":24.6015,"elevationFt":31},
-        {"distanceKm":24.85,"elevationFt":22}
+        {"distanceKm":0,"elevationFt":65},
+        {"distanceKm":0.2477,"elevationFt":61},
+        {"distanceKm":0.4954,"elevationFt":51},
+        {"distanceKm":0.743,"elevationFt":51},
+        {"distanceKm":0.9907,"elevationFt":38},
+        {"distanceKm":1.2384,"elevationFt":34},
+        {"distanceKm":1.4861,"elevationFt":32},
+        {"distanceKm":1.7337,"elevationFt":26},
+        {"distanceKm":1.9814,"elevationFt":32},
+        {"distanceKm":2.2291,"elevationFt":33},
+        {"distanceKm":2.4768,"elevationFt":34},
+        {"distanceKm":2.7244,"elevationFt":39},
+        {"distanceKm":2.9721,"elevationFt":35},
+        {"distanceKm":3.2198,"elevationFt":36},
+        {"distanceKm":3.4675,"elevationFt":44},
+        {"distanceKm":3.7152,"elevationFt":47},
+        {"distanceKm":3.9628,"elevationFt":48},
+        {"distanceKm":4.2105,"elevationFt":48},
+        {"distanceKm":4.4582,"elevationFt":48},
+        {"distanceKm":4.7059,"elevationFt":43},
+        {"distanceKm":4.9535,"elevationFt":41},
+        {"distanceKm":5.2012,"elevationFt":36},
+        {"distanceKm":5.4489,"elevationFt":33},
+        {"distanceKm":5.6966,"elevationFt":31},
+        {"distanceKm":5.9442,"elevationFt":35},
+        {"distanceKm":6.1919,"elevationFt":31},
+        {"distanceKm":6.4396,"elevationFt":37},
+        {"distanceKm":6.6873,"elevationFt":45},
+        {"distanceKm":6.9349,"elevationFt":40},
+        {"distanceKm":7.1826,"elevationFt":46},
+        {"distanceKm":7.4303,"elevationFt":56},
+        {"distanceKm":7.678,"elevationFt":65},
+        {"distanceKm":7.9257,"elevationFt":66},
+        {"distanceKm":8.1733,"elevationFt":62},
+        {"distanceKm":8.421,"elevationFt":56},
+        {"distanceKm":8.6687,"elevationFt":48},
+        {"distanceKm":8.9164,"elevationFt":47},
+        {"distanceKm":9.164,"elevationFt":50},
+        {"distanceKm":9.4117,"elevationFt":66},
+        {"distanceKm":9.6594,"elevationFt":33},
+        {"distanceKm":9.9071,"elevationFt":32},
+        {"distanceKm":10.1547,"elevationFt":31},
+        {"distanceKm":10.4024,"elevationFt":31},
+        {"distanceKm":10.6501,"elevationFt":28},
+        {"distanceKm":10.8978,"elevationFt":35},
+        {"distanceKm":11.1455,"elevationFt":40},
+        {"distanceKm":11.3931,"elevationFt":44},
+        {"distanceKm":11.6408,"elevationFt":43},
+        {"distanceKm":11.8885,"elevationFt":39},
+        {"distanceKm":12.1362,"elevationFt":57},
+        {"distanceKm":12.3838,"elevationFt":57},
+        {"distanceKm":12.6315,"elevationFt":51},
+        {"distanceKm":12.8792,"elevationFt":66},
+        {"distanceKm":13.1269,"elevationFt":79},
+        {"distanceKm":13.3745,"elevationFt":77},
+        {"distanceKm":13.6222,"elevationFt":74},
+        {"distanceKm":13.8699,"elevationFt":58},
+        {"distanceKm":14.1176,"elevationFt":61},
+        {"distanceKm":14.3653,"elevationFt":63},
+        {"distanceKm":14.6129,"elevationFt":59},
+        {"distanceKm":14.8606,"elevationFt":60},
+        {"distanceKm":15.1083,"elevationFt":79},
+        {"distanceKm":15.356,"elevationFt":72},
+        {"distanceKm":15.6036,"elevationFt":58},
+        {"distanceKm":15.8513,"elevationFt":76},
+        {"distanceKm":16.099,"elevationFt":87},
+        {"distanceKm":16.3467,"elevationFt":74},
+        {"distanceKm":16.5943,"elevationFt":71},
+        {"distanceKm":16.842,"elevationFt":41},
+        {"distanceKm":17.0897,"elevationFt":34},
+        {"distanceKm":17.3374,"elevationFt":34},
+        {"distanceKm":17.5851,"elevationFt":43},
+        {"distanceKm":17.8327,"elevationFt":47},
+        {"distanceKm":18.0804,"elevationFt":45},
+        {"distanceKm":18.3281,"elevationFt":39},
+        {"distanceKm":18.5758,"elevationFt":40},
+        {"distanceKm":18.8234,"elevationFt":30},
+        {"distanceKm":19.0711,"elevationFt":28},
+        {"distanceKm":19.3188,"elevationFt":22},
+        {"distanceKm":19.5665,"elevationFt":38},
+        {"distanceKm":19.8141,"elevationFt":33},
+        {"distanceKm":20.0618,"elevationFt":33},
+        {"distanceKm":20.3095,"elevationFt":32},
+        {"distanceKm":20.5572,"elevationFt":22},
+        {"distanceKm":20.8048,"elevationFt":29},
+        {"distanceKm":21.0525,"elevationFt":27},
+        {"distanceKm":21.3002,"elevationFt":21},
+        {"distanceKm":21.5479,"elevationFt":33},
+        {"distanceKm":21.7956,"elevationFt":29},
+        {"distanceKm":22.0432,"elevationFt":22},
+        {"distanceKm":22.2909,"elevationFt":22},
+        {"distanceKm":22.5386,"elevationFt":37},
+        {"distanceKm":22.7863,"elevationFt":26},
+        {"distanceKm":23.0339,"elevationFt":30},
+        {"distanceKm":23.2816,"elevationFt":31},
+        {"distanceKm":23.5293,"elevationFt":24},
+        {"distanceKm":23.777,"elevationFt":25},
+        {"distanceKm":24.0246,"elevationFt":39},
+        {"distanceKm":24.2723,"elevationFt":31},
+        {"distanceKm":24.52,"elevationFt":22}
       ],
       "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers, USGS SRTM",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "direction": "either"
     }
   },
   {
@@ -206,8 +210,8 @@
     },
     "via": [
       {
-        "lat": 52.357216,
-        "lng": 6.925266
+        "lat": 52.35537,
+        "lng": 6.92669
       },
       {
         "lat": 52.373975,
@@ -225,7 +229,9 @@
     "sources": [
       "https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/",
       "https://www.openstreetmap.org/#map=12/52.369/6.921",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=6.890300,52.331740,6.935130,52.409550",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
     ],
     "photos": [
       {
@@ -266,8 +272,8 @@
           "lng": 6.93385
         },
         {
-          "lat": 52.357216,
-          "lng": 6.925266
+          "lat": 52.35537,
+          "lng": 6.92669
         },
         {
           "lat": 52.373975,
@@ -281,7 +287,9 @@
       "sources": [
         "https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/",
         "https://www.openstreetmap.org/#map=12/52.369/6.921",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=6.890300,52.331740,6.935130,52.409550",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "North of Oldenzaal",
@@ -329,7 +337,8 @@
         {"distanceKm":9.53,"elevationFt":152}
       ],
       "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "direction": "either"
     }
   },
   {
@@ -337,8 +346,8 @@
     "title": "Franeker to Harlingen harbour",
     "highway": "Harlingerweg and N390",
     "start": {
-      "lat": 53.18438,
-      "lng": 5.529561
+      "lat": 53.1843,
+      "lng": 5.5269
     },
     "via": [
       {
@@ -346,8 +355,8 @@
         "lng": 5.506978
       },
       {
-        "lat": 53.184951,
-        "lng": 5.439281
+        "lat": 53.18458,
+        "lng": 5.44197
       }
     ],
     "end": {
@@ -361,7 +370,9 @@
     "sources": [
       "https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/",
       "https://www.openstreetmap.org/#map=12/53.183/5.479",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.412960,53.173790,5.530900,53.186370",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
     ],
     "photos": [
       {
@@ -375,17 +386,17 @@
         "caption": "Zuiderhaven in Harlingen — larsjuh, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
       }
     ],
-    "distanceKm": 8.46,
-    "durationMinutes": 11,
+    "distanceKm": 8.28,
+    "durationMinutes": 10,
     "tags": [
       "street",
       "scenic",
       "coastal"
     ],
     "roadCache": {
-      "distanceKm": 8.46,
-      "durationMinutes": 11,
-      "polyline": "kqrcIw~v`@@J@R?d@Br@BV?f@BxI@j@@lCBdC?NB`E@dBJdNB`H?P?PBrF?pA?d@Bh@?|@@H@vDF|I@~CDxFFfOH~N@tAL`RFhM@bADjG?HDpH?j@?j@?x@?^C`@A^El@CVE^E^EZCTCJCTIb@Ob@AJELCd@I`@I^EZEb@CVAHAFC`@En@AHALANKzAAH?HIfAC`A?VAZ@^?X@`@BfAFfC?BJpDXbM?NLtE?RZ|MP~GHpDXtLjA|g@XpLBzALnEBrAZhMBvABr@FdCFxCFlBBjA@n@BtBE^Ah@Cf@AFG@EBEDEFCHCHALAL@H?H@HBFBFBFDB?FEh@QdBMrAStBGt@c@`Ea@vDc@`EKh@M~@OvAWzBEVCDI@KFILCLCLARBRDPFL@DKhACf@sCjUKt@Gr@Eh@C^Ch@An@Al@?`@@h@@h@FnATzBb@rDLbALjAN`BLpADj@HjAFfABr@BbA?`A?|@Ad@At@GnAIbAW`DI`@G^CTE@EBCDCFCJ?J?H@HBHBDDDEr@A~@OzBIvAEnAAlA?lAB`A?h@Fz@LdBBZJfANhBNxAH\\RnCZnDHv@Jt@Nt@j@pCXrAl@nCx@bDd@jBzAjF`A`DpCpI^tATtA^jDl@xGb@tBXv@\\n@LPNPTVTNJHLFJDB@BDDDBBDD@F@DBBBDD@D?BCDCBGFCHCDCD?BARARCJAJEDCRIz@]LEHCB?FAD?F@D@FB??DBFDDDBBDFFJBFBJDNBPDf@Dh@Ft@Db@D\\F`@DVHXFTJXN`@LXP\\NTd@t@JPFLHPDDP^HLFJHPDFFLHPBHFPLb@DN?@HXH^BH@FBHBH@HH^DPL\\DLDPHLFJLLD@DBHBF@J@TANA@?P?X?R?f@?D@D@DBBFPOJGBAPC"
+      "distanceKm": 8.28,
+      "durationMinutes": 10,
+      "polyline": "{prcIcnv`@@j@@lCBdC?NB`E@dBJdNB`H?P?PBrF?pA?d@Bh@?|@@H@vDF|I@~CDxFFfOH~N@tAL`RFhM@bADjG?HDpH?j@?j@?x@?^C`@A^El@CVE^E^EZCTCJCTIb@Ob@AJELCd@I`@I^EZEb@CVAHAFC`@En@AHALANKzAAH?HIfAC`A?VAZ@^?X@`@BfAFfC?BJpDXbM?NLtE?RZ|MP~GHpDXtLjA|g@XpLBzALnEBrAZhMBvABr@FdCFxCFlBBjA@n@BtBE^Ah@Cf@AFG@EBEDEFCHCHALAL@H?H@HBFBFBFDB?FEh@QdBMrAStBGt@c@`Ea@vDc@`EKh@M~@OvAWzBEVCDI@KFILCLCLARBRDPFL@DKhACf@sCjUKt@Gr@Eh@C^Ch@An@Al@?`@@h@@h@FnATzBb@rDLbALjAN`BLpADj@HjAFfABr@BbA?`A?|@Ad@At@GnAIbAW`DI`@G^CTE@EBCDCFCJ?J?H@HBHBDDDEr@A~@OzBIvAEnAAlA?lAB`A?h@Fz@LdBBZJfANhBNxAH\\RnCZnDHv@Jt@Nt@j@pCXrAl@nCx@bDd@jBzAjF`A`DpCpI^tATtA^jDl@xGb@tBXv@\\n@LPNPTVTNJHLFJDB@BDDDBBDD@F@DBBBDD@D?BCDCBGFCHCDCD?BARARCJAJEDCRIz@]LEHCB?FAD?F@D@FB??DBFDDDBBDFFJBFBJDNBPDf@Dh@Ft@Db@D\\F`@DVHXFTJXN`@LXP\\NTd@t@JPFLHPDDP^HLFJHPDFFLHPBHFPLb@DN?@HXH^BH@FBHBH@HH^DPL\\DLDPHLFJLLD@DBHBF@J@TANA@?P?X?R?f@?D@D@DBBFPOJGBAPC"
     },
     "details": {
       "shortTitle": "Franeker to Harlingen harbour",
@@ -398,16 +409,16 @@
       "roadNotes": "Check harbour signs and keep quayside access clear. This ride does not include a ferry crossing.",
       "waypoints": [
         {
-          "lat": 53.18438,
-          "lng": 5.529561
+          "lat": 53.1843,
+          "lng": 5.5269
         },
         {
           "lat": 53.183911,
           "lng": 5.506978
         },
         {
-          "lat": 53.184951,
-          "lng": 5.439281
+          "lat": 53.18458,
+          "lng": 5.44197
         },
         {
           "lat": 53.174793,
@@ -417,50 +428,53 @@
       "sources": [
         "https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/",
         "https://www.openstreetmap.org/#map=12/53.183/5.479",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.412960,53.173790,5.530900,53.186370",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "West Franeker",
       "endName": "Zuiderhaven",
       "elevationProfile": [
-        {"distanceKm":0,"elevationFt":3},
-        {"distanceKm":0.2488,"elevationFt":2},
-        {"distanceKm":0.4976,"elevationFt":5},
-        {"distanceKm":0.7465,"elevationFt":0},
-        {"distanceKm":0.9953,"elevationFt":7},
-        {"distanceKm":1.2441,"elevationFt":-3},
-        {"distanceKm":1.4929,"elevationFt":-2},
-        {"distanceKm":1.7418,"elevationFt":-3},
-        {"distanceKm":1.9906,"elevationFt":-3},
-        {"distanceKm":2.2394,"elevationFt":6},
-        {"distanceKm":2.4882,"elevationFt":1},
-        {"distanceKm":2.7371,"elevationFt":-1},
-        {"distanceKm":2.9859,"elevationFt":-3},
-        {"distanceKm":3.2347,"elevationFt":-3},
-        {"distanceKm":3.4835,"elevationFt":-5},
-        {"distanceKm":3.7324,"elevationFt":-4},
-        {"distanceKm":3.9812,"elevationFt":-4},
-        {"distanceKm":4.23,"elevationFt":-3},
-        {"distanceKm":4.4788,"elevationFt":1},
-        {"distanceKm":4.7276,"elevationFt":5},
-        {"distanceKm":4.9765,"elevationFt":0},
-        {"distanceKm":5.2253,"elevationFt":-4},
-        {"distanceKm":5.4741,"elevationFt":-4},
-        {"distanceKm":5.7229,"elevationFt":-1},
-        {"distanceKm":5.9718,"elevationFt":-3},
-        {"distanceKm":6.2206,"elevationFt":0},
-        {"distanceKm":6.4694,"elevationFt":18},
-        {"distanceKm":6.7182,"elevationFt":17},
-        {"distanceKm":6.9671,"elevationFt":11},
-        {"distanceKm":7.2159,"elevationFt":12},
-        {"distanceKm":7.4647,"elevationFt":12},
-        {"distanceKm":7.7135,"elevationFt":6},
-        {"distanceKm":7.9624,"elevationFt":-4},
-        {"distanceKm":8.2112,"elevationFt":11},
-        {"distanceKm":8.46,"elevationFt":7}
+        {"distanceKm":0,"elevationFt":0},
+        {"distanceKm":0.2435,"elevationFt":5},
+        {"distanceKm":0.4871,"elevationFt":4},
+        {"distanceKm":0.7306,"elevationFt":5},
+        {"distanceKm":0.9741,"elevationFt":-1},
+        {"distanceKm":1.2176,"elevationFt":-5},
+        {"distanceKm":1.4612,"elevationFt":-3},
+        {"distanceKm":1.7047,"elevationFt":-5},
+        {"distanceKm":1.9482,"elevationFt":5},
+        {"distanceKm":2.1918,"elevationFt":5},
+        {"distanceKm":2.4353,"elevationFt":-2},
+        {"distanceKm":2.6788,"elevationFt":-3},
+        {"distanceKm":2.9224,"elevationFt":-4},
+        {"distanceKm":3.1659,"elevationFt":-4},
+        {"distanceKm":3.4094,"elevationFt":-6},
+        {"distanceKm":3.6529,"elevationFt":-3},
+        {"distanceKm":3.8965,"elevationFt":-7},
+        {"distanceKm":4.14,"elevationFt":1},
+        {"distanceKm":4.3835,"elevationFt":1},
+        {"distanceKm":4.6271,"elevationFt":-3},
+        {"distanceKm":4.8706,"elevationFt":-3},
+        {"distanceKm":5.1141,"elevationFt":-3},
+        {"distanceKm":5.3576,"elevationFt":-4},
+        {"distanceKm":5.6012,"elevationFt":-2},
+        {"distanceKm":5.8447,"elevationFt":-5},
+        {"distanceKm":6.0882,"elevationFt":2},
+        {"distanceKm":6.3318,"elevationFt":18},
+        {"distanceKm":6.5753,"elevationFt":19},
+        {"distanceKm":6.8188,"elevationFt":11},
+        {"distanceKm":7.0624,"elevationFt":12},
+        {"distanceKm":7.3059,"elevationFt":11},
+        {"distanceKm":7.5494,"elevationFt":5},
+        {"distanceKm":7.7929,"elevationFt":-4},
+        {"distanceKm":8.0365,"elevationFt":10},
+        {"distanceKm":8.28,"elevationFt":7}
       ],
       "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers, USGS SRTM, GMTED2010, NOAA ETOPO1",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "direction": "either"
     }
   }
 ]

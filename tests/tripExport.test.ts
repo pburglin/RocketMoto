@@ -24,6 +24,8 @@ import arizonaUs93South from '../docs/catalog/arizona-us93-south.json' with { ty
 import arizonaUs93 from '../docs/catalog/arizona-us93.json' with { type: 'json' };
 import netherlandsOesterdam from '../docs/catalog/netherlands-oesterdam.json' with { type: 'json' };
 import netherlandsLauwersmeer from '../docs/catalog/netherlands-lauwersmeer.json' with { type: 'json' };
+import netherlandsHighways from '../docs/catalog/netherlands-highways.json' with { type: 'json' };
+import netherlandsVeluweIjssel from '../docs/catalog/netherlands-veluwe-ijssel.json' with { type: 'json' };
 import nevadaSr225 from '../docs/catalog/nevadasr225.json' with { type: 'json' };
 import utahLittleCottonwood from '../docs/catalog/utah-little-cottonwood.json' with { type: 'json' };
 import reverseRoads from '../src/data/reverseRoads.json' with { type: 'json' };
@@ -441,6 +443,8 @@ const catalogDrafts = [
   ...arizonaUs93,
   ...netherlandsOesterdam,
   ...netherlandsLauwersmeer,
+  ...netherlandsHighways,
+  ...netherlandsVeluweIjssel,
   ...nevadaSr225,
   ...utahLittleCottonwood,
 ];
@@ -460,6 +464,10 @@ const REQUIRED_REVERSE_TITLES = [
   'Joshua Forest to Wickenburg on US 93',
   netherlandsOesterdam[0].title,
   netherlandsLauwersmeer[0].title,
+  netherlandsHighways[0].title,
+  netherlandsHighways[1].title,
+  netherlandsHighways[2].title,
+  netherlandsVeluweIjssel[1].title,
   nevadaSr225[0].title,
   utahLittleCottonwood[0].title,
 ];
