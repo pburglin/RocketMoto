@@ -5,6 +5,8 @@
 Work top to bottom within each priority. Keep IDs stable when reordering. Update this file at handoff, review, release or blockage. Unchecked means queued unless marked in progress, in review or blocked. Record the next action and evidence beside each active ID. Check off only after verification. Keep a dated completion history.
 
 ## Delivery review · 2026-12-25
+- RM-201–203, 302–303. GitHub main 86d4e72 and Netlify 6b2e381ba3b537c49d9c059d ready. Live offline release check passed. Guest Chrome at 390 and 1366 px verified Peoria budget changes, no matches, saved plan retention and exact reversal and restoration of all 1,440 Rim Road GPX points. Connector outages simulated. Local Chrome confirmed recipient views exclude private notes, revocation, fuel placement and profile pagination at both widths. Local Supabase confirmed edits during insert, update and sharing survive. Passport ownership, undo, moderation and leaderboard retirement covered by automated tests. No production account writes.
+
 - RM-201–203. Chrome at 390 and 1366 px. Two synthetic local Supabase accounts verified garage isolation and persistence, Home fit and planner range switching between 300 and 10 mi. Peoria returned three distinct four-hour loops with estimated connectors and blocked GPX. Changed budgets clear old results, saved plans survive and a remote origin returns no match. Corridor and lookup fixture tests passed at both widths. Typecheck, build and 754 tests passed.
 - RM-108/204. Real local Supabase RLS, two disposable authors, subscribers and a temporary reviewer. Pending obstacles hidden from guests, approved photo visible, reviewer notes inaccessible, correction deduplicated, read and mute persisted, unmute and direct navigation passed. Resolving the correction at 390 px and expiring it at 1366 px left no stale alert for the original. Confirmed local reviewer revoked. Same-day photos get distinct read markers. Synthetic Chrome tests verified live expiry on an open map, official restriction priority, photo Escape and focus, and all five digest destinations. 751 tests, typecheck and build passed. Netlify 6b2e36dd3018312c9900aad4 published e1ed7f0. Production guest checks passed offline assets, real Rim Road GPX, all five destinations and browser-intercepted condition fixtures at both widths. Signed-in and reviewer checks used local Supabase only.
 
@@ -493,16 +495,16 @@ Antigravity Helium resumed implementation. Claude Sonnet also passed a connectiv
 
 ## P2 · Personalized planning
 
-- [ ] **RM-201 · Motorcycle garage.** Save multiple bikes, active bike, range, skill and terrain preferences per rider. Explain compatibility and update RM-104 when switching bikes. Keep discovery usable without a garage.
-- [ ] **RM-202 · Plan my ride.** Suggest up to three distinct loops from a start, time budget, bike, terrain and road preferences. Include outbound and return travel, reuse verified paths, allow regeneration and saving. Test a four-hour Peoria ride and an honest no-match state.
-- [ ] **RM-203 · Fuel, stops and weather.** Add optional layers for fuel, rest, services and viewpoints. Flag gaps against active bike range, suggest alternatives and show forecasts along the ride at estimated arrival times. Display timestamps and handle unavailable data.
+- [x] **RM-201 · Motorcycle garage.** Save multiple bikes, active bike, range, skill and terrain preferences per rider. Explain compatibility and update RM-104 when switching bikes. Keep discovery usable without a garage.
+- [x] **RM-202 · Plan my ride.** Suggest up to three distinct loops from a start, time budget, bike, terrain and road preferences. Include outbound and return travel, reuse verified paths, allow regeneration and saving. Test a four-hour Peoria ride and an honest no-match state.
+- [x] **RM-203 · Fuel, stops and weather.** Add optional layers for fuel, rest, services and viewpoints. Flag gaps against active bike range, suggest alternatives and show forecasts along the ride at estimated arrival times. Display timestamps and handle unavailable data.
 - [x] **RM-204 · Saved ride updates.** Provide an opt-in signed-in digest of material changes to Favorites and My List, including closures, updated tracks and new condition reports. Link directly to the affected section, deduplicate and allow mute and mark read. Keep private notes out of notifications.
 
 ## P3 · Riding, trips and community
 
 - [ ] **RM-301 · Offline downloads and Ride Mode.** Package licensed maps, tracks, stops, GPX and dated conditions. Provide storage controls, high contrast, large controls and off-course cues. Verify airplane-mode reopening, GPS loss and safe recovery on supported devices. Document platform limits.
-- [ ] **RM-302 · My List trip planner.** Create named multi-day itineraries with ordered rides, legal reversals, connectors, lodging, meetups, fuel gaps and daily totals. Export GPX and revocable trip links or QR codes. Test recipient access and exclude private notes by default.
-- [ ] **RM-303 · Riding Passport.** Show personal history, mileage, regions, map and achievements. Prompt for optional accuracy, difficulty, conditions and photos after completion. Verify undo, moderation and privacy. Retire synthetic rankings as genuine participation grows.
+- [x] **RM-302 · My List trip planner.** Create named multi-day itineraries with ordered rides, legal reversals, connectors, lodging, meetups, fuel gaps and daily totals. Export GPX and revocable trip links or QR codes. Test recipient access and exclude private notes by default.
+- [x] **RM-303 · Riding Passport.** Show personal history, mileage, regions, map and achievements. Prompt for optional accuracy, difficulty, conditions and photos after completion. Verify undo, moderation and privacy. Retire synthetic rankings as genuine participation grows.
 
 ## Release checks
 
