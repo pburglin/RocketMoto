@@ -129,3 +129,11 @@ A local sampled public-track extract (retaining **every 30th point plus the fina
 3. **ADOT GIS audits:** Check bidirectional 100 m centerline offsets (`FeatureServer/6`) and travel-surface breakdown (`FeatureServer/54`); keep `SR 288` marked mixed/unpaved.
 4. **Deep URL & Commons API checks:** Resolve verbatim canonical URLs and run `--live-commons` for dimensions, MIME type, author, license, geotag, and track distance.
 5. **Access & rights:** Re-check [AZ511](https://www.az511.gov/) and Tonto NF alerts before staging/publishing. Do not copy commercial or BDR GPX tracks.
+
+## Western US 160 · December 25, 2026
+
+The full Arizona alignment overlaps the published Kayenta to Four Corners Monument track. Retain only [US 89 to Kayenta](us160-west.json), ending just west of US 163. [Rider Magazine](https://ridermagazine.com/arizona-u-s-160-high-desert-distance-through-navajo-and-hopi-country/) describes riding through Tuba City and Kayenta. The six pins use Arizona DOT U 160 mainline vertices 0–1023, inset 100 m from both ends with interior pins at fifths of the centerline length.
+
+- OSRM driving, 131,859 m. Both directions follow US 160 with no U-turns. All 750 decoded vertices match in reverse order. No corridor flag at 350 m against 441 complete tracks.
+- Using [the same ADOT inventories as Topock](../arizona-topock.json), all 6,589 samples matched asphaltic concrete. Maximum offset 9.75 m.
+- Hold publication. Commons lists [the western terminus](https://commons.wikimedia.org/wiki/File:US_160_End.jpg) under CC BY-SA 4.0 and [BIA 591](https://commons.wikimedia.org/wiki/File:US-160_and_BIA-591.jpg) under CC BY 2.0. Check the scope of [Navajo Nation photography rules](https://navajonationparks.org/rules-regulations/) and supporting permission for the proposed use, or find two independently cleared photos. Neither file was published.

@@ -22,3 +22,9 @@ The 441-route public index contains 12 Chinese titles. None names either corrido
 - G317, Maerkang toward Luhuo, Sichuan. Verify through traffic on the ordinary national highway independently of G4217. Check every tunnel and any overlapping expressway section before staging.
 
 Neither search supplied a verified official access notice covering the full proposed ride. Obtain first-party evidence, independent motorcycle accounts, licensed imagery and decoded tracks before counting either lead.
+
+## G317 west from Luhuo · December 25, 2026
+
+[China Motor World](https://chinamotorworld.com/motorcycle-trip-to-g317/) documents a group ride past Luhuo and Kasa Lake toward Garzê. This [five-pin draft](g317-luhuo.json) excludes town approaches and is separate from the Maerkang proposal. Both OSRM directions give 91,324.7 m with identical 1,087 vertices in reverse order, no U-turns and no corridor flag at 350 m against all 441 decoded public tracks. Forward moving steps carry G317, shared in places with G227 and S455. The first 760.9 m in reverse lack a road reference despite matching geometry.
+
+Hold for independent motorcycle access and road checks, particularly that western approach. The [Commons photo](https://commons.wikimedia.org/wiki/File:卡萨湖.jpg) is CC BY-SA 4.0 but its description says G318 and the metadata lacks GPS coordinates. Verify its location independently or replace it. Do not use the ride report alone to infer current access.
