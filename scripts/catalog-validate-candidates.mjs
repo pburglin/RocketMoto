@@ -79,6 +79,9 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.visitnoordlimburg.nl/nl/noord-limburg-op-de-motor-mooie-routes-en-verrassende-tussenstops',
   // Achterhoek regional motorcycle context for Hummelo. Route geometry requires separate verification.
   'https://motorrijders.nl/stories/pitstop/landgezant-3-achterhoek/',
+  // Noord-Brabant regional motorcycle references for Middelbeers and Baarle/Chaam. Route geometry requires separate verification.
+  'https://www.motor.nl/motorroutes/40-kempen-route/',
+  'https://motorroutes.nl/routes/dongen-baarle-nassau-f3ff008c',
   // Utah Little Cottonwood Canyon motorcycle guide.
   'https://www.canyonchasers.net/maps/?id=36',
   // Utah Cedar Breaks motorcycle guide.

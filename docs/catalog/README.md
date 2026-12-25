@@ -783,3 +783,12 @@ Keep the Doesburg link on hold. The proposed pin near the N317 junction produced
 [Hummelo to Baak](netherlands-achterhoek.json) uses only N314. [Motorrijders](https://motorrijders.nl/stories/pitstop/landgezant-3-achterhoek/) describes riding through Hummelo. [Gelderland](https://www.gelderland.nl/wegwerkzaamheden/n314-zutphen-hummelo) reports reopening after maintenance. Check current signs before riding.
 
 Moving the start beyond the divided approach removed a fourth-exit return loop. Each direction now uses exit two at the Normaalrotonde in Toldijk. All five pins snapped exactly. Independent OSRM lengths were 8,259.6 m and 8,259.7 m. At 5 m intervals the maximum offsets from national N314 segments were 7.2 m and 5.0 m. Neither direction matched a placed C1/C2/C7b/C11/C12 sign within 25 m or current or planned NDW works within 90 m through December 27 in the downloaded feeds. No overlap flag against 429 public tracks at 350 m. Mees Dekker’s landscape image shows farmland near the route, not the road itself.
+
+### North Brabant access review · December 25, 2026
+
+[Two short village links](netherlands-brabant.json) use independent OSRM tracks with five exact pins per direction. Neither flagged against 430 public tracks at 350 m. Both use native encoded polylines because rounding GeoJSON to five decimals displaced nine forward vertices by up to 0.68 m. Elevation samples were unchanged.
+
+- N395 Diessen–Middelbeers follows Beerseweg, Voorteindseweg and Hoogdijk. [Motor.nl](https://www.motor.nl/motorroutes/40-kempen-route/) supplies regional context. Stop before the restricted approach near Hertog Janstraat and exclude the Kempenweg return U-turn. Forward and reverse lengths are 5,136.4 and 5,141.9 m. Samples every 5 m stayed within 3.2 m of registered roads. NDW 560267 describes solar park signs without traffic impact. Rosemoon’s Hoogdijk image is 4 m from the track.
+- N639 Baarle-Nassau outskirts–Chaam follows Bredaseweg and Baarleseweg. [Motorroutes](https://motorroutes.nl/routes/dongen-baarle-nassau-f3ff008c) supplies regional context. Avoid the village-centre diversion near Brouwerij. Tracks measure 5,944.6 and 5,922.7 m and stayed within 2.9 m of registered roads. No NDW works hit within 90 m through December 27. AFiermas’s Baarleseweg image is 13 m from the track.
+
+Neither final track matched placed C1/C2/C7b/C11/C12 signs within 25 m in the downloaded feed. Check local signs before riding. Hold Gemert–Boxmeer for N272 return loops, potential C12 and C1 conflicts, three work notices and incomplete register coverage.

@@ -1211,6 +1211,59 @@ test('Motorrijders.nl Hummelo regional source qualifies only at the exact review
   }
 });
 
+test('Dutch Middelbeers and Baarle/Chaam regional motorcycle sources qualify only at the two exact reviewed URLs', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const kempenUrl = 'https://www.motor.nl/motorroutes/40-kempen-route/';
+  const baarleUrl = 'https://motorroutes.nl/routes/dongen-baarle-nassau-f3ff008c';
+
+  for (const url of [kempenUrl, baarleUrl]) {
+    const route = makeCandidate({ state: 'NL', sources: [url], photos: ['File:Brabant.jpg'] });
+    const result = evaluateCandidateOffline(route, existing);
+    assert.equal(result.hasRiderSource, true, url);
+    assert.equal(result.status, 'ready', url);
+  }
+
+  for (const lookalike of [
+    'https://www.motor.nl/',
+    kempenUrl.slice(0, -1),
+    kempenUrl + 'extra',
+    kempenUrl + '?ref=1',
+    kempenUrl + '#kempen',
+    kempenUrl + ' ',
+    ' ' + kempenUrl,
+    kempenUrl.toUpperCase(),
+    kempenUrl.replace('https:', 'http:'),
+    kempenUrl.replace('www.', ''),
+    kempenUrl.replace('motor.nl', 'motor.nl.example'),
+    kempenUrl.replace('motor.nl', 'motor.nl:443'),
+    kempenUrl.replace('https://', 'https://user@'),
+    kempenUrl.replace('/motorroutes/', '/other/'),
+    kempenUrl.replace('40-kempen-route', '41-kempen-route'),
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+
+  for (const lookalike of [
+    'https://motorroutes.nl/',
+    baarleUrl + '/',
+    baarleUrl + '/extra',
+    baarleUrl + '?ref=1',
+    baarleUrl + '#baarle',
+    baarleUrl + ' ',
+    ' ' + baarleUrl,
+    baarleUrl.toUpperCase(),
+    baarleUrl.replace('https:', 'http:'),
+    baarleUrl.replace('motorroutes.nl', 'www.motorroutes.nl'),
+    baarleUrl.replace('motorroutes.nl', 'motorroutes.nl.example'),
+    baarleUrl.replace('motorroutes.nl', 'motorroutes.nl:443'),
+    baarleUrl.replace('https://', 'https://user@'),
+    baarleUrl.replace('/routes/', '/other/'),
+    baarleUrl.replace('f3ff008c', 'f3ff008d'),
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+});
+
 test('CanyonChasers motorcycle guides qualify only at the exact reviewed URLs', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
   const urls = [

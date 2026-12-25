@@ -1,0 +1,406 @@
+[
+  {
+    "state": "NL",
+    "highway": "N395",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "title": "Diessen to Middelbeers on the N395",
+    "start": {
+      "lat": 51.4786,
+      "lng": 5.182518
+    },
+    "via": [
+      {
+        "lat": 51.47261,
+        "lng": 5.212415
+      },
+      {
+        "lat": 51.472972,
+        "lng": 5.225388
+      },
+      {
+        "lat": 51.472714,
+        "lng": 5.244574
+      }
+    ],
+    "end": {
+      "lat": 51.467933,
+      "lng": 5.249914
+    },
+    "description": "Leave Diessen on Beerseweg and follow the N395 through the fields of De Kempen. The ride ends on Hoogdijk in Middelbeers.",
+    "accessNote": "Watch for cyclists and farm entrances. Follow posted passing restrictions and stay on Hoogdijk to the endpoint before Hertog Janstraat.",
+    "sources": [
+      "https://www.motor.nl/motorroutes/40-kempen-route/",
+      "https://www.openstreetmap.org/#map=13/51.475/5.23",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.18,51.465,5.252,51.481",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Hoogdijk 24, Middelbeers.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Hoogdijk_24%2C_Middelbeers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Hoogdijk_24%2C_Middelbeers.jpg",
+        "attribution": "Rosemoon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Hoogdijk in Middelbeers — Rosemoon, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 5.14,
+    "durationMinutes": 6,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "polyline": "gleyHwes^@c@BaABm@?KBi@Bc@B_@H[D_@Bq@Hq@Ju@Lw@N_@FQ@OB_@`@qBPy@JMBIDMBM@M@M@[z@eE~A{Hj@qCn@_Df@mCLm@PcAXeBn@oETgATcBTmBP_Bb@iFA_@?CPqBh@}Fd@eFjBoSxDyb@LiARqBPsBFk@V{CLyABa@@c@@e@?kAQeRMmJKiMMiMKkJEwDKqIc@kb@?q@KiNGsF?a@B]BU?Q?UCSC[CS?uACsAAkAAmB?_@Cg@C{BCoAIsAEg@Gm@?e@?QAQEc@EQ?U?m@?]Bc@Ho@Hg@He@L[Je@NYHO\\e@VUh@]b@WVORKNIBCXSZWl@o@r@y@Xa@`@k@Xe@^q@T]R[R[V]LOTUn@s@VUXUxCsBZUTUd@q@Tc@hAgCZu@",
+      "distanceKm": 5.14,
+      "durationMinutes": 6
+    },
+    "details": {
+      "state": "NL",
+      "highway": "N395",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "shortTitle": "Diessen to Middelbeers on the N395",
+      "subtitle": "N395 through De Kempen",
+      "region": "North Brabant, Netherlands",
+      "roadNotes": "Watch for cyclists and farm entrances. Follow posted passing restrictions and stay on Hoogdijk to the endpoint before Hertog Janstraat.",
+      "waypoints": [
+        {
+          "lat": 51.4786,
+          "lng": 5.182518
+        },
+        {
+          "lat": 51.47261,
+          "lng": 5.212415
+        },
+        {
+          "lat": 51.472972,
+          "lng": 5.225388
+        },
+        {
+          "lat": 51.472714,
+          "lng": 5.244574
+        },
+        {
+          "lat": 51.467933,
+          "lng": 5.249914
+        }
+      ],
+      "sources": [
+        "https://www.motor.nl/motorroutes/40-kempen-route/",
+        "https://www.openstreetmap.org/#map=13/51.475/5.23",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.18,51.465,5.252,51.481",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Beerseweg in Diessen",
+      "endName": "Hoogdijk in Middelbeers",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 0.244762,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 0.489524,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 0.734286,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 0.979048,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 1.22381,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 1.468571,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 1.713333,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 1.958095,
+          "elevationFt": 62
+        },
+        {
+          "distanceKm": 2.202857,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 2.447619,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 2.692381,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 2.937143,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 3.181905,
+          "elevationFt": 61
+        },
+        {
+          "distanceKm": 3.426667,
+          "elevationFt": 61
+        },
+        {
+          "distanceKm": 3.671429,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 3.91619,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 4.160952,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 4.405714,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 4.650476,
+          "elevationFt": 55
+        },
+        {
+          "distanceKm": 4.895238,
+          "elevationFt": 63
+        },
+        {
+          "distanceKm": 5.14,
+          "elevationFt": 64
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  },
+  {
+    "state": "NL",
+    "highway": "N639",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "title": "Baarle-Nassau outskirts to Chaam",
+    "start": {
+      "lat": 51.458861,
+      "lng": 4.91303
+    },
+    "via": [
+      {
+        "lat": 51.477276,
+        "lng": 4.892757
+      },
+      {
+        "lat": 51.478583,
+        "lng": 4.891329
+      },
+      {
+        "lat": 51.499935,
+        "lng": 4.871228
+      }
+    ],
+    "end": {
+      "lat": 51.503036,
+      "lng": 4.867173
+    },
+    "description": "Follow Bredaseweg north from the edge of Baarle-Nassau through open farmland. Continue on Baarleseweg into Chaam, stopping before the village centre.",
+    "accessNote": "Stay on the N639 at the roundabout. Watch for cyclists entering Chaam. The ride avoids the restricted side streets around Brouwerij.",
+    "sources": [
+      "https://motorroutes.nl/routes/dongen-baarle-nassau-f3ff008c",
+      "https://www.openstreetmap.org/#map=13/51.48/4.89",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=4.865,51.457,4.916,51.505",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Baarleseweg38Chaam1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Baarleseweg38Chaam1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Baarleseweg38Chaam1.jpg",
+        "attribution": "AFiermas",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Baarleseweg in Chaam — AFiermas, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 5.94,
+    "durationMinutes": 6,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "polyline": "{payHmq~\\KRQZ[f@Y`@YZoAxAi@j@_BfBu@x@sC`DiBrBi@l@UVs@v@w@|@QRo@p@eBnB{@`Am@p@i@l@kApAgAnAe@d@s@z@{@~@qAvAaAfAq@v@aBhBuC`DYZ{ChDk@p@STWXoD|D_CjCST[\\eAlAq@t@WXw@|@eAhAeAlAm@p@_@`@q@v@q@r@o@t@u@z@eCxC{@`Am@r@e@f@k@n@cAhAg@j@o@t@{@~@c@d@{@`As@x@]^o@r@Y\\k@n@iAnAkApAsC`DOPs@v@i@l@_@`@eCpCUVsC`DsAzA_AdA{AbBe@h@SRkArAgAlAcAhAoAvAm@n@eBpBwA~A}@`A_AdAsAzAwB`C[^qAxAYZi@j@sA|A_AbAcCpCONSTaCjCsC`DsCbDmApAMLUTe@^e@Xq@ZIDOHw@\\qAj@cAb@SJu@^??u@d@OLe@b@s@v@k@p@q@~@aAxAk@x@]`@UTKJSNOJULSJc@NODWFo@H]@S@_@AW?w@Cc@A]?Q?Y@MBOBSFUJKDK@G@I?SA?MCMGIECE?G@IHCLAN@LBJKPo@hAa@t@qAvBMT{@rAQZUb@KR[v@]~@Wl@a@hAYt@",
+      "distanceKm": 5.94,
+      "durationMinutes": 6
+    },
+    "details": {
+      "state": "NL",
+      "highway": "N639",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "shortTitle": "Baarle-Nassau outskirts to Chaam",
+      "subtitle": "N639 through De Baronie",
+      "region": "North Brabant, Netherlands",
+      "roadNotes": "Stay on the N639 at the roundabout. Watch for cyclists entering Chaam. The ride avoids the restricted side streets around Brouwerij.",
+      "waypoints": [
+        {
+          "lat": 51.458861,
+          "lng": 4.91303
+        },
+        {
+          "lat": 51.477276,
+          "lng": 4.892757
+        },
+        {
+          "lat": 51.478583,
+          "lng": 4.891329
+        },
+        {
+          "lat": 51.499935,
+          "lng": 4.871228
+        },
+        {
+          "lat": 51.503036,
+          "lng": 4.867173
+        }
+      ],
+      "sources": [
+        "https://motorroutes.nl/routes/dongen-baarle-nassau-f3ff008c",
+        "https://www.openstreetmap.org/#map=13/51.48/4.89",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=4.865,51.457,4.916,51.505",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Bredaseweg outside Baarle-Nassau",
+      "endName": "Baarleseweg in Chaam",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 0.2475,
+          "elevationFt": 68
+        },
+        {
+          "distanceKm": 0.495,
+          "elevationFt": 73
+        },
+        {
+          "distanceKm": 0.7425,
+          "elevationFt": 70
+        },
+        {
+          "distanceKm": 0.99,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 1.2375,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 1.485,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 1.7325,
+          "elevationFt": 73
+        },
+        {
+          "distanceKm": 1.98,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 2.2275,
+          "elevationFt": 55
+        },
+        {
+          "distanceKm": 2.475,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 2.7225,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 2.97,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 3.2175,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 3.465,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 3.7125,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 3.96,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 4.2075,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 4.455,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 4.7025,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 4.95,
+          "elevationFt": 45
+        },
+        {
+          "distanceKm": 5.1975,
+          "elevationFt": 38
+        },
+        {
+          "distanceKm": 5.445,
+          "elevationFt": 41
+        },
+        {
+          "distanceKm": 5.6925,
+          "elevationFt": 44
+        },
+        {
+          "distanceKm": 5.94,
+          "elevationFt": 45
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  }
+]

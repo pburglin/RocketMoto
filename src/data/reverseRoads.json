@@ -1838,5 +1838,111 @@
       "distanceKm": 8.26,
       "durationMinutes": 9
     }
+  },
+  {
+    "title": "Diessen to Middelbeers on the N395",
+    "waypoints": [
+      {
+        "lat": 51.4786,
+        "lng": 5.182518
+      },
+      {
+        "lat": 51.47261,
+        "lng": 5.212415
+      },
+      {
+        "lat": 51.472972,
+        "lng": 5.225388
+      },
+      {
+        "lat": 51.472714,
+        "lng": 5.244574
+      },
+      {
+        "lat": 51.467933,
+        "lng": 5.249914
+      }
+    ],
+    "hash": "1e4c0dc3be5bb9abff119839cf81332bc3ad23ec77dbcda1b1e7ea0876b02496",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 51.467933,
+          "lng": 5.249914
+        },
+        {
+          "lat": 51.472714,
+          "lng": 5.244574
+        },
+        {
+          "lat": 51.472972,
+          "lng": 5.225388
+        },
+        {
+          "lat": 51.47261,
+          "lng": 5.212415
+        },
+        {
+          "lat": 51.4786,
+          "lng": 5.182518
+        }
+      ],
+      "polyline": "qicyH}j`_@[t@iAfCUb@e@p@UT[TyCrBYTWTo@r@UTMNW\\SZSZU\\_@p@Yd@a@j@Y`@s@x@m@n@[VYRCBOHSJWNc@Vi@\\WT]d@INOXQROb@Kd@Kj@CVEd@?Z?rAAh@@\\D\\Nf@Fl@Df@HrABnABzBEh@?^@lB@hA@rABtAClA@XBXH\\?`@FrFJhN?p@b@jb@JpIDvDJjJLhMJhMLlJPdR?jAAd@Ab@C`@MxAWzCGj@QrBSpBMhAyDxb@kBnSe@dFi@|FQpB?BIZe@hF[xC]rCKnAo@nEYdBQbAMl@g@lCo@~Ck@pC_BzH{@dEKXALAJCJCHCFCXQx@a@pBKJITCVCf@Mv@Kt@Ip@Mj@C^A`@C^Cb@Ch@?JCl@C`AAb@",
+      "distanceKm": 5.14,
+      "durationMinutes": 6
+    }
+  },
+  {
+    "title": "Baarle-Nassau outskirts to Chaam",
+    "waypoints": [
+      {
+        "lat": 51.458861,
+        "lng": 4.91303
+      },
+      {
+        "lat": 51.477276,
+        "lng": 4.892757
+      },
+      {
+        "lat": 51.478583,
+        "lng": 4.891329
+      },
+      {
+        "lat": 51.499935,
+        "lng": 4.871228
+      },
+      {
+        "lat": 51.503036,
+        "lng": 4.867173
+      }
+    ],
+    "hash": "cda411ebf49b8af28ba15145124896c063e87fabb233f64c270d28baa232f683",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 51.503036,
+          "lng": 4.867173
+        },
+        {
+          "lat": 51.499935,
+          "lng": 4.871228
+        },
+        {
+          "lat": 51.478583,
+          "lng": 4.891329
+        },
+        {
+          "lat": 51.477276,
+          "lng": 4.892757
+        },
+        {
+          "lat": 51.458861,
+          "lng": 4.91303
+        }
+      ],
+      "polyline": "_ejyHyru\\Xu@`@iAVm@\\_AZw@JSTc@P[z@sALUpAwB`@u@n@iAJQDFD@H?HEFK@QR@H?FAJAJETKRGNCLCXAP?\\?b@@v@BV?^@RA\\An@IVGNEb@ORKTMNKROJKTU\\a@j@y@`AyAp@_Aj@q@r@w@d@c@NMt@e@??t@_@RKbAc@pAk@v@]NIHEp@[d@Yd@_@TULMlAqArCcDrCaD`CkCRUNObCqC~@cArA}Ah@k@X[pAyAZ_@vBaCrA{A~@eA|@aAvA_BdBqBl@o@nAwAbAiAfAmAjAsARSd@i@zAcB~@eArA{ArCaDTWdCqC^a@h@m@r@w@NQrCaDjAqAhAoAj@o@X]n@s@\\_@r@y@z@aAb@e@z@_An@u@f@k@bAiAj@o@d@g@l@s@z@aAdCyCt@{@n@u@p@s@p@w@^a@l@q@dAmAdAiAv@}@VYp@u@dAmAZ]RU~BkCnD}DVYRUj@q@zCiDX[tCaD`BiBp@w@`AgApAwAz@_Ar@{@d@e@fAoAjAqAh@m@l@q@z@aAdBoBn@q@PSv@}@r@w@TWh@m@hBsBrCaDt@y@~AgBh@k@nAyAX[Xa@Zg@P[JS",
+      "distanceKm": 5.92,
+      "durationMinutes": 6
+    }
   }
 ]
