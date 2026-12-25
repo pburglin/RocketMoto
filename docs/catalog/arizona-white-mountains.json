@@ -4,7 +4,7 @@
     "title": "Coronado Trail from Morenci to Alpine",
     "highway": "US-191",
     "description": "Climb past the Morenci mine on US 191. Follow the Coronado Trail through tight mountain bends and into high forest before reaching Alpine.",
-    "accessNote": "Plan fuel before leaving Morenci. Expect slow hairpins, steep drop-offs and large vehicles around Morenci. Check AZ 511 for ice, fire closures or road work. Stay on the public highway.",
+    "accessNote": "Plan fuel before leaving Morenci. Expect slow hairpins, steep drop-offs and large vehicles around Morenci. Check AZ 511 for ice, fire closures or road work. Stay on the public highway. Surface breakdown is a 2024–25 inventory estimate. Road conditions may change.",
     "surface": "paved",
     "difficulty": "Technical",
     "start": {
@@ -46,7 +46,10 @@
       "https://azdot.gov/adot-blog/coronado-trail-leads-arizonas-heavenly-high-country",
       "https://azdot.gov/news/partnership-realign-us-191-near-morenci-mine",
       "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
-      "https://www.az511.gov/"
+      "https://www.az511.gov/",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+      "https://www.arcgis.com/home/item.html?id=d903901ec1604ab5a37932b6dbbc2f3a",
+      "https://azdot.gov/news/project-spotlight-us-191-through-clifton-morenci-gets-fresh-surface"
     ],
     "photos": [
       {
@@ -90,7 +93,7 @@
       "state": "AZ",
       "surface": "paved",
       "difficulty": "Technical",
-      "roadNotes": "Plan fuel before leaving Morenci. Expect slow hairpins, steep drop-offs and large vehicles around Morenci. Check AZ 511 for ice, fire closures or road work. Stay on the public highway.",
+      "roadNotes": "Plan fuel before leaving Morenci. Expect slow hairpins, steep drop-offs and large vehicles around Morenci. Check AZ 511 for ice, fire closures or road work. Stay on the public highway. Surface breakdown is a 2024–25 inventory estimate. Road conditions may change.",
       "waypoints": [
         {
           "lat": 33.068933,
@@ -130,11 +133,18 @@
         "https://azdot.gov/adot-blog/coronado-trail-leads-arizonas-heavenly-high-country",
         "https://azdot.gov/news/partnership-realign-us-191-near-morenci-mine",
         "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
-        "https://www.az511.gov/"
+        "https://www.az511.gov/",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+        "https://www.arcgis.com/home/item.html?id=d903901ec1604ab5a37932b6dbbc2f3a",
+        "https://azdot.gov/news/project-spotlight-us-191-through-clifton-morenci-gets-fresh-surface"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Morenci",
-      "endName": "Alpine"
+      "endName": "Alpine",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
     }
   },
   {

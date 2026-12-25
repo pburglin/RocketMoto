@@ -435,3 +435,13 @@ node scripts/build-terrain-fallback.mjs rows.json tiles11 11 > profiles11.json
 ```
 
 Merge accepted profiles by route ID into `src/data/terrain.json`. Zoom 11 supplied 76 and zoom 12 added 40. Leave the remaining 54 out pending review. The browser checks track identity before using estimates. Terrain can differ from road height at bridges, tunnels and steep slopes. Data courtesy of the US Geological Survey, USGS 3DEP via Mapzen. See [source attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+### Higher resolution review · December 25
+
+Run `node scripts/build-terrain-fallback.mjs rejected.json tiles13 13 --list-tiles` for the 54 zoom 12 rejects. The projected set was 1,432 tiles. Sampling stopped at the first excessive rise or fall per route. This used 715 distinct tiles. Rebuild complete profiles for survivors without the flag. Seven cleared the unchanged spacing and 15% screens, adding 1,984 samples across Kings Canyon, Salt River Canyon, Montezuma Pass, Ebbetts Pass, McClure Pass, Mingus Mountain and Catalina Highway. The other 47 remain withheld. The full browser resolver checked all 123 against their original public tracks.
+
+### Morenci surface follow-up · December 25
+
+The [2024 federal inventory](https://www.arcgis.com/home/item.html?id=d903901ec1604ab5a37932b6dbbc2f3a) fills the UX191 gap in the state inventory above. Query the [full join](https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0/query) with WGS84 envelope -109.46,33.04,-109.30,33.19. Retain the 164 UX191 records with surface code 6. They span measures 0 to 14.3435 without gaps. Objects 870761, 868804, 876817 and 821669 cover 9.4 through 9.8. [ADOT also documents asphalt rehabilitation](https://azdot.gov/news/project-spotlight-us-191-through-clifton-morenci-gets-fresh-surface) near Morenci.
+
+With the 2025 ADOT travel surfaces for U 191, UX191 and U 180 with trailing 2, auditSurface matched 3,982 asphalt concrete, 1,382 bituminous surface treated, 1,458 mixed bituminous and 385 federal code 6 samples. Maximum offset 56.75 m, consistent with the separate agency alignment review above. The staged 100% paved estimate covers the 7,207 samples. Mine realignments and temporary bypasses can change actual conditions.

@@ -716,6 +716,8 @@ test('Coronado Trail excludes the unresolved Clifton bend and preserves the deta
   const [trail, rim] = extractPayload(buildCatalogImport(readBatch('arizona-white-mountains.json'), owner).sql);
   const north = decodePolyline5(trail.roadCache.polyline);
   assert.equal(trail.details.difficulty, 'Technical');
+  assert.deepEqual(trail.details.surfaceBreakdown, { paved: 100 });
+  assert.ok(trail.details.sources.includes("https://www.arcgis.com/home/item.html?id=d903901ec1604ab5a37932b6dbbc2f3a"));
   assert.equal(north.length, 4714);
   assert.deepEqual(north[0], { lat: 33.06891, lng: -109.34485 });
   assert.ok(north.every(point => point.lat > 33.06));
