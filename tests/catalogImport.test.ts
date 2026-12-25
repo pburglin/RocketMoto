@@ -193,6 +193,7 @@ const expectedBatches = {
   'netherlands-highways.json': { routes: 3, photos: 3, tags: 9 },
   'netherlands-veluwe-ijssel.json': { routes: 2, photos: 2, tags: 6 },
   'nevada-highways.json': { routes: 5, photos: 10, tags: 15 },
+  'nevada-spring-mountains.json': { routes: 3, photos: 6, tags: 9 },
   'nevadasr225.json': { routes: 1, photos: 2, tags: 3 },
   'scotland-highways.json': { routes: 4, photos: 4, tags: 12 },
   'turkey-coasts.json': { routes: 5, photos: 5, tags: 15 },

@@ -43,8 +43,13 @@ import {
   type ExploreOriginPref,
 } from '../lib/explorePreferences';
 import {
+  alignExplorePageOffset,
   clearExploreScrollSnapshot,
+  isDeepExploreSnapshot,
   loadExploreScrollSnapshot,
+  MAX_RESTORED_EXPLORE_ITEMS,
+  prependUniqueExploreItems,
+  restoreDeepExploreSlice,
   saveExploreScrollSnapshot,
   type ExploreScrollSnapshot,
   type ExploreSheetSnap,
@@ -60,6 +65,10 @@ const SHEET_ORDER: readonly SheetSnap[] = ['collapsed', 'half', 'expanded'];
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function isListPaneScrollable(el: HTMLDivElement | null): boolean {
+  return Boolean(el && el.scrollHeight > el.clientHeight + 1);
 }
 
 /**
@@ -167,7 +176,9 @@ function SearchResultsInner({
   const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
   const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
   const [focusRequest, setFocusRequest] = useState<{ routeId: string; lat: number; lng: number; seq: number } | null>(null);
+  const [previewFocusRequest, setPreviewFocusRequest] = useState<{ routeId: string; seq: number } | null>(null);
   const focusSeqRef = useRef(0);
+  const previewFocusSeqRef = useRef(0);
   const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 
   // Only persist when the user explicitly changes criteria or arrives with an explicit incoming query.
@@ -189,32 +200,48 @@ function SearchResultsInner({
   const [querySource, setQuerySource] = useState<ExploreQuerySource | null>(null);
   const [sourceNotice, setSourceNotice] = useState<string | null>(null);
   const [total, setTotal] = useState(0);
+  const [baseOffset, setBaseOffset] = useState(0);
   const [nextOffset, setNextOffset] = useState(0);
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [loadingEarlier, setLoadingEarlier] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
+  const [loadEarlierError, setLoadEarlierError] = useState<string | null>(null);
 
   const requestGuardRef = useRef(createExploreRequestGuard());
   const sentinelRef = useRef<HTMLDivElement>(null);
   const listPaneRef = useRef<HTMLDivElement>(null);
   const navigationSnapshotLockedRef = useRef(false);
   const filterGenerationRef = useRef(0);
+  const earlierTokenRef = useRef(0);
+  const pendingPrependAnchorRef = useRef<{
+    routeId: string;
+    topOffset: number;
+    mode: 'list' | 'window';
+  } | null>(null);
   const loadingRef = useRef(loading);
   const loadingMoreRef = useRef(loadingMore);
+  const loadingEarlierRef = useRef(loadingEarlier);
   const hasMoreRef = useRef(hasMore);
+  const baseOffsetRef = useRef(baseOffset);
   const nextOffsetRef = useRef(nextOffset);
+  const itemsRef = useRef(items);
   const itemsLengthRef = useRef(items.length);
   const selectedRouteIdRef = useRef(selectedRouteId);
   const sheetSnapRef = useRef<SheetSnap>(sheetSnap);
   loadingRef.current = loading;
   loadingMoreRef.current = loadingMore;
+  loadingEarlierRef.current = loadingEarlier;
   hasMoreRef.current = hasMore;
+  baseOffsetRef.current = baseOffset;
   nextOffsetRef.current = nextOffset;
+  itemsRef.current = items;
   itemsLengthRef.current = items.length;
   selectedRouteIdRef.current = selectedRouteId;
   sheetSnapRef.current = sheetSnap;
+  const hasEarlier = baseOffset > 0;
 
   // Apply persisted origin once on mount without overwriting an explicit manual origin with GPS/profile.
   useEffect(() => {
@@ -453,6 +480,7 @@ function SearchResultsInner({
   scrollKeyRef.current = scrollKey;
   const filterKeyRef = useRef(filterKey);
   filterKeyRef.current = filterKey;
+  const prevFilterKeyRef = useRef<string | null>(null);
 
   const loadPage = useCallback(
     async (offset: number, append: boolean, expectedGen: number) => {
@@ -463,12 +491,17 @@ function SearchResultsInner({
         setLoadingMore(true);
         setLoadMoreError(null);
       } else {
+        earlierTokenRef.current += 1;
+        pendingPrependAnchorRef.current = null;
         loadingRef.current = true;
         loadingMoreRef.current = false;
+        loadingEarlierRef.current = false;
         setLoading(true);
         setLoadingMore(false);
+        setLoadingEarlier(false);
         setError(null);
         setLoadMoreError(null);
+        setLoadEarlierError(null);
       }
 
       try {
@@ -480,14 +513,18 @@ function SearchResultsInner({
             ? pendingRestore.loadedCount
             : EXPLORE_PAGE_SIZE;
 
-        const fetchSinglePage = (pageOffset: number, includePins: boolean) =>
+        const fetchSinglePage = (
+          pageOffset: number,
+          includePins: boolean,
+          pageLimit = EXPLORE_PAGE_SIZE,
+        ) =>
           db
             ? fetchExploreBoundedPage(db, {
                 filters: activeFilters,
                 origin: originCoords,
                 bounds: activeBounds,
                 offset: pageOffset,
-                limit: EXPLORE_PAGE_SIZE,
+                limit: pageLimit,
                 includeMapPins: includePins,
                 maxPins: EXPLORE_MAX_MAP_PINS,
               })
@@ -496,7 +533,7 @@ function SearchResultsInner({
                   demoEntriesRef.current,
                   activeFilters,
                   pageOffset,
-                  EXPLORE_PAGE_SIZE,
+                  pageLimit,
                   {
                     bounds: activeBounds,
                     includeMapPins: includePins,
@@ -504,6 +541,65 @@ function SearchResultsInner({
                   },
                 ),
               );
+
+        if (
+          !append &&
+          pendingRestore &&
+          pendingRestore.filterKey === scrollKeyRef.current &&
+          isDeepExploreSnapshot(pendingRestore)
+        ) {
+          const slice = await restoreDeepExploreSlice(
+            pendingRestore.anchorOffset!,
+            (pageOffset, includePins) => fetchSinglePage(pageOffset, includePins),
+            (entry: ExploreRouteEntry) => entry.route.id,
+            {
+              pageSize: EXPLORE_PAGE_SIZE,
+              shouldContinue: () =>
+                requestGuardRef.current.isCurrent(token) && expectedGen === filterGenerationRef.current,
+            },
+          );
+          if (slice.aborted || !requestGuardRef.current.isCurrent(token) || expectedGen !== filterGenerationRef.current) {
+            return;
+          }
+          let pagePins: ExploreMapPin[];
+          let pagePinsTruncated = false;
+          if (slice.targetPage.pins) {
+            pagePins = slice.targetPage.pins;
+            pagePinsTruncated = Boolean(slice.targetPage.pinsTruncated);
+          } else if (slice.targetPage.source === 'rpc_page') {
+            pagePins = dedupeMapPins(
+              dedupeMapPins(
+                slice.prevPage ? slice.prevPage.items.map(entryToMapPin) : [],
+                slice.targetPage.items.map(entryToMapPin),
+              ),
+              slice.nextPage ? slice.nextPage.items.map(entryToMapPin) : [],
+            );
+            pagePinsTruncated = Boolean(slice.hasMore || slice.baseOffset > 0);
+          } else {
+            pagePins = slice.items.map(entryToMapPin);
+          }
+          if (slice.fellBackToStart) {
+            pendingScrollRestoreRef.current = null;
+          }
+          baseOffsetRef.current = slice.baseOffset;
+          nextOffsetRef.current = slice.nextOffset;
+          hasMoreRef.current = slice.hasMore;
+          setBaseOffset(slice.baseOffset);
+          setItems(slice.items);
+          setPins(pagePins);
+          setPinsTruncated(pagePinsTruncated);
+          setQuerySource(slice.targetPage.source ?? null);
+          setSourceNotice(slice.targetPage.notice ?? null);
+          setTotal(slice.total);
+          setNextOffset(slice.nextOffset);
+          setHasMore(slice.hasMore);
+          return;
+        }
+
+        if (!append) {
+          baseOffsetRef.current = 0;
+          setBaseOffset(0);
+        }
 
         let collected: ExploreRouteEntry[] = [];
         let pagePins: ExploreMapPin[] | undefined;
@@ -569,8 +665,10 @@ function SearchResultsInner({
         if (append) {
           setLoadMoreError(msg);
         } else {
+          baseOffsetRef.current = 0;
           nextOffsetRef.current = 0;
           hasMoreRef.current = false;
+          setBaseOffset(0);
           setItems([]);
           setPins([]);
           setPinsTruncated(false);
@@ -596,6 +694,15 @@ function SearchResultsInner({
 
   // Reset and load first page whenever filters/sort/origin/bounds/unit/demo catalog change
   useEffect(() => {
+    if (prevFilterKeyRef.current !== null && prevFilterKeyRef.current !== filterKey) {
+      if (!pendingScrollRestoreRef.current) {
+        setSelectedRouteId(null);
+        setHoveredRouteId(null);
+        setFocusRequest(null);
+        setPreviewFocusRequest(null);
+      }
+    }
+    prevFilterKeyRef.current = filterKey;
     filterGenerationRef.current += 1;
     const gen = filterGenerationRef.current;
     void loadPage(0, false, gen);
@@ -605,7 +712,14 @@ function SearchResultsInner({
   }, [filterKey, demoCatalogKey, loadPage]);
 
   const persistCurrentScroll = useCallback(
-    (overrides?: { selectedRouteId?: string | null; selectedLinkIndex?: number | null; lock?: boolean }) => {
+    (overrides?: {
+      selectedRouteId?: string | null;
+      selectedLinkIndex?: number | null;
+      anchorOffset?: number;
+      cardViewportY?: number;
+      cardListOffset?: number;
+      lock?: boolean;
+    }) => {
       if (navigationSnapshotLockedRef.current && !overrides?.lock) return;
       if (pendingScrollRestoreRef.current || loadingRef.current || itemsLengthRef.current === 0) return;
       const routeId =
@@ -616,7 +730,7 @@ function SearchResultsInner({
       const snapshot: ExploreScrollSnapshot = {
         filterKey: scrollKeyRef.current,
         scrollY: Math.max(0, window.scrollY || 0),
-        loadedCount: Math.max(EXPLORE_PAGE_SIZE, itemsLengthRef.current),
+        loadedCount: Math.max(EXPLORE_PAGE_SIZE, baseOffsetRef.current + itemsLengthRef.current),
         sheetSnap: sheetSnapRef.current,
       };
       if (listScrollTop > 0) {
@@ -632,6 +746,21 @@ function SearchResultsInner({
         overrides.selectedLinkIndex >= 0
       ) {
         snapshot.selectedLinkIndex = overrides.selectedLinkIndex;
+      }
+      const deepAnchor =
+        overrides && 'anchorOffset' in overrides
+          ? overrides.anchorOffset
+          : baseOffsetRef.current >= MAX_RESTORED_EXPLORE_ITEMS
+            ? alignExplorePageOffset(baseOffsetRef.current, EXPLORE_PAGE_SIZE)
+            : undefined;
+      if (deepAnchor !== undefined && deepAnchor >= MAX_RESTORED_EXPLORE_ITEMS) {
+        snapshot.anchorOffset = deepAnchor;
+        if (overrides && typeof overrides.cardViewportY === 'number') {
+          snapshot.cardViewportY = overrides.cardViewportY;
+        }
+        if (overrides && typeof overrides.cardListOffset === 'number') {
+          snapshot.cardListOffset = overrides.cardListOffset;
+        }
       }
       if (overrides?.lock) {
         navigationSnapshotLockedRef.current = true;
@@ -652,9 +781,39 @@ function SearchResultsInner({
       if (!href.startsWith('/routes/')) return;
       const anchors = Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('a[href]'));
       const linkIndex = anchors.indexOf(anchor);
+      const localIndex = itemsRef.current.findIndex((entry) => entry.route.id === routeId);
+      const absoluteIndex = localIndex >= 0 ? baseOffsetRef.current + localIndex : -1;
+      const isDeepClick = absoluteIndex >= MAX_RESTORED_EXPLORE_ITEMS;
+      const cardRect = isDeepClick ? e.currentTarget.getBoundingClientRect() : null;
+      const listEl = listPaneRef.current;
+      const cardListOffset =
+        isDeepClick && cardRect && listEl && isListPaneScrollable(listEl)
+          ? Math.round(cardRect.top - listEl.getBoundingClientRect().top)
+          : undefined;
       persistCurrentScroll({
         selectedRouteId: routeId,
         selectedLinkIndex: linkIndex >= 0 ? linkIndex : null,
+        anchorOffset: isDeepClick ? alignExplorePageOffset(absoluteIndex, EXPLORE_PAGE_SIZE) : undefined,
+        cardViewportY: isDeepClick && cardRect ? Math.round(cardRect.top) : undefined,
+        cardListOffset,
+        lock: true,
+      });
+    },
+    [persistCurrentScroll],
+  );
+
+  // Capture exact window + nested list scroll immediately on map preview link click BEFORE DOM removal.
+  const handlePreviewLinkClick = useCallback(
+    (pin: ExploreMapPin) => {
+      const index = itemsRef.current.findIndex((entry) => entry.route.id === pin.id);
+      const position = baseOffsetRef.current + Math.max(0, index);
+      persistCurrentScroll({
+        selectedRouteId: pin.id,
+        selectedLinkIndex: null,
+        anchorOffset:
+          position >= MAX_RESTORED_EXPLORE_ITEMS
+            ? alignExplorePageOffset(position, EXPLORE_PAGE_SIZE)
+            : undefined,
         lock: true,
       });
     },
@@ -673,6 +832,9 @@ function SearchResultsInner({
     const targetListTop = pending.listScrollTop ?? 0;
     const targetRouteId = pending.selectedRouteId ?? null;
     const targetLinkIndex = pending.selectedLinkIndex ?? null;
+    const isDeep = isDeepExploreSnapshot(pending);
+    const targetCardViewportY = pending.cardViewportY;
+    const targetCardListOffset = pending.cardListOffset;
 
     if (targetRouteId) {
       setSelectedRouteId(targetRouteId);
@@ -685,6 +847,30 @@ function SearchResultsInner({
         window.scrollTo?.({ top: targetWindowY, behavior: 'instant' });
       }
       const listEl = listPaneRef.current;
+      if (isDeep && targetRouteId) {
+        const cardEl = cardRefs.current.get(targetRouteId);
+        if (cardEl) {
+          if (listEl && isListPaneScrollable(listEl) && targetCardListOffset !== undefined) {
+            const currentTop = cardEl.getBoundingClientRect().top - listEl.getBoundingClientRect().top;
+            const delta = currentTop - targetCardListOffset;
+            if (Math.abs(delta) > 0.5) {
+              listEl.scrollTop = Math.max(0, listEl.scrollTop + delta);
+            }
+            // A range such as 381–440 can wrap the mobile header onto another line.
+            if (targetCardViewportY !== undefined) {
+              window.scrollBy({ top: cardEl.getBoundingClientRect().top - targetCardViewportY, behavior: 'instant' });
+            }
+            return;
+          }
+          if (targetCardViewportY !== undefined) {
+            const delta = cardEl.getBoundingClientRect().top - targetCardViewportY;
+            if (Math.abs(delta) > 0.5) {
+              window.scrollTo?.({ top: Math.max(0, (window.scrollY || 0) + delta), behavior: 'instant' });
+            }
+            return;
+          }
+        }
+      }
       if (listEl && targetListTop > 0) {
         listEl.scrollTo?.({ top: targetListTop, behavior: 'instant' });
         if (Math.abs(listEl.scrollTop - targetListTop) > 1) {
@@ -695,6 +881,11 @@ function SearchResultsInner({
 
     const focusTargetLink = () => {
       if (!targetRouteId) return;
+      if (viewMode === 'map' || (viewMode === 'split' && targetLinkIndex == null)) {
+        previewFocusSeqRef.current += 1;
+        setPreviewFocusRequest({ routeId: targetRouteId, seq: previewFocusSeqRef.current });
+        return;
+      }
       const cardEl = cardRefs.current.get(targetRouteId);
       if (!cardEl) return;
       const anchors = cardEl.querySelectorAll<HTMLAnchorElement>('a[href]');
@@ -747,6 +938,122 @@ function SearchResultsInner({
     void loadPage(nextOffsetRef.current, true, filterGenerationRef.current);
   }, [loadPage]);
 
+  const handleLoadEarlier = useCallback(async () => {
+    if (loadingRef.current || loadingEarlierRef.current || baseOffsetRef.current <= 0) return;
+    const currentBase = baseOffsetRef.current;
+    const fetchOffset = Math.max(0, currentBase - EXPLORE_PAGE_SIZE);
+    const fetchLimit = currentBase - fetchOffset;
+    if (fetchLimit <= 0) return;
+
+    const capturedGen = filterGenerationRef.current;
+    const earlierToken = ++earlierTokenRef.current;
+    loadingEarlierRef.current = true;
+    setLoadingEarlier(true);
+    setLoadEarlierError(null);
+
+    try {
+      const result = db
+        ? await fetchExploreBoundedPage(db, {
+            filters: activeFilters,
+            origin: originCoords,
+            bounds: activeBounds,
+            offset: fetchOffset,
+            limit: fetchLimit,
+            includeMapPins: false,
+            maxPins: EXPLORE_MAX_MAP_PINS,
+          })
+        : paginateExploreMemory(
+            demoEntriesRef.current,
+            activeFilters,
+            fetchOffset,
+            fetchLimit,
+            {
+              bounds: activeBounds,
+              includeMapPins: false,
+              maxPins: EXPLORE_MAX_MAP_PINS,
+            },
+          );
+
+      if (capturedGen !== filterGenerationRef.current || earlierToken !== earlierTokenRef.current) {
+        return;
+      }
+
+      // Capture the first visible card position right before prepending so the viewport stays anchored.
+      const listEl = listPaneRef.current;
+      const inListPane = isListPaneScrollable(listEl);
+      const containerTop = inListPane && listEl ? listEl.getBoundingClientRect().top : 0;
+      let anchorRouteId: string | null = null;
+      let anchorTopOffset = 0;
+      for (const entry of itemsRef.current) {
+        const el = cardRefs.current.get(entry.route.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom > containerTop + 1) {
+          anchorRouteId = entry.route.id;
+          anchorTopOffset = rect.top - containerTop;
+          break;
+        }
+      }
+      if (!anchorRouteId && itemsRef.current.length > 0) {
+        const fallbackId = itemsRef.current[0].route.id;
+        const fallbackEl = cardRefs.current.get(fallbackId);
+        if (fallbackEl) {
+          anchorRouteId = fallbackId;
+          anchorTopOffset = fallbackEl.getBoundingClientRect().top - containerTop;
+        }
+      }
+      if (anchorRouteId) {
+        pendingPrependAnchorRef.current = {
+          routeId: anchorRouteId,
+          topOffset: anchorTopOffset,
+          mode: inListPane ? 'list' : 'window',
+        };
+      }
+
+      baseOffsetRef.current = fetchOffset;
+      setBaseOffset(fetchOffset);
+      setItems((prev) => prependUniqueExploreItems(prev, result.items, (entry) => entry.route.id));
+      if (result.source === 'rpc_page') {
+        setPins((prev) => dedupeMapPins(result.items.map(entryToMapPin), prev));
+      }
+      setTotal(result.total);
+    } catch (e) {
+      if (capturedGen !== filterGenerationRef.current || earlierToken !== earlierTokenRef.current) {
+        return;
+      }
+      const msg = e instanceof Error ? e.message : 'Unable to load earlier routes. Please try again.';
+      setLoadEarlierError(msg);
+    } finally {
+      if (capturedGen === filterGenerationRef.current && earlierToken === earlierTokenRef.current) {
+        loadingEarlierRef.current = false;
+        setLoadingEarlier(false);
+      }
+    }
+  }, [activeFilters, originCoords, activeBounds]);
+
+  // Restore scroll anchor synchronously before paint after prepending earlier rows.
+  useLayoutEffect(() => {
+    const anchor = pendingPrependAnchorRef.current;
+    if (!anchor) return;
+    pendingPrependAnchorRef.current = null;
+    const el = cardRefs.current.get(anchor.routeId);
+    if (!el) return;
+    if (anchor.mode === 'list') {
+      const listEl = listPaneRef.current;
+      if (!listEl) return;
+      const nextTop = el.getBoundingClientRect().top - listEl.getBoundingClientRect().top;
+      const delta = nextTop - anchor.topOffset;
+      if (Math.abs(delta) > 0.5) {
+        listEl.scrollTop = Math.max(0, listEl.scrollTop + delta);
+      }
+      return;
+    }
+    const delta = el.getBoundingClientRect().top - anchor.topOffset;
+    if (Math.abs(delta) > 0.5) {
+      window.scrollTo?.({ top: Math.max(0, (window.scrollY || 0) + delta), behavior: 'instant' });
+    }
+  }, [baseOffset, items.length]);
+
   // Infinite scroll near bottom (stops on error, end, or active request; guards against stale callbacks)
   useEffect(() => {
     const node = sentinelRef.current;
@@ -778,23 +1085,52 @@ function SearchResultsInner({
     return () => observer.disconnect();
   }, [filterKey, hasMore, loading, loadingMore, error, loadMoreError, loadPage]);
 
+  const mapPins = useMemo(() => {
+    if (!selectedRouteId || pins.some((p) => p.id === selectedRouteId)) return pins;
+    const matchingEntry = items.find((entry) => entry.route.id === selectedRouteId);
+    if (!matchingEntry) return pins;
+    const derivedPin = entryToMapPin(matchingEntry);
+    if (pins.length >= EXPLORE_MAX_MAP_PINS) {
+      return [...pins.slice(0, EXPLORE_MAX_MAP_PINS - 1), derivedPin];
+    }
+    return [...pins, derivedPin];
+  }, [pins, items, selectedRouteId]);
+
   const handleSelectPin = useCallback((pin: ExploreMapPin | null) => {
+    setPreviewFocusRequest(null);
     if (!pin) {
       setSelectedRouteId(null);
       return;
     }
     setSelectedRouteId(pin.id);
     const cardEl = cardRefs.current.get(pin.id);
-    if (cardEl && viewMode !== 'map') {
-      cardEl.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'nearest',
+    const shouldOpenSheet =
+      viewMode === 'split' && sheetSnapRef.current === 'collapsed' && Boolean(cardEl);
+    if (shouldOpenSheet) {
+      setSheetSnap('half');
+    }
+    const scrollToCard = () => {
+      const targetEl = cardRefs.current.get(pin.id);
+      if (targetEl && viewMode !== 'map') {
+        targetEl.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'nearest',
+        });
+      }
+    };
+    if (shouldOpenSheet) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(scrollToCard);
       });
+    } else {
+      scrollToCard();
     }
   }, [viewMode]);
 
-  const handleLocateCard = useCallback((route: ExploreRouteEntry['route']) => {
+  const handleLocateCard = useCallback((entry: ExploreRouteEntry) => {
+    const { route } = entry;
     shouldPersistRef.current = true;
+    setPreviewFocusRequest(null);
     setSelectedRouteId(route.id);
     focusSeqRef.current += 1;
     setFocusRequest({
@@ -849,9 +1185,16 @@ function SearchResultsInner({
 
   const resetFilters = () => {
     originLookupTokenRef.current += 1;
+    earlierTokenRef.current += 1;
+    pendingPrependAnchorRef.current = null;
+    baseOffsetRef.current = 0;
+    loadingEarlierRef.current = false;
     shouldPersistRef.current = false;
     pendingScrollRestoreRef.current = null;
     navigationSnapshotLockedRef.current = false;
+    setBaseOffset(0);
+    setLoadingEarlier(false);
+    setLoadEarlierError(null);
     setQuery('');
     setDebouncedQuery('');
     setSelectedTags(new Set());
@@ -866,6 +1209,9 @@ function SearchResultsInner({
     setOriginPref(null);
     setActiveBounds(null);
     setSelectedRouteId(null);
+    setHoveredRouteId(null);
+    setFocusRequest(null);
+    setPreviewFocusRequest(null);
     setLocationInput('');
     setLocationMsg(null);
     clearManualLocation({ silent: true });
@@ -938,8 +1284,16 @@ function SearchResultsInner({
               'Loading routes…'
             ) : (
               <>
-                Showing <strong className="tabular">{items.length}</strong> of{' '}
-                <strong className="tabular">{total}</strong> routes
+                Showing{' '}
+                {baseOffset > 0 ? (
+                  <>
+                    <strong className="tabular">{baseOffset + 1}</strong>–
+                    <strong className="tabular">{baseOffset + items.length}</strong>
+                  </>
+                ) : (
+                  <strong className="tabular">{items.length}</strong>
+                )}{' '}
+                of <strong className="tabular">{total}</strong> routes
                 {effectiveOrigin && ` · Origin: ${effectiveOrigin.label}`}
                 {activeBounds && (
                   <>
@@ -1192,7 +1546,7 @@ function SearchResultsInner({
         {viewMode !== 'list' && (
           <div className="explore-map-pane">
             <ExploreMap
-              pins={pins}
+              pins={mapPins}
               pinsTruncated={pinsTruncated}
               totalMatching={total}
               selectedRouteId={selectedRouteId}
@@ -1202,11 +1556,13 @@ function SearchResultsInner({
               initialCenter={mapCenter}
               initialZoom={mapZoom}
               focusRequest={focusRequest}
+              previewFocusRequest={previewFocusRequest}
               distanceUnit={distanceUnit}
               theme={theme}
               loading={loading}
               onSelectPin={handleSelectPin}
               onHoverPin={setHoveredRouteId}
+              onPreviewLinkClick={handlePreviewLinkClick}
               onSearchArea={handleSearchArea}
               onClearArea={handleClearArea}
               onViewportChange={handleViewportChange}
@@ -1274,7 +1630,30 @@ function SearchResultsInner({
                 </div>
               ) : items.length > 0 ? (
                 <>
-                  <div className="explore-cards-grid" aria-busy={loading || loadingMore}>
+                  {hasEarlier && (
+                    <div className="explore-pagination-wrap" style={{ marginBottom: '1rem' }}>
+                      {loadEarlierError && (
+                        <div role="alert" style={{ textAlign: 'center', color: 'var(--course)', fontSize: '0.9rem' }}>
+                          Could not load earlier routes. {loadEarlierError}
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={() => void handleLoadEarlier()}
+                        disabled={loadingEarlier}
+                        aria-busy={loadingEarlier}
+                      >
+                        {loadingEarlier
+                          ? 'Loading earlier routes…'
+                          : loadEarlierError
+                            ? 'Retry loading earlier routes'
+                            : 'Show earlier routes'}
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="explore-cards-grid" aria-busy={loading || loadingMore || loadingEarlier}>
                     {items.map(({ route, stats }) => {
                       const isSelected = route.id === selectedRouteId;
                       const isHighlighted = route.id === hoveredRouteId;
@@ -1299,7 +1678,7 @@ function SearchResultsInner({
                           <button
                             type="button"
                             className="explore-card-locate-btn"
-                            onClick={() => handleLocateCard(route)}
+                            onClick={() => handleLocateCard({ route, stats })}
                             aria-label={`Show ${route.title} on map`}
                           >
                             <MapPin size={12} aria-hidden="true" />

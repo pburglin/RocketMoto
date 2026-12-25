@@ -6,6 +6,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+- RM-102/103. Local Chrome with tiles blocked, 10,002 matches, 20 initial cards and 400 pins. Back restored focus and position on cards 26 and 406 at 390 and 1366 px. Search this area persisted bounds. Local Supabase cross-tab sign-out and rider change cleared filters. All nine coincident Delhi pins selectable at 320, 390 and 1366 px. 675 tests, typecheck and build passed. Live checks pending.
+- RM-001. Registered six Spring Mountains photo credits and added batch counts to import tests. 34 batches validated with 65 rides, 105 photos and 195 tags. Publication awaits catalog owner selection.
+
+
 ### Spring Mountains and Red Rock · 01:40 Arizona
 
 RM-001, RM-003, RM-107. Staged [Lee Canyon](catalog/research/proposal-nv-156.md), [Deer Creek](catalog/research/proposal-nv-158.md) and [Red Rock Canyon Road](catalog/research/proposal-nv-159.md). No duplicate flagged against 359 public tracks, 62 staged tracks or each other. Checked six Commons photos and all three OSRM paths. Withheld Deer Creek terrain. The 34 validated batches now include 65 proposals, 105 photos and 195 tags. Local import, tag normalization and repeat checks left three new rides with nine tags. Chrome at 390 and 1366 px confirmed all 15 Maps stops, six credits and 326, 690 and 423 GPX points. Confirm publishing owner before production import.

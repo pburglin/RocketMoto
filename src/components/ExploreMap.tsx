@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -38,11 +38,13 @@ interface ExploreMapProps {
   initialCenter?: LatLng | null;
   initialZoom?: number | null;
   focusRequest?: { routeId: string; lat: number; lng: number; seq: number } | null;
+  previewFocusRequest?: { routeId: string; seq: number } | null;
   distanceUnit: DistanceUnit;
   theme: ThemeMode;
   loading?: boolean;
   onSelectPin: (pin: ExploreMapPin | null) => void;
   onHoverPin?: (routeId: string | null) => void;
+  onPreviewLinkClick?: (pin: ExploreMapPin) => void;
   onSearchArea: (bounds: ExploreBounds) => void;
   onClearArea: () => void;
   onViewportChange?: (viewport: ExploreMapViewport) => void;
@@ -74,21 +76,71 @@ function makePinIcon(pin: ExploreMapPin, isSelected: boolean, isHovered: boolean
   const size = isSelected ? 22 : 18;
   const cls = `rm-explore-pin${isSelected ? ' is-selected' : ''}${isHovered ? ' is-hovered' : ''}`;
   const label = escapeHtml(`${normalizeDisplayText(pin.title)} (${pin.surface})`);
+  const routeId = escapeHtml(pin.id);
   return L.divIcon({
     className: 'rm-explore-pin-icon',
-    html: `<span class="${cls}" style="background:${color};" role="button" tabindex="0" aria-label="${label}" aria-pressed="${isSelected}"></span>`,
+    html: `<span class="${cls}" data-route-id="${routeId}" style="background:${color};" role="button" tabindex="0" aria-label="${label}" aria-pressed="${isSelected}"></span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
   });
 }
 
-function makeClusterIcon(count: number): L.DivIcon {
+function applyPinState(
+  marker: L.Marker,
+  pin: ExploreMapPin,
+  isSelected: boolean,
+  isHovered: boolean,
+): void {
+  const color = SURFACE_COLORS[pin.surface] ?? SURFACE_COLORS.unknown;
+  const size = isSelected ? 22 : 18;
+  const label = `${normalizeDisplayText(pin.title)} (${pin.surface})`;
+
+  marker.setZIndexOffset(isSelected ? 600 : isHovered ? 500 : 300);
+
+  const wrapper = marker.getElement();
+  if (!wrapper) return;
+  wrapper.style.width = `${size}px`;
+  wrapper.style.height = `${size}px`;
+  wrapper.style.marginLeft = `${-size / 2}px`;
+  wrapper.style.marginTop = `${-size / 2}px`;
+
+  const el = wrapper.querySelector('.rm-explore-pin') as HTMLElement | null;
+  if (!el) return;
+  el.classList.toggle('is-selected', isSelected);
+  el.classList.toggle('is-hovered', isHovered);
+  el.style.background = color;
+  el.setAttribute('aria-label', label);
+  el.setAttribute('aria-pressed', String(isSelected));
+}
+
+const COINCIDENT_EPSILON = 1e-5; // ~1.1m latitude; stays clustered even at max zoom 18.
+
+function isCoincidentBounds(bounds: ExploreBounds): boolean {
+  return (
+    Math.abs(bounds.north - bounds.south) <= COINCIDENT_EPSILON &&
+    Math.abs(bounds.east - bounds.west) <= COINCIDENT_EPSILON
+  );
+}
+
+interface ClusterChooserState {
+  clusterId: string;
+  pinIds: string[];
+  lat: number;
+  lng: number;
+}
+
+function makeClusterIcon(count: number, clusterId: string, canChoose: boolean): L.DivIcon {
   const size = count >= 100 ? 44 : count >= 25 ? 38 : 34;
   const fontSize = count >= 100 ? 15 : 14;
-  const label = escapeHtml(`Cluster of ${count} routes. Activate to zoom in.`);
+  const label = escapeHtml(
+    canChoose
+      ? `Cluster of ${count} routes at this location. Activate to choose a route.`
+      : `Cluster of ${count} routes. Activate to zoom in.`,
+  );
+  const safeId = escapeHtml(clusterId);
   return L.divIcon({
     className: 'rm-explore-cluster-icon',
-    html: `<span class="rm-explore-cluster" style="width:${size}px;height:${size}px;font-size:${fontSize}px;" role="button" tabindex="0" aria-label="${label}">${count}</span>`,
+    html: `<span class="rm-explore-cluster" data-cluster-id="${safeId}" style="width:${size}px;height:${size}px;font-size:${fontSize}px;" role="button" tabindex="0" aria-label="${label}">${count}</span>`,
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
   });
@@ -120,11 +172,13 @@ export function ExploreMap({
   initialCenter = null,
   initialZoom = null,
   focusRequest = null,
+  previewFocusRequest = null,
   distanceUnit,
   theme,
   loading = false,
   onSelectPin,
   onHoverPin,
+  onPreviewLinkClick,
   onSearchArea,
   onClearArea,
   onViewportChange,
@@ -141,6 +195,30 @@ export function ExploreMap({
   onHoverPinRef.current = onHoverPin;
   const onViewportChangeRef = useRef(onViewportChange);
   onViewportChangeRef.current = onViewportChange;
+  const selectedRouteIdRef = useRef(selectedRouteId);
+  selectedRouteIdRef.current = selectedRouteId;
+  const hoveredRouteIdRef = useRef(hoveredRouteId);
+  hoveredRouteIdRef.current = hoveredRouteId;
+  const distanceUnitRef = useRef(distanceUnit);
+  distanceUnitRef.current = distanceUnit;
+
+  const pinMarkersRef = useRef<Map<string, { marker: L.Marker; pin: ExploreMapPin; cleanup: () => void }>>(new Map());
+  const clusterMarkersRef = useRef<Array<{
+    marker: L.Marker;
+    clusterId: string;
+    pinIds: string[];
+    lat: number;
+    lng: number;
+    cleanup: () => void;
+  }>>([]);
+  const prevSelectedPinIdRef = useRef<string | null>(selectedRouteId);
+  const prevHoveredPinIdRef = useRef<string | null>(hoveredRouteId);
+  const previewLinkRef = useRef<HTMLAnchorElement>(null);
+  const handledPreviewFocusSeqRef = useRef(0);
+  const chooserSelectRef = useRef<HTMLSelectElement>(null);
+  const focusPreviewAfterChooserRef = useRef<string | null>(null);
+  const chooserHeadingId = useId();
+  const chooserSelectId = useId();
 
   const isProgrammaticMoveRef = useRef(false);
   const tileErrorCountRef = useRef(0);
@@ -151,6 +229,79 @@ export function ExploreMap({
   const [zoom, setZoom] = useState<number>(() => clampZoom(initialZoom ?? EXPLORE_DEFAULT_ZOOM));
   const [viewportBounds, setViewportBounds] = useState<ExploreBounds | null>(activeBounds);
   const [hasUserMoved, setHasUserMoved] = useState(false);
+  const [clusterChooser, setClusterChooser] = useState<ClusterChooserState | null>(null);
+  const [chooserSelectedId, setChooserSelectedId] = useState('');
+
+  const pinsById = useMemo(() => {
+    const map = new Map<string, ExploreMapPin>();
+    for (const pin of pins) map.set(pin.id, pin);
+    return map;
+  }, [pins]);
+  const pinsByIdRef = useRef(pinsById);
+  pinsByIdRef.current = pinsById;
+
+  const chooserPins = useMemo(() => {
+    if (!clusterChooser) return [];
+    const list: ExploreMapPin[] = [];
+    for (const id of clusterChooser.pinIds) {
+      const pin = pinsById.get(id);
+      if (pin) list.push(pin);
+    }
+    list.sort((a, b) => normalizeDisplayText(a.title).localeCompare(normalizeDisplayText(b.title)));
+    return list;
+  }, [clusterChooser, pinsById]);
+
+  const effectiveChooserSelectedId = chooserPins.some((p) => p.id === chooserSelectedId)
+    ? chooserSelectedId
+    : chooserPins[0]?.id ?? '';
+
+  const closeClusterChooser = useCallback((restoreFocus: boolean) => {
+    const prev = clusterChooser;
+    setClusterChooser(null);
+    setChooserSelectedId('');
+    if (!restoreFocus || !prev) return;
+
+    window.requestAnimationFrame(() => {
+      const map = mapRef.current;
+      if (!map) return;
+
+      const exact = clusterMarkersRef.current.find((entry) => entry.clusterId === prev.clusterId);
+      const exactEl = exact?.marker.getElement()?.querySelector('.rm-explore-cluster') as HTMLElement | null;
+      if (exactEl) {
+        exactEl.focus({ preventScroll: true });
+        return;
+      }
+
+      const prevSet = new Set(prev.pinIds);
+      let bestEntry: (typeof clusterMarkersRef.current)[number] | null = null;
+      let bestDist = Number.POSITIVE_INFINITY;
+      for (const entry of clusterMarkersRef.current) {
+        if (!entry.pinIds.some((id) => prevSet.has(id))) continue;
+        const dLat = entry.lat - prev.lat;
+        const dLng = entry.lng - prev.lng;
+        const dist = dLat * dLat + dLng * dLng;
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestEntry = entry;
+        }
+      }
+      const fallbackClusterEl = bestEntry?.marker.getElement()?.querySelector('.rm-explore-cluster') as HTMLElement | null;
+      if (fallbackClusterEl) {
+        fallbackClusterEl.focus({ preventScroll: true });
+        return;
+      }
+
+      for (const id of prev.pinIds) {
+        const pinEl = pinMarkersRef.current.get(id)?.marker.getElement()?.querySelector('.rm-explore-pin') as HTMLElement | null;
+        if (pinEl) {
+          pinEl.focus({ preventScroll: true });
+          return;
+        }
+      }
+
+      map.getContainer().focus({ preventScroll: true });
+    });
+  }, [clusterChooser]);
 
   // Initialize Leaflet map once.
   useEffect(() => {
@@ -172,7 +323,8 @@ export function ExploreMap({
       zoomControl: true,
       scrollWheelZoom: true,
       fadeAnimation: !prefersReducedMotion(),
-      zoomAnimation: !prefersReducedMotion(),
+      // Avoid queued Leaflet zoom callbacks after a rapid transition to details.
+      zoomAnimation: false,
       markerZoomAnimation: !prefersReducedMotion(),
     });
 
@@ -215,7 +367,11 @@ export function ExploreMap({
 
     const onMoveEnd = () => syncViewport(true);
     const onZoomEnd = () => syncViewport(true);
-    const onMapClick = () => onSelectPinRef.current(null);
+    const onMapClick = () => {
+      setClusterChooser(null);
+      setChooserSelectedId('');
+      onSelectPinRef.current(null);
+    };
 
     map.on('moveend', onMoveEnd);
     map.on('zoomend', onZoomEnd);
@@ -247,6 +403,10 @@ export function ExploreMap({
     return () => {
       window.cancelAnimationFrame(rafId);
       ro?.disconnect();
+      for (const entry of pinMarkersRef.current.values()) entry.cleanup();
+      pinMarkersRef.current.clear();
+      for (const entry of clusterMarkersRef.current) entry.cleanup();
+      clusterMarkersRef.current = [];
       map.off('moveend', onMoveEnd);
       map.off('zoomend', onZoomEnd);
       map.off('click', onMapClick);
@@ -340,7 +500,7 @@ export function ExploreMap({
     isProgrammaticMoveRef.current = true;
     try {
       map.setView([focusRequest.lat, focusRequest.lng], targetZoom, {
-        animate: !prefersReducedMotion(),
+        animate: false,
       });
     } catch {
       // Ignore unmount races.
@@ -351,43 +511,112 @@ export function ExploreMap({
     }
   }, [focusRequest]);
 
-  // Escape clears selected preview card when map region has focus.
+  // Escape closes chooser (restoring cluster focus) or clears selected preview card.
   const handleKeyDownRegion = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Escape' && clusterChooser) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeClusterChooser(true);
+      return;
+    }
     if (e.key === 'Escape' && selectedRouteId) {
       e.stopPropagation();
       onSelectPinRef.current(null);
     }
-  }, [selectedRouteId]);
+  }, [clusterChooser, closeClusterChooser, selectedRouteId]);
+
+  // Clear stale chooser selection or close chooser when filters change.
+  useEffect(() => {
+    if (!clusterChooser) return;
+    if (chooserPins.length < 2) {
+      setClusterChooser(null);
+      setChooserSelectedId('');
+      return;
+    }
+    if (!chooserPins.some((p) => p.id === chooserSelectedId)) {
+      setChooserSelectedId(chooserPins[0].id);
+    }
+  }, [clusterChooser, chooserPins, chooserSelectedId]);
+
+  // Move focus into the route chooser select when a cluster chooser opens.
+  useEffect(() => {
+    if (!clusterChooser?.clusterId) return;
+    chooserSelectRef.current?.focus({ preventScroll: true });
+  }, [clusterChooser?.clusterId]);
 
   const clusters = useMemo(
     () => computeMapClusters(pins, zoom),
     [pins, zoom],
   );
 
-  // Render clustered markers and single route pins with full keyboard support.
+  // Reconcile clustered markers and stable route pins with full keyboard support.
   useEffect(() => {
     const map = mapRef.current;
     const layer = clusterLayerRef.current;
     if (!map || !layer) return;
 
-    layer.clearLayers();
-    const cleanups: Array<() => void> = [];
+    const activeEl = document.activeElement as HTMLElement | null;
+    const mapContainer = map.getContainer();
+    const wasFocusOnCluster = Boolean(
+      activeEl?.classList.contains('rm-explore-cluster') && mapContainer.contains(activeEl),
+    );
+    const focusedPinId = activeEl?.classList.contains('rm-explore-pin') && mapContainer.contains(activeEl)
+      ? activeEl.dataset.routeId ?? null
+      : null;
+
+    // Replace cluster markers when clusters change.
+    for (const entry of clusterMarkersRef.current) {
+      entry.cleanup();
+      layer.removeLayer(entry.marker);
+    }
+    clusterMarkersRef.current = [];
+
+    const nextPinIds = new Set<string>();
 
     for (const item of clusters) {
       if (item.kind === 'cluster') {
+        const currentZoom = clampZoom(map.getZoom());
+        const canChoose = currentZoom >= EXPLORE_MAX_ZOOM || isCoincidentBounds(item.bounds);
+
         const marker = L.marker([item.lat, item.lng], {
-          icon: makeClusterIcon(item.count),
+          icon: makeClusterIcon(item.count, item.id, canChoose),
           keyboard: false,
           zIndexOffset: 200,
         }).addTo(layer);
 
-        const zoomIntoCluster = (ev?: L.LeafletMouseEvent) => {
+        const activateCluster = (ev?: L.LeafletMouseEvent) => {
           if (ev) L.DomEvent.stopPropagation(ev);
+          const liveZoom = clampZoom(map.getZoom());
+          if (liveZoom >= EXPLORE_MAX_ZOOM || isCoincidentBounds(item.bounds)) {
+            const matched = item.pinIds
+              .map((id) => pinsByIdRef.current.get(id))
+              .filter((p): p is ExploreMapPin => Boolean(p))
+              .sort((a, b) => normalizeDisplayText(a.title).localeCompare(normalizeDisplayText(b.title)));
+            if (matched.length === 1) {
+              setClusterChooser(null);
+              setChooserSelectedId('');
+              focusPreviewAfterChooserRef.current = matched[0].id;
+              onSelectPinRef.current(matched[0]);
+              return;
+            }
+            if (matched.length >= 2) {
+              if (selectedRouteIdRef.current) onSelectPinRef.current(null);
+              setChooserSelectedId(matched[0].id);
+              setClusterChooser({
+                clusterId: item.id,
+                pinIds: matched.map((p) => p.id),
+                lat: item.lat,
+                lng: item.lng,
+              });
+              return;
+            }
+          }
+
           const padded = padBounds(item.bounds, 0.25);
-          const nextZoom = Math.min(EXPLORE_MAX_ZOOM, clampZoom(map.getZoom()) + 2);
+          const nextZoom = Math.min(EXPLORE_MAX_ZOOM, liveZoom + 2);
           isProgrammaticMoveRef.current = true;
           try {
-            if (Math.abs(item.bounds.north - item.bounds.south) < 0.002 && Math.abs(item.bounds.east - item.bounds.west) < 0.002) {
+            if (liveZoom >= 14 || (Math.abs(item.bounds.north - item.bounds.south) < 0.002 && Math.abs(item.bounds.east - item.bounds.west) < 0.002)) {
               map.setView([item.lat, item.lng], nextZoom, { animate: !prefersReducedMotion() });
             } else {
               map.fitBounds(
@@ -405,8 +634,8 @@ export function ExploreMap({
           }
         };
 
-        marker.on('click', zoomIntoCluster);
-        cleanups.push(() => marker.off('click', zoomIntoCluster));
+        marker.on('click', activateCluster);
+        let cleanupKey = () => {};
 
         const el = marker.getElement()?.querySelector('.rm-explore-cluster') as HTMLElement | null;
         if (el) {
@@ -414,44 +643,75 @@ export function ExploreMap({
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               e.stopPropagation();
-              zoomIntoCluster();
+              activateCluster();
             }
           };
           el.addEventListener('keydown', onKey);
-          cleanups.push(() => el.removeEventListener('keydown', onKey));
+          cleanupKey = () => el.removeEventListener('keydown', onKey);
         }
+
+        clusterMarkersRef.current.push({
+          marker,
+          clusterId: item.id,
+          pinIds: item.pinIds,
+          lat: item.lat,
+          lng: item.lng,
+          cleanup: () => {
+            marker.off('click', activateCluster);
+            cleanupKey();
+          },
+        });
         continue;
       }
 
       const pin = item.pin!;
-      const isSelected = pin.id === selectedRouteId;
-      const isHovered = pin.id === hoveredRouteId;
+      const pinId = pin.id;
+      nextPinIds.add(pinId);
+      const isSelected = pinId === selectedRouteIdRef.current;
+      const isHovered = pinId === hoveredRouteIdRef.current;
+      const tooltipText = `${escapeHtml(normalizeDisplayText(pin.title))} · ${escapeHtml(formatDistance(pin.distanceKm, distanceUnitRef.current))}`;
+
+      const existing = pinMarkersRef.current.get(pinId);
+      if (existing) {
+        existing.pin = pin;
+        const pos = existing.marker.getLatLng();
+        if (pos.lat !== pin.lat || pos.lng !== pin.lng) {
+          existing.marker.setLatLng([pin.lat, pin.lng]);
+        }
+        applyPinState(existing.marker, pin, isSelected, isHovered);
+        existing.marker.setTooltipContent(tooltipText);
+        continue;
+      }
+
       const marker = L.marker([pin.lat, pin.lng], {
         icon: makePinIcon(pin, isSelected, isHovered),
         keyboard: false,
         zIndexOffset: isSelected ? 600 : isHovered ? 500 : 300,
       }).addTo(layer);
 
-      const tooltipText = `${escapeHtml(normalizeDisplayText(pin.title))} · ${escapeHtml(formatDistance(pin.distanceKm, distanceUnit))}`;
       marker.bindTooltip(tooltipText, { direction: 'top', offset: [0, -10] });
+
+      const el = marker.getElement()?.querySelector('.rm-explore-pin') as HTMLElement | null;
 
       const onPinClick = (ev?: L.LeafletMouseEvent) => {
         if (ev) L.DomEvent.stopPropagation(ev);
-        onSelectPinRef.current(pin);
+        setClusterChooser(null);
+        setChooserSelectedId('');
+        const latestPin = pinMarkersRef.current.get(pinId)?.pin ?? pin;
+        onSelectPinRef.current(latestPin);
       };
-      const onMouseOver = () => onHoverPinRef.current?.(pin.id);
-      const onMouseOut = () => onHoverPinRef.current?.(null);
+      const onMouseOver = () => onHoverPinRef.current?.(pinId);
+      const onMouseOut = () => {
+        if (hoveredRouteIdRef.current === pinId && document.activeElement !== el) {
+          onHoverPinRef.current?.(null);
+        }
+      };
 
       marker.on('click', onPinClick);
       marker.on('mouseover', onMouseOver);
       marker.on('mouseout', onMouseOut);
-      cleanups.push(() => {
-        marker.off('click', onPinClick);
-        marker.off('mouseover', onMouseOver);
-        marker.off('mouseout', onMouseOut);
-      });
 
-      const el = marker.getElement()?.querySelector('.rm-explore-pin') as HTMLElement | null;
+      let cleanupDom = () => {};
       if (el) {
         const onKey = (e: KeyboardEvent) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -461,34 +721,126 @@ export function ExploreMap({
           }
         };
         const onFocus = () => {
-          marker.openTooltip();
-          onHoverPinRef.current?.(pin.id);
+          if (!marker.isTooltipOpen()) marker.openTooltip();
+          onHoverPinRef.current?.(pinId);
         };
         const onBlur = () => {
-          marker.closeTooltip();
-          onHoverPinRef.current?.(null);
+          if (marker.isTooltipOpen()) marker.closeTooltip();
+          if (hoveredRouteIdRef.current === pinId) {
+            onHoverPinRef.current?.(null);
+          }
         };
         el.addEventListener('keydown', onKey);
         el.addEventListener('focus', onFocus);
         el.addEventListener('blur', onBlur);
-        cleanups.push(() => {
+        cleanupDom = () => {
           el.removeEventListener('keydown', onKey);
           el.removeEventListener('focus', onFocus);
           el.removeEventListener('blur', onBlur);
-        });
+        };
+      }
+
+      pinMarkersRef.current.set(pinId, {
+        marker,
+        pin,
+        cleanup: () => {
+          marker.off('click', onPinClick);
+          marker.off('mouseover', onMouseOver);
+          marker.off('mouseout', onMouseOut);
+          cleanupDom();
+        },
+      });
+    }
+
+    // Remove pins no longer present in the current cluster set.
+    for (const [id, entry] of pinMarkersRef.current) {
+      if (!nextPinIds.has(id)) {
+        entry.cleanup();
+        layer.removeLayer(entry.marker);
+        pinMarkersRef.current.delete(id);
       }
     }
 
-    return () => {
-      for (const fn of cleanups) fn();
-      layer.clearLayers();
-    };
-  }, [clusters, selectedRouteId, hoveredRouteId, distanceUnit]);
+    // Keep focus on the map container if the focused cluster or pin disappeared.
+    const focusLost = !document.activeElement || !mapContainer.contains(document.activeElement);
+    if (focusLost && (wasFocusOnCluster || (focusedPinId && !nextPinIds.has(focusedPinId)))) {
+      mapContainer.focus({ preventScroll: true });
+    }
+  }, [clusters]);
+
+  // Update pin appearance, z-order and aria-pressed in place only for changed pins.
+  useEffect(() => {
+    const prevSelected = prevSelectedPinIdRef.current;
+    const prevHovered = prevHoveredPinIdRef.current;
+    prevSelectedPinIdRef.current = selectedRouteId;
+    prevHoveredPinIdRef.current = hoveredRouteId;
+
+    const changedIds = new Set<string>();
+    if (prevSelected && prevSelected !== selectedRouteId) changedIds.add(prevSelected);
+    if (selectedRouteId && selectedRouteId !== prevSelected) changedIds.add(selectedRouteId);
+    if (prevHovered && prevHovered !== hoveredRouteId) changedIds.add(prevHovered);
+    if (hoveredRouteId && hoveredRouteId !== prevHovered) changedIds.add(hoveredRouteId);
+
+    for (const id of changedIds) {
+      const entry = pinMarkersRef.current.get(id);
+      if (!entry) continue;
+      applyPinState(
+        entry.marker,
+        entry.pin,
+        id === selectedRouteId,
+        id === hoveredRouteId,
+      );
+    }
+  }, [selectedRouteId, hoveredRouteId]);
+
+  // Update tooltip distance labels in place when distance unit changes.
+  useEffect(() => {
+    for (const entry of pinMarkersRef.current.values()) {
+      const tooltipText = `${escapeHtml(normalizeDisplayText(entry.pin.title))} · ${escapeHtml(formatDistance(entry.pin.distanceKm, distanceUnit))}`;
+      entry.marker.setTooltipContent(tooltipText);
+    }
+  }, [distanceUnit]);
 
   const selectedPin = useMemo(
     () => (selectedRouteId ? pins.find((p) => p.id === selectedRouteId) ?? null : null),
     [pins, selectedRouteId],
   );
+
+  // Restore focus to the map preview "Open route" link once after Back navigation.
+  useEffect(() => {
+    if (!previewFocusRequest) return;
+    if (handledPreviewFocusSeqRef.current === previewFocusRequest.seq) return;
+    if (!selectedPin || selectedPin.id !== previewFocusRequest.routeId) return;
+    const linkEl = previewLinkRef.current;
+    if (!linkEl) return;
+    handledPreviewFocusSeqRef.current = previewFocusRequest.seq;
+    linkEl.focus({ preventScroll: true });
+  }, [previewFocusRequest, selectedPin]);
+
+  // Move focus to the preview "Open route" link after selecting a route from the cluster chooser.
+  useEffect(() => {
+    const targetId = focusPreviewAfterChooserRef.current;
+    if (!targetId || !selectedPin || selectedPin.id !== targetId) return;
+    const linkEl = previewLinkRef.current;
+    if (!linkEl) return;
+    focusPreviewAfterChooserRef.current = null;
+    linkEl.focus({ preventScroll: true });
+  }, [selectedPin]);
+
+  const showChooser = Boolean(clusterChooser && chooserPins.length >= 2);
+
+  const handleConfirmClusterChoice = useCallback((e: React.FormEvent) => {
+    e.preventDefault();
+    const chosen = chooserPins.find((p) => p.id === effectiveChooserSelectedId) ?? chooserPins[0];
+    if (!chosen) {
+      closeClusterChooser(true);
+      return;
+    }
+    setClusterChooser(null);
+    setChooserSelectedId('');
+    focusPreviewAfterChooserRef.current = chosen.id;
+    onSelectPinRef.current(chosen);
+  }, [chooserPins, closeClusterChooser, effectiveChooserSelectedId]);
 
   const showSearchAreaBtn = hasUserMoved && shouldShowSearchArea(viewportBounds, activeBounds);
 
@@ -537,7 +889,54 @@ export function ExploreMap({
           )}
         </div>
 
-        {selectedPin && (
+        {showChooser && (
+          <div
+            className="explore-cluster-chooser"
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby={chooserHeadingId}
+          >
+            <div className="explore-cluster-chooser-header">
+              <h3 id={chooserHeadingId} className="explore-pin-preview-title">
+                {chooserPins.length} routes at this point
+              </h3>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => closeClusterChooser(true)}
+                aria-label="Close route chooser"
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+            </div>
+            <form className="explore-cluster-chooser-controls" onSubmit={handleConfirmClusterChoice}>
+              <label htmlFor={chooserSelectId} className="explore-cluster-sr-label">
+                Choose a route at this starting point
+              </label>
+              <select
+                id={chooserSelectId}
+                ref={chooserSelectRef}
+                className="explore-cluster-select"
+                value={effectiveChooserSelectedId}
+                onChange={(e) => setChooserSelectedId(e.target.value)}
+              >
+                {chooserPins.map((pin) => {
+                  const surfaceLabel = pin.surface.charAt(0).toUpperCase() + pin.surface.slice(1);
+                  return (
+                    <option key={pin.id} value={pin.id}>
+                      {`${normalizeDisplayText(pin.title)} — ${surfaceLabel} · ${formatDistance(pin.distanceKm, distanceUnit)}`}
+                    </option>
+                  );
+                })}
+              </select>
+              <button type="submit" className="btn btn-primary btn-sm">
+                Show
+              </button>
+            </form>
+          </div>
+        )}
+
+        {!showChooser && selectedPin && (
           <div className="explore-pin-preview" role="region" aria-label="Selected route preview">
             <div style={{ minWidth: 0, flex: '1 1 180px' }}>
               <h3 className="explore-pin-preview-title">{normalizeDisplayText(selectedPin.title)}</h3>
@@ -551,7 +950,15 @@ export function ExploreMap({
               </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-              <Link to={`/routes/${selectedPin.id}`} className="btn btn-primary btn-sm">
+              <Link
+                ref={previewLinkRef}
+                to={`/routes/${selectedPin.id}`}
+                className="btn btn-primary btn-sm"
+                onClickCapture={(e) => {
+                  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  onPreviewLinkClick?.(selectedPin);
+                }}
+              >
                 Open route
               </Link>
               <button
@@ -566,7 +973,7 @@ export function ExploreMap({
           </div>
         )}
 
-        {tilesDegraded && !selectedPin && (
+        {tilesDegraded && !selectedPin && !showChooser && (
           <div className="explore-tile-error-banner" role="status" aria-live="polite">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
               <AlertTriangle size={14} color="var(--warn)" aria-hidden="true" />
