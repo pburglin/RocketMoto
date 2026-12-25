@@ -1,0 +1,130 @@
+[
+  {
+    "state": "CO",
+    "highway": "CO-72",
+    "title": "Coal Creek Canyon Drive",
+    "start": {
+      "lat": 39.86596,
+      "lng": -105.24096
+    },
+    "via": [
+      {
+        "lat": 39.8832,
+        "lng": -105.32294
+      },
+      {
+        "lat": 39.91076,
+        "lng": -105.35579
+      },
+      {
+        "lat": 39.92485,
+        "lng": -105.40436
+      },
+      {
+        "lat": 39.92308,
+        "lng": -105.41942
+      },
+      {
+        "lat": 39.935457,
+        "lng": -105.449448
+      }
+    ],
+    "end": {
+      "lat": 39.940053,
+      "lng": -105.503972
+    },
+    "description": "Climb west from the foothills along Coal Creek Canyon Drive. Follow CO 72 through Coal Creek and stay on the canyon road to its meeting with the Peak to Peak Highway.",
+    "accessNote": "Check COtrip for closures and winter conditions before departure. Watch for ice in shaded bends. The ride ends at CO 119.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/united-states/colorado/ride/coal-creek-golden-gate-canyon-loop",
+      "https://motorcyclecolorado.com/blog/took-a-ride-up-boulder-canyon-and-down-coal-creek-canyon/",
+      "https://www.codot.gov/projects/archives/co-72-coal-creek-canyon",
+      "https://www.cbsnews.com/colorado/news/colorado-highway-72-reopens-crews-repair-bridge-damage/"
+    ],
+    "photos": [
+      {
+        "title": "Entrance to Coal Creek Canyon.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Entrance_to_Coal_Creek_Canyon.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Entrance_to_Coal_Creek_Canyon.JPG",
+        "attribution": "Jeffrey Beall",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "CO 72 approaching the mouth of Coal Creek Canyon — Jeffrey Beall, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "Coal Creek, Boulder County, Colorado.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Coal_Creek%2C_Boulder_County%2C_Colorado.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Coal_Creek%2C_Boulder_County%2C_Colorado.JPG",
+        "attribution": "Jeffrey Beall",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 1,
+        "caption": "Coal Creek Canyon Drive through the village of Coal Creek — Jeffrey Beall, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 30.01,
+    "durationMinutes": 31,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 30.01,
+      "durationMinutes": 31,
+      "polyline": "giirF~ziaSE`BKjC]~IeArYKtBMfBQtAUrAWjA_@pAu@fC{FbQ_FfOwEnNaExLsFrPsAlEeCdImAtDiBbFy@pCkBzFuBnGgAzCc@rAa@tAU`AUrAQjAY|BYtBOhAg@jEOxAIdAI`BGpBEtBArA?bA?N@l@DrCPzDDx@@V@LL`BFv@@XFhADr@@d@A`@Ef@Ib@K`@Q`@KPUZs@t@]\\MPORIPITMf@I`@YbCe@tDIx@Ex@Ct@?`ADbAHhAFv@?d@Cf@Gf@Gb@Mh@Sf@Yf@OXy@xAKPgAdBwAvByBxCe@r@Yf@Wn@Qf@Mp@Gp@Ct@@zA?Z?nI?x@Cj@?JEz@EVI^IXMXOVORg@j@kAdAcBtASTMRIRIZCXCf@?t@?x@?j@Ch@Cv@G|@Af@?V@T@TDTFTHRLRLNNJNFN@P@PBD?NBPDPFDBHFJLNRRb@Rf@Xz@VbAPr@Nd@Ph@Rf@PZZj@d@n@^\\zBjBPPJNJPLTL^J^Lj@DNFPFJHJHJJJNHPF|Bh@PDb@L`@N\\NXTVVNPPZPZPb@L^H\\@HJh@Fj@Bh@?V?pA@xB?`A?f@?fE?JB|CBdA@hD?t@?V?XC\\GZGPINEFIJQRYVeBzAi@d@_@Z_@ZUTSVSVSXU`@Yj@KRmBbEe@|@Q^SZSRQROJWLQJSDWD]DwAHg@DC?[BYDQBQDMDQJUNUPk@b@wAhASNMNMNMPQZITCFIVGVW|AQdAMn@ITMXQZUXGFQRc@`@a@\\k@f@A@gCpBeBtA_@\\c@`@e@d@k@p@}@fAUVURMJQJc@Ty@f@QNOLORSXQ^OZOXU`@MLSTc@d@KLMLKNKPUd@KVK`@a@fBK\\KXGLEJGNILKJMJOHOFSBYD}@FUBM@MDOFMFMJMLOPOPMXO`@K\\Id@I^I\\Kd@Ol@Of@Sl@c@~@a@t@c@v@i@t@g@j@[`@MNIPMVKZK`@Gb@In@KfAG\\Mf@M\\ITKNOPSNQFSD]AQIMKKMIO_@aAAAGKMMIGOGOCM?MBODSLQTORMR]r@S\\[j@a@r@gApBe@x@c@r@QRONOLYPSJ]N[LSJk@XeAf@c@TMHONKREHELEZK|@ANAR?d@BPBPTfANv@Dx@AXYjAOb@Q\\MVCDMPOTSNq@j@_@PCBUJaBp@{Aj@MBe@LaAVwAXqAXaDd@g@HwAVsATaARUDOFKJILGNGXMh@_AtEEPO~@EXCXAXCPCREPIRS\\[f@SVKLKJKFOFs@Tg@RSJSJMHGHKNUd@y@vAy@xAo@bAeA|AS\\Sb@i@hAKXIZEZEZC\\AZEZEZIVKZMTQXORQNMHOHQFq@PUJOHWLUNOLWP]Pk@Zm@^e@V_@XYRoCtBqAx@eBz@oBx@OLq@`@uFjDg@Vm@Pe@HaAAmBM]Fg@NCBq@d@s@hAQx@CRUhB_@rCa@bDWdBUdAm@~A]~@o@jCE^SjA_@xCSpBKl@CPOl@Gj@Gh@?n@?bAPnANh@j@hAZx@VtAVtCHbBAz@IdBSrBDt@JlADx@AjAApCC~@?b@Bj@Dh@?f@St@[l@e@v@k@l@c@f@ORMRgAxBc@v@]z@O`@Mf@YjAOhAMz@UpA_@tAOt@Iv@Gx@K^Y\\c@R_C|@[XOXM`@Gr@IdB[vBUbA]jAqApDWfAQhAQjCGnI@VDt@@T?b@A^C^AHGn@K|@E`@E\\?^?^?R?f@?lAAtDArBAZAf@EXCXG\\Gb@En@Cp@Af@BRDPFLHHVPPJXJZTJD\\TNLNNJNJPFRBVDZB\\@NBb@Bh@Bf@Df@?ZCd@Iv@Cr@CfC?T?rA@b@@\\Df@Jv@F^B^HbAB^?ZCZEPOf@Un@KVGLIJGHKJUNQLSLc@T_@NMDMBK@I?GAICGAKEaAa@OEI?G?G?GDGDCHCF?D@H@FBFFJHJLLPLTNLFLFNDNDfA\\h@PFBRHNHDBBD@@@B@@@@?@@B@@?B?@?B?B?@?B?@?BAB?@A@AB?@A@A@A@A@A@C?A@A?G?I?GAKAQCKAK?K@IBKBKBQLOLMPMXKZENENALCJ?N?J@J@LBNFNBL?L@R?JCXOjAALGb@Mp@INGLKHMJSF[HMHQNOTMXGLELAB?@?@AB?@?@?B?@?@@B?@?@@@?@@@@@?@@@@@@@@?@@@?@?@?@?@?@A@?@AFCHKVYLKJGLENENGNELINGNOJKVa@Te@Xe@N[JKBCDAB?@?@?@?B?@?@@B?@@@@@@@@@@@B?@@B?@@@?B@B?B?@?L?LWtEG`AKbAOtAC^Ch@?^Dh@Dn@Fv@Bn@@dAClC?h@F`@FXJl@D`@Dj@Dp@?D@JDp@BXHPLHLBLARE\\IVAPFLHDL@P?F?FAROx@Mr@Mp@Qz@Kb@_@dBIZMl@g@|BGTIXM\\O^a@r@_@j@i@r@}@pAYd@Qf@Qj@Sl@Wz@U`@Q^Q\\OZEZ?R?PDNDJFJDFFFFFHFLDNANCTEFAJ?J?b@@VAPCLELGNQ\\[f@i@`@k@LQJMPMNIbBg@hAYnA]ZMNGzBeALEDADAF?D@D@B@BD@D?DANCJKJMFWFq@VOHOHOJMJOJcBnA]X[TOPONORKLw@fA]b@a@p@e@z@ILIJGFKFMFQHQJKFMHSN??m@d@MHEBUJ[LYJ[Ha@JWDQBU@_@?SDSBSFUHm@VWJODO@MAMEKIOMo@q@u@{@WUYS]WW_@GEICI?I@SBiA`@OJKLINITs@jFKz@CVAZ?V@`@@XB\\@NHj@DZDPNz@F^BN?J@N@R?^@p@BbC@p@?NAPAPCJCJCFGFEFWRu@d@OHGDKHIHCDGFGJCLCJCTKf@CPENCJGJGJGJGBGDIBE?I?EAGCOGMAMAK@I@IFKHIHILEHIRq@fBO\\]z@k@jAM\\MZQf@K\\M`@Od@Sd@O^Q\\ININ[h@[l@u@rAQZOVQVGHINSZMZUd@O`@Ob@Yx@Wh@_@v@c@z@OZc@p@]h@W`@a@r@Yf@k@fAUb@eAbB]l@[j@Wh@Sd@Qd@Up@Sx@WnA]bBEZGZCd@?n@?f@Df@Hp@Jl@Pt@Nb@JXP\\fA~BR`@`@n@R\\NXJZJZHd@Hf@L`AFr@Bx@HbCBn@Bb@F`@DXHVHVNTx@hA?@d@l@b@f@ZZVTZ\\NNPRNPNVFPHPXr@l@zAZ~@Ph@Ld@F^D`@Fl@Bn@Bn@Dl@Db@Df@H~@H|@Dn@Fn@D`@DZFXFXL^DJN^N`@^t@\\p@`AbBf@x@T\\T\\X\\d@j@DFPTLRLXHTJZNl@F`@Db@Fv@DlAL`DLhDJjCFz@Ft@H~@JjAJz@Bd@FlALhC@d@@d@A^C^G\\AFOr@eAlF]`BI`@If@Kj@K\\K`@[n@KLc@n@_BjBe@~@s@nBi@zAwClMk@rCe@pCoAtIw@rGgApE]pAYr@e@v@uAdBSVkAdBc@tAQ|AATCr@Q|DCxACz@MbAOx@]z@gAjBqCjDuArBi@~@wA|E[z@{@jB]rAc@jB_BzEE^Eh@@|@FvBDp@JrAd@vDTh@VZh@b@|@`@VHj@Xv@fA`A|A^p@Rt@Hp@E~AGrBCpBANE~@GjAYrCg@jEIz@Cj@BhDAzCErCG`BGjBQj@"
+    },
+    "details": {
+      "shortTitle": "Coal Creek Canyon Drive",
+      "subtitle": "CO-72 — From CO 93 to the Peak to Peak Highway",
+      "region": "Front Range, Colorado",
+      "highway": "CO-72",
+      "state": "CO",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check COtrip for closures and winter conditions before departure. Watch for ice in shaded bends. The ride ends at CO 119.",
+      "waypoints": [
+        {
+          "lat": 39.86596,
+          "lng": -105.24096
+        },
+        {
+          "lat": 39.8832,
+          "lng": -105.32294
+        },
+        {
+          "lat": 39.91076,
+          "lng": -105.35579
+        },
+        {
+          "lat": 39.92485,
+          "lng": -105.40436
+        },
+        {
+          "lat": 39.92308,
+          "lng": -105.41942
+        },
+        {
+          "lat": 39.935457,
+          "lng": -105.449448
+        },
+        {
+          "lat": 39.940053,
+          "lng": -105.503972
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/united-states/colorado/ride/coal-creek-golden-gate-canyon-loop",
+        "https://motorcyclecolorado.com/blog/took-a-ride-up-boulder-canyon-and-down-coal-creek-canyon/",
+        "https://www.codot.gov/projects/archives/co-72-coal-creek-canyon",
+        "https://www.cbsnews.com/colorado/news/colorado-highway-72-reopens-crews-repair-bridge-damage/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CO 93 junction west of Arvada",
+      "endName": "Peak to Peak Highway junction"
+    }
+  }
+]

@@ -178,6 +178,7 @@ const expectedBatches = {
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
   'california-j41.json': { routes: 1, photos: 2, tags: 3 },
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
+  'colorado-coal-creek.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-cumbres.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-foothills.json': { routes: 2, photos: 4, tags: 6 },
   'colorado-highways.json': { routes: 1, photos: 2, tags: 3 },
@@ -256,6 +257,23 @@ test('California G16 uses the corrected Carmel Valley endpoints and avoids the h
   for (let i = 1; i < path.length; i++) {
     assert.ok(projectPointToSegment(detour, path[i - 1], path[i]).distanceMeters > 250);
   }
+});
+
+test('Coal Creek Canyon Drive ends at the CO 119 junction and uses the canyon approach as the last via', () => {
+  const [route] = readBatch('colorado-coal-creek.json');
+  const [imported] = extractPayload(buildCatalogImport([route], owner).sql);
+  assert.equal(imported.details.state, 'CO');
+  assert.match(imported.title, /Coal Creek Canyon Drive/);
+  const junction = { lat: 39.940053, lng: -105.503972 };
+  const approach = { lat: 39.935457, lng: -105.449448 };
+  assert.deepEqual(imported.end, junction);
+  assert.equal(imported.details.waypoints.length, 7);
+  assert.deepEqual(imported.details.waypoints.at(-2), approach);
+  assert.deepEqual(imported.details.waypoints.at(-1), junction);
+  const path = decodePolyline5(imported.roadCache.polyline);
+  assert.ok(path.length >= 2);
+  assert.ok(haversineMeters(path.at(-1), junction) <= 10);
+  assert.ok(path.some(point => haversineMeters(point, approach) <= 10));
 });
 
 test('Colorado CO-17 ends at Cumbres Pass and avoids the former FR 119.1A waypoint', () => {

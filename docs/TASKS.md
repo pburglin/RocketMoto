@@ -4,6 +4,12 @@
 
 Work top to bottom within each priority. Keep IDs stable when reordering. Update this file at handoff, review, release or blockage. Unchecked means queued unless marked in progress, in review or blocked. Record the next action and evidence beside each active ID. Check off only after verification. Keep a dated completion history.
 
+## Delivery review · 2026-12-25
+
+### Coal Creek Canyon · 00:06 Arizona
+
+RM-001, 003. [Corrected draft 28](catalog/README.md#coal-creek-canyon--december-25-2026) cleared public validation. Two imports into local Supabase left 57 distinct rides, 89 photos, 171 tags, 57 stages and 57 road caches. Chrome at 390 and 1366 px verified seven Maps stops, both photo credits and all 1,353 GPX points. 564 tests, typecheck, build and offline release check passed. Refresh evidence before promotion. AZ 97 still needs two licensed ground photos after widening the search to 5.6 km.
+
 ## Delivery review · 2026-12-24
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
