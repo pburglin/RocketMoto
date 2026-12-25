@@ -862,3 +862,22 @@ test('Dutch regional motorcycle sources qualify only at the two reviewed article
     ]) assert.equal(hasRiderSource([other]), false, other);
   }
 });
+
+test('Chinese expressway names without intersection classes prompt one review, never a ban', async () => {
+  const check = (state: string, ...roads: object[]) => {
+    const steps = roads.map(road => ({ maneuver: { type: 'continue' }, ...road }));
+    return simulateOsrm({ routes: [{ ...osrmRoute, legs: [{ steps }] }] }, state);
+  };
+  const hunan = [{ ref: 'S10', name: '张花高速' }, { ref: 'S99', name: '龙吉高速' }];
+  for (const roads of [hunan, [{ name: 'Zhanghua Expressway' }], [{ name: 'LONGJI EXPRESSWAY' }]]) {
+    const result = await check('CN', ...roads);
+    assert.equal(result.status, 'needs_review');
+    assert.deepEqual(result.osrmCheck.issues, ['motorcycle_access_review:motorway']);
+    assert.deepEqual(result.warnings, ['osrm_issue:motorcycle_access_review:motorway']);
+    assert.deepEqual(result.blockers, []);
+    assert.equal((await check('ID', ...roads)).status, 'ready');
+  }
+  const ordinary = await check('CN', { ref: 'S345' }, { ref: 'G209' }, { ref: 'S10', name: '' });
+  assert.equal(ordinary.status, 'ready');
+  assert.deepEqual(ordinary.warnings, []);
+});

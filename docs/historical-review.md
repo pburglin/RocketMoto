@@ -98,7 +98,7 @@ All 17 match forward at 0 m with identical reported length. **Alias** means supp
 
 Rechecked the original draft polyline endpoints against declared start and finish by haversine distance. Neither draft qualifies for import.
 
-- **109, Wulingyuan to Fenghuang.** Start 23 m away, finish 270 m away. Hold for a verified public-road arrival outside any restricted streets and a segment-by-segment road check. [Hunan's published guidance](https://www.hunan.gov.cn/hnszf/hdjl/wxszsjh/xjgs/202505/t20250529_1110094103.html) describes motorcycle prohibitions on expressways. The G209 subtitle alone cannot establish which roads the saved path takes. No claim that the draft actually enters an expressway.
+- **109, Wulingyuan to Fenghuang.** Start 23 m away, finish 270 m away. Hold for a verified public-road arrival outside any restricted streets and a segment-by-segment road check. [Hunan's published guidance](https://www.hunan.gov.cn/hnszf/hdjl/wxszsjh/xjgs/202505/t20250529_1110094103.html) describes motorcycle prohibitions on expressways. The G209 subtitle alone cannot establish which roads the saved path takes. The December 24 step audit below confirms two expressway sections.
 - **140, Hangzhou.** Start 328 m away, finish 195 m away. Reject this itinerary. [Hangzhou's municipal notice](https://zfgb.hangzhou.gov.cn/10/105220253/t121220253054/519491.shtml) describes urban motorcycle restrictions with limited exceptions. The draft provides no basis for general visitor access. Moving a waypoint would leave the access issue unresolved.
 
 Three previously matched Indonesian drafts also failed the 250 m screen. Live public tracks independently reproduced the finish offsets for Lombok Mandalika (114, 333 m), Borobudur (144, 261 m) and Soreang to Kawah Putih (146, 325 m). Preserve all three pending verification of the intended parking or access point.
@@ -131,3 +131,13 @@ All eleven unmatched Dutch drafts reproduced their cached polylines using the or
 | 130 | 15.0 | 210 | Replace unnamed intermediate stop. Use actual street names toward the harbour. |
 
 [Three replacement stop sequences](catalog/research/netherlands.json) avoid the motorway segments and erroneous stops. Draft 74 now follows N225 for 24.85 km. Draft 77 covers 10.05 km including 8.48 km of N736. Draft 130 follows Harlingerweg, Rijksweg and N390 toward Zuiderhaven over 8.46 km. No U-turns, reported snap offsets or corridor matches surfaced against 359 public tracks, 24 proposals or each other. These short rides still need rider reports, current access verification and relevant licensed photos. Keep them outside the import set.
+
+## China road audit · December 24, 2026
+
+Replaying the original ordered stops through OSRM driving reproduced all three saved paths. [Replacement research segments](catalog/research/china.json) use [OpenStreetMap contributors’ data](https://www.openstreetmap.org/copyright).
+
+- **107.** The original S322 label conflicts with the mapped S345 references. [Ningguo’s project description](https://www.ningguo.gov.cn/News/show/1683428.html) identifies the S345 section to Banqiao. The replacement follows 103.74 km of Ningjing Road with X061, X076 and X074 co-designations. The municipal project covers only part of this alignment. A [September holiday notice](https://www.ningguo.gov.cn/OpennessContent/show/3826718.html) illustrates temporary controls and cannot verify access today.
+- **109.** Hold the original. OSRM identified 11.90 km on S10 张花高速 and 53.32 km on S99 龙吉高速, a U-turn and a 271 m finish snap. The validator now detects the motorway names even without intersection classes. [Hunan’s May 2026 discussion](https://jtt.hunan.gov.cn/xxgk/gzdt/mtkjt/202605/t20260525_33985953.html) describes draft legislation. It cannot establish permission on these roads. The separate 44.68 km G209 proposal omits the entire northern approach and ends outside the original destination. Do not describe it as starting at Wulingyuan.
+- **140.** Reject. The validator flagged the start offset, and the middle stop also snapped nearly 277 m. The urban access issue remains.
+
+Both replacements had zero reported snap distances and no U-turns. No corridor matches surfaced against 359 public paths, 27 staged proposals or each other. Both lack verified motorcycle access, rider references and destination photographs.
