@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Restore privilege audit · 20:15 Arizona
+
+- RM-106, 302. The [restore comparison](SELF-HOSTING.md#compare-restored-data-before-migration) now checks effective guest and rider grants. 68 of 70 summaries matched. Both differences were confined to three PostGIS metadata objects. Temporarily matching their grants in a rolled-back local transaction reproduced all 70 summaries. Separate rollback controls detected private column exposure, missing RPC and table grants, schema access changes and a new sequence. Original restore retained its narrower grants. No production changes.
+
 ### Restore rehearsal · 20:12 Arizona
 
 - Release check. Restored a synthetic schema 12 database into an isolated database using a custom PostgreSQL archive without publications or subscriptions. All 60 table comparisons and three security and routine comparisons matched across 10,032 routes and nine test accounts. The restored Explore RPC returned a result. Changing one synthetic title flagged only routes and rollback restored the match. [Reproduction and limits](SELF-HOSTING.md#compare-restored-data-before-migration). Production backup and pre-upgrade rehearsal still pending CLI authorization.

@@ -186,7 +186,9 @@ With local PostgreSQL service definitions and a private temporary directory, run
 )
 ```
 
-Keep the comparison files private and dispose of them after verification. A mismatch requires investigation before migration. This compares table data, policies and RLS flags for public, auth and storage, plus public routine definitions. It does not verify sequence positions, role memberships, grants, external storage objects, archive authenticity or working authentication. Run the application checks separately.
+Keep the comparison files private and dispose of them after verification. A mismatch requires investigation before migration. This compares table data, policies and RLS flags for public, auth and storage, plus public routine definitions. For anon and authenticated it also compares effective permissions and grant options on public relations, columns, routines and sequences, plus schema privileges for public, auth, storage and extensions. Both roles must exist. Compare matching PostgreSQL major versions. It does not verify sequence positions, role membership graphs, future default grants, external storage objects, archive authenticity or working authentication.
+
+Investigate extension table and column differences separately. A local restore recreated the PostGIS geography_columns, geometry_columns and spatial_ref_sys objects with fewer direct permissions than the source. Compare information_schema.table_privileges and column_privileges, then confirm extension ownership through pg_depend. Do not automatically grant broader access to make a checksum match. Run the application checks separately.
 
 ### Rollback policy
 
