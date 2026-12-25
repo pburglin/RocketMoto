@@ -1,7 +1,9 @@
+import { reviewedRoutePins } from '../data/reviewedRoutePins.ts';
 import type { LatLng, RouteItem } from '../types.ts';
 import { waypointsMatchExact } from './polyline.ts';
 
 export interface RoadGuidance {
+  hideReviewedPins?: boolean;
   alternative?: 'tamiami';
   reviewedAt: string;
   text: string;
@@ -208,7 +210,9 @@ function matchesReviewedWaypoints(
   );
 }
 
-export function reviewedRoadGuidance(
+const REVIEWED_ROUTE_PINS_AT = '2026-12-25T16:36:00Z';
+
+function existingReviewedRoadGuidance(
   route: Pick<RouteItem, 'id' | 'title'> & { waypoints?: readonly LatLng[] },
 ): RoadGuidance | null {
   if (route.id === 'ed55d92b-6c39-4930-9d28-e45805a50836' && route.title === 'Moki Dugway') return mokiDugway;
@@ -237,4 +241,31 @@ export function reviewedRoadGuidance(
     return matchesReviewedWaypoints(route.waypoints, newCastleBufordRoadWaypoints) ? newCastleBufordRoad : null;
   }
   return null;
+}
+
+export function reviewedRoadGuidance(
+  route: Pick<RouteItem, 'id' | 'title'> & { waypoints?: readonly LatLng[] },
+): RoadGuidance | null {
+  if (Object.prototype.hasOwnProperty.call(reviewedRoutePins, route.id)) {
+    const entry = reviewedRoutePins[route.id];
+    if (route.title !== entry.title) return null;
+    if (!matchesReviewedWaypoints(route.waypoints, entry.waypoints)) {
+      // A saved-pin edit must not suppress the broader NPS seasonal alert.
+      const prior = existingReviewedRoadGuidance(route);
+      return prior ? { ...prior, hideReviewedPins: true } : null;
+    }
+    const existing = existingReviewedRoadGuidance(route);
+    if (existing) {
+      return {
+        ...existing,
+        text: existing.text.includes(entry.notice) ? existing.text : `${existing.text} ${entry.notice}`,
+      };
+    }
+    return {
+      reviewedAt: REVIEWED_ROUTE_PINS_AT,
+      text: entry.notice,
+      sources: [],
+    };
+  }
+  return existingReviewedRoadGuidance(route);
 }

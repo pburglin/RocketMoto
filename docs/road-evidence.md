@@ -258,3 +258,44 @@ All 37 previously flagged public polylines still matched the last audit. Recheck
 For each sequence request OSRM driving with overview=full and geometries=polyline. Compare the decoded output against the stored track in trip order. Every input snapped within 0.4 m. On New Castle’s reversed result, 1,900 vertices, compareAgencyPath at 100 m intervals measured at most 88.2 m stored to calculated and 86.6 m calculated to stored. Forward vertices 38–50 were absent in the reverse result. Routing data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 These checks test point selection. Google Maps calculates its own route. The links exclude planner stops. They do not determine author intent or establish road access. Rucker's description mentions Camp Rucker. The [Forest Service project record](https://www.fs.usda.gov/sopa/components/reports/sopa-110305-2023-04.pdf#page=6) locates a former campground off 74 E, a distinct destination from the Price Canyon endpoint. Keep the route flagged pending clarification.
+
+## Two-direction routing audit · December 25, 2026
+
+Use scripts/review-route-pins.mjs on the original encoded track, vertex indexes and fresh forward and reverse OSRM driving responses with full polyline5 geometry. Check ordered snapping within 20 m. Compare both tracks at every vertex in both directions by interpolating the corresponding position at the same fractional distance along the other line. Reject offsets above 100 m or length differences above 2%. These are screening thresholds. OSRM and Google Maps can choose different roads. No assertion of current access or route safety follows from these tests.
+
+For the remaining 26 routes with missed waypoints, keep endpoints, take the closest stored vertex for each intermediate pin away from the ends, then bisect the longest intervals up to five points. On failures repeat without the extra midpoints. The table reports maximum ordered offsets in meters rounded up, forward / reverse. A dash means no second pass. A held result leaves the author's original data unchanged. Routing data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+| Route | Five pins | Reduced set | Alternate link |
+| --- | ---: | ---: | --- |
+| Columbus to FDR State Park Loop | 2071 / 6879 | 22 / 4986 | Held |
+| Johns Mountain to Cloudland Canyon | 0 / 195 | 0 / 195 | Held |
+| Harriman State Park | 0 / 3126 | 0 / 3083 | Held |
+| Wheeler Peak Scenic Drive | 0 / 83 | — | Reviewed |
+| Lamoille Canyon Scenic Byway | 0 / 6619 | 0 / 51 | Reviewed |
+| Geiger Grade | 0 / 167 | 0 / 167 | Held |
+| Silver State Highway | 0 / 0 | — | Reviewed |
+| Klamath River Highway (CA-96) | 0 / 0 | — | Reviewed |
+| Carroll Summit (NV-722) | 0 / 414 | 0 / 414 | Held |
+| Valley of Fire Scenic Drive (Mouse's Tank Rd) | 0 / 64 | — | Reviewed |
+| Route des Cretes (Vosges Mountains) | 0 / 234 | 0 / 234 | Held |
+| Dordogne Valley Scenic Run (Sarlat to Rocamadour) | 0 / 5829 | 0 / 5829 | Held |
+| Glencoe & Glen Etive (A82) | 0 / 35 | — | Reviewed |
+| Atlantic Highway (A39, Barnstaple to Bude) | 0 / 1647 | 0 / 1647 | Held |
+| Zeeland Bridge & Oosterschelde Causeway | 0 / 1045 | 0 / 2860 | Held |
+| Tizi n'Test Pass (Asni to Taroudant) | 1261 / 1157 | 0 / 367 | Held |
+| Gallipoli Peninsula (Eceabat to Cape Helles) | 1 / 3071 | 1 / 1482 | Held |
+| Mardin to Midyat (Mesopotamian Plains) | 0 / 6955 | 0 / 215 | Held |
+| Yangshuo Li River & Ten-Mile Gallery | 0 / 3503 | 0 / 433 | Held |
+| Berastagi to Parapat (Simarjarunjung Ridge) | 0 / 798 | 0 / 798 | Held |
+| Lombok Mandalika & South Coast | 0 / 1172 | 0 / 843 | Held |
+| Gorges du Tarn (Florac to Millau) | 0 / 135 | 0 / 135 | Held |
+| El Kelaa M'Gouna Valley of Roses | 2 / 54 | — | Reviewed |
+| Mutianyu Great Wall Run (Huairou, Beijing) | 0 / 1870 | 0 / 2198 | Held |
+| Borobudur & Menoreh Hills (Central Java) | 0 / 1341 | 0 / 953 | Held |
+| Soreang to Kawah Putih (Ciwidey) | 137 / 570 | 138 / 578 | Held |
+
+### New Castle loop correction
+
+The earlier proximity check missed a loop-order error. Although all but 13 original vertices were present on the reverse preview, the route reached the two branches in the wrong order. The maximum ordered difference was 2,299 m. Replacing the shared approach pins with vertices 1027 and 1228 corrected the loop but left a 113 m difference in town. Dropping vertex 1196 shortened the loop by about 5 km.
+
+The revised sequence is 0, 42, 1027, 1196, 1228, 1898. Split into legs of five and two points with the fifth pin shared. Reverse the full sequence before splitting for the opposite direction. Both joins matched exactly. Joined previews scored 0 m forward and 11.74 m reverse at worst, rounded up. Walker Lake and Rucker retained exact matches under the ordered screen. These results supersede the New Castle indexes in the earlier comparison.

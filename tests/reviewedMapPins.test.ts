@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { reviewedRoutePins } from '../src/data/reviewedRoutePins.ts';
 import { resolveReviewedMapPins } from '../src/lib/reviewedMapPins.ts';
+import { reviewedRoadGuidance } from '../src/lib/roadGuidance.ts';
 import type { LatLng } from '../src/types.ts';
 
 const WALKER_LAKE_ID = '5b6ee717-b444-4fa3-8f52-ac7cc63f9fa0';
@@ -172,5 +174,87 @@ test('resolveReviewedMapPins handles pre-abort, mid-digest abort, missing crypto
     if (originalCrypto) {
       Object.defineProperty(globalThis, 'crypto', originalCrypto);
     }
+  }
+});
+
+test('reviewedRoutePins manifest entries guard road guidance by title and bidirectional waypoints', () => {
+  const existingExpectedSources = new Map<string, string>([
+    ['7ff8e544-a103-467c-89b8-60b2852fe3ae', 'https://www.nps.gov/grba/planyourvisit/conditions.htm?fullweb=1'],
+    ['6061844f-82e1-4ad3-b67b-af32f10c3855', 'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1'],
+    ['8edec430-a892-460b-abbe-6ddacf19a1c8', 'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1'],
+  ]);
+
+  for (const [id, entry] of Object.entries(reviewedRoutePins)) {
+    const forward = entry.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }));
+    const reversed = [...forward].reverse();
+    const stale = forward.map((p, i) => (i === 0 ? { lat: p.lat + 0.001, lng: p.lng } : p));
+
+    const forwardGuidance = reviewedRoadGuidance({ id, title: entry.title, waypoints: forward });
+    assert.ok(forwardGuidance, `expected guidance for ${id} (${entry.title})`);
+    assert.ok(forwardGuidance.text.includes(entry.notice), `expected notice in guidance for ${id}`);
+
+    const reverseGuidance = reviewedRoadGuidance({ id, title: entry.title, waypoints: reversed });
+    assert.ok(reverseGuidance, `expected reversed guidance for ${id} (${entry.title})`);
+    assert.ok(reverseGuidance.text.includes(entry.notice), `expected notice in reversed guidance for ${id}`);
+    assert.deepEqual(reverseGuidance, forwardGuidance);
+
+    const expectedSourceUrl = existingExpectedSources.get(id);
+    if (expectedSourceUrl) {
+      assert.ok(
+        forwardGuidance.sources.some((s) => s.url === expectedSourceUrl),
+        `expected preserved source ${expectedSourceUrl} for ${id}`,
+      );
+      assert.ok(forwardGuidance.text.length > entry.notice.length, `expected preserved advisory text for ${id}`);
+    } else {
+      assert.equal(forwardGuidance.reviewedAt, '2026-12-25T16:36:00Z');
+      assert.equal(forwardGuidance.text, entry.notice);
+      assert.deepEqual(forwardGuidance.sources, []);
+    }
+
+    assert.equal(reviewedRoadGuidance({ id, title: `${entry.title} (wrong)`, waypoints: forward }), null);
+    if (entry.title === 'Wheeler Peak Scenic Drive') {
+      const alert = reviewedRoadGuidance({ id, title: entry.title, waypoints: stale });
+      assert.equal(alert?.hideReviewedPins, true);
+      assert.match(alert?.text ?? '', /National Park Service/);
+      assert.equal(reviewedRoadGuidance({ id, title: entry.title })?.hideReviewedPins, true);
+      continue;
+    }
+    assert.equal(reviewedRoadGuidance({ id, title: entry.title, waypoints: stale }), null);
+    assert.equal(reviewedRoadGuidance({ id, title: entry.title }), null);
+  }
+});
+
+test('reviewedRoutePins manifest entries are registered and hash-guarded in resolveReviewedMapPins', async () => {
+  const originalSubtle = globalThis.crypto.subtle;
+  const originalDigest = originalSubtle.digest.bind(originalSubtle);
+  let digestCalls = 0;
+
+  try {
+    Object.defineProperty(originalSubtle, 'digest', {
+      configurable: true,
+      value: async (algorithm: AlgorithmIdentifier, input: BufferSource) => {
+        digestCalls += 1;
+        return originalDigest(algorithm, input);
+      },
+    });
+
+    for (const [id, entry] of Object.entries(reviewedRoutePins)) {
+      assert.match(entry.hash, /^[0-9a-f]{64}$/, `expected lowercase SHA-256 hex for ${id}`);
+      assert.ok(entry.indexes.length > 0, `expected non-empty indexes for ${id}`);
+      const maxIndex = Math.max(...entry.indexes);
+      assert.ok(Number.isInteger(maxIndex) && maxIndex >= 0, `expected valid maxIndex for ${id}`);
+
+      const callsBefore = digestCalls;
+      assert.equal(await resolveReviewedMapPins(id, makeTrack(maxIndex)), null);
+      assert.equal(digestCalls, callsBefore, `expected short track to skip digest for ${id}`);
+
+      assert.equal(await resolveReviewedMapPins(id, makeTrack(maxIndex + 1)), null);
+      assert.equal(digestCalls, callsBefore + 1, `expected mismatched full-length track to hit digest guard for ${id}`);
+    }
+  } finally {
+    Object.defineProperty(originalSubtle, 'digest', {
+      configurable: true,
+      value: originalDigest,
+    });
   }
 });

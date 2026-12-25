@@ -1,3 +1,4 @@
+import { reviewedRoutePins } from '../data/reviewedRoutePins.ts';
 import { encodePolyline5 } from './polyline.ts';
 import { isValidLatLng } from './routeConfidence.ts';
 import type { LatLng } from '../types.ts';
@@ -8,6 +9,7 @@ interface ReviewedMapPinConfig {
 }
 
 const REVIEWED_MAP_PIN_CONFIGS: Readonly<Record<string, ReviewedMapPinConfig>> = {
+  ...reviewedRoutePins,
   // Walker Lake
   '5b6ee717-b444-4fa3-8f52-ac7cc63f9fa0': {
     hash: 'ad8fc00eb76ad85520e4ddd3e556fca9cd80c2eaca57d840a602fc932dd58334',
@@ -16,7 +18,7 @@ const REVIEWED_MAP_PIN_CONFIGS: Readonly<Record<string, ReviewedMapPinConfig>> =
   // New Castle
   'f6ffc1a9-918d-4cfa-8b84-70430e39105e': {
     hash: '639bc21573c40bcd0072de45a289cbdcdc24b8cd983aa1909e67bd4050aa42d7',
-    indexes: [0, 540, 1196, 1570, 1898],
+    indexes: [0, 42, 1027, 1196, 1228, 1898],
   },
   // Rucker
   'faefa0a0-4de3-4d1a-875a-3e5e5652add2': {

@@ -725,14 +725,12 @@ export function RouteDetails() {
 
   const mapsSegments = buildGoogleMapsSegments(activeRoute.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
   const reviewedMapPinsSegments =
-    trackReady && guidance && loadedTrack.reviewedMapPins?.length
+    trackReady && guidance && !guidance.hideReviewedPins && loadedTrack.reviewedMapPins?.length
       ? buildGoogleMapsSegments(
           reversed ? [...loadedTrack.reviewedMapPins].reverse() : loadedTrack.reviewedMapPins,
           GOOGLE_MAPS_MAX_INTERMEDIATE,
         )
       : [];
-  const reviewedMapPinsUrl =
-    reviewedMapPinsSegments.length === 1 ? reviewedMapPinsSegments[0].url : null;
   const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
   const hasPreservedGpx = Boolean(provenance.preservedTrack && provenance.preservedTrack.length >= 2);
   const confidenceAssessment = memoizedConfidence!;
@@ -1014,20 +1012,25 @@ export function RouteDetails() {
                             </a>
                           ))}
                         </div>
-                        {reviewedMapPinsUrl && (
+                        {reviewedMapPinsSegments.length > 0 && (
                           <div style={{ marginTop: '0.65rem', display: 'grid', gap: '0.25rem' }}>
-                            <a
-                              href={reviewedMapPinsUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{ textDecoration: 'underline', fontWeight: 600, justifySelf: 'start' }}
-                            >
-                              Open saved track pins in Google Maps
-                            </a>
+                            {reviewedMapPinsSegments.map((segment) => (
+                              <a
+                                key={segment.index}
+                                href={segment.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ textDecoration: 'underline', fontWeight: 600, justifySelf: 'start' }}
+                              >
+                                {reviewedMapPinsSegments.length === 1
+                                  ? 'Open saved track pins in Google Maps'
+                                  : `Open saved track pins in Google Maps · Leg ${segment.index + 1} of ${segment.total}`}
+                              </a>
+                            ))}
                             <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
                               Uses points on the saved track, omitting original off-track pins and custom stops. Google Maps may still reroute.
+                              {reviewedMapPinsSegments.length > 1 && ' Legs share endpoints. Plan all legs before departure and only switch when parked.'}
                               {route.id === 'faefa0a0-4de3-4d1a-875a-3e5e5652add2' && ' Uses the Price Canyon end of the saved track.'}
-                              {route.id === 'f6ffc1a9-918d-4cfa-8b84-70430e39105e' && reversed && ' An alternate street is possible near New Castle when reversed.'}
                             </p>
                           </div>
                         )}

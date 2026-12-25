@@ -23,3 +23,9 @@
 2. Confirm whether the SR 227 approach from Elko (`40.83251, -115.76296`) is intended alongside `LAMOILLE CANYON` (`57660`).
 3. Verify the full stored polyline against USFS MVUM (`57660`), beyond the single vertex check (`1.11 m` offset).
 4. Confirm live road status and any active closures or restrictions via dated USFS orders before staging.
+
+## Full track check · December 25
+
+The public cache and stage both contained the three original coordinates. Compare the 880-vertex public track with [NDOT](https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1) objects 62615 (SR 227) and 50823 (Lamoille Road) plus Forest Service 23121372 using compareAgencyPath at 100 m intervals. All 498 track samples lay within 18.1 m of those roads. The federal feature alone covered 177 of 498 within 100 m. In the opposite comparison 176 of 184 federal samples were within 100 m, with the remaining road extending beyond the stored ride.
+
+Two extra approach pins led to a large reverse detour. Retaining only track vertices 0, 683 and 879 gave ordered offsets below 51 m both ways. The alternate link omits the original displaced stop. Verify intended destination and current access separately.
