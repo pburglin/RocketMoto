@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Superior and Morenci · 22:46 Arizona
+
+RM-003, 107. [Resolved the Superior connector](catalog/README.md#superior-and-morenci-follow-up--december-24-2026). Staged surface breakdowns reached 18/56. Verify the remaining Morenci inventory gap near 33.092, −109.369. Local Chrome confirmed Copper Corridor at both widths. 541 tests, typecheck, build and offline release check passed.
+
 ### Arizona pavement · 22:43 Arizona
 
 RM-003, 107. [ADOT travel surface comparison](catalog/README.md#arizona-pavement-review--december-24-2026) added 12 breakdowns, reaching 17/56 staged rides. Confirm Copper Corridor and Coronado Trail separately. Local Chrome verified all 12 surface bars and source links at 390 and 1366 px. 541 tests, typecheck, build and offline release check passed.

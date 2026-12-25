@@ -69,7 +69,8 @@
     ],
     "sources": [
       "https://www.motorcycleroads.com/motorcycle-roads/arizona/superior-winkleman-globe-triangle",
-      "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89"
+      "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
     ],
     "distanceKm": 147.25,
     "durationMinutes": 146,
@@ -132,11 +133,16 @@
       ],
       "sources": [
         "https://www.motorcycleroads.com/motorcycle-roads/arizona/superior-winkleman-globe-triangle",
-        "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89"
+        "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Superior",
-      "endName": "Superior"
+      "endName": "Superior",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
     }
   },
   {
