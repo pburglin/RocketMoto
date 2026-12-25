@@ -1,0 +1,1326 @@
+[
+  {
+    "state": "FR",
+    "highway": "D290",
+    "title": "Gorges de l’Ardèche",
+    "description": "Follow the D290 past the Pont d’Arc area, then climb above the gorge and descend toward Saint-Martin-d’Ardèche.",
+    "accessNote": "Use designated overlooks for stops. Expect slow traffic near the river and check departmental closures before setting out.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/france/rhone-alpes-inc/tour/gorges-de-lardeche-ardeche",
+      "https://www.ardeche-guide.com/equipement-loisir/route-touristique-des-gorges-de-lardeche-39923/",
+      "https://www.ardeche.fr/demarches/routes/je-suis-un-usager/jai-besoin-de-connaitre-les-conditions-de-circulation-en-ardeche/",
+      "https://www.data.gouv.fr/datasets/bd-topo-r"
+    ],
+    "photos": [
+      {
+        "title": "Ardeche-pont-d-arc.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ardeche-pont-d-arc.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Ardeche-pont-d-arc.JPG",
+        "attribution": "Mboesch",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Pont d’Arc above the Ardèche — Mboesch, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "start": {
+      "lat": 44.399276,
+      "lng": 4.389725
+    },
+    "end": {
+      "lat": 44.305297,
+      "lng": 4.563163
+    },
+    "via": [
+      {
+        "lat": 44.382695,
+        "lng": 4.413695
+      },
+      {
+        "lat": 44.371902,
+        "lng": 4.448659
+      },
+      {
+        "lat": 44.34678,
+        "lng": 4.475176
+      },
+      {
+        "lat": 44.332785,
+        "lng": 4.514586
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 36.55,
+    "durationMinutes": 45,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 36.55,
+      "durationMinutes": 45,
+      "polyline": "mv~mGwjxYDSBODSDSL}@Hq@LkBFy@D{@Di@FiAVsETsE@WHcBBk@?O?MAQ?IDI@K?KCIB[Jw@Hs@Dg@?_@C{A?kA@s@By@Bk@Fm@Hu@LmALcAHi@Jm@FUH[d@_Bd@{Ab@sAPe@Zc@Zc@|AoBn@m@ZW\\Ol@K^GxASpBWbEk@b@?PDNHNTLZRt@\\tAFHxBtDZTPJNDP@LCJCPMRSLW`A_CZgAD_@Be@?c@I{BAm@Bc@F[Ti@h@aAd@k@f@]LOLOZm@L_@Hc@Fc@F]Xw@d@uAT_@NQPOPELBVFR?RENINM\\c@f@q@Z_@HGHELAd@Ev@Cf@HJAJGPCL?RBZ?b@UNINGNCr@QrACp@NdANjARJ@\\Pp@\\NPP^HJLDNBPA`@Gf@?\\ERKHKFIHQPc@Po@ZuBLw@T}@b@mBPoAPwABg@Dm@?S?[?i@?]A_@COAMCSIWK_@IUK[ISKSIOGKGEKEIAK?M?C@ODYJODOBK@G?KAIEMGOGqBkAUKMAO@MFMFc@R]NUFWHsA^MBK@I@KAICKGIGGIGKGQGUI[Ke@IWEUEUE[Io@IcAEi@A]Bg@@O@SBUDQDQHUL_@Pi@Rg@BEFOJQHOJONOPOLMNMd@WPMNGJELC`AIPCJEJGhAy@TOHEFCJEPGJAL?Z?T@J@PB|@Lt@LhAP\\DX@PBN@T?^?r@AZ?V@R@VBR@F@LA\\CVCl@ATCLA^CTEJChAUjAUb@ONIZMTKPKTMJIDEDGJMJQFQHOFIPULORSLMFKFKFMLc@Pk@^oAh@gBt@eCHc@D_@B[@W?W?Y?WC]C_@Ge@Ga@GSEUw@cCEQEUEq@EcACYOq@sAmDu@uBOa@iBkFY}@e@{Au@mD]mBSgCk@uHCy@Au@EeE?W@QBQDM^cA^cAJa@BM?K?MCOCMEKIO}@wA{@qAcBsBkBsBk@s@e@g@U]W_@w@uAqAwBKWIWa@wAGSISIOCGEEMKKG]SKIIIGKGMMe@q@aCOk@GUCWEWOyAGk@MgAk@eFSsBGm@Ie@GUIS[u@ISESCMCYG{@Ae@AW@i@@O@IBCBEBABAD@B@DDBD@H?JAJEb@AN?J@J@LBPDNFPJPfA~AV\\Xd@R\\R\\Xn@Tj@l@|AN\\LVJNJNRV~@x@fAbAXVPLtAp@z@`@j@\\ZX\\b@d@x@`@r@PVPTXZ\\^p@n@\\VNLHLFPBT@V?v@?TBPFLFJHFTNLHJJHJHLN\\Vr@b@z@x@rALPFHJHJFJFrAh@LDN@N@PAPCVGd@Q~Ao@pDqALEDAFAD?J?H@D?FBXFFBH?FADAh@SRI@CBA@A@C@E@C@E@G?I?GCIAGCIEEGGo@e@a@[KIGIEEEGCGCIAGAIAG?K?K?I?IBK@GJUf@u@dBwCFMDMBOBOBQ@Q@[?YAk@Aq@?U@U?QBQBOBOHQBGBEHKLMJGLELCN?H@VFPHTHF@F@FAFAHCJGDEBEDGBGBMBK@Q?S@Q@kA?OAM?KCKS}BW}CG]EUKYIQMSMOUSUQWMSIWGUAQASEGGGECKCIAI?I@K@IDIDEHIRMf@YLIHIDGDIDIBIPo@VeABKDKFIHGFAHAF@FDHFLJj@l@RNRJt@V@?PFRDNBN?N?NENILKHKHODKDODUZuARm@`@kA^gANYRSt@{@`@e@|@wAv@yAFSBS@MAKCKEKe@{@w@oAIQGQCMCQ]iCEWGOs@qAEQEQCSAS?cA?]CWMs@UgAUu@w@kBGUEUAe@?c@C]E_@Ik@Iy@Cg@?uA@wBDo@Hs@BSDOBIBGFGFGHCHAJ?HBFDFFFHDLBP@PBhA@V@RBNBN^|@`BtDhArBhBzC^l@z@rAhCtDf@t@FJHLHNFNbAhCFJHJHDHBH?HCHGFIDQBQ?c@Aa@Em@WoCASAUBWBUDQFON]`@q@J[DYD_@Ba@?qBAsDIiAMcAq@kEg@oDGg@E_@Ei@Am@BcD?k@A_@E[I[KWKUaAeBi@s@eAkAcAcAMUIUEQAQAQBQBODMFKFKNMPKn@U~@a@^WVWZe@Xo@Pu@Fe@D_@Dy@@o@BoABUFQHOJKPKRANBJBHFVT\\Z`@^`@XXLz@^xD|AbA\\XJNDJ?NCVKNKHKFOFUBW?S?IAOGYIYeA{CgA}COc@Me@O{@YkBIi@wAkJCSAQ?Q?M@Q@MF_@LWHMHILMPGLAJA\\Br@H|Eb@ZBL?LCJEHGLMHKHOFQBSBO?O?SASCQCQ_ByDYy@g@eCc@cCEWCS?WBUHUHMJGNIHAJ?PDHDHHHLHRtAxDZl@RTlBbBfA~@jAbAHNJRDPDVHz@FXFTZx@Xn@TZ^X`Ab@XTJLJTLh@DPDLPTz@r@XTJPJTJ^NZnAnBNZJVp@~BHVJTFJJLt@j@l@b@NLNFP?hAOH?H@F@JDHJJNNVNRbAtAn@|@b@j@Xf@f@jAf@dAZbATbAH\\FLFJv@j@LNLNVb@`@p@HNFNJZLn@HXFJHJHFJDJDL@N@ZAPARCf@IVCP?P@L@LDVJjBt@f@RfA^NBN?JCHCNKHIFMFQDQHe@Hk@LeAD]BSDQDMHKHIHGFCJAL@LFNJX^b@j@JJJJLDLBRCRERGLGHIJMHODKDQBQ?S?SASGg@Kq@E[AO?O?I?M@WDUDSHUHQFGDGHGHEb@Sl@Ub@SPGJAHAN?NBRFPHnAf@RFRFJ@J@J?HAJCFEHEHIDIDGDOFOFYD]B}@By@FeCDeB?U?UCQEQi@gBESCUGiACWEWCKCKEMGKKMIKg@e@GKIKCMCMAK@M@K@GBMBK\\y@DQBQ?M?MAKCIEOGKEGo@s@GIGKEMAKAK?K@I@I@IBIFIHGLILETGn@QbAYbAYt@SRGRIHEHGBEDEBGDGNc@FQBEBGBCBEDEHCLGt@U~@[ZIBAD?J?J@J@f@HTDL?R?LALCXKVO^WXWVSJMHQHWDUD[Fc@BMDMFKJKFG|@w@`@YJGNId@QpBk@^ODCFEDGBGFKDOFWBWB[Fy@B[?M?KAMCMGIEEECGAG?G@EBKFk@b@WPSHSFQBO?YCYIyF}AUIUOMQMSmAyBIMaBuCKSGSE[?[D[HWPUdBmBT]Rg@FQBSDe@L}B@c@Du@BWDUDQDQRc@fAuBJYHYDUBS@YASAUEQGQUg@Q]e@{@o@eAaAaBeBcDiAwBs@yAs@uA[s@Ys@g@yAk@aBo@gBWu@Sm@Ia@AY?I@UBMDQHOHKFEHEHCPCP@zHt@bB`@nA\\\\JTJz@l@t@j@~@t@NDNDPAPIJKJOFOBS@[EYMg@k@iBWw@Yu@Yk@iA{AcIwJeAgA{@{@cAcASWSUc@o@}@uAe@m@]_@OOs@s@s@u@u@q@o@e@uAg@s@Sa@QYU[e@Og@Gg@?_@@_@F_@J]N[TSRKZIzAWZGNKFGFGDKFMBO@O?WEUOc@Ym@GQGQEQCS?Q@UFWR_@pBeEnAiC`@y@Zm@Xc@NOTSrAy@|FmDtAs@^KPCXC|@Ed@Al@?zB?nGIlBGZGPEPITMTQPURU`@q@l@wAt@iBJ_@Ha@Da@@a@Ae@Eg@Ke@Oc@k@kAUo@G]KaAOyAIo@KUKQc@c@]SIIAAOYIa@?c@Hc@NYLGPEZEnBO\\CR@PDbC~@zB`Ad@RXJjAf@v@^LDNBPDR?j@?fAGbAEd@C`@?Z@d@Jf@NNDdA\\VFj@LVAHCJCNMLSHYDY@a@@_@?sA?_@?_CAMAOAMAMEQGOKWMSKMWSWS}B}AOKOMMSKUCMAGAW@QBSHUHQX_@X_@Ra@Na@H]F[Fm@Dq@JwAP}B?U@QASCQCGCOMUQOQKYEY?{CVwAL[@U?U?UCk@Kc@Kc@Qc@Yi@a@mAgAwBmBu@m@eCwBm@k@i@s@QSMUOYO[K[M_@q@wC[wAs@eDCMGUAEKi@Ic@Ge@UcCi@mFAKKeA[aD_@_ESsBYsBUcBOmAk@cEMcAEc@?[?WBUFQFOHKFGTOvCmAjBs@t@MjCGXA~FSrJ[XA`@AbAC`@Ev@Oj@Ml@S|Ak@NGbA_@~CmArBs@v@Sv@WrE{AbB_@d@MPIRKNMNOHOFQFY@YAUEUIQKOOMSK[GY@_AC[?]@[DYFcCt@}@X_@JM@M?MEIIEEEGCICGAGAIAG?I@I@KDKDMHKLGPG\\KdA[b@O`@WbByAb@c@HKDMDO?Q?OCOMk@CO?Q@I@GDIFITMZOh@Wh@UPKLMNMJQFOBOFa@HSHKLGP?^Nb@RL@L?HCFGFIDM@Q?MCKKUgA{AOSGKEMEKAMAO?K@OBMDKDKHORYVWbAaADGDIDIDIv@mC`@qADUDS?U@SA]Cg@CaACeACkAAe@C[AMCKEIEGIIIEsAi@IGEIEKAKAI@K?IBKBGDGFEDCh@OVGRGJEJIHIHMDMDOBOBONcDH}BJ{BPuBNiBHwBBQBODMFIFIHEJEJAL?JDHDJHHHFLDPDXHxAHnAD^F`@`@hBLj@Lt@Bb@@h@BzBAn@Cl@E~@Er@@P@NBLDLHJJHFBJ?HAFADCLONWR]T]f@m@LORQrC{BTc@n@eA\\_@vAeAz@q@RQFKHOFUDY@YAYC{AG}BKqBEw@?MCg@?U?S@UBSDMDMJMHIHEJCJAH@JBJDHHHJFNDNBL?R?TA^?V@TBRBRNh@Nd@Vz@DTFXFb@Fh@BZB\\BZD\\@HBJBHBHDLHPLNNNh@^HHFHDJ@J@JCLCJEJIHcAn@GFGDIHIL_@l@w@pA{@vAEJAHAFAF?F?F@H@HBHDHp@`AJNFJBJBJARCNCHEDGFIDIDgA`@OHKJILENAL?L@PBR\\dBJl@DT@T?N?LC`@AZ?N?H@B?B?D@FDJDHFHFDFDHB|B`@hARd@HTBX@XCRCRE\\IZKb@MJIJINOLSFQDQ@OAQEe@?GAG?G@G@K@KBGBEDEFEDCFCl@K\\GJEJGJMJOHSHSN_@DOFKHKFIHGHEb@IJEPGNMHKRYN[\\u@HUDWFq@DQDQFMFMx@qAT]JQHWFYF[BS@UAc@Cm@?O?QBKDKHMLIHAH?J@VBNBN?NCJEXSvAaAROr@e@ROROd@[n@a@pA_Aj@_@d@[\\MLGn@Wl@[PQRW~@mAV_@hAyATQTMRERC`@D|A\\L@JAHADCJElAaAJIHEHGHGlAk@~@c@LGFEv@_@XQHER[JWJw@Jy@DUJcAHa@FYPa@^s@d@w@FKp@}@z@aAdB}Ah@e@~AyAp@w@l@aABC"
+    },
+    "details": {
+      "shortTitle": "Gorges de l’Ardèche",
+      "subtitle": "D290 — Vallon-Pont-d’Arc to Saint-Martin-d’Ardèche",
+      "region": "Ardèche, France",
+      "highway": "D290",
+      "state": "FR",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Use designated overlooks for stops. Expect slow traffic near the river and check departmental closures before setting out.",
+      "waypoints": [
+        {
+          "lat": 44.399276,
+          "lng": 4.389725
+        },
+        {
+          "lat": 44.382695,
+          "lng": 4.413695
+        },
+        {
+          "lat": 44.371902,
+          "lng": 4.448659
+        },
+        {
+          "lat": 44.34678,
+          "lng": 4.475176
+        },
+        {
+          "lat": 44.332785,
+          "lng": 4.514586
+        },
+        {
+          "lat": 44.305297,
+          "lng": 4.563163
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/france/rhone-alpes-inc/tour/gorges-de-lardeche-ardeche",
+        "https://www.ardeche-guide.com/equipement-loisir/route-touristique-des-gorges-de-lardeche-39923/",
+        "https://www.ardeche.fr/demarches/routes/je-suis-un-usager/jai-besoin-de-connaitre-les-conditions-de-circulation-en-ardeche/",
+        "https://www.data.gouv.fr/datasets/bd-topo-r"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Vallon-Pont-d’Arc",
+      "endName": "Saint-Martin-d’Ardèche",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 302
+        },
+        {
+          "distanceKm": 0.2,
+          "elevationFt": 290
+        },
+        {
+          "distanceKm": 0.4,
+          "elevationFt": 284
+        },
+        {
+          "distanceKm": 0.6,
+          "elevationFt": 283
+        },
+        {
+          "distanceKm": 0.8,
+          "elevationFt": 283
+        },
+        {
+          "distanceKm": 1,
+          "elevationFt": 285
+        },
+        {
+          "distanceKm": 1.2,
+          "elevationFt": 285
+        },
+        {
+          "distanceKm": 1.4,
+          "elevationFt": 290
+        },
+        {
+          "distanceKm": 1.6,
+          "elevationFt": 310
+        },
+        {
+          "distanceKm": 1.8,
+          "elevationFt": 327
+        },
+        {
+          "distanceKm": 2,
+          "elevationFt": 319
+        },
+        {
+          "distanceKm": 2.2,
+          "elevationFt": 313
+        },
+        {
+          "distanceKm": 2.4,
+          "elevationFt": 296
+        },
+        {
+          "distanceKm": 2.6,
+          "elevationFt": 296
+        },
+        {
+          "distanceKm": 2.8,
+          "elevationFt": 319
+        },
+        {
+          "distanceKm": 3,
+          "elevationFt": 321
+        },
+        {
+          "distanceKm": 3.2,
+          "elevationFt": 315
+        },
+        {
+          "distanceKm": 3.4,
+          "elevationFt": 299
+        },
+        {
+          "distanceKm": 3.6,
+          "elevationFt": 294
+        },
+        {
+          "distanceKm": 3.8,
+          "elevationFt": 297
+        },
+        {
+          "distanceKm": 4,
+          "elevationFt": 302
+        },
+        {
+          "distanceKm": 4.2,
+          "elevationFt": 293
+        },
+        {
+          "distanceKm": 4.4,
+          "elevationFt": 285
+        },
+        {
+          "distanceKm": 4.6,
+          "elevationFt": 292
+        },
+        {
+          "distanceKm": 4.8,
+          "elevationFt": 322
+        },
+        {
+          "distanceKm": 5,
+          "elevationFt": 327
+        },
+        {
+          "distanceKm": 5.2,
+          "elevationFt": 333
+        },
+        {
+          "distanceKm": 5.4,
+          "elevationFt": 337
+        },
+        {
+          "distanceKm": 5.6,
+          "elevationFt": 334
+        },
+        {
+          "distanceKm": 5.8,
+          "elevationFt": 316
+        },
+        {
+          "distanceKm": 6,
+          "elevationFt": 301
+        },
+        {
+          "distanceKm": 6.2,
+          "elevationFt": 293
+        },
+        {
+          "distanceKm": 6.4,
+          "elevationFt": 284
+        },
+        {
+          "distanceKm": 6.6,
+          "elevationFt": 278
+        },
+        {
+          "distanceKm": 6.8,
+          "elevationFt": 324
+        },
+        {
+          "distanceKm": 7,
+          "elevationFt": 386
+        },
+        {
+          "distanceKm": 7.2,
+          "elevationFt": 454
+        },
+        {
+          "distanceKm": 7.4,
+          "elevationFt": 520
+        },
+        {
+          "distanceKm": 7.6,
+          "elevationFt": 582
+        },
+        {
+          "distanceKm": 7.8,
+          "elevationFt": 648
+        },
+        {
+          "distanceKm": 8,
+          "elevationFt": 696
+        },
+        {
+          "distanceKm": 8.2,
+          "elevationFt": 760
+        },
+        {
+          "distanceKm": 8.4,
+          "elevationFt": 826
+        },
+        {
+          "distanceKm": 8.6,
+          "elevationFt": 893
+        },
+        {
+          "distanceKm": 8.8,
+          "elevationFt": 953
+        },
+        {
+          "distanceKm": 9,
+          "elevationFt": 983
+        },
+        {
+          "distanceKm": 9.2,
+          "elevationFt": 1014
+        },
+        {
+          "distanceKm": 9.4,
+          "elevationFt": 1066
+        },
+        {
+          "distanceKm": 9.6,
+          "elevationFt": 1042
+        },
+        {
+          "distanceKm": 9.8,
+          "elevationFt": 997
+        },
+        {
+          "distanceKm": 10,
+          "elevationFt": 955
+        },
+        {
+          "distanceKm": 10.2,
+          "elevationFt": 911
+        },
+        {
+          "distanceKm": 10.4,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 10.6,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 10.8,
+          "elevationFt": 807
+        },
+        {
+          "distanceKm": 11,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 11.2,
+          "elevationFt": 839
+        },
+        {
+          "distanceKm": 11.4,
+          "elevationFt": 853
+        },
+        {
+          "distanceKm": 11.6,
+          "elevationFt": 884
+        },
+        {
+          "distanceKm": 11.8,
+          "elevationFt": 905
+        },
+        {
+          "distanceKm": 12,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 12.2,
+          "elevationFt": 984
+        },
+        {
+          "distanceKm": 12.4,
+          "elevationFt": 1032
+        },
+        {
+          "distanceKm": 12.6,
+          "elevationFt": 1083
+        },
+        {
+          "distanceKm": 12.8,
+          "elevationFt": 1111
+        },
+        {
+          "distanceKm": 13,
+          "elevationFt": 1074
+        },
+        {
+          "distanceKm": 13.2,
+          "elevationFt": 1051
+        },
+        {
+          "distanceKm": 13.4,
+          "elevationFt": 1016
+        },
+        {
+          "distanceKm": 13.6,
+          "elevationFt": 1003
+        },
+        {
+          "distanceKm": 13.8,
+          "elevationFt": 997
+        },
+        {
+          "distanceKm": 14,
+          "elevationFt": 982
+        },
+        {
+          "distanceKm": 14.2,
+          "elevationFt": 960
+        },
+        {
+          "distanceKm": 14.4,
+          "elevationFt": 943
+        },
+        {
+          "distanceKm": 14.6,
+          "elevationFt": 924
+        },
+        {
+          "distanceKm": 14.8,
+          "elevationFt": 918
+        },
+        {
+          "distanceKm": 15,
+          "elevationFt": 906
+        },
+        {
+          "distanceKm": 15.2,
+          "elevationFt": 908
+        },
+        {
+          "distanceKm": 15.4,
+          "elevationFt": 888
+        },
+        {
+          "distanceKm": 15.6,
+          "elevationFt": 856
+        },
+        {
+          "distanceKm": 15.8,
+          "elevationFt": 859
+        },
+        {
+          "distanceKm": 16,
+          "elevationFt": 866
+        },
+        {
+          "distanceKm": 16.2,
+          "elevationFt": 893
+        },
+        {
+          "distanceKm": 16.4,
+          "elevationFt": 877
+        },
+        {
+          "distanceKm": 16.6,
+          "elevationFt": 862
+        },
+        {
+          "distanceKm": 16.8,
+          "elevationFt": 884
+        },
+        {
+          "distanceKm": 17,
+          "elevationFt": 920
+        },
+        {
+          "distanceKm": 17.2,
+          "elevationFt": 958
+        },
+        {
+          "distanceKm": 17.4,
+          "elevationFt": 935
+        },
+        {
+          "distanceKm": 17.6,
+          "elevationFt": 904
+        },
+        {
+          "distanceKm": 17.8,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 18,
+          "elevationFt": 959
+        },
+        {
+          "distanceKm": 18.2,
+          "elevationFt": 964
+        },
+        {
+          "distanceKm": 18.4,
+          "elevationFt": 924
+        },
+        {
+          "distanceKm": 18.6,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 18.8,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 19,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 19.2,
+          "elevationFt": 944
+        },
+        {
+          "distanceKm": 19.4,
+          "elevationFt": 950
+        },
+        {
+          "distanceKm": 19.6,
+          "elevationFt": 985
+        },
+        {
+          "distanceKm": 19.8,
+          "elevationFt": 982
+        },
+        {
+          "distanceKm": 20,
+          "elevationFt": 966
+        },
+        {
+          "distanceKm": 20.2,
+          "elevationFt": 937
+        },
+        {
+          "distanceKm": 20.4,
+          "elevationFt": 896
+        },
+        {
+          "distanceKm": 20.6,
+          "elevationFt": 862
+        },
+        {
+          "distanceKm": 20.8,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 21,
+          "elevationFt": 806
+        },
+        {
+          "distanceKm": 21.2,
+          "elevationFt": 812
+        },
+        {
+          "distanceKm": 21.4,
+          "elevationFt": 817
+        },
+        {
+          "distanceKm": 21.6,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 21.8,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 22,
+          "elevationFt": 809
+        },
+        {
+          "distanceKm": 22.2,
+          "elevationFt": 838
+        },
+        {
+          "distanceKm": 22.4,
+          "elevationFt": 854
+        },
+        {
+          "distanceKm": 22.6,
+          "elevationFt": 846
+        },
+        {
+          "distanceKm": 22.8,
+          "elevationFt": 825
+        },
+        {
+          "distanceKm": 23,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 23.2,
+          "elevationFt": 861
+        },
+        {
+          "distanceKm": 23.4,
+          "elevationFt": 876
+        },
+        {
+          "distanceKm": 23.6,
+          "elevationFt": 918
+        },
+        {
+          "distanceKm": 23.8,
+          "elevationFt": 940
+        },
+        {
+          "distanceKm": 24,
+          "elevationFt": 907
+        },
+        {
+          "distanceKm": 24.2,
+          "elevationFt": 895
+        },
+        {
+          "distanceKm": 24.4,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 24.6,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 24.8,
+          "elevationFt": 859
+        },
+        {
+          "distanceKm": 25,
+          "elevationFt": 834
+        },
+        {
+          "distanceKm": 25.2,
+          "elevationFt": 817
+        },
+        {
+          "distanceKm": 25.4,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 25.6,
+          "elevationFt": 869
+        },
+        {
+          "distanceKm": 25.8,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 26,
+          "elevationFt": 863
+        },
+        {
+          "distanceKm": 26.2,
+          "elevationFt": 864
+        },
+        {
+          "distanceKm": 26.4,
+          "elevationFt": 861
+        },
+        {
+          "distanceKm": 26.6,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 26.8,
+          "elevationFt": 867
+        },
+        {
+          "distanceKm": 27,
+          "elevationFt": 868
+        },
+        {
+          "distanceKm": 27.2,
+          "elevationFt": 898
+        },
+        {
+          "distanceKm": 27.4,
+          "elevationFt": 933
+        },
+        {
+          "distanceKm": 27.6,
+          "elevationFt": 934
+        },
+        {
+          "distanceKm": 27.8,
+          "elevationFt": 900
+        },
+        {
+          "distanceKm": 28,
+          "elevationFt": 865
+        },
+        {
+          "distanceKm": 28.2,
+          "elevationFt": 852
+        },
+        {
+          "distanceKm": 28.4,
+          "elevationFt": 819
+        },
+        {
+          "distanceKm": 28.6,
+          "elevationFt": 808
+        },
+        {
+          "distanceKm": 28.8,
+          "elevationFt": 803
+        },
+        {
+          "distanceKm": 29,
+          "elevationFt": 799
+        },
+        {
+          "distanceKm": 29.2,
+          "elevationFt": 790
+        },
+        {
+          "distanceKm": 29.4,
+          "elevationFt": 764
+        },
+        {
+          "distanceKm": 29.6,
+          "elevationFt": 723
+        },
+        {
+          "distanceKm": 29.8,
+          "elevationFt": 688
+        },
+        {
+          "distanceKm": 30,
+          "elevationFt": 650
+        },
+        {
+          "distanceKm": 30.2,
+          "elevationFt": 630
+        },
+        {
+          "distanceKm": 30.4,
+          "elevationFt": 622
+        },
+        {
+          "distanceKm": 30.6,
+          "elevationFt": 590
+        },
+        {
+          "distanceKm": 30.8,
+          "elevationFt": 547
+        },
+        {
+          "distanceKm": 31,
+          "elevationFt": 504
+        },
+        {
+          "distanceKm": 31.2,
+          "elevationFt": 457
+        },
+        {
+          "distanceKm": 31.4,
+          "elevationFt": 413
+        },
+        {
+          "distanceKm": 31.6,
+          "elevationFt": 380
+        },
+        {
+          "distanceKm": 31.8,
+          "elevationFt": 364
+        },
+        {
+          "distanceKm": 32,
+          "elevationFt": 374
+        },
+        {
+          "distanceKm": 32.2,
+          "elevationFt": 408
+        },
+        {
+          "distanceKm": 32.4,
+          "elevationFt": 431
+        },
+        {
+          "distanceKm": 32.6,
+          "elevationFt": 385
+        },
+        {
+          "distanceKm": 32.8,
+          "elevationFt": 345
+        },
+        {
+          "distanceKm": 33,
+          "elevationFt": 319
+        },
+        {
+          "distanceKm": 33.2,
+          "elevationFt": 325
+        },
+        {
+          "distanceKm": 33.4,
+          "elevationFt": 373
+        },
+        {
+          "distanceKm": 33.6,
+          "elevationFt": 396
+        },
+        {
+          "distanceKm": 33.8,
+          "elevationFt": 411
+        },
+        {
+          "distanceKm": 34,
+          "elevationFt": 425
+        },
+        {
+          "distanceKm": 34.2,
+          "elevationFt": 413
+        },
+        {
+          "distanceKm": 34.4,
+          "elevationFt": 414
+        },
+        {
+          "distanceKm": 34.6,
+          "elevationFt": 406
+        },
+        {
+          "distanceKm": 34.8,
+          "elevationFt": 382
+        },
+        {
+          "distanceKm": 35,
+          "elevationFt": 356
+        },
+        {
+          "distanceKm": 35.2,
+          "elevationFt": 321
+        },
+        {
+          "distanceKm": 35.4,
+          "elevationFt": 276
+        },
+        {
+          "distanceKm": 35.6,
+          "elevationFt": 258
+        },
+        {
+          "distanceKm": 35.8,
+          "elevationFt": 225
+        },
+        {
+          "distanceKm": 36,
+          "elevationFt": 213
+        },
+        {
+          "distanceKm": 36.2,
+          "elevationFt": 228
+        },
+        {
+          "distanceKm": 36.4,
+          "elevationFt": 213
+        },
+        {
+          "distanceKm": 36.55,
+          "elevationFt": 199
+        }
+      ],
+      "elevationSource": "IGN BD TOPO · December 2026 · estimated every 200 m",
+      "elevationSourceUrl": "https://www.data.gouv.fr/datasets/bd-topo-r"
+    }
+  },
+  {
+    "state": "FR",
+    "highway": "D559",
+    "title": "Corniche d’Or de l’Estérel",
+    "description": "Follow the D559 east along the Mediterranean through Agay and past the red rocks of the Estérel. Finish near the edge of the Var department.",
+    "accessNote": "Stay on the coastal road. Forest tracks are outside this ride. Check Var road restrictions and use marked parking areas for stops.",
+    "sources": [
+      "https://circuits.esterel-cotedazur.com/itineraire/moto-frejus-nice-par-le-bord-de-mer-retour-grasse/pdf/",
+      "https://www.esterel-cotedazur.com/decouvrir/sites-naturels/corniche-d-or/",
+      "https://var.fr/info-routes",
+      "https://www.data.gouv.fr/datasets/bd-topo-r"
+    ],
+    "photos": [
+      {
+        "title": "Corniche d’or, Esterel.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Corniche_d%E2%80%99or%2C_Esterel.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Corniche_d%E2%80%99or%2C_Esterel.jpg",
+        "attribution": "Céréales Killer",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "The red rocks of the Corniche d’Or — Céréales Killer, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "start": {
+      "lat": 43.414728,
+      "lng": 6.804668
+    },
+    "end": {
+      "lat": 43.475254,
+      "lng": 6.92938
+    },
+    "via": [
+      {
+        "lat": 43.417586,
+        "lng": 6.84366
+      },
+      {
+        "lat": 43.432017,
+        "lng": 6.869303
+      },
+      {
+        "lat": 43.441204,
+        "lng": 6.898635
+      },
+      {
+        "lat": 43.461448,
+        "lng": 6.921457
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 17.62,
+    "durationMinutes": 25,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 17.62,
+      "durationMinutes": 25,
+      "polyline": "am~gGe`ph@?WDoE?_@?o@AmA?]?oAA}BASAOIcACYUgCAYC[Gs@e@mFCWAMWsCMcAESEOo@gCK_@mAyE{@mDYyAU_BMkAI_AEsAEmAC}BE{BAUAYIcBIuAEc@Eo@OeBQiAQw@Wu@Ym@OYMYI[E_@?c@Bo@LeD@}@CaA[mDCa@_@wEGe@Ke@Kc@k@sBGUs@mCG[E[Ca@?a@BYDYRgA\\eBBM@G@Gl@mBl@kBpA_EBGDO|@wCRk@BGDMFM\\q@HQFYF]BSBw@@[A[CUCUWiBCOAQAm@As@GcDEmBMyCq@eMIkBM}DAk@GmBGsAAOMiCSeE_@_H?IEu@IuAKiAIq@AMOmAAQEYGi@AGDCDEBG@G?KAGAIGGGCG??GCQAMO}BMcAMaAOw@Qs@YaASk@CGCCKWKUACCEKQKSm@qAUi@Ww@Oy@Ia@Ga@CYCYQcECs@AK?GAQC_@GiAEWESEOIO[o@W_@KMMMQO[Sa@Q_@MOEG?K?C?C@QDgAVg@LS@S?SAKCMESK[Oe@QIAKAQ@QB}AXMBIFMJQPKNKVELQj@[nAM^KTQRQFQBO@iAAM@g@DK?MGMMEKCGEU?Q@W?M@a@?[AMAKCICIEIGK_@e@IIUUSO{@w@SQSMYGYEKCK@K@IFKLIPEVERKd@GTEJEHKHIFKBWB]@M@SDIDaBxAMHOHODE@O@OAs@OOAM?s@PK?SAUGw@OWIe@O]Ma@Kw@i@GCQIUEYAqAKCAIAI?KCMEMEQKOKSQQWMSKUO_@Ma@EOOa@_@gAEYESAK@G?IAGCGCEGAIKGKMYIOEKKW[}@AEGWG[CUCUWuEEe@Ae@Ai@EmD?KA{@AS?QAo@?i@Bu@`@{FBe@B[^sEBWLc@Vo@P[Na@|@qBFMj@oATYPKNGfAILAl@A@?RCRGFCRMHIr@y@f@o@v@_AVYz@cALMLKJGHCNE`BWHCDARIZEt@Kp@MDA`@M^MNANBZNNJNFNDR@PAf@Cd@GT?P@HBJFVPPJXJHBJ?LCNGBCFGJODIBMHe@Bk@?]Aa@CWGSGQIOsA}AQUMOGGKSISESAQAc@AWAUSeAA[?WD[v@sDHi@B_@?M?aA?M?y@?a@AkBASEYISIQMOMIMEMCmAKOC]Cc@GQGQIIMGSAS?UBi@Bo@HgADu@?e@?WAg@AUAa@Eq@AWEOCMEKIKMGECQIMGIGGIGKCKCKCOCO?KG_C?a@@K@MJi@Ji@Jg@Da@Ba@Aa@A]Em@Ek@C_@CgAAaA?a@@g@@SAWIWGOISGSCSYkBES?AAY?[@]B]D[Ns@Fc@@S?YC]Ca@OuB?YDoB?Y?[?QEUG[w@oCEKIOUc@MU]mAMYQUg@e@MMo@i@[UYMw@Mi@G[GMGMI[U_Ao@}@q@[UUMUKQGe@KSEOAM@K@IDUNKFG@A?I?IAEAKEMGYWMKOEGAIAI?EBG@EDEBEHCFAHKz@IZQb@MVOZS`@MROTWZg@d@GFGDSLOHQDe@FWB_BRa@FQBOFMHMHKFGBMBK?OEQEQISIIGIKCEEGAICKAWDy@?O?O?MEUI[Ia@Ka@EUCSCWGs@CYQuBIu@Oo@GUEKGKCEGCECq@KICOMiAyAMQIKIIIEECEAQCWCg@EW?E@[FK@E?KAGAMKGKCICOAI?I?SFkA@a@Bw@A[?OEYKWU[YWQKQCK@QHGRADOz@AJEJCFEHEDIDKD[?E?EAIAGCGCECSQeBuBU[Ye@_@w@s@oBKOUUMOIOISIUu@cDIa@CW?S?iA?UASQeASqAEOGIGGIEIAa@?GAICGGGKEKCOEq@CKCIEGGGKGKCK?I?KDWRIDMFMDOBQ?KAKEECCCAACGGSE[AWAUGmAAU@YFc@BW?UCSE[ISMO_@UKKGOIUe@uBAU?O@QBOFUJYDU?Y?AAQESEO_AuBKMKIKGKCKAIBWLI?KGIMEOCOWoBSqAQ}@C_@CYK{BAg@EYGi@G_@G]M_@Mc@K_@EWAYBo@?YAUCSESw@cCIUOUKKKKQMIMIKOUMYO_@Ia@ASAw@EUEQIQKMMKWQGGIOCECMES?O@YBUJ]HOT_@N[J[BWB[AWAu@CSCQIYKMQKSCOBk@^MDM@KCKCIGmBqBGKKQGQg@{AKYKSIKKKk@YUEK?ODKFk@^MDIDO@E?G@EAMCMC{Bm@{@U{@WGEGGMQc@{@MOa@_@]YMIMEQCSA_AKeAKIAWCk@EM?K@MFMJGJKXEb@O|BEPCPGPMTMNKLQJMFG@g@Hc@B]@c@@[A_@Cc@E]EGCMGGIIIGMM]I[Mk@Km@GYKUOOk@a@YQOEOCOA_@FoARS?YGQM[_@c@u@Sk@GKMIMCO?MDOJIPKt@IT?BKFKBw@Ey@IkBSUEKEKEIKKKGOCQCUEg@AMG[IQGKKIIEICI?I?KBa@LMDC@G?QAeA[u@SQE}ASGAEAi@[]OQE[IOE[Uu@q@SMOIQEMEKAM?MBKFc@b@MDODOAICKGGIQWMSKGKGOAO@KDIHg@l@KHIDMDYDc@BODKFMHMLKRIPKTq@fBMVUTMFOBYCWI_CmAcFgCQIUIWEa@Ag@Bc@Fu@H_BRQ?OGg@m@U[OWGSGUK}@Iu@GWCMGK[m@Wm@GYESKsAI[MYMUMMo@k@GMEW?_@DYv@wBFY?[G[We@AOAQBwAA[CQIOGMOOGA"
+    },
+    "details": {
+      "shortTitle": "Corniche d’Or de l’Estérel",
+      "subtitle": "D559 — Boulouris, Saint-Raphaël to Le Trayas",
+      "region": "Var, France",
+      "highway": "D559",
+      "state": "FR",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Stay on the coastal road. Forest tracks are outside this ride. Check Var road restrictions and use marked parking areas for stops.",
+      "waypoints": [
+        {
+          "lat": 43.414728,
+          "lng": 6.804668
+        },
+        {
+          "lat": 43.417586,
+          "lng": 6.84366
+        },
+        {
+          "lat": 43.432017,
+          "lng": 6.869303
+        },
+        {
+          "lat": 43.441204,
+          "lng": 6.898635
+        },
+        {
+          "lat": 43.461448,
+          "lng": 6.921457
+        },
+        {
+          "lat": 43.475254,
+          "lng": 6.92938
+        }
+      ],
+      "sources": [
+        "https://circuits.esterel-cotedazur.com/itineraire/moto-frejus-nice-par-le-bord-de-mer-retour-grasse/pdf/",
+        "https://www.esterel-cotedazur.com/decouvrir/sites-naturels/corniche-d-or/",
+        "https://var.fr/info-routes",
+        "https://www.data.gouv.fr/datasets/bd-topo-r"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Boulouris, Saint-Raphaël",
+      "endName": "Le Trayas",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 0.2,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 0.4,
+          "elevationFt": 25
+        },
+        {
+          "distanceKm": 0.6,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 0.8,
+          "elevationFt": 18
+        },
+        {
+          "distanceKm": 1,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 1.2,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 1.4,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 1.6,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 1.8,
+          "elevationFt": 28
+        },
+        {
+          "distanceKm": 2,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 2.2,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 2.4,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 2.6,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 2.8,
+          "elevationFt": 46
+        },
+        {
+          "distanceKm": 3,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 3.2,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 3.4,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 3.6,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 3.8,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 4,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 4.2,
+          "elevationFt": 39
+        },
+        {
+          "distanceKm": 4.4,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 4.6,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 4.8,
+          "elevationFt": 18
+        },
+        {
+          "distanceKm": 5,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 5.2,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 5.4,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 5.6,
+          "elevationFt": 43
+        },
+        {
+          "distanceKm": 5.8,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 6,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 6.2,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 6.4,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 6.6,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 6.8,
+          "elevationFt": 12
+        },
+        {
+          "distanceKm": 7,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 7.2,
+          "elevationFt": 37
+        },
+        {
+          "distanceKm": 7.4,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 7.6,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 7.8,
+          "elevationFt": 35
+        },
+        {
+          "distanceKm": 8,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 8.2,
+          "elevationFt": 39
+        },
+        {
+          "distanceKm": 8.4,
+          "elevationFt": 35
+        },
+        {
+          "distanceKm": 8.6,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 8.8,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 9,
+          "elevationFt": 42
+        },
+        {
+          "distanceKm": 9.2,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 9.4,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 9.6,
+          "elevationFt": 48
+        },
+        {
+          "distanceKm": 9.8,
+          "elevationFt": 40
+        },
+        {
+          "distanceKm": 10,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 10.2,
+          "elevationFt": 40
+        },
+        {
+          "distanceKm": 10.4,
+          "elevationFt": 45
+        },
+        {
+          "distanceKm": 10.6,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 10.8,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 11,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 11.2,
+          "elevationFt": 64
+        },
+        {
+          "distanceKm": 11.4,
+          "elevationFt": 84
+        },
+        {
+          "distanceKm": 11.6,
+          "elevationFt": 91
+        },
+        {
+          "distanceKm": 11.8,
+          "elevationFt": 93
+        },
+        {
+          "distanceKm": 12,
+          "elevationFt": 97
+        },
+        {
+          "distanceKm": 12.2,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 12.4,
+          "elevationFt": 130
+        },
+        {
+          "distanceKm": 12.6,
+          "elevationFt": 124
+        },
+        {
+          "distanceKm": 12.8,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 13,
+          "elevationFt": 133
+        },
+        {
+          "distanceKm": 13.2,
+          "elevationFt": 167
+        },
+        {
+          "distanceKm": 13.4,
+          "elevationFt": 157
+        },
+        {
+          "distanceKm": 13.6,
+          "elevationFt": 139
+        },
+        {
+          "distanceKm": 13.8,
+          "elevationFt": 118
+        },
+        {
+          "distanceKm": 14,
+          "elevationFt": 99
+        },
+        {
+          "distanceKm": 14.2,
+          "elevationFt": 99
+        },
+        {
+          "distanceKm": 14.4,
+          "elevationFt": 101
+        },
+        {
+          "distanceKm": 14.6,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 14.8,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 15,
+          "elevationFt": 100
+        },
+        {
+          "distanceKm": 15.2,
+          "elevationFt": 101
+        },
+        {
+          "distanceKm": 15.4,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 15.6,
+          "elevationFt": 101
+        },
+        {
+          "distanceKm": 15.8,
+          "elevationFt": 73
+        },
+        {
+          "distanceKm": 16,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 16.2,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 16.4,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 16.6,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 16.8,
+          "elevationFt": 43
+        },
+        {
+          "distanceKm": 17,
+          "elevationFt": 38
+        },
+        {
+          "distanceKm": 17.2,
+          "elevationFt": 47
+        },
+        {
+          "distanceKm": 17.4,
+          "elevationFt": 63
+        },
+        {
+          "distanceKm": 17.6,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 17.62,
+          "elevationFt": 56
+        }
+      ],
+      "elevationSource": "IGN BD TOPO · December 2026 · estimated every 200 m",
+      "elevationSourceUrl": "https://www.data.gouv.fr/datasets/bd-topo-r"
+    }
+  }
+]

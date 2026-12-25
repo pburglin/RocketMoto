@@ -40,6 +40,9 @@ const INTL_CODES = new Set(['FR', 'GB', 'NL', 'MA', 'TR', 'CN', 'ID']);
 // Only this motorcycle guide qualifies from the state library's general archive.
 const NEVADA_MOTORCYCLE_GUIDE = /^https:\/\/epubs\.nsla\.nv\.gov\/statepubs\/epubs\/31428003094758-2015\.pdf(?:#page=[1-9]\d*)?$/;
 
+const ESTEREL_MOTORCYCLE_ITINERARY =
+  'https://circuits.esterel-cotedazur.com/itineraire/moto-frejus-nice-par-le-bord-de-mer-retour-grasse/pdf/';
+
 const MOTORCYCLE_RIDER_DOMAINS = [
   'motorcycleroads.com',
   'pashnit.com',
@@ -207,6 +210,7 @@ function hasRiderSource(sources) {
   if (!Array.isArray(sources)) return false;
   return sources.some((url) => {
     if (typeof url === 'string' && NEVADA_MOTORCYCLE_GUIDE.test(url)) return true;
+    if (url === ESTEREL_MOTORCYCLE_ITINERARY || url === ESTEREL_MOTORCYCLE_ITINERARY + '#page=1') return true;
     try {
       const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
       return MOTORCYCLE_RIDER_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));

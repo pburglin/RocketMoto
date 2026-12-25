@@ -27,6 +27,8 @@ export interface RouteProvenanceMeta {
   preservedTrack?: LatLng[] | null;
   /** Elevation samples extracted from GPX <ele> tags or documented source. */
   elevationProfile?: Array<{ distanceKm: number; elevationFt: number }> | null;
+  elevationSource?: string | null;
+  elevationSourceUrl?: string | null;
   /** Optional documented surface breakdown summing to ~100%. */
   surfaceBreakdown?: SurfaceBreakdown | null;
   /** Optional documented direction. */
@@ -203,6 +205,16 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
         .filter((p): p is { distanceKm: number; elevationFt: number } => p !== null)
     : null;
 
+  const elevationSource = typeof obj.elevationSource === 'string'
+    ? obj.elevationSource.trim().slice(0, 160) || null
+    : null;
+  const candidateUrl = sanitizeHttpsUrl(obj.elevationSourceUrl);
+  const sourceUrl = candidateUrl && new URL(candidateUrl);
+  const elevationSourceUrl = elevationSource && sourceUrl && !sourceUrl.username && !sourceUrl.password &&
+    Array.isArray(obj.sources) && obj.sources.some(url => sanitizeHttpsUrl(url) === candidateUrl)
+    ? candidateUrl
+    : null;
+
   let surfaceBreakdown: SurfaceBreakdown | null = null;
   if (obj.surfaceBreakdown && typeof obj.surfaceBreakdown === 'object' && !Array.isArray(obj.surfaceBreakdown)) {
     const sb = obj.surfaceBreakdown as Record<string, unknown>;
@@ -262,6 +274,8 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
       ? obj.originalFilename.trim().slice(0, 120)
       : null,
     preservedTrack: preservedRaw && preservedRaw.length >= 2 ? preservedRaw : null,
+    elevationSource,
+    elevationSourceUrl,
     elevationProfile: profileRaw && profileRaw.length >= 2 ? profileRaw : null,
     surfaceBreakdown,
     direction,

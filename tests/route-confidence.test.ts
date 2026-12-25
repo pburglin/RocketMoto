@@ -487,3 +487,31 @@ test('detail actions wait for both track sources and exclude previous navigation
   assert.match(details, /trackReady \? \(\s+<RideBriefingPanel/);
   assert.match(details, /trackReady \? \(\s+<RideExtras/);
 });
+
+test('elevation attribution links only an explicitly listed HTTPS source and never verifies the track', () => {
+  const route = {
+    distanceKm: 1, durationMinutes: 5, surface: 'paved' as const, difficulty: 'Moderate' as const,
+    elevationGainFt: 0, peakElevationFt: 0, waypoints: linePoints(2), tags: [], createdAt: '2025-01-01',
+  };
+  const url = 'https://example.org/elevation';
+  const details = {
+    elevationProfile: [{ distanceKm: 0, elevationFt: 300 }, { distanceKm: 1, elevationFt: 400 }],
+    elevationSource: '  Terrain survey  ', elevationSourceUrl: url, sources: ['https://example.org/road', url],
+  };
+  const provenance = extractRouteProvenance(details);
+  const profile = buildRideBriefing(route, { provenance }).elevationProfile;
+  assert.equal(profile?.elevationSource, 'Terrain survey');
+  assert.equal(profile?.elevationSourceUrl, url);
+  assert.equal(assessRouteConfidence(route, route.waypoints, provenance).isExplicitlyVerified, false);
+  for (const override of [
+    { sources: [] }, { elevationSourceUrl: undefined },
+    ...['http://example.org', 'javascript:alert(1)', 'https://user@example.org'].map(value =>
+      ({ elevationSourceUrl: value, sources: [value] })),
+  ]) {
+    const fallback = extractRouteProvenance({ ...details, ...override });
+    const stats = buildRideBriefing(route, { provenance: fallback }).elevationProfile;
+    assert.equal(stats?.elevationSource, 'Terrain survey');
+    assert.equal(stats?.elevationSourceUrl, null);
+  }
+  assert.equal(buildRideBriefing(route, { provenance: { ...provenance, elevationProfile: null } }).elevationProfile, null);
+});

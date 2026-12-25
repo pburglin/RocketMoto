@@ -71,6 +71,15 @@ function ElevationProfileSvg({
         <span>Gain +{formatElevation(profile.gainFt, distanceUnit)}</span>
         <span>Loss -{formatElevation(profile.lossFt, distanceUnit)}</span>
       </div>
+      {profile.elevationSource && (
+        <small style={{ color: 'var(--ink-muted)', overflowWrap: 'anywhere' }}>
+          Elevation data from {profile.elevationSourceUrl ? (
+            <a href={profile.elevationSourceUrl} target="_blank" rel="noopener noreferrer">
+              {profile.elevationSource}
+            </a>
+          ) : profile.elevationSource}
+        </small>
+      )}
     </div>
   );
 }

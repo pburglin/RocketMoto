@@ -53,6 +53,20 @@ function reviewedRow(row) {
   check(/^[A-Z]{2}$/.test(details.state) && details.state === row.state, 'state');
   check(Array.isArray(row.details.sources) && row.details.sources.length, 'sources');
   details.sources = row.details.sources.map(source);
+  const { elevationProfile, elevationSource, elevationSourceUrl } = row.details;
+  if (elevationProfile !== undefined || elevationSource !== undefined || elevationSourceUrl !== undefined) {
+    check(Array.isArray(elevationProfile) && elevationProfile.length >= 2, 'elevation profile');
+    details.elevationSource = text(elevationSource, 'elevation source');
+    details.elevationSourceUrl = source(elevationSourceUrl);
+    check(details.sources.includes(details.elevationSourceUrl), 'elevation source membership');
+    details.elevationProfile = elevationProfile.map((sample, i) => {
+      const km = sample?.distanceKm;
+      check(Number.isFinite(km) && Number.isFinite(sample?.elevationFt), 'elevation sample');
+      check(i === 0 ? km === 0 : km > elevationProfile[i - 1].distanceKm, 'elevation distance order');
+      return { distanceKm: km, elevationFt: sample.elevationFt };
+    });
+    check(details.elevationProfile.at(-1).distanceKm === distanceKm, 'elevation profile length');
+  }
   check(Array.isArray(row.details.waypoints) && row.details.waypoints.length >= 2, 'waypoints');
   const stops = row.details.waypoints.map(point);
   check(samePoint(stops[0], start) && samePoint(stops.at(-1), end), 'waypoint endpoints');

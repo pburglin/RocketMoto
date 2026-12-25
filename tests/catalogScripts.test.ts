@@ -681,3 +681,21 @@ test('live Commons uses the credit parser for required authors, safe links and p
   assert.equal(pd.status, 'ready');
   assert.equal(pd.commonsChecks[0].artist, null);
 });
+
+test('French motorcycle evidence is limited to the reviewed Estérel itinerary and first page', () => {
+  const guide = 'https://circuits.esterel-cotedazur.com/itineraire/moto-frejus-nice-par-le-bord-de-mer-retour-grasse/pdf/';
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  for (const url of [guide, guide + '#page=1']) {
+    const route = makeCandidate({ state: 'FR', sources: [url], photos: ['File:Coast.jpg'] });
+    assert.equal(evaluateCandidateOffline(route, existing).status, 'ready');
+    const missing = evaluateCandidateOffline({ ...route, photos: [] }, existing);
+    assert.equal(missing.status, 'needs_review');
+    assert.ok(missing.warnings.includes('needs_more_photos:0/1'));
+  }
+  for (const other of [
+    'https://circuits.esterel-cotedazur.com/', guide + '#page=2', guide + '?query=1',
+    guide.replace('https:', 'http:'), guide.replace('moto-frejus', 'other-frejus'),
+    guide.replace('.com/', '.com.example/'), guide.replace('circuits.', 'user@circuits.'),
+    guide.replace('itineraire', 'another/../itineraire'), guide + '#page=1&other',
+  ]) assert.equal(hasRiderSource([other]), false, other);
+});

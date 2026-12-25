@@ -25,6 +25,8 @@ export interface ReconciledMetrics {
 }
 
 export interface ElevationStats {
+  elevationSource?: string;
+  elevationSourceUrl?: string | null;
   points: Array<{ distanceKm: number; elevationFt: number }>;
   minFt: number;
   maxFt: number;
@@ -262,6 +264,10 @@ export function buildRideBriefing(
   const difficultyLabel = formatDifficultyLabel(route.difficulty);
   const surfaceBreakdown = formatSurfaceBreakdownList(provenance.surfaceBreakdown);
   const elevationProfile = buildElevationStats(provenance.elevationProfile);
+  if (elevationProfile && provenance.elevationSource) {
+    elevationProfile.elevationSource = provenance.elevationSource;
+    elevationProfile.elevationSourceUrl = provenance.elevationSourceUrl;
+  }
   const elevationGainFt = route.elevationGainFt > 0
     ? Math.round(route.elevationGainFt)
     : elevationProfile && elevationProfile.gainFt > 0

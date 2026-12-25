@@ -103,13 +103,43 @@ test('CLI requires explicit owner and writes only a fresh SQL file', t => {
   assert.equal(readFileSync(out, 'utf8'), buildCatalogImport(fixture(), owner).sql);
 });
 
-test('RM-001: combined reviewed catalog preserves route details and unique photos with runtime Commons credits', () => {
-  const rows = readdirSync('docs/catalog').filter(name => name.endsWith('.json')).sort()
-    .flatMap(name => JSON.parse(readFileSync(join('docs/catalog', name), 'utf8')));
+const expectedBatches = {
+  'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
+  'france-highways.json': { routes: 2, photos: 2, tags: 6 },
+  'nevada-highways.json': { routes: 5, photos: 10, tags: 15 },
+  'nevadasr225.json': { routes: 1, photos: 2, tags: 3 },
+};
+
+function readBatch(name: string) {
+  return JSON.parse(readFileSync(join('docs/catalog', name), 'utf8'));
+}
+
+for (const [name, expected] of Object.entries(expectedBatches)) {
+  test(`reviewed catalog counts for ${name}`, () => {
+    assert.deepEqual(buildCatalogImport(readBatch(name), owner).counts, expected);
+  });
+}
+
+test('French routes require at least one photo per route', () => {
+  const rows = readBatch('france-highways.json');
+  for (const route of rows) {
+    assert.equal(route.state, 'FR');
+    assert.equal(buildCatalogImport([route], owner).counts.photos, 1);
+    assert.throws(() => buildCatalogImport([{ ...route, photos: [] }], owner), /Invalid photos/);
+  }
+});
+
+test('RM-001 and RM-002 combined reviewed catalog preserves route details and unique photos with runtime Commons credits', () => {
+  const names = readdirSync('docs/catalog').filter(name => name.endsWith('.json')).sort();
+  assert.deepEqual(names, Object.keys(expectedBatches).sort(), 'Missing or unreviewed catalog batch');
+  const rows = names.flatMap(readBatch);
   const credits = JSON.parse(readFileSync('public/commons-credits.json', 'utf8'));
   const { sql, counts } = buildCatalogImport(rows, owner);
   const payload = extractPayload(sql);
-  assert.deepEqual(counts, { routes: 9, photos: 18, tags: 27 });
+  for (const field of ['routes', 'photos', 'tags'] as const) {
+    const expected = Object.values(expectedBatches).reduce((sum, batch) => sum + batch[field], 0);
+    assert.equal(counts[field], expected, field);
+  }
   assert.equal(payload.length, rows.length);
   const titles = new Set<string>();
   const files = new Set<string>();
@@ -140,9 +170,61 @@ test('RM-001: combined reviewed catalog preserves route details and unique photo
       assert.equal(credit.author, photo.attribution);
       assert.equal(credit.license, photo.license);
       assert.equal(credit.licenseUrl, photo.licenseUrl);
-      const suffix = ` — ${credit.author}, Wikimedia Commons • ${credit.license} ${credit.licenseUrl}/`;
+      assert.ok(credit.licenseUrl);
+      const link = credit.licenseUrl.replace(/\/+$/, '') + '/';
+      const suffix = ` — ${credit.author}, Wikimedia Commons • ${credit.license} ${link}`;
       assert.ok(caption.endsWith(suffix) && caption.slice(0, -suffix.length).trim(), caption);
     }
   }
   assert.equal(files.size, counts.photos);
+});
+
+test('RM-107 import preserves sourced distance and elevation samples without extra fields', () => {
+  const [row] = fixture();
+  const elevationSource = 'Sample terrain dataset';
+  const elevationSourceUrl = 'https://example.org/terrain';
+  const profile = [
+    { distanceKm: 0, elevationFt: -20 },
+    { distanceKm: 5.25, elevationFt: 150.25 },
+    { distanceKm: row.distanceKm, elevationFt: 120 },
+  ];
+  Object.assign(row.details, {
+    elevationSource, elevationSourceUrl, sources: [...row.details.sources, elevationSourceUrl],
+    elevationProfile: profile.map(sample => ({ ...sample, privateNote: 'omit-this' })),
+    peakElevation: 99999,
+  });
+  const { sql } = buildCatalogImport([row], owner);
+  const [{ details }] = extractPayload(sql);
+  assert.deepEqual(details.elevationProfile, profile);
+  assert.equal(details.elevationSource, elevationSource);
+  assert.equal(details.elevationSourceUrl, elevationSourceUrl);
+  assert.equal(details.peakElevation, undefined);
+  assert.doesNotMatch(sql, /omit-this/);
+});
+
+test('RM-107 import rejects incomplete or unsourced profiles and invalid distances or elevations', () => {
+  const [row] = fixture();
+  const first = { distanceKm: 0, elevationFt: 100 };
+  const last = { distanceKm: row.distanceKm, elevationFt: 200 };
+  const base = {
+    ...row.details, elevationSource: 'Sample terrain', elevationSourceUrl: row.details.sources[0],
+    elevationProfile: [first, last],
+  };
+  const invalidProfiles = [
+    undefined, null, 'invalid', [], [first], [null, last], [{ ...first, distanceKm: 1 }, last],
+    [first, first, last], [first, { ...first, distanceKm: 20 }, { ...first, distanceKm: 5 }, last],
+    [first, { ...last, distanceKm: row.distanceKm - 0.01 }],
+    ...[NaN, Infinity, -Infinity, null, '100', undefined].flatMap(value => [
+      [first, { ...first, distanceKm: value }, last], [first, { ...last, elevationFt: value }],
+    ]),
+  ];
+  for (const invalid of [
+    ...invalidProfiles.map(elevationProfile => ({ elevationProfile })),
+    { elevationSource: ' ' }, { elevationSource: undefined }, { elevationSourceUrl: undefined },
+    { elevationSourceUrl: 'https://example.org/unlisted' },
+    { elevationSourceUrl: 'http://example.org/terrain', sources: ['http://example.org/terrain'] },
+    { elevationSourceUrl: 'https://u:p@example.org/terrain', sources: ['https://u:p@example.org/terrain'] },
+  ]) {
+    assert.throws(() => buildCatalogImport([{ ...row, details: { ...base, ...invalid } }], owner), /Row 1/);
+  }
 });

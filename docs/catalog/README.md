@@ -64,3 +64,22 @@ Compared samples at 100 m intervals against the [ADOT state highway system](http
 The revised loop stays on US 60 through Globe instead of detouring onto Broad Street. Compared with all 359 public tracks, the loop is within the 350 m corridor screen of Salt River Canyon for 2.95 km around Globe. The Kayenta ride approaches the Four Corners route for 1.75 km before the highways diverge. The distinct destinations and remaining paths support separate listings. The Sonoita segment ends south of I-10. The Arizona US 163 ride ends before Utah and excludes the tribal park drive.
 
 The former Ray Mine photo lacked attribution metadata. Replaced with the Apache Leap view by Marine 69-71. Inspected all six thumbnails. The JSON includes author, license and original Commons page per file. Repeat live validation returned identical polylines and six successful photo checks.
+
+## France · December 24, 2026
+
+[France batch](france-highways.json). Two calculated rides, each with one Commons photo, three tags, one stage and one road cache. Reuse the import procedure above with fresh filenames. They would bring France from 23 to 25 only if both are inserted and verified. The public title, endpoint and corridor checks found no duplicate among 359 public routes, the nine Arizona and Nevada proposals or each other.
+
+- **Ardèche, D290.** Ride 36.55 km from Vallon-Pont-d’Arc toward Saint-Martin-d’Ardèche. The [rider account](https://www.bestbikingroads.com/motorcycle-roads/france/rhone-alpes-inc/tour/gorges-de-lardeche-ardeche) and [departmental visitor guide](https://www.ardeche-guide.com/equipement-loisir/route-touristique-des-gorges-de-lardeche-39923/) describe this road. Use [Ardèche road information](https://www.ardeche.fr/demarches/routes/je-suis-un-usager/jai-besoin-de-connaitre-les-conditions-de-circulation-en-ardeche/) for current restrictions.
+- **Var, D559.** Ride the 17.62 km coastal section from Boulouris through Agay to Le Trayas. This is one section of [Estérel Côte d’Azur’s motorcycle itinerary](https://circuits.esterel-cotedazur.com/itineraire/moto-frejus-nice-par-le-bord-de-mer-retour-grasse/pdf/). Stay on the highway. Check [Var traffic information](https://var.fr/info-routes) before riding.
+
+The two OSRM driving routes returned only D290 and D559 respectively. Comparison every 100 m against [IGN BD TOPO](https://www.data.gouv.fr/datasets/bd-topo-r) road segments found maximum offsets of 10 m over 366 samples and 3 m over 177 samples. The nearby features inspected were in service, non-private and marked open to light vehicles without a listed closure period. Static road inventory cannot rule out temporary restrictions.
+
+Reproduce the road check using the IGN Géoplateforme WFS GetFeature endpoint at https://data.geopf.fr/wfs with type BDTOPO_V3:troncon_de_route, CRS:84, GeoJSON, and CQL filters on cpx_numero (D290 or D559) and insee_commune_gauche (prefix 07 or 83 respectively). Confirm a complete response before analyzing each features array. Data © IGN, BD TOPO, accessed December 2026, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+
+Generate profile estimates from the matching IGN 3D road lines with the command below. Keep the input arrays local. The script skips features marked as missing height and requires a usable segment within 25 m. It interpolates height every 200 m and at the final endpoint. This sampling may miss short climbs. These are estimates, with no assurance of precise riding grades.
+
+```sh
+node scripts/catalog-ign-profile.mjs --input docs/catalog/france-highways.json --ign /tmp/rm46-290.json --ign /tmp/rm46-559.json --out /tmp/review-france.json
+```
+
+D290 yielded 184 samples and D559 yielded 90. Maximum offsets to height-bearing segments were 3.05 m and 2.47 m respectively. Rerunning on the reviewed batch with the same local road extracts produced identical JSON. [Pont d’Arc by Mboesch](https://commons.wikimedia.org/wiki/File:Ardeche-pont-d-arc.JPG) and [Corniche d’Or by Céréales Killer](https://commons.wikimedia.org/wiki/File:Corniche_d%E2%80%99or%2C_Esterel.jpg) were checked visually. Individual credit and license URLs are in the batch.

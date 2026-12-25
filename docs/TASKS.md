@@ -8,7 +8,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
-### Arizona rehearsal · 19:12 Arizona
+### France rehearsal · 19:17 Arizona
+
+- RM-002, 003, 107. [Two French roads](catalog/README.md#france--december-24-2026) passed the route, duplicate, license and local import checks. Live count stays 23 pending publication. New IGN elevation estimates include linked attribution in ride briefing. Local Supabase inserted two routes, two stages, two caches, six tags and two photos. Repeat added zero.
+- Chrome at 390 and 1366 px showed both IGN links and photo credits. D290 exported 2,082 points and D559 exported 1,111, matching all reviewed coordinates. Profile regeneration matched byte for byte. 360 tests passed, plus typecheck, build and whitespace checks. GitHub main ac95b33, production Supabase CLI access unavailable.
+
+### Arizona rehearsal · 19:11 Arizona
 
 - RM-001, 003. [Three Arizona rides](catalog/README.md#arizona-highways--december-24-2026) passed local import, repeat rejection, public routing, ADOT and photo checks. The candidate validator now flags a missing author on attribution-required licenses. Six new credits rendered in local Chrome. At 390 and 1366 px all 3,412 points exported in order. On mobile the Google Maps route links preserved nine stops across two loop legs and four per linear ride. No external navigation tested.
 - Nine proposed additions in all, three Arizona and six Nevada. Public counts unchanged. 348 tests passed with typecheck, build and whitespace checks. Supabase sign-in still pending.
