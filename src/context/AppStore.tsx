@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createGpsRequests, switchLocationOwner } from '../lib/locationRequests';
 import { useLocation } from 'react-router-dom';
 import { Session } from '../components/Account';
 import type { User } from '@supabase/supabase-js';
@@ -148,11 +149,14 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  // Session replaces Store on sign-out. Retain only this prompt guard, never coordinates.
+  const hadSignedInSession = useRef(false);
   return (
     <Session>
       {(session) => (
         <Store
           key={session?.state.activeUserId ?? 'guest'}
+          hadSignedInSession={hadSignedInSession}
           initial={session?.state}
           initialScope={session?.scope ?? 'full'}
           sessionUser={session?.user ?? null}
@@ -166,11 +170,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
 function Store({
   children,
+  hadSignedInSession,
   initial,
   initialScope = 'full',
   sessionUser = null,
 }: {
   children: React.ReactNode;
+  hadSignedInSession: React.RefObject<boolean>;
   initial?: AppState;
   initialScope?: 'minimal' | 'full';
   sessionUser?: User | null;
@@ -181,6 +187,17 @@ function Store({
   const [gpsLocation, setGpsLocation] = useState<LatLng | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
   const autoGpsAttemptedRef = useRef(false);
+  const [gpsRequests] = useState(createGpsRequests);
+  // Supabase remounts this store on identity changes. Invalidate before paint,
+  // including sign-out and Strict Mode's mount/cleanup/mount cycle.
+  useLayoutEffect(() => {
+    if (sessionUser) hadSignedInSession.current = true;
+    else if (hadSignedInSession.current) autoGpsAttemptedRef.current = true;
+    return () => {
+      gpsRequests.cancel();
+      autoGpsAttemptedRef.current = false;
+    };
+  }, [gpsRequests, hadSignedInSession, sessionUser?.id]);
   const fullLoadedRef = useRef<boolean>(!db || initialScope === 'full');
   const needsFullReloadRef = useRef<boolean>(false);
   const refreshTokenRef = useRef(0);
@@ -240,10 +257,15 @@ function Store({
   const notify = useCallback((message: string) => {
     const id = Date.now();
     setToast({ message, id });
-    window.setTimeout(() => {
-      setToast((prev) => (prev?.id === id ? null : prev));
-    }, 3400);
   }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timeout = window.setTimeout(() => {
+      setToast(prev => prev === toast ? null : prev);
+    }, 3400);
+    return () => window.clearTimeout(timeout);
+  }, [toast]);
 
   useEffect(() => {
     resetCoverPhotoCache();
@@ -315,9 +337,13 @@ function Store({
 
   const switchUser = useCallback(
     (userId: string | null) => {
-      autoGpsAttemptedRef.current = false;
+      if (state.activeUserId === userId) return;
+      gpsRequests.cancel();
+      // Returning to guest mode must not trigger a fresh browser permission prompt.
+      autoGpsAttemptedRef.current = userId === null;
       setGpsLocation(null);
-      setState((prev) => ({ ...prev, activeUserId: userId }));
+      setToast(null);
+      setState(prev => switchLocationOwner(prev, userId));
       if (userId) {
         const rider = state.users.find((u) => u.id === userId);
         notify(`Signed in as ${rider?.displayName ?? 'rider'} (demo)`);
@@ -325,7 +351,7 @@ function Store({
         notify('Viewing as guest');
       }
     },
-    [notify, state.users],
+    [gpsRequests, notify, state.activeUserId, state.users],
   );
 
   const updateProfile = useCallback(
@@ -373,6 +399,7 @@ function Store({
   const setUseCurrentLocation = useCallback(
     (enabled: boolean) => {
       if (!enabled) {
+        gpsRequests.cancel();
         setGpsLocation(null);
       } else {
         autoGpsAttemptedRef.current = false;
@@ -389,7 +416,7 @@ function Store({
       notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);
       return true;
     },
-    [activeUser, notify],
+    [activeUser, gpsRequests, notify],
   );
 
   const setAutoRoadRouting = useCallback(
@@ -411,21 +438,23 @@ function Store({
 
   const setManualLocation = useCallback(
     (label: string, coords: LatLng, options?: { silent?: boolean }) => {
+      gpsRequests.cancel();
       setState((prev) => ({ ...prev, manualLocation: { label, coords } }));
       if (!options?.silent) {
         notify(`Location set to ${label}`);
       }
     },
-    [notify],
+    [gpsRequests, notify],
   );
 
   const clearManualLocation = useCallback((options?: { silent?: boolean }) => {
+    gpsRequests.cancel();
     setState((prev) => ({ ...prev, manualLocation: null }));
     setGpsLocation(null);
     if (!options?.silent) {
       notify('Custom location cleared');
     }
-  }, [notify]);
+  }, [gpsRequests, notify]);
 
   const requestGpsLocation = useCallback(
     async (options?: { auto?: boolean }): Promise<{ ok: boolean; message: string }> => {
@@ -436,33 +465,17 @@ function Store({
           message: 'Geolocation is not supported in this browser. Enter a city, ZIP code, or lat,lng instead.',
         };
       }
-      return new Promise((resolve) => {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const coords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-            setGpsLocation(coords);
-            // Manual "Near me" is a one-time user action that works even when auto-GPS is disabled.
-            // Automatic GPS lookups never overwrite an existing manual override.
-            if (!isAuto) {
-              setState((prev) => ({
-                ...prev,
-                manualLocation: { label: 'Current GPS location', coords },
-              }));
-              notify('Using your current location');
-            }
-            resolve({ ok: true, message: 'Location updated from browser GPS.' });
-          },
-          () => {
-            resolve({
-              ok: false,
-              message: 'Location permission denied. Using your profile home location if set, or enter a city, ZIP code, or lat,lng.',
-            });
-          },
-          { timeout: 6000, enableHighAccuracy: false },
-        );
+      return gpsRequests.request(navigator.geolocation, isAuto, coords => {
+        setGpsLocation(coords);
+        // Manual "Near me" is a one-time user action that works even when auto-GPS is disabled.
+        // Automatic GPS lookups never overwrite an existing manual override.
+        if (!isAuto) {
+          setState(prev => ({ ...prev, manualLocation: { label: 'Current GPS location', coords } }));
+          notify('Using your current location');
+        }
       });
     },
-    [notify],
+    [gpsRequests, notify],
   );
 
   const tryAutoGpsOnHome = useCallback(() => {
@@ -760,11 +773,12 @@ function Store({
 
   const resetDemoData = useCallback(() => {
     resetCoverPhotoCache();
+    gpsRequests.cancel();
     autoGpsAttemptedRef.current = false;
     setState(createSeedState());
     setGpsLocation(null);
     notify('Demo data reset');
-  }, [notify]);
+  }, [gpsRequests, notify]);
 
   const ensureRouteLoaded = useCallback(async (_routeId: string): Promise<EnsureRouteResult> => {
     // Memory-only demo mode has no remote datastore to refresh.
@@ -1383,7 +1397,7 @@ function Store({
         setPersonalScopeStatus(INITIAL_PERSONAL_SCOPE_STATUS);
         setState((s) => ({
           ...fresh,
-          manualLocation: s.manualLocation,
+          manualLocation: s.activeUserId === fresh.activeUserId ? s.manualLocation : null,
           photos: s.photos.length > 0 ? s.photos : fresh.photos,
         }));
       } catch (e) {
@@ -1606,7 +1620,7 @@ function Store({
     setPersonalScopeStatus(INITIAL_PERSONAL_SCOPE_STATUS);
     setState((s) => ({
       ...fresh,
-      manualLocation: s.manualLocation,
+      manualLocation: s.activeUserId === fresh.activeUserId ? s.manualLocation : null,
       photos: s.photos.length > 0 ? s.photos : fresh.photos,
     }));
   }, [activeUser?.id]);
@@ -1775,7 +1789,11 @@ function Store({
           needsFullReloadRef.current = false;
           setHomeScopeStatus(INITIAL_HOME_SCOPE_STATUS);
           setPersonalScopeStatus(INITIAL_PERSONAL_SCOPE_STATUS);
-          setState(s => ({ ...fresh, manualLocation: s.manualLocation, photos: s.photos }));
+          setState(s => ({
+            ...fresh,
+            manualLocation: s.activeUserId === fresh.activeUserId ? s.manualLocation : null,
+            photos: s.photos,
+          }));
         }
         notify(message);
         return true;
@@ -1800,8 +1818,10 @@ function Store({
     value.setTheme = theme => userId ? value.updateProfile({ theme }) : setGuestTheme(theme);
     value.setDistanceUnit = distanceUnit => value.updateProfile({ distanceUnit });
     value.setUseCurrentLocation = enabled => {
-      if (!enabled) setGpsLocation(null);
-      else autoGpsAttemptedRef.current = false;
+      if (!enabled) {
+        gpsRequests.cancel();
+        setGpsLocation(null);
+      } else autoGpsAttemptedRef.current = false;
       if (!userId) {
         setGuestUseCurrentLocation(enabled);
         notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);

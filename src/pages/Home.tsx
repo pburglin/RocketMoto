@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Bookmark, Check, LocateFixed, MapPin, Search, Navigation } from 'lucide-react';
 import { useApp } from '../context/AppStore';
@@ -17,6 +17,12 @@ import { getNextRouteIndex, shouldIgnoreHeroArrowKey } from '../lib/homeKeys';
 import { HOME_RADIUS_KM, HOME_RADIUS_MILES, selectHomeRoutes } from '../lib/nearby';
 
 export function Home() {
+  const { state } = useApp();
+  // Remount before painting another rider's search, origin, or featured route.
+  return <RiderHome key={state.activeUserId ? `rider:${state.activeUserId}` : 'guest'} />;
+}
+
+function RiderHome() {
   const {
     state,
     activeUser,
@@ -43,6 +49,17 @@ export function Home() {
   const [gpsLoading, setGpsLoading] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const stripRef = useRef<HTMLDivElement | null>(null);
+
+  const locationRequest = useRef(0);
+  useLayoutEffect(() => () => {
+    locationRequest.current += 1;
+  }, []);
+
+  const beginLocationChoice = (gps: boolean) => {
+    setGpsLoading(gps);
+    setLocationFeedback(null);
+    return ++locationRequest.current;
+  };
 
   // Request browser GPS once when landing on Home if the rider toggle is enabled.
   useEffect(() => {
@@ -82,22 +99,26 @@ export function Home() {
 
   const handleLocationSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const request = beginLocationChoice(false);
     const trimmed = locationInput.trim();
     if (!trimmed) return;
     const match = await lookupAddressOnline(trimmed);
+    if (request !== locationRequest.current) return;
     if (!match) {
       setLocationFeedback('Enter a city (e.g. Phoenix, Prescott, Sedona, Yarnell), ZIP code, street address, or lat,lng.');
       return;
     }
     setManualLocation(match.label, match.coords);
-    setLocationFeedback(null);
     setLocationInput('');
   };
 
   const handleUseGps = async () => {
-    setGpsLoading(true);
-    setLocationFeedback(null);
-    const res = await requestGpsLocation({ auto: false });
+    const request = beginLocationChoice(true);
+    const res = await requestGpsLocation({ auto: false }).catch(() => ({
+      ok: false,
+      message: 'Could not get your location. Enter a city or ZIP code instead.',
+    }));
+    if (request !== locationRequest.current) return;
     if (!res.ok) setLocationFeedback(res.message);
     setGpsLoading(false);
   };
@@ -363,7 +384,10 @@ export function Home() {
                   type="text"
                   className="input"
                   value={locationInput}
-                  onChange={(e) => setLocationInput(e.target.value)}
+                  onChange={(e) => {
+                    beginLocationChoice(false);
+                    setLocationInput(e.target.value);
+                  }}
                   placeholder={activeLocation ? `Origin: ${activeLocation.label}` : 'City, ZIP, or lat,lng'}
                   aria-label="Set starting city or ZIP code"
                 />

@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Shared-device origin privacy · 20:19 Arizona
+
+- RM-104–106. Reproduced a manual origin crossing demo riders. Reset Home state on identity changes, retire stale address and GPS callbacks, and suppress automatic GPS after sign-out. [Local Chrome regression](../scripts/test-home-switch.cjs) passed at 390 and 1366 px including denial and manual recovery. Run with Chrome and Playwright available on NODE_PATH using `node scripts/test-home-switch.cjs`. Two disposable Supabase accounts in one 390 px Chrome session also signed out without stale manual or delayed GPS origins. 400 tests, typecheck and build passed. Verify deployed sessions before closing.
+
 ### Restore privilege audit · 20:15 Arizona
 
 - RM-106, 302. The [restore comparison](SELF-HOSTING.md#compare-restored-data-before-migration) now checks effective guest and rider grants. 68 of 70 summaries matched. Both differences were confined to three PostGIS metadata objects. Temporarily matching their grants in a rolled-back local transaction reproduced all 70 summaries. Separate rollback controls detected private column exposure, missing RPC and table grants, schema access changes and a new sequence. Original restore retained its narrower grants. No production changes.
