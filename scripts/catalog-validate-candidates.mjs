@@ -63,9 +63,11 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/',
   'https://turkeyroads.com/routes/black-sea/sinop-gerze-samsun/',
   'https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi',
+  'https://tr.wikiloc.com/motorsikletcilik-rotalari/kusadasi-davutlar-kursunlu-manastiri-guzelcamli-milli-parki-213741567',
   // Turkish destination reports provide rider context only. Verify the route geometry separately.
   'https://www.youtube.com/watch?v=6UsEPorCp3s',
   'https://www.youtube.com/watch?v=Y5DZ36WzeOA',
+  'https://www.youtube.com/watch?v=S7a1p-U_Y78',
   // Dutch regional destination references. Route geometry requires separate verification.
   'https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/',
   'https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/',

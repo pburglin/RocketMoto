@@ -1626,5 +1626,111 @@
       "distanceKm": 112.53,
       "durationMinutes": 82
     }
+  },
+  {
+    "title": "Ayvalık to Cunda via Lale Island",
+    "waypoints": [
+      {
+        "lat": 39.32327,
+        "lng": 26.69418
+      },
+      {
+        "lat": 39.33852,
+        "lng": 26.70274
+      },
+      {
+        "lat": 39.34452,
+        "lng": 26.69396
+      },
+      {
+        "lat": 39.33552,
+        "lng": 26.68371
+      },
+      {
+        "lat": 39.33126,
+        "lng": 26.66637
+      }
+    ],
+    "hash": "37b886bd8b954e819bb9f945ad75afbaf1a7fde448be3b933c0b392920e57290",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 39.33126,
+          "lng": 26.66637
+        },
+        {
+          "lat": 39.33552,
+          "lng": 26.68371
+        },
+        {
+          "lat": 39.34452,
+          "lng": 26.69396
+        },
+        {
+          "lat": 39.33852,
+          "lng": 26.70274
+        },
+        {
+          "lat": 39.32327,
+          "lng": 26.69418
+        }
+      ],
+      "polyline": "k{`oFygwaDPgB^eC\\cB`@eAPi@@WCa@WcAYmASy@]wAg@kBI_@Qk@g@uAYe@MUECYi@Kc@Cq@?U?k@C_EBe@AeBCyB?mAEwAGq@Kc@MWSi@{BcFGOIWcAgCAE[aB]eCAOGq@Cq@McDAaAGqCCg@MmAMm@O][S_@Oo@SoAUi@Pa@RiAj@}BrAMJKFe@xAWr@a@l@i@b@cAp@c@\\gAt@iAh@}CfAi@N[Hy@D[EYI}@k@oB{AUEm@Dm@HQE{@@Ou@a@uBScA]{@wEmGeCcDcBqCIMGMk@kBi@}BOo@Eo@C_@C}BRcAz@kA~A{@vBy@h@a@T]La@J}@ImAMeAQy@[wAeA_Fi@{EEs@C[?M@o@@CLi@Xe@xA_B~@qATu@Rw@R{ANsAh@{Bn@aBnBwDrBoDx@sAv@kALSh@s@^[b@UzCk@pAgAr@c@p@a@d@OTEl@AL?dACjA]v@QVAT@D?z@Nt@Tl@RrAh@lAj@\\H^CPAHAFDFBF?HA`Ab@h@PFDj@f@h@j@v@r@NNzBzBVX`@`@t@x@HL^\\BDBDDBr@z@l@r@TRj@X~@VTEPFTFj@J\\HlAVLBfARNBpAZJBp@VxAl@x@b@x@b@l@^xCpB\\ZfEbD|AtAZXf@r@Vb@p@b@bB`Ah@V",
+      "distanceKm": 6.94,
+      "durationMinutes": 6
+    }
+  },
+  {
+    "title": "Kuşadası to Güzelçamlı via Davutlar",
+    "waypoints": [
+      {
+        "lat": 37.7967,
+        "lng": 27.28165
+      },
+      {
+        "lat": 37.76927,
+        "lng": 27.27867
+      },
+      {
+        "lat": 37.75104,
+        "lng": 27.30049
+      },
+      {
+        "lat": 37.73786,
+        "lng": 27.29416
+      },
+      {
+        "lat": 37.71586,
+        "lng": 27.2345
+      }
+    ],
+    "hash": "de68ee4ec16c150cc8476ea667fdaeca5dd74f941108317f14782c308b376368",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 37.71578,
+          "lng": 27.23456
+        },
+        {
+          "lat": 37.73786,
+          "lng": 27.29416
+        },
+        {
+          "lat": 37.75104,
+          "lng": 27.30049
+        },
+        {
+          "lat": 37.76927,
+          "lng": 27.27867
+        },
+        {
+          "lat": 37.7967,
+          "lng": 27.28165
+        }
+      ],
+      "polyline": "sjeeF_gfeDSeB]cCIw@YaCQoAUoAqCsM_AiE_@oBKi@}AkG}AgG}EaTwAaGc@uBgBkI_AcFaBcICKc@mBUk@Ye@]c@aAeAeAaAu@q@aCwBg@k@m@}@c@iAUkA]mCaAeI[aBe@oA_GwMw@uBy@gCa@qAcAwCi@uAcAuBkAmCaA}B{@mB{@iBeEeIg@eAgDaH[_AcA{BSa@_@{@Uo@Ms@Eg@UmDcD_h@?}C@aA@_AJqABE@G@GAEAED{@JcAPwAJeADSFM^[rA{@QuCGiAK}DUqGQgGBw@D{Au@gDM}@CYCq@Cu@KcAG]Km@@E@EAEAEACCCEACAE@C@CDABc@XQHaBZa@FY?OCIC@EAGCECEEAE?E@s@BSF}ETgFD}@?{@@aA@q@?gA@aBEqAKOCo@I}@IeA?m@DO@WJaCvAyAt@cBr@eBj@m@LeATcAFqCLs@Mq@_@g@k@Ym@So@Kw@AOIuA_@qD]cBe@sBo@_BaAyA{@oAiCuEsCmF_BgCu@q@e@Q]?w@NcAb@c@\\W\\{ApEgFnMYf@[Zg@NcAJsBh@]P[TUb@Oj@gCfMkA|Ds@~As@bA_FlFmBjBi@^_@RsBp@_@R[l@Uj@u@nE_@fBQj@o@bAcGpI_BzBqEjGg@r@QTo@l@YRYRgDdB}At@}BfAqAv@aDhBoAt@gDvBsBpAaCvAWNkI~E[PaCpAcEnByBpAgBjAy@t@aCnBk@h@mCxBmAfAWPk@f@e@^q@f@]Xo@f@YPYHc@J_@Du@B[@o@G{Bg@{@SgB]e@KGA}F{@eEq@WCaDk@a@IcCc@qCk@g@OKEsAi@_GcDOI_Am@oAo@OGiEsBg@Uo@]yA_AKIGEOKgBmA_BgA_@Ua@WOISIq@Y]Mo@UUIsA_@e@OQGsBm@qAa@[IyAi@sAk@UI{@e@o@e@sEeFc@k@",
+      "distanceKm": 14.58,
+      "durationMinutes": 17
+    }
   }
 ]

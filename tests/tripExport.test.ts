@@ -15,6 +15,7 @@ import {
   updateRidePrivateNote,
   updateTripSettings,
 } from '../src/lib/tripPlanner.ts';
+import turkeyAegean from '../docs/catalog/turkey-aegean.json' with { type: 'json' };
 import turkeyCoasts from '../docs/catalog/turkey-coasts.json' with { type: 'json' };
 import turkeyHighways from '../docs/catalog/turkey-highways.json' with { type: 'json' };
 import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' };
@@ -438,6 +439,7 @@ function toFixedPt(pt: LatLng): LatLng {
 }
 
 const catalogDrafts = [
+  ...turkeyAegean,
   ...turkeyCoasts,
   ...turkeyHighways,
   ...arizonaSr86,
@@ -458,6 +460,8 @@ const catalogDrafts = [
 ];
 
 const REQUIRED_REVERSE_TITLES = [
+  'Ayvalık to Cunda via Lale Island',
+  'Kuşadası to Güzelçamlı via Davutlar',
   'Alanya east coast to Anamur',
   'Anamur to Silifke via Aydıncık',
   'Sinop to the Samsun coast via Bafra',

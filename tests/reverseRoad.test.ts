@@ -141,6 +141,7 @@ test('RM-003: guards pre-aborted signal, in-flight abort, and crypto errors', as
 
 test('each reverse catalog entry resolves only for the matching forward route and pins', async () => {
   const [
+    { default: turkeyAegean },
     { default: highways },
     { default: arizonaSr86 },
     { default: arizonaSr92 },
@@ -159,6 +160,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: utahLittleCottonwood },
     { default: entries },
   ] = await Promise.all([
+    import('../docs/catalog/turkey-aegean.json', { with: { type: 'json' } }),
     import('../docs/catalog/turkey-highways.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-sr86.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-sr92.json', { with: { type: 'json' } }),
@@ -178,6 +180,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     import('../src/data/reverseRoads.json', { with: { type: 'json' } }),
   ]);
   const drafts = [
+    ...turkeyAegean,
     ...turkeyCoasts,
     ...highways,
     ...arizonaSr86,
@@ -255,5 +258,37 @@ test('D290 and D559 return tracks use the opposite roundabout arc and carriagewa
       assert.ok(track.some(p => haversineKm(p, expected) < 0.002));
       assert.ok(track.every(p => haversineKm(p, opposing) > 0.005));
     }
+  }
+});
+
+test('Ayvalık to Cunda and Kuşadası to Güzelçamlı reverse routes preserve endpoint continuity', async () => {
+  const { default: drafts } = await import('../docs/catalog/turkey-aegean.json', { with: { type: 'json' } });
+  for (const title of [
+    'Ayvalık to Cunda via Lale Island',
+    'Kuşadası to Güzelçamlı via Davutlar',
+  ]) {
+    const draft = drafts.find(d => d.title === title);
+    assert.ok(draft, title);
+    const waypoints = draft.details.waypoints;
+    const geometry = decodePolyline5(draft.roadCache.polyline);
+    const reverse = await resolveReverseRoad(
+      { title: draft.title, waypoints },
+      { ...draft.roadCache, geometry, provider: 'OSRM' },
+      {},
+    );
+    assert.ok(reverse, title);
+    const forwardStart = waypoints[0];
+    const forwardEnd = waypoints[waypoints.length - 1];
+    assert.ok(haversineKm(reverse.waypoints[0], forwardEnd) * 1000 <= 60, `${title} reverse start waypoint`);
+    assert.ok(
+      haversineKm(reverse.waypoints[reverse.waypoints.length - 1], forwardStart) * 1000 <= 60,
+      `${title} reverse end waypoint`,
+    );
+    assert.ok(haversineKm(reverse.road.geometry[0], forwardEnd) * 1000 <= 60, `${title} reverse start track`);
+    assert.ok(
+      haversineKm(reverse.road.geometry[reverse.road.geometry.length - 1], forwardStart) * 1000 <= 60,
+      `${title} reverse end track`,
+    );
+    assert.equal(assessTrackAlignment(reverse.waypoints, reverse.road.geometry).aligned, true, title);
   }
 });

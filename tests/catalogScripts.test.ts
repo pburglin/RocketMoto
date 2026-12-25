@@ -1066,6 +1066,59 @@ test('Turkish coastal motorcycle sources qualify only at the four exact reviewed
   }
 });
 
+test('Turkish Aegean motorcycle sources qualify only at the two exact reviewed URLs', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const wikilocUrl =
+    'https://tr.wikiloc.com/motorsikletcilik-rotalari/kusadasi-davutlar-kursunlu-manastiri-guzelcamli-milli-parki-213741567';
+  const youtubeUrl = 'https://www.youtube.com/watch?v=S7a1p-U_Y78';
+
+  for (const url of [wikilocUrl, youtubeUrl]) {
+    const route = makeCandidate({ state: 'TR', sources: [url], photos: ['File:Aegean.jpg'] });
+    const result = evaluateCandidateOffline(route, existing);
+    assert.equal(result.hasRiderSource, true, url);
+    assert.equal(result.status, 'ready', url);
+  }
+
+  for (const lookalike of [
+    'https://tr.wikiloc.com/',
+    wikilocUrl + '/',
+    wikilocUrl + '?ref=1',
+    wikilocUrl + '#route',
+    wikilocUrl + '/extra',
+    wikilocUrl + ' ',
+    ' ' + wikilocUrl,
+    wikilocUrl.toUpperCase(),
+    wikilocUrl.replace('https:', 'http:'),
+    wikilocUrl.replace('tr.wikiloc.com', 'www.wikiloc.com'),
+    wikilocUrl.replace('tr.wikiloc.com', 'wikiloc.com'),
+    wikilocUrl.replace('tr.wikiloc.com', 'tr.wikiloc.com.example'),
+    wikilocUrl.replace('tr.wikiloc.com', 'tr.wikiloc.com:443'),
+    wikilocUrl.replace('https://', 'https://user@'),
+    wikilocUrl.replace('213741567', '213741568'),
+    wikilocUrl.replace('/motorsikletcilik-rotalari/', '/other/'),
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+
+  for (const lookalike of [
+    youtubeUrl + '&t=1',
+    youtubeUrl + '#part',
+    youtubeUrl + ' ',
+    ' ' + youtubeUrl,
+    youtubeUrl.toLowerCase(),
+    youtubeUrl.replace('https:', 'http:'),
+    youtubeUrl.replace('www.', ''),
+    youtubeUrl.replace('.com/', '.com:443/'),
+    youtubeUrl.replace('www.', 'user@www.'),
+    youtubeUrl.replace('youtube.com', 'youtube.com.example'),
+    'https://youtu.be/S7a1p-U_Y78',
+    'https://www.youtube.com/embed/S7a1p-U_Y78',
+    'https://www.youtube.com/watch?v=01234567890',
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+});
+
 test('Dutch Veluwe and national rider context sources qualify only at the three exact reviewed URLs', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
   const urls = [

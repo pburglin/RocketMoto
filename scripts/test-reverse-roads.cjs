@@ -6,6 +6,7 @@ const { decodePolyline5 } = require('./catalog-corridors.mjs');
 const { buildGoogleMapsSegments } = require('../src/lib/trailFidelity.ts');
 const entries = require('../src/data/reverseRoads.json');
 const drafts = [
+  ...require('../docs/catalog/turkey-aegean.json'),
   ...require('../docs/catalog/turkey-coasts.json'),
   ...require('../docs/catalog/turkey-highways.json'),
   ...require('../docs/catalog/arizona-sr86.json'),

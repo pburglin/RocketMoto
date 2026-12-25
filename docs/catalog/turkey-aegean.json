@@ -1,0 +1,452 @@
+[
+  {
+    "state": "TR",
+    "highway": "15 Eylül Caddesi",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "title": "Ayvalık to Cunda via Lale Island",
+    "start": {
+      "lat": 39.32327,
+      "lng": 26.69418
+    },
+    "via": [
+      {
+        "lat": 39.33852,
+        "lng": 26.70274
+      },
+      {
+        "lat": 39.34452,
+        "lng": 26.69396
+      },
+      {
+        "lat": 39.33552,
+        "lng": 26.68371
+      }
+    ],
+    "end": {
+      "lat": 39.33126,
+      "lng": 26.66637
+    },
+    "description": "Follow the waterfront north from Ayvalık, cross Lale Island and ride over the strait to Cunda. This short crossing ends on Mevlana Caddesi before the old town.",
+    "accessNote": "Watch for crosswinds on the bridges and pedestrians at waterfront junctions. Follow local access signs and park legally before exploring the old town on foot.",
+    "sources": [
+      "https://www.youtube.com/watch?v=S7a1p-U_Y78",
+      "https://www.openstreetmap.org/#map=13/39.336/26.684",
+      "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+      "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
+    ],
+    "photos": [
+      {
+        "title": "Ayvalık - Cunda=Alibey island - Mevlana fountain - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Ayval%C4%B1k_-_Cunda%3DAlibey_island_-_Mevlana_fountain_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Ayval%C4%B1k_-_Cunda%3DAlibey_island_-_Mevlana_fountain_-_panoramio.jpg",
+        "attribution": "collage bird's eye v…",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Mevlana fountain on Cunda — collage bird's eye v…, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 7,
+    "durationMinutes": 7,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "polyline": "mi_oFsu|aDi@WcBaAq@c@Wc@g@s@[Y}AuAgEcD][yCqBm@_@y@c@y@c@yAm@q@WKCqA[OCgASMCmAW]Ik@KUGQGQQ_A_@{@m@QYu@}AAGCGEEECGAE@E@CBCB_@CM?u@y@a@a@WY{B{BOOw@s@i@k@k@g@GEa@g@QOc@a@?G?ECKEGEGICG?I@GDEFCDAFAF@LQX_@B]ImAk@sAi@m@Su@U{@OE?UAW@w@PkA\\eABM?m@@UDe@Nq@`@s@b@qAfA{Cj@c@T_@Zi@r@MRw@jAy@rAsBnDoBvDo@`Bi@zBOrASzASv@Ut@_ApAyA~AYd@Mh@ABAn@?LBZDr@h@zEdA~EZvAPx@LdAHlAK|@M`@U\\i@`@wBx@_Bz@{@jASbAB|BB^Dn@Nn@h@|Bj@jBFLHLbBpCdCbDvElG\\z@RbA`@tBNt@BTx@ENKl@Il@ETDnBzA|@j@XHZDx@EZIh@O|CgAhAi@fAu@b@]bAq@h@c@`@m@Vs@d@yAJGLK|BsAhAk@`@Sh@QnATn@R^NZRN\\Ll@LlABf@FpC@`ALbDBp@Fp@@N\\dCZ`B@DbAfCHVFNzBbFRh@LVJb@Fp@DvA?lABxB@dBCd@B~D?j@?TBp@Jb@Xh@DBLTXd@f@tAPj@H^f@jB\\vARx@XlAVbAB`@AVQh@a@dA]bB_@dCQfB",
+      "distanceKm": 7,
+      "durationMinutes": 7
+    },
+    "details": {
+      "state": "TR",
+      "highway": "15 Eylül Caddesi",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "shortTitle": "Ayvalık to Cunda via Lale Island",
+      "subtitle": "Ayvalık waterfront to Mevlana Caddesi",
+      "region": "Balıkesir, Türkiye",
+      "roadNotes": "Watch for crosswinds on the bridges and pedestrians at waterfront junctions. Follow local access signs and park legally before exploring the old town on foot.",
+      "waypoints": [
+        {
+          "lat": 39.32327,
+          "lng": 26.69418
+        },
+        {
+          "lat": 39.33852,
+          "lng": 26.70274
+        },
+        {
+          "lat": 39.34452,
+          "lng": 26.69396
+        },
+        {
+          "lat": 39.33552,
+          "lng": 26.68371
+        },
+        {
+          "lat": 39.33126,
+          "lng": 26.66637
+        }
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=S7a1p-U_Y78",
+        "https://www.openstreetmap.org/#map=13/39.336/26.684",
+        "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+        "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Atatürk Bulvarı, Ayvalık",
+      "endName": "Mevlana Caddesi, Cunda"
+    }
+  },
+  {
+    "state": "TR",
+    "highway": "09-58",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "title": "Kuşadası to Güzelçamlı via Davutlar",
+    "start": {
+      "lat": 37.7967,
+      "lng": 27.28165
+    },
+    "via": [
+      {
+        "lat": 37.76927,
+        "lng": 27.27867
+      },
+      {
+        "lat": 37.75104,
+        "lng": 27.30049
+      },
+      {
+        "lat": 37.73786,
+        "lng": 27.29416
+      }
+    ],
+    "end": {
+      "lat": 37.71586,
+      "lng": 27.2345
+    },
+    "description": "Start south of Kuşadası on the Davutlar road. Follow the bends past the foothills, cross town via Atatürk and Menderes avenues and turn west toward Güzelçamlı. The track ends before the national park.",
+    "accessNote": "Stay on the paved town route. Watch for turning traffic in Davutlar. Check D515 works if approaching from Selçuk. Park entry and forest tracks are outside this ride.",
+    "sources": [
+      "https://tr.wikiloc.com/motorsikletcilik-rotalari/kusadasi-davutlar-kursunlu-manastiri-guzelcamli-milli-parki-213741567",
+      "https://www.openstreetmap.org/#map=12/37.757/27.268",
+      "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+      "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Davutlar - güzelcamli yolu - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Davutlar_-_g%C3%BCzelcamli_yolu_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Davutlar_-_g%C3%BCzelcamli_yolu_-_panoramio.jpg",
+        "attribution": "Nihat1988",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Road from Davutlar toward Güzelçamlı — Nihat1988, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 14.52,
+    "durationMinutes": 17,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "polyline": "kdueFimoeDb@j@rEdFn@d@z@d@THrAj@xAh@ZHpA`@rBl@PFd@NrA^THn@T\\Lp@XRHNH`@V^T~AfAfBlANJFDJHxA~@n@\\f@ThErBNFnAn@~@l@NH~FbDrAh@JDf@NpCj@bCb@`@H`Dj@VBdEp@|Fz@F@d@JfB\\z@RzBf@n@Fb@Fh@Ab@Ab@GXIj@QZKPMVUd@q@zA}ANWlAgAlCyBj@i@`CoBx@u@fBkAxBqAbEoB`CqAZQjI_FVO`CwArBqAfDwBnAu@`DiBpAw@|BgA|Au@fDeBXSXSn@m@PUf@s@pEkG~A{BbGqIn@cAPk@^gBt@oETk@Zm@^SrBq@^Sh@_@lBkB~EmFr@cAr@_BjA}DfCgMNk@Tc@ZU\\QrBi@bAKf@OZ[Xg@fFoMzAqEV]b@]bAc@v@O\\?d@Pt@p@~AfCrClFhCtEz@nA`AxAn@~Ad@rB\\bB^pDHtA@NJv@Rn@Xl@f@j@p@^r@LpCMbAGdAUl@MdBk@bBs@xAu@`CwAVKNAl@EdA?|@Hn@HNBpAJ`BDfAAp@?`AAz@A|@?fFE|EU|@J@FBDBBD@D?BABAPPF@LCPE`@Ip@Mt@Ot@QB@B@HTBPP|ADr@At@ElAEd@SpDAj@AH?^CfADv@?PHxCRpG^|K?d@Eb@]fDIv@G^Op@E@EDAFAD?F@F@DBD?rA?^A~AAlB@b@@JHvAJrBFt@`AtOr@`LZvED|@Fj@Nt@Tn@\\~@R`@nBjDfD`Hf@dAdEdIz@hBz@lB`A|BjAlCbAtBh@tAbAvC`@pAx@fCv@tB~FvMd@nAZ`B`AdI\\lCTjAb@hAl@|@f@j@`CvBt@p@dA`A`AdA\\b@Xd@Tj@b@lBBJ`BbI~@bFfBjIb@tBvA`G|E`TVzAl@`DNr@lAlFJf@FRh@xBz@fDpCpMRlARzARfBJfAZlCRbB",
+      "distanceKm": 14.52,
+      "durationMinutes": 17
+    },
+    "details": {
+      "state": "TR",
+      "highway": "09-58",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "shortTitle": "Kuşadası to Güzelçamlı via Davutlar",
+      "subtitle": "09-58 south of Kuşadası via Davutlar",
+      "region": "Aydın, Türkiye",
+      "roadNotes": "Stay on the paved town route. Watch for turning traffic in Davutlar. Check D515 works if approaching from Selçuk. Park entry and forest tracks are outside this ride.",
+      "waypoints": [
+        {
+          "lat": 37.7967,
+          "lng": 27.28165
+        },
+        {
+          "lat": 37.76927,
+          "lng": 27.27867
+        },
+        {
+          "lat": 37.75104,
+          "lng": 27.30049
+        },
+        {
+          "lat": 37.73786,
+          "lng": 27.29416
+        },
+        {
+          "lat": 37.71586,
+          "lng": 27.2345
+        }
+      ],
+      "sources": [
+        "https://tr.wikiloc.com/motorsikletcilik-rotalari/kusadasi-davutlar-kursunlu-manastiri-guzelcamli-milli-parki-213741567",
+        "https://www.openstreetmap.org/#map=12/37.757/27.268",
+        "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+        "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Davutlar road south of Kuşadası",
+      "endName": "Güzelçamlı approach",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 0.246102,
+          "elevationFt": 55
+        },
+        {
+          "distanceKm": 0.492203,
+          "elevationFt": 43
+        },
+        {
+          "distanceKm": 0.738305,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 0.984407,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 1.230508,
+          "elevationFt": 43
+        },
+        {
+          "distanceKm": 1.47661,
+          "elevationFt": 46
+        },
+        {
+          "distanceKm": 1.722712,
+          "elevationFt": 42
+        },
+        {
+          "distanceKm": 1.968814,
+          "elevationFt": 41
+        },
+        {
+          "distanceKm": 2.214915,
+          "elevationFt": 40
+        },
+        {
+          "distanceKm": 2.461017,
+          "elevationFt": 42
+        },
+        {
+          "distanceKm": 2.707119,
+          "elevationFt": 62
+        },
+        {
+          "distanceKm": 2.95322,
+          "elevationFt": 55
+        },
+        {
+          "distanceKm": 3.199322,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 3.445424,
+          "elevationFt": 62
+        },
+        {
+          "distanceKm": 3.691525,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 3.937627,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 4.183729,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 4.429831,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 4.675932,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 4.922034,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 5.168136,
+          "elevationFt": 92
+        },
+        {
+          "distanceKm": 5.414237,
+          "elevationFt": 100
+        },
+        {
+          "distanceKm": 5.660339,
+          "elevationFt": 112
+        },
+        {
+          "distanceKm": 5.906441,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 6.152542,
+          "elevationFt": 125
+        },
+        {
+          "distanceKm": 6.398644,
+          "elevationFt": 132
+        },
+        {
+          "distanceKm": 6.644746,
+          "elevationFt": 141
+        },
+        {
+          "distanceKm": 6.890847,
+          "elevationFt": 122
+        },
+        {
+          "distanceKm": 7.136949,
+          "elevationFt": 130
+        },
+        {
+          "distanceKm": 7.383051,
+          "elevationFt": 130
+        },
+        {
+          "distanceKm": 7.629153,
+          "elevationFt": 144
+        },
+        {
+          "distanceKm": 7.875254,
+          "elevationFt": 156
+        },
+        {
+          "distanceKm": 8.121356,
+          "elevationFt": 179
+        },
+        {
+          "distanceKm": 8.367458,
+          "elevationFt": 198
+        },
+        {
+          "distanceKm": 8.613559,
+          "elevationFt": 219
+        },
+        {
+          "distanceKm": 8.859661,
+          "elevationFt": 207
+        },
+        {
+          "distanceKm": 9.105763,
+          "elevationFt": 202
+        },
+        {
+          "distanceKm": 9.351864,
+          "elevationFt": 176
+        },
+        {
+          "distanceKm": 9.597966,
+          "elevationFt": 160
+        },
+        {
+          "distanceKm": 9.844068,
+          "elevationFt": 150
+        },
+        {
+          "distanceKm": 10.090169,
+          "elevationFt": 140
+        },
+        {
+          "distanceKm": 10.336271,
+          "elevationFt": 122
+        },
+        {
+          "distanceKm": 10.582373,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 10.828475,
+          "elevationFt": 101
+        },
+        {
+          "distanceKm": 11.074576,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 11.320678,
+          "elevationFt": 94
+        },
+        {
+          "distanceKm": 11.56678,
+          "elevationFt": 101
+        },
+        {
+          "distanceKm": 11.812881,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 12.058983,
+          "elevationFt": 61
+        },
+        {
+          "distanceKm": 12.305085,
+          "elevationFt": 45
+        },
+        {
+          "distanceKm": 12.551186,
+          "elevationFt": 47
+        },
+        {
+          "distanceKm": 12.797288,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 13.04339,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 13.289492,
+          "elevationFt": 25
+        },
+        {
+          "distanceKm": 13.535593,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 13.781695,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 14.027797,
+          "elevationFt": 45
+        },
+        {
+          "distanceKm": 14.273898,
+          "elevationFt": 58
+        },
+        {
+          "distanceKm": 14.52,
+          "elevationFt": 63
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  }
+]
