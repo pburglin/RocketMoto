@@ -759,3 +759,11 @@ Each route passed a separate current-index duplicate check, Commons and OSRM val
 The sunset-to-sunrise C1 near 51.979334, 5.519796 is linked to 601167172. BGT places it 1.5 m from a driveway edge, 2.6 m from parking and 14.4 / 17.2 m from the two tracks. Recommend daylight only. At Dorpsstraat the C1 at 52.033646, 5.344972 faces across the route, 0.3 m from a cycle path edge and 8.3 m from the westbound track. Both nearby planning hits are diversions for works on the Lekdijk and de Woerd. Recheck local signage before riding.
 
 Both tracks matched the previously verified directional audit. The updated notice passed 898 tests, typecheck, build, live Commons and routing checks, local and deployed previews, backup and rollback, then Explore, map, attribution, direct link and GPX in both directions at both widths.
+
+### Veluwe sign hold · December 25, 2026
+
+Apply the Overijssel sign screen to the outbound and routed return GPX. The screen identified 44 signs within 25 m. No nearby planning or current event hit in these snapshots. For the closest signs compare the original vertices within 65 m against active BGT polygons using auditBgt, and against nearby NWB HR, NRB, RB, TRB and GRB sections using auditNwb.
+
+- Flevoweg junction at 52.257250, 5.744356. Two C1 signs with a horse-drawn vehicle exception are linked to N302 roundabout section 601063692. The return uses that section within about 4 m of both signs. All 115 outbound and 119 return samples at this junction fall on regional road pavement. Confirm whether signs face a separate crossing before allowing this return.
+- Garderen at 52.233037, 5.714481. C12 with a residents exception is associated with Dorpsstraat 354343015. Both tracks match parts of that section. Confirm the precise entrance affected. The [truck order](https://zoek.officielebekendmakingen.nl/gmb-2023-269877.pdf) does not resolve this sign.
+- Hogesteeg at 52.226583, 5.708926. Directional matches are within 3.79 m outbound and 4.10 m returning. The common track runs between separated lanes. Of 80 BGT samples per direction, 40 fall on the regional road, three on cycle path polygons and 37 outside the active road polygons. Check the lane split against newer reference geometry before publication.
