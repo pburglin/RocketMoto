@@ -206,3 +206,11 @@ The two Commons photos show road curves and canyon greenery. Their geotags are 6
 - SR 82 from Sonoita to the SR 80 junction covers 57.03 km. ADOT feature 3242, vertices 2330–3030, matched all 571 samples in each direction within 5 m. The second photo shows the schoolhouse at the [Fairbank Historic Townsite](https://www.blm.gov/visit/fairbank-historic-townsite). Its BLMArizona Commons record identifies it as public domain, with the source page linked in the caption. The first photo shows Sonoita Inn.
 
 The buffered comparison against 359 public and 35 staged tracks found 1 km near the Bisbee ride and two 0.5 km sections at SR 82 connections. None reached the 2 km review threshold. Preserve the existing Benson–Bisbee, Patagonia Highway and SR 83 tracks.
+
+## Sierra Vista to Bisbee · December 24, 2026
+
+[SR 92](arizona-sr92.json) follows the [Rider Magazine itinerary](https://ridermagazine.com/southeast-arizonas-wild-west/) in reverse. The start is just south of East Busby Drive. Moving to the highway removed a 5 m side-street approach. The ride ends before the Lowell junction. OSRM returned 53.62 km on SR 92, no U-turns and at most 2 m of snap. All 538 samples in each direction matched [ADOT](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6) feature 3275, vertices 2–400 inclusive, within 17 m. Comparison with 359 public and 37 staged tracks found 0.25 km of buffered proximity to SR 80 near Lowell.
+
+Reviewed both StellarD images under CC BY-SA 4.0. The Miracle Valley scene and former Palominas Trading Post are within 40 m of the road. The latter depicts old fuel pumps and is excluded from fuel planning. Check [AZ 511](https://www.az511.gov/) before departure.
+
+Two other leads remain on hold. The continuation of SR 80 east of Douglas shares a section with the Rucker ride. Sampling ADOT feature 3239 from vertex 900 to the state line placed 62 of 783 samples within 100 m of the saved ride. For SR 90 north of Sierra Vista, look for a second relevant licensed road photo before staging. Omit unrelated incident photos.

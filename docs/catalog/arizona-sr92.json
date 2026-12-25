@@ -1,0 +1,120 @@
+[
+  {
+    "state": "AZ",
+    "title": "Sierra Vista to Bisbee on SR 92",
+    "highway": "AZ-92",
+    "description": "Follow SR 92 south from Sierra Vista along the eastern side of the Huachuca Mountains. Turn east with the highway through Miracle Valley and Palominas, then continue toward the Lowell junction in Bisbee.",
+    "accessNote": "Check AZ 511 for closures, wind and visibility before riding. Use designated pullouts and respect private property along the highway. Plan fuel separately from the former trading post pictured in Palominas.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 31.54857,
+      "lng": -110.25742
+    },
+    "via": [
+      {
+        "lat": 31.45957,
+        "lng": -110.257436
+      },
+      {
+        "lat": 31.422857,
+        "lng": -110.240755
+      },
+      {
+        "lat": 31.379921,
+        "lng": -110.152026
+      },
+      {
+        "lat": 31.372607,
+        "lng": -109.980574
+      }
+    ],
+    "end": {
+      "lat": 31.42705,
+      "lng": -109.89351
+    },
+    "sources": [
+      "https://ridermagazine.com/southeast-arizonas-wild-west/",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Junction of Healing Way and Ghostriders Lane.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Junction_of_Healing_Way_and_Ghostriders_Lane.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Junction_of_Healing_Way_and_Ghostriders_Lane.jpg",
+        "attribution": "StellarD",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Roadside scene in Miracle Valley — StellarD, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Palominas Trading Post.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Palominas_Trading_Post.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Palominas_Trading_Post.jpg",
+        "attribution": "StellarD",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Former Palominas Trading Post — StellarD, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 53.62,
+    "durationMinutes": 45,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 53.62,
+      "durationMinutes": 45,
+      "polyline": "qyp_Ezs}_T`F?zA?t@?tA?J?zA?`A?vB?rB@z@?r@MrA@~B?rDAlH?hD?\\?dE?hA?~E?hB?v@?^JvA?bB?`E?dE@V?L?lI?fA?jL@zE?f@MrH?rB?ti@@bU?`BLhJ?fFBl@?V?b@?dG@X?`BA~BAzGC`NAbN@L?jI@lV?vBBzB?XMvA?zB?jDAhD?lC?jB@pA?bE@hB?|M?|CA`ICzC@vI@|F?vA@rA?`M@bA?l@?`G@v@A~CApC?pJDhEAhK@nI@nC?~CAv@AjF@dK?dF?fIAzR?fDAvDBhEA`GAN?tR?`AAt@EtBSzAUdCi@jBo@pAm@`Bw@pBuAlAgAfFyFj@u@|EcG`F{Fp@w@zEcGx@cAlB}BPUpAyAPSTW^e@`AiAhAuAJMd@i@vGaIn@u@jB{Bz@gAdFsFb@e@lEuCpAi@jC_AnCe@tEk@|AAT?l@?bD?dD?`G?bB@rJEH?tA?tG?bDDlD@hE?bQA`g@AbFI`JDxDB`GE`DBjC?pACv@Cj@EjAK~Bc@hFkBlE_CzDkCr@}@hCiDnFmHfCaD`@i@zEiGbDqD`RgPjJqItI{Hp@k@jFeFpCcDnAsB~D_IhBaFpCcJ|AoKlAcLZoGF_FCgNFiS?uE?eA?aC?yJD}_A?_P?uI@}W?wM@}DEqW@eWAoS@aR?_S?}_@@mM?W@oW?CC}N?aJAmY?qX?kYAmg@@qMAiD?_A?y@?{J@}A?e@?}GAsG?yA?a@?e_@?oMAgE@wEAyB?_G?sBAcD@sU?sB?_DCyYBes@?C@mP?uO?eJAwI?kAAq@AgACmA?o@CiAEgAEiAGaBGaBGiAIiAGgAKaBYiDSaCEq@YmDYuEKsFCiENyGV_FjA{Nh@kIf@cQ@qFCat@?yA?ks@VcNB_@Z}GnJktAh@wI~LuiBvM_pB@M\\{E\\uFHcBJqCBqD?yA?GC}CEiBIgBQ{CKkA[eDOmASyAWyAm@gDa@gBq@kCW}@cA_De@oAa@eAyBiFkAwC_KiVyCgHgI{R}IgTqCyGuD_Jy@oBISyAmD_DwHgDeIc@eAgJyTuF}M_DsHsD}IqB}ECI_GoNqA{CoHiQk@qAqA{Cq@aBYo@o@}AqA_D{@qBYs@}BqF[w@CI_AyBaAcCYm@O_@u@eBsC_HYu@}@yBGK{DiJ_AkCg@uAW{@Ww@KYIU}AuFKa@_AqDgAoEuA{EgAuE_@mAi@oB_@yAe@sBOs@c@eCYgBYyBGg@OcACk@IgAM_Bu@iIY_B[kAs@eBeAgBgCaEsBsC_C}BkBqAyAq@]Ok@Qi@Mq@OkAQaBUsASuAUmAYa@Kw@SyBs@UIoDkAyB{@QIaAe@_Am@s@c@iDmCkIwGa@Wg@Ym@UYMi@Mu@QgAKq@E}A@aACgAIMEo@UoAi@{@k@aAu@a@Y_As@ECu@m@mCsBa@_@YQg@Ue@Oe@Ic@Ei@?g@@g@Dc@Dq@L[BWBc@@a@?g@I"
+    },
+    "details": {
+      "shortTitle": "Sierra Vista to Bisbee on SR 92",
+      "subtitle": "AZ-92 — Sierra Vista to Lowell, Bisbee",
+      "region": "Cochise County, Arizona",
+      "highway": "AZ-92",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check AZ 511 for closures, wind and visibility before riding. Use designated pullouts and respect private property along the highway. Plan fuel separately from the former trading post pictured in Palominas.",
+      "waypoints": [
+        {
+          "lat": 31.54857,
+          "lng": -110.25742
+        },
+        {
+          "lat": 31.45957,
+          "lng": -110.257436
+        },
+        {
+          "lat": 31.422857,
+          "lng": -110.240755
+        },
+        {
+          "lat": 31.379921,
+          "lng": -110.152026
+        },
+        {
+          "lat": 31.372607,
+          "lng": -109.980574
+        },
+        {
+          "lat": 31.42705,
+          "lng": -109.89351
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/southeast-arizonas-wild-west/",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Sierra Vista",
+      "endName": "Lowell, Bisbee"
+    }
+  }
+]

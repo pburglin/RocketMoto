@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### SR 92 · 21:05 Arizona
+
+- RM-001, 003. [Sierra Vista to Bisbee](catalog/README.md#sierra-vista-to-bisbee--december-24-2026) passed live routing, Commons, ADOT and local duplicate checks. Chrome verified 444 original GPX coordinates, six Maps stops and two credits at 390 and 1366 px. 451 tests, typecheck, build and offline comparison passed. Six Arizona proposals among 38 staged. Verify production ownership and refresh the catalog before import.
+
 ### Southeast Arizona · 21:02 Arizona
 
 - RM-001, 003. [Two Arizona rides](catalog/README.md#southeast-arizona--december-24-2026) passed live OSRM and Commons validation, bidirectional ADOT comparison and local repeat imports. Chrome at 390 and 1366 px retained six Maps stops each, 463 and 359 GPX points and four credits. Removed paired Wikipedia account controls from author text. 448 tests, typecheck, build and offline release check passed. Five Arizona proposals among 37 staged. Recheck ownership and catalog before import. Live counts unchanged.

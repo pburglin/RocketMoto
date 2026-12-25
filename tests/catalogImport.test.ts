@@ -167,6 +167,7 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
+  'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
   'california-j41.json': { routes: 1, photos: 2, tags: 3 },
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
@@ -462,4 +463,13 @@ test('southeast Arizona routes end on the reviewed highway without the Douglas s
     assert.deepEqual(ride.end, end);
     assert.ok(haversineMeters(decodePolyline5(ride.roadCache.polyline).at(-1), end) < 2);
   }
+});
+
+test('SR 92 starts southbound clear of the East Busby Drive spur and ends before the Lowell junction', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-sr92.json'), owner).sql);
+  assert.equal(ride.details.highway, 'AZ-92');
+  const path = decodePolyline5(ride.roadCache.polyline);
+  assert.deepEqual(path[0], { lat: 31.54857, lng: -110.25742 });
+  assert.ok(path[1].lat < path[0].lat);
+  assert.deepEqual(path.at(-1), { lat: 31.42705, lng: -109.89351 });
 });
