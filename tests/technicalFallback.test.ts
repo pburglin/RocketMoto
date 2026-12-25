@@ -10,6 +10,7 @@ import {
   TECHNICAL_FALLBACK_DATA,
   TECHNICAL_NDOT_SOURCE_URL,
   TECHNICAL_SOURCE_URL,
+  TECHNICAL_UDOT_SOURCE_URL,
   type ResolvedTechnicalFallback,
 } from '../src/lib/technicalFallback.ts';
 import type { LatLng } from '../src/types.ts';
@@ -164,7 +165,73 @@ const EXPECTED_NDOT_ENTRIES = [
   },
 ] as const;
 
-test('TECHNICAL_FALLBACK_DATA defines only the sixteen expected public roads with distinct labels and no mileposts or difficulty', () => {
+const EXPECTED_UDOT_SOURCE_URL =
+  'https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0';
+
+const EXPECTED_UDOT_ENTRIES = [
+  {
+    title: 'Colorado River Scenic Byway',
+    id: '239071f0-77ab-4b21-93f4-321e1668c13a',
+    reviewedDistanceKm: 96.26,
+    hash: '5a58b41a629ff3f4f0761eb5ed25ffcebb0b3632df04a24f30e1a93323263db5',
+    ranges: [[92, 92.3]],
+  },
+  {
+    title: 'Monument Valley Highway',
+    id: '28c099d3-9151-4038-980c-e4322f6c1e58',
+    reviewedDistanceKm: 80.54,
+    hash: 'b3903b838a4e15ca72f0ecf1158d3d829f022f4d0b5b607c45f8a2c54b4e05ec',
+    ranges: [[39.9, 40.2]],
+  },
+  {
+    title: 'Scenic Byway 12',
+    id: '9c7c3aba-fc63-4d9f-a909-6affd0cdb37f',
+    reviewedDistanceKm: 200.87,
+    hash: '22a442e8f3c861f8a792aea9080a38267e16b74edda838f2e4ae015ed8783aba',
+    ranges: [[120.5, 120.9]],
+  },
+  {
+    title: 'Flaming Gorge-Uintas Byway',
+    id: 'd1d4942a-f344-4eeb-8c6a-acf9f3675745',
+    reviewedDistanceKm: 121.76,
+    hash: 'e2495130c853ce9feb24e5958214a83023efddd26901722b15131c546bbc3952',
+    ranges: [[93.7, 94]],
+  },
+  {
+    title: 'Utah State Route 44 (Sheep Creek)',
+    id: 'd4b71019-bce6-448f-a459-d7e3d52dd0dd',
+    reviewedDistanceKm: 48.33,
+    hash: '48a0295aef86b65ebc1c088581d75b43694c83fc214fb9ccc8c4570ffdd06fba',
+    ranges: [[1.4, 1.7]],
+  },
+  {
+    title: 'Alpine Loop Scenic Byway',
+    id: 'dd57e43a-0fca-4b2c-b675-59ccd49cdd98',
+    reviewedDistanceKm: 38.77,
+    hash: '90036435f50c4da15c8fd6259747d0da9f98c0ed77fdbe5a181fdec0641a8538',
+    ranges: [
+      [7.6, 8.6],
+      [14.2, 16.2],
+      [17.4, 18.5],
+      [20.3, 21.4],
+      [22.1, 23.3],
+      [25.8, 27.5],
+    ],
+  },
+  {
+    title: 'Moki Dugway',
+    id: 'ed55d92b-6c39-4930-9d28-e45805a50836',
+    reviewedDistanceKm: 64.56,
+    hash: '2e3b980b78becff1fd902b7dd79e06d83964b8137b5a89892887614f70f59c02',
+    ranges: [
+      [44.3, 45.5],
+      [45.7, 46.8],
+      [47.3, 47.6],
+    ],
+  },
+] as const;
+
+test('TECHNICAL_FALLBACK_DATA defines only the twenty-three expected public roads with distinct labels and no mileposts or difficulty', () => {
   const routeIds = Object.keys(TECHNICAL_FALLBACK_DATA).sort();
   assert.deepEqual(
     routeIds,
@@ -173,10 +240,12 @@ test('TECHNICAL_FALLBACK_DATA defines only the sixteen expected public roads wit
       'bcaea0c6-8a5c-4d1f-ac91-4259731839cb',
       ...EXPECTED_ALL_ROADS_ENTRIES.map((e) => e.id),
       ...EXPECTED_NDOT_ENTRIES.map((e) => e.id),
+      ...EXPECTED_UDOT_ENTRIES.map((e) => e.id),
     ].sort(),
   );
 
   assert.equal(TECHNICAL_NDOT_SOURCE_URL, EXPECTED_NDOT_SOURCE_URL);
+  assert.equal(TECHNICAL_UDOT_SOURCE_URL, EXPECTED_UDOT_SOURCE_URL);
 
   const sr88 = TECHNICAL_FALLBACK_DATA['af7a1540-5980-4676-a2be-c293038b7706'];
   assert.equal(sr88.hash, '2ef1be427acefcf5ebcd6f39f48f48c9baeffcfae6cd6b0ed259971eeac4a340');
@@ -243,6 +312,39 @@ test('TECHNICAL_FALLBACK_DATA defines only the sixteen expected public roads wit
         sec.description,
         /\b(mph|km\/h|speed|safe|guaranteed|open|closed|permit|paved|asphalt|gravel|dirt|unpaved|surface|north|south|east|west|uphill|downhill|climb|descend)\b/i,
       );
+    }
+  }
+
+  for (const expected of EXPECTED_UDOT_ENTRIES) {
+    const entry = TECHNICAL_FALLBACK_DATA[expected.id];
+    assert.ok(entry, expected.title);
+    assert.equal(entry.hash, expected.hash);
+    assert.equal(entry.reviewedDistanceKm, expected.reviewedDistanceKm);
+    assert.equal(entry.sourceUrl, TECHNICAL_UDOT_SOURCE_URL);
+    assert.deepEqual(
+      entry.sections.map((s) => [s.startKm, s.endKm]),
+      expected.ranges.map(([startKm, endKm]) => [startKm, endKm]),
+    );
+    assert.equal(entry.sections[0].startKm >= 0, true);
+    for (let i = 0; i < entry.sections.length - 1; i += 1) {
+      assert.equal(entry.sections[i].endKm < entry.sections[i + 1].startKm, true);
+    }
+    assert.equal(
+      entry.sections[entry.sections.length - 1].endKm <= expected.reviewedDistanceKm,
+      true,
+    );
+    for (const sec of entry.sections) {
+      assert.doesNotMatch(
+        sec.description,
+        /\b(mph|km\/h|speed|safe|guaranteed|open|closed|permit|paved|asphalt|gravel|dirt|unpaved|surface|north|south|east|west|uphill|downhill|climb|descend)\b/i,
+      );
+      if (
+        expected.id === 'd1d4942a-f344-4eeb-8c6a-acf9f3675745' ||
+        expected.id === 'd4b71019-bce6-448f-a459-d7e3d52dd0dd'
+      ) {
+        assert.match(`${sec.label} ${sec.description}`, /\bUS[\s-]?191\b/i);
+        assert.doesNotMatch(`${sec.label} ${sec.description}`, /\bSR[\s-]?44\b/i);
+      }
     }
   }
 
@@ -539,7 +641,11 @@ test('formatTechnicalFallbackSections reverses order and remaps bounds from reve
 
 test('loadTechnicalFallback suppresses changed tracks and distance drift across all new allowlisted routes', async () => {
   const signal = new AbortController().signal;
-  for (const expected of [...EXPECTED_ALL_ROADS_ENTRIES, ...EXPECTED_NDOT_ENTRIES]) {
+  for (const expected of [
+    ...EXPECTED_ALL_ROADS_ENTRIES,
+    ...EXPECTED_NDOT_ENTRIES,
+    ...EXPECTED_UDOT_ENTRIES,
+  ]) {
     assert.equal(
       await loadTechnicalFallback(expected.id, SAMPLE_GEOMETRY, expected.reviewedDistanceKm, signal),
       null,
@@ -644,6 +750,70 @@ test('formatTechnicalFallbackSections formats forward and reversed offsets and u
       );
       assert.ok(reversed, `${expected.title} reversed ${unit}`);
       assert.equal(reversed.technicalSourceUrl, TECHNICAL_NDOT_SOURCE_URL);
+      assert.deepEqual(
+        reversed.technicalSections.map((s) => s.id),
+        [...entry.sections].reverse().map((s) => s.id),
+      );
+      const reversedRanges = [...expected.ranges].reverse();
+      for (let i = 0; i < reversedRanges.length; i += 1) {
+        const [startKm, endKm] = reversedRanges[i];
+        const sec = reversed.technicalSections[i];
+        assert.match(
+          sec.description ?? '',
+          new RegExp(
+            `Est\\. ${formatDistance(expected.reviewedDistanceKm - endKm, unit)}–${formatDistance(expected.reviewedDistanceKm - startKm, unit)} from current start\\.`,
+          ),
+        );
+        assert.equal(sec.milepost, undefined);
+        assert.equal(sec.difficulty, undefined);
+      }
+    }
+  }
+});
+
+test('formatTechnicalFallbackSections formats forward and reversed offsets and units for all new UDOT entries', () => {
+  for (const expected of EXPECTED_UDOT_ENTRIES) {
+    const entry = TECHNICAL_FALLBACK_DATA[expected.id];
+    assert.ok(entry, expected.title);
+    const fallback: ResolvedTechnicalFallback = {
+      sourceUrl: entry.sourceUrl,
+      sections: entry.sections,
+    };
+
+    for (const unit of ['km', 'mi'] as const) {
+      const forward = formatTechnicalFallbackSections(
+        fallback,
+        expected.reviewedDistanceKm,
+        unit,
+        false,
+      );
+      assert.ok(forward, `${expected.title} forward ${unit}`);
+      assert.equal(forward.technicalSourceUrl, TECHNICAL_UDOT_SOURCE_URL);
+      assert.deepEqual(
+        forward.technicalSections.map((s) => s.id),
+        entry.sections.map((s) => s.id),
+      );
+      for (let i = 0; i < expected.ranges.length; i += 1) {
+        const [startKm, endKm] = expected.ranges[i];
+        const sec = forward.technicalSections[i];
+        assert.match(
+          sec.description ?? '',
+          new RegExp(
+            `Est\\. ${formatDistance(startKm, unit)}–${formatDistance(endKm, unit)} from current start\\.`,
+          ),
+        );
+        assert.equal(sec.milepost, undefined);
+        assert.equal(sec.difficulty, undefined);
+      }
+
+      const reversed = formatTechnicalFallbackSections(
+        fallback,
+        expected.reviewedDistanceKm,
+        unit,
+        true,
+      );
+      assert.ok(reversed, `${expected.title} reversed ${unit}`);
+      assert.equal(reversed.technicalSourceUrl, TECHNICAL_UDOT_SOURCE_URL);
       assert.deepEqual(
         reversed.technicalSections.map((s) => s.id),
         [...entry.sections].reverse().map((s) => s.id),

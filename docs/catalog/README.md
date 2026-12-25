@@ -888,3 +888,26 @@ Ran scripts/catalog-bends.mjs findBends on all 28 decoded Nevada tracks and sepa
 Eleven of twelve matches are included across eight sections. The milder Angel Lake bend at 19.3361 km (62.4/61, 2 m) was omitted. Notes are bound to the exact stored geometry and its reviewed distance. All five resolved against their original tracks and disappeared with a vertex removed or a kilometer added to the stored distance. Use the Mount Rose cache distance of 42.148 km for reverse offsets.
 
 RM-003 follow-up: changes over 175 degrees require separate review on Mount Rose (29.0399 km), Fallon to Austin (44.2016), Wheeler Peak (5.8153) and Ely to Pioche (110.234). Do not treat these as confirmed turns or remove them without checking intent.
+
+### Utah centerline bend review · December 25, 2026
+
+Compared all 14 Utah tracks with [UDOT ALRS](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) positive-direction mainline records for routes 12, 24, 35, 44, 92, 95, 128, 150, 163, 189, 191, 210, 260, 261, 275 and 276. Ran scripts/catalog-bends.mjs independently on decoded tracks and WGS84 centerlines. Kept selected turns within 12 m of a corresponding bend, measuring heading changes over 60 m each side. Each match below lists forward km, track and agency heading changes in degrees, and separation in meters rounded up. The ranges are estimates. They do not establish current road conditions or access.
+
+| Saved ride | UDOT route and object | Section (km) | Matched bends |
+|---|---|---|---|
+| [Colorado River Scenic Byway](https://rocketmoto.us/routes/239071f0-77ab-4b21-93f4-321e1668c13a) | 0128PM / 1138 | 92–92.3 | 92.1415, 85.4/92.7, 5 |
+| [Monument Valley Highway](https://rocketmoto.us/routes/28c099d3-9151-4038-980c-e4322f6c1e58) | 0163PM / 2673 | 39.9–40.2 | 40.0427, 70.5/66, 8 |
+| [Scenic Byway 12](https://rocketmoto.us/routes/9c7c3aba-fc63-4d9f-a909-6affd0cdb37f) | 0012PM / 1129 | 120.5–120.9 | 120.6972, 60/62.3, 6 |
+| [Flaming Gorge-Uintas Byway](https://rocketmoto.us/routes/d1d4942a-f344-4eeb-8c6a-acf9f3675745) | 0191PM / 2677 | 93.7–94 | 93.8468, 90.8/91.9, 5 |
+| [Utah State Route 44 (Sheep Creek)](https://rocketmoto.us/routes/d4b71019-bce6-448f-a459-d7e3d52dd0dd) | 0191PM / 2677 | 1.4–1.7 | 1.5437, 88.1/91.9, 5 |
+| [Alpine Loop Scenic Byway](https://rocketmoto.us/routes/dd57e43a-0fca-4b2c-b675-59ccd49cdd98) | 0092PM / 2661 | 7.6–8.6 | 7.7659, 111.5/113.6, 3 · 8.4417, 65.3/73.7, 9 |
+| [Alpine Loop Scenic Byway](https://rocketmoto.us/routes/dd57e43a-0fca-4b2c-b675-59ccd49cdd98) | 0092PM / 2661 | 14.2–16.2 | 14.3338, 115.2/109.4, 3 · 14.5377, 83.2/80.1, 4 · 14.7204, 77.3/79.1, 4 · 15.1219, 67.5/67.5, 5 · 15.6594, 114.4/112.3, 4 · 16.0426, 144.4/143.9, 5 |
+| [Alpine Loop Scenic Byway](https://rocketmoto.us/routes/dd57e43a-0fca-4b2c-b675-59ccd49cdd98) | 0092PM / 2661 | 17.4–18.5 | 17.5553, 78.9/77.1, 3 · 17.8383, 149.5/150.8, 5 · 18.0219, 77.9/75.5, 1 · 18.3683, 107.3/108.7, 4 |
+| [Alpine Loop Scenic Byway](https://rocketmoto.us/routes/dd57e43a-0fca-4b2c-b675-59ccd49cdd98) | 0092PM / 2661 | 20.3–21.4 | 20.4327, 154.6/151.8, 5 · 20.6139, 74.3/71.7, 7 · 20.8858, 82.9/81.9, 3 · 21.2754, 91.6/88.4, 3 |
+| [Alpine Loop Scenic Byway](https://rocketmoto.us/routes/dd57e43a-0fca-4b2c-b675-59ccd49cdd98) | 0092PM / 2661 | 22.1–23.3 | 22.2905, 61.3/63, 1 · 22.5521, 120.8/120, 1 · 22.7225, 112.7/115.8, 3 · 22.8716, 157.5/158.5, 4 · 23.0821, 105.3/102.8, 3 |
+| [Alpine Loop Scenic Byway](https://rocketmoto.us/routes/dd57e43a-0fca-4b2c-b675-59ccd49cdd98) | 0092PM / 2661 | 25.8–27.5 | 25.974, 117/113.7, 4 · 26.27, 91.7/89.9, 1 · 27.1131, 115/114.3, 3 · 27.3245, 116.5/117.6, 7 |
+| [Moki Dugway](https://rocketmoto.us/routes/ed55d92b-6c39-4930-9d28-e45805a50836) | 0261PM / 2360 | 44.3–45.5 | 44.4394, 116.1/115, 6 · 45.0946, 160.3/159.1, 4 · 45.3123, 71.9/75.4, 5 |
+| [Moki Dugway](https://rocketmoto.us/routes/ed55d92b-6c39-4930-9d28-e45805a50836) | 0261PM / 2360 | 45.7–46.8 | 45.8648, 160.8/160.9, 4 · 46.2302, 159.7/156.8, 1 · 46.672, 108.6/109.5, 9 |
+| [Moki Dugway](https://rocketmoto.us/routes/ed55d92b-6c39-4930-9d28-e45805a50836) | 0261PM / 2360 | 47.3–47.6 | 47.4258, 163.1/162.6, 8 |
+
+The Flaming Gorge and Sheep Creek tracks share the US 191 bend at 40.86425, −109.48288. Sheep Creek reaches it before SR 44. The Colorado River turn is outside the reviewed return leg. Track length and displayed distance differ by less than 80 m on each ride. Reversal uses the displayed route length.

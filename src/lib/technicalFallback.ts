@@ -12,6 +12,9 @@ export const TECHNICAL_ALL_ROADS_SOURCE_URL =
 export const TECHNICAL_NDOT_SOURCE_URL =
   'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1';
 
+export const TECHNICAL_UDOT_SOURCE_URL =
+  'https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0';
+
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 
 export interface TechnicalFallbackSection {
@@ -403,6 +406,174 @@ export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
       },
     ],
   },
+  // UDOT ALRS — Colorado River Scenic Byway (SR 128)
+  '239071f0-77ab-4b21-93f4-321e1668c13a': {
+    reviewedDistanceKm: 96.26,
+    hash: '5a58b41a629ff3f4f0761eb5ed25ffcebb0b3632df04a24f30e1a93323263db5',
+    sourceUrl: TECHNICAL_UDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr128-sharp-bend',
+        label: 'SR 128 sharp bend',
+        startKm: 92,
+        endKm: 92.3,
+        description:
+          'One sharp bend turns nearly a right angle.',
+      },
+    ],
+  },
+  // UDOT ALRS — Monument Valley Highway (US 163)
+  '28c099d3-9151-4038-980c-e4322f6c1e58': {
+    reviewedDistanceKm: 80.54,
+    hash: 'b3903b838a4e15ca72f0ecf1158d3d829f022f4d0b5b607c45f8a2c54b4e05ec',
+    sourceUrl: TECHNICAL_UDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'us163-angled-bend',
+        label: 'US 163 bend',
+        startKm: 39.9,
+        endKm: 40.2,
+        description:
+          'One sharp bend turns roughly 70 degrees.',
+      },
+    ],
+  },
+  // UDOT ALRS — Scenic Byway 12 (SR 12)
+  '9c7c3aba-fc63-4d9f-a909-6affd0cdb37f': {
+    reviewedDistanceKm: 200.87,
+    hash: '22a442e8f3c861f8a792aea9080a38267e16b74edda838f2e4ae015ed8783aba',
+    sourceUrl: TECHNICAL_UDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr12-angled-bend',
+        label: 'SR 12 bend',
+        startKm: 120.5,
+        endKm: 120.9,
+        description:
+          'One distinct bend turns roughly 60 degrees.',
+      },
+    ],
+  },
+  // UDOT ALRS — Flaming Gorge-Uintas Byway (US 191)
+  'd1d4942a-f344-4eeb-8c6a-acf9f3675745': {
+    reviewedDistanceKm: 121.76,
+    hash: 'e2495130c853ce9feb24e5958214a83023efddd26901722b15131c546bbc3952',
+    sourceUrl: TECHNICAL_UDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'flaming-gorge-us191-bend',
+        label: 'Flaming Gorge ride · US 191 bend',
+        startKm: 93.7,
+        endKm: 94,
+        description:
+          'One sharp bend on US 191 turns nearly a right angle.',
+      },
+    ],
+  },
+  // UDOT ALRS — Utah State Route 44 (Sheep Creek) (bend on US 191)
+  'd4b71019-bce6-448f-a459-d7e3d52dd0dd': {
+    reviewedDistanceKm: 48.33,
+    hash: '48a0295aef86b65ebc1c088581d75b43694c83fc214fb9ccc8c4570ffdd06fba',
+    sourceUrl: TECHNICAL_UDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sheep-creek-us191-bend',
+        label: 'Sheep Creek ride · US 191 bend',
+        startKm: 1.4,
+        endKm: 1.7,
+        description:
+          'One sharp bend on US 191 turns nearly a right angle.',
+      },
+    ],
+  },
+  // UDOT ALRS — Alpine Loop Scenic Byway (SR 92)
+  'dd57e43a-0fca-4b2c-b675-59ccd49cdd98': {
+    reviewedDistanceKm: 38.77,
+    hash: '90036435f50c4da15c8fd6259747d0da9f98c0ed77fdbe5a181fdec0641a8538',
+    sourceUrl: TECHNICAL_UDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr92-linked-bends-1',
+        label: 'SR 92 sharp bend pair',
+        startKm: 7.6,
+        endKm: 8.6,
+        description:
+          'Linked bends turn sharply, with direction changes up to roughly 110 degrees.',
+      },
+      {
+        id: 'sr92-linked-bends-2',
+        label: 'SR 92 linked bends and hairpin',
+        startKm: 14.2,
+        endKm: 16.2,
+        description:
+          'Linked bends turn tightly, with direction changes up to roughly 145 degrees.',
+      },
+      {
+        id: 'sr92-linked-bends-3',
+        label: 'SR 92 hairpin between bends',
+        startKm: 17.4,
+        endKm: 18.5,
+        description:
+          'Linked bends turn tightly, with direction changes up to roughly 150 degrees.',
+      },
+      {
+        id: 'sr92-linked-bends-4',
+        label: 'SR 92 hairpin and nearby bends',
+        startKm: 20.3,
+        endKm: 21.4,
+        description:
+          'Linked bends turn tightly, with direction changes up to roughly 155 degrees.',
+      },
+      {
+        id: 'sr92-linked-bends-5',
+        label: 'SR 92 tight bend series',
+        startKm: 22.1,
+        endKm: 23.3,
+        description:
+          'Linked bends turn tightly, with direction changes up to roughly 160 degrees.',
+      },
+      {
+        id: 'sr92-linked-bends-6',
+        label: 'SR 92 paired turns',
+        startKm: 25.8,
+        endKm: 27.5,
+        description:
+          'Linked bends turn sharply, with direction changes up to roughly 115 degrees.',
+      },
+    ],
+  },
+  // UDOT ALRS — Moki Dugway (SR 261)
+  'ed55d92b-6c39-4930-9d28-e45805a50836': {
+    reviewedDistanceKm: 64.56,
+    hash: '2e3b980b78becff1fd902b7dd79e06d83964b8137b5a89892887614f70f59c02',
+    sourceUrl: TECHNICAL_UDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr261-switchbacks-1',
+        label: 'SR 261 sharp bends and switchback',
+        startKm: 44.3,
+        endKm: 45.5,
+        description:
+          'A switchback changes direction by about 160 degrees.',
+      },
+      {
+        id: 'sr261-switchbacks-2',
+        label: 'SR 261 paired switchbacks',
+        startKm: 45.7,
+        endKm: 46.8,
+        description:
+          'Two switchbacks each turn about 160 degrees.',
+      },
+      {
+        id: 'sr261-switchbacks-3',
+        label: 'SR 261 tight switchback',
+        startKm: 47.3,
+        endKm: 47.6,
+        description:
+          'The road changes direction by about 165 degrees.',
+      },
+    ],
+  },
 };
 
 function bytesToLowerHex(buffer: ArrayBuffer): string {
@@ -511,7 +682,7 @@ export async function resolveTechnicalFallback(
 }
 
 /**
- * Loads derived read-only technical section fallback data for the 16 known public routes.
+ * Loads derived read-only technical section fallback data for the 23 known public routes.
  * Performs no external network requests and keeps unknown/private route IDs local.
  * Fails closed to null when unavailable, missing, stale, invalid, or aborted.
  */
