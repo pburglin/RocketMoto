@@ -645,10 +645,10 @@ test('publicationHold blocks SQL generation independently of a matching ready re
   assert.equal(buildCatalogImport([{ ...row, publicationHold: null }], owner).sql, buildCatalogImport([row], owner).sql);
 });
 
-test('US terrain estimates retain source and sampling limits in the import payload', () => {
+test('Mapzen terrain estimates retain source and sampling limits in the import payload', () => {
   const rows = Object.keys(expectedBatches).flatMap(readBatch)
     .filter(row => row.details.elevationSource?.startsWith('Mapzen Terrain Tiles'));
-  assert.ok(rows.length >= 25);
+  assert.ok(rows.length >= 39);
   const payload = extractPayload(buildCatalogImport(rows, owner).sql);
   for (const [i, ride] of payload.entries()) {
     const { elevationProfile, elevationSource, elevationSourceUrl, elevationGainFt, peakElevationFt } = ride.details;
@@ -656,7 +656,9 @@ test('US terrain estimates retain source and sampling limits in the import paylo
     assert.ok(expectedStats && Number.isFinite(expectedStats.gainFt), ride.title);
     assert.equal(elevationGainFt, expectedStats.gainFt > 0 ? expectedStats.gainFt : undefined, ride.title);
     assert.equal(peakElevationFt, Number.isFinite(expectedStats.maxFt) && expectedStats.maxFt > 0 ? expectedStats.maxFt : undefined, ride.title);
-    assert.match(elevationSource, /USGS.*estimate/);
+    assert.match(elevationSource, /estimate/);
+    assert.match(elevationSource, /USGS|Copernicus/);
+    assert.ok(elevationSource.length <= 160);
     assert.equal(elevationSourceUrl, 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md');
     assert.deepEqual(elevationProfile, rows[i].details.elevationProfile);
     assert.equal(elevationProfile.length, Math.ceil(ride.distanceKm / 0.25) + 1);
@@ -667,4 +669,13 @@ test('US terrain estimates retain source and sampling limits in the import paylo
       assert.ok(Math.abs(b.elevationFt - a.elevationFt) * 0.3048 <= meters * 0.15, ride.title);
     }
   }
+});
+
+test('Mapzen terrain imports reject implausible jumps and missing interior samples', () => {
+  const [row] = readBatch('arizona-cactus-forest.json');
+  const samples = row.details.elevationProfile;
+  samples[1].elevationFt += 1000;
+  assert.throws(() => buildCatalogImport([row], owner), /Invalid terrain profile/);
+  samples.splice(1, 1);
+  assert.throws(() => buildCatalogImport([row], owner), /Invalid terrain profile/);
 });

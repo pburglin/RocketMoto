@@ -13,6 +13,9 @@ const MIN_ZOOM = 0;
 const MAX_ZOOM = 22;
 const MAX_MERCATOR_LAT = (Math.atan(Math.sinh(Math.PI)) * 180) / Math.PI;
 const METERS_PER_FOOT = 0.3048;
+const MAX_SPACING_M = MAX_SAMPLE_SPACING_KM * 1000;
+const SPACING_TOLERANCE_M = 0.01;
+const MAX_GRADE_RATIO = 0.15;
 
 function isValidLatLng(point) {
   return (
@@ -167,4 +170,65 @@ export function terrariumFeet(r, g, b) {
   const meters = r * 256 + g + b / 256 - 32768;
   const feet = Math.round(meters / METERS_PER_FOOT);
   return feet === 0 ? 0 : feet;
+}
+
+function isValidProfileSample(sample) {
+  return (
+    sample !== null &&
+    typeof sample === 'object' &&
+    typeof sample.distanceKm === 'number' &&
+    typeof sample.elevationFt === 'number' &&
+    Number.isFinite(sample.distanceKm) &&
+    Number.isFinite(sample.elevationFt)
+  );
+}
+
+/**
+ * Validates a sampled terrain profile [{distanceKm, elevationFt}] against the
+ * Mapzen quality screen used for catalog elevation profiles.
+ */
+export function reviewTerrainProfile(profile, distanceKm) {
+  if (typeof distanceKm !== 'number' || !Number.isFinite(distanceKm) || distanceKm <= 0) {
+    return { ok: false, reason: 'Route distanceKm must be a finite positive number.' };
+  }
+
+  if (!Array.isArray(profile) || profile.length < 2) {
+    return { ok: false, reason: 'Terrain profile must contain at least two samples.' };
+  }
+
+  for (let i = 0; i < profile.length; i += 1) {
+    if (!isValidProfileSample(profile[i])) {
+      return { ok: false, reason: 'Terrain profile contains an invalid or incomplete sample.' };
+    }
+  }
+
+  if (profile[0].distanceKm !== 0) {
+    return { ok: false, reason: 'First terrain sample distanceKm must be exactly 0.' };
+  }
+
+  if (profile[profile.length - 1].distanceKm !== distanceKm) {
+    return { ok: false, reason: 'Last terrain sample distanceKm must equal route distanceKm.' };
+  }
+
+  for (let i = 1; i < profile.length; i += 1) {
+    const prev = profile[i - 1];
+    const curr = profile[i];
+    const stepKm = curr.distanceKm - prev.distanceKm;
+
+    if (!(stepKm > 0)) {
+      return { ok: false, reason: 'Terrain sample distances must be strictly increasing.' };
+    }
+
+    const stepM = stepKm * 1000;
+    if (stepM > MAX_SPACING_M + SPACING_TOLERANCE_M) {
+      return { ok: false, reason: 'Terrain sample spacing exceeds 250 m maximum.' };
+    }
+
+    const deltaElevM = Math.abs(curr.elevationFt - prev.elevationFt) * METERS_PER_FOOT;
+    if (deltaElevM > stepM * MAX_GRADE_RATIO) {
+      return { ok: false, reason: 'Terrain elevation change exceeds 15% grade maximum.' };
+    }
+  }
+
+  return { ok: true, reason: '' };
 }

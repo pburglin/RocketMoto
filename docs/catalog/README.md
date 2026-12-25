@@ -344,3 +344,11 @@ Repeated the 12 withheld tracks at zoom 13 using the same sample positions, attr
 Keep elevation estimates off Bitter Springs to Navajo Bridge, Copper Corridor Triangle, Camp Verde to Mogollon Rim, Coronado Trail, Rim Rock Drive and Wolf Creek Pass until road-specific data resolves the remaining jumps. The affected routes themselves remain staged.
 
 The import now derives positive gain and peak from sourced profiles with the same function used by the briefing. This makes summaries available without loading the full chart in trip and offline views. Elevation coverage for the staged catalog is now 27 of 56 (48.2%).
+
+#### International terrain review · December 24, 2026
+
+For the 23 international proposals without French IGN profiles, the zoom 12 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) review retained 2,932 samples on 14 routes. The attribution labels use the union of [tile source metadata](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md) across each track. Those labels identify contributing datasets, not the precise origin of each pixel.
+
+European terrain estimates produced using Copernicus data and information funded by the European Union – EU-DEM layers. SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. ETOPO1 bathymetry courtesy of NOAA. See [dataset credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Coasts, bridges, tunnels and near-sea-level differences require particular care. The estimated climb can include terrain noise.
+
+The importer checks Mapzen sampling intervals and the 15% change limit. Withhold the profiles for Pusuk Sembalun, Kelok Sembilan, the Strait coast to Ksar es-Seghir, Loch Cluanie and Glen Shiel, and all five turkey-coasts.json rides pending finer evidence. These holds concern elevation only. Including the two French profiles, 41 of 56 staged rides have profiles, gain and peak estimates.

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  reviewTerrainProfile,
   sampleTrack,
   terrariumFeet,
   terrariumPixel,
@@ -144,4 +145,239 @@ test('terrariumFeet validates RGB bytes', () => {
 test('pixel lookup uses the containing cell and rejects excessive sampling requests', () => {
   assert.equal(terrariumPixel(0, -0.1, 0).px, 127);
   assert.throws(() => sampleTrack([{lat: 0, lng: 0}, {lat: 0, lng: 1}], Number.MAX_VALUE), RangeError);
+});
+
+test('reviewTerrainProfile accepts valid profiles including negative elevations', () => {
+  const result = reviewTerrainProfile(
+    [
+      { distanceKm: 0, elevationFt: -282 },
+      { distanceKm: 0.25, elevationFt: -160 },
+      { distanceKm: 0.5, elevationFt: -40 },
+      { distanceKm: 0.65, elevationFt: 20 },
+    ],
+    0.65,
+  );
+  assert.deepEqual(result, { ok: true, reason: '' });
+
+  // Crossing zero elevation and descending back below sea level
+  assert.deepEqual(
+    reviewTerrainProfile(
+      [
+        { distanceKm: 0, elevationFt: 50 },
+        { distanceKm: 0.25, elevationFt: -50 },
+      ],
+      0.25,
+    ),
+    { ok: true, reason: '' },
+  );
+
+  // Works directly with sampleTrack output
+  const track = sampleTrack(
+    [
+      { lat: 34.0, lng: -112.0 },
+      { lat: 34.01, lng: -112.0 },
+    ],
+    0.7,
+  );
+  const profile = track.map((pt, idx) => ({
+    distanceKm: pt.distanceKm,
+    elevationFt: 1000 + idx * 50,
+  }));
+  assert.deepEqual(reviewTerrainProfile(profile, 0.7), { ok: true, reason: '' });
+});
+
+test('reviewTerrainProfile enforces 250 m spacing plus 0.01 m tolerance', () => {
+  assert.equal(
+    reviewTerrainProfile(
+      [
+        { distanceKm: 0, elevationFt: 100 },
+        { distanceKm: 0.25, elevationFt: 100 },
+      ],
+      0.25,
+    ).ok,
+    true,
+  );
+
+  assert.equal(
+    reviewTerrainProfile(
+      [
+        { distanceKm: 0, elevationFt: 100 },
+        { distanceKm: 0.250009, elevationFt: 100 },
+      ],
+      0.250009,
+    ).ok,
+    true,
+  );
+
+  const tooWide = reviewTerrainProfile(
+    [
+      { distanceKm: 0, elevationFt: 100 },
+      { distanceKm: 0.25002, elevationFt: 100 },
+    ],
+    0.25002,
+  );
+  assert.equal(tooWide.ok, false);
+  assert.ok(tooWide.reason.length > 0);
+  assert.equal(
+    tooWide.reason,
+    reviewTerrainProfile(
+      [
+        { distanceKm: 0, elevationFt: 0 },
+        { distanceKm: 0.25, elevationFt: 0 },
+        { distanceKm: 0.6, elevationFt: 0 },
+      ],
+      0.6,
+    ).reason,
+  );
+});
+
+test('reviewTerrainProfile enforces 15% maximum grade using 0.3048 m/ft', () => {
+  // Over 250 m, 15% grade is 37.5 m (~123.0315 ft).
+  assert.equal(
+    reviewTerrainProfile(
+      [
+        { distanceKm: 0, elevationFt: 0 },
+        { distanceKm: 0.25, elevationFt: 123 },
+      ],
+      0.25,
+    ).ok,
+    true,
+  );
+  assert.equal(
+    reviewTerrainProfile(
+      [
+        { distanceKm: 0, elevationFt: 0 },
+        { distanceKm: 0.25, elevationFt: -123 },
+      ],
+      0.25,
+    ).ok,
+    true,
+  );
+  assert.equal(
+    reviewTerrainProfile(
+      [
+        { distanceKm: 0, elevationFt: 0 },
+        { distanceKm: 0.25, elevationFt: 123.03 },
+      ],
+      0.25,
+    ).ok,
+    true,
+  );
+
+  const steepUp = reviewTerrainProfile(
+    [
+      { distanceKm: 0, elevationFt: 0 },
+      { distanceKm: 0.25, elevationFt: 124 },
+    ],
+    0.25,
+  );
+  const steepDown = reviewTerrainProfile(
+    [
+      { distanceKm: 0, elevationFt: 0 },
+      { distanceKm: 0.25, elevationFt: -123.04 },
+    ],
+    0.25,
+  );
+  assert.equal(steepUp.ok, false);
+  assert.equal(steepDown.ok, false);
+  assert.ok(steepUp.reason.length > 0);
+  assert.equal(steepUp.reason, steepDown.reason);
+});
+
+test('reviewTerrainProfile rejects invalid route lengths and profile containers', () => {
+  const validPair = [
+    { distanceKm: 0, elevationFt: 10 },
+    { distanceKm: 0.2, elevationFt: 10 },
+  ];
+
+  for (const badDist of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY, null, undefined, '0.2']) {
+    const res = reviewTerrainProfile(validPair, badDist as unknown as number);
+    assert.equal(res.ok, false);
+    assert.ok(res.reason.length > 0);
+  }
+
+  for (const badProfile of [null, undefined, {}, [], [{ distanceKm: 0, elevationFt: 10 }]]) {
+    const res = reviewTerrainProfile(badProfile as unknown as Array<{ distanceKm: number; elevationFt: number }>, 0.2);
+    assert.equal(res.ok, false);
+    assert.ok(res.reason.length > 0);
+  }
+});
+
+test('reviewTerrainProfile rejects nonfinite, empty, and incomplete samples', () => {
+  const sparse = [
+    { distanceKm: 0, elevationFt: 0 },
+    ,
+    { distanceKm: 0.2, elevationFt: 0 },
+  ] as unknown as Array<{ distanceKm: number; elevationFt: number }>;
+
+  const badProfiles = [
+    sparse,
+    [null, { distanceKm: 0.2, elevationFt: 0 }],
+    [{ distanceKm: 0 }, { distanceKm: 0.2, elevationFt: 0 }],
+    [{ elevationFt: 0 }, { distanceKm: 0.2, elevationFt: 0 }],
+    [{ distanceKm: 0, elevationFt: '0' }, { distanceKm: 0.2, elevationFt: 0 }],
+    [{ distanceKm: '0', elevationFt: 0 }, { distanceKm: 0.2, elevationFt: 0 }],
+    [{ distanceKm: 0, elevationFt: Number.NaN }, { distanceKm: 0.2, elevationFt: 0 }],
+    [{ distanceKm: 0, elevationFt: Number.POSITIVE_INFINITY }, { distanceKm: 0.2, elevationFt: 0 }],
+    [{ distanceKm: 0, elevationFt: 0 }, { distanceKm: 0.2, elevationFt: Number.NEGATIVE_INFINITY }],
+    [{ distanceKm: Number.NaN, elevationFt: 0 }, { distanceKm: 0.2, elevationFt: 0 }],
+  ];
+
+  for (const profile of badProfiles) {
+    const res = reviewTerrainProfile(profile as unknown as Array<{ distanceKm: number; elevationFt: number }>, 0.2);
+    assert.equal(res.ok, false);
+    assert.ok(res.reason.length > 0);
+  }
+});
+
+test('reviewTerrainProfile enforces exact endpoints and strictly increasing distances', () => {
+  const badStart = reviewTerrainProfile(
+    [
+      { distanceKm: 0.0001, elevationFt: 0 },
+      { distanceKm: 0.2, elevationFt: 0 },
+    ],
+    0.2,
+  );
+  assert.equal(badStart.ok, false);
+  assert.ok(badStart.reason.length > 0);
+
+  const badEndShort = reviewTerrainProfile(
+    [
+      { distanceKm: 0, elevationFt: 0 },
+      { distanceKm: 0.1999, elevationFt: 0 },
+    ],
+    0.2,
+  );
+  const badEndLong = reviewTerrainProfile(
+    [
+      { distanceKm: 0, elevationFt: 0 },
+      { distanceKm: 0.2001, elevationFt: 0 },
+    ],
+    0.2,
+  );
+  assert.equal(badEndShort.ok, false);
+  assert.equal(badEndLong.ok, false);
+  assert.equal(badEndShort.reason, badEndLong.reason);
+
+  const duplicateDist = reviewTerrainProfile(
+    [
+      { distanceKm: 0, elevationFt: 0 },
+      { distanceKm: 0.1, elevationFt: 0 },
+      { distanceKm: 0.1, elevationFt: 0 },
+      { distanceKm: 0.2, elevationFt: 0 },
+    ],
+    0.2,
+  );
+  const decreasingDist = reviewTerrainProfile(
+    [
+      { distanceKm: 0, elevationFt: 0 },
+      { distanceKm: 0.15, elevationFt: 0 },
+      { distanceKm: 0.1, elevationFt: 0 },
+      { distanceKm: 0.2, elevationFt: 0 },
+    ],
+    0.2,
+  );
+  assert.equal(duplicateDist.ok, false);
+  assert.equal(decreasingDist.ok, false);
+  assert.equal(duplicateDist.reason, decreasingDist.reason);
 });

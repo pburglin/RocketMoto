@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 import { auditDecodedPath } from './catalog-reconcile.mjs';
 import { decodePolyline5, haversineMeters } from './catalog-corridors.mjs';
 import { parseCommonsUploadUrl, sanitizeWikimediaFileUrl, sanitizeLicenseUrl } from './commons-credits.mjs';
+import { reviewTerrainProfile } from './catalog-terrain.mjs';
 import { buildElevationStats } from '../src/lib/rideBriefing.ts';
 
 const PHOTO_MINIMUM = {
@@ -78,6 +79,11 @@ function reviewedRow(row) {
       return { distanceKm: km, elevationFt: sample.elevationFt };
     });
     check(details.elevationProfile.at(-1).distanceKm === distanceKm, 'elevation profile length');
+    if (details.elevationSource.startsWith('Mapzen Terrain Tiles')) {
+      const review = reviewTerrainProfile(details.elevationProfile, distanceKm);
+      check(review.ok, 'terrain profile ' + review.reason);
+      check(details.elevationSource.length <= 160, 'terrain attribution length');
+    }
     const stats = buildElevationStats(details.elevationProfile);
     check(stats && Number.isFinite(stats.gainFt), 'elevation stats');
     if (stats.gainFt > 0) details.elevationGainFt = stats.gainFt;
