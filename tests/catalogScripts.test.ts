@@ -1073,6 +1073,7 @@ test('CanyonChasers motorcycle guides qualify only at the exact reviewed URLs', 
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
   const urls = [
     'https://www.canyonchasers.net/maps/?id=36',
+    'https://www.canyonchasers.net/maps/?id=44',
     'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/',
   ];
   for (const url of urls) {
@@ -1083,12 +1084,20 @@ test('CanyonChasers motorcycle guides qualify only at the exact reviewed URLs', 
   for (const lookalike of [
     'https://www.canyonchasers.net/maps/?id=37',
     'https://www.canyonchasers.net/maps/?id=360',
+    'https://www.canyonchasers.net/maps/?id=45',
+    'https://www.canyonchasers.net/maps/?id=440',
     'https://canyonchasers.net/maps/?id=36',
+    'https://canyonchasers.net/maps/?id=44',
     'https://www.canyonchasers.net.example/maps/?id=36',
+    'https://www.canyonchasers.net.example/maps/?id=44',
     'https://www.canyonchasers.net/maps/?id=36&other=1',
+    'https://www.canyonchasers.net/maps/?id=44&other=1',
     'https://www.canyonchasers.net/maps/?id=36#top',
+    'https://www.canyonchasers.net/maps/?id=44#top',
     'https://www.canyonchasers.net/maps/?id=36/',
+    'https://www.canyonchasers.net/maps/?id=44/',
     'http://www.canyonchasers.net/maps/?id=36',
+    'http://www.canyonchasers.net/maps/?id=44',
     'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road',
     'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/?ref=1',
     'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/#top',

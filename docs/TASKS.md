@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Cedar Breaks · 22:18 Arizona
+
+RM-001, 003. [Cedar Breaks audit](catalog/README.md#cedar-breaks--december-24-2026) restored the missing southern approach. All 987 samples matched within 7 m, and two photo licenses were verified. Winter closure blocks publication. Confirm reopening before rerunning the import checks. 507 tests, typecheck, build and offline release check passed.
+
 ### Huntington Canyon · 22:16 Arizona
 
 RM-001, 003. [Junction audit](catalog/README.md#huntington-canyon--december-24-2026) found a 421.6 m diversion near SR 264. Verified two photo credits. Live validation flagged the hold and SQL generation refused the proposal. Confirm access and fix the track before importing. 507 tests, typecheck, build and offline release check passed. The 55 staged proposals exclude Huntington Canyon.

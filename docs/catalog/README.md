@@ -164,11 +164,11 @@ Visually inspected both Commons files. The Independence Monument photograph is g
 
 [Wolf Creek Pass from Francis](utah-highways.json) follows SR 35 for 67.64 km to the 3850 North junction. The [motorcycle itinerary](https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop) travels this road as part of a longer loop. Check [UDOT seasonal status](https://udottraffic.utah.gov/seasonalroads) before riding. The comparison with 359 public and 28 proposed paths found a title match in Colorado on US 160, with no shared corridor. Both photos were inspected visually. The Francis junction image lacks coordinates. The Stockmore Ranger Station image is geotagged 101 m from the track.
 
-Of the [four research alignments](research/utah.json), Little Cottonwood and Fish Lake are staged. Huntington Canyon is held. Cedar Breaks needs rider evidence and photos. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No U-turns or corridor matches surfaced.
+Of the [four research alignments](research/utah.json), Little Cottonwood and Fish Lake are staged. Huntington Canyon is held. Cedar Breaks awaits seasonal reopening. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No U-turns or corridor matches surfaced.
 
 | Draft | Corrected distance | Remaining review |
 | --- | ---: | --- |
-| 16 · Cedar Breaks | 9.36 km | Removed Long Valley Road and SR 143. Hold for reopening after the [winter closure](https://www.nps.gov/cebr/learn/news/seasonal-state-route-148-closure-provides-winter-recreation-access-at-cedar-breaks.htm). |
+| 16 · Cedar Breaks | 12.27 km | Restored the SR 14 approach. Hold for reopening after the [winter closure](https://www.nps.gov/cebr/learn/news/seasonal-state-route-148-closure-provides-winter-recreation-access-at-cedar-breaks.htm). |
 | 23 · Little Cottonwood | 12.52 km | Trimmed SR 209 and Alta Entry Road. Check canyon travel restrictions. |
 | 25 · Fish Lake | 9.38 km | Excluded Mytoge Road and FS 640. Confirm public stopping areas. |
 | 42 · Huntington Canyon | 76.78 km | SR 31 accounts for 76.36 km. Hold for the diversion near SR 264. |
@@ -305,3 +305,9 @@ Both tracks had zero reported U-turns. The Harskamp mill and Olst church photos 
 - At 100 m spacing, 768 of 769 samples in each direction were within 100 m of the opposite line when comparing the proposed path against [UDOT](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) object 2465. Maximum offsets were 116.2 m from track to road and 146.5 m from road to track.
 - The unnamed OSRM step runs from 39.677427, −111.313954 to 39.675250, −111.315810. At 10 m spacing, 10 of 44 samples fell more than 100 m from paved [Utah Roads](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0) objects 142317 and 151803. Maximum offset was 122.7 m.
 - Reversing the ride kept the diversion. Forcing the junction at 39.676399, −111.314620 added a U-turn and kept the diversion. Verify road access and recalculate before removing the hold. These findings do not establish a closure.
+
+### Cedar Breaks · December 24, 2026
+
+The original 9.36 km draft omitted the southern approach. The [revised track](research/utah.json) starts at the SR 14 junction and ends at SR 143. [CanyonChasers](https://www.canyonchasers.net/maps/?id=44) describes the ride. OSRM assigned all 12.27 km to SR 148 with no reversals. No matches against 359 public and 55 staged paths.
+
+[UDOT](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) splits the road into SR 148 (1159) and the park road FA 1800 (467). At 25 m spacing all 493 track samples and 494 agency samples matched within 7 m. Maximum offsets were 6.71 m and 6.69 m respectively. The [November 17 closure notice](https://www.nps.gov/cebr/learn/news/seasonal-state-route-148-closure-provides-winter-recreation-access-at-cedar-breaks.htm) takes precedence over routing availability. Live checks flagged the hold and SQL generation refused the candidate.

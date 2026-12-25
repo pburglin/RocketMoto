@@ -4,10 +4,14 @@
     "highway": "UT-148",
     "title": "Cedar Breaks on SR 148",
     "start": {
-      "lat": 37.59503,
-      "lng": -112.84961
+      "lat": 37.57209,
+      "lng": -112.83615
     },
     "via": [
+      {
+        "lat": 37.59503,
+        "lng": -112.84961
+      },
       {
         "lat": 37.61288,
         "lng": -112.83166
@@ -28,7 +32,39 @@
     "end": {
       "lat": 37.6544,
       "lng": -112.82623
-    }
+    },
+    "publicationHold": "Verify reopening to motor vehicles after the November 2026 winter closure before publication.",
+    "description": "Ride north from SR 14 through Cedar Breaks National Monument to SR 143. Use signed overlooks for views into the amphitheater.",
+    "accessNote": "Seasonal road. Check National Park Service conditions and fees before riding.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.canyonchasers.net/maps/?id=44",
+      "https://www.nps.gov/cebr/learn/news/seasonal-state-route-148-closure-provides-winter-recreation-access-at-cedar-breaks.htm",
+      "https://www.recreation.gov/gateways/13597"
+    ],
+    "photos": [
+      {
+        "title": "Point Supreme at Cedar Breaks - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Point_Supreme_at_Cedar_Breaks_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Point_Supreme_at_Cedar_Breaks_-_panoramio.jpg",
+        "attribution": "The Dye Clan",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Rock formations at Point Supreme — The Dye Clan, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Cedar Breaks and Brian Head Peak.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Cedar_Breaks_and_Brian_Head_Peak.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Cedar_Breaks_and_Brian_Head_Peak.jpg",
+        "attribution": "brewbooks from near Seattle, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Cedar Breaks and Brian Head Peak — brewbooks from near Seattle, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ]
   },
   {
     "state": "UT",
