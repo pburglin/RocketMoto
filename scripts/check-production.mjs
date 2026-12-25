@@ -28,7 +28,7 @@ export async function checkProduction(env, fetchImpl) {
   async function probe(path, params, expectDenied = false) {
     const endpoint = new URL('/rest/v1/' + path, base);
     endpoint.search = new URLSearchParams(params);
-    const label = expectDenied ? `users.${params.select} privacy` : path;
+    const label = expectDenied ? `${path}.${params.select} privacy` : path;
     let response;
     try {
       response = await fetchImpl(endpoint, {
@@ -65,6 +65,11 @@ export async function checkProduction(env, fetchImpl) {
   for (const select of ['location', 'theme', 'distance_unit']) {
     await probe('users', { select, limit: 0 }, true);
   }
+
+  // Migration 10 reserves direct table reads for signed-in riders, even for shared trips.
+  await probe('rider_trips', { select: 'private_note', limit: 0 }, true);
+  await probe('trip_shares', { select: 'snapshot', limit: 0 }, true);
+  await probe('passport_checkins', { select: 'photo_url', limit: 0 }, true);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

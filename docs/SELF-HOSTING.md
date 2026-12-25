@@ -137,7 +137,7 @@ npm run preview    # serve dist/ on http://127.0.0.1:4187
 What `scripts/check-production.mjs` checks (and does **not** check):
 
 - Verifies `VITE_SUPABASE_URL` uses HTTPS and `VITE_SUPABASE_ANON_KEY` is an `anon` or `sb_publishable_` key.
-- Uses guest HEAD requests for route and condition columns, bounded Explore, a random shared-trip token, both leaderboard pages and public profile columns. Requires individual access denials for location, theme and distance unit.
+- Uses guest HEAD requests for route and condition columns, bounded Explore, a random shared-trip token, both leaderboard pages and public profile columns. Requires individual access denials for location, theme, distance unit, trip private notes, shared snapshots and passport photo URLs.
 - Returns no rider rows. These checks sample the release contract through migration 12. They cannot apply migrations, certify a schema version or validate signed-in RLS policies.
 
 ### Service worker and offline fallback

@@ -8,6 +8,11 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Release access and guest privacy · 19:40 Arizona
+
+- Safari SQL Editor verified the production project and 359 routes by read-only query. Free tier has no scheduled backup. CLI authorization pending for the full backup and isolated restore in [the release procedure](SELF-HOSTING.md#7-backup-and-rollback). No production migration or push.
+- RM-302, 303. Netlify preflight now checks guest denial of trip private notes, shared snapshots and passport photo URLs individually. Local Supabase returned 401 on all six private fields and 200 on all eight public probes. All 372 tests, typecheck and build passed. Verify again on the upgraded backend.
+
 ### Indonesia rehearsal · 19:33 Arizona
 
 - RM-002, 003. [Three Indonesia rides](catalog/README.md#indonesia--december-24-2026) brought the local proposal count to 22. Isolated import created three routes, stages, caches and photos plus nine tags. Repeat inserted zero. Chrome at 390 and 1366 px preserved six Maps stops per route and all 2,994 GPX points. 369 tests, typecheck and build passed. Indonesia remains at 22 live. Production upgrade awaits Supabase access.
