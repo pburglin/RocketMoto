@@ -1,5 +1,5 @@
 // RocketMoto v2 production service worker.
-// Offline fallback revision 3: GPS loss and watch recovery.
+// The production build pins the exact offline page revision.
 // Cleans up retired v1 caches, never unregisters itself, and uses a
 // network-first navigation strategy with a static offline fallback only.
 // No runtime HTML, API, Supabase, auth, OSM raster tile, photo, redirect, or rider data caching.
@@ -36,12 +36,28 @@ async function validateOfflinePage(response) {
   if (hex !== OFFLINE_SHA256.toLowerCase()) throw new Error('Offline page digest mismatch');
 }
 
+async function cacheOfflinePage() {
+  const offlineResponse = await fetch(OFFLINE_URL, { cache: 'reload', redirect: 'error' });
+  await validateOfflinePage(offlineResponse);
+  const cache = await caches.open(OFFLINE_CACHE);
+  await cache.put(OFFLINE_URL, offlineResponse);
+}
+
+async function readOfflinePage() {
+  try {
+    const cache = await caches.open(OFFLINE_CACHE);
+    const fallback = await cache.match(OFFLINE_URL);
+    if (!fallback) return null;
+    await validateOfflinePage(fallback);
+    return fallback;
+  } catch {
+    return null;
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const offlineResponse = await fetch(OFFLINE_URL, { cache: 'reload', redirect: 'error' });
-    await validateOfflinePage(offlineResponse);
-    const cache = await caches.open(OFFLINE_CACHE);
-    await cache.put(OFFLINE_URL, offlineResponse);
+    await cacheOfflinePage();
     await self.skipWaiting();
   })());
 });
@@ -88,18 +104,30 @@ self.addEventListener('message', (event) => {
 
   if (data.type === 'GET_OFFLINE_STATUS') {
     const statusPromise = (async () => {
-      const cache = await caches.open(OFFLINE_CACHE);
-      const fallback = await cache.match(OFFLINE_URL);
-      const names = await caches.keys();
-      const packCaches = names.filter((name) => name.startsWith(PACK_CACHE_PREFIX));
-      if (event.source && typeof event.source.postMessage === 'function') {
-        event.source.postMessage({
-          type: 'OFFLINE_STATUS',
-          ready: Boolean(fallback),
-          cacheName: OFFLINE_CACHE,
-          packCacheCount: packCaches.length,
-        });
+      const port = event.ports?.[0];
+      const target = port || event.source;
+      if (!target || typeof target.postMessage !== 'function') return;
+      let ready = Boolean(await readOfflinePage());
+      if (!ready && data.repair === true) {
+        try {
+          await cacheOfflinePage();
+          ready = Boolean(await readOfflinePage());
+        } catch {
+          // An unavailable network or a mismatched release must never report success.
+        }
       }
+      const status = { type: 'OFFLINE_STATUS', ready };
+      if (port) {
+        port.postMessage(status);
+        return;
+      }
+      // Keep the original reply shape for tabs opened before this release.
+      const names = await caches.keys().catch(() => []);
+      target.postMessage({
+        ...status,
+        cacheName: OFFLINE_CACHE,
+        packCacheCount: names.filter(name => name.startsWith(PACK_CACHE_PREFIX)).length,
+      });
     })();
     if (typeof event.waitUntil === 'function') {
       event.waitUntil(statusPromise);
@@ -128,8 +156,7 @@ self.addEventListener('fetch', (event) => {
     try {
       return await fetch(request);
     } catch {
-      const cache = await caches.open(OFFLINE_CACHE);
-      const fallback = await cache.match(OFFLINE_URL);
+      const fallback = await readOfflinePage();
       if (fallback) {
         return fallback;
       }

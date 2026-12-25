@@ -163,6 +163,8 @@ Vite embeds the SHA-256 of the exact offline page in the built worker. Publish t
 
 Run `node scripts/check-offline-release.mjs` after building. After promotion, run `node scripts/check-offline-release.mjs --origin https://rocketmoto.us` from the same checkout. Both files must match, including the worker revision. An earlier release will fail this comparison. Check DNS, deployment status and any response transformations before diagnosing a cache issue.
 
+On the Offline & Ride Mode tab, check that the offline page is ready and the specific ride is saved. Browser storage can evict these separately. If the page is missing, choose **Check again** while online to fetch and validate it. If the service is inactive, reload online first. Keep a separate GPX backup.
+
 Run `node scripts/test-offline-restart.cjs` with Chrome installed and Playwright on NODE_PATH to simulate an interrupted update, stop the local preview and launch a fresh browser process offline using the saved test profile. This is a desktop browser simulation. Repeat airplane-mode and GPS checks on physical supported devices.
 
 ## 7. Backup and rollback

@@ -118,8 +118,30 @@ async function checkGps(page, offline) {
       await page.goto(url);
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await page.getByText('Offline & Ride Mode', { exact: true }).click();
+      const ready = page.getByText('Offline page ready', { exact: true });
+      const missing = page.getByText('Offline page missing from browser storage.', { exact: true });
+      const recheck = page.getByRole('button', { name: 'Check again', exact: true });
+      await ready.waitFor();
+      // Simulate the browser evicting the fallback independently of localStorage.
+      assert.equal(await page.evaluate(async () => {
+        const cache = await caches.open('rocketmoto-offline-v2');
+        return cache.delete('/offline.html');
+      }), true);
       await page.getByText('Download offline package', { exact: true }).click();
       await page.getByText('Update offline package', { exact: true }).waitFor();
+      await missing.waitFor();
+      // A failed repair cannot claim success or discard the already saved route.
+      simulatePartialDeploy = true;
+      await recheck.click();
+      await page.waitForFunction(() => document.body.innerText.includes('Offline page missing from browser storage.'));
+      assert.equal(mismatchedFetches, 1);
+      assert.equal(await page.evaluate(async () => Boolean(await caches.match('/offline.html'))), false);
+      simulatePartialDeploy = false;
+      mismatchedFetches = 0;
+      await recheck.click();
+      await ready.waitFor();
+      assert.equal(await page.evaluate(async () => Boolean(await caches.match('/offline.html'))), true);
+      await page.getByText(/This ride is saved on this device/).waitFor();
       await page.getByText('Enter Ride Mode', { exact: true }).click();
       await checkGps(page, false);
       simulatePartialDeploy = true;

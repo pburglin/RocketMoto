@@ -19,6 +19,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
+import { checkOfflineReadiness, offlineWorkerContainer, type OfflineReadiness } from '../lib/offlineReadiness';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
 import { useGarage } from '../lib/useGarage';
@@ -94,6 +95,16 @@ export interface RideExtrasProps {
   conditionsLoading?: boolean;
   conditionsError?: string | null;
 }
+
+const offlineStatusText: Record<OfflineReadiness, string> = {
+  checking: 'Checking offline page…',
+  ready: 'Offline page ready',
+  missing: 'Offline page missing from browser storage.',
+  unsupported: 'This browser cannot check offline page support.',
+  uncontrolled: 'The offline service is not active on this page.',
+  timeout: 'The offline page check timed out.',
+  unknown: 'Could not verify the offline page.',
+};
 
 type ExtrasTab = 'planner' | 'stops' | 'offline';
 
@@ -764,6 +775,35 @@ export function RideExtras({
     }
   };
 
+  const [offlineStatus, setOfflineStatus] = useState<OfflineReadiness>('checking');
+  const readinessRequest = useRef<AbortController | null>(null);
+  const refreshReadiness = useCallback((repair = false) => {
+    readinessRequest.current?.abort();
+    const request = new AbortController();
+    readinessRequest.current = request;
+    setOfflineStatus('checking');
+    void checkOfflineReadiness(offlineWorkerContainer(), request.signal, repair).then((status) => {
+      if (!request.signal.aborted) setOfflineStatus(status);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (activeTab !== 'offline') {
+      setOfflineStatus('checking');
+      return;
+    }
+    const workers = offlineWorkerContainer();
+    const check = () => refreshReadiness();
+    check();
+    window.addEventListener('focus', check);
+    workers?.addEventListener('controllerchange', check);
+    return () => {
+      window.removeEventListener('focus', check);
+      workers?.removeEventListener('controllerchange', check);
+      readinessRequest.current?.abort();
+    };
+  }, [activeTab, refreshReadiness]);
+
   const handleDownloadOfflinePack = () => {
     setOfflineError(null);
     const pack = buildOfflineRoutePackage({
@@ -782,6 +822,7 @@ export function RideExtras({
       return;
     }
     setSavedPacks(listOfflinePacks());
+    refreshReadiness();
     notify(`Saved offline package for ${normalizeDisplayText(route.shortTitle || route.title)} (${formatBytes(saved.pack?.sizeBytes ?? 0)}).`);
   };
 
@@ -1531,6 +1572,23 @@ export function RideExtras({
             >
               <Download size={14} aria-hidden="true" />
               Export GPX
+            </button>
+          </div>
+
+          <div className="re-actions-row">
+            <div role="status" aria-atomic="true" style={{ flex: '1 1 16rem' }}>
+              <strong>{offlineStatusText[offlineStatus]}</strong>
+              {offlineStatus === 'ready' && (currentSavedPack
+                ? ' This ride is saved on this device. Keep a GPX backup.'
+                : ' Download this ride before going offline and keep a GPX backup.')}
+              {offlineStatus === 'missing' && ' While online, choose Check again to restore the page. Keep a GPX backup.'}
+              {offlineStatus === 'unsupported' && ' Export GPX before leaving coverage. Saved data alone cannot reopen this page offline.'}
+              {['uncontrolled', 'timeout', 'unknown'].includes(offlineStatus) &&
+                ' Reload while online and check again. Export GPX before leaving coverage.'}
+            </div>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => refreshReadiness(true)}>
+              <RefreshCw size={14} aria-hidden="true" />
+              Check again
             </button>
           </div>
 

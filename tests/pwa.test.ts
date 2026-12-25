@@ -231,3 +231,62 @@ test('RM-301: built worker checks exact bytes and promotes only after the cache 
   assert.deepEqual(valid.actions, ['put', 'skipWaiting']);
   assert.deepEqual(Buffer.from(await valid.cache.get('/offline.html')!.arrayBuffer()), html);
 });
+
+test('RM-301: offline readiness checks the cached bytes and repairs only on request', async () => {
+  const html = fs.readFileSync('public/offline.html');
+  const page = (body = html) => new Response(body, { headers: { 'Content-Type': 'text/html' } });
+  const worker = fs.readFileSync('public/sw.js', 'utf8')
+    .replace('__ROCKETMOTO_OFFLINE_SHA256__', createHash('sha256').update(html).digest('hex'));
+  let cached: Response | undefined;
+  let requests = 0;
+  let broken = true;
+  const handlers: Record<string, (event: unknown) => void> = {};
+  runInNewContext(worker, {
+    self: {
+      location: { origin: 'https://rocketmoto.us' },
+      addEventListener: (type: string, fn: (event: unknown) => void) => { handlers[type] = fn; },
+    },
+    crypto: webcrypto, URL, Response,
+    fetch: async (url: string) => {
+      assert.equal(url, '/offline.html');
+      requests++;
+      return broken ? page(Buffer.concat([html, Buffer.from(' ')])) : page();
+    },
+    caches: {
+      open: async () => ({
+        match: async () => cached?.clone(),
+        put: async (key: string, value: Response) => {
+          assert.equal(key, '/offline.html');
+          cached = value;
+        },
+      }),
+    },
+  });
+  async function check(ready: boolean, repair = false) {
+    let pending!: Promise<void>;
+    const replies: unknown[] = [];
+    handlers.message({
+      data: { type: 'GET_OFFLINE_STATUS', repair },
+      ports: [{ postMessage: (msg: unknown) => replies.push(structuredClone(msg)) }],
+      source: { postMessage: () => assert.fail('reply leaked to the general client channel') },
+      waitUntil: (promise: Promise<void>) => { pending = promise; },
+    });
+    await pending;
+    assert.deepEqual(replies, [{ type: 'OFFLINE_STATUS', ready }]);
+  }
+  await check(false);
+  cached = page(Buffer.concat([html, Buffer.from(' ')]));
+  await check(false);
+  assert.equal(requests, 0);
+  await check(false, true);
+  assert.equal(requests, 1);
+  broken = false;
+  await check(true, true);
+  await check(true);
+  await check(true, true);
+  assert.equal(requests, 2);
+  cached = undefined;
+  await check(false);
+  await check(true, true);
+  assert.equal(requests, 3);
+});
