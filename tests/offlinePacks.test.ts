@@ -706,6 +706,130 @@ test('RM-003/301: The Tamiami Trail guidance requires exact id, title, and two p
   assert.doesNotMatch(note.details, /https?:|\b\d+(?:\.\d+)?\s*(?:km|mi|m|ft|miles?|meters?|feet)\b/i);
 });
 
+test('RM-003/301: Rucker Canyon, Walker Lake, and New Castle-Buford guidance requires exact id, title, and pins in either direction', () => {
+  const cases = [
+    {
+      id: 'faefa0a0-4de3-4d1a-875a-3e5e5652add2',
+      title: 'Rucker Canyon & Leslie Canyon (FR 74)',
+      waypoints: [
+        { lat: 31.5998, lng: -109.6648 },
+        { lat: 31.589, lng: -109.512 },
+        { lat: 31.751, lng: -109.409 },
+        { lat: 31.766, lng: -109.26 },
+      ],
+      sources: [
+        {
+          label: 'Forest Service MVUM road layer',
+          url: 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/1',
+        },
+        {
+          label: 'ADOT 2025 All Roads Network',
+          url: 'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6',
+        },
+      ],
+      detailPattern: /East Rucker Canyon Road, FR 74 Tex Canyon, AZ 80, and FR 317 Price Canyon.*skipping most of FR 74 E.*Price Canyon endpoint pin misses the saved track.*Confirm the intended destination and access before riding\./,
+      forbiddenPattern: /US 95|245\.1|county approaches/,
+    },
+    {
+      id: '5b6ee717-b444-4fa3-8f52-ac7cc63f9fa0',
+      title: 'Walker Lake Highway',
+      waypoints: [
+        { lat: 38.9503, lng: -118.80803 },
+        { lat: 38.716, lng: -118.738 },
+        { lat: 38.5247, lng: -118.62462 },
+      ],
+      sources: [
+        {
+          label: 'Nevada DOT route layer',
+          url: 'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1',
+        },
+      ],
+      detailPattern: /middle pin is off US 95 and the saved track.*Verify the intended stop and access before following the map or GPX\./,
+      forbiddenPattern: /Rucker|Price Canyon|245\.1|county approaches/,
+    },
+    {
+      id: 'f6ffc1a9-918d-4cfa-8b84-70430e39105e',
+      title: 'New Castle-Buford Road',
+      waypoints: [
+        { lat: 39.5728, lng: -107.5364 },
+        { lat: 39.7764, lng: -107.5236 },
+        { lat: 39.9886, lng: -107.6186 },
+      ],
+      sources: [
+        {
+          label: 'Forest Service road inventory layer',
+          url: 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0',
+        },
+      ],
+      detailPattern: /middle pin is off the saved track.*only part of the track matches documented Forest Road 245\.1.*Verify county approaches, seasonal access, and the intended stop before riding\./,
+      forbiddenPattern: /Rucker|Price Canyon|US 95/,
+    },
+  ];
+
+  const storage = makeMemoryStorage();
+  for (const tc of cases) {
+    const route = Object.freeze({
+      ...SAMPLE_ROUTE,
+      id: tc.id,
+      title: tc.title,
+      waypoints: tc.waypoints,
+      startPoint: tc.waypoints[0],
+      endPoint: tc.waypoints[tc.waypoints.length - 1],
+    });
+    const changedPinWaypoints = tc.waypoints.map((p, i) =>
+      i === 1 ? { lat: p.lat + 0.01, lng: p.lng } : p,
+    );
+    const extraPinWaypoints = [
+      ...tc.waypoints,
+      { lat: tc.waypoints[0].lat + 0.02, lng: tc.waypoints[0].lng + 0.02 },
+    ];
+
+    assert.equal(reviewedRoadGuidance({ id: tc.id, title: tc.title }), null);
+    for (const other of [
+      { ...route, id: 'different-id' },
+      { ...route, title: `${tc.title} (copy)` },
+      { ...route, waypoints: changedPinWaypoints },
+      { ...route, waypoints: extraPinWaypoints },
+    ]) {
+      assert.equal(reviewedRoadGuidance(other), null);
+      const plain = buildOfflineRoutePackage({ route: other });
+      assert.equal(plain.roadNotes, route.roadNotes);
+      assert.equal(plain.conditions.length, 1);
+    }
+
+    const guidance = reviewedRoadGuidance(route);
+    assert.ok(guidance);
+    assert.equal(guidance.reviewedAt, '2026-12-25T16:30:00Z');
+    assert.deepEqual(guidance.sources, tc.sources);
+
+    const reversedRoute = Object.freeze({
+      ...route,
+      waypoints: [...route.waypoints].reverse(),
+      startPoint: route.endPoint,
+      endPoint: route.startPoint,
+    });
+    assert.deepEqual(reviewedRoadGuidance(reversedRoute), guidance);
+
+    const pack = buildOfflineRoutePackage({ route, downloadedAt: '2026-12-26T16:00:00Z' });
+    assert.equal(saveOfflinePack(pack, storage).ok, true);
+    const saved = getOfflinePack(route.id, storage);
+    assert.ok(saved);
+    assert.ok(saved.roadNotes.startsWith(route.roadNotes));
+    assert.ok(saved.roadNotes.includes(guidance.text));
+    assert.equal(saved.conditions[0].details, route.roadNotes);
+    const note = saved.conditions[1];
+    assert.equal(note.source, 'route_note');
+    assert.equal(note.reportedAt, guidance.reviewedAt);
+    assert.equal(note.details, guidance.text);
+    assert.match(note.details, /^Reviewed December 25, 2026 \(UTC\)\./);
+    assert.match(note.details, tc.detailPattern);
+    assert.match(saved.gpxXml, tc.detailPattern);
+    assert.doesNotMatch(note.details, tc.forbiddenPattern);
+    assert.doesNotMatch(note.details, /clos(?:e|ed|ure|ures|ing)\b/i);
+    assert.doesNotMatch(note.details, /https?:|\b\d+(?:\.\d+)?\s*(?:km|mi|m|ft|miles?|meters?|feet)\b/i);
+  }
+});
+
 test('RM-301/107: one-way direction prepends route_note and warns in GPX description', () => {
   const fromRoute = buildOfflineRoutePackage({
     route: { ...SAMPLE_ROUTE, direction: 'one_way' },

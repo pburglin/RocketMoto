@@ -128,6 +128,38 @@ const tamiamiTrail: RoadGuidance = {
   ],
 };
 
+const ruckerCanyonLeslieCanyon: RoadGuidance = {
+  reviewedAt: '2026-12-25T16:30:00Z',
+  text: 'Reviewed December 25, 2026 (UTC). This saved track follows East Rucker Canyon Road, FR 74 Tex Canyon, AZ 80, and FR 317 Price Canyon, skipping most of FR 74 E. The Price Canyon endpoint pin misses the saved track. Confirm the intended destination and access before riding.',
+  sources: [
+    {
+      label: 'Forest Service MVUM road layer',
+      url: 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/1',
+    },
+    {
+      label: 'ADOT 2025 All Roads Network',
+      url: 'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6',
+    },
+  ],
+};
+
+const walkerLakeHighway: RoadGuidance = {
+  reviewedAt: '2026-12-25T16:30:00Z',
+  text: 'Reviewed December 25, 2026 (UTC). This saved route’s middle pin is off US 95 and the saved track. Verify the intended stop and access before following the map or GPX.',
+  sources: nevadaDotSource,
+};
+
+const newCastleBufordRoad: RoadGuidance = {
+  reviewedAt: '2026-12-25T16:30:00Z',
+  text: 'Reviewed December 25, 2026 (UTC). This saved route’s middle pin is off the saved track, and only part of the track matches documented Forest Road 245.1. Verify county approaches, seasonal access, and the intended stop before riding.',
+  sources: [
+    {
+      label: 'Forest Service road inventory layer',
+      url: 'https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0',
+    },
+  ],
+};
+
 const geigerGradeWaypoints: readonly LatLng[] = [
   { lat: 39.40631, lng: -119.7402 },
   { lat: 39.3571, lng: -119.6694 },
@@ -143,6 +175,25 @@ const carrollSummitWaypoints: readonly LatLng[] = [
 const tamiamiTrailWaypoints: readonly LatLng[] = [
   { lat: 25.7741728, lng: -80.19362 },
   { lat: 27.9477595, lng: -82.458444 },
+];
+
+const ruckerCanyonLeslieCanyonWaypoints: readonly LatLng[] = [
+  { lat: 31.5998, lng: -109.6648 },
+  { lat: 31.589, lng: -109.512 },
+  { lat: 31.751, lng: -109.409 },
+  { lat: 31.766, lng: -109.26 },
+];
+
+const walkerLakeHighwayWaypoints: readonly LatLng[] = [
+  { lat: 38.9503, lng: -118.80803 },
+  { lat: 38.716, lng: -118.738 },
+  { lat: 38.5247, lng: -118.62462 },
+];
+
+const newCastleBufordRoadWaypoints: readonly LatLng[] = [
+  { lat: 39.5728, lng: -107.5364 },
+  { lat: 39.7764, lng: -107.5236 },
+  { lat: 39.9886, lng: -107.6186 },
 ];
 
 function matchesReviewedWaypoints(
@@ -175,6 +226,15 @@ export function reviewedRoadGuidance(
   }
   if (route.id === 'c1f286df-c67b-4397-9029-55e8361d6580' && route.title === 'The Tamiami Trail') {
     return matchesReviewedWaypoints(route.waypoints, tamiamiTrailWaypoints) ? tamiamiTrail : null;
+  }
+  if (route.id === 'faefa0a0-4de3-4d1a-875a-3e5e5652add2' && route.title === 'Rucker Canyon & Leslie Canyon (FR 74)') {
+    return matchesReviewedWaypoints(route.waypoints, ruckerCanyonLeslieCanyonWaypoints) ? ruckerCanyonLeslieCanyon : null;
+  }
+  if (route.id === '5b6ee717-b444-4fa3-8f52-ac7cc63f9fa0' && route.title === 'Walker Lake Highway') {
+    return matchesReviewedWaypoints(route.waypoints, walkerLakeHighwayWaypoints) ? walkerLakeHighway : null;
+  }
+  if (route.id === 'f6ffc1a9-918d-4cfa-8b84-70430e39105e' && route.title === 'New Castle-Buford Road') {
+    return matchesReviewedWaypoints(route.waypoints, newCastleBufordRoadWaypoints) ? newCastleBufordRoad : null;
   }
   return null;
 }

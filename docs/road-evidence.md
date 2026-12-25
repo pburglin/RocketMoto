@@ -244,3 +244,17 @@ OSRM driving via ADOT 3337 vertices 1680, 1120, 480, 50 and 3344 vertices 1450, 
 [Research file](catalog/research/arizona-big-lake.json) contains the 871-point calculated line, eight stops and two reviewed CC BY-SA 4.0 photos. [Greggens’ road view](https://commons.wikimedia.org/wiki/File:Arizona_SR_273.jpg) looks south, opposite the ride direction. The [Sunrise Park Resort aerial](https://commons.wikimedia.org/wiki/File:Sunrise_Park_Resort_Aerial_SWG_Media-3.jpg) by Mtntas12 shows the nearby ski area in winter, not road status. The geotags are about 283 m and 1.83 km from the line. The trimmed proposal has 0.5 km of buffered proximity to the staged Pinetop–Eagar ride and no other match among 405 tracks.
 
 The combined highway check found both SR 261 and SR 273, covering all 54,360.7 m. Commons and routing passed. The separate publication hold requires a fresh check of both roads after winter. Before promotion, update the access note and its copy in the route details, add both credit records to the public manifest, remove the hold, move the file out of research and rerun the live review and local import checks.
+
+## Optional track pins · December 25, 2026
+
+All 37 previously flagged public polylines still matched the last audit. Rechecked the stage and cache coordinates for Walker Lake, New Castle–Buford and Rucker against their exact titles and IDs. The [earlier agency comparisons](#walker-lake-and-new-castlebuford--2026-12-24) cover these three roads. Preserve the author's pins. The voluntary alternate link uses the following zero-based vertices on the saved path, reversed when the rider switches direction.
+
+| Route | Vertex indexes | Fresh OSRM routing check |
+| --- | --- | --- |
+| Walker Lake Highway | 0, 109, 308 | All 309 coordinates match in each direction. |
+| New Castle–Buford Road | 0, 540, 1196, 1570, 1898 | All 1,899 match forward. Reverse uses a different urban approach near New Castle. |
+| Rucker Canyon and Leslie Canyon | 0, 227, 694, 1240, 2326 | All 2,327 coordinates match in each direction. Price Canyon remains the endpoint of the stored line. |
+
+For each sequence request OSRM driving with overview=full and geometries=polyline. Compare the decoded output against the stored track in trip order. Every input snapped within 0.4 m. On New Castle’s reversed result, 1,900 vertices, compareAgencyPath at 100 m intervals measured at most 88.2 m stored to calculated and 86.6 m calculated to stored. Forward vertices 38–50 were absent in the reverse result. Routing data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+These checks test point selection. Google Maps calculates its own route. The links exclude planner stops. They do not determine author intent or establish road access. Rucker's description mentions Camp Rucker. The [Forest Service project record](https://www.fs.usda.gov/sopa/components/reports/sopa-110305-2023-04.pdf#page=6) locates a former campground off 74 E, a distinct destination from the Price Canyon endpoint. Keep the route flagged pending clarification.

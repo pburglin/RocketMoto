@@ -67,6 +67,7 @@ import {
   type ResolvedTechnicalFallback,
 } from '../lib/technicalFallback';
 import { reviewedRoadGuidance } from '../lib/roadGuidance';
+import { resolveReviewedMapPins } from '../lib/reviewedMapPins';
 import { buildRideBriefing } from '../lib/rideBriefing';
 import {
   formatConditionAge,
@@ -213,6 +214,7 @@ export function RouteDetails() {
     road: RoadRouteResult | null;
     terrain?: RouteProvenanceMeta;
     technical?: ResolvedTechnicalFallback;
+    reviewedMapPins?: LatLng[];
     provenance: RouteProvenanceMeta;
   } | null>(null);
   const [trackLoadError, setTrackLoadError] = useState<{
@@ -440,6 +442,14 @@ export function RouteDetails() {
             );
           });
         }
+        void resolveReviewedMapPins(current.id, road.geometry, signal).then(reviewedMapPins => {
+          if (!reviewedMapPins || signal.aborted || trackReqIdRef.current !== reqId) return;
+          setLoadedTrack(previous =>
+            previous && previous.key === loaded.key && previous.road === loaded.road
+              ? { ...previous, reviewedMapPins }
+              : previous,
+          );
+        }).catch(() => undefined);
       }
     });
 
@@ -714,6 +724,15 @@ export function RouteDetails() {
     : stats.distanceFromUserKm;
 
   const mapsSegments = buildGoogleMapsSegments(activeRoute.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
+  const reviewedMapPinsSegments =
+    trackReady && guidance && loadedTrack.reviewedMapPins?.length
+      ? buildGoogleMapsSegments(
+          reversed ? [...loadedTrack.reviewedMapPins].reverse() : loadedTrack.reviewedMapPins,
+          GOOGLE_MAPS_MAX_INTERMEDIATE,
+        )
+      : [];
+  const reviewedMapPinsUrl =
+    reviewedMapPinsSegments.length === 1 ? reviewedMapPinsSegments[0].url : null;
   const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
   const hasPreservedGpx = Boolean(provenance.preservedTrack && provenance.preservedTrack.length >= 2);
   const confidenceAssessment = memoizedConfidence!;
@@ -995,6 +1014,23 @@ export function RouteDetails() {
                             </a>
                           ))}
                         </div>
+                        {reviewedMapPinsUrl && (
+                          <div style={{ marginTop: '0.65rem', display: 'grid', gap: '0.25rem' }}>
+                            <a
+                              href={reviewedMapPinsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ textDecoration: 'underline', fontWeight: 600, justifySelf: 'start' }}
+                            >
+                              Open saved track pins in Google Maps
+                            </a>
+                            <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
+                              Uses points on the saved track, omitting original off-track pins and custom stops. Google Maps may still reroute.
+                              {route.id === 'faefa0a0-4de3-4d1a-875a-3e5e5652add2' && ' Uses the Price Canyon end of the saved track.'}
+                              {route.id === 'f6ffc1a9-918d-4cfa-8b84-70430e39105e' && reversed && ' An alternate street is possible near New Castle when reversed.'}
+                            </p>
+                          </div>
+                        )}
                       </>
                     )}
                   </div>
