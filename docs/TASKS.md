@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Delayed trip saves · 21:15 Arizona
+
+RM-302 local. Reproduced lost edits during delayed inserts and updates. The planner now adopts the server ID and revision while keeping newer edits marked unsaved. `scripts/test-trip-save.cjs` paused insert, update and first-share saves against disposable local Supabase. Chrome preserved all three edits. Guest saw only the submitted snapshot. After another save and reload the latest edit persisted with exactly two trips. Reserve calculations now respect the 500 km database limit and small usable ranges. 473 tests, typecheck, build and offline release check passed. Hosted verification remains pending.
+
 ### Trip refills and share privacy · 21:12 Arizona
 
 RM-302 local. A planned fuel stop resets range only at the chosen ride start after the inbound connector. Legacy unplaced stops retain warnings. Reversal clears affected manual connectors and refill placement. GPX descriptions label planned refills unconfirmed. Reproduced note consent carrying into the next trip and verified both sharing and GPX reset after the fix. `scripts/test-trip-privacy.cjs` passed at 390 and 1366 px with fictional riders, both GPX downloads and demo revocation. Separate local Supabase Chrome sessions used SR 92 and SR 80. Guest saw the second-ride refill without the private marker. Owner reloaded and revoked, then guest reload showed unavailable. 468 tests, typecheck, build and offline release check passed. Hosted checks still pending.

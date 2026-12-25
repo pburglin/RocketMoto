@@ -188,8 +188,8 @@ function clampTankRange(rangeKm: number): number {
 }
 
 function clampReserveBuffer(bufferKm: number, tankRangeKm: number): number {
-  if (!Number.isFinite(bufferKm) || bufferKm < 0) return Math.min(DEFAULT_RESERVE_BUFFER_KM, tankRangeKm - 5);
-  return Math.min(Math.max(0, Math.round(bufferKm)), Math.max(0, tankRangeKm - 5));
+  const requested = Number.isFinite(bufferKm) && bufferKm >= 0 ? Math.round(bufferKm) : DEFAULT_RESERVE_BUFFER_KM;
+  return Math.min(requested, 500, tankRangeKm - 5);
 }
 
 function renumberDays(days: TripDay[]): TripDay[] {
@@ -236,6 +236,17 @@ export function createTrip(
     createdAt: now,
     updatedAt: now,
   };
+}
+
+/** Adopt server identity and revision without discarding edits made during the request. */
+export function reconcileSavedTrip(
+  current: TripItinerary,
+  submitted: TripItinerary,
+  saved: TripItinerary,
+): TripItinerary {
+  if (current.id !== submitted.id) return current;
+  if (current === submitted) return saved;
+  return { ...current, id: saved.id, revision: saved.revision, createdAt: saved.createdAt };
 }
 
 export function updateTripSettings(
@@ -800,7 +811,7 @@ export function computeFuelGapsForDay(
 ): FuelGapAlert[] {
   const safeTank = clampTankRange(tankRangeKm);
   const safeBuffer = clampReserveBuffer(reserveBufferKm, safeTank);
-  const safeRangeKm = Math.max(15, safeTank - safeBuffer);
+  const safeRangeKm = safeTank - safeBuffer;
   const fuelStarts = new Set(day.stops
     .filter(stop => stop.kind === 'fuel' && stop.beforeRideEntryId)
     .map(stop => stop.beforeRideEntryId));
@@ -823,7 +834,8 @@ export function computeFuelGapsForDay(
       }
     }
 
-    if (cumulativeKm >= safeRangeKm) {
+    // Reaching the limit exactly leaves the full reserve intact, including a zero buffer.
+    if (cumulativeKm > safeRangeKm) {
       const severity: 'warning' | 'critical' = cumulativeKm > safeTank ? 'critical' : 'warning';
       const deficitKm = Number(Math.max(0, cumulativeKm - safeRangeKm).toFixed(1));
       const label = route ? route.title : 'Unavailable route';

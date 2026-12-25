@@ -13,6 +13,7 @@ import {
   computeFuelGapsForDay,
   computeTripTotals,
   createTrip,
+  reconcileSavedTrip,
   extractShareTokenFromSearch,
   generateShareToken,
   getEffectiveRidePoints,
@@ -712,4 +713,27 @@ test('RM-302: both GPX exports label unconfirmed start refuels on the correct ri
     assert.match(tracks[1], /<desc>[^<]*Planned refuel at ride start \(unconfirmed\): Pumps &amp; &lt;Cafe&gt;, Backup stop\.[^<]*<\/desc>/);
     assert.equal(tracks.filter(track => track.includes('Planned refuel')).length, 1);
   }
+});
+
+test('RM-302: a delayed insert adopts the saved ID without discarding later edits or changing the submitted share', () => {
+  const submitted = createTrip('Morning');
+  const snapshot = buildSharedTripSnapshot(submitted, new Map(), { includePrivateNotes: true });
+  const current = addTripDay(updateTripSettings(submitted, { name: 'Night', privateNote: 'Later' }));
+  const saved = { ...submitted, id: 'persisted', createdAt: '2026-12-26T12:00:00Z' };
+  const merged = reconcileSavedTrip(current, submitted, saved);
+  assert.deepEqual(merged, { ...current, id: saved.id, createdAt: saved.createdAt });
+  assert.equal(merged.days, current.days);
+  assert.equal(snapshot.tripName, 'Morning');
+  assert.equal(snapshot.days.length, submitted.days.length);
+  assert.equal(reconcileSavedTrip(submitted, submitted, saved), saved);
+});
+
+test('RM-302: a delayed update keeps newer edits and advances the next save revision only on the submitted trip', () => {
+  const submitted = createTrip('Morning');
+  const current = updateTripSettings(submitted, { privateNote: 'New note', now: submitted.updatedAt });
+  const saved = { ...submitted, revision: 2, updatedAt: '2026-12-26T12:00:00Z' };
+  const other = createTrip('Other');
+  assert.deepEqual(reconcileSavedTrip(current, submitted, saved), { ...current, revision: 2 });
+  assert.equal(reconcileSavedTrip(other, submitted, saved), other);
+  assert.equal(reconcileSavedTrip(submitted, submitted, saved), saved);
 });

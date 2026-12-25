@@ -45,6 +45,7 @@ import {
   computeFuelGapsForDay,
   computeTripTotals,
   createTrip,
+  reconcileSavedTrip,
   generateShareToken,
   knownRideGainFt,
   sharedTripClimb,
@@ -373,10 +374,10 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
   const userId = activeUser?.id ?? null;
 
   const [trips, setTrips] = useState<TripItinerary[]>([]);
-  const [persistedIds, setPersistedIds] = useState<string[]>([]);
+  const [persistedTrips, setPersistedTrips] = useState<TripItinerary[]>([]);
   const [activeTripId, setActiveTripId] = useState<string | null>(null);
   const [backendSupported, setBackendSupported] = useState<boolean>(!live);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(live && !!userId);
   const [saving, setSaving] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -440,7 +441,7 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
   useEffect(() => {
     cancelActiveExport();
     setTrips([]);
-    setPersistedIds([]);
+    setPersistedTrips([]);
     setActiveTripId(null);
     setShares([]);
     setLatestShareId(null);
@@ -465,7 +466,7 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
         if (!active) return;
         setBackendSupported(res.supported);
         setTrips(res.trips);
-        setPersistedIds(res.trips.map((t) => t.id));
+        setPersistedTrips(res.trips);
         setActiveTripId(res.trips[0]?.id ?? null);
         if (res.error) setError(res.error);
       })
@@ -506,7 +507,9 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
     if (live) setShares([]);
   }, [userId, activeTrip?.id]);
 
-  const persistedTripId = activeTrip && persistedIds.includes(activeTrip.id) ? activeTrip.id : null;
+  const persistedTrip = persistedTrips.find((trip) => trip.id === activeTrip?.id);
+  const persistedTripId = persistedTrip?.id ?? null;
+  const tripSelectionLocked = loading || saving || sharing;
   useEffect(() => {
     if (!live || !backendSupported || !userId || !persistedTripId) return;
     const scope = shareScope.current;
@@ -538,6 +541,7 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
   };
 
   const handleCreateTrip = (importFromQueue: boolean) => {
+    if (tripSelectionLocked) return;
     const label = newTripName.trim() || `Weekend Ride ${trips.length + 1}`;
     let created = createTrip(label, { dayCount: importFromQueue && queue.items.length > 2 ? 2 : 1 });
     if (importFromQueue && queue.items.length > 0) {
@@ -556,47 +560,63 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
     notify(importFromQueue ? 'Trip created from My list queue.' : 'New trip created.');
   };
 
+  const persistTrip = async (submitted: TripItinerary) => {
+    const scope = shareScope.current;
+    if (!scope || !userId) return null;
+    setError(null);
+    try {
+      const result = await saveOwnerTrip(userId, submitted, !persistedTrip);
+      if (scope !== shareScope.current) return null;
+      if (!result.ok) {
+        if (!result.supported) setBackendSupported(false);
+        setError(result.error);
+        return null;
+      }
+      const saved = result.trip;
+      // An insert changes the ID, but the pending share still belongs to this trip.
+      scope.tripId = saved.id;
+      setTrips((prev) => prev.map((current) => reconcileSavedTrip(current, submitted, saved)));
+      setPersistedTrips((prev) => [...prev.filter((trip) => trip.id !== submitted.id), saved]);
+      setActiveTripId(saved.id);
+      return saved;
+    } catch {
+      if (scope === shareScope.current) setError('Could not confirm the save. Your edits are still here.');
+      return null;
+    }
+  };
+
   const handleSaveTrip = async () => {
-    if (!activeTrip || !userId) return;
+    if (!activeTrip || !userId || tripSelectionLocked) return;
     if (!live || !backendSupported) {
       notify('Trip saved in memory for this session.');
       return;
     }
-    setSaving(true);
-    setError(null);
-    const isNew = !persistedIds.includes(activeTrip.id);
     const scope = shareScope.current;
-    const res = await saveOwnerTrip(userId, activeTrip, isNew);
+    setSaving(true);
+    const saved = await persistTrip(activeTrip);
     if (scope !== shareScope.current) return;
     setSaving(false);
-    if (!res.ok) {
-      if (!res.supported) setBackendSupported(false);
-      setError(res.error);
-      notify(res.error);
-      return;
-    }
-    setTrips((prev) => prev.map((t) => (t.id === activeTrip.id ? res.trip : t)));
-    setPersistedIds((prev) => (prev.includes(res.trip.id) ? prev : [...prev, res.trip.id]));
-    setActiveTripId(res.trip.id);
-    notify('Trip itinerary saved.');
+    if (saved) notify('Submitted trip saved.');
   };
 
   const handleDeleteTrip = async () => {
     if (!activeTrip || !userId) return;
-    if (live && backendSupported && persistedIds.includes(activeTrip.id)) {
+    if (live && backendSupported && persistedTrip) {
       setSaving(true);
       const scope = shareScope.current;
-      const res = await deleteOwnerTrip(userId, activeTrip.id);
+      const res = await deleteOwnerTrip(userId, activeTrip.id).catch(() => ({
+        ok: false, error: 'Could not confirm trip deletion.',
+      }));
       if (scope !== shareScope.current) return;
       setSaving(false);
-      if (!res.ok && res.error) {
-        setError(res.error);
+      if (!res.ok) {
+        setError(res.error || 'Could not confirm trip deletion.');
         return;
       }
     }
     const remaining = trips.filter((t) => t.id !== activeTrip.id);
     setTrips(remaining);
-    setPersistedIds((prev) => prev.filter((id) => id !== activeTrip.id));
+    setPersistedTrips((prev) => prev.filter((trip) => trip.id !== activeTrip.id));
     setActiveTripId(remaining[0]?.id ?? null);
     if (!live) {
       for (const share of shares) {
@@ -719,24 +739,10 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
     if (live) {
       setSharing(true);
       try {
-        let tripIdToShare = activeTrip.id;
-        if (!persistedIds.includes(activeTrip.id)) {
-          const saved = await saveOwnerTrip(userId, activeTrip, true);
-          if (scope !== shareScope.current) return;
-          if (!saved.ok) {
-            setError(saved.error);
-            return;
-          }
-          // The initial insert replaces the draft ID without changing the selected trip.
-          scope.tripId = saved.trip.id;
-          setTrips((prev) => prev.map((t) => (t.id === activeTrip.id ? saved.trip : t)));
-          setPersistedIds((prev) => [...prev, saved.trip.id]);
-          setActiveTripId(saved.trip.id);
-          tripIdToShare = saved.trip.id;
-        }
-
+        const saved = persistedTrip ?? await persistTrip(activeTrip);
+        if (!saved || scope !== shareScope.current) return;
         const res = await createOwnerTripShare({
-          tripId: tripIdToShare,
+          tripId: saved.id,
           token,
           snapshot,
           includePrivateNotes: includeNotesInShare,
@@ -846,6 +852,7 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
             <select
               className="select"
               aria-label="Select trip itinerary"
+              disabled={tripSelectionLocked}
               value={activeTrip?.id ?? ''}
               onChange={(e) => setActiveTripId(e.target.value)}
             >
@@ -864,12 +871,12 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
             placeholder="New trip name (e.g. Verde Loop)"
             aria-label="New trip name"
           />
-          <button type="button" className="btn btn-primary btn-sm" onClick={() => handleCreateTrip(false)}>
+          <button type="button" className="btn btn-primary btn-sm" disabled={tripSelectionLocked} onClick={() => handleCreateTrip(false)}>
             <Plus size={14} aria-hidden="true" />
             New trip
           </button>
           {queue.items.length > 0 && (
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => handleCreateTrip(true)}>
+            <button type="button" className="btn btn-secondary btn-sm" disabled={tripSelectionLocked} onClick={() => handleCreateTrip(true)}>
               From My list ({queue.items.length})
             </button>
           )}
@@ -977,6 +984,12 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                 placeholder="Confirmation codes, emergency contacts, or personal packing reminders..."
               />
             </div>
+
+            {persistedTrip && activeTrip !== persistedTrip && (
+              <div role="status" className="notice notice-warn">
+                You have unsaved edits. Save again to keep your latest changes.
+              </div>
+            )}
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
