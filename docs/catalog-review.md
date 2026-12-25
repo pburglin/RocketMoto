@@ -262,3 +262,11 @@ The guest Chrome sweep enumerated 415 unique Explore cards before US 60 was adde
 [US 60](https://rocketmoto.us/routes/1297adcb-b18c-417e-99be-2fbc2b195d17) passed separately at 390 and 1366 px after publication. Search by full title, open the card, verify both photo licenses and the Leaflet track, compare every downloaded GPX point with the stored forward polyline, reopen the direct URL and repeat the comparison after reversing. All checks passed. The union of passing IDs for each navigation method exactly matched the new 416-ID public index. The 57 additions since 359 have 99 photos and a single verified owner.
 
 The reviewed coverage report shows distance and ride time on 416, surface on 292, difficulty on 282, elevation profile, peak and gain on 242 each, direction on 31, surface percentages on 34 and technical sections on 11. The 95% minimum is 396 per field. There are still 80 flagged geometry reviews. Count the Poudre warning and separate preview as a precaution, not a correction to the original rider record.
+
+### December 25, 2026 · 418 public routes
+
+Public read returned 418 distinct IDs and zero duplicates. All IDs appeared in successful Explore and direct navigation results from the 415-route sweep plus US 60, Topock and SR 73 checks. Repeat the full sweep after final imports.
+
+On e488c13 Chrome verified all 11 technical fallback routes in both directions at 390 and 1366 px. Each of 44 cases compared section order, source attribution and exact geometry across online, offline page and Ride Mode GPX. The Harquahala label fix passed both locally and live. These browser checks do not test physical GPS recovery.
+
+The 95% target requires 398 rides per field. Distance and duration cover 418, surface 294, difficulty 284, elevation gain, peak and profile 244 each, direction 33, surface breakdown 36, technical sections 20. Counts include matching reviewed fallback data. [Arizona bend evidence](catalog/README.md#arizona-centerline-bend-review--december-25-2026).
