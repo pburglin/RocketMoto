@@ -333,7 +333,15 @@
         {"distanceKm":57.38,"elevationFt":242}
       ],
       "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "technicalSourceUrl": "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2",
+      "technicalSections": [
+        {
+          "id": "a86-creagdubh-to-ardverikie-narrow-section",
+          "label": "Creagdubh Lodge to Ardverikie House narrow carriageway",
+          "description": "The A86 is a narrow two-lane single carriageway between the Creagdubh Lodge access and the Ardverikie House access via the A889 junction."
+        }
+      ]
     }
   },
   {
@@ -433,7 +441,15 @@
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Invergarry",
-      "endName": "Kyle of Lochalsh"
+      "endName": "Kyle of Lochalsh",
+      "technicalSourceUrl": "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2",
+      "technicalSections": [
+        {
+          "id": "a87-invergarry-to-a887-narrow-section",
+          "label": "Invergarry toward A887 narrow carriageway",
+          "description": "The A87 is a narrow two-lane single carriageway from Invergarry toward the A887 junction via the Kinloch Hourn junction."
+        }
+      ]
     }
   },
   {

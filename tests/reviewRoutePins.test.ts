@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encodePolyline5 } from '../src/lib/polyline.ts';
-import { reviewRoutePins } from '../scripts/review-route-pins.mjs';
+import { reviewRoutePins, reviewStagedDirection } from '../scripts/review-route-pins.mjs';
 
 interface LatLng {
   lat: number;
@@ -352,4 +352,123 @@ test('same loop traversed in wrong order fails even with identical roads and len
   assert.ok(Math.abs(badRes.forward.lengthRatio - 1) < 1e-6);
   assert.ok(badRes.forward.maxOffsetMeters > 100);
   assert.ok(badRes.reverse.maxOffsetMeters < 1);
+});
+
+function makeStagedOsrmResponse(
+  geometryPoints: LatLng[],
+  waypointPoints: LatLng[],
+  legSteps?: Array<Array<{ maneuver?: { type?: string; modifier?: string } }>>,
+  snapDistance = 0,
+) {
+  const legs =
+    legSteps ??
+    Array.from({ length: waypointPoints.length - 1 }, () => [
+      { maneuver: { type: 'depart' } },
+      { maneuver: { type: 'turn', modifier: 'straight' } },
+    ]);
+  return {
+    code: 'Ok',
+    routes: [
+      {
+        geometry: encodePolyline5(geometryPoints),
+        legs: legs.map((steps) => ({ steps })),
+      },
+    ],
+    waypoints: waypointPoints.map((p) => ({
+      distance: snapDistance,
+      location: [p.lng, p.lat] as [number, number],
+    })),
+  };
+}
+
+test('reviewStagedDirection passes forward and reverse without mutating inputs', () => {
+  const pts = eastWestLine(34.2, -112.2, -112.0, 24); // 25 points
+  const poly = encodePolyline5(pts);
+  const originalCopy = pts.map((p) => ({ ...p }));
+
+  const fwdRes = reviewStagedDirection(poly, pts, makeStagedOsrmResponse(pts, pts));
+  assert.equal(fwdRes.ok, true);
+  assert.equal(fwdRes.uTurns, 0);
+  assert.ok(fwdRes.maxOffsetMeters < 1);
+  assert.ok(Math.abs(fwdRes.lengthRatio - 1) < 1e-4);
+
+  const revPts = pts.slice().reverse();
+  const revRes = reviewStagedDirection(poly, pts, makeStagedOsrmResponse(revPts, revPts), true);
+  assert.equal(revRes.ok, true);
+  assert.equal(revRes.uTurns, 0);
+  assert.ok(revRes.maxOffsetMeters < 1);
+  assert.ok(Math.abs(revRes.lengthRatio - 1) < 1e-4);
+  assert.deepEqual(pts, originalCopy);
+});
+
+test('reviewStagedDirection rejects U-turns and counts them', () => {
+  const pts = eastWestLine(34.2, -112.2, -112.0, 10);
+  const poly = encodePolyline5(pts);
+  const pins = [pts[0], pts[5], pts[10]];
+  const resp = makeStagedOsrmResponse(pts, pins, [
+    [{ maneuver: { type: 'turn', modifier: 'straight' } }, { maneuver: { type: 'turn', modifier: 'uturn' } }],
+    [{ maneuver: { type: 'turn', modifier: 'uturn' } }],
+  ]);
+
+  const res = reviewStagedDirection(poly, pins, resp);
+  assert.equal(res.ok, false);
+  assert.equal(res.uTurns, 2);
+  assert.ok(res.maxOffsetMeters < 1);
+});
+
+test('reviewStagedDirection fails on reversed track mismatch', () => {
+  const pts = eastWestLine(34.2, -112.2, -112.0, 10);
+  const poly = encodePolyline5(pts);
+  const pins = [pts[0], pts[5], pts[10]];
+  const res = reviewStagedDirection(poly, pins, makeStagedOsrmResponse(pts, pins), true);
+  assert.equal(res.ok, false);
+  assert.equal(res.uTurns, 0);
+  assert.ok(res.maxOffsetMeters > 1000);
+});
+
+test('reviewStagedDirection throws on missing step evidence, wrong leg count, or bad inputs', () => {
+  const pts = eastWestLine(34.2, -112.2, -112.0, 25);
+  const poly = encodePolyline5(pts);
+  const pins = [pts[0], pts[12], pts[25]];
+  const validResp = makeStagedOsrmResponse(pts, pins);
+
+  assert.throws(() =>
+    reviewStagedDirection(poly, pins, makeStagedOsrmResponse(pts, pins, [
+      [{ maneuver: {} }], [{ maneuver: { type: 'arrive' } }],
+    ])), /maneuver.type/);
+  // Wrong leg count / missing legs / empty or missing steps / missing maneuver.
+  assert.throws(() =>
+    reviewStagedDirection(poly, pins, {
+      ...validResp,
+      routes: [{ geometry: validResp.routes[0].geometry }],
+    }),
+  );
+  assert.throws(() =>
+    reviewStagedDirection(poly, pins, makeStagedOsrmResponse(pts, pins, [[{ maneuver: { type: 'depart' } }]])),
+  );
+  assert.throws(() =>
+    reviewStagedDirection(poly, pins, makeStagedOsrmResponse(pts, pins, [[{ maneuver: { type: 'depart' } }], []])),
+  );
+  assert.throws(() =>
+    reviewStagedDirection(poly, pins, {
+      ...validResp,
+      routes: [{ geometry: validResp.routes[0].geometry, legs: [{ steps: [{}] }, { steps: [{ maneuver: { type: 'depart' } }] }] }],
+    }),
+  );
+  assert.throws(() =>
+    reviewStagedDirection(poly, pins, {
+      ...validResp,
+      routes: [{ geometry: validResp.routes[0].geometry, legs: [{}, { steps: [{ maneuver: { type: 'depart' } }] }] }],
+    }),
+  );
+
+  // Bad waypoints / reverse flag.
+  assert.throws(() => reviewStagedDirection(poly, [pts[0]], validResp));
+  assert.throws(() => reviewStagedDirection(poly, pts, makeStagedOsrmResponse(pts, pts))); // 26 waypoints
+  assert.throws(() =>
+    reviewStagedDirection(poly, [{ lat: 95, lng: -112.2 }, pts[25]], validResp),
+  );
+  assert.throws(() =>
+    reviewStagedDirection(poly, pins, validResp, 'true' as unknown as boolean),
+  );
 });

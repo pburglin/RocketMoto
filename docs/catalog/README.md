@@ -528,3 +528,23 @@ Compare with the drafts at 5d4736c. Replay each ordered details.waypoints list a
 - Harlingerweg and N390. Removed the roundabout pin at 53.184365, 5.454253. The reverse offset dropped from 107.2 m to 62.3 m and the length difference from 3.57% to 1.92%. Both routes kept their endpoints and byte-identical forward tracks. Neither revised pair of previews had a U-turn.
 - Veluwe. Start on Otterloseweg at 52.16742, 5.90466 on [NWB road segment](https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken) 380328003 (HR, B). This shaping point does not designate parking. The prior Europaweg pin on a divided section forced a reverse U-turn. Retain the exact suffix from vertex 46 through the finish. This supersedes the earlier proposal with 50.29 km and 53 minutes. Recomputed all 203 terrain samples with the zoom 12 procedure above.
 - Veluwe reverse remains unsuitable for tracing the saved GPX. Both revised previews avoided U-turns, but southbound OSRM follows Nachtegaalweg near Elspeet. The maximum ordered offset dropped from 1,269 m rounded up to 153 m rounded up. Keep direction unset and the Nunspeterweg warning visible. For reproduction, request NWB wegvakken GeoJSON with bbox 5.774,52.29,5.79,52.30 and inspect Nunspeterweg RB features with rijrichtng H in digitized order north from Stakenbergweg. For the start use bbox 5.894,52.151,5.918,52.182. This does not verify temporary access.
+
+### Reverse detours and Scottish narrow roads · December 25, 2026
+
+Use reviewStagedDirection in [review-route-pins.mjs](../../scripts/review-route-pins.mjs) with the saved precision-5 polyline, original details.waypoints, OSRM driving response and true for reverse. Reverse the request coordinates, retain six decimals and request overview=full, geometries=polyline and steps=true. The check rejects U-turns, requires step evidence per leg and uses the same 20 m snap, 100 m ordered alignment and 2% length limits. It does not establish motorcycle access.
+
+All three Indonesian, four Moroccan and four Scottish drafts passed reverse geometry checks with offsets below 45 m. All seven Turkish drafts at f266b1c failed. The forward catalog validator checks a separate question. Its ready status does not clear the reverse holds below.
+
+| Turkish draft | Original reverse U-turns | Maximum ordered offset (m, rounded up) | Review |
+|---|---:|---:|---|
+| Alanya–Anamur | 4 | 4,159 | Hold. Endpoints alone still caused a U-turn |
+| Anamur–Silifke | 5 | 3,957 | Hold. Endpoints alone still caused a U-turn |
+| Cide–Sinop approach | 2 | 1,541 | Corrected geometry below. Access review pending |
+| Sinop–Atakum | 4 | 9,146 | Hold. Endpoint-only reverse still diverged by over 1 km |
+| Gökova–Fethiye | 6 | 4,659 | Hold. Endpoints alone still caused a U-turn |
+| Safranbolu–Kastamonu | 1 | 2,415 | Hold. Endpoints alone still caused a U-turn |
+| Urla–Çeşme | 2 | 5,029 | Hold. Endpoint-only forward route also diverged |
+
+Cide–Sinop now ends at 42.01433, 35.05519. Removing the shaping pin at 41.977347, 33.738185 alone removed both reverse U-turns but left a 154 m discrepancy. Ending before the final divided approach kept the first 5,687 points exactly. The revised ride is 239.21 km and 212 minutes, superseding the earlier table. Do not assume a continuous connection to the next draft. Neither preview contained U-turns. The reverse maximum was 52.6 m. Recheck KGM access before publication.
+
+For Scotland query the [trunk road inventory](https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2) in WGS84 with ROAD_UID in A86, A87, A85 and A835. The extract returned 187 features. Run auditSurface at 20 m spacing on each road with SECTION_TY as the category. The A86 had 837 of 2,862 samples nearest narrow two-lane sections (FID 2003–2006). The A87 had 1,009 of 3,900 (734–738). Maximum offsets were within 11.5 and 18.7 m respectively. The A85 and A835 samples matched ordinary two-lane sections. No widths or speeds inferred.

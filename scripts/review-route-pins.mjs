@@ -2,6 +2,7 @@ import { decodePolyline5, haversineMeters } from './catalog-corridors.mjs';
 
 const MIN_PINS = 2;
 const MAX_PINS = 6;
+const MAX_STAGED_PINS = 25;
 const MAX_WAYPOINT_OFFSET_METERS = 20;
 const MAX_TRACK_OFFSET_METERS = 100;
 const MAX_LENGTH_RATIO_DELTA = 0.02;
@@ -215,5 +216,83 @@ export function reviewRoutePins(polyline, indexes, forward, reverse) {
     ok: fwd.ok && rev.ok,
     forward: { ...fwd.result, ok: fwd.ok },
     reverse: { ...rev.result, ok: rev.ok },
+  };
+}
+
+function validateWaypoints(waypoints) {
+  if (!Array.isArray(waypoints)) {
+    throw new Error('waypoints must be an array.');
+  }
+  if (waypoints.length < MIN_PINS || waypoints.length > MAX_STAGED_PINS) {
+    throw new Error(`waypoints must contain between ${MIN_PINS} and ${MAX_STAGED_PINS} points.`);
+  }
+  return waypoints.map((wp, i) => {
+    if (!wp || typeof wp !== 'object' || !isValidLatLng(wp.lat, wp.lng)) {
+      throw new Error(`waypoints[${i}] must have valid finite lat and lng.`);
+    }
+    return { lat: wp.lat, lng: wp.lng };
+  });
+}
+
+function countOsrmUTurns(response, expectedWaypointCount, label) {
+  const legs = response.routes[0].legs;
+  const expectedLegCount = expectedWaypointCount - 1;
+  if (!Array.isArray(legs) || legs.length !== expectedLegCount) {
+    throw new Error(
+      `${label}.routes[0].legs length must match expected leg count (${expectedLegCount}).`,
+    );
+  }
+  let uTurns = 0;
+  for (let i = 0; i < legs.length; i += 1) {
+    const leg = legs[i];
+    if (!leg || typeof leg !== 'object' || !Array.isArray(leg.steps) || leg.steps.length === 0) {
+      throw new Error(`${label}.routes[0].legs[${i}].steps must be a non-empty array.`);
+    }
+    for (let j = 0; j < leg.steps.length; j += 1) {
+      const step = leg.steps[j];
+      if (!step || typeof step !== 'object' || !step.maneuver || typeof step.maneuver !== 'object') {
+        throw new Error(`${label}.routes[0].legs[${i}].steps[${j}].maneuver must be an object.`);
+      }
+      if (typeof step.maneuver.type !== 'string' || !step.maneuver.type.trim()) {
+        throw new Error(`${label}.routes[0].legs[${i}].steps[${j}].maneuver.type is required.`);
+      }
+      if (step.maneuver.modifier === 'uturn') {
+        uTurns += 1;
+      }
+    }
+  }
+  return uTurns;
+}
+
+/**
+ * Validates a staged route OSRM response for one direction against an original
+ * encoded polyline5 track and ordered original {lat, lng} waypoints (2..25).
+ * Pure offline; fails closed on missing leg/step evidence or wrong leg count.
+ *
+ * @param {string} polyline - Original encoded polyline5 string.
+ * @param {Array<{lat: number, lng: number}>} waypoints - Ordered original waypoints (2..25).
+ * @param {object} response - OSRM response object for the requested direction.
+ * @param {boolean} [reverse=false] - Whether to reverse copies of the line and waypoints.
+ * @returns {{ok: boolean, maxOffsetMeters: number, lengthRatio: number, uTurns: number}}
+ */
+export function reviewStagedDirection(polyline, waypoints, response, reverse = false) {
+  if (typeof reverse !== 'boolean') {
+    throw new Error('reverse must be a boolean.');
+  }
+  const origPoints = decodeRequiredPolyline(polyline, 'polyline');
+  const origWaypoints = validateWaypoints(waypoints);
+  const linePoints = reverse ? origPoints.slice().reverse() : origPoints;
+  const expectedPins = reverse ? origWaypoints.slice().reverse() : origWaypoints;
+  const { total, fracs } = buildNormalizedCumulative(linePoints);
+  const label = reverse ? 'reverse' : 'forward';
+
+  const evaluated = evaluateDirection(linePoints, total, fracs, expectedPins, response, label);
+  const uTurns = countOsrmUTurns(response, expectedPins.length, label);
+
+  return {
+    ok: evaluated.ok && uTurns === 0,
+    maxOffsetMeters: evaluated.result.maxOffsetMeters,
+    lengthRatio: evaluated.result.lengthRatio,
+    uTurns,
   };
 }
