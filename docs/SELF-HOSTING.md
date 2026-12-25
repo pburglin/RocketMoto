@@ -167,6 +167,27 @@ RM_PGLITE_DIR=<path-to-node_modules-containing-@electric-sql> node scripts/revie
 4. Apply pending migrations in version order on staging and run release checks (guest deep links, login/signup/sign-out, profile units, legacy photos, two-account isolation, moderation admin/non-admin boundaries, trip share revocation, offline reopen).
 5. Confirm production build checks pass, then promote.
 
+### Compare restored data before migration
+
+Use [compare-restore.sql](../scripts/compare-restore.sql) on the source snapshot and its isolated restore before starting application traffic. Keep both databases quiescent and use matching PostgreSQL and extension versions with a role able to read all rows. A changing source can produce false differences. For a live source use a consistent snapshot shared with the backup or compare against a frozen reference copy. The comparison reads entire tables and sorts row checksums. Plan for the load.
+
+With local PostgreSQL service definitions and a private temporary directory, run the following from the repository root. Keep credentials out of arguments and reports.
+
+```sh
+(
+  set -eu
+  umask 077
+  work=$(mktemp -d)
+  for service in frozen_reference isolated_restore
+  do
+    PGSERVICE="$service" psql -X -qAt -f scripts/compare-restore.sql > "$work/$service"
+  done
+  cmp "$work/frozen_reference" "$work/isolated_restore"
+)
+```
+
+Keep the comparison files private and dispose of them after verification. A mismatch requires investigation before migration. This compares table data, policies and RLS flags for public, auth and storage, plus public routine definitions. It does not verify sequence positions, role memberships, grants, external storage objects, archive authenticity or working authentication. Run the application checks separately.
+
 ### Rollback policy
 
 - **Application-only rollback (default for populated databases):**

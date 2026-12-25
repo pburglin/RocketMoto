@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Restore rehearsal · 20:12 Arizona
+
+- Release check. Restored a synthetic schema 12 database into an isolated database using a custom PostgreSQL archive without publications or subscriptions. All 60 table comparisons and three security and routine comparisons matched across 10,032 routes and nine test accounts. The restored Explore RPC returned a result. Changing one synthetic title flagged only routes and rollback restored the match. [Reproduction and limits](SELF-HOSTING.md#compare-restored-data-before-migration). Production backup and pre-upgrade rehearsal still pending CLI authorization.
+
 ### Cumbres Pass rehearsal · 20:10 Arizona
 
 - RM-001, 003. [Antonito to Cumbres Pass](catalog/README.md#cumbres-pass--december-24-2026) passed routing and photo checks. Local import inserted one route, stage and cache, two photos and three tags. Repeat added zero. Chrome at 390 and 1366 px confirmed both credits, six Maps stops and 814 GPX points. 395 tests, typecheck and build passed. 31 proposals staged, no live changes.
