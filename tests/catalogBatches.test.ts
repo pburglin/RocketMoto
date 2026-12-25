@@ -59,6 +59,9 @@ test('passes when every batch has a matching valid live report and sums ready co
   const result = checkCatalogBatches({ catalogDir, reportDir });
   assert.equal(result.ok, true);
   assert.deepEqual(result.failures, []);
+  assert.equal(result.coverage.fields.distance.presentCount, 2);
+  assert.equal(result.coverage.fields.duration.meetsTarget, true);
+  assert.equal(result.coverage.fields.distance.totalRoutes, 2);
   assert.deepEqual(result.counts, {
     totalBatches: 2,
     readyBatches: 2,
@@ -154,6 +157,7 @@ test('CLI exits nonzero when report directory is missing or incomplete and omits
   // Empty report directory against real docs/catalog/*.json -> nonzero, per-batch failures, no owner UUID or reportDir path.
   const run = spawnSync(process.execPath, ['scripts/check-catalog-batches.mjs', reportDir], { encoding: 'utf8' });
   assert.notEqual(run.status, 0);
+  assert.doesNotMatch(run.stdout, /Staged ride briefing coverage/);
   assert.match(run.stdout, /FAIL nevadasr225\.json: Missing report file/);
   assert.match(run.stdout, /Ready: 0\/\d+ batches, 0 routes, 0 photos, 0 tags \(failed: \d+\)/);
   assert.ok(!run.stdout.includes(reportDir));

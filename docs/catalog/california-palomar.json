@@ -36,7 +36,8 @@
     "sources": [
       "https://www.motorcycleroads.com/motorcycle-roads/california/the-palomar-mountain-loop",
       "https://www.pcasdr.org/palomar-mountain-rd-south",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://gis-public.sandiegocounty.gov/arcgis/rest/services/DPW/TRANSPORTATION/MapServer/29"
     ],
     "photos": [
       {
@@ -110,7 +111,8 @@
       "sources": [
         "https://www.motorcycleroads.com/motorcycle-roads/california/the-palomar-mountain-loop",
         "https://www.pcasdr.org/palomar-mountain-rd-south",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://gis-public.sandiegocounty.gov/arcgis/rest/services/DPW/TRANSPORTATION/MapServer/29"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "CA 76 at South Grade Road",
@@ -163,6 +165,10 @@
         {"distanceKm":11,"elevationFt":5251}
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 13 · terrain estimates at 250 m intervals or less, December 2026",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/DPW/TRANSPORTATION/MapServer/29",
       "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     }
   }

@@ -38,7 +38,8 @@
       "https://www.codot.gov/news/2026/november2026news/co-17-open-to-travel-nov6",
       "https://www.hmdb.org/m.asp?m=125500",
       "https://www.cotrip.org/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
     ],
     "photos": [
       {
@@ -114,7 +115,8 @@
         "https://www.codot.gov/news/2026/november2026news/co-17-open-to-travel-nov6",
         "https://www.hmdb.org/m.asp?m=125500",
         "https://www.cotrip.org/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Antonito",
@@ -354,7 +356,11 @@
         {"distanceKm":57.56,"elevationFt":10016}
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
     }
   }
 ]

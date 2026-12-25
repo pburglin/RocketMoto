@@ -7,6 +7,9 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { reviewedRow, verifyCatalogReport } from './build-catalog-import.mjs';
 
+import { computeRm107CoverageSummary } from './catalog-reconcile.mjs';
+import { decodePolyline5 } from './catalog-corridors.mjs';
+
 const DEFAULT_CATALOG_DIR = resolve(fileURLToPath(new URL('../docs/catalog', import.meta.url)));
 
 function safeMessage(err, fallback = 'Validation failed') {
@@ -65,6 +68,7 @@ export function checkCatalogBatches({ catalogDir = DEFAULT_CATALOG_DIR, reportDi
   }
 
   const failures = [];
+  const staged = [];
   const counts = {
     totalBatches: catalogFiles.length,
     readyBatches: 0,
@@ -86,6 +90,12 @@ export function checkCatalogBatches({ catalogDir = DEFAULT_CATALOG_DIR, reportDi
           throw new Error(`Row ${i + 1}: ${safeMessage(err)}`);
         }
       });
+      for (const row of rows) {
+        staged.push({
+          ...row.details, distanceKm: row.distanceKm, durationMinutes: row.durationMinutes,
+          cacheAligned: true, decodedGeometry: decodePolyline5(row.roadCache.polyline),
+        });
+      }
       counts.readyBatches += 1;
       counts.routes += rows.length;
       counts.photos += rows.reduce((sum, row) => sum + row.photos.length, 0);
@@ -96,7 +106,9 @@ export function checkCatalogBatches({ catalogDir = DEFAULT_CATALOG_DIR, reportDi
     }
   }
 
-  return { ok: failures.length === 0, counts, failures };
+  // A partial denominator would hide missing data in failed batches.
+  const coverage = failures.length ? null : computeRm107CoverageSummary(staged, { includeCohorts: false });
+  return { ok: failures.length === 0, counts, failures, coverage };
 }
 
 function formatSummary(result) {
@@ -108,6 +120,12 @@ function formatSummary(result) {
   lines.push(
     `Ready: ${readyBatches}/${totalBatches} batches, ${routes} routes, ${photos} photos, ${tags} tags (failed: ${failedBatches})`,
   );
+  if (result.coverage) {
+    lines.push('Staged ride briefing coverage (95% target)');
+    for (const field of Object.values(result.coverage.fields)) {
+      lines.push(`${field.label} ${field.presentCount}/${routes} ${field.meetsTarget ? 'met' : 'below target'}`);
+    }
+  }
   return lines.join('\n');
 }
 

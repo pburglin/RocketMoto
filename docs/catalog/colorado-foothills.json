@@ -37,7 +37,8 @@
       "https://motorcycleroads.com/motorcycle-roads/colorado/pine-junction-to-woodland-park-route-67?s=32",
       "https://www.codot.gov/projects/archives/co67safetydouglasteller",
       "https://www.cotrip.org/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
     ],
     "photos": [
       {
@@ -112,7 +113,8 @@
         "https://motorcycleroads.com/motorcycle-roads/colorado/pine-junction-to-woodland-park-route-67?s=32",
         "https://www.codot.gov/projects/archives/co67safetydouglasteller",
         "https://www.cotrip.org/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Deckers",
@@ -270,7 +272,11 @@
         {"distanceKm":37.11,"elevationFt":8499}
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
     }
   },
   {
@@ -312,7 +318,8 @@
       "https://www.cotrip.org/",
       "https://www.motowhere.com/maps/route/Colorado-Springs-Loop",
       "https://www.recreation.gov/camping/poi/232066",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
     ],
     "photos": [
       {
@@ -388,7 +395,8 @@
         "https://www.cotrip.org/",
         "https://www.motowhere.com/maps/route/Colorado-Springs-Loop",
         "https://www.recreation.gov/camping/poi/232066",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Rye approach",
@@ -474,7 +482,11 @@
         {"distanceKm":19.25,"elevationFt":9053}
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
     }
   }
 ]

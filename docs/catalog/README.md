@@ -417,3 +417,11 @@ OSRM reported 53.43 km entirely on AZ 85 with no U-turns and less than one metre
 [SR 86](arizona-sr86.json) follows the [Rider Magazine account](https://ridermagazine.com/riding-a-thousand-miles-of-arizona-highways/) west through Sells to Why. OSRM returned 187.28 km entirely on AZ 86 with no reversal. Omit the original Opha Road approach and SR 85 extension. The 350 m proximity screen across 417 tracks found 6.02 km near the Kitt Peak route (17 shared vertices before the observatory climb) and 0.50 km around Why near the SR 85 proposal. Both have distinct endpoints and destinations. Driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 Reviewed both CC BY 2.0 context photos. Kennedy Lake is 312 m from the line and the Why store 96 m. No fuel availability is inferred. Recheck traffic restrictions and weather before promotion.
+
+### Ride briefing evidence · December 25, 2026
+
+Using the ADOT TravelSurfaceType procedure above, [SR 85](arizona-sr85.json) matched 2,678 samples within 4.7 m on RouteId `S 085` with two leading spaces and 1 at character 32. The unsuffixed ID misses the route. All matches were AC, MBL or BST. [SR 86](arizona-sr86.json) matched 9,356 samples within 29.2 m on the unsuffixed `S 086` with AC, MBL, PPC, PCC or BST. Both estimates are 100% paved. For [SR 288](arizona-sr288.json), the two adjoining gravel records span inventory measures 22.4774189–30.6765592 and 30.6765592–44.0506077. These are agency references, independent of riding direction. The inventory establishes material, not current road conditions.
+
+The US terrain procedure above yielded complete zoom 11 profiles for SR 85 (215 samples), SR 86 (751) and SR 289 (66). At zoom 12, SR 288 (341) and Coal Creek Canyon (122) cleared the same 15% screen after failing at zoom 11. SR 188 failed both resolutions and remains without a profile.
+
+See the [California surface audit](research/california-surface.md), [Colorado surface audit](research/colorado-surface.md) and [Nevada surface audit](research/nevada-surface.md). The batch checker now displays coverage for the staged set only after all reports pass. Compare with liveSummary.rm107Coverage from the public reconciliation separately.
