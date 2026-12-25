@@ -10,6 +10,8 @@ Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. T
 
 ### Catalog review · 18:52 Arizona
 
+- 336 tests passed with typecheck, build and whitespace checks. At 390 px, the Big Cottonwood preview showed one author and license per photo in gallery and lightbox. Blocking the credit index preserved the full original captions and license URLs.
+
 - RM-001–003. [Endpoint and access decisions](historical-review.md#endpoint-and-access-decisions--2026-12-24) reject West Lake and hold Wulingyuan–Fenghuang. Candidate checks now flag cached endpoints beyond 250 m. Reproduced three other finish offsets on public Indonesian routes. No import or track edit.
 - RM-001–002. Public route_photos has 601 rows. Two lack a URL and may use legacy blobs. Of 475 Wikimedia URLs, 474 now resolve to credits including the [Big Cottonwood thumbnail](https://commons.wikimedia.org/wiki/File:Big_Cottonwood_Canyon_9-26-21.jpg). One remains excluded for privacy. The remaining 124 URLs use other hosts and need rights review.
 - Production Explore still returned 404. GitHub main remains ac95b33 and Supabase project access remains unavailable through the CLI.

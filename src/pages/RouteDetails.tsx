@@ -1062,8 +1062,9 @@ export function RouteDetails() {
                         </button>
                         {(photo.caption || showCredit) && (
                           <figcaption className="detail-wrap" style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                            {photo.caption && normalizeDisplayText(photo.caption)}
-                            {showCredit && <CommonsCredit url={photo.url} />}
+                            {showCredit
+                              ? <CommonsCredit url={photo.url} caption={photo.caption} />
+                              : normalizeDisplayText(photo.caption)}
                           </figcaption>
                         )}
                       </figure>

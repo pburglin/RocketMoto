@@ -15,7 +15,7 @@
  *
  * Inputs:
  *   --input   Required. Path to a JSON file containing a JSON array of public
- *             upload.wikimedia.org/wikipedia/commons URL strings. No other
+ *             Commons upload or thumb.wikimedia.org thumbnail URLs. No other
  *             input source (stdin, env, credentials) is accepted.
  *   --out     Required. Path to write deterministic compact JSON keyed by
  *             decoded file name (spaces normalized to underscores) with values:
@@ -36,6 +36,7 @@ import { fileURLToPath } from 'node:url';
 
 const COMMONS_API_ENDPOINT = 'https://commons.wikimedia.org/w/api.php';
 const COMMONS_UPLOAD_HOST = 'upload.wikimedia.org';
+const COMMONS_THUMB_HOST = 'thumb.wikimedia.org';
 const COMMONS_SITE_HOST = 'commons.wikimedia.org';
 const CC_HOST = 'creativecommons.org';
 const USER_AGENT = 'RocketMoto/2.0 (https://rocketmoto.us) catalog-review';
@@ -301,12 +302,17 @@ function parseCommonsUploadUrl(rawUrl) {
     };
   }
 
-  if (parsed.hostname !== COMMONS_UPLOAD_HOST) {
+  if (parsed.hostname !== COMMONS_UPLOAD_HOST && parsed.hostname !== COMMONS_THUMB_HOST) {
     return {
       ok: false,
       code: 'unsupported_url',
-      message: `Unsupported host "${parsed.hostname}"; expected ${COMMONS_UPLOAD_HOST}.`,
+      message: `Unsupported host "${parsed.hostname}"; expected ${COMMONS_UPLOAD_HOST} or ${COMMONS_THUMB_HOST}.`,
     };
+  }
+
+  // URL normalizes an explicit :443 away. Check the original authority too.
+  if (!trimmed.toLowerCase().startsWith(`https://${parsed.hostname}/`)) {
+    return { ok: false, code: 'malformed_url', message: 'Expected the exact HTTPS authority without a port.' };
   }
 
   const segments = parsed.pathname.split('/');
@@ -360,7 +366,7 @@ function parseCommonsUploadUrl(rawUrl) {
         message: 'Thumbnail segment contains unsafe characters.',
       };
     }
-  } else if (rest.length === 3) {
+  } else if (parsed.hostname === COMMONS_UPLOAD_HOST && rest.length === 3) {
     [h1, h2, rawFilename] = rest;
   } else {
     return {

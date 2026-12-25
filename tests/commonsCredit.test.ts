@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   COMMONS_CREDITS_URL,
+  commonsCaption,
   createCommonsCreditsLoader,
   parseCommonsUploadUrl,
   resolveCommonsCredit,
@@ -216,4 +217,61 @@ test('every bundled Commons credit resolves to its file page and preserves suppl
     assert.equal(sanitizeWikimediaFileUrl(credits[fileKey].sourceUrl), credit.sourceUrl);
     assert.equal(credit.licenseUrl, credits[fileKey].licenseUrl, fileKey);
   }
+});
+
+test('runtime and catalog parsers accept only Commons thumbnails on thumb.wikimedia.org', async () => {
+  const { parseCommonsUploadUrl: parseCatalog } = await import('../scripts/commons-credits.mjs');
+  const fileKey = 'Big_Cottonwood_Canyon_9-26-21.jpg';
+  const path = `/wikipedia/commons/thumb/4/46/${fileKey}/1280px-${fileKey}`;
+  const url = 'https://thumb.wikimedia.org' + path;
+  const expected = { fileKey, sourceUrl: `https://commons.wikimedia.org/wiki/File:${fileKey}`, isThumb: true };
+  assert.deepEqual(parseCommonsUploadUrl(url), expected);
+  assert.deepEqual(parseCatalog(url), { ...expected, ok: true, title: `File:${fileKey}` });
+  for (const invalid of [
+    `https://thumb.wikimedia.org/wikipedia/commons/4/46/${fileKey}`,
+    'https://thumb.wikimedia.org.evil.example' + path,
+    'http://thumb.wikimedia.org' + path,
+    'https://user@thumb.wikimedia.org' + path,
+    'https://thumb.wikimedia.org:443' + path,
+    'https://upload.wikimedia.org:443' + path,
+    'https://thumb.wikimedia.org:8443' + path,
+    url.replace('/commons/', '/en/'),
+    url.replace('/4/46/', '/4/56/'),
+    url.replace('/1280px-', '/%2F'),
+    url.slice(0, url.lastIndexOf('/')),
+  ]) {
+    assert.equal(parseCommonsUploadUrl(invalid), null);
+    assert.equal(parseCatalog(invalid).ok, false);
+  }
+});
+
+test('legacy caption credit disappears only when matching structured attribution is displayed', () => {
+  const name = 'Big_Cottonwood_Canyon_9-26-21.jpg';
+  const url = `https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/${name}/1280px-${name}`;
+  const caption = 'View — looking east — GyozaDumpling, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/';
+  const record = {
+    author: 'GyozaDumpling',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  };
+  const credit = resolveCommonsCredit(url, { [name]: record });
+  assert.equal(commonsCaption(caption, credit), 'View — looking east');
+  for (const input of [undefined, null, {}, { [name]: { ...record, licenseUrl: null } }]) {
+    assert.equal(commonsCaption(caption, resolveCommonsCredit(url, input)), caption);
+  }
+  assert.equal(commonsCaption(caption, null), caption);
+  for (const text of [
+    caption.replace('GyozaDumpling', 'Other author'),
+    caption.replace('CC BY-SA', 'CC BY'),
+    caption.replace('/by-sa/', '/by/'),
+    caption.replace(' • ', ' · '),
+    caption + ' Additional note',
+    'View — looking east',
+  ]) {
+    assert.equal(commonsCaption(text, credit), text);
+  }
+  const other = resolveCommonsCredit(url, {
+    [name]: { author: 'A. Smith (2020)', license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+  });
+  assert.equal(commonsCaption('Pass — A. Smith (2020), Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0', other), 'Pass');
 });

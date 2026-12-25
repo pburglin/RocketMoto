@@ -249,8 +249,9 @@ export function PhotoLightbox({
               className="lightbox-caption"
               style={{ maxHeight: '40%', overflowY: 'auto', overflowWrap: 'anywhere', background: 'rgba(0, 0, 0, 0.78)' }}
             >
-              {current.caption}
-              {showCredit && <CommonsCredit url={current.url} variant="lightbox" />}
+              {showCredit
+                ? <CommonsCredit url={current.url} caption={current.caption} variant="lightbox" />
+                : current.caption}
             </figcaption>
           )}
         </figure>

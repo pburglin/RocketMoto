@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  commonsCaption,
   getCachedCommonsCredits,
   loadCommonsCredits,
   parseCommonsUploadUrl,
@@ -9,6 +10,7 @@ import {
 
 export interface CommonsCreditProps {
   url: string | null | undefined;
+  caption?: string;
   variant?: 'gallery' | 'lightbox';
   className?: string;
 }
@@ -20,10 +22,10 @@ interface CreditState {
 
 /**
  * Renders plain-text author, validated license hyperlink, and Wikimedia Commons
- * source link for exact upload.wikimedia.org Commons images.
- * Renders nothing for YouTube, private, or unrelated hosts.
+ * source link for recognized Commons images.
+ * Preserves the caption when no matching credit is available.
  */
-export function CommonsCredit({ url, variant = 'gallery', className }: CommonsCreditProps) {
+export function CommonsCredit({ url, caption = '', variant = 'gallery', className }: CommonsCreditProps) {
   const parsed = useMemo(() => parseCommonsUploadUrl(url), [url]);
   const fileKey = parsed?.fileKey ?? null;
 
@@ -59,7 +61,7 @@ export function CommonsCredit({ url, variant = 'gallery', className }: CommonsCr
     };
   }, [fileKey]);
 
-  if (!parsed || !fileKey) return null;
+  if (!parsed || !fileKey) return caption;
 
   // Never display credits fetched for a different photo while switching items.
   const cachedNow = getCachedCommonsCredits();
@@ -71,7 +73,7 @@ export function CommonsCredit({ url, variant = 'gallery', className }: CommonsCr
         : null;
 
   const credit = resolveCommonsCredit(url, activeCredits);
-  if (!credit) return null;
+  if (!credit) return caption;
 
   const isLightbox = variant === 'lightbox';
 
@@ -101,7 +103,7 @@ export function CommonsCredit({ url, variant = 'gallery', className }: CommonsCr
     wordBreak: 'break-word',
   };
 
-  return (
+  const attribution = (
     <div
       className={className}
       style={containerStyle}
@@ -149,4 +151,6 @@ export function CommonsCredit({ url, variant = 'gallery', className }: CommonsCr
       )}
     </div>
   );
+
+  return <>{commonsCaption(caption, credit)}{attribution}</>;
 }

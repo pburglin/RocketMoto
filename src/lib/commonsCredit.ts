@@ -1,4 +1,5 @@
 const COMMONS_UPLOAD_HOST = 'upload.wikimedia.org';
+const COMMONS_THUMB_HOST = 'thumb.wikimedia.org';
 const COMMONS_SITE_HOST = 'commons.wikimedia.org';
 const CC_HOST = 'creativecommons.org';
 const CC_PATH_PREFIXES = ['/licenses/', '/publicdomain/'];
@@ -62,15 +63,15 @@ export function buildCanonicalFilePageUrl(fileKey: string): string {
 }
 
 /**
- * Parses an exact https://upload.wikimedia.org/wikipedia/commons/ file or thumbnail URL
+ * Parses Commons uploads and thumbnails on the exact upload and thumbnail hosts
  * using the same filename-key normalization as scripts/commons-credits.mjs.
  * Returns null for YouTube, private, data/blob, http, lookalike, or malformed URLs.
  */
 export function parseCommonsUploadUrl(rawUrl: unknown): CommonsUploadInfo | null {
   if (typeof rawUrl !== 'string') return null;
   const trimmed = rawUrl.trim();
-  // URL normalizes an explicit :443 away. Check the original authority first.
-  if (!trimmed.toLowerCase().startsWith(`https://${COMMONS_UPLOAD_HOST}/`)) return null;
+  // Check raw authority before URL normalizes :443. Skip unrelated data URLs cheaply.
+  if (!/^https:\/\/(?:upload|thumb)\.wikimedia\.org\//i.test(trimmed)) return null;
 
   let parsed: URL;
   try {
@@ -81,7 +82,7 @@ export function parseCommonsUploadUrl(rawUrl: unknown): CommonsUploadInfo | null
 
   if (parsed.username || parsed.password || parsed.port) return null;
   if (parsed.protocol !== 'https:') return null;
-  if (parsed.hostname !== COMMONS_UPLOAD_HOST) return null;
+  if (parsed.hostname !== COMMONS_UPLOAD_HOST && parsed.hostname !== COMMONS_THUMB_HOST) return null;
 
   const segments = parsed.pathname.split('/');
   if (
@@ -113,7 +114,7 @@ export function parseCommonsUploadUrl(rawUrl: unknown): CommonsUploadInfo | null
       return null;
     }
     if (!isSafeDecodedFilename(decodedThumb)) return null;
-  } else if (rest.length === 3) {
+  } else if (parsed.hostname === COMMONS_UPLOAD_HOST && rest.length === 3) {
     [h1, h2, rawFilename] = rest;
   } else {
     return null;
@@ -272,6 +273,20 @@ export function resolveCommonsCredit(
     licenseUrl: null,
     sourceUrl: parsed.sourceUrl,
   };
+}
+
+/** Keep legacy attribution until the same author, license and link are displayed. */
+export function commonsCaption(caption: string, credit: ResolvedCommonsCredit | null): string {
+  if (credit?.status !== 'credited' || !credit.author || !credit.license || !credit.licenseUrl) {
+    return caption;
+  }
+
+  // Legacy captions and the catalog differ on the final slash of Creative Commons links.
+  const link = credit.licenseUrl.replace(/\/$/, '');
+  const suffix = ` — ${credit.author}, Wikimedia Commons • ${credit.license} ${link}`;
+  if (caption.endsWith(suffix)) return caption.slice(0, -suffix.length);
+  if (caption.endsWith(suffix + '/')) return caption.slice(0, -suffix.length - 1);
+  return caption;
 }
 
 function isSameOriginRelativePath(path: string): boolean {
