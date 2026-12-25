@@ -1,0 +1,118 @@
+[
+  {
+    "state": "CA",
+    "highway": "South Grade Road",
+    "title": "South Grade Road on Palomar Mountain",
+    "start": {
+      "lat": 33.29399,
+      "lng": -116.90138
+    },
+    "via": [
+      {
+        "lat": 33.29885,
+        "lng": -116.88891
+      },
+      {
+        "lat": 33.30306,
+        "lng": -116.88643
+      },
+      {
+        "lat": 33.30345,
+        "lng": -116.87376
+      },
+      {
+        "lat": 33.30582,
+        "lng": -116.87001
+      }
+    ],
+    "end": {
+      "lat": 33.31386,
+      "lng": -116.86521
+    },
+    "description": "Climb County S6 from CA 76 through a series of tight switchbacks on the south side of Palomar Mountain. The ride ends near the junction with East Grade Road.",
+    "accessNote": "Check road and weather conditions before climbing. Expect blind turns and changing visibility. Stay on South Grade Road and leave private access lanes clear.",
+    "surface": "paved",
+    "difficulty": "Technical",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/california/the-palomar-mountain-loop",
+      "https://www.pcasdr.org/palomar-mountain-rd-south"
+    ],
+    "photos": [
+      {
+        "title": "La Jolla Amago, California 001.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/La_Jolla_Amago%2C_California_001.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:La_Jolla_Amago%2C_California_001.jpg",
+        "attribution": "Sebastian Wallroth",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "Valley view from the South Grade climb — Sebastian Wallroth, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "Christmas Day on Palomar Mountain (32602256928).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Christmas_Day_on_Palomar_Mountain_%2832602256928%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Christmas_Day_on_Palomar_Mountain_(32602256928).jpg",
+        "attribution": "Chris Hunkeler from Carlsbad, California, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Clouds over Palomar Mountain — Chris Hunkeler from Carlsbad, California, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 11,
+    "durationMinutes": 12,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 11,
+      "durationMinutes": 12,
+      "polyline": "mvejErhohU@kAAyAQmD?CCs@Eq@G_BUsEKyBIkBa@wIWcGCoAB{@L{@Ne@xBqFVg@r@cAJ_@?QCOISOKWEQDa@VWN[H_@@i@Eu@E_@?i@Pw@j@SVQTKd@AhAKVKJYFWISUG[?YjD_JFYA]M_@IIYI[DIHKPG\\H~@A^Of@S\\UNi@LWA_@Gm@UCAo@g@SUMUIOOg@Ii@Ai@@_@J{@v@wG?QG]OQIE]CSHONEJGp@Kb@KRUV_Al@SRKRITEl@@p@J`A@l@?f@E|BIRIHIDMDQ?KEIGIKEMC[DUP_@J]BU@YAWCSKa@Ma@a@q@UUIG[Os@UQIYQQOMUO[Ig@WoDCi@@e@@_@Fc@Jg@DWBi@AUEg@GYaAkCIUCW@WF[Ra@FS?SAOCOGKQM]EQBKHILEVEjD?VBTJZ^lABT@VCXOPOFO?QGOIIQEQUyAG}@CmFASCMCGGKEGIEMEG?K?KDKJEHCPAP@XH~@DfAAl@G~A?l@T`FEr@On@e@jAM|AIZKRONIB[DWAwAc@WGUCUBa@T_@v@WTODSAQIKOEICOAQBQ`AiDLSLO`@SZCT?RFt@p@NDL@LCJEDGFMBQ@OE]SWWKy@A]EWIsAo@[MKAo@He@ZcE|FUJ]CSMKSAW@UBKd@w@l@aBR]ZSb@MTMR[Je@HQNOXONQJYD_@AmA@c@F[XeADq@?c@G_@G[o@mBKSKQSUMKQGMCSAc@CQGSMOa@Is@I]iAmBESASFWLYvBaAVi@No@Hw@Ck@CQEMMIMIKE_AS}@[a@Uo@e@IQCKAWBOPW|CaA|Bm@RETMNQNYFk@A_@?GKy@]cAk@eAGSCQ?K@MBIDMDGFKLIRKdBo@vBq@NEJINKJOHQJYTsAFUHYJ[P[FQDQ?OCMGMKIMIMESEYA_A@e@AUAQEOGMIYSWUSUOQMQGMGUCSAS?WBODQHMHMNKLEl@OXKVSJIJQNWL[FQBSBU?SAMEKGIIIIEMAMAKBIFGFA@GJCREb@GVGRKNONQLaA^SLMLIHYh@cAjCK\\CPAR@RDRHNNTn@n@HJDHDNBNAPCPILKHKBK@KAMEMKIKIMUq@g@cBI]C_@Ag@@]F_@Hk@TkABQ@OAOAKEIEKIEIEIAMAW?s@BU@k@Dk@L]HaB`@[FQLSTMVG^?VDXHZNPPJx@XPJNTH\\BRCb@Kd@S`@QZSTOLWHQDUBUA]GoA]OEUKWSWYUc@wAkCUa@U]UUSOYM]G_@E}@C[BSBQFSLSTMXK`@O~AERGPIRMJSHQ?OCMGMQGUMw@IYMWWU[M_@IqAS_@Eo@?o@FS?MASKQUMi@?e@Bk@H_@b@wADg@Gk@a@iAAS?UJ]Z[bBo@\\[Re@D_@DaALq@l@kBFYDy@GeBGcA?Om@D[BY?gAB"
+    },
+    "details": {
+      "shortTitle": "South Grade Road on Palomar Mountain",
+      "subtitle": "South Grade Road — CA 76 at South Grade Road to East Grade Road junction",
+      "region": "San Diego County, California",
+      "highway": "South Grade Road",
+      "state": "CA",
+      "surface": "paved",
+      "difficulty": "Technical",
+      "roadNotes": "Check road and weather conditions before climbing. Expect blind turns and changing visibility. Stay on South Grade Road and leave private access lanes clear.",
+      "waypoints": [
+        {
+          "lat": 33.29399,
+          "lng": -116.90138
+        },
+        {
+          "lat": 33.29885,
+          "lng": -116.88891
+        },
+        {
+          "lat": 33.30306,
+          "lng": -116.88643
+        },
+        {
+          "lat": 33.30345,
+          "lng": -116.87376
+        },
+        {
+          "lat": 33.30582,
+          "lng": -116.87001
+        },
+        {
+          "lat": 33.31386,
+          "lng": -116.86521
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/california/the-palomar-mountain-loop",
+        "https://www.pcasdr.org/palomar-mountain-rd-south"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CA 76 at South Grade Road",
+      "endName": "East Grade Road junction"
+    }
+  }
+]

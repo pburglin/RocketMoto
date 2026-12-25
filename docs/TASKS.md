@@ -8,6 +8,11 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Palomar Mountain and map privacy · 20:26 Arizona
+
+- RM-001, 003. [Palomar S6](catalog/README.md#palomar-mountain--december-24-2026) passed comparison against 359 live and 31 staged paths. Two local imports left one route. Chrome at 390 and 1366 px verified six ordered Maps stops, 569 GPX points and two credits. Now 32 local proposals. Revalidate before publishing with the approved catalog owner.
+- RM-103, 106. Reproduced a saved center within 85 m of synthetic GPS after zoom. Keep GPS-centered views within 1 km out of saved preferences and URL bounds. Exclude GPS coordinates from scroll keys. Chrome verified nearby filtering, redaction and distant keyboard pan persistence at both widths. 405 tests, typecheck and build passed. Live verification pending.
+
 ### Explore guest GPS · 20:22 Arizona
 
 - RM-106. Chrome reproduced a second GPS request on returning to a guest with saved Near me mode. Automatic location now respects sign-out and disabled preferences. Editing the Explore origin invalidates pending address results. Extended the Home switch regression to cover Explore guest return, private query isolation, explicit GPS retry and delayed lookup. Passed at 390 and 1366 px, plus 400 tests, typecheck and production build. CLI still reports no access token. Production backup and restore pending.

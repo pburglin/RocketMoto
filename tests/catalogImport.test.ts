@@ -167,6 +167,7 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
+  'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-cumbres.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-highways.json': { routes: 1, photos: 2, tags: 3 },
   'france-highways.json': { routes: 2, photos: 2, tags: 6 },
@@ -391,5 +392,21 @@ test('RM-107 import rejects incomplete or unsourced profiles and invalid distanc
     { elevationSourceUrl: 'https://u:p@example.org/terrain', sources: ['https://u:p@example.org/terrain'] },
   ]) {
     assert.throws(() => buildCatalogImport([{ ...row, details: { ...base, ...invalid } }], owner), /Row 1/);
+  }
+});
+
+test('Palomar preserves the six South Grade stops between CA 76 and East Grade', () => {
+  const [route] = readBatch('california-palomar.json');
+  const [imported] = extractPayload(buildCatalogImport([route], owner).sql);
+  assert.equal(imported.details.highway, 'South Grade Road');
+  assert.equal(imported.details.waypoints.length, 6);
+  const path = decodePolyline5(imported.roadCache.polyline);
+  assert.ok(haversineMeters(path[0], { lat: 33.29399, lng: -116.90138 }) < 5);
+  assert.ok(haversineMeters(path.at(-1), { lat: 33.31386, lng: -116.86521 }) < 5);
+  let index = 0;
+  for (const stop of imported.details.waypoints) {
+    while (index < path.length && haversineMeters(path[index], stop) > 5) index++;
+    assert.ok(index < path.length, 'track must visit each stop in order');
+    index++;
   }
 });

@@ -178,3 +178,9 @@ OSRM returned 65.85 km entirely on G16, with no reversal. The nearest track segm
 [Antonito to Cumbres Pass](colorado-cumbres.json) follows CO 17 for 57.56 km. The [motorcycle report](https://www.motorcycleroads.com/motorcycle-roads/colorado/espanola-to-chama-to-sa-luis-to-taos-loop) describes riding the corridor in reverse. The finish is 13.4 m from the [historical marker](https://www.hmdb.org/m.asp?m=125500). The nearest track segment stays 175 m from the previous forest road stop. [CDOT’s November reopening](https://www.codot.gov/news/2026/november2026news/co-17-open-to-travel-nov6) is historical. Check [COtrip](https://www.cotrip.org/) before departure.
 
 Visually reviewed the La Manga Pass road and Cumbres summit sign. Their Commons geotags fall within 6 m and 1 m of the route respectively. The batch includes author and license links.
+
+## Palomar Mountain · December 24, 2026
+
+[South Grade Road](california-palomar.json) follows the southern climb from CA 76 to the East Grade junction. See the [motorcycle loop](https://www.motorcycleroads.com/motorcycle-roads/california/the-palomar-mountain-loop) and [San Diego road guide](https://www.pcasdr.org/palomar-mountain-rd-south). The selected 11 km segment avoids the draft’s Tribal Access Lane and Canfield Road extensions. OSRM returned CR S6 and the shared S6/S7 section with no U-turns and a maximum snap of 1 m. Check current conditions before riding.
+
+Reviewed the geotagged La Jolla Amago valley view and Palomar cloud cover images. The batch includes the Commons source pages, authors and licenses.
