@@ -29,7 +29,9 @@
       "https://www.dangerousroads.org/europe/netherlands/3523-n659.html",
       "https://www.routeindex.nl/routes/motorroutes/motorrijden/tholen-oesterdam-boerenweggetjes-c76df2ca",
       "https://www.zeeland.nl/actueel/verkeersinfo-en-wegwerkzaamheden",
-      "https://zeelandbereikbaar.nl/"
+      "https://zeelandbereikbaar.nl/",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?bbox=4.16,51.424,4.25,51.54&limit=1000&f=json",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
     ],
     "photos": [
       {
@@ -86,7 +88,9 @@
         "https://www.dangerousroads.org/europe/netherlands/3523-n659.html",
         "https://www.routeindex.nl/routes/motorroutes/motorrijden/tholen-oesterdam-boerenweggetjes-c76df2ca",
         "https://www.zeeland.nl/actueel/verkeersinfo-en-wegwerkzaamheden",
-        "https://zeelandbereikbaar.nl/"
+        "https://zeelandbereikbaar.nl/",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?bbox=4.16,51.424,4.25,51.54&limit=1000&f=json",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Oude Rijksweg junction near Rilland",
@@ -94,7 +98,8 @@
       "surfaceBreakdown": {
         "paved": 100
       },
-      "surfaceSourceUrl": "https://www.dangerousroads.org/europe/netherlands/3523-n659.html"
+      "surfaceSourceUrl": "https://www.dangerousroads.org/europe/netherlands/3523-n659.html",
+      "direction": "either"
     }
   }
 ]

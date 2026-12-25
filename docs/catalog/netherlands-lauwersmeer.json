@@ -25,7 +25,9 @@
       "https://www.motoplus.nl/toeren/roadbook-tour-lauwersmeer/",
       "https://www.np-lauwersmeer.nl/hoe-kom-er/bereikbaarheid/",
       "https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel",
-      "https://opendata.ndw.nu/"
+      "https://opendata.ndw.nu/",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?bbox=6.025,53.36,6.215,53.418&limit=1000&f=json",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
     ],
     "photos": [
       {
@@ -88,7 +90,9 @@
         "https://www.motoplus.nl/toeren/roadbook-tour-lauwersmeer/",
         "https://www.np-lauwersmeer.nl/hoe-kom-er/bereikbaarheid/",
         "https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel",
-        "https://opendata.ndw.nu/"
+        "https://opendata.ndw.nu/",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?bbox=6.025,53.36,6.215,53.418&limit=1000&f=json",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Hearrewei roundabout near Moarre",
@@ -96,7 +100,8 @@
       "surfaceBreakdown": {
         "paved": 100
       },
-      "surfaceSourceUrl": "https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel"
+      "surfaceSourceUrl": "https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel",
+      "direction": "either"
     }
   }
 ]
