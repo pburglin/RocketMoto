@@ -175,6 +175,7 @@ const expectedBatches = {
   'arizona-sr286.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr288.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr289.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-sr79.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr83-south.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr85.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr86.json': { routes: 1, photos: 2, tags: 3 },
