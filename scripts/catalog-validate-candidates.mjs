@@ -55,6 +55,11 @@ const EXACT_RIDER_SOURCES = new Set([
   ESTEREL_MOTORCYCLE_ITINERARY + '#page=1',
   'https://www.youtube.com/watch?v=lvaixhDUWmI',
   'https://www.youtube.com/watch?v=DPuugT1_N_Y',
+  // Turkish coastal corridors. Rider context does not establish current access.
+  'https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride',
+  'https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/',
+  'https://turkeyroads.com/routes/black-sea/sinop-gerze-samsun/',
+  'https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi',
   // Turkish destination reports provide rider context only. Verify the route geometry separately.
   'https://www.youtube.com/watch?v=6UsEPorCp3s',
   'https://www.youtube.com/watch?v=Y5DZ36WzeOA',

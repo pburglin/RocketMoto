@@ -1,0 +1,568 @@
+[
+  {
+    "state": "TR",
+    "title": "Alanya east coast to Anamur",
+    "highway": "D400",
+    "description": "Ride east through Gazipaşa on the Mediterranean coast. Follow D400 around headlands and through the mountain bends into Anamur.",
+    "accessNote": "Allow time for slow traffic on bends. Check tunnel restrictions and construction signs. Check KGM road notices before riding.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 36.49902,
+      "lng": 32.083284
+    },
+    "via": [
+      {
+        "lat": 36.34533,
+        "lng": 32.251487
+      },
+      {
+        "lat": 36.260581,
+        "lng": 32.322244
+      },
+      {
+        "lat": 36.133659,
+        "lng": 32.47982
+      },
+      {
+        "lat": 36.092864,
+        "lng": 32.613191
+      },
+      {
+        "lat": 36.044762,
+        "lng": 32.789134
+      }
+    ],
+    "end": {
+      "lat": 36.063566,
+      "lng": 32.827707
+    },
+    "sources": [
+      "https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride",
+      "https://yol.kgm.gov.tr/kapaliyollar/"
+    ],
+    "photos": [
+      {
+        "title": "Gazipasa Castle 10-2.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Gazipasa_Castle_10-2.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Gazipasa_Castle_10-2.jpg",
+        "attribution": "Stegop",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Gazipaşa castle ruins, off the highway — Stegop, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 108.89,
+    "durationMinutes": 97,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 108.89,
+      "durationMinutes": 97,
+      "polyline": "{uw}EogybEbE}DNONODGp@m@xKkKZY~KqK`AaArJcJxBwBVW|CyCxBwBnB_BxD{CRO`@c@PSjE}EfGoGzB_Cp@w@~KeN|PeTdByBJK`CwCzBuCfC}CrAaBlEsFpF_HfM_PlDoEtF{GpAsAdAaADEp@m@b@c@fF{DjLcIdCiBXU`H_FVQtI_Gp@a@bB_AfB_Ap@Wn@YpAc@tAe@`BUPEn@ODCNEfC{@t@MtC[rBM`JURAf@ANArACzAMbBSfB[xA]jAc@f@Wf@[d@]b@a@|@cAp@kAl@sA~A{Ep@oBRc@^o@X_@X]d@a@nAq@zCmAn@Yd@]f@_@`@c@^g@h@u@zCsEf@q@|ByCpBmC`CaDpPiTdUiZ~BsCNQ|GyIp@eAp@mAd@mA`@wA^eBX}AdBmIdAwDdAyC`@mAv@qB|@qBjA}Br@sAt@qA`CaDpBeCrBwBxKwKhYaYrZkZvPuPdBgB~@q@d@Sz@[`@Qb@QRIRMVO|B}A`@Wj@Yz^gNpEaBzAk@rBu@rG_C`Bo@p@Yn@[n@[p@]n@]p@]n@_@n@_@n@a@l@a@l@c@l@c@j@c@l@e@h@e@rg@of@fK{Jpa@u`@`@c@h@w@b@{@\\s@`@qAFQLe@Jc@VaBNoBPcCt@kMNcBb@wCf@wChBgItB_IJ]DI@IJa@l@{BnAuDjAiCzIgMbKmN|DeGzBaEvAwCnIeSxAsEn@cBf@gAbB{CHQDK`@y@pBoHpAgDfBgDvB{C~BaCrCwBpCuA|F{BrEkBnDsBtCmBhDqD~@gAxLqOfG_I|BeDbBaC`@y@hFkLtB{ErBuEbEkJpDqIz@mBx@yAfAkB`AyAvBiClBsBtA}AdDyCTYHEDGV_@|BqCbCqCfAmA`FqF`CiC`CeCpFcGtCgDbA}@fByAnA{@hBaA`EuBdC_ApE_CbEeC|BoBjB_BvDkDzBaBzAaA~BmAxAm@lA]nB]`@CfAIfH_@fBIv@Gt@MjCs@rB_A~@q@r@m@jAiAl@u@r@gAd@}@lDgKv@uBb@}@t@kAb@o@^c@`@a@d@a@z@i@`Ag@fBw@rB{@zAk@rBo@zBu@xA_@dBc@h@Wf@e@xC}C`GuHjHoHhF{ErGiDd@UnDmAxBe@|G{AnAYrH{AtGgBxB}@~AiAd@a@HIh@_@zHeHxCsC|CyC`DuChCyBlBuAzByAjC_BfIoD~Bu@|Bk@jASTE^OVIVIVMv@]`As@hAiA~AqBfA{AzByC`FyF~AgBpCqChBmBFCDEBIbB{BvA_BrEcFRUtHeIvA_B`RqSxJkKjBsBnAuAdE{DxDaErEuEnCoCjEgEbHqG^]^a@NQ`@e@dCqC~AaBz@{@~@_AtCuCbAcAf@e@v@u@rAiALMLONKLOZ]`AgAlAoA|DcEbBaB|EyEPQ|FeG\\]dCkCrBqBrHkHnDuD`EyErA_Bh@s@d@q@JMZk@HMJQZk@Xk@LY^cAj@aBnA{DZiAl@_CTaAvBmKrAkFn@eCv@yBv@uBbAwBt@oAl@cAdAaBvFgIhA_BrD{EZe@fBkCxEmG|RuX|F_IxCuCXg@HGDKdByCZm@Xg@jAaBdE_GrAqBT]Tc@P]Rc@Pc@L_@Pi@Pq@Lm@Ji@Jm@J{@H}@RuC@_@Bg@HwAR}CRsBZeB\\}ATu@`@eAd@mA`CsFzGsO|Qwc@f[ot@dCgG`@{@dB}CZu@Zo@xAyEpD}InAuCp@oAdAiBpAkBvAaBfAcA~@y@rA}@xA{@`Ag@vAm@pAc@fBa@nAUtAQ|AOzJu@hIm@`AIjHe@vCGnD?fF@rEAnCAn@C`AEl@G`@GJCf@ITGPEVKtAi@vAs@hCkB`T_P\\U|AeAfAq@z@_@j@Ur@SxA_@dBg@|B{@fMuGt@c@n@i@vBqBpE}Ev@y@l@g@fA{@`Au@zEuCLKHIb@c@|@iAv@mAj@aA`@_Al@}Aj@{BdAaF~AyHRgANcBHsA@sBEyBKyAUyAiAyFaDoMoDkO_AaE[yAS{AOsAIaAGwACyA@aBD}ALyAJoBNsARkBZaBb@}A^_A|@gBz@iA`AqAp@s@bAu@xDsBbCkAlEwB~B}Af@k@`BgBxLeN~EsF|AwBbA_CpE{LTg@\\g@\\c@`@c@n@g@vA_ApAe@~AUnA?nCHx@A`@E^I`@QZOb@]TYVa@N]N]F[H]Ho@Bc@?c@@_CHoFJ{@F[La@N_@N[PUZ]\\[XSTMbBe@dGiBlBy@dCuA`CoAbDgB|BsAp@Yr@]p@Uh@Sj@URMh@Wf@_@TMlCmBnDiBfAq@`Ac@p@W|@Yj@OdAQrDg@tCa@xBWtBYfBYtG}@^EXAp@@r@D^D^Jh@Nj@Vj@Vz@b@nAl@zAr@p@ZxAr@f@P^Hh@@XCZGRId@YVQXSf@]j@a@`@Q\\I^Ch@FTHRJPJNNTXN\\JZFh@@b@CnBBn@@\\H`@J`@LZNZRXd@`@~AbAVTX\\R^Pd@Jd@Dj@HhCBfBH`AF\\Jd@Xb@f@^h@P^Bd@KVKl@c@RUP[`@eANq@ZgAdBmERg@Tc@RYPQZQXMr@_@^[b@m@Zo@ZaAbB}INu@Po@Pc@Xc@jAuAV]Va@nCyFZq@Xu@Li@Ls@NqAj@{IHy@Js@Nc@Ra@f@m@^a@\\W`@[`@Qv@e@Z]P[La@Ho@FuAB{@\\aUFiAHk@Pc@T]z@kAXe@Ve@\\}@Rw@NcAX{BFg@Hq@N_@PW`@a@RYN_@No@@u@AqABo@Be@Fc@F]Vm@v@gBJ]Jg@D_@Hm@F}@HcBFi@Fe@Nm@Rg@j@gA^q@Zg@nAsApAqAzAyAb@Yd@ORCT?T@V@bARh@Lf@DRARCRIRK`@_@Zg@Ri@F_@@[?a@Gu@Eo@@g@D]LWd@m@`AaArCsCVURUN]FYD[Aa@Ac@MeAA_@Bc@Da@Je@X_AJ_@Hg@@}@?_B?}@Dm@Fg@Pk@N[b@k@|EmGv@iA\\s@Tq@Lk@Jo@Jq@HWJQV]\\[\\S^O\\I\\E`AG`AGXCZGx@Wj@Wf@YTQTU\\c@`@{@Xs@NWNQd@c@h@c@d@e@Xc@Vi@Xm@RYRKTK`@I^IVOVYHQJ_@Jw@NaAFa@Vk@V]VWb@Yh@WrAk@|Ak@nAa@r@W`@U`@WVSp@s@HIRMb@QfGkBXKl@Gb@Id@KZOTUR]Rg@Vw@d@{ARa@R]TYTUhAw@j@o@PWRa@d@_ARi@Nm@Fk@Bi@?cACm@Gk@Ge@Ma@Me@Q]c@m@sA_BKQGSEYBYHUHQTOt@_@x@a@v@a@d@c@PSNWTg@Ro@N]Ra@TWPS~@u@xAcAtAgAtAcArAaAt@i@p@s@RYPWN[L]RkAJgADu@@q@Co@Iw@UkAUwA[sAk@mBoBkD{@kASUI[Aa@l@sGD_@HSNOb@]XQRSPUP[P{@B{@I_A[kAo@wAkA{B}@mB]sAOiA?}@HcARoAb@qAj@gAfA{Az@_Ab@_AXcAFcALsBTaAX_@h@WdA_@j@[^g@j@iA^w@f@a@n@Wh@Kv@Bz@JpAb@fAXn@Fz@K|@UvAm@z@Sr@K~CG~DAr@FbATdCbAdCfAp@F`@G`@WNQb@g@p@aAl@a@bBm@l@e@bEcF~CkDl@aAd@sATWVKVDLNDVEZKh@[n@yArCiB|C_AbAeBvAWZKZDVNRZDh@An@Uj@c@fA{Ar@oAt@qBj@_Bf@k@j@a@z@i@b@e@Rg@Hi@Ck@O_AQ{@@o@Hs@Zo@f@i@nAwATi@Fw@Ag@Kg@e@sBIk@Bu@PwAD{@Eu@Qk@c@eAgBwCOWSo@Eo@Dm@Pg@^g@r@s@tB{CPi@Bg@Cg@Mu@Ou@Ee@Dc@Hg@tCsG^g@b@Un@O\\QPa@Ty@Jm@@{@Gq@Mo@a@sAo@mAo@oAcBuDS_AOeAEoAB_ANiA`@gBl@eBb@u@p@u@t@e@rC}Ab@g@Vs@TiAPo@\\m@`@y@Fe@?m@Ci@Mk@Gk@?q@Li@`@k@f@o@Xw@Py@B}@C}@Mm@[a@_@_@u@c@_AYy@Mq@Bm@PmAl@aCzAk@Li@G]WWe@]uAcAyDY_@YOa@EWHYZG\\?`@L|B?r@KXUHOCOUSy@MoABu@R{@b@y@f@g@\\Wj@KXCLM@SESMO_@C]Je@ZwBjB_@l@Oj@Eh@WjDCZ]Za@Ha@?iBKS?YOS[Eg@Bk@N_A`@iBLsAJgC?yCGiAQaA_@_A[aAESOo@IiA@m@J{BBWDcEKcDW}EGi@OgA_@}@[o@e@]eAo@eBw@iB_@cDs@_@Oa@O{@s@cBaBc@q@k@eBSsAIsA?O?_@?]XeDRkBRyCHq@Nm@N]Xg@lB_Cj@cAd@cAd@gAVmA`@aC\\yBFiBMyDOiBOkB?s@Li@Zs@Hw@Cq@?w@Ja@RWL_@Ag@K_@Ia@@SJW^UPYBUC]G[m@uAOs@A[@[BWHQZk@LUFU@UAQKQW]GSGUCWA_@DSJc@Dc@A_@S{@o@oBW{@Ea@?_@B]DYLWLYP[LKPKVONOHSHYF_@Do@Bi@@q@?oABMBGJKJCVBVFLBP?PGb@Wn@_@j@]TGR@TDRFN@PALCRMNMx@{@VYRWLMNEHAPD|@Z`@DbBPP@P?LGNSHQJa@J_@Hk@FUHWLKLENBvAd@|@ZXJh@`@XTn@r@RP`@R\\XNRz@rANPVPTFJAPIJSTw@\\cBHi@Dg@?g@C[Ka@Uo@c@eAWs@UmAGMa@s@k@y@KUUs@Os@Qu@Gi@C]Ae@?_@B[DWDOJKJITGTEZEZGVMZ]^]f@i@t@q@h@e@RWLQFQDS@S@e@E}@@YB]F]Xk@b@q@N[Ha@Di@Du@VgFB_@Hc@VcAf@cATe@Pe@P}@Z{ALo@J{@Fa@J[RW`@Y^Y^_@x@qAhAuAJWFU@UAy@OeBMm@i@y@eCcCc@YoA{@Ye@Ge@MgASk@a@c@c@WsAYW[[{@c@{BAm@H[h@]b@c@b@_A^aAV]j@c@~BgBn@{@`@e@ZWZMR]J_@Bg@Ic@Wc@}@{@oAq@qAo@g@_@sAyBa@eAE_@?_@HWRWVShAoAV]Tw@Hw@Bs@Ee@U{@Ky@?k@Fa@LWRSV]Zi@j@_AROVM^Gl@Uv@c@RQb@[VQPUL[F]Bu@EsCIsBGg@Qa@CCKUWUeE_CuBaAYSWWMWIY@[Fi@Ds@Am@Gc@Me@Si@Cc@Be@F{@DeAAo@Gk@Mg@Wg@]]]Wm@Wu@KoAIgACYIMOI]A[Fa@?]C[IUYWm@W[[M_@Me@Ym@U[WOa@Km@Os@Sg@OYG[MSQQ[Yw@Wq@O[]_@e@_@e@a@q@s@y@_AS[KY@UFUJORU^WZMTE^Cb@I\\QVSXe@b@k@ROTGR?TARIVWj@k@t@e@ZMT?V?bAJZEl@M`@Q`@QTMJY@e@Am@De@N_@VU\\Ov@c@^a@d@cAd@eAp@y@l@m@^Sd@K`@EVMLYFs@@iAEi@MYy@u@}@eAq@w@s@iAe@g@{@k@c@c@Uc@Ic@?k@Ey@K_AQ{@Se@e@o@q@y@M_@Ac@De@Xi@h@o@dA_A~@u@d@Oj@Kd@@h@@d@?`B?vAA~AWrAQ~@CfBQVITYVo@Lq@XeEZqAXk@VSX?PDRL`AvAv@~ATXh@Zf@VTTV\\fAfBPPPDVATIRU`AyAL]D_@@}ADm@Js@VeALu@@i@Ak@WaBa@eEKc@QYa@]Wo@Om@GcAMeAAc@Ja@Pg@@_@G[g@oBc@_CGaAAc@Bg@Dg@Jc@Lc@Xi@^g@f@k@t@YhBQdAGxCQh@Cr@JfAd@tAbApAbApAr@bA~@tCnC^f@j@xAdBjF^bBRv@Rl@v@~Af@z@n@p@~ArAlAz@h@VbBx@bBd@f@H\\CTQLY\\eAVi@PUPQTOr@UXIVATFPRJZB^CxBDfADfACh@@ZJ\\Rh@V`@\\b@b@VRPNVX|@Jb@D^JTHH^Zd@^t@^j@b@p@bAX^ZPTFTALCJIVYTc@`@aAXaAP{@Pm@Vi@\\q@rAyBR[x@}@T]JSDW@UGQKOgAYQQMa@Is@MsAAa@F[Li@Xs@Jk@@c@Ey@@y@@m@@i@DYDWPq@\\_AZq@LOJITQPUL]Hc@H[NSTQp@Ql@U\\[l@o@Z_@P]Fg@BcA@{@Bs@H[JKTGf@OHKJMRm@R{@Dm@@w@Ha@NYLQx@i@RWN]Ny@Jg@P[ROTIdAa@f@Ul@i@tBuCb@o@b@_@^W^Il@Db@Fb@Gz@a@x@g@xAkAtBaArCgAXCb@B\\LdAz@TLVBd@Cp@GtBErACnA?dAA|@Jd@PnBj@hAX`AJn@?p@Iz@Uj@Wn@i@~@cAb@q@p@cBj@eBD[DY?[@YE{@QeBGa@cCoOMgAMwB@kBHgBTaB~AoHbAsC`AeBz@iAbA{@vBqAz@w@d@{@b@}@ZsA|Dqb@j@gFt@}GfA}Hb@aDTqATgAX}@pB_G|CgIlDqIzEqL~HaSzCgHrMg\\jBcFTw@zAuE`Ls`@f@eBNi@lAuFtCqLT_B?gBQiA[_Ae@u@o@g@m@_@cAMeA?{IA_AIcAY_Ac@{@y@i@eAOaAKy@CwAFcAJoAJy@`@w@nA_BZk@t@yA`@_CLkCJ_ICoBWkCm@yBg@mAq@{@i@o@w@s@aA}@w@eAi@sAQo@WeAO}@K}@AcBLqB|@kKvEww@n@aK`@{Al@iAfAaBdDqE^u@Xm@V_ANy@Jy@LmBJmDF}@RqAX{@\\q@~BiDj@gAj@mBVaBJ}A@}BBaAFiAJ_AZsAd@}A\\s@f@y@hBiCd@{@Ts@N_ADs@@c@AiAOqAeAmEKa@Gg@Ea@Ae@Ae@?w@FkAHk@Jk@Po@N_@P[RYXYZU`@U`@S`@SjFsBt@c@f@c@v@_AlFgIf@y@\\y@To@Po@X}@\\kATiALu@Fq@Dq@Bw@?_AAcAIkAKuAe@}DWeCKcBG}BAmB@qBFsBF{AL_BL}AP_B^mCV}A\\_BnCcLX}ANqAzAqMHmBNaEFc@R_B?o@S{B[uCa@_C}FeVs@uBq@aBy@}Ay@qAuA{AoBgBoBkAqBeAiAa@gAWyOqBkAIwACgBLaBZoLbBy@DgA@}@Ii@MaAe@o@i@i@k@]o@Yk@UaAOaAIkB@_AJkAPy@Nm@ZgAVk@d@w@p@q@l@i@pAcAlH{Eh@a@bAw@|@aAl@w@`@u@^aA^kA~@yD`AaEZiBPwAPyBZmED_ACgAOuAMmAUaCKu@W}Aa@eBUu@a@oAu@iBQ_@m@iAcBgCIIkAqAsBoBiHkGaB}AIGe@c@sFgFqKqJ}PoOuAmAeCyBaIkH[Y_Ay@GGeKmJaDuCgHqG_KmJuGaGsAmAaCkC_@["
+    },
+    "details": {
+      "shortTitle": "Alanya east coast to Anamur",
+      "subtitle": "D400 — East of Alanya to Anamur",
+      "region": "Antalya and Mersin, Türkiye",
+      "highway": "D400",
+      "state": "TR",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Allow time for slow traffic on bends. Check tunnel restrictions and construction signs. Check KGM road notices before riding.",
+      "waypoints": [
+        {
+          "lat": 36.49902,
+          "lng": 32.083284
+        },
+        {
+          "lat": 36.34533,
+          "lng": 32.251487
+        },
+        {
+          "lat": 36.260581,
+          "lng": 32.322244
+        },
+        {
+          "lat": 36.133659,
+          "lng": 32.47982
+        },
+        {
+          "lat": 36.092864,
+          "lng": 32.613191
+        },
+        {
+          "lat": 36.044762,
+          "lng": 32.789134
+        },
+        {
+          "lat": 36.063566,
+          "lng": 32.827707
+        }
+      ],
+      "sources": [
+        "https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride",
+        "https://yol.kgm.gov.tr/kapaliyollar/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "East of Alanya",
+      "endName": "Anamur"
+    }
+  },
+  {
+    "state": "TR",
+    "title": "Anamur to Silifke via Aydıncık",
+    "highway": "D400",
+    "description": "Leave Anamur to the east and follow the coastal highway past Bozyazı and Aydıncık. Continue through the tunnels toward Silifke.",
+    "accessNote": "Check for construction diversions and tunnel restrictions. The route does not follow every old cliff road. Check KGM road notices before riding.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 36.082267,
+      "lng": 32.851558
+    },
+    "via": [
+      {
+        "lat": 36.096004,
+        "lng": 33.055841
+      },
+      {
+        "lat": 36.132035,
+        "lng": 33.283967
+      },
+      {
+        "lat": 36.159175,
+        "lng": 33.402989
+      },
+      {
+        "lat": 36.201321,
+        "lng": 33.638538
+      },
+      {
+        "lat": 36.281863,
+        "lng": 33.828204
+      }
+    ],
+    "end": {
+      "lat": 36.368343,
+      "lng": 33.951271
+    },
+    "sources": [
+      "https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride",
+      "https://yol.kgm.gov.tr/kapaliyollar/"
+    ],
+    "photos": [
+      {
+        "title": "Anamur Kalesi - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Anamur_Kalesi_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Anamur_Kalesi_-_panoramio.jpg",
+        "attribution": "Korkut Tas",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Castle on the Anamur coast, off the ride — Korkut Tas, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 120.04,
+    "durationMinutes": 91,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 120.04,
+      "durationMinutes": 91,
+      "polyline": "eif{EgiogE{FiMSe@m@sA{KuVeAcCMYe@gAuDwIGOiCuFGKcDgHcBaE_AqCm@iCUgAa@iCUiCCYKqC?cCFaCPuC`@gD^mBpAgFpH_VvXo|@bGgRx@yCTcAP_Aj@yEFqADoA@qA?sAAsAEoAAQEq@K_BO{AOmAQiAYyAOs@Qs@i@{A]{@m@wAw@_BkAkBiF}H{@uAo@sAYs@[{@[cASq@U{@ScAIm@QqASiBiB}SWaCWoA[w@_@q@s@o@w@a@oDeAc@W]c@_@}@SyAAsCKgB?u@La@X[h@[vAaAh@q@HY@QCy@e@u@uA}A{BcDy@mBUaB@mAf@kOE}Ag@yG@aBHwA\\uCDcBAkGNuAr@yEBw@Iq@Wu@sBuCmAuCmCcE{AwDyAgBaF{C{G_CmCsAgEoCwBaBcH{CgBwAgF{H{JiRYg@eDsGqAcC]_Ae@eBScAc@oEW}FEaCaAyu@_@oTEwDOyKKoFGuF?QCuCAWIoFI{FAe@UcUEwE?c@SiFGuBCyA@mAFuDJ{DT_FDcAj@aJ~@yK|@{KZqDReCVeDXqDj@mHr@{IZsEh@_GR}CHgC@aAIcD]}IC_ABaAFgAPiAfBcJv@}DXgCJmB@sAAwAK}ECeCBcAJmBXeBVkAt@iCfA_E|CkMX_BJy@DkA?{AUeDWmCm@wDW_BSiBIaB@sALsAF{@t@aDxAwGPu@j@sB`@_A`@k@b@c@~BgBnA}@z@_Ab@aA\\w@PcAJgA?iBK{KKoAWmAs@mBwE_KqA{CSw@Eq@@}@Fi@H[JURWTSRO`@Ih@CvDZd@CXGZKx@a@`@a@T]N]Fa@@c@?s@KoBi@_Gk@eEOaC@aAJyA\\sBdCwONaAJ}@FeB@{AFsPBkCCuCBaHGaCIkAUkAc@gFGmB?KDiBNeBZmBp@cDdCmM\\}CFgAAiAMgCgCce@WqEg@sG_@{Ci@iCe@yAY{@w@kBoC_Gs@qBqBeGeA{ByAiCmAiBkAqAyAoAuDyCkBkBo@cAy@qBsBcFs@sAcAsAeAeAuIuFyA]kEO_AM{@]y@_A[_AGSgBeKkBkGEIaCyGuByEu@uAOYeB}BSWe@i@gZy\\y[u^{AyBgA_BgEiISa@o@wAmNuZsEcKKQy@kBq@yAk@iBcA}EmAcGmFgXS_BKuAE_ACuAEcCIwBYiBe@wAy@oB}AmC_R_Z[e@{A}CoAaEy@wDkB_LeA{K{@eHgAqFmEaTo@sGiBiV}@_O}@u]Pm\\R}G`A_HvHs\\fA_HVyCfEsg@PaBjAaMVuBTaCR}D@{@DgBAoDM{DGyAGsAMqB[oFMkGPuG|@}\\jDmqA`@}FhAwMRwBNgBLqAa@}v@O_J]kSMcEy@sYIwDEoAIaBaDmkAKyAKaAAQAQ?Q@QBQBODOFMHKHKNKv@Kj@On@s@^g@Ru@Wo@Ic@k@eBi@cH}A}Dk@yCBoB_@sCAaGLqAd@iAxCkDxCqG@qCk@mEDgOTwGxBqJB[BYAWCQUWOMIICMAK?IBQvCiJj@k@hDaAb@c@NUL[DS@WCYESMWc@e@qDaCK]B[PSnBo@`CkENu@OmA{@cBGyARkCSaA[m@m@i@ISC[RcBOk@s@aAOk@ReAn@cBHwAAwAg@qAs@k@OGIEIW@]\\cA`@oAo@}B_@uAEmFTkL@OKwAaBsFMa@cBoDaIuVMwAAIHqAxAyFJ}BEcAa@k@YWY[{DqB_@_AMgBAiAJaAHe@h@gA`HuGvDmDn@}BB_@FkBKcBWsB{@aBeG}HMYkAcCuAuFe@_EUqBIs@SkBcAmE{DcNeKm^mAiEW{@}BsEqDaDqJ}G}CiBECMQoBqC{CkEeCoD_@g@eCiFcBoDkCwFaAqBgQyd@qCmIWy@c@sDGmBK_B?ECYMiCGmBe@oNQmF?UC{@AaJIaDQ_D]aCOk@Qo@w@yByAuCyBqEgAgDCQWeCKmE?_@Cw@Fo@`@aFd@oFb@aF\\wDDe@XoC@O@KJ_A@G@KReCLaB\\wERyB\\cETaCDg@T_Cp@{GH{@^gCrAwMVuCLwAP_CDcBCaBKyAK}@Qw@k@{AyEoLmBwEw@iB[cA[_AU{AKsAEqA@eBPkBR{AXkAd@uAn@{AhA_BxAsA`Ak@rAk@fAUfCq@tA[bAG~@@|@VbAp@r@l@`AfAp@f@~@\\l@Hr@Dx@Gh@KZOv@a@v@{@n@iA|BgEb@oADSLq@NoAFgA?oAKmAKw@WmAa@gAs@mAy@aBaA_By@cAmAcAaAk@eB{@{C}AqCkBwAu@UKcDoAsAs@qAy@aAy@eAmAgAsA{BqDo@uA}@mBm@oAo@iAk@aAk@kAoAgCgA{BiAuBmAcCeA_Ck@mA{@eAy@_A}DsDmDgDcAeAi@q@u@wAo@{BqAcE_@qAq@mBi@qBYuASuAQwCI_DTgHXyJXsJZ}H?eCUwBYmA[cA}@yAo@aAo@m@e@c@s@]mBu@wBaAqB_AYMmCq@aBk@{Am@}@[_@Sk@_@SUO[Ug@I]Ms@Cg@AcAn@yJv@gKHwBA_AEo@QeA_@mAa@}@]e@Y_@w@s@iAk@qA_@kAWqCc@kCc@mBg@eAY}@WyAm@kAq@uAw@}C{B_BgA{@s@w@y@c@u@m@qAUs@O{@I}@GaBAiECiGB}@JeAXaAXo@\\e@~FsGbFuFlEcFzAcBv@{@l@g@h@a@l@Yn@Sv@U|@Il@Cb@DhGt@fD^dEj@nARtAZtB|@lA`AnAzAfLlNjAbApAb@~@V~AFnAGhBw@`BkAlFeF|HeIfCgCnAaBv@aBv@wB^eD@sDAeHC{CGgA]cBe@kAi@eAyAgCk@mAUcAU}AGkAIuASqB]_Bk@gBg@eAu@oAeAwA{BgByCwBQMgBgAuB}@gBoAq@o@o@y@i@}@k@iBYmASkAGeC?eDH{Bd@yBLi@JWL]d@y@jImJ~BgCZg@Tk@XoAFq@Bk@G{AOwAOu@Om@_@gAi@cA_BeC{@yAi@gAOy@EeA?}@@u@PeCVsAl@eCdAqEFqEBe@Ju@RaAd@kAx@eBnAqBp@qAZy@f@gBN}@b@oEFeCTiE@y@@y@CuAOy@]qA[y@sAiCgCuC_FkFsA_B}FkJyPcZu@kAS}@ScAG{@Bu@HwAPwAl@mBv@qBv@cB^_AFMDMtAwEb@{AR_B@i@Ai@IcAOyAS{AMo@Qq@c@gA]o@_@u@iBiD_BsDw@sBs@iBmAwC_AeDy@eC_@gBw@}C{AgZSyDK}C?sA@aAD{@Bq@RcBTiAViATw@V_AZs@Xk@bEaGxAoCp@{Af@aAp@iAl@aA|@gBf@oA\\qA^sA\\kBRwBFcAFqADiIYyCI[uCeJm@kBs@qCsAoEgC_JgAeEiA{DqDmNcCeJ}BmIwBiIg@uBo@gBaCiEy@_B_AiB_@sAU_AO{@I_AEs@@kABmAFy@PmAXoAZw@h@aAl@s@tAeAbA_Az@oA`@w@Vq@Vu@VoATeCFcBRqKf@aHpAsJN}Ab@yD^yCJs@h@cCdA_D~AuD^cANa@l@wBd@eCVkBRiBLkBDgABgAB}BBuLKsFW{Em@cFm@sCs@sBiCkG{EaJqMwPqF}GaJoKiB{As@c@gIiDgBgAkAcAaAyAsJoNkWge@k@iA]s@mAuDu@sCu@iBc@y@mBaCqAoA{AcB_AmAy@wBiBqEQe@e@gAqBgEwAuCe@w@eBgBqBoBgAyAwAuBu@{AaAoBa@w@oAuC_BgEiK_XKY]s@g@oBi@qB}@{Du@_Da@wBMm@w@}Dg@{Ck@_D]uBeDoReAyFg@kCu@qC{@sDqAwEuA{DwAiE}A_E}DmJiBkE}BwEyH{Oy@kBUk@oAuCmBmEoBaE}AkDcAyCuAsE{@mCqAqEqAyDaA}CiAyEgA_F{Ha[uDoPqDiPoAwGg@wBCSGSuA}EsKod@sA{Fu@sDu@qEo@wEe@wFSmEMsBAcAOkFwA_k@GgCAk@}@ub@IeDKoDMwDIuC]sEWiC[{C]qC[gCYmBo@oDu@iDk@_C]yA{@mDgWuaA_B{HeAcIi@cGkB{Ti@wGaAoGeB_GmBuFoAcD_@aAw@eBc@cA_@}@Wc@cAoBmAsBy@gBkA{BmA_CoAsC{@yBQc@w@aCi@eCi@iCc@wBy@oF{@eFc@}Bk@eDy@aFk@cDgAwG{@eFo@mD]iB{@cE_@eBCGYsAiAoE{@sCy@{BaBeEsA_Dg@iAg@eAkBoDoAqByB_D}A_C}AqBq@w@eCuC_BeB}A}A{AyAqD{DoBsBmBuBuCsC_BkBqAaB[e@[]y@u@CIEIGEICIQw@aAoAmAs@{@g@{@kAkBoAsD_AwCu@_Cw@kCmBoFgBqEqA}CmAqCo@{A_AuBuAaDo@iB_B_Ew@gBwAeDiAwCcAaDY_BaAmFu@sEe@uCm@gDo@aEOy@[mAq@yBOe@Sm@Wi@Ue@iAqByBkCiCeDmCgEkFwImc@gt@kAqBiCaFw@uAaAaBaAwAs@{@mAsAy@s@i@a@g@U}Ak@k@Qu@MaBIsCWiCSyAQ{AWaASw@c@{@q@aAgAi@eAg@qAUmA[uAQ}A]{CYmC_@qCg@{EY{CWoC]{CMs@Oi@qAmDqAkEWs@g@eBeGkRa@oAg@qAm@oAk@mAm@cAm@_Aq@cAo@{@u@}@s@_Au@_Au@}@w@y@y@{@y@w@{@u@{@s@}@s@}@o@}@o@_Am@iCiB}GuDg@[mGoEyAcAeAy@aDuDqAaBi@m@_IyIs@}@s@cA[m@Ys@Mm@UgAQgAKiAEkAAiFImEE}@Gy@YgB[mASm@Se@Wg@Yk@Ye@i@q@g@o@e@]k@a@yA{@c@QcDiAsBgAk@e@m@i@]c@[g@Wc@s@wAsAaDcAkCgAcCu@oASUCECCECACYWwBgB_DqB}BaBmAiAo@e@aDmBcC{@{E}AqBq@mAq@kA}@sAoAs@cAm@eAm@gAe@_AwCeFqAqBuAaBcA}@cA}@{BqA}BoA_E_BqAu@sAcA{AgBeBiCsAuCaIwRo@oBYeAq@qDQ_BcAkMs@}HCUOgC_AwNI}@CSGa@Mm@_@aA{@aB}A_CeHcLYa@iAiBoCiEcDgFeC}DqAqB}AaCuCsEmDqFoA{BcAgBWe@}GwKOSa@i@uCcDwJqMeAsAoDsEeCoDwB}DgBoEg@cBSu@_AaDuAqFY}ACIeDwN{Ha`@uB{JgBcFaFwNOa@iLc\\Qe@sKmZo@wAGIiAgBaBwB{JiJ_^o[}B}B}AcBkAyA{CqE_@i@CE{@wA_BiCiBuC{@sAyBqDW_@c@s@cEyGwCuEkJcOoRcZuEiHuB}CkByCw@{@_A]m@K}@BYDUHaAh@{EhD"
+    },
+    "details": {
+      "shortTitle": "Anamur to Silifke via Aydıncık",
+      "subtitle": "D400 — Anamur to Silifke",
+      "region": "Mersin, Türkiye",
+      "highway": "D400",
+      "state": "TR",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check for construction diversions and tunnel restrictions. The route does not follow every old cliff road. Check KGM road notices before riding.",
+      "waypoints": [
+        {
+          "lat": 36.082267,
+          "lng": 32.851558
+        },
+        {
+          "lat": 36.096004,
+          "lng": 33.055841
+        },
+        {
+          "lat": 36.132035,
+          "lng": 33.283967
+        },
+        {
+          "lat": 36.159175,
+          "lng": 33.402989
+        },
+        {
+          "lat": 36.201321,
+          "lng": 33.638538
+        },
+        {
+          "lat": 36.281863,
+          "lng": 33.828204
+        },
+        {
+          "lat": 36.368343,
+          "lng": 33.951271
+        }
+      ],
+      "sources": [
+        "https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride",
+        "https://yol.kgm.gov.tr/kapaliyollar/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Anamur",
+      "endName": "Silifke"
+    }
+  },
+  {
+    "state": "TR",
+    "title": "Cide to Sinop via İnebolu and Ayancık",
+    "highway": "D010",
+    "description": "Follow D010 east through the bends of the western Black Sea coast. Pass İnebolu, Abana and Ayancık before the approach to Sinop.",
+    "accessNote": "KGM reported controlled traffic between km 38 and 41 on the İnebolu–Abana–Çatalzeytin section from October 2026. Recheck works and landslide closures. Check KGM road notices before riding.",
+    "surface": "paved",
+    "difficulty": "Technical",
+    "start": {
+      "lat": 41.900593,
+      "lng": 32.997935
+    },
+    "via": [
+      {
+        "lat": 41.942839,
+        "lng": 33.135335
+      },
+      {
+        "lat": 42.011527,
+        "lng": 33.405231
+      },
+      {
+        "lat": 41.977347,
+        "lng": 33.738185
+      },
+      {
+        "lat": 41.963493,
+        "lng": 34.105677
+      },
+      {
+        "lat": 41.877375,
+        "lng": 34.543763
+      },
+      {
+        "lat": 41.94058,
+        "lng": 34.66287
+      }
+    ],
+    "end": {
+      "lat": 42.007572,
+      "lng": 35.097137
+    },
+    "sources": [
+      "https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/",
+      "https://yol.kgm.gov.tr/kapaliyollar/",
+      "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollarYeni.aspx?Bolge=15"
+    ],
+    "photos": [
+      {
+        "title": "Ayancık, Sinop Province, Turkey - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Ayanc%C4%B1k%2C_Sinop_Province%2C_Turkey_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Ayanc%C4%B1k%2C_Sinop_Province%2C_Turkey_-_panoramio.jpg",
+        "attribution": "deut316",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Black Sea shore near Ayancık, off the highway — deut316, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 243.03,
+    "durationMinutes": 215,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 243.03,
+      "durationMinutes": 215,
+      "polyline": "uuv~Fc|khEc@Qi@_@]e@[qBKa@q@qB{@{Dg@aAU}@UyAG_@AkAJu@FQr@kB^sAFURORAt@Gn@@^Xh@v@f@|ATt@`A`BVTR@LGF[Ie@mAkHC[@g@TgC?gACm@CSES[k@{BcDUGU?iB\\]AiACa@Rc@b@a@z@Y~@S\\QR[Jk@BWFQJUXe@fAW~@Eb@YpEK|@[hBCxAD`BWbDGx@Mv@CfA@nBK`Km@fFc@`Fc@~IUpAi@p@k@Fo@Mc@[e@cAk@uBQsAg@}IW}FM_Fi@gMU_Aw@oAm@eB_@yAM{ABcKMeB_A_CQ}ASiGcBq\\cAoXYcBkDeGgAyCGQqBcCyBqEo@oAQuAc@oAy@sAMk@?_@Ls@R}@Hk@?{@Uy@Uc@Co@@u@CgAK{@_@m@Wu@MsASu@yAwAYW}AP}Av@c@`@[@uCqAoDFkAKo@c@Oc@A]F_@Lo@d@_EbA{AHs@_@iBB{@Z{@d@g@bAKVSn@oAnCkDPc@Hc@@g@Ea@OS]Qg@Go@a@q@qAi@uBEuBJkAz@_DNeCUoBw@sASISKk@Ja@N_@Z[b@Ql@e@b@g@Ng@Jk@t@_DjGe@r@q@x@Y^]T_@L_@T_@XY\\Y^g@^iCnAi@PQBO?OEMKIQISGYGYIYOUQQSMSKU?KDWHSTSROVQLQLO@OAWCUCUGQKOQOSQQUKSEW?OIIMOSMMKUKQGUA[AW?Q?UBUBQFO@GJIHGRKXQTONYFUBW@]A[C_@E_@SoBuBcJiAaDgBaF_BwEKi@Ec@IkA?]FOJOLELKVIREVIVYVK`@W\\MTAdACd@QHW@YCSGWM[[cA_@qB?WBWHYLWPUPS^i@JWFWD[?[C_@Ic@K_@M_@Uo@K_@EY?YB[HYNYRWd@w@L_@H_@D_@B[DWFSJKNIREVEd@G\\@l@B\\E\\QNSNWLUBQ?MEMGGIESGUA[AW@WBWD]CQG_@Si@c@aBk@gB]mBo@YKWOUYU]Q]aAiAYMWOWKc@S[Ai@Ac@Io@Mw@K]USMMUO_@Ma@Oe@w@sAUSWQIGqA}@OYc@{@qAsBcCuDIa@GWC]B_@B]Fa@A[Gk@Ke@e@gC]}@sAqEGYDQJIPEVGRKTIVOTWPWR]L]L[H]JYNSj@c@VOLMLOHWHa@L]Z]XQf@WRMLUj@qAVa@RWTEZFz@r@v@t@p@x@XLVATCPEXERKNYHSFOBWEa@Ec@ScCA[Cc@Dc@NWVCPAVA\\@hA?ROHUE_@I]Og@k@qAM_@G]Ec@Ce@AgBMg@M]w@mBWYa@E[E]Ke@So@Yo@_@g@_@aCuBw@YSMQOQYEWE[Ga@E]_@s@W[]Q[E]@]EWSUSOSE]HURMVQt@w@tAwAJYJ[H[F_@B_@Ba@@e@?yBMuGC[IYI]G_@Cc@a@sFBYFSJg@?UCWg@uCM_@eA{BK_@Ic@c@cCMYQWy@cAQYGMCOG_@Ee@@e@Be@Bg@f@}HNe@p@sGJo@N_@Pc@n@iA\\]TU\\c@NMPa@vBsENYPYRUVSVQp@]\\QZIfDw@b@AZ?ZDVHVVTTTTfBpARDPDR?TAVCVGjCu@LIHMFOBQ?WCWE[I[K[K[MWIUIUEUk@}DQmAy@yDEg@KeAs@yAeAiB[}@Cg@Sa@YYWQWMSIMIMOMSG]Ag@Ga@IYI]WUMWI_@@a@Da@Ba@L{@AK?]Me@QWY[U_@Yu@OQKCOAMHE^Yz@e@dBo@fAOFA|@SFUBY?W?YBUHWNUTWTaAbAQ^o@zAQT[b@GPAVBZD`@TlDA`@G^K\\ITKLKFK?KCMMKMOKOCQDQJQPSRqAdAQFOAQEOKKOIUEYC_@Aa@u@gH[eDIe@Mc@Kc@Ie@Gg@Ge@Kc@a@uAAY?YBUBQAQEMKKMOOOQQQW}BwEQWQUSUQ[OYM[I[G]QeASmAAW?eACUEUGSKSMUi@sAOWUS{A_BISESASBSFQHQHSHYDYV}AHYLUNQJQFUD[B]Dc@RkC?a@Aa@E_@G[GWCS?SDQHQJSHWFYD]B]B_@?_AC_@I]IYKUIUEU?UDWHWHWJ[F[@]?[CYEWMQOOMOKSGUGWEWIUIQ_@SY?QJULWNWN[J[FY@YBWDWLWRURWNWJWFu@VKLEPCT?X@\\D^Bz@AVEVGRMRQNUNYNqDvB[HiEXOEOGKMIMCQ?S@UDW@WAYEYI[GYc@gBEWEWISKQOQSOmDqC}@aAOYM]qBoGEa@E_@I]K]K]kAiCK_@{@wCMSOOaBaBIOEMAO?OBMDKHIJGhCuA~@[LCp@CNELGJMFODSAUEYIWOYSSWSUWS[M[I[?W@WDYJWJYLYH[B[BYBSFSHQLQLMR[BMAKGMMIOIQIgC{AYIWCuAIO?m@Wc@]OSe@{@KUQe@GYCYAY?YBYD]F]H[TmA@[A]KcBI_@M[[u@K[G]C]?[?[@YAWGUISOQQQQQOQOUKUIWEYE_@Cc@Gg@Ik@c@iCA_@?a@?c@Aa@Cc@Ge@UmC?OBMFGNEP@TBVDjAFVCh@IT?RFPJPNNLRHTDjBJfA\\TNn@`@XNvFzARFRHNJNNNPj@h@LFNBNCNINMPOPORKPIPGLCLCJ?JDHHFJFLJHJDLANCPIPIPOLQLSHUVg@JMNMPKTKzAi@TAX@dA?PENILKLONMd@[DK@O?UCWCYOeBAa@^{@Fi@AQEKGKIEaAKwCLi@Uo@mBeAaB_Bk@eA[i@?_Dh@c@SsAqAWUe@C}@Zg@SkCgAqB{@iF}EmDqGm@kDAiC\\eHFgDYwCa@uDiC{GyBiFm@oAWoALaEA{CSs@a@}AmAqAuFcDuBwC[gBScHB_G`@eF@sE@e@EaECkAs@{JBcC`@aHZmF?}Am@}BaBeD}H}K]wAFuAT{@Zo@j@e@j@MtALdDv@l@BT@lAw@t@aAx@_BbDgCHKBSRcBFUJOh@UzAe@r@y@^u@VqALmANqAR_@`Aw@Po@j@oF@y@Ae@K[MU_@OwAIi@[aAgAUGWDMVGnAI`@S^q@d@sA^oBK_@R}@t@y@`@e@N[DOAk@So@[[WO]o@}COgACw@K]Yg@k@m@Oc@Ca@FyB?m@Gi@GQMASJi@z@m@tBiBnHc@dDQNO?KAs@i@oB}Ck@[w@Bc@Zw@jC]Rm@Cq@e@wBqDkEsDg@Aa@Rm@rBg@n@c@\\_BXIBGFELALGfEW~CCJGFIBOEKIOQMUoCuD{A{FEk@YsEKc@QaAC_@Gy@G[MWOWQYmA}BCSAW@W@Y@kGLaD?a@C]E{@@[B{@A]AoDD]F_@F[F[D[@_@C_@Ea@E_@WqA[eAEYAYGi@EQIMKIKGM?OAQ?QAQCOKKOGSCYC[OcBISOMa@D}@H[CUY}@}D}@mGa@e@_Bu@o@w@c@yAc@yEs@eDSUeBEm@S[o@gBiGEs@H_@p@k@Da@KsDIk@BkCOiD_@gCHo@Ve@b@QZ@h@p@pBHv@TZDb@BtBQPANFV`@\\x@LJPCFIDO?wBHc@r@u@dAUx@@rAt@fBJj@PzAhA\\C^UjAGJGDQFkDP_A~@mBd@KpFn@VGPg@Eu@gBgGGcA~B}Ft@iE@y@PiG?aBQqAy@kA{@aAcAq@WGq@OkBEcE|Ds@@o@i@g@yBOYa@YUA]Hk@nByCpDw@N}@KoAm@aCiDu@s@yEe@wAy@q@q@{@eCk@}@_@Ee@b@WfAF|@l@~ArA`FGj@_@\\gCNkASqAk@q@?wBr@q@Q}@ByArAkB\\a@QiAqAmCy@iA}@kCyB]kAJ{CDq@Og@UYYCUnAm@MkAw@cAiCEkAPgB}@oHN}AZ}BC_AQg@mAeB]eAEk@Bo@Ro@Pw@Y}CaAqE[mAu@eAsCqBi@eAWqA]kHLaAdAyB`@kBZ[rD@VOHK@SAUsAyGJ{@`@s@~A_AlFDt@Ij@]n@uAt@_AVc@Ji@Ay@E{AEi@OmACQWOa@Uu@[{@Aq@Cg@CQGIEKMASE[Ca@KSQEYL_@P_@^UNg@PYDO@OAGIIMMk@Ig@A_@G_@MUOEWBc@`@m@r@a@r@]\\_@V_@JY@[IQIOWMa@Q_@Se@Um@Ie@Cc@Ee@O{@s@{Bk@gAi@iBu@wCW_Do@sE?a@Bi@C_@?_@@y@CWIUSs@G]E_@A_@@_@@_@DsBASGQKMOO[c@KWGWC[?[?Y?WEWKWMUQSOSMWK[m@gEAi@[uH_AkJUy@KWUi@GSEU?U?WB[LiDAWESIc@?QBOFQJOJOLOLOZ_@JSHWFYFYLeAAOAOEMAIGLM@KFINIRIVITMPOLSHSDSBS@QAQEUIYMw@QYEsAGMGMKIQIY}AwFeAgFG]WaC?WBSHQLQPOPOpAaAHIDM@MCIGIICMCQCmCo@OIOOOQMQMUKYI]I]Gc@Ea@[_CA]@[DWDY@Y?YEYIYKYa@mAE_@S}AMs@CYB[D[DY?YEYIYK[M[m@{AS]wBeFIg@Gk@a@qDMk@Oi@wCsIQUQQKMIOCQ?OBMHOLOPSrB}DLSLORM`@ULKHMBM@OAOGMKKQIWMw@[}E{B]Ks@QYO{BuAOQKWkB_EQ[KYI[E]C_@Ca@K_AK]O[SWUSUSg@e@QWO]}AuDm@iBQYUUUQUOe@c@OWM]Ma@Ka@k@yAKGMCOAQ@SDSDg@LS@QCSIQMQMOMQGSCUBQDQDOBM?KGKKWeAKUIWI[I_@wB}FuAyEQ[SWa@k@IUGYM}@M]Q]QYSU_@k@IYI]oA}Go@wCEi@[wDOm@Um@{BmJmBoJs@wBU{@q@wAmBaFUmAMqAQe@]y@[aA{AcC}@eAu@k@k@o@{@]i@Oi@mAsAoBaA}AQ_@Kc@Ke@Gi@Io@aAcHEm@Ck@G{@Ke@Wg@So@Sq@OyBi@eAAgB?i@P{KCa@Ga@Gc@Ee@Cg@Eg@Ie@Me@Oe@Se@U_@Ua@Qc@Mc@Kc@G_@C]AYDSHOLONKLM^_@LWJ]b@oAJSFUDYAYGYKYK]_C{E{@s@qAy@S[wCuE}BaDM_@K_@Ia@C_@A_@?_@C[I[OWUYWYUYS]O]Ka@Ia@Cc@Cc@Ie@Me@Qe@cAsCW[YYYSWQSSOUIWCYB]F_@J_@RaAF_@?_@A]G_@M_@O_@Q]O]I]E]?c@@e@Ag@Ci@s@_I}@oEWoBM]O_@aByDE_@C_@MuCBUDQJQNSb@q@N_@Jc@He@Fe@Be@?g@Cg@Eg@SoAMg@Uc@u@eBKe@Ei@Em@Ck@EwB?c@@iACi@cAiIYsAg@gBE_@Aa@Bc@Fc@Ja@Nc@P_@Z_AHc@Ba@F_ADYJSNQTIVITGh@YRSPYdCcFBY?YE]IYKWOSAAQQWMYI[GsA_@WQUUSYQ]Oc@Oe@o@mCEc@Ca@?a@@M?QB]DYFWJSNQPQRSPURWfAcBJ]Ha@N}@HYPq@DY?]E]Ka@Oe@Se@}BgJSwA?]Ba@Da@Da@B_@DcACc@E_@I]MYOUOOWa@GQASBSFSJQJQLUFY@YA[G[IYGWEYAW@WD[H[Xy@N]nA_CNe@Li@`@uCJ_C?q@Am@KwB?a@B_@F_@H]H]d@mALUPQPMTEVCVCXIVOTOv@e@NMHOFS@UAUEYKuA@YBYFUHSLQLMNKPEPARBTDRHh@LT?VAVEXEf@UlB}@PSRWP[P]N_@J_@Ja@Ha@VcBDSFWZy@l@eAHQNe@B_@?w@A]CYGWMUOSSQUSqD{DSOSGQCSDWHWJ_AZU@QKMOKYM]M]eA_DOSQKUEUBWFWHUDU@WIUOWMYM_@G_@C_@A]?SCKEGKAMBQFMLMPKRKROPUP[P]Na@b@{AB]?a@Ec@Kg@Kg@q@sCCa@Aa@@yG?i@UuJIm@Mk@]iBA_@@a@Da@Fa@HgA?i@Ai@w@uHCq@BUDSJQLOPQjDeCJMLOHUFWD[D]A_@G_@Ca@AcA?a@Da@Fg@Hg@hAiEJSJMJKLKZWFQBS?SGSMUMWIWEWCWAY@]D]Fa@Ha@Ja@L]Xs@LULOPMRITETE~@QVOBGJMNOrCwBXYHOBQ@SESGSKUe@oAI_@C_@A_@?_@C_@E]IYOUSOWGYKo@]WWU[mAkBKYI[C]@_@B_@Fa@H]LYNWPUTSTSfAi@XGdBMXIVMTSTWNYJ]B_@Ac@I_@M_@M]K_@G_@A_@Ba@F]J_@L]nC_GPUPSb@[PGRC`AETEVETAT?T@P?NCNIJKLOLONMPKRITETEVCrCWPKNMNSLSLULSLKLKHMFM@O?QGOIKKISAQ?S?mCGYKWKuEqAe@QMMKOIQGMIKIEKAM@MBQBSASEUISMSQOSQWOWkBwDOQSMUIUIWMUOSSSSQWOWI[G[E]A_@@_@B_@D_@F]HYLSPQRKRIVGhB[XMVOrCaBbF[jFl@t@HJCHIFO@Q?WEWG[I_@eBcHG_@C_@?[B[FWHUJUt@yAHUDU@UAWGWGYC]A]?a@@aADc@bAoIDc@Bc@?c@B}ABWFQJMLIPCRCTCdCONGNKb@YRKbD{@L?NDXFHAHEFIDMBOAOEQGOIQKQ{@kAQOSKSKWKo@a@YWkAeA[OWOQMOQKSEUAWBWHYH[Py@B_@A_@E]I]MYQWUUSWs@cAKWGWU{A?Q@OFQHSLUJ[H]f@aCFYRu@@UAUGOKOMMOMY[GOGQAUAY@[A[C[I[a@_BA[EyDB]F_@H]J_@l@wBLYLSPQPOb@_@JSHUFYBY?YAWCWGSKQOKOCQ?OAQCQKMOMSIQISCUAY?]Ba@Ba@FmBAaABa@D_A?]A_@E]I[KYMYMUQSSOaBuAMUI[I]I]S{A?c@@e@@yBCe@IcB@[@WDWHUJQPQPMNMNMLKHMFQDS?UCWGUQOSIWAUA}DsA_@KUEGA_@CoAKQIOQIWE[G_@]qC_@_CAY?U@QFOFKLGNARATEVGTQTSRURWnB_CJSFW^oALWNUr@mAJ[FYBY@WN{CJiBFWJQNOPMLOJOHUD[Fa@|A}HXkC@_@?]CYIUKQQMSIUKUMUMOOKMGQCU@YF[J]La@dBaI@g@Ak@Ck@Gk@a@aEI]OYQWUSWU_DwDISES?UDWFWHYt@kBJKLGNCP?NBPHNJNLNPLRLVNXd@nAHZD\\B\\B\\DZFVLTNTPTTTdAdBJZH^FZLXNVRTXTZTzCrBJBJAHGDM@OAQEQKQOOQOUM{AsAS[O]Kc@Ie@Ke@Kc@Mc@i@{AUsAW_DK}DEyAA{@Ge@I_@wBwASi@Cc@Du@j@eAdBs@`Bm@hBq@pAm@R_@DIBM@WEUKSQ[[k@Os@m@sDaAeCW{@Bo@^eAZcBFoC_@mCHuBDwADyAJyBR}BGyA@kBTgAXq@l@WbAMXEPGLMBM?OCOIQKOg@eAI{@FyBl@qAj@_@Vs@ZkAHq@Aa@m@y@C{@@wCD{ApAmCZkABy@RgBnAmGGeHB_BRiAH}@GoBIeAGcAO{@O}@I_@E]A]@UFMPId@AzA?|ATl@Jd@HJBJ@H@FADCVe@DUAYAUE[Mo@wGmNYqA]sA?}@l@wAJk@@k@Ga@EUGOOSQCc@MKKGOGSAU?WBWJYNMpAq@fCgBb@MVEXOJKJQBWG[_BwCKcAHeAvAaK`@qFw@sEOc@c@a@{@i@[]IOCKCKCU@WBYTw@`@oADSNoAq@sMYaB?u@Xs@jEkF`Am@j@M`EVfK~BbGRj@Nl@`@d@DX[N{@IcAsA}Dw@_@g@Co@Ls@EoCm@_Au@{C{EyAwAeEiByJgBS[A{CQ}FPaAn@{@tFq@tA}B\\yBD}CKiBWy@g@YgCc@i@c@eBkCC_AFa@`@]lB}@Vo@t@sHb@wBxBmGf@yEXeAr@_Hv@iFNs@DcAEqACyE?i@Pu@^cArCuCvAOd@QdA{@`@El@DbAPnAn@zBfAnAV^h@r@bBVVPBREf@m@r@wAdAq@x@eAzAwFb@m@l@Ur@YpCcAz@{AlAaEHm@@]CUIOKKOEQAODQJmAdAYAYWMu@Be@Z}EMa@g@U{@?[OkB}BQOW?QPGXSjB[b@{BvAa@Be@QeA{@}AgBgGiBsCScDZc@M_@_@I}@Ro@|@mAtAsA`AeCh@sCt@aG^gAt@o@~@}@n@m@RSD[]}BAi@Lc@x@k@LYFg@Gy@By@Uw@EeALmD?iAKaASm@Kw@@q@Ti@l@iAbAs@p@y@Ho@@aANkBE_CCq@Hq@d@mAHm@DeAAu@UkA[wAo@mAQ}@CoARe@RWx@UjCu@t@Gj@Bd@J`@Lb@^h@r@j@j@j@^ZHb@RRVh@h@nA~AXl@T|@Pd@HHTBTG|AsC`@c@ZQZAxD`Ar@\\j@j@XDt@A^Ad@^tAdAP?LKXsATc@^a@z@a@HGHO?WAYISs@_A_@YuAS[UQ]@c@|ByEHq@EYQUw@KuCD]MaE}CQ]?a@hAeFB_@E_@QS[EoAFgDiAaBU_BoDwAqFD_CTyCAiAc@sBE{AXqBh@wAt@gAlAmHBsCTkAR[L]DYAa@Ga@_@qBFiAR{@b@e@nCUVEJKFQF]?m@Co@Iq@c@}A_@cCCaAJs@pCmEPo@AkPrCcUd@sH?cBKg@_@k@aA{@OWOWGc@CsAHcANm@lBeEdBsJz@iHDUFMHGNANFNJRR~A`ClAx@d@l@~@fCJLHBF@HA^c@Bk@YkEs@sCmBaEgCsJaAeBiFwEs@yAGUG[C_@?[Dc@JeANkANwBBoAB{@Dg@Jo@L_ANiBL}BV{CNeABMLg@Rg@Vm@Ru@Nw@Dq@FwA@[D_A@UDwAAmDCsFAmDEiMGiF?eE?wAh@uFj@sHp@kKRuDJsCNyBXcCj@}CX{AJgAAW?c@A_@Bi@DeAFaBAsAA{@Bg@Ps@ZoAR_BX_BFw@Bw@?mADcBN_BP}ADiBBeBs@_EC}@HcA`@}@dCwA\\s@HaAKiA[m@iAq@iA]OEa@g@kA_DE}ALaBnC{O|@sMHoDOaC@wAh@iNBoLHqAViAtA}CD{@UgDNsHAgB]}DoB{Hc@cPMuQ_@qQVkKb@}Jt@mE~B_JpCcI`BuGn@oAxBaBb@o@|D{IVyAEoAYwBAm@Hc@Tm@bByCZ}DBu@LmFJ}AZcCD_FBYKwAa@uBIgAl@{E~BcHRy@@a@CSMy@Cc@@g@R}@Bg@Mi@Sy@mAqBMu@@kAVcAf@e@tBc@LQD[Ca@iBaHKmAFoAb@eGdE_L\\_ADi@k@sCI]eAmI_AuEI}@j@qFjAgGBuA{BuHc@gCCOS_HD}BT{At@{AjAmFHqAUw@kAqBOmA@oBYgDe@gBgAoBoAyAmCqBQ_@KoAO{BQeDB}CVoF`BgRf@yFp@uFNgCz@{MBmHFq@Z_DR}BHi@VeBDOXiATiCDe@LaB`@oKLkJCgIA{CBgDTyG`@sJP_MLsHDaBBaFHuGCwHMgGA{@S{COgCYiCe@kDe@kCs@yCWy@{B{EO_@GQGSGc@Iq@?CCWCSC_@YkCCYSiBIu@EYCYKiAGg@Gq@_@gDaAmHUcB?Q?G@G@MBUZ_@X[f@]p@a@b@Wj@_@r@e@rAcAxAoApAkAXWLMHQJWHYHYz@}CRq@pA{DLYvAgDL}@JkFXyBRgB\\eBNiA~AeOFqB?g@CkDNcBLe@VaA`CyDfBqD`@wAJcBHkIYcKRmQf@{Gz@qFCeBYmBo@oAg@aBi@gBg@iAa@kAgA}@cAo@g@]_@y@Mq@SgBBaC?gA@c@IyBsAuJJkCj@aCn@mCHiBB[ImCUmCH_Ct@oBjCcE`@aBJsBAeBc@}A_AeAuDuAeA{@Q{ANiBBuBGyBq@{C@aA\\kAfBgCj@yAt@aGdAkLJcC^kONmB@sBKsBXsJf@eEnAmEh@cFxAkEZcBX_Bb@_DJqCX{AL{AG_Bk@qDm@mEo@aCUcBS}@_@{@Ye@Qs@EgADqDQmE?KB_CDyC?_ABkB?[GgH@oARkICaAOaAi@wB[iBm@cGeAkFEiHAiBAg@?o@T}IBwAIgAg@sAe@{@I}@?u@`@sAdCcHPeAFu@NcBPcB`A}DN_B?mB[yAc@w@kBcBk@mC]{C@uATsBb@uAl@m@Pw@Bg@@sAJ{@T}AFw@?cBQwBAaAf@uF\\cCGyCDwBx@eGDuBUiBE{Bf@_HFeCs@oGCcE_@gBQcADcA?sDUsBG_@kBuGMk@Qu@WkDCYG}@GsCP}@~@gCRe@LYj@uA|AwDlCeEj@yAb@mBfB_ORuFBgKQcCk@aV{Ck^a@aCyAqGIm@Cs@Aq@?q@@q@Lo@Fy@@eAOi@Qo@Uw@Ey@NsAVaABmBL_CrAaGh@eY@g@TsBX}Fj@uBx@qAX_BOoBM_Ge@aB}@sAaAaAsAMGAcAi@{@qAe@kBM{BHgBuBoLUsCJqAjAkDV_FNyJ^iBNoB@}@@u@Z_GCeCWyFRwAv@_A~Aw@\\g@Da@Ag@Qi@U]_C_Bc@sA@aB`@aBRkB?wBQsBgAoFq@}G[eHa@kCs@oCg@qCOaCd@uIZeDVyAEa@U_@e@SOWQwAUcBYuAq@kC]mAc@s@k@aBs@wEs@}IEmFg@oEc@eC{@cEc@aBe@{Ag@wAi@oA]q@_@k@]e@a@a@e@]i@Wi@Qk@McAKYIWOUUCGKOO[K]I]G]Ea@A_@CaA?cA@cAFkALwBPcDNuBVmC~A{KhA{Sb@wFz@gS?mD?cBTkGRoQJeKBsBDoBDqARuBTuAVsAXaA`@kBV}AReBLcBHcBFcBBcB?eBEgH?e@?KBsBMkDCu@MiDCw@KqBMoBGeAEk@CYEy@Cc@AEAKUm@Is@WsDOy@i@e@eAm@CY?e@CyA?eA?wAAgAAiFGsCQaGEoAGgD?gDJcD@kDAqB?mB?oB@qB?oBIcMMiIKuBG{BI{BWyFUwFE}B?qA@g@DiA?q@F{BF}B@{B?{B?{B?GCsBCy@AaAMwFC{BA{BC{BE{BOuFKyFG}BKyBMwBS{BSyBQ{BIaBKcBQ_BW_BGo@As@FqAHq@Pm@fBqDVs@Lu@Dw@@y@O{CSgFi@cKc@wSDsEt@}I\\}I?eBR_B~@cEhBmPLiBEoAUiCCcDJmBh@cDzAmJXmHXiEPcC~Ei_@UwDZw@^a@fAq@p@u@lA}At@w@XOTDLDLNPvA\\bAX^b@Xz@\\vA^^TT`@h@bARPPAJGBMAYKW}@kCc@cBMgAAa@D_@N{@LYPQd@SP?TEVOLOHOBUBa@Go@Aq@?[DWFYJUTWb@a@\\e@b@qAdAiCdBiGhBqE`@}@`@mBDa@?c@?a@Ec@Q}@s@yBGc@Ca@?_A?cCLsAFg@NsApBkLX{BT}Bp@wOPqBJoAHw@VkBz@iEx@oDD[Ck@Eg@[{AWwB?_B@a@D]D]JSTKRCN@LFVNz@h@ZPfBb@v@f@tA~@VCZUd@Kd@F\\R|BpAXFP?LGXSd@g@\\a@JYPyBBMJMRKv@FZ?JEHIBM@OAMCMQMUG}@Q_By@S@SHSLORYnAOTSL[B[CQMMQMYE_@?q@Dq@f@wCL]RWLMREj@Ep@HxDvA\\KTWLe@Je@Di@Su@kByBeAgB_@gAOcAC_AAq@Hw@dBkILqAB_@Ce@c@_B[kAa@mAQcB@cALeB?{AGc@GSMOsDmB}HgD}E}@mE}BmEaBoAqAaCmEg@cCSkCAgABcAXgB|EiZj@qEZiCb@eAr@y@t@g@pHgC`EK^AZKTa@Lg@?s@Gu@ASBWBYJWpAwAzCwBzAa@lDy@pKyCt@q@P]Po@Jq@B[Hq@JyABy@Dy@Cu@Es@OkAUs@Uu@qAqDoAoFSk@Ya@aBuA_@u@i@_B_AcJMgAGiCDsB@o@Io@m@eAa@k@k@e@i@m@q@g@wAc@_@[_@e@[cASkAUoEg@{CAS@UFOHKPGV?LDJJLh@|AjFX^`@RZATKbA}@z@_Bp@cC\\yABm@C[GWk@}@MYGYIgAI_BEy@K]MW[c@u@_@UGUEq@?qAEq@Ig@Ok@_@a@s@Um@Cu@HcADoACyAM{@QcAEsAHm@Vu@^i@hAm@nAk@x@Un@Cl@Oh@_@Rq@Lu@AaAAiB?qCF_ALaAt@s@dAw@p@u@Ra@H_A@m@BgC@}CIcBDe@Ps@f@c@`ByB|BeD|@qBr@_CbCeLxBsMz@kHPoEd@}E|@}Fb@kDT_CXwGJuAd@aGd@yB`@sC`@yH~@_VXeGDcCDyAHqDTwFLoBb@qBjAiHVgIxBid@dA_Yn@oKn@aMFsADw@JkBLiD\\uI@_@ZqJTgLDsBPiJJcBZeCxAiJHaAD]^eC@g@X_CNy@BOh@sCRiAlAsID[f@iDFc@RsAl@cErFy_@F]dByOvAcQdBcY~@_Sj@cSTwIh@eRl@aTV}J~@q[P_FF}Bz@m]F}@Lu@Rg@`@o@j@i@bD{BlAiAx@iArBmCn@sBf@gEn@wHF}D@aETsBTgAh@iAb@u@pB_ERqALuARgQNgIH}BTqB|AyHf@uFb@oFXaFNaDNyF?qGYePKwEo@_TUeKk@kQUmH]iHwAmUgBoUe@{GYgCe@_CoCsHuAgDyA}BOQOOYQ_@]sDsCgEuBiEcByDwB}BoBaBcCgD}Ju@uGCyD?_A?_Al@{GFm@Dq@V_A^aA^y@j@w@zAcBFIbBqA|Ao@pAc@j@StA]jAy@dAeAZe@`@gAFOh@yDb@iJfAkLr@yJVmF?cFOgHc@gHiAyOcDc\\aG{[{BqHoBiE}@{BoCgHuBuEmAuCo@kAaAmAYaCNq@`@o@nFcJd@qARqAmAqNeAoAcAy@WeCU}DHaCTeB`@gBl@aB|@wArCyCvAoANYFMJq@@oBJgAZs@`GkGtD_E\\g@d@wA@gA?}A@MIqACUIoB?aAT}ABS`@}@vEkDxAgApKoIrA{Ax@gAz@yAt@y@tCcCrBeBpLwKfDwC~@eA`@y@Hu@Dc@hAwMFo@j@c@f@WtFeCrAs@v@mAzAkEb@uAtDmRv@{Aj@c@nBA|Fi@fBi@pE_DtGvAxDrApGzBvAf@f@^jDtAdKjC~@Tt@QlAu@nFiBlB[ZKr@]p@[TSPWL]J_@He@Fg@bBaHHi@t@eEL]T]XYXWXSXQ`Am@PSLSHWDW?[A[C]Cw@DYFWNUPUVSZS\\Q^OfG}BrAy@tB}@VSTWhBoD\\q@n@oCj@sDXgBRmALg@hAqCTYv@_AN[L_@Hc@Fe@Dg@Bk@n@eLFiAb@mIPwCBi@J}Af@}HHeAz@oIh@cF`@gGHgCJeDrBeFz@u@bCsBvF_BVGTMPOHKT]pBwDhAmDFg@\\qIl@gJLi@Ni@Tg@Tg@fE_JhBoI|@cNr@}JxA}FZ}@NiAB_A?k@Am@Ak@?g@Gs@MaCCiBLmAD[D[HYXo@^a@RYRW`A{@TIjBs@^Uz@q@rDaGpEiHLa@Hg@Fk@Do@RgEVuFh@cH~BaGFQzCwFzEkF~DsEd@g@d@k@p@aAPe@Ng@Li@Jk@pBsLhAeHBeB?K@cA@{@@e@M_AEW}@{GW_BUoCA_@B]F[JYLYNYRY~EaH|B{Ft@mG?_@C_@G]K[IYKWkB}DEWAYBWFULSPMRIVGXEhD_@`AWVQVSzEmDbEiFbB_FdA}Cv@oBPWRKTETAX?X?nAATGTMRUNYN_@Na@~CkIx@wBl@}AlD_GbEyGnDwI^_CD[?I@]Ae@Eg@Ig@Mg@Qk@s@}A_BoDgFaGWU]G_@I]Ec@A_@Cc@E_@M[OmDaCQMMOIQGUCYC[A[@[@[F]H]H]JYRi@JMNKPEREPILOJSDYD]B]FYFYJSLORKTGRIPIPMLSJWF]B]B_@Fw@FUJOJINCN@RBRBd@HPANENKLOLOLGNET?RDTFTFRBR@RCNILQHSFY?_@A]C[GWIUMQOMQIUEWAUBWDYHcB^Y?[AYEWGm@KW?YDYFa@PaGxCsAx@WXaBjBODKAMEIKEOAU@WHWNWNYN]La@Je@hAiDp@sBzE_K`FeKnEqJ|D_JVgARy@Fk@@k@?m@Ck@Ei@Ge@Gc@Ma@Oa@Ue@Wc@Wc@wAaCUYYUYQ]M[KcA[MMKOEU@o@F[L[NYR[`DgGdF{MjIwR|BuFDY@YCYEWIUOUSOUMWKyAq@QOKQGUCU?SFSJQNKRIVCX?Z@dDCLIJMBQ?SCSGSIQOQSOWMYKsAq@MMGOEQ?QBSFQJKN?PFTLVNZ`@~D~CRFTBRARCRGNKHIFELSLUHYF[D[?[A[CYGWMWMYQYmAaBUUYQu@e@WYY]eFaEg@_@e@]a@s@WaAMmAEs@GsAW}Hc@sKGk@Ik@Og@Se@Ya@[_@]_@mDcGwE_IuE_I}@{BMe@Ig@}@kGM]Q]U_@W]uFaIeHeIaC{FaAkAyBoBWUqGyFq@m@U[}F}E_Ag@m@e@m@k@cCuB{@c@SGUCSAWBYDYFoCp@W?WEYK[O]ScEkD}FmDuAG]D[LcBXWCWIWUSWS_@Oa@Oc@We@[y@Wg@IWISaDmIGMc@kA_CzDINcDtFyCzCULYD[@]C_@I_@Ma@Qa@Wa@]iAaAaAiA_GaHmEqF}AyBkBqAwBs@yCmA_Cw@}EaAgCs@kD[cRoD{A[sBeAo@Gq@KSC{CMoAOsJuBaE_A_BOuBO_BBmA@sJrAqBTiBDgABc@Cg@I[I[I}GeBiDaA}EuAgFyAg@M{DmAQGGCoHuB[K}FmBu@i@a@[wDsEQSeCiDo@qAo@oAgBiBaKaJiBaAuBk@wBAiFz@_DA{AMm@a@{@q@iBgCo@gBWcC?qC|@uHzB_K`ByJx@gDfAgED_A@{BR}BZqCr@qGhBuLl@gC^iCAgEJ{Ar@}ARw@FuAOeCDiC^mNbAyRVmSMuPDw[GcUDoE@Q`@iIJ{BEeCw@iLKuHRqCdEoVNwCOiNWyCkDcPDgBdBwSvAqLp@iFXkDDsCa@kBk@aBWgBHmBp@mCFcAG}Aw@yFi@aFAkAReAj@s@`Aa@tEWv@Sd@o@HaAMiA{@mB{BeFO[kDwAi@m@{@gCOuAF_EGgB]kA{AaCYeAJeAbByAN[?]G[SYgBaBgAqAk@yBYiBs@sHy@iOc@eCy@wCq@uD_CqQeBuJOaCCuBFmCP}BXeCj@cCjBkFzDsFPe@Vq@d@oHPsC@oD[gNx@sBlHmItCoCL_@DWC_@KWOQ_@Qk@EcB@sBRaAFWCQGQQISEYAi@Lw@RYbIgIPgAMyAuEoJWm@MaAFo@Xo@l@[r@M~ASh@Sb@c@Te@Bs@Qi@a@g@oAqAkAeBY{CPaDz@aDxHcOXk@Xi@~@eCZ{BGu@[k@_@Mg@FeDrBcAVqAIgA_@m@c@_@q@q@_CuA{JqAaJ_BeLO}CVqHV}GC{Cm@{AkAgAcAkBu@oCe@cDCoDZgDv@yCTeC@Ma@kC{@kCcB}AsBoAgB{AoAgB]}BLaDTkD^kEtBeJn@mDNyCc@yHcDgSYoC?eCb@yArAq@jBc@xAq@ZkA?kCg@gCoA}AyDQwA{@aB}BkDaF_BwCuBcEy@uBc@qBaAmHMmDJwDx@kKZiCL{@p@mD`AkClE_HFKn@{@jGeJpA}BTyAQwA_@w@m@c@iAImCLyHIqAOe@s@MQIaBXaB~@eApAc@hGkAnAg@`AkAnAmF^cCPkCKsCc@kDOqCImDA{CA_EDgEFqHWwSKeJWuBq@kAc@Wy@H]b@Q`A[jGg@nAiArAsAb@iA_@g@eBw@uF_@_Bc@c@a@Ec@HcCxCe@Tc@BUCSU]_AYgA{@_Fo@oBuBwEaAoCy@s@gAa@i@_@Yq@CiAF{@Tw@t@kAdA}@tDcEzAaB`AcC\\oCMoCw@iCwAkBiB{@mBZsBn@wBTcAEq@YSa@UoAOsAJgA^wAl@aChByFRs@p@qChCwMd@wCEkBO}@{BoGcDaJgBwC}@u@w@g@_B?{An@{CjEoA~@sADyAWyAw@uAiBcDaFe@iBVaBzAeAdBi@bCw@jA}An@oCZ{CGaDo@sCsCoFi@yCU}CC{DJiZ_@cDaAkCwA{AoBg@yBBuB`@wMdFmBJiBYaBy@iEyCeDeEsDeAiAeAm@eBLsB~@oBbDiFbBqB|AaCtHsOr@{DBKl@cGTeJEuDK{HQkCo@iEo@qCmBgIm@kCI]gFgVGY{@{CkAiCgB{BqBiA}@i@gGiBcAYkEuBqB}AeBgB{AwBqAyCkAiDwA_F{B_IaDuJwAcD{BwDm@gA_BiAwJyAsA_@WIw@i@s@u@}BiFQ_@kAyBkCkDw@cAcDeG_AkA[a@kCyAaFqCcBaBuAaCeGmIoBoAwUoO]W}AmA_ByBiA{Ca@qCAq@CyBOiPFkTAyAOwKEuDGkESiEc@cEWsA]eBaAoDoAgD{A{C_Ra\\}AeDqAiDgAiD_AuDk@_EaAcKKiE@mEj@eZKsEYyEi@yEmBaJEMOe@eFaPyAsEcBkF}AaFm@kBm@kBIYuCkKWaAUoAKoBGuB?gAD{AHyAr@qD\\kBXwC@qBC{AO_Aa@cB]}@c@{@}@sAy@aAsBgCmAuBu@cCOaAi@kC]eCMuB@}BH_CL}BNqBd@gCn@yBd@qB^}BNoAH}@F_B@}@?_AEaAIaA]{C_@wBoAmD}BkDaBeB{CmBmBgAoBiBeBsCqAqCy@cD{Euh@_@{A]cA{ByGcAuBmDsHO[{CsG_AqBeAcCcCyFOW_AkBS_@_@q@_@o@kAiBeAiA]_@UUkKkK}J}JaCcCOMmAqAiFiF]]aBaB}@yAg@aA}AcDGQOe@o@wBo@yDa@iGMoBKwAa@{FIqAMqBu@oLUqDEy@WaEMkBo@}IYuEq@yJm@iIiCw^SqCKkACk@Ei@_@kH?w@?c@?uBBcA@W@u@JcBDi@|@aMR_Dr@kJDi@Do@L_Bb@gFHiAB_@Hy@t@kH`@iCb@oBVgAjAuE`D}HzAqDpRqd@bAaCBIbDiHfFcMjCoELSf@}@h@{@r@_AdAkAx@y@\\]TWtDwDpG}GXWdDkDlEeEbCuCRSbBgBX[tB}BpFwF|AaBhCmCz@}@fAiAFIj@o@vAkBv@uAb@cAf@gBb@_B~AgHlDgPtJad@ZcB@Et@mDd@kC@M\\wBNuARaCB_@Dm@H}AD_C@eC?cCCyA_@kG{@gNe@}H]qHC[IeAOkBa@kF[_Fc@sGOyBKuAQmCuB{XKuA?i@@e@F_@F[J]FQDK"
+    },
+    "details": {
+      "shortTitle": "Cide to Sinop via İnebolu and Ayancık",
+      "subtitle": "D010 — Cide to Sinop approach",
+      "region": "Kastamonu and Sinop, Türkiye",
+      "highway": "D010",
+      "state": "TR",
+      "surface": "paved",
+      "difficulty": "Technical",
+      "roadNotes": "KGM reported controlled traffic between km 38 and 41 on the İnebolu–Abana–Çatalzeytin section from October 2026. Recheck works and landslide closures. Check KGM road notices before riding.",
+      "waypoints": [
+        {
+          "lat": 41.900593,
+          "lng": 32.997935
+        },
+        {
+          "lat": 41.942839,
+          "lng": 33.135335
+        },
+        {
+          "lat": 42.011527,
+          "lng": 33.405231
+        },
+        {
+          "lat": 41.977347,
+          "lng": 33.738185
+        },
+        {
+          "lat": 41.963493,
+          "lng": 34.105677
+        },
+        {
+          "lat": 41.877375,
+          "lng": 34.543763
+        },
+        {
+          "lat": 41.94058,
+          "lng": 34.66287
+        },
+        {
+          "lat": 42.007572,
+          "lng": 35.097137
+        }
+      ],
+      "sources": [
+        "https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/",
+        "https://yol.kgm.gov.tr/kapaliyollar/",
+        "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollarYeni.aspx?Bolge=15"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Cide",
+      "endName": "Sinop approach"
+    }
+  },
+  {
+    "state": "TR",
+    "title": "Sinop to the Samsun coast via Bafra",
+    "highway": "D010",
+    "description": "Ride south from the Sinop peninsula and follow the Black Sea highway past Gerze. Cross the Bafra plain and continue toward Atakum west of Samsun.",
+    "accessNote": "Expect busy junctions and urban traffic near Atakum. Check restrictions on divided sections. Check KGM road notices before riding.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 42.00437,
+      "lng": 35.093106
+    },
+    "via": [
+      {
+        "lat": 41.867105,
+        "lng": 35.064402
+      },
+      {
+        "lat": 41.700718,
+        "lng": 35.330929
+      },
+      {
+        "lat": 41.58727,
+        "lng": 35.838537
+      },
+      {
+        "lat": 41.539497,
+        "lng": 35.94471
+      }
+    ],
+    "end": {
+      "lat": 41.360117,
+      "lng": 36.233665
+    },
+    "sources": [
+      "https://turkeyroads.com/routes/black-sea/sinop-gerze-samsun/",
+      "https://yol.kgm.gov.tr/kapaliyollar/"
+    ],
+    "photos": [
+      {
+        "title": "Bafra - panoramio (32).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Bafra_-_panoramio_%2832%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Bafra_-_panoramio_(32).jpg",
+        "attribution": "sami yılmaz",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Clouds over the Bafra area — sami yılmaz, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 137.56,
+    "durationMinutes": 97,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 137.56,
+      "durationMinutes": 97,
+      "polyline": "i~j_G}beuERTj@h@nAz@lCfA|C|@PDjJx@x@HzAFbCDz@@N@dBDjDFdDHhBD`AG~AU`AUd@Md@Sh@Sh@Yj@YFEHCJGdFkCx@g@zK}FxBkAHEtB_APG|Ai@bB]zASp@Ep@C|AApADrANz@NfBb@nAd@z@\\pDjB~Az@nR|KfAn@p@\\h@V~DlBrCpApCrAfHbEzBnAbAj@lClArCz@dCd@fCElBOjBi@pCeA`Bm@~BaA`Dq@~BY|@AH?XEXEfDKpBHhAH~AXji@lEnOjCjJxBnErAlElAdDv@xDnA|NrEl\\hClJm@jQiAjO_C`Iq@rCEdCPjDp@jA\\rE|Ap@`@hAr@zAfAtBdBlBfBnE|DtG`GpLjKp@l@tLhLpB`BnC|BxDnD~D`DxBjBtD`D~ApAvBjBrBpBlBnBp@v@|KdOzBzCpBdCf@p@pAhA~@v@rB~AvCzBjFrDzHnG|CxCdAfAhAvAfBfCr@jAx@tAbCbCr@d@\\PNLb@ZnAj@xFnB~DbB`I~ClCx@`C^rALhA?zAItAMxCq@hD_AfLiDfBm@dFsA`Du@pEwAd@MhAa@zHcCpDcAfBi@pDkAbCs@|Cw@p@QbBW~BGjAHhARnAZrAd@nH~BfBh@fC\\pBCdAEdBWdAYdA_@pAs@jA{@hAcAz@aAdAkB|GeLt@gApEgIdAiBr@eA^k@n@gAZi@z@sApA{BTa@nA_CpDaGrA}BfM}SrBoEdBuELk@bAcEb@qCd@sCf@eGf@sPJoDx@sZz@oYRoG\\}NX_JTmGp@qT^wFd@}Dh@sEJcAFg@fAsMpAaLr@oEz@oEbA_EbBsFtGsOnAqCfCuFj@qAxByExCaHlBcEvBwFt@mCbAkEj@iC`@iBl@sCt@sCr@aC`AuDz@mD@GRaAJm@f@wCj@yDb@cCd@}Bj@}B`@wAbA}ChAuCjAmCzCwGf@eAn@yAvBoGz@{Cj@uB`BqG~AeGhAoEXyAjAoFnAoH\\oBh@uBd@{AbAqCp@sAnAoBbAqAx@y@|BqBdF{DbH}FzBiB~BcBxAeAv@k@LKt@c@lFgDpCyBhEyEdGqIzI{Lz@cAV[p@q@`@_@dBoAnBeA|@c@fA_@fAUhAUpAQbBE|GJ`@@rEMjE@rFL|EVXDjSTzBSx@M|@Q~@W`A]~A{@xAkAjAkA`AqAnQ_VtHcJh@q@fCsDtDyEtY_^zLcOtFwFhGiGhBwAdPyLtKyJfBiBVYnAoB~@gBhAkClB{DlAeCxAyCtB_EbCuEbAqBl@kAfAoBx@oAv@y@z@{@fA_A~@m@lAy@z@a@hAe@bA]zAa@t@Mt@GfBOdRyAnASvAa@|Aa@lAi@pAu@lA{@r@o@PMRYjCmD|@oA~@gAxAuArBuAjDuAfC}@nC{@|@QnBy@^QVMbCaBjA_A|@eA^a@PYbD{Et@eA`AqAbGcHjAsAfAaBbCyEfCmFxC_GxEiKn@aBx@}Bp@{BhC{GpCsF`GkLbCyEjBqDpAkCPk@X{@DKf@aBZqAf@cCv@oEbBuJz@aGdAwFn@sCfA_EfAaC`AgBj@_AzEgGDE^m@bBcClA_CpE_MnLo[Ri@fA{BbAeBtAsBr@{@z]gZbNcHd^aT`JuH|A{AnIgGbLaIpAgA`BmA|@{@t@w@pCwDnI}O|@}Ar@aA\\]r@s@vAsAbA}@`A{@fAaAhAaAxAsAfAiA~BsC`BwCn@wAbAqC~@sCjBqG|CgJ^oBfFm\\x@uE|@wElAgFl@cC`G}RxB_Hp@qCNy@f@cDV}BtAmNnA_Ln@wD~@kEvAwE`CcHxAaF~@aE`@wCXqCRuC|@qOl@uJ^oDd@mC~@wE`CgLbAgFX{AzAwJBMnAmKbCsSlAkKd@qFLqCHaH@wNHaFTiDVqBVyA`AyDhEgOfE{NvA_F|AcGdBiG|BqJn@yCl@eDv@yEJ}@t@iHvByTnCiTtBsKxBuJpByIhDcOpBgKlAiJ\\yGdAii@h@wIp@qDxBeGnLoZlB_GzAaKr@mI`CgaAt@m\\DuCXoDf@cD\\wBRu@\\s@`AmBrAaBbAiAlAy@pDmB`C_A`FoB|CmAlAe@hJiEtJsHtFaJvl@_yA\\_AxBkFfBeCr@eAnCeDhB_Cd@o@PWPU^i@xA{BzT{^h_@cr@bB}CvByEHQHObBiEtO{d@jHkSlAmDn@aCf@_Cf@}BZ{CX}CZiCn@sEj@uEdAyGJs@ZiBJs@BYDU@Kh@gEx@yH~@kH|Fac@t@cGvA}GzAkF`AiChFkNLY`@_AzCgHXu@Xs@XcAhC_J`BcJjAoJp@kFtK{|@tCeVf@{DlCaTz@_Hl@_FdAkILcAfAoJ`@_DJ}@H}@`@_F`@{DBURwAl@oE~@gHJu@dBwIvBmIvCeLbG{[zA{Hd@gBdGeVlBuGXcAFU@GRy@@K|@eEdAcEbEuQpAwFbAoE`AuFrAwL@UlA_NfAaKB_@@[Do@PcJFmAp@gODo@f@yHLqBDy@NsCXsFNcDbAuRFeET_M\\_Vp@aJr@{IhCuTFe@\\iCp@mEb@gEPqCHaCFsBJaHDoENcM@{CDiCD{CDsC\\eXJeJ@gCBqBBgEDyEPeQ@qBj@gQ\\gFl@_F\\oCNeABQBO\\qC`@iCl@{DVsAFWF_@Je@nFmYpGg^j@sDr@sFbBcTp@sK~@}K@EFaA@QJkBX_H|Be`@\\eFb@uFdAiPn@uPF}GKsOF}SAcFGi\\J{R@eAYoRWyJm@uJQiB{AyOEa@iEwZ[sB]iCKaAAOMw@UoAg@kCqBeLOcA[aCeA{IKyEK}DHoH@yAr@yIBa@Fe@BUtAuLjBwLnHsc@tDaUfG}^fBoIFWNeArKkr@rD}TfC{SdBsRhBaTjAgN|@{JNkB^}Dx@}GJ}@HaAFq@FgAHqBVuDHq@JgAZkDh@iGVmC`@yEHaADs@HiATkDLeDHwD?iGCwFBkM?{@?iACaDI}DYaMa@_JG_BiG}n@iHcu@{@iLKiA_CuSmA{La@cGQuGK_IPuGn@gKnBcOBWLgA?Cb@cGbFmg@Da@l@kGfAuFrAkEfBsDxBgDlCgC~C}BvD{ApDo@|UiEPEtHoBxHqCdGoCbEiBXMVOzCsBzDiCvD}CjDkDnAoAfEkFdEwGR[xHuPrG{T^aBR_AtCmOnGkZ`C{KHc@x@oD|BwKvDmQ|DkR`ByFRs@dAwC|@{Bb@iAlAqCt@eBb@mAb@mAvAsEzBqGxBuEr@eB^}@BIdGiPf@uALa@Rm@Ja@XiApAcFLc@X{@`@mAPk@Pe@Nc@Zo@z@}BjCgHlAaDXu@`@aAx@{B~@mCRi@nBgFzDsKvDkKBGZ{@^gAfAuDNg@ZqA^uA\\eBd@{B`@{B^}B|@yG`@cEjAsKXkCDg@LqAn@gGr@uGdAuJVcCRwBLiAd@kEdAkKx@uHPmAT_BN{@^}A^aB|@wC^eAb@eA^}@b@}@l@kAp@iApBaDjAqAzBuBxAoAdBeAjAo@dFgCpEcCdDeBHE|A{@hHyDzDqB|BmA^U\\Up@g@j@e@\\]p@}@b@m@Xg@~AoDf@iCVqE?_BAsAa@iHG_AKqDC_BHmDPyCJeALcAN_AV{Ar@kDvAwE~AyCt@qAxAaBxCcCnBgBnCgBLGRMTOJK~HuEzJoGrD}BxEwC|@m@jAw@lBqArGkEr@o@NOV[NQ`BsCjAuCrA_Ef@mBZoB@Gh@eF\\kDb@gET{BzAeRRgCd@eG^qEBa@Dc@VcDd@yFf@kHNuBXiE|@_M@S~@{MTiDHy@Ds@j@oH|@gLDs@^{Et@mJhD}c@JiAR}BBYB_@BYbA}PTkCHy@@OH}@^kEt@qK`AcGl@sDxCoMzB_Jh@yA^mBHa@D[XsCv@kLvAmMdBqPBOLgAZqBL_AZwBB]Da@bAyK`@wD\\yCReAb@yBh@}B@GfA}DNe@bDkLDS|EgRHWvS{w@fCiJLe@FYp@eCtBoIjCyJpLu`@L]H_@HY^gBx@yD^cBx@_Dr@kCx@_DxBsIf@qBlFsSrAmFtEgQt@yC~FeUv@yCjEsPdAeEtAoFvA{FdAaEbAwDLg@ZoA`@cBf@kBLi@J_@h@oBNm@Lg@J]V{@FUh@oBBIr@eCH[Zy@Vs@`AcCdAqBpAaC~AeCpAaBV[|AiBfDwCvEiDpCmBpLoIdJ{Eb@UtAs@tC{AdB}@bBqAx@o@fCgClQaRn@o@xOmPzBmBtA{ApOuQzBaCt@u@JMj@k@lAiAhA{@|AoAbF{CvKsGtB_A`@Qf@[bAu@t@q@zNiIp@g@f@]\\[xBqCj@_Av@uAr@{A|@kCb@{AFUv@{CbGwU`BuGx@gDt@kCFQZy@~@iC^w@b@}@t@sAd@u@^k@hAkBdBuBhAoAfA}@TQJIrFkEpAcArAgArSeP`DeCvFmEzEwDfDkC~@u@|E{DDEfCsB|BkBfA}@~AoAl@m@PQbEsELMvAgB|AwB`BsCXc@lBcD\\k@hFkIlAgBr@eANSDIDIJOFOLUfByDpBkDpBkDfAiBt@sAt@oAZg@DIXg@jBcDrNwUhAaBBGHONYNYpAqCDIbAgB`AcBlBcDpJoPzByD`AeBhAkBvAuBPYFKTe@BGHOpDwGtDuGzBwD^q@zB}DbBkCvAyBT]jB_C~@eAtAkAvCcCPOTUfCaCdCuBl@a@bAo@~CsB`DoBvD_CnBmA~@g@|@g@lAm@d@S`@YNK\\SBC@C`@c@hAoAVc@vAaChB{Dr@}ARa@Xq@fDkHnFoLLYtAeCNe@HQbBaE`@}@t@_BbA{Bx@gBnCcGh@kA|AsCDINYfAoB|AyBHOb@m@b@q@lDiFfFuHlEcG|@kAp@_Ap@u@~@cA`R}O`BoA\\W\\[`C}BlDyCdC_ChBcBnA{A`@c@lIsNbXqe@pEeIpA_ClCsE~@mAZa@N[JOP[FK`AqB~BuE|HaNzBiDp@w@tA}A`BiBtL{LrBsBLMHI`@]r@g@n@]|P}FpEyAtDoAnFeBh@Qt@]jCoAfC_BjH_FdCcBvFeDH?HE"
+    },
+    "details": {
+      "shortTitle": "Sinop to the Samsun coast via Bafra",
+      "subtitle": "D010 — Sinop approach to Atakum",
+      "region": "Sinop and Samsun, Türkiye",
+      "highway": "D010",
+      "state": "TR",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Expect busy junctions and urban traffic near Atakum. Check restrictions on divided sections. Check KGM road notices before riding.",
+      "waypoints": [
+        {
+          "lat": 42.00437,
+          "lng": 35.093106
+        },
+        {
+          "lat": 41.867105,
+          "lng": 35.064402
+        },
+        {
+          "lat": 41.700718,
+          "lng": 35.330929
+        },
+        {
+          "lat": 41.58727,
+          "lng": 35.838537
+        },
+        {
+          "lat": 41.539497,
+          "lng": 35.94471
+        },
+        {
+          "lat": 41.360117,
+          "lng": 36.233665
+        }
+      ],
+      "sources": [
+        "https://turkeyroads.com/routes/black-sea/sinop-gerze-samsun/",
+        "https://yol.kgm.gov.tr/kapaliyollar/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Sinop approach",
+      "endName": "Atakum"
+    }
+  },
+  {
+    "state": "TR",
+    "title": "Gökova plain to the Fethiye approach",
+    "highway": "D400",
+    "description": "Follow D400 past Köyceğiz, Dalaman and Göcek to the northern approach to Fethiye. The highway alternates between lowland stretches and forested hills.",
+    "accessNote": "Check the Göcek tunnel motorcycle toll and current access. Allow for resort traffic. Check KGM road notices before riding.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 37.035542,
+      "lng": 28.400134
+    },
+    "via": [
+      {
+        "lat": 36.991937,
+        "lng": 28.642557
+      },
+      {
+        "lat": 36.927158,
+        "lng": 28.741484
+      },
+      {
+        "lat": 36.793017,
+        "lng": 28.826397
+      },
+      {
+        "lat": 36.747084,
+        "lng": 29.005687
+      }
+    ],
+    "end": {
+      "lat": 36.68714,
+      "lng": 29.103024
+    },
+    "sources": [
+      "https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi",
+      "https://yol.kgm.gov.tr/kapaliyollar/",
+      "https://www.muglagazetesi.com.tr/fethiye-haberleri/fethiye-dalaman-hattini-kullananlar-dikkat-gocek-tunelinde-yeni-213803h"
+    ],
+    "photos": [
+      {
+        "title": "Göcek - panoramio (7).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/G%C3%B6cek_-_panoramio_%287%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:G%C3%B6cek_-_panoramio_(7).jpg",
+        "attribution": "Jorge Franganillo",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Göcek waterfront, off the main road — Jorge Franganillo, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 88.07,
+    "durationMinutes": 69,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 88.07,
+      "durationMinutes": 69,
+      "polyline": "co`aFy{ilD`@cCxA}GHe@j@kD`@qDj@cDfFmZb@cCBQPcAfEcWbDsRrAiGzAqFrBiGnC}G|DuJbAcCr@gBdFkLnHaRbCyGf@wA`@iAFS`BgF|@}Cb@{ADO`L_g@xJ{b@Ry@TaAvDmPR}@DQh@}BF[BKFU\\yADQnAuFlAuGh@yDZcDVsF`@kMFw@PcD`AwUXwGF}AFkAn@oOHoDGuBIaCQsDWsBWmAi@iBiC}HQo@WsAYgBKuAC}BHyCVuCt@mDbAiCdBsCnBqB|CyBhHsF~CcEtAgC|@gCjAiEz@cFPiCHeEEaDWiDiAyJiEoa@wGkk@MaAIw@o@qFCM?GCSEYeG{h@Is@mAwKy@sI]oNFqEZsEZcDXmB?E@EDS\\eBTgAz@sDpYou@pHsRtBcHbA_Gd@gHhBej@x@sEbBuE~BsDdC_C|CkB~GcDvCyBbDiEbCwEpCqIhBgHz@}CPy@tDyPrAmEvAkDhH_NfBiEfAyDp@iEh@sFXmJj@yH|@yEp@sCv@uBnAsCzFcM~JoTfNoZb@eADMHOtJoTtDgIxAmDv@_C`@_Bj@iCj@kCZiBFm@Fi@BYHcBHmCAsC?qBIyCSuCQkBUcBY_Bs@qDUiA[kAa@kAc@oAmHuRoAcDQc@qJcWAEIQOc@c@sAM]IWOg@Ok@YeAOs@e@yBa@mBg@wBe@wBgBiI[yAe@wBkAmFu@aDAEa@iBi@aCc@uB[}AUaAU{@e@oB]cBYwAMq@Kq@Ga@KmAEy@Cc@Ae@A}@?}@@aAB_ABe@Be@H{@Hm@JcAP_ARoARqAb@kCD_@BKFk@Dk@Bs@Bg@@e@?e@Ao@Ae@Ce@Gq@Ik@Gk@S}@SeAWuA[yAQaAIk@Im@Go@Em@EiAAs@?gABqAFiB@}@?m@AaAC{@Cw@Ei@Im@MkAIc@Ow@Oo@Qm@U}@i@cBa@oAQi@Qo@Kk@Ku@IcAEs@Ao@?y@B_A@[@ODi@Fg@Ny@No@Rq@Rg@\\{@vDkJzDkJdCkG`AaClAwCTg@Zu@r@gBzCmHjBwEnAeDFS~@eC~@gCp@gBbAgC|CaIBEBI~ByGr@uB|@gC`BkE`AgCrBwFlCmHDK\\{@bCoGnAkDf@sAj@yAVo@Rc@Tg@n@uA^}@L]HSFQH_@Rq@V_A`@qAZcAbAcDH[V{@|@aD\\qApBuG`A_DH[Z}@^mAVs@nAuDv@{Bp@wB\\aA~AiFzCwJjA{DlB_Gx@uCtAkE|@qC`BwE`@aA@CBGBIAI?CFMBCpA_F`DkKxAyE|AyEzBwHvCuJ~AcFfAeDr@gCNg@FWVeABKj@{BR_Av@{CnByJvCwNrBcKdAcFLq@dAgFd@_Cj@eCf@cBl@kBn@_B^{@Zq@z@}A@CrAuBlA{AnAwAjAiA\\Y~@s@\\Wz@m@xAy@|Au@hBw@hBy@tDcBfLeFxBaAjEqB~Au@jFaClCmAnB{@lFaC|EyBrB_ADCrM}FzG}CxAk@x@[dA]x@Wv@Q|@S|@M`@IH?NCLAJAvAOp@G|@KbAIp@E~Ja@TA`AEdLi@|AIlCS`Fa@nBGXAv@ElAM|@[~@Q`AUl@Qn@S~@a@x@]n@]x@a@v@_@f@Uf@Ub@Qh@QfAWlAYvA[nBc@jB]xB[fBUpAOzAKlAC|@CdAAfCA|BD`ADhAFjAHxCTtCRnDVtCPxCR`BJ`BN~CVRBz@FxCN|BNnBNjBNt@Bv@FxALlD^fCVbCPVBn@BdBHf@@n@?^A\\A^Ad@EvAMlAKlAOrBQdDYr@G~D_@bD[bAKhAMt@KjAKfBWpAOpAQZEt@MdAIdAIzEa@f@I`AKhAQ`AILAn@Gh@Ih@Md@Qt@a@r@c@f@UnAc@x@g@n@g@nAsA`Au@pBkAv@g@l@_@j@WpAc@pEkBnAe@x@]jAg@x@a@t@_@r@e@v@g@v@c@b@Yd@[~@u@d@c@`@a@\\a@^c@Zc@p@}@p@eAl@cA|@{A~@}Aj@_Ar@iAn@y@Z[Z_@\\]\\Wb@]NIHGd@Q\\ITGh@IPARAZ?j@?z@@j@Br@Dx@Hj@@\\CXCRC^I\\GVEd@Ib@E`@Ep@El@Ej@Md@QvAs@d@U`@W\\W^Yb@Yd@a@d@a@f@i@f@k@Ze@b@a@XW^UTMPIPIPGf@Sd@Kj@Ih@G`@A~@Cj@@TB\\BXBt@Jl@PrAf@XLxAj@l@Rx@R`ARz@N|@Nz@Hn@Dh@Dh@BjABv@Av@@vAAtAI|AOrAOpBa@pAa@RIb@St@_@x@a@|@e@fAm@~@o@`Ao@rAiA~@y@jAcAlAeAvBsBn@o@jAgAjAeAhAw@v@g@pAaAx@k@d@]LQFEDEDG@ILBjAsAX]`@m@`@m@j@q@p@s@t@s@d@a@FGr@k@v@i@p@e@hAu@jAq@j@[p@]\\QZQf@QdC_Aj@WTIx@]jAa@tBu@LEHCLEdJeDpNmF`DkAfC}@RIrBu@j@UrBu@|DyAfBm@nDsAfBq@jBq@pBw@rDsAzDwAbBq@fAi@bAk@fAu@bAy@RMHIp@k@bA{@^a@t@}@j@o@b@g@l@gAh@iAfBkEl@}Al@wAl@{Ar@cB`DsHj@sAvB{F|AcDnAwBpAoBXa@LONSFKHQ`AcBz@wA|AkCx@sAn@eA|ByDR[lAoB~DqGvCuEBGpB}ChDoFjFkIDGh@{@DIxMgThHiL`DgFpBeDjAiBjC}DhAuAt@eA`A}AXm@j@qAx@mBZu@r@mBb@oA`@aBPo@Jc@jBeIZ}@bAcCN_@N_@h@}ABEf@gAr@gAjBaC~AuApAiApA}@tAu@jBu@tCw@bLaCpDm@x@Gf@KtCi@fBq@fEiB|BmAvCuBrDwDdH_IdG}F\\[\\]`@e@`@i@|@uAp@{@~@sAl@}@HMj@_ANYbAuBt@cBh@_Bv@cCtCoJp@kBx@oBhAqBxAmBp@y@j@o@v@q@hA}@|B}AvBuA|DgCdG{Db@Y~B{AnAy@lIoFxKiH`GuDbBmAfB}AfBoBz@eApAmBv@mAhBsCnByCjDcE~DcFjCmDl@u@z@}@hCsBxIyG|@y@dAkAp@_Az@oAh@cAZo@fCkGlC_HvO{_@xDyJpAuExAaJZsAj@yAhAqBpDgFlAmBh@kAj@sA`@yAb@}A^uBZkCJqBFiB@kBCoCKuDE}B@eCAwAAy@[eGYsJIuCIsCIsCO{EGwCW{LGqFE_EOmGg@wIm@oMuAaPoBcL_BiHm@{Ci@sCYqBU}DM}CA}ABsB^gID}@HyJAwBQwBa@{Ak@kAgBkCaAiBc@eAg@oBScBEiBF_BRgB^{BhBoJl@}CzCuNvE_Ud@mBr@mCxAcEvDsKt@uBjEuLPi@V{@P_AJu@PuBx@oJLwA@KLkB?Y?U?g@Cg@Gm@UiA]cAe@mAc@g@i@m@{AmAaBqAcByAs@i@cBmA{@q@u@q@k@y@m@gAWq@So@]uASqAM_AEcAC_@?eABmAF_AJ_AN_An@_DVmAv@aDx@oDtDkPfCcMXaBz@wEpA_IPoATsABUNoAz@}GJw@XuAZw@d@q@f@c@p@[b@Kh@Ej@Dn@Nv@h@t@fA\\~@RdAJz@\\zELjAPp@`@p@b@^d@NX@XAZGVOZWR]Rm@X{BJm@Pi@\\w@R_@JKJOhBuBv@eA\\s@T{@Ly@Fi@RgCHyATyA^eBd@wAh@cAbAqApAaAl@YhNmE`Be@x@Ip@Dt@T|@l@x@|@bAfBhBvDj@~@d@j@r@l@p@Z~@\\tAPlAGnASz@]n@a@n@i@dAoAl@gAn@}A|BiGPa@xCmIvAsFn@mCb@uBZuAf@mCb@eCNoADa@@IFaA@o@@m@EsCBaHAaBCmAG}AWmDYiDmEuZKs@s@cFM_AsBgOc@kCW{AWmAs@wCiA{DiAaDeB}DsMoWwAoCqG_MY}@EOAEY{AGs@EeAMoKMoL@sAH}APyAToAXaA`@kAp@sA|DsF^o@Zq@Ro@Py@LeAD}@A}@GaASgAU{@]{@mAuBe@_AWaAKy@C_ABsAzBe]N}ALsAP{@Tk@\\o@d@m@b@a@ZSf@W`@MbEu@~FcAtAMp@Cr@Dh@Hp@T`@TjAx@l@Xv@N^?b@Cp@K^Qf@[h@i@f@s@zC{Ep@s@j@a@n@[p@Ot@IhEGlDAxAEd@Ed@Md@Ql@[zH{EzBwA`JuFl@Yb@Mr@Mn@E`@AdFKvAEpCIf@Cr@GfAU\\KnAg@n@Yl@_@b@]\\_@PS`@m@JQlA_Cd@k@^_@b@[lAo@v@Y`AUxAOfVKxABdARp@VjBt@r@Rh@Bd@Cp@ONIVOb@c@\\m@Tq@NaADgALsCN{C?{@C{@Km@Ou@_@}@wC_F_@u@Wo@Os@Iy@Ag@Ds@Js@Ro@^w@h@_AvC{Ev@eAhAwAvAqAv@i@XQl@]ZQvAo@lAa@hAYbAQlAM`L]`AMt@U|@k@Z[HKXa@Zm@Ts@V_B@m@?q@E{@SuAMk@cA_D]eAYoAOiAEkAAw@BaANcBf@eEbAeIBSJ{@@Mf@yD@GFi@V_BPy@DSZeAh@wA@Ed@aAZi@f@u@`@k@`@k@x@iAh@w@tB{Ch@w@fBcCfAiA|@{@tAeArA{@l@e@f@c@r@w@h@w@d@w@`@}@BGVu@BILe@ZqARqAHy@XeF@YB_A?QBeBHsAPqAVwAXuAZgA^iAjNm\\nAwCrAcDLYdF}KhDqIXu@FMjBoEnAeDz@mCp@_C|AyGFWb@_Ct@{E`AsIBUlA_Lx@{HbAeJh@yE^cDz@qFBSNsA@YRiDj@aFdAcKd@kEBU?Cr@mG@CRmBTqB\\qBF_@P_A"
+    },
+    "details": {
+      "shortTitle": "Gökova plain to the Fethiye approach",
+      "subtitle": "D400 — East of Gökova to Fethiye approach",
+      "region": "Muğla, Türkiye",
+      "highway": "D400",
+      "state": "TR",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check the Göcek tunnel motorcycle toll and current access. Allow for resort traffic. Check KGM road notices before riding.",
+      "waypoints": [
+        {
+          "lat": 37.035542,
+          "lng": 28.400134
+        },
+        {
+          "lat": 36.991937,
+          "lng": 28.642557
+        },
+        {
+          "lat": 36.927158,
+          "lng": 28.741484
+        },
+        {
+          "lat": 36.793017,
+          "lng": 28.826397
+        },
+        {
+          "lat": 36.747084,
+          "lng": 29.005687
+        },
+        {
+          "lat": 36.68714,
+          "lng": 29.103024
+        }
+      ],
+      "sources": [
+        "https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi",
+        "https://yol.kgm.gov.tr/kapaliyollar/",
+        "https://www.muglagazetesi.com.tr/fethiye-haberleri/fethiye-dalaman-hattini-kullananlar-dikkat-gocek-tunelinde-yeni-213803h"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "East of Gökova",
+      "endName": "Fethiye approach"
+    }
+  }
+]

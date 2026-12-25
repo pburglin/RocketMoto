@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Turkish coasts · 21:40 Arizona
+
+RM-002, 003. [Five Turkish coastal rides](catalog/README.md#turkish-coastal-roads--december-24-2026) passed local double import and Chrome checks at 390 and 1366 px with five attributions, 34 Maps stops and 12,236 GPX points. KGM closure requests timed out. Verify access and works before release. Seven local Turkish proposals would bring the 18 public rides to 25 only after publication. All 51 local proposals matched 51 routes, stages and caches, 79 photos and 153 tags. Helium Medium resumed edits after quota reset. Its unattended command was denied, so Codex independently ran 497 tests, typecheck, build and offline release check successfully.
+
 ### Big Lake and multi-road checks · 21:35 Arizona
 
 RM-001, 003. [Big Lake research](road-evidence.md#big-lake-corridor-review--december-24-2026-arizona) now has two verified photo licenses and 100% combined road coverage. The live report retained the seasonal hold and direct SQL generation refused it. Verify access after winter. The Copper Corridor Triangle passed the new multi-road check at 99.88%. 493 tests, typecheck, build and offline release check passed. The held route is excluded from the 46 staged proposals.

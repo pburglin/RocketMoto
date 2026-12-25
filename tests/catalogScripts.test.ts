@@ -997,3 +997,39 @@ test('a publication hold survives normalization and passing Commons and OSRM che
   assert.deepEqual(results[0].blockers, []);
   assert.equal(results[0].status, 'needs_review');
 });
+
+test('Turkish coastal motorcycle sources qualify only at the four exact reviewed URLs', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const urls = [
+    'https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride',
+    'https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/',
+    'https://turkeyroads.com/routes/black-sea/sinop-gerze-samsun/',
+    'https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi',
+  ];
+  for (const url of urls) {
+    const route = makeCandidate({ state: 'TR', sources: [url], photos: ['File:Coast.jpg'] });
+    assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true, url);
+    assert.equal(evaluateCandidateOffline(route, existing).status, 'ready', url);
+    const toggledSlash = url.endsWith('/') ? url.slice(0, -1) : url + '/';
+    const parsed = new URL(url);
+    const spoofedHost = url.replace(parsed.hostname, parsed.hostname + '.example');
+    const otherPort = url.replace(parsed.origin, `${parsed.protocol}//${parsed.hostname}:443`);
+    for (const lookalike of [
+      parsed.origin + '/',
+      toggledSlash,
+      url + '?ref=1',
+      url + '#coast',
+      url + '/extra',
+      url + ' ',
+      ' ' + url,
+      url.toUpperCase(),
+      url.replace('https:', 'http:'),
+      spoofedHost,
+      otherPort,
+      url.replace('https://', 'https://user@'),
+      url.replace(parsed.pathname, '/other/path'),
+    ]) {
+      assert.equal(hasRiderSource([lookalike]), false, lookalike);
+    }
+  }
+});

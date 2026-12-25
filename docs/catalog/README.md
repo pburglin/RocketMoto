@@ -264,3 +264,19 @@ Reviewed six landscape previews and attribution records. Historic Cameron bridge
 **Hold the Clifton approach.** The longer 152.73 km calculation cut inside the bend around ADOT vertex 2826 (33.05060, −109.32467). Two agency samples exceeded 100 m separation, with a peak of 150 m. Verify the current bend independently before extending the route. Neither the OSRM temporary reference nor the historical realignment plan establishes current access. Check [AZ 511](https://www.az511.gov/) before departure.
 
 US 180 toward Petrified Forest remains research only. The initial source search yielded road histories and maps without a confirmed motorcycle itinerary through St Johns.
+
+### Turkish coastal roads · December 24, 2026
+
+[Five local proposals](turkey-coasts.json) fill the numerical gap from 18 published rides plus two earlier proposals. These do not change the production count. The access review remains open. Direct requests to KGM’s live closure list and bulletin timed out. Check [KGM road notices](https://yol.kgm.gov.tr/kapaliyollar/) and motorcycle restrictions before publishing. No track or photo was taken from a commercial itinerary.
+
+| Road | Ride | OSRM km | GPX points | Photo subject and approximate distance from track |
+| --- | --- | ---: | ---: | --- |
+| D400 | East of Alanya to Anamur | 108.89 | 2,247 | Gazipaşa ruins, 2.53 km |
+| D400 | Anamur to Silifke | 120.04 | 1,491 | Anamur coast castle, 3.34 km |
+| D010 | Cide to Sinop approach | 243.03 | 5,739 | Ayancık coast, 3.30 km |
+| D010 | Sinop approach to Atakum | 137.56 | 1,371 | Clouds near Bafra, 771 m |
+| D400 | Gökova plain to Fethiye approach | 88.07 | 1,388 | Göcek waterfront, 705 m |
+
+[Tornanty](https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride) describes the two Cilician legs as a longer ride. The first ends west of central Anamur and the second starts east of it. Steps without D400 references use coastal street or Antalya–Mersin road names. [MotoRider](https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/) describes the western Black Sea ride. [KGM region 15](https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollarYeni.aspx?Bolge=15) listed controlled passage on section 010-11 from October 19. [Turkey Roads](https://turkeyroads.com/routes/black-sea/sinop-gerze-samsun/) identifies the Gerze corridor. [Dayı Motor](https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi) describes motorcycle use on the Köyceğiz–Dalaman–Göcek–Fethiye stretch, and [Muğla Gazetesi](https://www.muglagazetesi.com.tr/fethiye-haberleri/fethiye-dalaman-hattini-kullananlar-dikkat-gocek-tunelinde-yeni-213803h) reports a motorcycle toll class. Check current rates before riding.
+
+The final paths use sampled highway points in place of initial town-centre detours. No U-turn or motorway flags were returned. Comparison with 359 public and 46 staged paths and among the five proposals found no buffered overlap. The five Commons previews were inspected individually. The photo locations are context, not riding stops.
