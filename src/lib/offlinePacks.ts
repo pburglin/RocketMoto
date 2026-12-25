@@ -3,6 +3,7 @@ import {
   decodeValidatedRouteRoadCache,
   isTrackContinuousWithRoute,
   sanitizeLatLngArray,
+  savedTrackWarning,
   type OfflineConditionsStatus,
   type OfflineTrackSourceKind,
 } from './offlinePackInputs.ts';
@@ -35,6 +36,8 @@ export interface OfflineRoutePackage {
   roadNotes: string;
   pathStatus: PathStatus;
   trackSource?: OfflineTrackSourceKind;
+  trackWarning?: string;
+  alignmentChecked?: boolean;
   trackPoints: LatLng[];
   waypoints: LatLng[];
   gpxXml: string;
@@ -142,10 +145,11 @@ export function buildOfflineRoutePackage(params: {
     effectiveSource = 'saved_road';
   }
 
+  const trackWarning = effectiveSource === 'saved_road' ? savedTrackWarning(route, resolvedTrack) : undefined;
   const trail = isTrailRoute(route);
   // Sparse fallback is never marked verified or saved_road.
   // A road verification flag cannot attest to a separately imported GPX.
-  const pathStatus: PathStatus = effectiveSource !== 'saved_road'
+  const pathStatus: PathStatus = trackWarning || effectiveSource !== 'saved_road'
     ? 'approximate_corridor'
     : !trail ? 'saved_road'
     : route.trailVerified === true ? 'verified_track' : 'approximate_corridor';
@@ -155,10 +159,10 @@ export function buildOfflineRoutePackage(params: {
       ? '[Waypoint estimate — unverified path]'
       : '';
   const gpxXml = buildGpxTrackXml(
-    { ...route, description: [route.description, warning].filter(Boolean).join(' ') },
+    { ...route, description: [trackWarning, route.description, warning].filter(Boolean).join(' ') },
     resolvedTrack,
     waypoints,
-    { isEstimate: trail && pathStatus === 'approximate_corridor' && !warning },
+    { isEstimate: trail && pathStatus === 'approximate_corridor' && !warning && !trackWarning },
   );
 
   // Strip any unexpected fields from public stops/conditions to prevent leaking private data.
@@ -227,6 +231,8 @@ export function buildOfflineRoutePackage(params: {
     roadNotes: route.roadNotes,
     pathStatus,
     trackSource: effectiveSource,
+    alignmentChecked: effectiveSource === 'saved_road',
+    trackWarning,
     trackPoints: resolvedTrack,
     waypoints,
     gpxXml,
@@ -296,7 +302,20 @@ export function getOfflinePack(routeId: string, storage?: StorageLike): OfflineR
     if (parsed.schemaVersion !== 1 || parsed.routeId !== routeId || !isValidTrack(parsed.trackPoints)) {
       return null;
     }
-    return parsed as OfflineRoutePackage;
+    const pack = parsed as OfflineRoutePackage;
+    // Older downloads have no alignment result. Recheck in memory without changing stored geometry.
+    if (!pack.alignmentChecked && (pack.pathStatus === 'verified_track' || pack.pathStatus === 'saved_road')) {
+      const points = pack.waypoints;
+      const warning = isValidTrack(points) && pack.trackSource === 'saved_road'
+        ? savedTrackWarning({ waypoints: points, startPoint: points[0], endPoint: points[points.length - 1] }, pack.trackPoints)
+        : 'Waypoint alignment unchecked. Update this offline package before riding.';
+      if (warning) {
+        pack.trackWarning = warning;
+        pack.gpxXml = buildGpxTrackXml({ ...pack, tags: [], description: warning }, pack.trackPoints, isValidTrack(points) ? points : []);
+      }
+    }
+    if (pack.trackWarning) pack.pathStatus = 'approximate_corridor';
+    return pack;
   } catch {
     return null;
   }

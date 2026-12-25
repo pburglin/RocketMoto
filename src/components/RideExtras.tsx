@@ -887,6 +887,7 @@ export function RideExtras({
   }, [rideModeOpen, stopGpsWatch, releaseWakeLock]);
 
   const rideTrack = currentSavedPack?.trackPoints ?? effectiveTrackPoints;
+  const rideWarning = currentSavedPack ? currentSavedPack.trackWarning : resolvedTrack.trackWarning;
   const rideWaypoints = currentSavedPack?.waypoints ?? route.waypoints;
   const rideStops = currentSavedPack?.stops ?? stopsResult?.stops ?? [];
 
@@ -1511,6 +1512,9 @@ export function RideExtras({
                   : `${publicPackConditions.length} active public dated condition(s) ready to pack.`}
           </div>
 
+          {resolvedTrack.trackWarning && (
+            <div className="notice notice-warn" role="status">{resolvedTrack.trackWarning}</div>
+          )}
           {offlineError && (
             <div className="notice notice-warn" role="alert">
               {offlineError}
@@ -1547,6 +1551,7 @@ export function RideExtras({
                       <strong>{normalizeDisplayText(pack.title)}</strong>
                       <div className="re-timestamp">
                         Saved {new Date(pack.downloadedAt).toLocaleString()} · {formatBytes(pack.sizeBytes)} · {pack.trackPoints.length} track pts ({pack.pathStatus.replace('_', ' ')}) · {pack.stops.length} stops · {pack.conditions.length} dated notice(s)
+                        {pack.trackWarning && <div className="notice notice-warn">{pack.trackWarning}</div>}
                         {pack.conditionsStatus === 'unavailable' && ' · public conditions unavailable'}
                         {pack.conditionsStatus === 'loading' && ' · public conditions were still loading'}
                         {pack.conditionsStatus === 'not_provided' && ' · public conditions not provided'}
@@ -1667,6 +1672,7 @@ export function RideExtras({
             </div>
           </div>
 
+          {rideWarning && <div className="notice notice-warn" role="status">{rideWarning}</div>}
           <div className="rm-ride-map-wrap">
             <VectorTrackMap
               trackPoints={rideTrack}

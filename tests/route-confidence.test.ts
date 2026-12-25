@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   MAX_PRESERVED_TRACK_POINTS,
   assessRouteConfidence,
+  buildRouteDownload,
   detectNavigationDeviations,
   extractRouteProvenance,
   formatCorrectionReportDetails,
@@ -446,4 +447,43 @@ test('RM-101: malformed preserved and calculated tracks cannot bridge invalid co
   }, broken, { preservedTrack: broken });
   assert.equal(assessment.tier, 'insufficient_evidence');
   assert.equal(assessment.preservedTrackPointCount, 0);
+});
+
+test('a bypass revokes paved and trail verification and flags only the saved track download', () => {
+  const road = linePoints(5);
+  const original = squareLoop();
+  for (const surface of ['paved', 'gravel'] as const) {
+    const route = {
+      title: 'Test', description: 'Ridge & pass', tags: [], surface, difficulty: 'Moderate' as const,
+      trailVerified: true, createdAt: '2025-01-01',
+      waypoints: [road[0], { ...road[2], lng: -111.99 }, road[4]],
+    };
+    const assessment = assessRouteConfidence(route, road, { verifiedAt: '2025-01-02' });
+    assert.equal(assessment.tier, 'insufficient_evidence');
+    assert.equal(assessment.isExplicitlyVerified, false);
+    assert.equal(assessment.verifiedAt, null);
+    assert.match(assessment.trackWarning!, /Missed waypoint 2.*9[0-9]{2} m/);
+    const saved = parseGpxXml(buildRouteDownload(route, road, null, assessment));
+    assert.ok(saved.ok);
+    assert.deepEqual(saved.trackPoints, road);
+    assert.match(saved.description!, /Saved track mismatch.*Missed waypoint 2/);
+    const imported = parseGpxXml(buildRouteDownload(route, road, original, assessment));
+    assert.ok(imported.ok);
+    assert.deepEqual(imported.trackPoints, original);
+    assert.equal(imported.description, route.description);
+    const fallback = parseGpxXml(buildRouteDownload(route, null, null, assessRouteConfidence(route, null)));
+    assert.ok(fallback.ok);
+    assert.match(fallback.description!, /Estimate only/);
+    assert.deepEqual(fallback.trackPoints, route.waypoints);
+  }
+});
+
+test('detail actions wait for both track sources and exclude previous navigation results', () => {
+  const details = readFileSync('src/pages/RouteDetails.tsx', 'utf8');
+  assert.match(details, /trackKey = JSON.stringify\(\[location.key, route\?\.id, route\?\.updatedAt, route\?\.waypoints\]/);
+  assert.match(details, /trackReady = loadedTrack\?\.key === trackKey/);
+  assert.match(details, /Promise\.all\(\[\s+loadRouteRoadCache.*catch.*null.*\s+loadRouteProvenanceMeta.*catch.*\s+\]\).then/);
+  assert.match(details, /if \(!signal.aborted\) setLoadedTrack/);
+  assert.match(details, /trackReady \? \(\s+<RideBriefingPanel/);
+  assert.match(details, /trackReady \? \(\s+<RideExtras/);
 });

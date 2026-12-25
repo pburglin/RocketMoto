@@ -566,3 +566,18 @@ test('RM-301: offline.html displays saved conditionsStatus and conditionsNote sa
   assert.ok(condText.includes('not fresh'));
   assert.equal(condText.includes('Includes only approved, active, dated public conditions.'), false);
 });
+
+test('RM-003/301: a mismatch supersedes verified badges in the offline list and Ride Mode', () => {
+  const trackWarning = 'Waypoint mismatch. Unverified track for comparison only. Do not navigate.';
+  const h = createOfflineHarness({
+    'rocketmoto-offline-packs-index-v1': JSON.stringify([{ routeId: SAMPLE_PACK.routeId }]),
+    'rocketmoto-offline-pack-v1:yarnell-hill': JSON.stringify({ ...SAMPLE_PACK, trackWarning }),
+  }, Date.parse('2026-12-24T17:00:00Z'));
+  const cards = h.elementsById.get('offline-packs-container')!;
+  assert.ok(cards.allText().includes(trackWarning));
+  assert.doesNotMatch(cards.allText(), /Verified track/);
+  cards.findButtons('Open Ride Mode')[0].click();
+  const badges = h.elementsById.get('ride-route-badges')!.allText();
+  assert.ok(badges.includes(trackWarning));
+  assert.doesNotMatch(badges, /Verified track/);
+});

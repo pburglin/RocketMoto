@@ -297,3 +297,41 @@ test('RM-101/301: dense arrays without road provenance cannot verify a trail', (
     assert.deepEqual(pack.trackPoints, TRAIL_ROUTE.waypoints);
   }
 });
+
+test('RM-003/301: retain a saved bypass only for comparison, including the original offset endpoints', () => {
+  const waypoints = [START, { lat: 34.1, lng: -112.7 }, END];
+  const track = [{ lat: 34.003, lng: START.lng }, { lat: 34.1, lng: -112.81 }, END];
+  const route = {
+    ...TRAIL_ROUTE,
+    waypoints,
+    roadCache: { waypoints, polyline: encodePolyline5(track), distanceKm: 25, durationMinutes: 40 },
+  };
+  for (const input of [{}, { cachedGeometry: track }, { calculatedRoad: { geometry: track } }]) {
+    const resolved = resolveOfflineTrackSource({ route, ...input });
+    assert.equal(resolved.isValidatedSavedRoad, false);
+    assert.equal(resolved.isFallback, false);
+    assert.deepEqual(resolved.trackPoints, track);
+    assert.match(resolved.trackWarning!, /Waypoint mismatch/);
+    const pack = buildOfflineRoutePackage({ route, trackSource: resolved.source, trackPoints: resolved.trackPoints });
+    assert.equal(pack.pathStatus, 'approximate_corridor');
+    assert.equal(pack.trackWarning, resolved.trackWarning);
+    assert.ok(pack.gpxXml.includes(resolved.trackWarning!));
+    assert.match(pack.gpxXml, /<trkpt lat="34.003000"/);
+    assert.deepEqual(pack.trackPoints, track);
+  }
+  const original = resolveOfflineTrackSource({ route, provenance: { preservedTrack: waypoints } });
+  assert.equal(original.source, 'preserved_gpx');
+  assert.equal(original.trackWarning, undefined);
+  assert.deepEqual(original.trackPoints, waypoints);
+});
+
+test('RM-003/301: a missed interior waypoint alone blocks verification without dropping the road', () => {
+  const waypoints = [START, { lat: 34.1, lng: -112.7 }, END];
+  const road = [START, { lat: 34.1, lng: -112.81 }, END];
+  const pack = buildOfflineRoutePackage({
+    route: { ...TRAIL_ROUTE, waypoints, roadCache: { waypoints, polyline: encodePolyline5(road), distanceKm: 25, durationMinutes: 40 } },
+  });
+  assert.equal(pack.pathStatus, 'approximate_corridor');
+  assert.match(pack.gpxXml, /Waypoint mismatch/);
+  assert.deepEqual(pack.trackPoints, road);
+});

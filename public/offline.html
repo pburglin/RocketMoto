@@ -740,9 +740,13 @@
           if (raw.schemaVersion !== 1 || typeof raw.routeId !== 'string') return null;
           if (expectedRouteId && raw.routeId !== expectedRouteId) return null;
 
-          var trackPoints = Array.isArray(raw.trackPoints)
-            ? raw.trackPoints.filter(isValidCoord).map(function (p) { return { lat: p.lat, lng: p.lng }; })
-            : [];
+          if (!Array.isArray(raw.trackPoints) || raw.trackPoints.length < 2 || !raw.trackPoints.every(isValidCoord)) return null;
+          var trackPoints = raw.trackPoints.map(function (p) { return { lat: p.lat, lng: p.lng }; });
+          var trackWarning = typeof raw.trackWarning === 'string' ? raw.trackWarning.trim().slice(0, 240) : '';
+          if (!trackWarning && raw.alignmentChecked !== true &&
+              ['verified', 'verified_track', 'saved_road', 'calculated'].indexOf(raw.pathStatus) >= 0) {
+            trackWarning = 'Waypoint alignment unchecked. Update this offline package before riding.';
+          }
           var waypoints = Array.isArray(raw.waypoints)
             ? raw.waypoints.filter(isValidCoord).map(function (p) { return { lat: p.lat, lng: p.lng }; })
             : [];
@@ -798,7 +802,8 @@
             difficulty: typeof raw.difficulty === 'string' ? raw.difficulty.slice(0, 40) : '',
             distanceKm: typeof raw.distanceKm === 'number' && Number.isFinite(raw.distanceKm) ? raw.distanceKm : 0,
             durationMinutes: typeof raw.durationMinutes === 'number' && Number.isFinite(raw.durationMinutes) ? raw.durationMinutes : 0,
-            pathStatus: typeof raw.pathStatus === 'string' ? raw.pathStatus.slice(0, 40) : '',
+            trackWarning: trackWarning,
+            pathStatus: trackWarning ? 'estimated' : typeof raw.pathStatus === 'string' ? raw.pathStatus.slice(0, 40) : '',
             trackPoints: trackPoints,
             waypoints: waypoints,
             gpxXml: typeof raw.gpxXml === 'string' ? raw.gpxXml : '',
@@ -1505,7 +1510,7 @@
           clearChildren(rideBadgesEl);
           var statusBadge = document.createElement('span');
           statusBadge.className = 'badge ' + (pack.pathStatus === 'verified' ? 'ok' : 'warn');
-          statusBadge.textContent = pathStatusBadgeLabel(pack.pathStatus);
+          statusBadge.textContent = pack.trackWarning || pathStatusBadgeLabel(pack.pathStatus);
           rideBadgesEl.appendChild(statusBadge);
           if (pack.surface) {
             var surfBadge = document.createElement('span');
@@ -1593,7 +1598,7 @@
             badges.className = 'badge-row';
             var pBadge = document.createElement('span');
             pBadge.className = 'badge ' + (pack.pathStatus === 'verified' ? 'ok' : 'warn');
-            pBadge.textContent = pathStatusBadgeLabel(pack.pathStatus);
+            pBadge.textContent = pack.trackWarning || pathStatusBadgeLabel(pack.pathStatus);
             badges.appendChild(pBadge);
             if (pack.stops && pack.stops.length > 0) {
               var stBadge = document.createElement('span');

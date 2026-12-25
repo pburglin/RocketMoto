@@ -1,4 +1,5 @@
 import { haversineKm } from './geo.ts';
+import { assessTrackAlignment, TRACK_ALIGNMENT_METERS } from './trackAlignment.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import { fetchRoadRoute } from './routing.ts';
 import { buildGpxTrackXml, isTrailRoute } from './trailFidelity.ts';
@@ -146,6 +147,7 @@ const CONNECTOR_AVG_KMH = 65;
 const CLOSED_LOOP_THRESHOLD_KM = 5;
 const CONNECTOR_NOT_NEEDED_KM = 0.2;
 const LEG_CONTINUITY_MAX_KM = 0.5;
+const TRACK_ENDPOINT_MAX_KM = TRACK_ALIGNMENT_METERS / 1000;
 const BIKE_SAFE_RANGE_FACTOR = 0.85;
 const DEFAULT_MAX_ROUTED_CANDIDATES = 6;
 const SAVED_PLANS_STORAGE_KEY_PREFIX = 'rocketmoto-saved-ride-plans-v1';
@@ -180,14 +182,17 @@ function pointsWithinKm(
 }
 
 function hasOnlyValidCoords(points: readonly LatLng[]): boolean {
-  return points.length > 0 && points.every((pt) => isValidCoord(pt));
+  for (const point of points) {
+    if (!isValidCoord(point)) return false;
+  }
+  return points.length > 0;
 }
 
 function decodeValidRoadCacheTrack(
   route: Pick<RouteItem, 'roadCache' | 'waypoints' | 'startPoint' | 'endPoint'>,
 ): LatLng[] | null {
   const cache = route.roadCache;
-  if (!cache || !Array.isArray(route.waypoints) || route.waypoints.length < 2) {
+  if (!cache || !Array.isArray(route.waypoints) || route.waypoints.length < 2 || !hasOnlyValidCoords(route.waypoints)) {
     return null;
   }
   const parsed = parseRoadCacheRow(
@@ -204,8 +209,9 @@ function decodeValidRoadCacheTrack(
   if (
     !isValidCoord(route.startPoint) ||
     !isValidCoord(route.endPoint) ||
-    !pointsWithinKm(decoded[0], route.startPoint, LEG_CONTINUITY_MAX_KM) ||
-    !pointsWithinKm(decoded[decoded.length - 1], route.endPoint, LEG_CONTINUITY_MAX_KM)
+    !pointsWithinKm(decoded[0], route.startPoint, TRACK_ENDPOINT_MAX_KM) ||
+    !pointsWithinKm(decoded[decoded.length - 1], route.endPoint, TRACK_ENDPOINT_MAX_KM) ||
+    !assessTrackAlignment(route.waypoints, decoded).aligned
   ) {
     return null;
   }
@@ -215,7 +221,13 @@ function decodeValidRoadCacheTrack(
 export function resolvePathStatus(
   route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified' | 'roadCache' | 'waypoints' | 'startPoint' | 'endPoint'>,
 ): PathStatus {
-  const hasRoadCache = decodeValidRoadCacheTrack(route) !== null;
+  return classifyPath(route, decodeValidRoadCacheTrack(route) !== null);
+}
+
+function classifyPath(
+  route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified'>,
+  hasRoadCache: boolean,
+): PathStatus {
   if (isTrailRoute(route)) {
     // Never infer trail verification from a cached path alone.
     return route.trailVerified === true && hasRoadCache ? 'verified_track' : 'approximate_corridor';
@@ -223,9 +235,7 @@ export function resolvePathStatus(
   return hasRoadCache ? 'saved_road' : 'approximate_corridor';
 }
 
-function resolveRouteTrack(route: Pick<RouteItem, 'roadCache' | 'waypoints' | 'startPoint' | 'endPoint'>): LatLng[] {
-  const decoded = decodeValidRoadCacheTrack(route);
-  if (decoded && decoded.length >= 2) return decoded;
+function fallbackTrack(route: Pick<RouteItem, 'waypoints' | 'startPoint' | 'endPoint'>): LatLng[] {
   if (route.waypoints.length >= 2) {
     return route.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }));
   }
@@ -285,6 +295,7 @@ export function checkPlannedLoopGpxReadiness(
     | 'outboundGeometry'
     | 'returnGeometry'
     | 'routeTrack'
+    | 'waypoints'
   > & Partial<Pick<PlannedRideLoop, 'origin' | 'startPoint' | 'endPoint' | 'isClosedLoop' | 'returnMode'>>,
 ): PlannedGpxReadiness {
   const reasons: string[] = [];
@@ -303,6 +314,8 @@ export function checkPlannedLoopGpxReadiness(
     hasOnlyValidCoords(plan.routeTrack);
   if (!hasValidTrack) {
     reasons.push('Route track geometry is missing or contains invalid coordinates.');
+  } else if (plan.pathStatus !== 'approximate_corridor' && !assessTrackAlignment(plan.waypoints, plan.routeTrack).aligned) {
+    reasons.push('Route track must pass within 250 m of each shaping waypoint in order before ready GPX export.');
   }
 
   const hasOrigin = isValidCoord(plan.origin);
@@ -313,10 +326,10 @@ export function checkPlannedLoopGpxReadiness(
   } else if (hasValidTrack) {
     const trackStart = plan.routeTrack[0];
     const trackEnd = plan.routeTrack[plan.routeTrack.length - 1];
-    if (!pointsWithinKm(trackStart, plan.startPoint, LEG_CONTINUITY_MAX_KM)) {
+    if (!pointsWithinKm(trackStart, plan.startPoint, TRACK_ENDPOINT_MAX_KM)) {
       reasons.push('Route track does not start at the route start point — discontinuous path rejected from ready GPX.');
     }
-    if (!pointsWithinKm(trackEnd, plan.endPoint, LEG_CONTINUITY_MAX_KM)) {
+    if (!pointsWithinKm(trackEnd, plan.endPoint, TRACK_ENDPOINT_MAX_KM)) {
       reasons.push('Route track does not end at the route end point — discontinuous path rejected from ready GPX.');
     }
   }
@@ -560,11 +573,12 @@ function buildScoredCandidate(params: {
     };
   }
 
-  const pathStatus = resolvePathStatus(route);
+  const savedTrack = decodeValidRoadCacheTrack(route);
+  const pathStatus = classifyPath(route, savedTrack !== null);
   const reusesVerifiedPath = pathStatus === 'verified_track';
   const isClosedLoop = haversineKm(route.startPoint, route.endPoint) <= CLOSED_LOOP_THRESHOLD_KM;
   const roadPrefMatched = matchesRoadPreference(route, roadPreference);
-  const routeTrack = resolveRouteTrack(route);
+  const routeTrack = savedTrack ?? fallbackTrack(route);
 
   const gpxReadiness = checkPlannedLoopGpxReadiness({
     surface: route.surface,
@@ -579,6 +593,7 @@ function buildScoredCandidate(params: {
     outboundGeometry: outbound.geometry,
     returnGeometry: back.geometry,
     routeTrack,
+    waypoints: route.waypoints,
   });
 
   const compatibilityNotes: string[] = [];

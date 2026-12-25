@@ -49,7 +49,7 @@ import {
 } from '../lib/routeProximity';
 import { loadRouteRoadCache } from '../lib/roadCache';
 import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
-import { assessRouteConfidence, type RouteProvenanceMeta } from '../lib/routeConfidence';
+import { assessRouteConfidence, buildRouteDownload, type RouteProvenanceMeta } from '../lib/routeConfidence';
 import { buildRideBriefing } from '../lib/rideBriefing';
 import {
   formatConditionAge,
@@ -65,9 +65,7 @@ import {
 } from '../lib/routeConditionsBackend';
 import {
   buildGoogleMapsSegments,
-  buildGpxTrackXml,
   GOOGLE_MAPS_MAX_INTERMEDIATE,
-  isUnverifiedTrailEstimate,
   isVerifiedTrailTrack,
   sanitizeGpxFilename,
 } from '../lib/trailFidelity';
@@ -110,8 +108,9 @@ export function RouteDetails() {
   const waypointsKey = route
     ? route.waypoints.map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`).join(';')
     : '';
-  const waypointsRef = useRef(route?.waypoints ?? []);
-  waypointsRef.current = route?.waypoints ?? [];
+  const trackKey = JSON.stringify([location.key, route?.id, route?.updatedAt, route?.waypoints]);
+  const routeRef = useRef(route);
+  routeRef.current = route;
 
   const [commentText, setCommentText] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
@@ -122,8 +121,15 @@ export function RouteDetails() {
   const [reportReason, setReportReason] = useState<RouteReport['reason']>('surface');
   const [reportDetails, setReportDetails] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [calculatedRoad, setCalculatedRoad] = useState<RoadRouteResult | null>(null);
-  const [provenance, setProvenance] = useState<RouteProvenanceMeta>({});
+  const [loadedTrack, setLoadedTrack] = useState<{
+    key: string;
+    road: RoadRouteResult | null;
+    provenance: RouteProvenanceMeta;
+  } | null>(null);
+  // Effects run after render. Never expose a previous route's actions during that window.
+  const trackReady = loadedTrack?.key === trackKey;
+  const calculatedRoad = trackReady ? loadedTrack.road : null;
+  const provenance: RouteProvenanceMeta = trackReady ? loadedTrack.provenance : {};
   const [conditions, setConditions] = useState<RouteCondition[]>([]);
   const [conditionsLoading, setConditionsLoading] = useState(false);
   const [conditionsSupported, setConditionsSupported] = useState(true);
@@ -172,8 +178,6 @@ export function RouteDetails() {
   // Reset state when route changes.
   useEffect(() => {
     conditionsReqIdRef.current += 1;
-    setCalculatedRoad(null);
-    setProvenance({});
     setConditions([]);
     setConditionsSupported(true);
     setConditionsLoading(false);
@@ -207,7 +211,6 @@ export function RouteDetails() {
   const handleSelectNearbyRoute = useCallback(
     (routeId: string) => {
       if (!routeId || routeId === id) return;
-      setCalculatedRoad(null);
       navigate(`/routes/${routeId}`);
       window.scrollTo?.({ top: 0, behavior: 'auto' });
     },
@@ -236,49 +239,22 @@ export function RouteDetails() {
 
   // Lazily load cached road geometry for this route by ID.
   // Never calls OSRM when viewing routes.
-  useEffect(() => {
-    setCalculatedRoad(null);
-    if (!route?.id || !waypointsKey) return;
-    const controller = new AbortController();
-    let cancelled = false;
-    loadRouteRoadCache(route.id, waypointsRef.current, { signal: controller.signal })
-      .then((cached) => {
-        if (cancelled || controller.signal.aborted) return;
-        setCalculatedRoad(cached ?? null);
-      })
-      .catch(() => {
-        if (!cancelled && !controller.signal.aborted) {
-          setCalculatedRoad(null);
-        }
-      });
-    return () => {
-      cancelled = true;
-      controller.abort();
-    };
-  }, [route?.id, waypointsKey]);
-
   // Lazily load provenance & briefing metadata (RM-101 / RM-107).
   useEffect(() => {
-    setProvenance({});
-    if (!route?.id) return;
+    setLoadedTrack(null);
+    const current = routeRef.current;
+    if (!current) return;
     const controller = new AbortController();
-    let cancelled = false;
-    loadRouteProvenanceMeta(route.id, { signal: controller.signal, localFallback: route })
-      .then((meta) => {
-        if (!cancelled && !controller.signal.aborted) {
-          setProvenance(meta);
-        }
-      })
-      .catch(() => {
-        if (!cancelled && !controller.signal.aborted) {
-          setProvenance({});
-        }
-      });
-    return () => {
-      cancelled = true;
-      controller.abort();
-    };
-  }, [route?.id, route]);
+    const { signal } = controller;
+    // Publish both sources together so a slower GPX import always takes priority.
+    Promise.all([
+      loadRouteRoadCache(current.id, current.waypoints, { signal }).catch(() => null),
+      loadRouteProvenanceMeta(current.id, { signal, localFallback: current }).catch(() => ({})),
+    ]).then(([road, provenance]) => {
+      if (!signal.aborted) setLoadedTrack({ key: trackKey, road, provenance });
+    });
+    return () => controller.abort();
+  }, [trackKey]);
 
   const refreshConditions = useCallback(async (routeId: string, signal?: AbortSignal) => {
     const reqId = ++conditionsReqIdRef.current;
@@ -431,10 +407,10 @@ export function RouteDetails() {
 
   const mapsSegments = buildGoogleMapsSegments(route.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
   const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
-  const isVerifiedTrail = isVerifiedTrailTrack(route, calculatedRoad?.geometry);
-  const isTrailEstimate = isUnverifiedTrailEstimate(route, calculatedRoad?.geometry);
   const hasPreservedGpx = Boolean(provenance.preservedTrack && provenance.preservedTrack.length >= 2);
   const confidenceAssessment = assessRouteConfidence(route, calculatedRoad?.geometry, provenance);
+  const isVerifiedTrail = confidenceAssessment.isExplicitlyVerified && isVerifiedTrailTrack(route, calculatedRoad?.geometry);
+  const isTrailEstimate = confidenceAssessment.isTrail && !isVerifiedTrail;
   const briefing = buildRideBriefing(route, {
     road: calculatedRoad,
     distanceFromUserKm: stats.distanceFromUserKm,
@@ -445,15 +421,9 @@ export function RouteDetails() {
     : `https://www.google.com/maps/dir/?api=1&destination=${route.startPoint.lat},${route.startPoint.lng}&travelmode=driving`;
 
   const handleDownloadGpx = () => {
+    if (!trackReady) return;
     // Preserve exact imported GPX track geometry whenever present.
-    const trackPoints = hasPreservedGpx
-      ? provenance.preservedTrack!
-      : hasSavedRoadTrack
-        ? calculatedRoad!.geometry
-        : route.waypoints;
-    const xml = buildGpxTrackXml(route, trackPoints, route.waypoints, {
-      isEstimate: isTrailEstimate && !hasPreservedGpx,
-    });
+    const xml = buildRouteDownload(route, calculatedRoad?.geometry, provenance.preservedTrack, confidenceAssessment);
     const blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -762,46 +732,57 @@ export function RouteDetails() {
                 height={430}
                 label={`Interactive map for ${normalizeDisplayText(route.title)}`}
               />
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
-                <span style={{ flex: '1 1 240px' }}>
-                  {calculatedRoad
-                    ? `Saved road route: ${formatDistance(calculatedRoad.distanceKm, distanceUnit)} · ${formatDuration(calculatedRoad.durationMinutes)} (OpenStreetMap data).`
-                    : isAuthor
-                      ? 'Showing approximate waypoint corridor. Use Edit to calculate and save road geometry.'
-                      : 'Showing approximate waypoint corridor. Road geometry is calculated when the route owner creates or edits this route.'}
-                  {' '}Use Download GPX track for offline fidelity — Google Maps may reroute onto faster paved roads.
-                </span>
-              </div>
-              {isVerifiedTrail && (
-                <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ok)', fontWeight: 600 }}>
-                  Verified trail track — matches saved shaping points and cached geometry.
-                </p>
-              )}
-              {isTrailEstimate && (
-                <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--course)', fontWeight: 600 }}>
-                  Estimated trail corridor — path is unverified. Download the GPX and verify local forest/BLM maps before riding.
-                </p>
+              {trackReady && (
+                <>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
+                    <span style={{ flex: '1 1 240px' }}>
+                      {calculatedRoad
+                        ? `Saved road route: ${formatDistance(calculatedRoad.distanceKm, distanceUnit)} · ${formatDuration(calculatedRoad.durationMinutes)} (OpenStreetMap data).`
+                        : isAuthor
+                          ? 'Showing approximate waypoint corridor. Use Edit to calculate and save road geometry.'
+                          : 'Showing approximate waypoint corridor. Road geometry is calculated when the route owner creates or edits this route.'}
+                      {' '}Google Maps may reroute onto faster paved roads.
+                      {' '}{hasPreservedGpx
+                        ? 'Download GPX track uses the original import.'
+                        : hasSavedRoadTrack
+                          ? 'Download GPX track uses the saved path.'
+                          : 'Download GPX track connects waypoints with straight lines only.'}
+                    </span>
+                  </div>
+                  {isVerifiedTrail && (
+                    <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ok)', fontWeight: 600 }}>
+                      Verified trail track — matches saved shaping points and cached geometry.
+                    </p>
+                  )}
+                  {isTrailEstimate && (
+                    <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--course)', fontWeight: 600 }}>
+                      Estimated trail corridor — path is unverified. Download the GPX and verify local forest/BLM maps before riding.
+                    </p>
+                  )}
+                </>
               )}
             </div>
 
-            <RouteConfidencePanel
-              assessment={confidenceAssessment}
-              provenance={provenance}
-              referenceTrack={hasSavedRoadTrack ? calculatedRoad!.geometry : route.waypoints}
-              candidateTrack={calculatedRoad?.geometry ?? null}
-              canProposeCorrection={Boolean(activeUser)}
-              isLive={live}
-              isAuthor={isAuthor}
-              pickingCorrectionPoints={pickingCorrection}
-              correctionPoints={correctionPoints}
-              onTogglePickMode={(next) => {
-                setPickingCorrection(next);
-                if (next) setPickingConditionPin(false);
-              }}
-              onUndoCorrectionPoint={() => setCorrectionPoints((prev) => prev.slice(0, -1))}
-              onClearCorrectionPoints={() => setCorrectionPoints([])}
-              onSubmitCorrection={handleSubmitCorrection}
-            />
+            {trackReady && (
+              <RouteConfidencePanel
+                assessment={confidenceAssessment}
+                provenance={provenance}
+                referenceTrack={hasSavedRoadTrack ? calculatedRoad!.geometry : route.waypoints}
+                candidateTrack={calculatedRoad?.geometry ?? null}
+                canProposeCorrection={Boolean(activeUser)}
+                isLive={live}
+                isAuthor={isAuthor}
+                pickingCorrectionPoints={pickingCorrection}
+                correctionPoints={correctionPoints}
+                onTogglePickMode={(next) => {
+                  setPickingCorrection(next);
+                  if (next) setPickingConditionPin(false);
+                }}
+                onUndoCorrectionPoint={() => setCorrectionPoints((prev) => prev.slice(0, -1))}
+                onClearCorrectionPoints={() => setCorrectionPoints([])}
+                onSubmitCorrection={handleSubmitCorrection}
+              />
+            )}
 
             <RouteConditionsPanel
               routeId={route.id}
@@ -828,15 +809,19 @@ export function RouteDetails() {
               onModerateCondition={handleModerateCondition}
             />
 
-            <RideExtras
-              route={route}
-              calculatedRoad={calculatedRoad}
-              provenance={provenance}
-              conditions={conditions}
-              conditionsSupported={conditionsSupported}
-              conditionsLoading={conditionsLoading}
-              conditionsError={conditionsError}
-            />
+            {trackReady ? (
+              <RideExtras
+                route={route}
+                calculatedRoad={calculatedRoad}
+                provenance={provenance}
+                conditions={conditions}
+                conditionsSupported={conditionsSupported}
+                conditionsLoading={conditionsLoading}
+                conditionsError={conditionsError}
+              />
+            ) : (
+              <p className="panel">Loading ride tools…</p>
+            )}
 
             <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
               <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: 0 }}>
@@ -943,20 +928,31 @@ export function RouteDetails() {
           </div>
 
           <aside style={{ display: 'grid', gap: '1.25rem', minWidth: 0 }}>
-            <RideBriefingPanel
-              route={route}
-              briefing={briefing}
-              distanceUnit={distanceUnit}
-              activeLocationLabel={activeLocation?.label ?? null}
-              mapsSegments={mapsSegments}
-              googleToStartUrl={googleToStartUrl}
-              onDownloadGpx={handleDownloadGpx}
-              creatorName={creator?.displayName}
-              creatorBike={creator?.bike || undefined}
-              showBookmarkCount={!live}
-              bookmarkCount={stats.bookmarkCount}
-              completionCount={stats.completionCount}
-            />
+            {trackReady ? (
+              <RideBriefingPanel
+                route={route}
+                briefing={briefing}
+                distanceUnit={distanceUnit}
+                activeLocationLabel={activeLocation?.label ?? null}
+                mapsSegments={mapsSegments}
+                navigationWarning={confidenceAssessment.trackWarning
+                  ? `${confidenceAssessment.trackWarning} Google Maps calculates directions from waypoints and may take a different road. ${hasPreservedGpx
+                    ? 'The GPX download preserves the original import.'
+                    : 'The GPX download keeps the mismatched path.'}`
+                  : !hasPreservedGpx && !hasSavedRoadTrack
+                    ? 'The GPX is an estimate. Straight lines connect the waypoints.'
+                    : undefined}
+                googleToStartUrl={googleToStartUrl}
+                onDownloadGpx={handleDownloadGpx}
+                creatorName={creator?.displayName}
+                creatorBike={creator?.bike || undefined}
+                showBookmarkCount={!live}
+                bookmarkCount={stats.bookmarkCount}
+                completionCount={stats.completionCount}
+              />
+            ) : (
+              <p className="panel" role="status">Loading saved track…</p>
+            )}
 
             <div className="panel" style={{ display: 'grid', gap: '0.85rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>

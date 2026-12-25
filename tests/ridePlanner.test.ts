@@ -975,3 +975,31 @@ test('RM-101/202: GPX readiness rejects discontinuous legs, trail bypasses, and 
   assert.equal(closedRes.plans[0].gpxReady, true);
   assert.equal(buildReadyPlannedLoopGpx(closedRes.plans[0]).ok, true);
 });
+
+test('RM-003/101/202: matched metadata and endpoints cannot mask a bypass in a road or verified trail', async () => {
+  const base = CATALOG[0];
+  const shortcut = [base.startPoint, base.endPoint];
+  for (const surface of ['paved', 'gravel'] as const) {
+    const route = {
+      ...base, surface, trailVerified: true,
+      roadCache: makeRoadCache(base.waypoints, shortcut, 18, 30),
+    };
+    assert.equal(resolvePathStatus(route), 'approximate_corridor');
+    const result = await planMyRideWithRouting({
+      origin: PEORIA_ORIGIN, originLabel: 'Peoria', timeBudgetMinutes: 240,
+      activeBike: null, terrainPreference: 'any', roadPreference: 'any', existingRoutes: [route],
+    }, { fetchImpl: (async (url: string) => makeMockOsrmResponse(url, 42_000, 2_100)) as typeof fetch });
+    const plan = result.plans[0];
+    assert.equal(plan.gpxReady, false);
+    assert.equal(buildReadyPlannedLoopGpx(plan).ok, false);
+    assert.deepEqual(plan.routeTrack, base.waypoints);
+    assert.match(buildPlannedLoopGpx(plan), /<trkpt/);
+    const altered = {
+      ...plan, routeTrack: shortcut, gpxReady: true,
+      pathStatus: surface === 'paved' ? 'saved_road' as const : 'verified_track' as const,
+    };
+    const ready = buildReadyPlannedLoopGpx(altered);
+    assert.equal(ready.ok, false);
+    if (!ready.ok) assert.ok(ready.reasons.some(reason => reason.includes('shaping waypoint')));
+  }
+});

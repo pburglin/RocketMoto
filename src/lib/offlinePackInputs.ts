@@ -1,3 +1,4 @@
+import { assessTrackAlignment, TRACK_ALIGNMENT_METERS } from './trackAlignment.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import {
   isValidLatLng,
@@ -28,6 +29,7 @@ export interface ResolvedOfflineTrack {
   source: OfflineTrackSourceKind;
   isPreservedGpx: boolean;
   isValidatedSavedRoad: boolean;
+  trackWarning?: string;
   isFallback: boolean;
   label: string;
 }
@@ -68,6 +70,17 @@ export function isTrackContinuousWithRoute(
     pointsWithinKm(trackPoints[0], route.startPoint, LEG_CONTINUITY_MAX_KM) &&
     pointsWithinKm(trackPoints[trackPoints.length - 1], route.endPoint, LEG_CONTINUITY_MAX_KM)
   );
+}
+
+export function savedTrackWarning(
+  route: Pick<RouteItem, 'waypoints' | 'startPoint' | 'endPoint'>,
+  track: readonly LatLng[],
+): string | undefined {
+  const toleranceKm = TRACK_ALIGNMENT_METERS / 1000;
+  if (assessTrackAlignment(route.waypoints, track).aligned &&
+      pointsWithinKm(track[0], route.startPoint, toleranceKm) &&
+      pointsWithinKm(track[track.length - 1], route.endPoint, toleranceKm)) return undefined;
+  return 'Waypoint mismatch. Unverified track for comparison only. Do not navigate.';
 }
 
 export function decodeValidatedRouteRoadCache(
@@ -134,39 +147,19 @@ export function resolveOfflineTrackSource(params: {
     };
   }
 
-  const fromCalculated = sanitizeLatLngArray(calculatedRoad?.geometry);
-  if (fromCalculated.length >= 2 && isTrackContinuousWithRoute(fromCalculated, route)) {
+  const road = [calculatedRoad?.geometry, cachedGeometry].find(
+    (points): points is readonly LatLng[] => !!points && isTrackContinuousWithRoute(points, route),
+  ) ?? decodeValidatedRouteRoadCache(route);
+  if (road) {
+    const trackWarning = savedTrackWarning(route, road);
     return {
-      trackPoints: fromCalculated,
+      trackPoints: sanitizeLatLngArray(road),
       source: 'saved_road',
       isPreservedGpx: false,
-      isValidatedSavedRoad: true,
+      isValidatedSavedRoad: !trackWarning,
       isFallback: false,
-      label: 'Saved road geometry',
-    };
-  }
-
-  const fromCached = sanitizeLatLngArray(cachedGeometry);
-  if (fromCached.length >= 2 && isTrackContinuousWithRoute(fromCached, route)) {
-    return {
-      trackPoints: fromCached,
-      source: 'saved_road',
-      isPreservedGpx: false,
-      isValidatedSavedRoad: true,
-      isFallback: false,
-      label: 'Saved road geometry',
-    };
-  }
-
-  const fromRouteCache = decodeValidatedRouteRoadCache(route);
-  if (fromRouteCache && fromRouteCache.length >= 2) {
-    return {
-      trackPoints: fromRouteCache,
-      source: 'saved_road',
-      isPreservedGpx: false,
-      isValidatedSavedRoad: true,
-      isFallback: false,
-      label: 'Saved road geometry',
+      label: trackWarning ? 'Saved road geometry (unverified)' : 'Saved road geometry',
+      trackWarning,
     };
   }
 

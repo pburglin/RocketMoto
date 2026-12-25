@@ -303,3 +303,22 @@ test('RM-301: paved waypoint GPX warns about the estimate', () => {
   assert.match(pack.gpxXml, /<desc>.*Waypoint estimate — unverified path.*<\/desc>/);
   assert.doesNotMatch(pack.gpxXml, /Estimated trail corridor/);
 });
+
+test('RM-003/301: legacy verified downloads are rechecked in memory before display and export', () => {
+  const storage = makeMemoryStorage();
+  const route = {
+    ...SAMPLE_ROUTE,
+    waypoints: [SAMPLE_ROUTE.startPoint, { lat: 34.1, lng: -112.7 }, SAMPLE_ROUTE.endPoint],
+  };
+  const legacy = buildOfflineRoutePackage({ route, trackPoints: SAMPLE_ROUTE.waypoints, trackSource: 'saved_road' });
+  delete legacy.trackWarning;
+  delete legacy.alignmentChecked;
+  legacy.pathStatus = 'verified_track';
+  legacy.gpxXml = '<gpx/>';
+  assert.equal(saveOfflinePack(legacy, storage).ok, true);
+  const loaded = getOfflinePack(route.id, storage)!;
+  assert.equal(loaded.pathStatus, 'approximate_corridor');
+  assert.deepEqual(loaded.trackPoints, SAMPLE_ROUTE.waypoints);
+  assert.match(loaded.gpxXml, /Waypoint mismatch/);
+  assert.equal(legacy.gpxXml, '<gpx/>');
+});

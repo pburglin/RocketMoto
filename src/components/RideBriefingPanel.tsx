@@ -10,6 +10,7 @@ interface RideBriefingPanelProps {
   distanceUnit: DistanceUnit;
   activeLocationLabel: string | null;
   mapsSegments: GoogleMapsSegment[];
+  navigationWarning?: string;
   googleToStartUrl: string;
   onDownloadGpx: () => void;
   creatorName?: string;
@@ -80,6 +81,7 @@ export function RideBriefingPanel({
   distanceUnit,
   activeLocationLabel,
   mapsSegments,
+  navigationWarning,
   googleToStartUrl,
   onDownloadGpx,
   creatorName,
@@ -249,8 +251,13 @@ export function RideBriefingPanel({
 
       {/* Navigation handoff & GPX */}
       <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem', display: 'grid', gap: '0.5rem' }}>
+        {navigationWarning && (
+          <p id="navigation-warning" role="status" style={{ margin: 0, fontWeight: 600 }}>
+            {navigationWarning}
+          </p>
+        )}
         {mapsSegments.length === 1 ? (
-          <a href={mapsSegments[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          <a aria-describedby={navigationWarning ? 'navigation-warning' : undefined} href={mapsSegments[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
             <ExternalLink size={15} aria-hidden="true" />
             Open route in Google Maps
           </a>
@@ -262,6 +269,7 @@ export function RideBriefingPanel({
             {mapsSegments.map((seg) => (
               <a
                 key={seg.index}
+                aria-describedby={navigationWarning ? 'navigation-warning' : undefined}
                 href={seg.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -274,13 +282,13 @@ export function RideBriefingPanel({
           </div>
         )}
 
-        <button type="button" className="btn btn-secondary" onClick={onDownloadGpx}>
+        <button type="button" className="btn btn-secondary" aria-describedby={navigationWarning ? 'navigation-warning' : undefined} onClick={onDownloadGpx}>
           <Download size={15} aria-hidden="true" />
           Download GPX track
         </button>
 
         <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--ink-dim)', lineHeight: 1.4 }}>
-          Google Maps may reroute onto faster paved roads. Use the GPX track for precise route following.
+          Google Maps may reroute onto faster paved roads. Check the GPX track against local maps before riding.
         </p>
 
         <a href={googleToStartUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">

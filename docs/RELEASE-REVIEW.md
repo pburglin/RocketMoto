@@ -13,6 +13,16 @@ Baseline is GitHub main at ac95b33. The local ledger commit is cd71137. The loca
 
 The Netlify production command validates the existing public schema and builds the frontend. It does not install SQL. Apply only missing migrations from `20261224000200` through `20261224000600` in version order on a staging copy with real PostGIS and authentication. Verify guest access, two rider accounts, moderation, private sharing, browser payload and recovery before promotion. If riders have contributed records, roll back the application only. Never drop populated tables.
 
+### Guest preflight for migrations 8–12
+
+Netlify runs `node scripts/check-production.mjs` before building production. It requires an HTTPS Supabase URL and a public publishable or anon key. Every probe uses `HEAD`, refuses redirects and times out after 15 seconds. Errors identify the failed check without logging credentials, response bodies or rider records.
+
+- Public tables must allow zero-row projections for routes, stages, conditions and public user identities.
+- The bounded Explore RPC and both leaderboard RPCs must accept one-item requests. Explore uses a small bounding box with map pins disabled. The shared-trip lookup uses a fresh synthetic UUID without creating a share.
+- After confirming public identity access, each separate `users` projection for `location`, `theme` and `distance_unit` must return HTTP 401 or 403 at `limit=0`. Missing columns, server errors and successful private reads block release.
+
+Run `node --test tests/preflight.test.ts` offline with mock responses. These probes check guest HTTP access only. Verify response contents, owner profile access, share creation and revocation, trip and Passport isolation, and authenticated policies separately on staging.
+
 No hosted staging environment exists yet. The local PostGIS tests emulate identity claims. They do not cover GoTrue, PostgREST grants, session refresh or Netlify configuration. Before production, verify a guest and two distinct accounts through the hosted client, including profile updates and isolation, with synthetic data.
 
 ## What counts as evidence

@@ -364,6 +364,9 @@ export async function prepareOwnerTripGpxExport(
         entry.reversed,
         provenanceByRouteId.get(entry.routeId),
       );
+      if (resolved.trackWarning) {
+        warnings.push(`Day ${day.dayNumber}, ride ${idx + 1}. ${resolved.trackWarning}`);
+      }
       if (resolved.preservedRejected) {
         rejectedPreservedCount += 1;
       }

@@ -400,3 +400,27 @@ test('prepareOwnerTripGpxExport stops immediately when aborted or stale guard fl
   });
   assert.equal(preAborted.status, 'cancelled');
 });
+
+test('RM-003/302: personal export warns on a saved trail bypass, preserves reversed points and keeps shares sparse', async () => {
+  const route = makeRoute('trail', 'Trail', { surface: 'gravel', tags: ['dirt'], trailVerified: true });
+  const bypass = [route.startPoint, { lat: 34.35, lng: -112.66 }, route.endPoint];
+  route.roadCache = { waypoints: route.waypoints, polyline: encodePolyline5(bypass), distanceKm: 45, durationMinutes: 65 };
+  const routes = new Map([[route.id, route]]);
+  let trip = createTrip('Test');
+  trip = addRideToDay(trip, trip.days[0].id, route.id, { route, reversed: true });
+  trip = updateRidePrivateNote(trip, trip.days[0].id, trip.days[0].rides[0].id, 'Private ride note');
+  const result = await prepareOwnerTripGpxExport({ trip, existingRoutesById: routes });
+  assert.equal(result.status, 'ready');
+  assert.ok(result.warnings.some(w => /Day 1, ride 1.*Waypoint mismatch/.test(w)));
+  assert.match(result.xml, /Waypoint mismatch.*Unverified track/);
+  assert.match(result.xml, /<trkpt lat="34.540000"[^]*<trkpt lat="34.350000" lon="-112.660000"[^]*<trkpt lat="34.200000"/);
+  assert.doesNotMatch(result.xml, /Private ride note|Waypoint estimate/);
+  const shared = buildGpxFromSharedSnapshot(buildSharedTripSnapshot(trip, routes));
+  assert.match(shared, /Waypoint estimate/);
+  assert.doesNotMatch(shared, /Private ride note|-112.660000|Waypoint mismatch/);
+  const original = buildTripGpxXml(trip, routes, {
+    provenanceByRouteId: new Map([[route.id, { preservedTrack: route.waypoints }]]),
+  });
+  assert.match(original, /Preserved original GPX track/);
+  assert.doesNotMatch(original, /Waypoint mismatch|-112.660000/);
+});

@@ -1,4 +1,5 @@
 import { haversineKm } from './geo.ts';
+import { savedTrackWarning } from './offlinePackInputs.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import type { RouteProvenanceMeta } from './routeConfidence.ts';
 import { isUnverifiedTrailEstimate } from './trailFidelity.ts';
@@ -384,6 +385,7 @@ export interface ResolvedTripTrack {
   isEstimate: boolean;
   isUnverifiedTrail: boolean;
   preservedRejected: boolean;
+  trackWarning?: string;
 }
 
 export interface TripGpxSourceCounts {
@@ -414,7 +416,7 @@ export function resolveEffectiveTripTrack(
         points: reversed ? [...preserved].reverse() : [...preserved],
         source: 'preserved_gpx',
         isEstimate: false,
-        isUnverifiedTrail: isUnverifiedTrailEstimate(route, preserved),
+        isUnverifiedTrail: isUnverifiedTrailEstimate(route, null),
         preservedRejected: false,
       };
     }
@@ -432,12 +434,15 @@ export function resolveEffectiveTripTrack(
         route.waypoints,
       )
     : null;
-  if (cached && isValidTrackGeometry(cached.geometry, expectedStart, expectedEnd)) {
+  if (cached && isValidTrackGeometry(cached.geometry, expectedStart, expectedEnd) &&
+      isValidTrackGeometry(cached.geometry, route.startPoint, route.endPoint)) {
+    const trackWarning = savedTrackWarning(route, cached.geometry);
     return {
       points: reversed ? [...cached.geometry].reverse() : [...cached.geometry],
       source: 'cached_road',
       isEstimate: false,
-      isUnverifiedTrail: isUnverifiedTrailEstimate(route, cached.geometry),
+      trackWarning,
+      isUnverifiedTrail: isUnverifiedTrailEstimate(route, trackWarning ? null : cached.geometry),
       preservedRejected,
     };
   }
@@ -1174,6 +1179,7 @@ export function buildTripGpxXml(
 
       const trackTitle = `Day ${day.dayNumber}: ${route.title}${entry.reversed ? ' (Reversed)' : ''}${track.isEstimate ? ' (Waypoint estimate)' : ''}`;
       const trkDescParts = [
+        track.trackWarning,
         track.source === 'preserved_gpx' ? 'Preserved original GPX track.' : '',
         track.isEstimate ? SPARSE_TRACK_ESTIMATE_NOTE : '',
         track.isUnverifiedTrail ? UNVERIFIED_TRAIL_NOTE : '',

@@ -158,3 +158,11 @@ Execute these checks in order against RocketMoto-v2's stored path, map view, GPX
    3. Verify northern anchor reaches **SR-95** (east of Natural Bridges National Monument, ~`MP 32.69`).
    4. Confirm surface metadata accurately distinguishes the paved approach/top segments from the **~`3-mile` unpaved gravel switchbacks** and surfaces the UDOT oversize/overweight prohibition plus BLM *Visit with Respect* note.
    5. Fetch the UDOT highway log PDF directly (outside this tool-limited session) to lock the exact grade (`10%` vs `11%`) and sub-milepost paved/gravel transitions.
+
+## Walker Lake and New Castle–Buford · 2026-12-24
+
+Compared saved public polylines with agency lines in WGS84. Sample every 100 m along each continuous line starting at its first point, measure to the nearest segment in local metres, and never bridge gaps between separate agency features. Distances are approximate. This tests road proximity only. Neither source establishes current access or safe riding conditions.
+
+- Walker Lake Highway, `5b6ee717-b444-4fa3-8f52-ac7cc63f9fa0`. The [Nevada DOT route layer](https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1) identifies US95N as RouteID 12MI. Of 551 saved-track samples, 549 fall within 100 m and all within 250 m. The middle waypoint is about 2,280 m from the agency line and 2,281 m from the saved track. The nearest saved vertex lies on the agency line to metre precision. Review the intended stop before moving it. Retain the track.
+- New Castle–Buford, `f6ffc1a9-918d-4cfa-8b84-70430e39105e`. All 375 samples of four [Forest Service road sections](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0) named NEW CASTLE - BUFORD, ID 245.1, fall within 11 m of the saved line. In reverse, only 389 of 1,001 saved samples lie within 250 m of these sections. The middle waypoint misses the track by 1,389 m. Check county approaches and the intended stop separately. Limited federal coverage cannot establish a detour.
+- At 390 and 1,366 px, after geometry loaded, both local previews showed waypoint 2 warnings. Google Maps URLs retained the original middle coordinates. Downloads contained 309 and 1,899 points respectively. No external navigation or live edits.

@@ -8,6 +8,11 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Release review · 18:46 Arizona
+
+- RM-003, 101, 107, 301–302. [Agency comparisons](road-evidence.md#walker-lake-and-new-castlebuford--2026-12-24) support retaining both tracks pending stop verification. Flag missed and out-of-order waypoints across route detail, offline packs and personal trip exports. A premature GPX click returned three straight points on Walker Lake. After fixing the race, a 1.5 s cache delay at 390 and 1366 px withheld the action until both sources settled. Downloads had 309 and 1,899 points and Maps links kept both original stops. Local offline recovery and deletion passed with simulated GPS. Physical devices still pending.
+- 332 tests passed with typecheck, build and diff checks. The release preflight passed all eight guest reads and three individual denials on the upgraded local stack. Production failed on explore_routes_in_bounds (404). Supabase CLI remains signed out. Keep main and Netlify unchanged until the target database is upgraded and validated. No rider or catalog data changed in production.
+
 ### Local verification · 18:38 Arizona
 
 - RM-001–002. Of 601 production photo references, 474 use Commons upload URLs. The lazy gallery and lightbox credit index covers 473. One file name includes an email address and was excluded from the index for privacy. Review that image and the remaining 127 references separately. Verify subject and rights before counting imports. The flagged barbed-wire image is from Skull Valley but does not establish the road. The [Bagdad town view by Martinoulis](https://commons.wikimedia.org/wiki/File:Bagdad_Arizona_01_2003.JPG) is a replacement candidate under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). No image was replaced. Chrome at 390 px showed the correct author and license for both test images as the lightbox advanced.

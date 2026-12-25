@@ -1,8 +1,10 @@
 import { haversineKm, polylineDistanceKm } from './geo.ts';
 import {
+  buildGpxTrackXml,
   isTrailRoute,
   isVerifiedTrailTrack,
 } from './trailFidelity.ts';
+import { assessTrackAlignment } from './trackAlignment.ts';
 import type { LatLng, RouteItem } from '../types.ts';
 
 export type ConfidenceTier =
@@ -53,6 +55,7 @@ export interface TechnicalSection {
 }
 
 export interface RouteConfidenceAssessment {
+  trackWarning?: string;
   tier: ConfidenceTier;
   badgeLabel: string;
   headline: string;
@@ -269,6 +272,26 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
   };
 }
 
+export function buildRouteDownload(
+  route: Pick<RouteItem, 'title' | 'description' | 'surface' | 'tags' | 'waypoints'>,
+  road: LatLng[] | null | undefined,
+  original: LatLng[] | null | undefined,
+  assessment: RouteConfidenceAssessment,
+): string {
+  if (isValidTrack(original)) return buildGpxTrackXml(route, original, route.waypoints);
+
+  const saved = isValidTrack(road);
+  const warning = !saved
+    ? 'Estimate only. Straight lines connect the saved waypoints.'
+    : assessment.trackWarning;
+  const metadata = warning
+    ? { ...route, description: `[${warning}] ${route.description || ''}` }
+    : route;
+  return buildGpxTrackXml(metadata, saved ? road : route.waypoints, route.waypoints, {
+    isEstimate: assessment.isTrail && !assessment.isExplicitlyVerified,
+  });
+}
+
 /**
  * Classifies route confidence strictly from explicit evidence.
  * NEVER infers verification from a cached OSRM/road path alone.
@@ -285,6 +308,36 @@ export function assessRouteConfidence(
   const hasImportedGpx = Boolean(provenance.importedFromGpx || isValidTrack(provenance.preservedTrack));
   const preservedTrackPointCount = isValidTrack(provenance.preservedTrack) ? provenance.preservedTrack.length : 0;
   const verifiedAt = normalizeIsoDate(provenance.verifiedAt);
+
+  if (hasMatchedRoad) {
+    const alignment = assessTrackAlignment(route.waypoints, roadGeometry);
+    if (!alignment.aligned) {
+      const missed = alignment.missedWaypointIndices.map(index => index + 1);
+      const trackWarning = [
+        'Saved track mismatch.',
+        missed.length && `Missed waypoint${missed.length === 1 ? '' : 's'} ${missed.join(', ')}.`,
+        alignment.endpointMismatch && 'Start or finish differs.',
+        alignment.outOfOrder && 'Waypoints occur out of order.',
+        Number.isFinite(alignment.maxOffsetMeters) && alignment.maxOffsetMeters > 0 &&
+          `Largest offset about ${Math.round(alignment.maxOffsetMeters)} m.`,
+      ].filter(Boolean).join(' ');
+      return {
+        tier: 'insufficient_evidence',
+        badgeLabel: 'Track mismatch',
+        headline: 'Check the saved track before riding',
+        detail: trackWarning,
+        trackWarning,
+        sourceLabel: provenance.provenanceSource || 'Saved route geometry',
+        verifiedAt: null,
+        hasImportedGpx,
+        originalFilename: provenance.originalFilename ?? null,
+        preservedTrackPointCount,
+        isTrail,
+        isLoop,
+        isExplicitlyVerified: false,
+      };
+    }
+  }
 
   // Explicit verification requires backend trailVerified === true AND matching loaded track geometry.
   // For trail routes we reuse isVerifiedTrailTrack directly.
