@@ -22,13 +22,15 @@
       "lng": 33.76689
     },
     "description": "Follow D030 east through the Araç area to the junction south of Kastamonu. The ride starts outside Safranbolu’s old town.",
-    "accessNote": "Allow extra time for town traffic. Both historic centres are outside this track.",
+    "accessNote": "Stay on D030. On Dec 25, 2026, KGM reported a closure on the alternate road via İhsangazi (37-50). Both historic centres are off this track. Check road and weather conditions before departure.",
     "surface": "paved",
     "difficulty": "Moderate",
     "sources": [
       "https://www.youtube.com/watch?v=6UsEPorCp3s",
       "https://www.openstreetmap.org/#map=10/41.253/33.278",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+      "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
     ],
     "photos": [
       {
@@ -62,7 +64,7 @@
       "state": "TR",
       "surface": "paved",
       "difficulty": "Moderate",
-      "roadNotes": "Allow extra time for town traffic. Both historic centres are outside this track.",
+      "roadNotes": "Stay on D030. On Dec 25, 2026, KGM reported a closure on the alternate road via İhsangazi (37-50). Both historic centres are off this track. Check road and weather conditions before departure.",
       "waypoints": [
         {
           "lat": 41.224224,
@@ -84,7 +86,9 @@
       "sources": [
         "https://www.youtube.com/watch?v=6UsEPorCp3s",
         "https://www.openstreetmap.org/#map=10/41.253/33.278",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+        "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Safranbolu approach",

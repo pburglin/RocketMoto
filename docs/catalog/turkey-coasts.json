@@ -4,7 +4,7 @@
     "title": "Alanya east coast to Anamur",
     "highway": "D400",
     "description": "Ride east through Gazipaşa on the Mediterranean coast. Follow D400 around headlands and through the mountain bends into Anamur.",
-    "accessNote": "Allow time for slow traffic on bends. Check tunnel restrictions and construction signs. Check KGM road notices before riding.",
+    "accessNote": "Stay on D400. On Dec 25, 2026, KGM reported a landslide closure on side road 33-66. Allow time for slow traffic on bends. Check tunnel restrictions and works before riding.",
     "surface": "paved",
     "difficulty": "Moderate",
     "start": {
@@ -39,7 +39,8 @@
     },
     "sources": [
       "https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride",
-      "https://yol.kgm.gov.tr/kapaliyollar/"
+      "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+      "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
     ],
     "photos": [
       {
@@ -73,7 +74,7 @@
       "state": "TR",
       "surface": "paved",
       "difficulty": "Moderate",
-      "roadNotes": "Allow time for slow traffic on bends. Check tunnel restrictions and construction signs. Check KGM road notices before riding.",
+      "roadNotes": "Stay on D400. On Dec 25, 2026, KGM reported a landslide closure on side road 33-66. Allow time for slow traffic on bends. Check tunnel restrictions and works before riding.",
       "waypoints": [
         {
           "lat": 36.49902,
@@ -106,7 +107,8 @@
       ],
       "sources": [
         "https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride",
-        "https://yol.kgm.gov.tr/kapaliyollar/"
+        "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+        "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "East of Alanya",

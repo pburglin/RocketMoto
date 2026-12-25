@@ -14,5 +14,10 @@ Motorcycle-access searches found no standing ban on these state-road segments. N
 
 - Cide to Sinop. A landslide closed km 16–17 of 010-11 on December 19. This supersedes the older work-only warning. Require confirmation of reopening.
 - Sinop to Samsun. Check temporary weather-related motorcycle restrictions with the provincial authorities. Also review 010-15 lane changes at km 49–53 and 72–77.
-- Safranbolu to Kastamonu. Compare the 37-50 construction closure at km 3–17 with the D030 alignment near Araç.
-- Alanya to Anamur. Resolve the 33-66 landslide closure on the connection between two D400 junctions and confirm the alignment relative to 400-12 tunnel works before import.
+
+## Second review
+
+- Safranbolu to Kastamonu. KGM's 37-50 record describes the Araç–İhsangazi–Kastamonu alternative. Its roadworks entry directs the detour onto the Araç–Kastamonu road before the İnciğez turn. The entire outbound route uses D030 or its shared section with D765. The return stays within the previously measured 62 m ordered offset. It includes unnamed divided-road steps, with no 37-50 reference.
+- Alanya east coast to Anamur. The closure concerns the five-kilometre provincial road 33-66 between two junctions on 400-14. The route follows D400 through the Mersin section. In both directions the only unnumbered steps are at the Alanya end, between 32.083 and 32.135 E. KGM reports resurfacing near the Alanya tunnels toward Antalya on 400-12, with traffic controlled on the opposite carriageway. The ride starts east of central Alanya. Keep the tunnel and works warning.
+
+The current OSRM forward and reverse geometries matched all four stored polylines with zero U-turns. Both rides passed reconciliation against 424 public routes, Commons verification, local Chrome checks and a rollback rehearsal after backup.
