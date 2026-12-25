@@ -1,0 +1,124 @@
+[
+  {
+    "state": "AZ",
+    "title": "Ruby Road to Peña Blanca Lake",
+    "highway": "AZ-289",
+    "start": {
+      "lat": 31.430193,
+      "lng": -110.971643
+    },
+    "via": [
+      {
+        "lat": 31.403687,
+        "lng": -111.0263
+      },
+      {
+        "lat": 31.386217,
+        "lng": -111.05481
+      },
+      {
+        "lat": 31.390628,
+        "lng": -111.072617
+      },
+      {
+        "lat": 31.39789,
+        "lng": -111.089828
+      }
+    ],
+    "end": {
+      "lat": 31.401671,
+      "lng": -111.088074
+    },
+    "description": "Ride west on paved Ruby Road from the I-19 interchange toward Peña Blanca Lake. Follow SR 289 through the foothills to the lake access area. The unpaved continuation toward Arivaca is outside this ride.",
+    "accessNote": "Check AZ 511 and Coronado National Forest alerts. Follow posted parking and fee signs. Stay on the paved lake approach and respect private property.",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "sources": [
+      "https://www.dangerousroads.org/north-america/usa/4732-ruby-road.html",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+      "https://azdot.gov/projects/southcentral-district-projects/sr-289-i-19-to-pena-blanca-lake-pavement-rehabilitation"
+    ],
+    "photos": [
+      {
+        "title": "PENA BLANCA LAKE (4-17-15) west of nogales, scc, az (17023988570).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/PENA_BLANCA_LAKE_%284-17-15%29_west_of_nogales%2C_scc%2C_az_%2817023988570%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:PENA_BLANCA_LAKE_(4-17-15)_west_of_nogales%2C_scc%2C_az_(17023988570).jpg",
+        "attribution": "ALAN SCHMIERER",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "order": 0,
+        "caption": "Peña Blanca Lake in April 2015 — ALAN SCHMIERER, Wikimedia Commons • CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "title": "PENA BLANCA LAKE after fire, ruby road east of pena blanca (9-24-11) west of nogales, scc, az -01 (6178902279).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/PENA_BLANCA_LAKE_after_fire%2C_ruby_road_east_of_pena_blanca_%289-24-11%29_west_of_nogales%2C_scc%2C_az_-01_%286178902279%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:PENA_BLANCA_LAKE_after_fire%2C_ruby_road_east_of_pena_blanca_(9-24-11)_west_of_nogales%2C_scc%2C_az_-01_(6178902279).jpg",
+        "attribution": "ALAN SCHMIERER",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "order": 1,
+        "caption": "Ruby Road landscape east of Peña Blanca Lake in September 2011 — ALAN SCHMIERER, Wikimedia Commons • CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ],
+    "distanceKm": 16.11,
+    "durationMinutes": 24,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 16.11,
+      "durationMinutes": 24,
+      "polyline": "uuy~DvcidT@zAFrCBzAD|AFzAJjBDdAXrGJrCF|B?DBzA@`B@nB@bEAfM?hJAlI?xGAvJ?xJArL?`JAtH@`GAfH?jFA|C?`C?nA?p@@b@Bj@Bl@@ZBRFr@Jz@Lp@P|@Pv@Tv@Zv@Xp@\\r@Zl@Zj@Zb@\\b@Z^^^^^XTn@f@x@n@rA`AdAt@tAdAdBnApA~@j@b@j@b@j@b@j@d@`@\\RRVTZZl@j@|@~@t@v@x@x@n@p@f@l@|@nAp@`At@fAd@r@\\h@\\b@X\\\\\\\\\\ZT\\V\\R\\Rl@b@p@d@rEvDrBbBvBdBvAjAh@b@j@`@r@f@l@^t@b@DBn@\\t@`@x@b@v@^bAf@tCxAnDfBbAj@z@f@|@l@h@^f@`@h@h@n@n@n@n@j@f@h@b@h@b@p@b@v@h@n@^h@X`Ab@|@`@dAb@t@XlAf@bBr@x@^v@Zt@^n@Zl@Zh@VtAz@~@f@\\T`@T\\T^Td@^f@`@n@l@lAjAbA~@vAvA~BzBbA`A`@`@RP^b@j@h@l@l@XVZZd@b@^`@RTRZR\\L^N^Rf@Th@Vj@Rb@P\\Rb@^t@Vn@Tn@Tp@Tz@Tr@\\lA`@rA^nAZnARz@Nr@Np@@@P`ALj@N|@Nx@Jp@Jr@Fl@Fn@Hx@H|@Fr@Fn@Hf@Hb@Lt@Pv@P~@Nt@Nr@Nr@Jl@Jj@JbAJr@Fn@H^HZN^P^LTRZPTVZXZPPXXVPXPXJ^Lb@L^LTJ@?RHLFRJTP~@j@f@\\d@X^XXTXZX\\pAhBpAnBnAjBn@bAXb@t@jAR`@HRJXHXJd@Fb@F`@J`@J\\JXNZRZXZPPRNXRXNn@^hAp@PJFBvCdBn@`@\\XRRNTRf@^~@Vj@Rd@L`@FZDZ?XARANEVETMTIJSPKFODU@U?Q?M@IFGHGXGZEb@E^A\\@Z@XDXF^DZB^BXDPFVFTH^D\\B\\@TATAV?Z?VBVD\\F`@D^FXHVHVJTN`@LZLZJVFZBTDZA\\E`@EXIXMTOTYTWN[JYH]F[Dc@Bu@D_@Ba@@YAWA[Ec@Kq@Uk@Sc@OSCSCO@QBMFKJIRGRATAVBTFVHVLVX`@v@lA\\h@~BlDX`@JRJRJZDV@\\Cv@ALAb@AT?DCbAExA?p@@`@Dd@F\\JZNXTb@PXJVJXF`@?f@Cl@Gf@It@Kp@Qn@Qt@Sn@Uf@Q`@M`@Mf@Qv@SbAOl@Oh@OXUXSN[RWNYJYD]B[@[HYLSPW\\MRKLMJMDQ@QGYMa@SSIMAMDIJAJDRNTXT~@p@j@`@NTHXDXAZE\\KXQZYR]ToAr@cAj@iAl@w@d@o@Zk@Vm@Rm@Lm@Du@?w@?c@?]D]H[NWNSTMRGXG`@Gn@E|@CdAE|@Cf@EZK\\O`@K`@K`@CVETA`@Cn@Gj@Mj@Ov@Qz@On@Kf@EZC\\@RBTH\\H\\D`@@fACdACl@Kz@OpAUlBE^AZDXJRRTVTPVFX@TG\\I^I^E`@G\\Od@Qf@K`@GXC^C^Gt@Cb@?XHRNNXNZPZTTPNPPPNXNZR^LTHT@LEPOPQLURQLURULYHe@LuA\\kAVeAPc@Dm@Bc@?o@Ci@Ek@IC?SAU@MDMPS`@Sd@Un@Qt@UfAQz@Ql@OZQNS?KEGIGSI]K_@OWQOCCIEKA]CWB]H]J]NYPYRSDM@MCIGEM?MDSHSHSJYDYBUC]C[KYKQSIa@Q]OQMIIKYCY@[B_@B_@@i@?]Ci@Ic@Og@M]"
+    },
+    "details": {
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+      "shortTitle": "Ruby Road to Peña Blanca Lake",
+      "subtitle": "AZ-289 — Paved approach to Peña Blanca Lake",
+      "region": "Santa Cruz County, Arizona",
+      "highway": "AZ-289",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "roadNotes": "Check AZ 511 and Coronado National Forest alerts. Follow posted parking and fee signs. Stay on the paved lake approach and respect private property.",
+      "waypoints": [
+        {
+          "lat": 31.430193,
+          "lng": -110.971643
+        },
+        {
+          "lat": 31.403687,
+          "lng": -111.0263
+        },
+        {
+          "lat": 31.386217,
+          "lng": -111.05481
+        },
+        {
+          "lat": 31.390628,
+          "lng": -111.072617
+        },
+        {
+          "lat": 31.39789,
+          "lng": -111.089828
+        },
+        {
+          "lat": 31.401671,
+          "lng": -111.088074
+        }
+      ],
+      "sources": [
+        "https://www.dangerousroads.org/north-america/usa/4732-ruby-road.html",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+        "https://azdot.gov/projects/southcentral-district-projects/sr-289-i-19-to-pena-blanca-lake-pavement-rehabilitation"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "West of I-19 Exit 12",
+      "endName": "SR 289 at Peña Blanca Lake"
+    }
+  }
+]

@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Ruby Road · 01:06 Arizona
+
+RM-001, RM-003, RM-107. [SR 289](catalog/research/ruby-road.md) staged locally. All 807 samples within 3.81 m of paved ADOT geometry. No overlap flagged against 359 public and 61 staged rides. Verified both CC0 images and repeated local import. Chrome at 390 and 1366 px matched six navigation stops, two credits and 623 GPX points. 622 tests, typecheck and build passed. Local totals reached 62 rides, 99 photos and 186 tags. Check access and owner before publishing.
+
+[Senator Highway](catalog/research/senator-highway.md) remains in research. ADOT HPMS route 13S SENATOR HWY covers only measures 25.16–36.39 near Prescott. Verify remaining alignment to Crown King with the Prescott National Forest motor vehicle use map before staging.
+
 ### Distance preferences · 01:01 Arizona
 
 RM-107, RM-201–203, RM-301–303. Regional default for guests and new profiles from Netlify country, browser region fallback. Existing saved account values remain authoritative. Guest overrides stay on device. The offline page starts with the last effective unit. Account menu and Profile switches cover fuel gaps, range inputs, GPS, editor, Explore, trip plans, passport and ride summaries. Preserve physical distances and official road markers. User-authored descriptions are unchanged.
