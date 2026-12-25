@@ -170,6 +170,7 @@ const expectedBatches = {
   'california-j41.json': { routes: 1, photos: 2, tags: 3 },
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-cumbres.json': { routes: 1, photos: 2, tags: 3 },
+  'colorado-foothills.json': { routes: 2, photos: 4, tags: 6 },
   'colorado-highways.json': { routes: 1, photos: 2, tags: 3 },
   'france-highways.json': { routes: 2, photos: 2, tags: 6 },
   'indonesia-highways.json': { routes: 3, photos: 3, tags: 9 },
@@ -189,6 +190,24 @@ function readBatch(name: string) {
 for (const [name, expected] of Object.entries(expectedBatches)) {
   test(`reviewed catalog counts for ${name}`, () => {
     assert.deepEqual(buildCatalogImport(readBatch(name), owner).counts, expected);
+  });
+  test(`export stops follow the reviewed track in order for ${name}`, () => {
+    for (const route of readBatch(name)) {
+      const [ride] = extractPayload(buildCatalogImport([route], owner).sql);
+      const path = decodePolyline5(ride.roadCache.polyline);
+      const stops = ride.details.waypoints;
+      assert.ok(haversineMeters(path[0], stops[0]) <= 10, ride.title);
+      assert.ok(haversineMeters(path.at(-1), stops.at(-1)) <= 10, ride.title);
+      // Take the first passing segment. The closest point may be on the return leg of a loop.
+      let segment = 1;
+      for (const [index, stop] of stops.slice(1, -1).entries()) {
+        while (segment < path.length &&
+          projectPointToSegment(stop, path[segment - 1], path[segment]).distanceMeters > 10) {
+          segment++;
+        }
+        assert.ok(segment < path.length, `${ride.title} misses stop ${index + 2} in travel order`);
+      }
+    }
   });
 }
 

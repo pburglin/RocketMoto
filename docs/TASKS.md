@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Colorado foothills · 20:37 Arizona
+
+- RM-001, 003. [CO 67 and CO 165](catalog/README.md#colorado-foothills--december-24-2026) passed corridor review against 359 public and 33 staged tracks and each other. Importing twice left two local routes. Chrome at 390 and 1366 px confirmed all four credits, six Maps stops each and exact GPX output of 630 and 415 points. New tests check ordered stops within 10 m of the tracks across all 35 staged proposals, including loops. 424 tests, typecheck and build passed. Revalidate with approved production ownership before import.
+
 ### Matching PostgreSQL restore rehearsal · 20:33 Arizona
 
 - RM-106, 302. Tested the production-matched 15.8.1.038 image with networking disabled. [Local PostGIS ownership](SELF-HOSTING.md#compare-restored-data-before-migration) blocked the first restore. A new database restored all 1,000 synthetic points with SRID 4326 as the local extension owner. Generated schema upgrade matches the previously rehearsed SQL byte for byte. Production backup and actual restore remain outstanding.

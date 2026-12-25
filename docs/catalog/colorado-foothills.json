@@ -1,0 +1,240 @@
+[
+  {
+    "state": "CO",
+    "highway": "CO-67",
+    "title": "Deckers to Woodland Park",
+    "start": {
+      "lat": 39.25411,
+      "lng": -105.22714
+    },
+    "via": [
+      {
+        "lat": 39.21265,
+        "lng": -105.17915
+      },
+      {
+        "lat": 39.18246,
+        "lng": -105.16701
+      },
+      {
+        "lat": 39.15609,
+        "lng": -105.14916
+      },
+      {
+        "lat": 39.05401,
+        "lng": -105.08559
+      }
+    ],
+    "end": {
+      "lat": 38.992613,
+      "lng": -105.059788
+    },
+    "description": "Follow Colorado 67 south from Deckers through the Hayman Fire burn area and past Westcreek to Woodland Park.",
+    "accessNote": "Check COtrip for weather, road work and closures before departure. Stay on CO 67 through the forest and use designated pullouts for stops.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://motorcycleroads.com/motorcycle-roads/colorado/pine-junction-to-woodland-park-route-67?s=32",
+      "https://www.codot.gov/projects/archives/co67safetydouglasteller",
+      "https://www.cotrip.org/"
+    ],
+    "photos": [
+      {
+        "title": "Deckers, Colorado.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Deckers%2C_Colorado.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Deckers%2C_Colorado.JPG",
+        "attribution": "Jeffrey Beall",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "Road into Deckers — Jeffrey Beall, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "Woodland Park CO W Midland Ave 2006 08 30.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Woodland_Park_CO_W_Midland_Ave_2006_08_30.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Woodland_Park_CO_W_Midland_Ave_2006_08_30.jpg",
+        "attribution": "Andreas F. Borchert",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "West Midland Avenue in Woodland Park — Andreas F. Borchert, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 37.11,
+    "durationMinutes": 40,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 37.11,
+      "durationMinutes": 40,
+      "polyline": "eyqnFrdgaSHYN]JUJSV[FIJGHIJEJEHCp@Kl@KNCLC\\KPIPI^WVWT]Te@Nc@Lg@Hg@Fe@h@gFVuATk@Ve@\\[d@Y^M^G\\Ad@@tCd@bABdAM|@Wr@a@r@m@n@_Ad@cArC{I`EyLd@gA|@aB`CuDhJaLzC{EpIiPrCuEjBiC~C}D|FmH|HyJvCqDbBqBpC_C`As@lAq@vCuAnC_A|BoA`Aq@r@q@lAsAhA_Bj@gAt@eBnAsDhJi[Ro@h@eBRk@Tm@Zo@`AkATSf@_@jCwAx@y@|@_Al@}@h@aA^{@Xw@Ry@NaBAwAQ}Be@kCg@eDUkBOaCCeACsBGwFBqAJmA^yB\\{Af@y@j@q@p@_@v@U|@A`@Ft@X~CtBv@b@lAd@rAPhHJt@@hAAnB[pAa@|HiD|@KbA?r@Jp@VrCvAjBx@pA\\p@Lh@DlAF`CHv@Aj@Ij@Gx@Or@Yb@[jAw@j@c@x@a@|@UlAOjEYt@Mp@Of@QrAs@LGx@c@b@U`@Il@@jBb@x@Hj@?z@Kr@U|@g@~@{@jAqA`@[p@_@tC{@jA_@d@Q`@Uv@e@t@o@hBcBf@e@h@[XKVGtAY\\K\\Od@[\\_@pAwAr@g@d@Mh@Ev@?r@FzBV`@BZ?\\?hBOpAIV?X?^F\\H\\NVP`An@~@j@\\PRHRDTBj@BZ?\\C\\Kb@Q^Ut@k@v@u@x@iAp@mALUHKFGHGHGXOVId@KfAYh@UfAs@fAw@f@YJEJCNCLAN?N?N?P@nALJ?L?LANEJCJEXO^[rAgAnC{BlA_A`@]VYV]h@w@~CeF\\e@^YXSVMTGTI\\Gd@Cp@A~GGf@Bd@Fn@Pj@R|Br@b@Jb@Bf@?d@KhA[bBo@dDiAh@Oh@Ir@C~@FhDlA\\Fb@A\\Cd@MrDaCfAq@zBu@jBc@vAO~AA~BT`AL`Ez@n@Lf@B`@Cb@I|B}@|@Uv@ItB@v@@`@El@Mj@U|AsAp@[p@Kz@@|@Rz@d@h@\\v@^r@Pd@Ht@HxABz@EzAQx@Q~@YdAg@nAy@dAaArIcI`@Yj@[t@OjA?b@FnCd@j@Bx@GdAQf@Wx@q@f@s@j@sAZuAN}AD_BCaBUmB[wA]iAaAeBa@i@qDgFc@Ua@Mq@CiAFe@G[YOWKYE_@@]Fc@HYJQdAiAxEmEd@q@Ri@Jk@?u@QwASw@c@sAY_@Ya@oA_A[YeAgA]y@Ka@CYA[D[DWLWp@y@`@i@v@qBp@oB|A_Dt@kAvB}CjAiBjA}Bj@uA`GuSRcAPcBdC}]R_BZiA\\q@V_@t@q@rA_Ah@e@h@o@bDeG`AgB`AuBPs@F_AB_ED}@H}@^yAh@eAdAgBj@_AxBcDbBqB~BqBdB_BfIkHdC}BlBeBv@y@n@w@h@_AVy@RaAn@iFb@}Bf@yAf@oAvBsDnJwMdKgO~E_HpDoF~AcBnBqAzEcBhPwFXIpBu@hNyEhPyFjLgEvQmIrGoChCg@lDk@bcAeDdDKdIIpGDn@?dFDpIZnHTpHXhCTrLdBNBhL|ArADbBGvA]lBeApAy@~@o@lDaCtAcAhAu@tAy@TMnHeFzC}BvDkCnHcFlDuBjD_BjD_AbC_@rCSxHB~IBdRBbRDjHFjOFv@ElBDV?tBMnA[dBgAdAcApA{Bl@gBh@wB~@mDFSd@aBz@mBdCiDnAcAvBgAhD{AtB_AnBaAhB}@dBiArEqD`F_DpHuCdKgCpBa@j@KdB]|@QjBY|Gi@tC?vD@xCBL@dDO~AI`BO~ASbEk@bDc@dDc@~Eu@lFu@jAOfBYhAWx@S|Cy@~CgAdEmBfEaCnCmBvBeBJKtAkAbBiBzAaBtBgCf@s@d@o@|@{Ar@oAlDkGlDqGx@{AdDiG`@u@b@u@\\s@tA_C^i@f@q@l@q@p@o@l@g@b@]d@Yn@_@n@[bAa@fA_@z@S|@Ov@Kp@GhEOzDMhAEfHW|AEzTc@fBEhCIdQq@|DOzAETAnDOf@A~FQ`AFR@VA~CI~@Av@Ch@Av@CzBGlAErCGbAEd@AlESjAETCPETOJCTMZQRQXYNSJSFAJKFKNi@@CDUBQBUB[@e@Ac@?]?Y?WBQA["
+    },
+    "details": {
+      "shortTitle": "Deckers to Woodland Park",
+      "subtitle": "CO-67 — Deckers to Woodland Park",
+      "region": "Deckers and Woodland Park, Colorado",
+      "highway": "CO-67",
+      "state": "CO",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check COtrip for weather, road work and closures before departure. Stay on CO 67 through the forest and use designated pullouts for stops.",
+      "waypoints": [
+        {
+          "lat": 39.25411,
+          "lng": -105.22714
+        },
+        {
+          "lat": 39.21265,
+          "lng": -105.17915
+        },
+        {
+          "lat": 39.18246,
+          "lng": -105.16701
+        },
+        {
+          "lat": 39.15609,
+          "lng": -105.14916
+        },
+        {
+          "lat": 39.05401,
+          "lng": -105.08559
+        },
+        {
+          "lat": 38.992613,
+          "lng": -105.059788
+        }
+      ],
+      "sources": [
+        "https://motorcycleroads.com/motorcycle-roads/colorado/pine-junction-to-woodland-park-route-67?s=32",
+        "https://www.codot.gov/projects/archives/co67safetydouglasteller",
+        "https://www.cotrip.org/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Deckers",
+      "endName": "Woodland Park"
+    }
+  },
+  {
+    "state": "CO",
+    "highway": "CO-165",
+    "title": "Rye to San Isabel on CO 165",
+    "start": {
+      "lat": 37.92469,
+      "lng": -104.9304
+    },
+    "via": [
+      {
+        "lat": 37.94985,
+        "lng": -104.99776
+      },
+      {
+        "lat": 37.96307,
+        "lng": -105.02088
+      },
+      {
+        "lat": 37.96672,
+        "lng": -105.03358
+      },
+      {
+        "lat": 37.98743,
+        "lng": -105.05202
+      }
+    ],
+    "end": {
+      "lat": 38.014,
+      "lng": -105.0692
+    },
+    "description": "Take Colorado 165 west from the Rye area, climbing through the forest toward Lake Isabel. Follow CO 165 past San Isabel and finish before the northern section toward Bishop Castle.",
+    "accessNote": "Check COtrip for snow and closures before riding. This stretch stays on CO 165. Use designated parking for lake access.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/colorado/the-canon-city-westcliff-florence-loop?s=55",
+      "https://www.cotrip.org/",
+      "https://www.motowhere.com/maps/route/Colorado-Springs-Loop",
+      "https://www.recreation.gov/camping/poi/232066"
+    ],
+    "photos": [
+      {
+        "title": "Rye, Colorado.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Rye%2C_Colorado.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Rye%2C_Colorado.JPG",
+        "attribution": "Jeffrey Beall",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Winter street scene in Rye — Jeffrey Beall, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "San Isabel, Colorado.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/San_Isabel%2C_Colorado.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:San_Isabel%2C_Colorado.JPG",
+        "attribution": "Jeffrey Beall",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "Lake Isabel at San Isabel — Jeffrey Beall, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 19.25,
+    "durationMinutes": 32,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 19.25,
+      "durationMinutes": 32,
+      "polyline": "idnfF~em_S{@bBi@dAGJ_AtAgCrDaBtByItKgGdIiGzHiEpFe@l@o@fA_@x@MTWp@_@nAwBhKCJMh@[dA]`Ae@|@m@bAyJ`Mu@lAg@fA]~@[hA]bBS`BInAEhA?hBv@bc@GfCMpBQtASxAYpAq@bCyJ~YcFvOMl@Qz@OzACn@?|@BdATdB\\|AXx@r@dB~CtGrJ|Sj@tAb@fBPpADnA@vAGnAUhBg@jBo@fB{D|Hy@`B_EdIoOzZe@`AaHdNUb@}@hBu@fAy@bAaNvPgDzDY^mCnDW^S^Qf@Od@Gj@Cj@@j@Fj@Ln@Rf@Xh@^j@|DbF`@v@Tp@Jl@Hp@Bl@Ah@Eh@Kf@K^O^S^WZUPa@X_@N_@Je@Bi@Ae@I_@M_@Sm@c@[a@Ye@aBwCcAwAs@g@y@Sk@Ac@LaA`@q@n@yQbOqAhAc@f@c@|@YbAK~@Cv@?rAJjBf@`JXzDFnB?dAEnAS~@_@`Ak@j@s@d@gAR_AFwA@qDHuAHqATgA^k@Te@Xs@f@_BvAgDzC{BzB_A|AUp@Ut@Mv@ErA?pAAbD@bIFxAJ|@VjAV~@d@hAz@rA^h@z@v@t@^v@^~@Xt@NtAF`AD~@Nf@\\Z^Zr@Nr@@h@Cr@Id@Sp@yClGU`AGx@ErABvC@rBEtASnAS|@]|@[j@sAzAsAtAc@h@w@`A[f@Yr@G`@Gj@At@Dl@H|@PhBB`@@^?RATC\\EXGZITITMTGLIJQPSNIDE@MDSD[DS?YEUGWK[OQMSOs@k@s@i@m@e@s@i@US]USK]M[ISC]?SDYFOFMFUNURSVQVSVy@jASTSNQJUHSF_@F]Fc@HWDWD_@J[LYP[TQRQTS\\Q^c@`Ac@~@S^UZORQPa@b@]VYRi@Xm@Rq@TYBoADqCGI?u@D_Bj@]`@o@~@eAfAq@t@EDe@l@i@x@QVSd@Or@Mx@OrAC|FSfA]x@a@`@[PgClAkNlNoB~B{BjCgArAq@j@_Aj@GBcA^eAVgDp@qCfAg@R]NgAd@eHvCMD[NWNg@^]Z[\\}@lAk@v@qAjBaAtAg@j@e@\\g@ZYNm@XkDtAy@f@{AzBu@`AUTc@\\a@Xe@TeA^YJe@N_@Lw@X]Nc@VWVURSZ[l@cAtBq@pAo@~@g@n@WXOJi@d@u@j@kAx@qAx@wA`Am@^a@Vi@b@c@d@a@h@iAjBu@hAqA|Am@d@iAx@eAb@kAZsAXm@BkA?kAKaDs@mAKw@@y@LkA`@cAl@cA`AmCdCu@n@iA|@o@^aAb@gBn@aFfBo@RkFhBw@Xo@Z{@n@oAnAmBzBg@\\a@R_Cp@{@TMDk@NoBh@_GbBYJ"
+    },
+    "details": {
+      "shortTitle": "Rye to San Isabel on CO 165",
+      "subtitle": "CO-165 — Rye approach to North of San Isabel",
+      "region": "Rye and San Isabel, Colorado",
+      "highway": "CO-165",
+      "state": "CO",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check COtrip for snow and closures before riding. This stretch stays on CO 165. Use designated parking for lake access.",
+      "waypoints": [
+        {
+          "lat": 37.92469,
+          "lng": -104.9304
+        },
+        {
+          "lat": 37.94985,
+          "lng": -104.99776
+        },
+        {
+          "lat": 37.96307,
+          "lng": -105.02088
+        },
+        {
+          "lat": 37.96672,
+          "lng": -105.03358
+        },
+        {
+          "lat": 37.98743,
+          "lng": -105.05202
+        },
+        {
+          "lat": 38.014,
+          "lng": -105.0692
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/colorado/the-canon-city-westcliff-florence-loop?s=55",
+        "https://www.cotrip.org/",
+        "https://www.motowhere.com/maps/route/Colorado-Springs-Loop",
+        "https://www.recreation.gov/camping/poi/232066"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Rye approach",
+      "endName": "North of San Isabel"
+    }
+  }
+]

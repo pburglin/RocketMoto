@@ -190,3 +190,10 @@ Reviewed the geotagged La Jolla Amago valley view and Palomar cloud cover images
 [California J41](california-j41.json) covers 36.93 km from near US 395 to Kennedy Meadows. [Pashnit](https://www.pashnit.com/sherman-pass-rd) describes the wider ride. [Sierra Mountain Passes](https://sierramountainpasses.com/listings/unnamed-pass/) locates the county line pass. OSRM followed CR J41 throughout, with no U-turn and a maximum snap of 1 m. Neither the separate Sherman Pass crossing nor Utah’s Nine Mile Canyon Backway is part of this track.
 
 The two Commons photos show road curves and canyon greenery. Their geotags are 63 m and 6 m from the track. The batch includes credit and license links. Check [Inyo](https://www.inyocounty.us/services/public-works/news/inyo-county-road-openclosed-status) and [Tulare](https://tularecounty.ca.gov/rma/public-works/roads/road-bridge-information-and-closures) for current closures. No claim of year-round access.
+
+## Colorado foothills · December 24, 2026
+
+[Two corrected highway segments](colorado-foothills.json) follow their numbered roads throughout the OSRM replay. Each has six stops, no U-turns and at most 1 m of reported snap distance. Recheck [COtrip](https://www.cotrip.org/) before departure.
+
+- CO 67 runs 37.11 km south from Deckers to Woodland Park. See the [motorcycle route](https://motorcycleroads.com/motorcycle-roads/colorado/pine-junction-to-woodland-park-route-67?s=32) and [CDOT corridor description](https://www.codot.gov/projects/archives/co67safetydouglasteller). The Deckers sign and Woodland Park street photos were taken within 4 m and 142 m of the track.
+- CO 165 covers 19.25 km from near Rye past San Isabel. The [rider report](https://www.motorcycleroads.com/motorcycle-roads/colorado/the-canon-city-westcliff-florence-loop?s=55) describes the wider corridor. The [Rye ride](https://www.motowhere.com/maps/route/Colorado-Springs-Loop) and [Lake Isabel recreation area](https://www.recreation.gov/camping/poi/232066) provide local context. The Rye street scene is 283 m from the track and the lake photo is within 8 m. This segment excludes the detour to Ophir Creek and ends before Bishop Castle.
