@@ -293,3 +293,7 @@ Both tracks had zero reported U-turns. The Harskamp mill and Olst church photos 
 ### Little Cottonwood Canyon · December 24, 2026
 
 [SR 210](utah-little-cottonwood.json) follows the [CanyonChasers ride](https://www.canyonchasers.net/maps/?id=36) toward Alta. All 12.52 km of the calculated track matched SR 210, with no U-turns and a maximum snap of one metre. No corridor match against 359 public and 53 staged tracks. Two eastbound road views by Famartin carry CC BY-SA 4.0 credits. Check [UDOT road information](https://cottonwoodcanyons.udot.utah.gov/road-information/) for avalanche control, closures and traction requirements before publication.
+
+### Fish Lake · December 24, 2026
+
+[Fish Lake shore](utah-fish-lake.json) covers the lakeside part of the [CanyonChasers route](https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/). See also the [Forest Service byway description](https://www.recreation.gov/gateways/13645). SR 25 matched all 9.38 km with no U-turns and a maximum snap of one metre. No corridor match against 359 public and 54 staged paths. The Pando aerial and Twin Creeks visitor center photos carry CC BY-SA 4.0 and CC0 respectively. The [CC0 deed](https://creativecommons.org/publicdomain/zero/1.0/deed.en) returned HTTP 200. Appending a slash returned 404. Recheck mountain conditions before release.

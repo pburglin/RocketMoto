@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Fish Lake · 22:13 Arizona
+
+RM-001, 003. [Fish Lake](catalog/utah-fish-lake.json) passed repeated local imports. Chrome verified six Maps stops, both credits and 176 GPX points at 390 and 1366 px. Local totals reached 55 proposals, 85 photos and 165 tags. 506 tests, typecheck, build and offline release check passed. Huntington Canyon still needs two relevant photos and confirmation of the unnumbered segment.
+
 ### Little Cottonwood Canyon · 22:11 Arizona
 
 RM-001, 003. [SR 210](catalog/utah-little-cottonwood.json) passed local import twice. Chrome verified six Maps stops, both credits and 774 GPX points at 390 and 1366 px. Local totals reached 54 proposals, 83 photos and 162 tags. 504 tests, typecheck, build and offline release check passed. Verify canyon access before publication.

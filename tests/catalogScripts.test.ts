@@ -1069,12 +1069,17 @@ test('Dutch Veluwe and national rider context sources qualify only at the three 
   }
 });
 
-test('CanyonChasers motorcycle guide qualifies only at the exact reviewed URL', () => {
+test('CanyonChasers motorcycle guides qualify only at the exact reviewed URLs', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
-  const url = 'https://www.canyonchasers.net/maps/?id=36';
-  const route = makeCandidate({ state: 'UT', sources: [url] });
-  assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true);
-  assert.equal(evaluateCandidateOffline(route, existing).status, 'ready');
+  const urls = [
+    'https://www.canyonchasers.net/maps/?id=36',
+    'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/',
+  ];
+  for (const url of urls) {
+    const route = makeCandidate({ state: 'UT', sources: [url] });
+    assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true, url);
+    assert.equal(evaluateCandidateOffline(route, existing).status, 'ready', url);
+  }
   for (const lookalike of [
     'https://www.canyonchasers.net/maps/?id=37',
     'https://www.canyonchasers.net/maps/?id=360',
@@ -1083,7 +1088,20 @@ test('CanyonChasers motorcycle guide qualifies only at the exact reviewed URL', 
     'https://www.canyonchasers.net/maps/?id=36&other=1',
     'https://www.canyonchasers.net/maps/?id=36#top',
     'https://www.canyonchasers.net/maps/?id=36/',
-    url.replace('https:', 'http:'),
+    'http://www.canyonchasers.net/maps/?id=36',
+    'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road',
+    'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/?ref=1',
+    'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/#top',
+    'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/extra',
+    'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/ ',
+    ' https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/',
+    'https://canyonchasers.com/maps/ut-25-fishlake-loop-road/',
+    'https://www.canyonchasers.com.example/maps/ut-25-fishlake-loop-road/',
+    'https://www.canyonchasers.com:443/maps/ut-25-fishlake-loop-road/',
+    'https://user@www.canyonchasers.com/maps/ut-25-fishlake-loop-road/',
+    'https://www.canyonchasers.com/maps/ut-24-other/',
+    'http://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/',
+    'HTTPS://WWW.CANYONCHASERS.COM/MAPS/UT-25-FISHLAKE-LOOP-ROAD/',
   ]) {
     assert.equal(hasRiderSource([lookalike]), false, lookalike);
   }

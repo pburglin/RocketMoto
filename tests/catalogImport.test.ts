@@ -188,6 +188,7 @@ const expectedBatches = {
   'scotland-highways.json': { routes: 4, photos: 4, tags: 12 },
   'turkey-coasts.json': { routes: 5, photos: 5, tags: 15 },
   'turkey-highways.json': { routes: 2, photos: 2, tags: 6 },
+  'utah-fish-lake.json': { routes: 1, photos: 2, tags: 3 },
   'utah-highways.json': { routes: 1, photos: 2, tags: 3 },
   'utah-little-cottonwood.json': { routes: 1, photos: 2, tags: 3 },
 };
@@ -372,7 +373,11 @@ test('RM-001 and RM-002 combined reviewed catalog preserves route details and un
         assert.equal(credit.license, 'Public domain');
         assert.match(credit.sourceUrl, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       }
-      const link = credit.licenseUrl ? credit.licenseUrl.replace(/\/+$/, '') + '/' : credit.sourceUrl;
+      const link = credit.licenseUrl
+        ? new URL(credit.licenseUrl).pathname.endsWith('/deed.en')
+          ? credit.licenseUrl
+          : credit.licenseUrl.replace(/\/+$/, '') + '/'
+        : credit.sourceUrl;
       const suffix = ` — ${credit.author}, Wikimedia Commons • ${credit.license} ${link}`;
       assert.ok(caption.endsWith(suffix) && caption.slice(0, -suffix.length).trim(), caption);
     }

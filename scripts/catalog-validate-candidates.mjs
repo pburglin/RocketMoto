@@ -71,6 +71,8 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.motorcamping.eu/motorroutes/nederland',
   // Utah Little Cottonwood Canyon motorcycle guide.
   'https://www.canyonchasers.net/maps/?id=36',
+  // Utah Fishlake Loop Road motorcycle guide.
+  'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

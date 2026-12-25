@@ -1,0 +1,118 @@
+[
+  {
+    "state": "UT",
+    "highway": "UT-25",
+    "title": "Fish Lake shore on SR 25",
+    "start": {
+      "lat": 38.51329,
+      "lng": -111.76983
+    },
+    "via": [
+      {
+        "lat": 38.52365,
+        "lng": -111.75074
+      },
+      {
+        "lat": 38.53687,
+        "lng": -111.73772
+      },
+      {
+        "lat": 38.55006,
+        "lng": -111.7227
+      },
+      {
+        "lat": 38.56184,
+        "lng": -111.70737
+      }
+    ],
+    "end": {
+      "lat": 38.56339,
+      "lng": -111.6932
+    },
+    "description": "Follow SR 25 past the Pando aspen grove and along the northwest shore of Fish Lake. Pass Twin Creeks before the road swings east near the head of the lake.",
+    "accessNote": "Check road and weather conditions before climbing to the lake. Watch for campground traffic and use marked pullouts for lake views.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/",
+      "https://www.recreation.gov/gateways/13645"
+    ],
+    "photos": [
+      {
+        "title": "Aerial View of the Pando Tree.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Aerial_View_of_the_Pando_Tree.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_the_Pando_Tree.jpg",
+        "attribution": "Lance Oditt, Friends of Pando",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Aerial view of the Pando aspen grove — Lance Oditt, Friends of Pando, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Twin Creeks Visitor Center.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Twin_Creeks_Visitor_Center.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Twin_Creeks_Visitor_Center.jpg",
+        "attribution": "Mx. Granger",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "order": 1,
+        "caption": "Twin Creeks Visitor Center near Fish Lake — Mx. Granger, Wikimedia Commons • CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ],
+    "distanceKm": 9.38,
+    "durationMinutes": 10,
+    "tags": [
+      "street",
+      "scenic",
+      "lake"
+    ],
+    "roadCache": {
+      "distanceKm": 9.38,
+      "durationMinutes": 10,
+      "polyline": "acajFl`eiTEiCK}BQcCWiBg@mBo@iBoBaDaCsDw@eBg@kBMwAEmABiAL{BLwB@uBK_BUwAW}@Ws@c@s@g@q@eAu@qAk@aBc@aDs@wBu@sBkAeBoAgBqBwB_E}BuEkDgImBeE{@gBe@_Ag@{@kA_Bs@y@m@o@}AqAsAy@sAs@wAk@iAe@gAg@o@c@MImA_AoBaCwAeCqFsNUu@M[oCgI_BcEoA_CkB}B}BeBmCy@oA]uDGY@IAY?o@AS?yAEwASKCkC{@eAi@iCsBuDeFyBaFmCmHqBqCs@m@qC{AEA_@Q_CmAiAm@eBmAsAwA}@qAGKUg@MUiB{Dk@gAgBkC{AiAeAu@s@s@oA_As@u@iBmB}AyBGKWe@m@mAk@qAc@_ASa@Ug@IQACIQ_BqDM[MWIU_BiDcA{Bo@oAaCmFoAkCgBgC]c@W[{@aAmAcA}AaAuEyBeBeAsAmAgAcBq@}AgCgIwB{GmAiCo@}@w@u@sA_A}EgCq@e@MISMe@]gAqAKQIMe@}@Uq@GWEMACAICIOaAEYAKAKAMAWGwAOkDQaCU_Cm@{EYcCOeCA_CLsCLkAPqAl@gEZuCDwABwAIkCMqAQuAe@wB"
+    },
+    "details": {
+      "shortTitle": "Fish Lake shore on SR 25",
+      "subtitle": "UT-25 — Southwest Fish Lake approach to Northeast end of Fish Lake",
+      "region": "Fishlake National Forest, Utah",
+      "highway": "UT-25",
+      "state": "UT",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check road and weather conditions before climbing to the lake. Watch for campground traffic and use marked pullouts for lake views.",
+      "waypoints": [
+        {
+          "lat": 38.51329,
+          "lng": -111.76983
+        },
+        {
+          "lat": 38.52365,
+          "lng": -111.75074
+        },
+        {
+          "lat": 38.53687,
+          "lng": -111.73772
+        },
+        {
+          "lat": 38.55006,
+          "lng": -111.7227
+        },
+        {
+          "lat": 38.56184,
+          "lng": -111.70737
+        },
+        {
+          "lat": 38.56339,
+          "lng": -111.6932
+        }
+      ],
+      "sources": [
+        "https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/",
+        "https://www.recreation.gov/gateways/13645"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Southwest Fish Lake approach",
+      "endName": "Northeast end of Fish Lake"
+    }
+  }
+]
