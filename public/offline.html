@@ -954,18 +954,34 @@
                 };
               })
             : [];
+          var distanceKm = typeof raw.distanceKm === 'number' && Number.isFinite(raw.distanceKm) ? raw.distanceKm : 0;
+          var techIdPrefix = 'tech-' + raw.routeId + '-';
           var conditions = Array.isArray(raw.conditions)
             ? raw.conditions.filter(function (c) {
                 return c && typeof c === 'object' && typeof c.details === 'string';
               }).map(function (c) {
-                return {
-                  id: typeof c.id === 'string' ? c.id : '',
+                var id = typeof c.id === 'string' ? c.id : '';
+                var source = (c.source === 'official' || c.source === 'community' || c.source === 'route_note') ? c.source : 'unknown';
+                var clean = {
+                  id: id,
                   label: typeof c.label === 'string' ? c.label.slice(0, 100) : 'Condition notice',
                   details: String(c.details).slice(0, 600),
-                  source: (c.source === 'official' || c.source === 'community' || c.source === 'route_note') ? c.source : 'unknown',
+                  source: source,
                   reportedAt: typeof c.reportedAt === 'string' ? c.reportedAt : '',
                   expiresAt: typeof c.expiresAt === 'string' ? c.expiresAt : '',
                 };
+                if (
+                  source === 'route_note' &&
+                  id.indexOf(techIdPrefix) === 0 &&
+                  distanceKm > 0 &&
+                  typeof c.startKm === 'number' && Number.isFinite(c.startKm) &&
+                  typeof c.endKm === 'number' && Number.isFinite(c.endKm) &&
+                  c.startKm >= 0 && c.startKm < c.endKm && c.endKm <= distanceKm
+                ) {
+                  clean.startKm = c.startKm;
+                  clean.endKm = c.endKm;
+                }
+                return clean;
               })
             : [];
 
@@ -986,7 +1002,7 @@
             region: typeof raw.region === 'string' ? raw.region.slice(0, 100) : '',
             surface: typeof raw.surface === 'string' ? raw.surface.slice(0, 32) : '',
             difficulty: typeof raw.difficulty === 'string' ? raw.difficulty.slice(0, 40) : '',
-            distanceKm: typeof raw.distanceKm === 'number' && Number.isFinite(raw.distanceKm) ? raw.distanceKm : 0,
+            distanceKm: distanceKm,
             durationMinutes: typeof raw.durationMinutes === 'number' && Number.isFinite(raw.durationMinutes) ? raw.durationMinutes : 0,
             terrainEstimate: raw.terrainEstimate === true,
             elevationGainFt: typeof raw.elevationGainFt === 'number' && Number.isFinite(raw.elevationGainFt) && raw.elevationGainFt >= 0 ? raw.elevationGainFt : 0,
@@ -1362,6 +1378,30 @@
           };
         }
 
+        function isTechnicalNote(cond, routeId) {
+          return Boolean(
+            cond &&
+            cond.source === 'route_note' &&
+            typeof cond.id === 'string' &&
+            typeof routeId === 'string' &&
+            cond.id.indexOf('tech-' + routeId + '-') === 0
+          );
+        }
+
+        function formatConditionDetails(cond, routeId, unit) {
+          var base = cond && typeof cond.details === 'string' ? cond.details : '';
+          if (
+            isTechnicalNote(cond, routeId) &&
+            typeof cond.startKm === 'number' && Number.isFinite(cond.startKm) &&
+            typeof cond.endKm === 'number' && Number.isFinite(cond.endKm) &&
+            cond.startKm >= 0 && cond.startKm < cond.endKm
+          ) {
+            var rangePrefix = 'Est. ' + formatDistance(cond.startKm, unit, 1) + '–' + formatDistance(cond.endKm, unit, 1) + ' from current start.';
+            return base ? rangePrefix + ' ' + base : rangePrefix;
+          }
+          return base;
+        }
+
         function renderConditions(pack) {
           clearChildren(rideConditionsContainer);
           var nowMs = Date.now();
@@ -1426,7 +1466,7 @@
 
             var detail = document.createElement('div');
             detail.className = 'pack-meta';
-            detail.textContent = cond.details;
+            detail.textContent = formatConditionDetails(cond, pack.routeId, state.distanceUnit);
             li.appendChild(detail);
 
             list.appendChild(li);
@@ -1713,6 +1753,7 @@
           if (state.activePack) {
             renderRideModeMeta(state.activePack);
             renderStops(state.activePack);
+            renderConditions(state.activePack);
             updateRideTelemetry();
           }
           renderPacksList(state.packs);
@@ -1884,7 +1925,7 @@
               var latest = pack.conditions[0];
               var cond = document.createElement('div');
               cond.className = 'pack-meta';
-              cond.textContent = 'Notice (' + formatDateLabel(latest.reportedAt) + '): ' + latest.details;
+              cond.textContent = 'Notice (' + formatDateLabel(latest.reportedAt) + '): ' + formatConditionDetails(latest, pack.routeId, state.distanceUnit);
               card.appendChild(cond);
             }
 

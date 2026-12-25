@@ -1,6 +1,6 @@
 import { formatDistance } from './geo.ts';
 import { encodePolyline5 } from './polyline.ts';
-import { isValidLatLng, type TechnicalSection } from './routeConfidence.ts';
+import { isValidLatLng, sanitizeHttpsUrl, type TechnicalSection } from './routeConfidence.ts';
 import type { DistanceUnit, LatLng } from '../types.ts';
 
 export const TECHNICAL_SOURCE_URL =
@@ -216,25 +216,26 @@ export async function loadTechnicalFallback(
 }
 
 /**
- * Formats resolved technical fallback sections for RideBriefing using the active
- * distance unit. Reverses order and remaps km offsets relative to the current start
- * when viewing the route in reverse. Omits mileposts, difficulty ratings, and speed advice.
+ * Builds ordered, distance-remapped technical section entries from a resolved
+ * fallback, reversing section order and km offsets when viewing in reverse.
+ * Validates the source URL, distance, and every section entry.
  */
-export function formatTechnicalFallbackSections(
+export function buildDerivedTechnicalProvenance(
   fallback: ResolvedTechnicalFallback,
   distanceKm: number,
-  distanceUnit: DistanceUnit,
   reversed = false,
-): { technicalSections: TechnicalSection[]; technicalSourceUrl: string } | null {
+): { technicalSections: TechnicalFallbackSection[]; technicalSourceUrl: string } | null {
   if (typeof distanceKm !== 'number' || !Number.isFinite(distanceKm) || distanceKm <= 0) {
     return null;
   }
   if (!fallback || !Array.isArray(fallback.sections) || fallback.sections.length === 0) {
     return null;
   }
+  const sourceUrl = sanitizeHttpsUrl(fallback.sourceUrl);
+  if (!sourceUrl) return null;
 
   const ordered = reversed ? [...fallback.sections].reverse() : [...fallback.sections];
-  const technicalSections: TechnicalSection[] = [];
+  const technicalSections: TechnicalFallbackSection[] = [];
 
   for (let i = 0; i < ordered.length; i += 1) {
     const sec = ordered[i];
@@ -246,18 +247,45 @@ export function formatTechnicalFallbackSections(
     if (!Number.isFinite(startKm) || !Number.isFinite(endKm) || startKm >= endKm) {
       return null;
     }
-
-    const startLabel = formatDistance(startKm, distanceUnit);
-    const endLabel = formatDistance(endKm, distanceUnit);
     technicalSections.push({
-      id: sec.id,
-      label: sec.label,
-      description: `Est. ${startLabel}–${endLabel} from current start. ${sec.description}`,
+      id: sec.id.trim(),
+      label: sec.label.trim(),
+      description: sec.description.trim(),
+      startKm,
+      endKm,
     });
   }
 
   return {
     technicalSections,
-    technicalSourceUrl: fallback.sourceUrl,
+    technicalSourceUrl: sourceUrl,
+  };
+}
+
+/**
+ * Formats resolved technical fallback sections for RideBriefing using the active
+ * distance unit. Reverses order and remaps km offsets relative to the current start
+ * when viewing the route in reverse. Omits mileposts, difficulty ratings, and speed advice.
+ */
+export function formatTechnicalFallbackSections(
+  fallback: ResolvedTechnicalFallback,
+  distanceKm: number,
+  distanceUnit: DistanceUnit,
+  reversed = false,
+): { technicalSections: TechnicalSection[]; technicalSourceUrl: string } | null {
+  const derived = buildDerivedTechnicalProvenance(fallback, distanceKm, reversed);
+  if (!derived) return null;
+
+  return {
+    technicalSections: derived.technicalSections.map((sec) => {
+      const startLabel = formatDistance(sec.startKm, distanceUnit);
+      const endLabel = formatDistance(sec.endKm, distanceUnit);
+      return {
+        id: sec.id,
+        label: sec.label,
+        description: `Est. ${startLabel}–${endLabel} from current start. ${sec.description}`,
+      };
+    }),
+    technicalSourceUrl: derived.technicalSourceUrl,
   };
 }

@@ -21,6 +21,8 @@ export interface OfflineConditionItem {
   source: 'official' | 'community' | 'route_note';
   reportedAt: string;
   expiresAt?: string;
+  startKm?: number;
+  endKm?: number;
 }
 
 export interface OfflineRoutePackage {
@@ -138,6 +140,22 @@ function extractListedTechSourceHostname(provenance?: RouteProvenanceMeta | null
   }
 }
 
+function sanitizeTechnicalSectionBounds(
+  section: unknown,
+  maxDistanceKm: number,
+): { startKm: number; endKm: number } | null {
+  if (!section || typeof section !== 'object') return null;
+  if (typeof maxDistanceKm !== 'number' || !Number.isFinite(maxDistanceKm) || maxDistanceKm <= 0) {
+    return null;
+  }
+  const candidate = section as { startKm?: unknown; endKm?: unknown };
+  const { startKm, endKm } = candidate;
+  if (typeof startKm !== 'number' || typeof endKm !== 'number') return null;
+  if (!Number.isFinite(startKm) || !Number.isFinite(endKm)) return null;
+  if (startKm < 0 || startKm >= endKm || endKm > maxDistanceKm) return null;
+  return { startKm, endKm };
+}
+
 function buildTechnicalSectionNotes(
   route: RouteItem,
   provenance: RouteProvenanceMeta | null | undefined,
@@ -164,12 +182,14 @@ function buildTechnicalSectionNotes(
       .filter(Boolean)
       .join(' · ')
       .slice(0, 500);
+    const bounds = sanitizeTechnicalSectionBounds(section, route.distanceKm);
     notes.push({
       id: `tech-${route.id}-${notes.length + 1}`,
       label,
       details,
       source: 'route_note',
       reportedAt,
+      ...(bounds ? { startKm: bounds.startKm, endKm: bounds.endKm } : {}),
     });
   }
   return notes;

@@ -9,7 +9,7 @@ test('RouteDetails wires RM-101, RM-107, RM-108, dedicated CSS, and RideExtras e
   assert.ok(rideExtras);
   assert.ok(rideExtras.includes('route={activeRoute}'));
   assert.ok(rideExtras.includes('calculatedRoad={displayRoad}'));
-  assert.ok(rideExtras.includes('provenance={displayProvenance}'));
+  assert.ok(rideExtras.includes('provenance={rideExtrasProvenance}'));
   for (const prop of ['reversed', 'conditions', 'conditionsSupported', 'conditionsLoading', 'conditionsError']) {
     assert.match(rideExtras, new RegExp(`\\s${prop}=\\{${prop}\\}`));
   }

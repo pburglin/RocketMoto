@@ -61,6 +61,7 @@ import {
 } from '../lib/routeConfidence';
 import { loadTerrainFallback } from '../lib/terrainFallback';
 import {
+  buildDerivedTechnicalProvenance,
   formatTechnicalFallbackSections,
   loadTechnicalFallback,
   type ResolvedTechnicalFallback,
@@ -591,6 +592,35 @@ export function RouteDetails() {
       preservedTrack: [...provenance.preservedTrack].reverse(),
     };
   }, [provenance, reversed]);
+
+  const rideExtrasProvenance = useMemo<RouteProvenanceMeta>(() => {
+    if (
+      !trackReady ||
+      !loadedTrack?.technical ||
+      !calculatedRoad ||
+      displayProvenance.technicalSections?.length ||
+      displayProvenance.preservedTrack?.length ||
+      displayProvenance.importedFromGpx
+    ) {
+      return displayProvenance;
+    }
+    const derived = buildDerivedTechnicalProvenance(
+      loadedTrack.technical,
+      calculatedRoad.distanceKm,
+      reversed,
+    );
+    if (!derived) return displayProvenance;
+    const existingSources = Array.isArray(displayProvenance.sources) ? displayProvenance.sources : [];
+    const sources = existingSources.includes(derived.technicalSourceUrl)
+      ? existingSources
+      : [...existingSources, derived.technicalSourceUrl];
+    return {
+      ...displayProvenance,
+      technicalSections: derived.technicalSections,
+      technicalSourceUrl: derived.technicalSourceUrl,
+      sources,
+    };
+  }, [trackReady, loadedTrack, calculatedRoad, displayProvenance, reversed]);
 
   const memoizedConfidence = useMemo(
     () => (route ? assessRouteConfidence(route, calculatedRoad?.geometry, provenance, distanceUnit) : null),
@@ -1239,7 +1269,7 @@ export function RouteDetails() {
                     terrainEstimate: Boolean(briefing.elevationProfile?.elevationSource?.startsWith('Mapzen Terrain Tiles')),
                   }}
                   calculatedRoad={displayRoad}
-                  provenance={displayProvenance}
+                  provenance={rideExtrasProvenance}
                   reversed={reversed}
                   conditions={conditions}
                   conditionsSupported={conditionsSupported}

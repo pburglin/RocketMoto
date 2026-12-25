@@ -227,6 +227,7 @@ const offlineStatusText: Record<OfflineReadiness, string> = {
 };
 
 type ExtrasTab = 'planner' | 'stops' | 'offline';
+type OfflineStopsScope = 'selected' | 'all' | 'none';
 
 const ORIGIN_PRESETS: Array<{ value: string; label: string }> = [
   { value: 'active', label: 'Active location' },
@@ -633,6 +634,10 @@ export function RideExtras({
   const [storageSummary, setStorageSummary] = useState<OfflineStorageSummary>(() => getOfflineStorageSummary());
   const [browserEstimate, setBrowserEstimate] = useState<{ usageBytes: number; quotaBytes: number } | null>(null);
   const [offlineError, setOfflineError] = useState<string | null>(null);
+  const [offlineStopsScopeChoice, setOfflineStopsScopeChoice] = useState<{
+    key: string;
+    scope: OfflineStopsScope;
+  } | null>(null);
   const [openRideKey, setOpenRideKey] = useState<string | null>(null);
   const rideModeOpen = openRideKey === rideKey;
   const [gpsActive, setGpsActive] = useState<boolean>(false);
@@ -1093,7 +1098,7 @@ export function RideExtras({
   };
 
   useEffect(() => {
-    if (activeTab !== 'stops') return;
+    if (activeTab !== 'stops' && activeTab !== 'offline') return;
     if (autoFetchedRestoredRef.current) return;
     if (!hasRestoredStopChoices) return;
     if (selectedLayers.length === 0) return;
@@ -1541,7 +1546,118 @@ export function RideExtras({
     };
   }, [activeTab, refreshReadiness]);
 
+  const currentSavedPack = useMemo(
+    () => savedPacks.find((p) => p.routeId === route.id) ?? null,
+    [savedPacks, route.id],
+  );
+
+  const savedPackStops = useMemo<RouteStop[]>(
+    () => (currentSavedPack && Array.isArray(currentSavedPack.stops) ? currentSavedPack.stops : []),
+    [currentSavedPack],
+  );
+
+  const itineraryStops = useMemo<RouteStop[]>(
+    () => itinerary.rows.map((row) => row.stop),
+    [itinerary.rows],
+  );
+
+  const offlineStopsScope: OfflineStopsScope =
+    offlineStopsScopeChoice?.key === rideKey
+      ? offlineStopsScopeChoice.scope
+      : addedStopIds.length > 0
+        ? 'selected'
+        : 'all';
+
+  const offlineStopsScopeLabel =
+    offlineStopsScope === 'selected'
+      ? 'Your stops'
+      : offlineStopsScope === 'all'
+        ? 'All loaded stops'
+        : 'No stops';
+
+  const offlineStopsToSave = useMemo<RouteStop[]>(() => {
+    if (offlineStopsScope === 'none') return [];
+    if (offlineStopsScope === 'selected') return itineraryStops;
+    return visibleStops;
+  }, [offlineStopsScope, itineraryStops, visibleStops]);
+
+  const unresolvedSelectedCount = useMemo(() => {
+    if (addedStopIds.length === 0) return 0;
+    const chosen = new Set(itineraryIds);
+    return new Set(addedStopIds.filter((id) => !chosen.has(id))).size;
+  }, [addedStopIds, itineraryIds]);
+
+  const offlineSelectionGuard = useMemo<string | null>(() => {
+    if (offlineStopsScope === 'none') return null;
+    if (stopsLoading) {
+      return 'Stops are still loading. Wait for them to finish or choose No stops.';
+    }
+    if (stopsResult?.status === 'unavailable') {
+      return 'Stop data is unavailable. Retry stops or choose No stops.';
+    }
+    if (suspendedSelectedCount > 0) {
+      return `${suspendedSelectedCount} selected stop${suspendedSelectedCount === 1 ? '' : 's'} hidden because ${suspendedLayerNames.join(', ')} ${suspendedLayerNames.length === 1 ? 'is' : 'are'} off. Turn ${suspendedLayerNames.length === 1 ? 'it' : 'them'} back on or choose No stops.`;
+    }
+    if (missingSelectedIds.length > 0) {
+      return `${missingSelectedIds.length} selected stop${missingSelectedIds.length === 1 ? '' : 's'} missing from the latest refresh. Review selections or choose No stops.`;
+    }
+    if (unresolvedSelectedCount > 0) {
+      return `${unresolvedSelectedCount} selected stop${unresolvedSelectedCount === 1 ? '' : 's'} not loaded yet. Load stops, review selections, or choose No stops.`;
+    }
+    if (offlineStopsScope === 'selected' && itineraryStops.length === 0) {
+      return 'No stops are selected. Select stops or choose No stops.';
+    }
+    if (savedPackStops.length > 0 && offlineStopsToSave.length === 0) {
+      return `${savedPackStops.length} stop${savedPackStops.length === 1 ? '' : 's'} already saved here. Load stops before updating or choose No stops to clear them.`;
+    }
+    return null;
+  }, [
+    offlineStopsScope,
+    stopsLoading,
+    stopsResult,
+    suspendedSelectedCount,
+    suspendedLayerNames,
+    missingSelectedIds,
+    unresolvedSelectedCount,
+    itineraryStops.length,
+    savedPackStops.length,
+    offlineStopsToSave.length,
+  ]);
+
+  const packStopsMismatch = useMemo(() => {
+    if (!currentSavedPack) return false;
+    if (!Array.isArray(currentSavedPack.stops)) return true;
+    if (currentSavedPack.stops.length !== offlineStopsToSave.length) return true;
+    return currentSavedPack.stops.some((stop, idx) => !stop || stop.id !== offlineStopsToSave[idx]?.id);
+  }, [currentSavedPack, offlineStopsToSave]);
+
+  const showOfflineRetryStops =
+    offlineStopsScope !== 'none' &&
+    (stopsResult?.status === 'unavailable' ||
+      stopsResult?.status === 'empty' ||
+      (unresolvedSelectedCount > 0 && selectedLayers.length > 0));
+
+  const showOfflineLoadStops =
+    offlineStopsScope === 'all' &&
+    !stopsResult &&
+    selectedLayers.length > 0 &&
+    !stopsLoading &&
+    !showOfflineRetryStops;
+
+  const showOfflineFixLayers =
+    offlineStopsScope !== 'none' &&
+    (Boolean(offlineSelectionGuard) ||
+      suspendedSelectedCount > 0 ||
+      missingSelectedIds.length > 0 ||
+      selectedLayers.length === 0 ||
+      stopsResult?.status === 'unavailable' ||
+      stopsResult?.status === 'empty');
+
   const handleDownloadOfflinePack = () => {
+    if (offlineSelectionGuard) {
+      setOfflineError(offlineSelectionGuard);
+      return;
+    }
     setOfflineError(null);
     const freshConditions = filterPublicConditionsForOfflinePack(conditions, Date.now());
     const pack = buildOfflineRoutePackage({
@@ -1554,7 +1670,7 @@ export function RideExtras({
       provenance,
       trackPoints: effectiveTrackPoints,
       trackSource: resolvedTrack.source,
-      stops: visibleStops,
+      stops: offlineStopsToSave,
       conditions: freshConditions,
       conditionsStatus: packConditionsMeta.status,
       conditionsNote: packConditionsMeta.note,
@@ -1582,11 +1698,6 @@ export function RideExtras({
     setSavedPacks([]);
     notify('Cleared all offline route packages from this device.');
   };
-
-  const currentSavedPack = useMemo(
-    () => savedPacks.find((p) => p.routeId === route.id) ?? null,
-    [savedPacks, route.id],
-  );
 
   const packDirectionMismatch = useMemo(
     () =>
@@ -1720,7 +1831,7 @@ export function RideExtras({
   const rideTrack = useSavedPack && currentSavedPack ? currentSavedPack.trackPoints : effectiveTrackPoints;
   const rideWarning = useSavedPack && currentSavedPack ? currentSavedPack.trackWarning : resolvedTrack.trackWarning;
   const rideWaypoints = useSavedPack && currentSavedPack ? currentSavedPack.waypoints : route.waypoints;
-  const rideStops = useSavedPack && currentSavedPack ? currentSavedPack.stops : visibleStops;
+  const rideStops = useSavedPack && currentSavedPack ? savedPackStops : offlineStopsToSave;
 
   const rideProgress = useMemo(
     () =>
@@ -2411,10 +2522,79 @@ export function RideExtras({
       {activeTab === 'offline' && (
         <div className="re-panel-body" role="tabpanel" aria-label="Offline downloads and Ride Mode">
           <p className="re-meta-muted">
-            Save the track, GPX, loaded stops and dated notices on this device. Ride Mode shows a schematic map. Street maps require a separate download.
+            Save the track, GPX, chosen stops and dated notices on this device. Ride Mode shows a schematic map. Street maps require a separate download.
           </p>
+          <div className="re-actions-row" style={{ alignItems: 'flex-end' }}>
+            <div className="field" style={{ flex: '0 1 16rem', minWidth: '12rem' }}>
+              <label htmlFor="re-offline-stops-scope">Stops to save</label>
+              <select
+                id="re-offline-stops-scope"
+                className="select"
+                value={offlineStopsScope}
+                onChange={(e) =>
+                  setOfflineStopsScopeChoice({
+                    key: rideKey,
+                    scope: e.target.value as OfflineStopsScope,
+                  })
+                }
+              >
+                <option value="selected">Your stops ({itineraryStops.length})</option>
+                <option value="all">All loaded stops ({visibleStops.length})</option>
+                <option value="none">No stops</option>
+              </select>
+            </div>
+            {(showOfflineLoadStops || showOfflineRetryStops || showOfflineFixLayers) && (
+              <div className="re-actions-row">
+                {showOfflineLoadStops && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => void loadStopsForLayers(selectedLayers)}
+                  >
+                    <RefreshCw size={14} aria-hidden="true" />
+                    Load stops
+                  </button>
+                )}
+                {showOfflineRetryStops && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={stopsLoading || selectedLayers.length === 0}
+                    onClick={() => void loadStopsForLayers(selectedLayers)}
+                  >
+                    <RefreshCw size={14} aria-hidden="true" />
+                    {stopsLoading ? 'Loading stops…' : 'Retry stops'}
+                  </button>
+                )}
+                {showOfflineFixLayers && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => setActiveTab('stops')}
+                  >
+                    <MapPin size={14} aria-hidden="true" />
+                    Manage stops &amp; layers
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+          {!offlineSelectionGuard && (
+            <p className="re-meta-muted" role="status">
+              {offlineStopsScope === 'selected'
+                ? `Will save ${offlineStopsToSave.length} selected stop${offlineStopsToSave.length === 1 ? '' : 's'} in route order.`
+                : offlineStopsScope === 'all'
+                  ? `Will save ${offlineStopsToSave.length} loaded stop${offlineStopsToSave.length === 1 ? '' : 's'}.`
+                  : 'Will save 0 stops.'}
+            </p>
+          )}
           <div className="re-actions-row">
-            <button type="button" className="btn btn-primary btn-sm" onClick={handleDownloadOfflinePack}>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              disabled={Boolean(offlineSelectionGuard)}
+              onClick={handleDownloadOfflinePack}
+            >
               <Download size={14} aria-hidden="true" />
               {currentSavedPack
                 ? packDirectionMismatch
@@ -2453,7 +2633,7 @@ export function RideExtras({
                       provenance,
                       trackPoints: effectiveTrackPoints,
                       trackSource: resolvedTrack.source,
-                      stops: visibleStops,
+                      stops: offlineStopsToSave,
                       conditions: filterPublicConditionsForOfflinePack(conditions, Date.now()),
                       conditionsStatus: packConditionsMeta.status,
                       conditionsNote: packConditionsMeta.note,
@@ -2465,6 +2645,23 @@ export function RideExtras({
               Export GPX
             </button>
           </div>
+
+          {offlineSelectionGuard && (
+            <div className="notice notice-warn" role="alert">
+              <strong>Offline stop update paused.</strong> {offlineSelectionGuard}
+            </div>
+          )}
+
+          {useSavedPack && !offlineSelectionGuard && packStopsMismatch && currentSavedPack && (
+            <div className="notice notice-warn" role="status">
+              <strong>Saved stops differ.</strong>{' '}
+              {!Array.isArray(currentSavedPack.stops)
+                ? 'Saved stop data could not be read. Update the package to refresh it.'
+                : savedPackStops.length !== offlineStopsToSave.length
+                  ? `Saved pack has ${savedPackStops.length}. ${offlineStopsScopeLabel} has ${offlineStopsToSave.length}. Update to apply changes.`
+                  : `Saved stop list or order differs from ${offlineStopsScopeLabel}. Update to apply changes.`}
+            </div>
+          )}
 
           {packDirectionMismatch && (
             <div className="notice notice-warn" role="status">
@@ -2559,7 +2756,7 @@ export function RideExtras({
                     <div>
                       <strong>{normalizeDisplayText(pack.title)}</strong>
                       <div className="re-timestamp">
-                        Saved {new Date(pack.downloadedAt).toLocaleString()} · {formatBytes(pack.sizeBytes)} · {pack.trackPoints.length} track pts ({pack.pathStatus.replace('_', ' ')}) · {pack.stops.length} stops · {pack.conditions.length} dated notice(s)
+                        Saved {new Date(pack.downloadedAt).toLocaleString()} · {formatBytes(pack.sizeBytes)} · {pack.trackPoints.length} track pts ({pack.pathStatus.replace('_', ' ')}) · {Array.isArray(pack.stops) ? pack.stops.length : 0} stops · {pack.conditions.length} dated notice(s)
                         {pack.routeId === route.id && packDirectionMismatch && (
                           <span> · opposite direction ({reversed ? 'forward' : 'reversed'} saved)</span>
                         )}
@@ -2736,7 +2933,7 @@ export function RideExtras({
                       provenance,
                       trackPoints: effectiveTrackPoints,
                       trackSource: resolvedTrack.source,
-                      stops: visibleStops,
+                      stops: offlineStopsToSave,
                       conditions: filterPublicConditionsForOfflinePack(conditions, Date.now()),
                       conditionsStatus: packConditionsMeta.status,
                       conditionsNote: packConditionsMeta.note,
