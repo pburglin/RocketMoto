@@ -1,0 +1,118 @@
+[
+  {
+    "state": "UT",
+    "highway": "UT-35",
+    "title": "Wolf Creek Pass from Francis",
+    "start": {
+      "lat": 40.61051,
+      "lng": -111.28068
+    },
+    "via": [
+      {
+        "lat": 40.54129,
+        "lng": -111.0966
+      },
+      {
+        "lat": 40.49058,
+        "lng": -111.03435
+      },
+      {
+        "lat": 40.48769,
+        "lng": -110.95891
+      },
+      {
+        "lat": 40.45669,
+        "lng": -110.85204
+      }
+    ],
+    "end": {
+      "lat": 40.35448,
+      "lng": -110.71406
+    },
+    "description": "Ride east from Francis over Wolf Creek Pass, then follow SR 35 past Hanna into the Duchesne River valley. Finish at the junction with 3850 North.",
+    "accessNote": "Seasonal mountain road. Check UDOT for Wolf Creek Summit closures and weather before departure. This is the SR 35 segment only.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop",
+      "https://udottraffic.utah.gov/seasonalroads"
+    ],
+    "photos": [
+      {
+        "title": "East at the SR-32 & SR-35 junction in Francis, Utah, Apr 16.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/East_at_the_SR-32_%26_SR-35_junction_in_Francis%2C_Utah%2C_Apr_16.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:East_at_the_SR-32_%26_SR-35_junction_in_Francis%2C_Utah%2C_Apr_16.jpg",
+        "attribution": "An Errant Knight",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "SR 32 and SR 35 junction in Francis — An Errant Knight, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Stockmore Ranger Station & Bunkhouse.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Stockmore_Ranger_Station_%26_Bunkhouse.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Stockmore_Ranger_Station_%26_Bunkhouse.jpg",
+        "attribution": "Lawrence A. Radcliffe",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Stockmore Ranger Station and bunkhouse — Lawrence A. Radcliffe, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 67.64,
+    "durationMinutes": 68,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 67.64,
+      "durationMinutes": 68,
+      "polyline": "uvzvFfoefTAqD?oGBoO?{ACkJ?a@?mAA_FA_CAyIAiG?kB?gCAmAAaEEgXDoJH}@Jg@Nc@HSHSd@o@f@a@rAq@vA{@tAcArJmH~AsA`BsAj@k@j@k@hBiC^s@n@sAhB_E~AuDf@gAf@gAzD_Jb@sA`@sAh@eCNu@Lq@Ps@Vs@^m@Za@ZW`Aw@dBoAv@c@r@[XItCu@lA]dAe@j@a@f@i@tAgBdAuA^c@h@e@ZSb@Or@Gz@AlC?~A?^?xH?`H?hI?`M?|@ALANALCLEPGLGLININONO\\c@d@iA\\qAx@wCb@qAf@kAr@mAXe@Za@DGxAkF`@{Ax@wDn@qDxAaKR}AZiCf@eEZ_CJuAVqCx@eGd@mC^qBr@yCPq@`@_Bz@kD|@qDnB_Jb@oBrDsQx@uDb@uAb@w@zByD`@qC\\gC|AaGvA_Ez@iB\\o@vAyBbCmDnA{Bl@iADIDGlMgZbEgKXs@|@cCjBuGhG{TViBFqA@qC@oADo@Fe@Ty@f@sA`CwFlDkIfEoIzJ{NjCiDhAaBz@yBj@iBt@kC~@}Cf@}AhA}DbAgF~@cFb@gCP{A?G\\iFFuEJiCXoCh@_Dh@qCv@iE\\gBZmCLuCBoCP{Bx@yCvAyFvBoIpAiDr@aAX_@HKdBgB|CiBf@YTO|A{@pAcAVUfAqAf@y@tAiCb@mANm@d@gC\\qFCyCM{AOiAa@iCq@eC}CmJ_E}LoCgHsDuHcKwRwAkCoAsCw@uCUmBCiAAqAFeA^uCl@uC@MRaATeAF[h@oCX{ADYL{@Fu@@{@@g@Ag@Gw@Gg@Y}By@{F[cBk@aCe@qBUoAKu@O_BQ{Bg@mIKsCCcACeAAoB?iA@sBDsBFwBJuB^}Ed@oFn@sHn@wHT{BXyBRcARaAVeAV{@f@}Aj@yATi@JSd@cAj@aAZi@vJoOz@mA\\c@x@u@jBaBlAmABC^g@\\m@Vo@Vu@hB{Gp@cCx@sCp@kBf@oAp@}At@{A|BwEx@yB|@kC^mA\\cAPa@V_@T_@V]b@c@b@_@f@a@n@m@p@q@`AgAxC{Dp@w@PUb@_@h@_@z@a@`@K`@K`@Gl@C\\@TBRBPDVDf@Ph@TnAr@xAv@LFNHd@V^NPDNF`@JfANzBX\\FD@`@LPFVLTNXTXVjD`DfA|@b@Xd@VjAf@nAb@v@Vx@VVDXDT@b@@z@GPCRG^Q\\Q\\Ul@g@p@i@v@i@h@[b@Mx@QjGm@hBU`@M\\OXSl@e@fA}@l@i@Z_@j@y@`AsAnBsBp@_ARa@^m@Zg@`@_@ZUl@[j@Ih@Az@BdB?j@@F?l@E`@Kd@Mt@]x@c@p@_@v@i@TQRWb@k@Xc@b@u@X_@v@_AlAkArGoGrByBNUNUJWLYJa@Jg@JkA^mHRsEDc@Fm@Fm@Lq@Nq@J_@Nc@h@kA`@u@d@s@b@e@h@e@`@Yb@[dAu@l@u@h@}@Xq@XeAd@kBl@eCP{@NqAH{@Jw@Ls@Ps@h@wA`@}@Xy@Po@Pu@Nq@XyALu@Js@NkAb@eEd@eEFy@H{@Bq@@w@As@Cs@IsAOoAKkACg@Eq@Ak@@i@?a@@_@F}@H}@Jw@H_@Jc@p@mCJe@Hg@JaALiBN{@Ro@Xg@l@{@`@k@Zm@JUFYJq@Dg@?g@Ci@I]G[K[g@y@yA{Ao@s@[e@Y{@M{@Ec@C_ACuDEeDSgUAi@Ek@Gc@Ke@W_A]y@e@kAYy@Sq@W}@S_AWiA{AgHOm@I[K[Q]Q[cA}A]m@Mc@Kq@?w@PaAZe@\\_@^Or@Ep@H|Af@vAf@jAX`ACr@Yp@e@RMn@i@hCuBvEwDvIcH|AoA`A]p@Gn@Hf@Tb@d@Xf@X~@RbBT`BXv@\\h@b@`@d@Rp@Lf@Cv@Q~EqBdCs@vAm@dDmB~E_DlFaDtKwH`Aq@t@g@v@c@x@_@~@_@z@[v@Ur@Ql@KfCa@x@Sf@S`@WXSX]Z]^i@`@i@TUTU\\W^Wb@UrAq@VQNMJQHOFSDSBQ?QAUCSGUISIOOMQKQGSAW?UBUFu@TYDO@Y?QASGSIOKKMMOISISESESCUAU?WBa@DWFUJULUPQNMPI\\KZCf@AnBJlDRf@@h@Ab@G\\KXKlAs@d@WVKTIXG^G\\EX?XAX?bE^XBR@T@Z@RDTFRJRJRPRRTXRTPPRNTLTHTDX@XAP?TGTITMROTUv@y@X]TSXWv@g@^Q^Od@Mj@MjA[b@O`@SxA_A`@WVMXKTGVGXE\\ChBIf@IXGVKTKROTQRSRULUL[N[La@Hc@JiA@g@?k@Ak@Cm@Ec@G]IWMa@Q_@W_@Y_@}@aA]a@SWS_@M_@Me@Kg@Mu@Gc@I_@I[M]M[OWSU][}@w@QSW[S]Se@K_@Ke@Ig@Ko@Mw@Ic@Ke@Og@Um@Y}@Sk@Ka@Ig@E_@Ea@?_@@_@Be@He@H_@J]L]N]v@wATe@Pg@Li@Ji@Di@Bc@?i@Ci@Ce@W_Ck@cFKq@SqBEi@Em@?c@?a@@a@Da@D]Jg@p@kDJs@FaA@}@?u@C_AGaAMaAIi@Qs@i@cBsBiFQk@Og@S_AG]My@C]C[C]AYA_@?[?g@?a@@a@Du@Bq@Bk@B[@_@@]AYA]]kEGw@Gw@EeAAu@Ag@CkAAi@Ck@Eq@Gg@Ii@Mk@Ok@Oc@q@_BiA}BK[IWESEQCQMkAM_AMg@c@wAYy@Y}@GSESGWEYG]I]G_@IYIUEKGOiByCUa@Qc@Qi@Qi@I[i@gCI]Sk@Ui@[o@Ug@Qm@Mm@Is@Eu@]yHG{AGq@Im@Gk@Ki@_@iBg@oCg@oC_A{ESkAGc@CQe@kFE]EYIe@Km@Mi@Ok@]gAOa@O_@Wk@c@u@eA{AkA{AaCiDY_@YYm@g@WYU[Se@Ma@Ga@Ge@A[AS@Q?QBQDi@Hi@^cCb@oCL{@Dg@Dy@@y@@mABu@Da@DYJ]HUL[RYjA_Ax@q@XYHOLSRm@VmAPo@^qAPc@LY`@{@d@s@Zk@\\c@z@sAvB_DpAsBd@}@`@aAj@yAd@_Bb@gBd@oBxBcJTaAXcAXaATo@Rm@fBeEVq@J]J_@T_AReAVwAH[Ng@Rk@L[LWNWLU`BeCn@_AN[N]L[J]F[F[Hm@Dq@DgADgAH{AHu@Pu@Rk@Xg@`AoAdAsAZe@Vg@^y@Vs@rBoGtCoJH]Nq@FYBWBYB[@[@a@A_E@g@Bg@Hu@Jq@R}@HWHULYLUNYR_@^e@d@o@zAeBrBgCtBgC`BqB|AoBz@eAR[NWP[NYTi@Vk@f@uAnAiD~AkEZu@^_A`@gAHUF[H[Fc@Fe@Dc@@c@@c@@c@Ac@Cc@Eq@Is@SwBAUAUAS@U?_@@a@B]D[D]H_@J]J_@jB{Ff@oATc@b@u@l@iA^gAl@{Bf@uBhAoCdA}A`@o@`@o@`@{@r@uBtDyLVs@Tu@X_AH[F_@D]B]@e@@i@A_A@]@]B_@D]H]J]Ti@Zq@Xu@HWHWDYBYBU?W?WAYEq@Gg@{@eEIa@Gg@Gk@U}BCWCYG_@G[[oAc@sAm@{Bw@mCgAuD_@oAe@aBGWEUGSCSCYCW?s@@s@B]F_@Lg@HUJWVe@PYTY`@]f@c@`@YXYh@k@RUR[PWP[Ve@\\s@b@gA`@iAxCqI~CoIb@mAfA_CP]P[j@y@\\[@CPQDEXWXUj@a@n@[bAg@lAg@nAi@f@WRKROr@s@|@_Ax@}@v@y@NUNYN]J]Ps@`@}BJ_@N_@P]T_@PSRSVQp@[j@Wd@Wf@a@LMNSLWL[\\_AZcAZaA`@_A`@s@^i@`@e@h@g@j@a@h@Wf@UdBk@|@[|@a@v@c@t@k@r@m@t@w@t@aAv@mAxBwDh@_AxBwDvBuDvBsDp@kA|@}At@oA~@aBf@eA`@aA`@mAZiAVsAJs@Hw@Fy@Dy@DcABmABmDFyID_HBeF@qB@eA@yA@kBDiDDaFDw@Du@Js@VkAtAmEvAkEPaAFiACqAMaAYiAo@cBYuAU{B{@wJMw@Uy@o@kBa@q@e@o@i@s@Yq@Me@Mk@UmBGs@?u@LsEEoAC[Io@Ie@Me@c@cAaA{AwC{De@y@a@uAS_AG}@GaACcAEoBM{AKs@Os@Ki@Oe@Oc@Oa@}@gBcA_BeCcEu@kAWk@Oi@u@aD]iAa@iAi@iAmBsESc@Ua@S[o@w@Y]]_@g@o@O[MYqAaEWaAWgAScAQgA?Cm@gEWgBOiBO}BI_CW_GWiGUuFOgEEiAEuAEo@EkAAqADcAHgAJq@Ny@Po@Ts@b@sAn@gBn@mBj@_BfA_Dj@aBj@aBd@iAj@cAVa@X_@t@y@~AsAdBqAh@e@h@g@`@c@`CaDzB}C|B_Dh@u@d@o@d@m@h@g@t@q@x@m@jAw@t@c@v@]tAk@vAg@tAg@bBk@hBo@fBm@x@UbASv@O|@KpBOxBCxBBtH@p@@hFBlHBdC?|@C~@KXEVGt@Q~@]fAo@d@[d@a@nAsAj@y@j@_ArAmCv@aBVw@Rw@TaBLyAN}@Jg@Nc@\\}@R]TYf@i@~AaB~@aA|@}@zBaCtAwAdAgAhAqAdAyApAoBz@yAz@wAvAyBl@u@l@s@jAsAjAqAlAuAlAsAfAmAx@}@|BiCb@a@f@[r@]n@Sr@Mp@ElCEbAEdAM`AYf@Qd@Ub@U`@W`@Y^]f@e@b@k@fAgBt@wAp@uA`AiB^u@h@cA`@u@`@y@b@{@b@w@n@eAn@}@n@{@p@y@PU\\e@p@{@v@eAx@eArBmCb@m@`@s@T_@Vg@Tm@Ne@`AuDdAiEt@}Cv@{CH[j@_CRy@VaAZoAZiATq@Vk@r@mAf@u@b@w@\\y@XeAVuALcANeAb@sBTu@Ts@Tk@Tg@N]PYZk@b@q@\\c@^a@fAeAzBmBjE{DbEmDxDeD`BwAlBeB`BuAj@m@h@q@Va@Xe@JU`@{@h@wAh@_Br@iCt@eC\\eA^{@Xi@^m@dAaBp@_A`@k@r@gAfA_Br@oAZq@Vs@l@iBd@yAVu@d@{Az@gCbAcDNe@La@l@iB`@aAb@w@pAoBlDoFtEaHlB{CfA{AxCqElAmB~A_Cx@iA|@iAv@w@lAgAfBsAjCiBxByA~AiA`As@xBcBh@g@~AyAhCsCjAuAfAyA`ByB`CiD|KuO~E{Gz@mA~@kAfB{B|@iAfGcHzEwFpCcDtA_BfD{DbD{DdEmFtCqDdEmFrLeOrE{FnCiDhCgDx@cAx@eAvAgBxAcB|A_Bp@i@p@k@vAgArDkCd@]v@k@jBqAzB_BrDkChAy@dAu@|EmDhE{CxIkGvFaElFuDlJ}GbIyFt@g@v@e@pAs@dBw@~BkA"
+    },
+    "details": {
+      "shortTitle": "Wolf Creek Pass from Francis",
+      "subtitle": "UT-35 — Francis to 3850 North junction",
+      "region": "Uinta Mountains, Utah",
+      "highway": "UT-35",
+      "state": "UT",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Seasonal mountain road. Check UDOT for Wolf Creek Summit closures and weather before departure. This is the SR 35 segment only.",
+      "waypoints": [
+        {
+          "lat": 40.61051,
+          "lng": -111.28068
+        },
+        {
+          "lat": 40.54129,
+          "lng": -111.0966
+        },
+        {
+          "lat": 40.49058,
+          "lng": -111.03435
+        },
+        {
+          "lat": 40.48769,
+          "lng": -110.95891
+        },
+        {
+          "lat": 40.45669,
+          "lng": -110.85204
+        },
+        {
+          "lat": 40.35448,
+          "lng": -110.71406
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop",
+        "https://udottraffic.utah.gov/seasonalroads"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Francis",
+      "endName": "3850 North junction"
+    }
+  }
+]

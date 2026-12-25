@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { decodePolyline5 } from '../scripts/catalog-corridors.mjs';
-import { projectPointToSegment } from '../scripts/catalog-reconcile.mjs';
+import { isEndpointDup, projectPointToSegment } from '../scripts/catalog-reconcile.mjs';
 import { resolveCommonsCredit } from '../src/lib/commonsCredit.ts';
 import { buildCatalogImport, verifyCatalogReport } from '../scripts/build-catalog-import.mjs';
 
@@ -175,6 +175,7 @@ const expectedBatches = {
   'nevadasr225.json': { routes: 1, photos: 2, tags: 3 },
   'scotland-highways.json': { routes: 4, photos: 4, tags: 12 },
   'turkey-highways.json': { routes: 2, photos: 2, tags: 6 },
+  'utah-highways.json': { routes: 1, photos: 2, tags: 3 },
 };
 
 function readBatch(name: string) {
@@ -218,6 +219,23 @@ test('Rim Rock Drive uses the corrected endpoints and avoids the historic Water 
   }
   assert.equal(route.photos.length, 2);
   assert.throws(() => buildCatalogImport([{ ...route, photos: route.photos.slice(0, 1) }], owner), /Invalid photos/);
+});
+
+test('Utah Wolf Creek Pass preserves UT-35 seasonal advice and differs from Colorado US 160', () => {
+  const [route] = readBatch('utah-highways.json');
+  const [imported] = extractPayload(buildCatalogImport([route], owner).sql);
+  assert.match(imported.title, /Wolf Creek Pass/);
+  assert.equal(imported.details.state, 'UT');
+  assert.equal(imported.details.highway, 'UT-35');
+  assert.match(imported.details.roadNotes, /seasonal/i);
+  assert.match(imported.details.roadNotes, /UDOT/i);
+  assert.match(imported.details.roadNotes, /closur/i);
+  assert.deepEqual(imported.start, { lat: 40.61051, lng: -111.28068 });
+  assert.deepEqual(imported.end, { lat: 40.35448, lng: -110.71406 });
+  // Public catalog route 3437300e-f896-44b4-bab1-246570cf4553 shares the pass name.
+  const coloradoStart = { lat: 37.6696, lng: -106.63974 };
+  const coloradoEnd = { lat: 37.26947, lng: -107.00978 };
+  assert.equal(isEndpointDup(imported.start, imported.end, coloradoStart, coloradoEnd), false);
 });
 
 test('only supported international codes allow a single photo and unsupported codes always fail', () => {

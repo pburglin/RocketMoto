@@ -153,3 +153,16 @@ The N736 proposal ends on the approach to the centre, omitting Molenstraat, Mole
 The [National Park Service](https://www.nps.gov/colm/planyourvisit/scenic-rim-rock-drive.htm) describes a 23-mile drive and recommends an hour plus stops. OSRM estimates 57 minutes. The park lists [motorcycle admission](https://www.nps.gov/colm/planyourvisit/fees.htm) and [three tunnels](https://www.nps.gov/colm/planyourvisit/gettingaround.htm). [Rider Magazine](https://ridermagazine.com/motoring-from-denver-to-moab-favorite-ride/) provides motorcycle touring context. Check current park alerts before travel.
 
 Visually inspected both Commons files. The Independence Monument photograph is geotagged 110 m from the route. The Coke Ovens Overlook sign is legible in the second image, which lacks coordinates. Both credits and license links are in the batch.
+
+## Utah · December 24, 2026
+
+[Wolf Creek Pass from Francis](utah-highways.json) follows SR 35 for 67.64 km to the 3850 North junction. The [motorcycle itinerary](https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop) travels this road as part of a longer loop. Check [UDOT seasonal status](https://udottraffic.utah.gov/seasonalroads) before riding. The comparison with 359 public and 28 proposed paths found a title match in Colorado on US 160, with no shared corridor. Both photos were inspected visually. The Francis junction image lacks coordinates. The Stockmore Ranger Station image is geotagged 101 m from the track.
+
+[Four research alignments](research/utah.json) need rider evidence and two relevant licensed photos each. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No U-turns or corridor matches surfaced.
+
+| Draft | Corrected distance | Remaining review |
+| --- | ---: | --- |
+| 16 · Cedar Breaks | 9.36 km | Removed Long Valley Road and SR 143. Hold for reopening after the [winter closure](https://www.nps.gov/cebr/learn/news/seasonal-state-route-148-closure-provides-winter-recreation-access-at-cedar-breaks.htm). |
+| 23 · Little Cottonwood | 12.52 km | Trimmed SR 209 and Alta Entry Road. Check canyon travel restrictions. |
+| 25 · Fish Lake | 9.38 km | Excluded Mytoge Road and FS 640. Confirm public stopping areas. |
+| 42 · Huntington Canyon | 76.78 km | SR 31 accounts for 76.36 km. Verify the unnumbered remainder and road conditions. |

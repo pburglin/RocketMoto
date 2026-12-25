@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Utah rehearsal · 20:02 Arizona
+
+- RM-001, 003. [Five Utah alignments](catalog/README.md#utah--december-24-2026) checked. Four remain research only. Isolated Wolf Creek Pass import added one route, stage and cache, two photos and three tags. Repeat inserted zero. Chrome at 390 and 1366 px confirmed both credits, six Maps stops and 1,637 GPX points. 390 tests, typecheck and build passed. 29 proposals staged, no live count changes.
+
 ### Colorado rehearsal · 19:59 Arizona
 
 - RM-001, 003. [Rim Rock Drive](catalog/README.md#colorado--december-24-2026) now ends at Monument Road. Isolated import added one route, stage and cache with two photos and three tags. Repeat inserted zero. Mobile and desktop Chrome verified both credits, six Maps stops and all 1,528 GPX points. 388 tests, typecheck and build passed. This is the 28th staged proposal. Live counts are unchanged.
