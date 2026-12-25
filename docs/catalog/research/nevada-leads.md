@@ -6,6 +6,16 @@
 - **Task:** RM-001 (western US — Nevada)
 - **Scope:** Research only — 5 distinct, underrepresented, paved Nevada state-highway motorcycle route leads screened against existing `RocketMoto-v2` docs.
 
+## Follow-up · December 25, 2026
+
+Use the [SR 361 review](../README.md#gabbs-valley-road--december-25-2026) in place of its preliminary notes. The remaining pins below are research estimates only. Repeated the same fifths and 100 m endpoint procedure for three additional NDOT lines. The original and reversed OSRM previews agreed point for point on all three. No flagged overlaps with the 436-route catalog at 350 m tolerance. Commons returned licensed metadata for the first nine file links covering SR 229, SR 361 and SR 359. Visual verification complete only for the two selected SR 361 images.
+
+| Road | RouteID | Preview | Max departure from NDOT | Review |
+|---|---|---:|---:|---|
+| SR 229 | 47EL | 80.21 km | 35.0 m | Hold. OSRM reports a U-turn at 40.628286, -115.267218 both ways. Check junction geometry and rider sources. |
+| SR 359 | 77MI | 53.45 km | 6.9 m | No U-turns. Verify an exact rider source before use. |
+| SR 206 | 38DO | 24.63 km | 4.8 m | No U-turns. Verify the actual endpoints, rider source and photographs. |
+
 ## Verification & Uncertainty Legend
 
 - **Verified via repository docs / `search_web`:** Highway numbers, county coverage, approximate NDOT lengths, paved surface status, general terminus junctions, exclusion against existing docs, and verbatim `commons.wikimedia.org/wiki/File:...` URLs returned in search results.
