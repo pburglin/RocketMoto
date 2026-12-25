@@ -98,8 +98,10 @@ const EXPECTED_TASKS_MD = {
 
 // Reviewed individual ride descriptions. Keep the hosts outside the domain list.
 const EXACT_RIDER_SOURCES = new Set([
-  // Nevada Rider Motorcycle Safety Program Secret Pass route page.
+  // Nevada Rider Motorcycle Safety Program reviewed route pages.
   'https://nevadarider.com/rides-secret-pass/',
+  'https://nevadarider.com/rides-paradise-valley/',
+  'https://nevadarider.com/rides-jiggs/',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

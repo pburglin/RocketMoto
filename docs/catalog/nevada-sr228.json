@@ -1,0 +1,821 @@
+[
+  {
+    "state": "NV",
+    "highway": "SR 228",
+    "surface": "unknown",
+    "difficulty": "Unknown",
+    "title": "South Fork to Jiggs on SR 228",
+    "start": {
+      "lat": 40.784683,
+      "lng": -115.676463
+    },
+    "via": [
+      {
+        "lat": 40.712801,
+        "lng": -115.699735
+      },
+      {
+        "lat": 40.637249,
+        "lng": -115.712998
+      },
+      {
+        "lat": 40.571417,
+        "lng": -115.667717
+      },
+      {
+        "lat": 40.494832,
+        "lng": -115.663434
+      }
+    ],
+    "end": {
+      "lat": 40.422688,
+      "lng": -115.66687
+    },
+    "description": "Southbound ride along Nevada SR 228 in Elko County, running from SR 227 to the southern limit of SR 228 just beyond Jiggs and crossing the South Fork Humboldt River.",
+    "accessNote": "Nevada 511 advisory (December 25, 2026) reported flaggers in both directions near Belloak Drive, with no passing through the work zone. Work is scheduled until January 1, 2027. Check Nevada 511 (nvroads.com) before riding for current updates. Do not stop at the route endpoints. Continue to a safe place off the roadway if you need to pause. Plan fuel before departing.",
+    "sources": [
+      "https://nevadarider.com/rides-jiggs/",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://www.nvroads.com/list/events/traffic"
+    ],
+    "photos": [
+      {
+        "title": "2013-10-20 16 06 55 View south along Nevada State Route 228 just north of the South Fork Humboldt River.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/2013-10-20_16_06_55_View_south_along_Nevada_State_Route_228_just_north_of_the_South_Fork_Humboldt_River.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2013-10-20_16_06_55_View_south_along_Nevada_State_Route_228_just_north_of_the_South_Fork_Humboldt_River.JPG",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Approaching the South Fork Humboldt River on SR 228 — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "2013-10-20 15 46 04 View north along Nevada State Route 228 in Jiggs.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/2013-10-20_15_46_04_View_north_along_Nevada_State_Route_228_in_Jiggs.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2013-10-20_15_46_04_View_north_along_Nevada_State_Route_228_in_Jiggs.JPG",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "SR 228 through Jiggs — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 42.95,
+    "durationMinutes": 31,
+    "tags": [
+      "street",
+      "scenic",
+      "rural"
+    ],
+    "roadCache": {
+      "polyline": "gw|wFz``aUvA\\hIfB@?fIhB|JxBzA\\lEbApJrB~UjFfRdExEdAvBd@hGrApDx@dBl@r@Zt@`@b@Xj@\\`BtAv@x@xAfBX`@^r@lA~BrBtEtB|EtHvPpA`CPXVd@x@bAv@v@p@l@dAv@`@Vr@^z@^hAb@nA`@j_@xK`RxFfFzApJvBbDl@bCj@t@NZFjMdCxFlAbTrEB@NB~A\\lATbAR|ATnBLtB?|FQ|CKdSs@jGWlH[nEQjGUzFUdLa@ld@gBDApKe@bPk@|Hc@~Ru@fa@}Ar@CpCKrFSHAZAhOk@do@aCxGWjD@vCJ|CVpAP|AVhB`@|Bj@vAd@xOhG`GzBrRxHtBx@fYxKhCfAnCdAtQfH|B~@zBv@zAh@d@Ph@Px@VlBb@dBRvCP|^rA`W~@~Lh@jBN`ALvAX~Ad@\\Hx@XrB`AXPlAt@jOjJFD|@h@rBfAhA`@t@RhAT|@H`BJlBDdBBx^^bHDL?rLPxQLfC@xBIrAWbAUnAa@fAg@h@Yd@[bBqAf@c@t@}@|IkKbDyDdc@ah@~CyDrCeDr@aAh@{@b@_Aj@wAf@yAF[X}AZmBj@mEXeBZwALa@n@iBd@iAx@}Av@gA|@gA^a@`BsAjDiCxCwBv@m@hA}@`BkAdHoF`EyClIkGbBqAnCsBXQTOlMuJnBqAt@c@BA`Bw@hCeAbH{BnDmAb@Qf@Sl@UxAw@`Am@nA}@tAkAn@o@n@s@pBiCDGhBkCfAyAz@eAn@q@hAcAp@g@lAw@t@a@bBs@r@UvW_HfBc@|Ac@rAa@~B}@`Bs@`Bw@hC{AtFwD~LeIDA|AgApI{FfC}ADEd@WBAdB{@p@YvC}@pW{ElTaEza@qHbKiBbf@{I|A[hXeF~OqCjBYrBO~AC|AB|AFtBXlE|@vATnAJfDBhDDnAB`AFjANxAZ`A\\nAh@v@`@~BbAfA^xA^rARzAJx@?dGKnDEhAAhAFlANpGnApE|@~A\\tATlALhAJlABpBBlJHD?dKFJ@|IJfOLD?zXVjp@p@vBBzADnF@bKJrADtBLrBTdAR`Ep@d@FdBN|@B|CAz@EdNyAhAEz@?R@hAJ~FfAnBLl@AZE^EPEb@Mz@]VOvAeAhDiC~@m@dGmDvOwIfEqB|LkFvB_ArEqBzBiAhOuI~BiApDuAfBo@nE_BpAa@vA]tAW~AQhAIdBEjKJH?J@|BDpMNrCDvKPlBNn@FpANzQ`D~S|DJ@z@NnAT`MzBbCb@`BZvGjArb@xHtAXfB^|@Tv@Tb@PvAn@B@VLtA|@n@f@fA`AnArAX\\p@`A`A~An@jAlB|DbBhDv@`B\\l@t@lAl@t@h@h@n@f@r@f@\\P~@`@z@Vn@Nt@Hn@DrA?`FUn@ELAlAGr@CrE?n@BbE\\j@J~@LzBf@`ErAFBzAr@@@",
+      "distanceKm": 42.95,
+      "durationMinutes": 31
+    },
+    "details": {
+      "direction": "either",
+      "shortTitle": "South Fork to Jiggs on SR 228",
+      "subtitle": "SR 228 south to Jiggs",
+      "region": "Elko County, Nevada",
+      "highway": "SR 228",
+      "state": "NV",
+      "surface": "unknown",
+      "difficulty": "Unknown",
+      "roadNotes": "Nevada 511 advisory (December 25, 2026) reported flaggers in both directions near Belloak Drive, with no passing through the work zone. Work is scheduled until January 1, 2027. Check Nevada 511 (nvroads.com) before riding for current updates. Do not stop at the route endpoints. Continue to a safe place off the roadway if you need to pause. Plan fuel before departing.",
+      "waypoints": [
+        {
+          "lat": 40.784683,
+          "lng": -115.676463
+        },
+        {
+          "lat": 40.712801,
+          "lng": -115.699735
+        },
+        {
+          "lat": 40.637249,
+          "lng": -115.712998
+        },
+        {
+          "lat": 40.571417,
+          "lng": -115.667717
+        },
+        {
+          "lat": 40.494832,
+          "lng": -115.663434
+        },
+        {
+          "lat": 40.422688,
+          "lng": -115.66687
+        }
+      ],
+      "sources": [
+        "https://nevadarider.com/rides-jiggs/",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://www.nvroads.com/list/events/traffic"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 227 junction approach",
+      "endName": "South of Jiggs",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 5419
+        },
+        {
+          "distanceKm": 0.249709,
+          "elevationFt": 5381
+        },
+        {
+          "distanceKm": 0.499419,
+          "elevationFt": 5361
+        },
+        {
+          "distanceKm": 0.749128,
+          "elevationFt": 5356
+        },
+        {
+          "distanceKm": 0.998837,
+          "elevationFt": 5376
+        },
+        {
+          "distanceKm": 1.248547,
+          "elevationFt": 5385
+        },
+        {
+          "distanceKm": 1.498256,
+          "elevationFt": 5361
+        },
+        {
+          "distanceKm": 1.747965,
+          "elevationFt": 5332
+        },
+        {
+          "distanceKm": 1.997674,
+          "elevationFt": 5325
+        },
+        {
+          "distanceKm": 2.247384,
+          "elevationFt": 5329
+        },
+        {
+          "distanceKm": 2.497093,
+          "elevationFt": 5331
+        },
+        {
+          "distanceKm": 2.746802,
+          "elevationFt": 5317
+        },
+        {
+          "distanceKm": 2.996512,
+          "elevationFt": 5317
+        },
+        {
+          "distanceKm": 3.246221,
+          "elevationFt": 5317
+        },
+        {
+          "distanceKm": 3.49593,
+          "elevationFt": 5304
+        },
+        {
+          "distanceKm": 3.74564,
+          "elevationFt": 5301
+        },
+        {
+          "distanceKm": 3.995349,
+          "elevationFt": 5291
+        },
+        {
+          "distanceKm": 4.245058,
+          "elevationFt": 5291
+        },
+        {
+          "distanceKm": 4.494767,
+          "elevationFt": 5282
+        },
+        {
+          "distanceKm": 4.744477,
+          "elevationFt": 5289
+        },
+        {
+          "distanceKm": 4.994186,
+          "elevationFt": 5299
+        },
+        {
+          "distanceKm": 5.243895,
+          "elevationFt": 5301
+        },
+        {
+          "distanceKm": 5.493605,
+          "elevationFt": 5283
+        },
+        {
+          "distanceKm": 5.743314,
+          "elevationFt": 5270
+        },
+        {
+          "distanceKm": 5.993023,
+          "elevationFt": 5262
+        },
+        {
+          "distanceKm": 6.242733,
+          "elevationFt": 5281
+        },
+        {
+          "distanceKm": 6.492442,
+          "elevationFt": 5312
+        },
+        {
+          "distanceKm": 6.742151,
+          "elevationFt": 5344
+        },
+        {
+          "distanceKm": 6.99186,
+          "elevationFt": 5342
+        },
+        {
+          "distanceKm": 7.24157,
+          "elevationFt": 5306
+        },
+        {
+          "distanceKm": 7.491279,
+          "elevationFt": 5297
+        },
+        {
+          "distanceKm": 7.740988,
+          "elevationFt": 5328
+        },
+        {
+          "distanceKm": 7.990698,
+          "elevationFt": 5343
+        },
+        {
+          "distanceKm": 8.240407,
+          "elevationFt": 5346
+        },
+        {
+          "distanceKm": 8.490116,
+          "elevationFt": 5347
+        },
+        {
+          "distanceKm": 8.739826,
+          "elevationFt": 5354
+        },
+        {
+          "distanceKm": 8.989535,
+          "elevationFt": 5342
+        },
+        {
+          "distanceKm": 9.239244,
+          "elevationFt": 5353
+        },
+        {
+          "distanceKm": 9.488953,
+          "elevationFt": 5364
+        },
+        {
+          "distanceKm": 9.738663,
+          "elevationFt": 5360
+        },
+        {
+          "distanceKm": 9.988372,
+          "elevationFt": 5366
+        },
+        {
+          "distanceKm": 10.238081,
+          "elevationFt": 5362
+        },
+        {
+          "distanceKm": 10.487791,
+          "elevationFt": 5365
+        },
+        {
+          "distanceKm": 10.7375,
+          "elevationFt": 5375
+        },
+        {
+          "distanceKm": 10.987209,
+          "elevationFt": 5385
+        },
+        {
+          "distanceKm": 11.236919,
+          "elevationFt": 5408
+        },
+        {
+          "distanceKm": 11.486628,
+          "elevationFt": 5412
+        },
+        {
+          "distanceKm": 11.736337,
+          "elevationFt": 5417
+        },
+        {
+          "distanceKm": 11.986047,
+          "elevationFt": 5423
+        },
+        {
+          "distanceKm": 12.235756,
+          "elevationFt": 5427
+        },
+        {
+          "distanceKm": 12.485465,
+          "elevationFt": 5446
+        },
+        {
+          "distanceKm": 12.735174,
+          "elevationFt": 5457
+        },
+        {
+          "distanceKm": 12.984884,
+          "elevationFt": 5475
+        },
+        {
+          "distanceKm": 13.234593,
+          "elevationFt": 5497
+        },
+        {
+          "distanceKm": 13.484302,
+          "elevationFt": 5483
+        },
+        {
+          "distanceKm": 13.734012,
+          "elevationFt": 5475
+        },
+        {
+          "distanceKm": 13.983721,
+          "elevationFt": 5470
+        },
+        {
+          "distanceKm": 14.23343,
+          "elevationFt": 5449
+        },
+        {
+          "distanceKm": 14.48314,
+          "elevationFt": 5431
+        },
+        {
+          "distanceKm": 14.732849,
+          "elevationFt": 5439
+        },
+        {
+          "distanceKm": 14.982558,
+          "elevationFt": 5450
+        },
+        {
+          "distanceKm": 15.232267,
+          "elevationFt": 5416
+        },
+        {
+          "distanceKm": 15.481977,
+          "elevationFt": 5398
+        },
+        {
+          "distanceKm": 15.731686,
+          "elevationFt": 5363
+        },
+        {
+          "distanceKm": 15.981395,
+          "elevationFt": 5357
+        },
+        {
+          "distanceKm": 16.231105,
+          "elevationFt": 5347
+        },
+        {
+          "distanceKm": 16.480814,
+          "elevationFt": 5334
+        },
+        {
+          "distanceKm": 16.730523,
+          "elevationFt": 5327
+        },
+        {
+          "distanceKm": 16.980233,
+          "elevationFt": 5345
+        },
+        {
+          "distanceKm": 17.229942,
+          "elevationFt": 5369
+        },
+        {
+          "distanceKm": 17.479651,
+          "elevationFt": 5399
+        },
+        {
+          "distanceKm": 17.72936,
+          "elevationFt": 5412
+        },
+        {
+          "distanceKm": 17.97907,
+          "elevationFt": 5415
+        },
+        {
+          "distanceKm": 18.228779,
+          "elevationFt": 5423
+        },
+        {
+          "distanceKm": 18.478488,
+          "elevationFt": 5416
+        },
+        {
+          "distanceKm": 18.728198,
+          "elevationFt": 5423
+        },
+        {
+          "distanceKm": 18.977907,
+          "elevationFt": 5381
+        },
+        {
+          "distanceKm": 19.227616,
+          "elevationFt": 5376
+        },
+        {
+          "distanceKm": 19.477326,
+          "elevationFt": 5382
+        },
+        {
+          "distanceKm": 19.727035,
+          "elevationFt": 5394
+        },
+        {
+          "distanceKm": 19.976744,
+          "elevationFt": 5396
+        },
+        {
+          "distanceKm": 20.226453,
+          "elevationFt": 5399
+        },
+        {
+          "distanceKm": 20.476163,
+          "elevationFt": 5388
+        },
+        {
+          "distanceKm": 20.725872,
+          "elevationFt": 5388
+        },
+        {
+          "distanceKm": 20.975581,
+          "elevationFt": 5380
+        },
+        {
+          "distanceKm": 21.225291,
+          "elevationFt": 5389
+        },
+        {
+          "distanceKm": 21.475,
+          "elevationFt": 5391
+        },
+        {
+          "distanceKm": 21.724709,
+          "elevationFt": 5422
+        },
+        {
+          "distanceKm": 21.974419,
+          "elevationFt": 5432
+        },
+        {
+          "distanceKm": 22.224128,
+          "elevationFt": 5436
+        },
+        {
+          "distanceKm": 22.473837,
+          "elevationFt": 5453
+        },
+        {
+          "distanceKm": 22.723547,
+          "elevationFt": 5468
+        },
+        {
+          "distanceKm": 22.973256,
+          "elevationFt": 5474
+        },
+        {
+          "distanceKm": 23.222965,
+          "elevationFt": 5493
+        },
+        {
+          "distanceKm": 23.472674,
+          "elevationFt": 5513
+        },
+        {
+          "distanceKm": 23.722384,
+          "elevationFt": 5520
+        },
+        {
+          "distanceKm": 23.972093,
+          "elevationFt": 5533
+        },
+        {
+          "distanceKm": 24.221802,
+          "elevationFt": 5538
+        },
+        {
+          "distanceKm": 24.471512,
+          "elevationFt": 5563
+        },
+        {
+          "distanceKm": 24.721221,
+          "elevationFt": 5584
+        },
+        {
+          "distanceKm": 24.97093,
+          "elevationFt": 5590
+        },
+        {
+          "distanceKm": 25.22064,
+          "elevationFt": 5609
+        },
+        {
+          "distanceKm": 25.470349,
+          "elevationFt": 5613
+        },
+        {
+          "distanceKm": 25.720058,
+          "elevationFt": 5629
+        },
+        {
+          "distanceKm": 25.969767,
+          "elevationFt": 5650
+        },
+        {
+          "distanceKm": 26.219477,
+          "elevationFt": 5681
+        },
+        {
+          "distanceKm": 26.469186,
+          "elevationFt": 5701
+        },
+        {
+          "distanceKm": 26.718895,
+          "elevationFt": 5723
+        },
+        {
+          "distanceKm": 26.968605,
+          "elevationFt": 5732
+        },
+        {
+          "distanceKm": 27.218314,
+          "elevationFt": 5738
+        },
+        {
+          "distanceKm": 27.468023,
+          "elevationFt": 5742
+        },
+        {
+          "distanceKm": 27.717733,
+          "elevationFt": 5746
+        },
+        {
+          "distanceKm": 27.967442,
+          "elevationFt": 5747
+        },
+        {
+          "distanceKm": 28.217151,
+          "elevationFt": 5756
+        },
+        {
+          "distanceKm": 28.46686,
+          "elevationFt": 5760
+        },
+        {
+          "distanceKm": 28.71657,
+          "elevationFt": 5762
+        },
+        {
+          "distanceKm": 28.966279,
+          "elevationFt": 5769
+        },
+        {
+          "distanceKm": 29.215988,
+          "elevationFt": 5783
+        },
+        {
+          "distanceKm": 29.465698,
+          "elevationFt": 5727
+        },
+        {
+          "distanceKm": 29.715407,
+          "elevationFt": 5716
+        },
+        {
+          "distanceKm": 29.965116,
+          "elevationFt": 5683
+        },
+        {
+          "distanceKm": 30.214826,
+          "elevationFt": 5636
+        },
+        {
+          "distanceKm": 30.464535,
+          "elevationFt": 5594
+        },
+        {
+          "distanceKm": 30.714244,
+          "elevationFt": 5551
+        },
+        {
+          "distanceKm": 30.963953,
+          "elevationFt": 5523
+        },
+        {
+          "distanceKm": 31.213663,
+          "elevationFt": 5528
+        },
+        {
+          "distanceKm": 31.463372,
+          "elevationFt": 5495
+        },
+        {
+          "distanceKm": 31.713081,
+          "elevationFt": 5475
+        },
+        {
+          "distanceKm": 31.962791,
+          "elevationFt": 5480
+        },
+        {
+          "distanceKm": 32.2125,
+          "elevationFt": 5501
+        },
+        {
+          "distanceKm": 32.462209,
+          "elevationFt": 5519
+        },
+        {
+          "distanceKm": 32.711919,
+          "elevationFt": 5558
+        },
+        {
+          "distanceKm": 32.961628,
+          "elevationFt": 5584
+        },
+        {
+          "distanceKm": 33.211337,
+          "elevationFt": 5604
+        },
+        {
+          "distanceKm": 33.461047,
+          "elevationFt": 5620
+        },
+        {
+          "distanceKm": 33.710756,
+          "elevationFt": 5632
+        },
+        {
+          "distanceKm": 33.960465,
+          "elevationFt": 5649
+        },
+        {
+          "distanceKm": 34.210174,
+          "elevationFt": 5640
+        },
+        {
+          "distanceKm": 34.459884,
+          "elevationFt": 5602
+        },
+        {
+          "distanceKm": 34.709593,
+          "elevationFt": 5578
+        },
+        {
+          "distanceKm": 34.959302,
+          "elevationFt": 5541
+        },
+        {
+          "distanceKm": 35.209012,
+          "elevationFt": 5509
+        },
+        {
+          "distanceKm": 35.458721,
+          "elevationFt": 5509
+        },
+        {
+          "distanceKm": 35.70843,
+          "elevationFt": 5516
+        },
+        {
+          "distanceKm": 35.95814,
+          "elevationFt": 5524
+        },
+        {
+          "distanceKm": 36.207849,
+          "elevationFt": 5533
+        },
+        {
+          "distanceKm": 36.457558,
+          "elevationFt": 5535
+        },
+        {
+          "distanceKm": 36.707267,
+          "elevationFt": 5547
+        },
+        {
+          "distanceKm": 36.956977,
+          "elevationFt": 5560
+        },
+        {
+          "distanceKm": 37.206686,
+          "elevationFt": 5566
+        },
+        {
+          "distanceKm": 37.456395,
+          "elevationFt": 5571
+        },
+        {
+          "distanceKm": 37.706105,
+          "elevationFt": 5592
+        },
+        {
+          "distanceKm": 37.955814,
+          "elevationFt": 5577
+        },
+        {
+          "distanceKm": 38.205523,
+          "elevationFt": 5580
+        },
+        {
+          "distanceKm": 38.455233,
+          "elevationFt": 5585
+        },
+        {
+          "distanceKm": 38.704942,
+          "elevationFt": 5586
+        },
+        {
+          "distanceKm": 38.954651,
+          "elevationFt": 5600
+        },
+        {
+          "distanceKm": 39.20436,
+          "elevationFt": 5599
+        },
+        {
+          "distanceKm": 39.45407,
+          "elevationFt": 5600
+        },
+        {
+          "distanceKm": 39.703779,
+          "elevationFt": 5605
+        },
+        {
+          "distanceKm": 39.953488,
+          "elevationFt": 5611
+        },
+        {
+          "distanceKm": 40.203198,
+          "elevationFt": 5617
+        },
+        {
+          "distanceKm": 40.452907,
+          "elevationFt": 5596
+        },
+        {
+          "distanceKm": 40.702616,
+          "elevationFt": 5556
+        },
+        {
+          "distanceKm": 40.952326,
+          "elevationFt": 5504
+        },
+        {
+          "distanceKm": 41.202035,
+          "elevationFt": 5477
+        },
+        {
+          "distanceKm": 41.451744,
+          "elevationFt": 5469
+        },
+        {
+          "distanceKm": 41.701453,
+          "elevationFt": 5461
+        },
+        {
+          "distanceKm": 41.951163,
+          "elevationFt": 5483
+        },
+        {
+          "distanceKm": 42.200872,
+          "elevationFt": 5486
+        },
+        {
+          "distanceKm": 42.450581,
+          "elevationFt": 5486
+        },
+        {
+          "distanceKm": 42.700291,
+          "elevationFt": 5481
+        },
+        {
+          "distanceKm": 42.95,
+          "elevationFt": 5479
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 12 · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  }
+]

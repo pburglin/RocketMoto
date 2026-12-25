@@ -1,0 +1,597 @@
+[
+  {
+    "state": "NV",
+    "highway": "SR 290",
+    "surface": "unknown",
+    "difficulty": "Unknown",
+    "title": "US 95 to Paradise Valley on SR 290",
+    "start": {
+      "lat": 41.28546,
+      "lng": -117.690506
+    },
+    "via": [
+      {
+        "lat": 41.310966,
+        "lng": -117.631379
+      },
+      {
+        "lat": 41.348356,
+        "lng": -117.583013
+      },
+      {
+        "lat": 41.39457,
+        "lng": -117.554444
+      },
+      {
+        "lat": 41.446073,
+        "lng": -117.550057
+      }
+    ],
+    "end": {
+      "lat": 41.493213,
+      "lng": -117.534583
+    },
+    "description": "Northbound ride along Nevada SR 290 in Humboldt County, starting just beyond US 95 and crossing open valley to tree-lined Paradise Valley near the end of the state route.",
+    "accessNote": "Check Nevada 511 (nvroads.com) before riding for current road and weather updates. Do not stop at the route endpoints. Continue to a safe place off the roadway if you need to pause. Plan fuel before departing.",
+    "sources": [
+      "https://nevadarider.com/rides-paradise-valley/",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://www.nvroads.com/list/events/traffic"
+    ],
+    "photos": [
+      {
+        "title": "2014-06-12 14 58 07 View north along Nevada State Route 290 (Paradise Valley Road) 12.1 miles north of the southern terminus in Paradise Valley, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/2014-06-12_14_58_07_View_north_along_Nevada_State_Route_290_%28Paradise_Valley_Road%29_12.1_miles_north_of_the_southern_terminus_in_Paradise_Valley%2C_Nevada.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-06-12_14_58_07_View_north_along_Nevada_State_Route_290_(Paradise_Valley_Road)_12.1_miles_north_of_the_southern_terminus_in_Paradise_Valley%2C_Nevada.JPG",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Santa Rosa Range from SR 290 — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "2014-06-12 15 06 01 View north along Nevada State Route 290 (Paradise Valley Road) 17.7 miles north of the southern terminus in Paradise Valley, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/2014-06-12_15_06_01_View_north_along_Nevada_State_Route_290_%28Paradise_Valley_Road%29_17.7_miles_north_of_the_southern_terminus_in_Paradise_Valley%2C_Nevada.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-06-12_15_06_01_View_north_along_Nevada_State_Route_290_(Paradise_Valley_Road)_17.7_miles_north_of_the_southern_terminus_in_Paradise_Valley%2C_Nevada.JPG",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Tree-lined SR 290 in Paradise Valley — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 28.79,
+    "durationMinutes": 43,
+    "tags": [
+      "street",
+      "scenic",
+      "rural"
+    ],
+    "roadCache": {
+      "polyline": "cq~zFtlimU_@gAi`@ulAUs@wKc]yBwGyDqLwY}|@it@g|BwIqWiFuOkAuCo@mAc@w@uAaCg@s@U[w@iAuByCeiAo~AmYaa@kJuMgtA{lBiXu_@{|@wnAg@o@i@o@a@e@c@c@a@a@c@a@c@a@c@_@o@e@m@e@KG[Se@Yg@Ym@]m@[o@Ys@Ys@Yy@Wad@sMyEuAczBko@ua@wLUI{eA}Zy@Ss@QaASaASWEg@IaAMk@Gm@Gm@Ew@Ew@Eu@As@As@?s@?in@fAmXf@iwAfCgMRw[j@m@@k@?k@Am@Cm@Cm@Gk@Gq@Kq@Kq@Oo@Qu@Ss@W]MWIs@]s@_@s@c@k@_@m@a@i@c@k@e@a@a@a@a@a@c@s@w@gD}De\\w_@qJ_LuNoP]c@a@a@_@_@a@a@a@_@a@]m@c@m@c@m@_@m@]o@Yg@Wi@Uo@Uq@Um@Om@Om@Mo@Ke@Ge@Gi@Ek@Ck@Ck@A]A]@}`@Jsf@NkC@eB@_a@NsQFqA?kEBiB?cB@iC@uEFkEFsCDq@@mAB_BB{BBQ@?K?Y",
+      "distanceKm": 28.79,
+      "durationMinutes": 43
+    },
+    "details": {
+      "direction": "either",
+      "shortTitle": "US 95 to Paradise Valley on SR 290",
+      "subtitle": "SR 290 north to Paradise Valley",
+      "region": "Humboldt County, Nevada",
+      "highway": "SR 290",
+      "state": "NV",
+      "surface": "unknown",
+      "difficulty": "Unknown",
+      "roadNotes": "Check Nevada 511 (nvroads.com) before riding for current road and weather updates. Do not stop at the route endpoints. Continue to a safe place off the roadway if you need to pause. Plan fuel before departing.",
+      "waypoints": [
+        {
+          "lat": 41.28546,
+          "lng": -117.690506
+        },
+        {
+          "lat": 41.310966,
+          "lng": -117.631379
+        },
+        {
+          "lat": 41.348356,
+          "lng": -117.583013
+        },
+        {
+          "lat": 41.39457,
+          "lng": -117.554444
+        },
+        {
+          "lat": 41.446073,
+          "lng": -117.550057
+        },
+        {
+          "lat": 41.493213,
+          "lng": -117.534583
+        }
+      ],
+      "sources": [
+        "https://nevadarider.com/rides-paradise-valley/",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://www.nvroads.com/list/events/traffic"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 95 junction approach",
+      "endName": "Paradise Valley",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 4475
+        },
+        {
+          "distanceKm": 0.24819,
+          "elevationFt": 4458
+        },
+        {
+          "distanceKm": 0.496379,
+          "elevationFt": 4443
+        },
+        {
+          "distanceKm": 0.744569,
+          "elevationFt": 4432
+        },
+        {
+          "distanceKm": 0.992759,
+          "elevationFt": 4422
+        },
+        {
+          "distanceKm": 1.240948,
+          "elevationFt": 4413
+        },
+        {
+          "distanceKm": 1.489138,
+          "elevationFt": 4406
+        },
+        {
+          "distanceKm": 1.737328,
+          "elevationFt": 4400
+        },
+        {
+          "distanceKm": 1.985517,
+          "elevationFt": 4397
+        },
+        {
+          "distanceKm": 2.233707,
+          "elevationFt": 4393
+        },
+        {
+          "distanceKm": 2.481897,
+          "elevationFt": 4388
+        },
+        {
+          "distanceKm": 2.730086,
+          "elevationFt": 4383
+        },
+        {
+          "distanceKm": 2.978276,
+          "elevationFt": 4380
+        },
+        {
+          "distanceKm": 3.226466,
+          "elevationFt": 4379
+        },
+        {
+          "distanceKm": 3.474655,
+          "elevationFt": 4379
+        },
+        {
+          "distanceKm": 3.722845,
+          "elevationFt": 4379
+        },
+        {
+          "distanceKm": 3.971034,
+          "elevationFt": 4381
+        },
+        {
+          "distanceKm": 4.219224,
+          "elevationFt": 4385
+        },
+        {
+          "distanceKm": 4.467414,
+          "elevationFt": 4387
+        },
+        {
+          "distanceKm": 4.715603,
+          "elevationFt": 4390
+        },
+        {
+          "distanceKm": 4.963793,
+          "elevationFt": 4397
+        },
+        {
+          "distanceKm": 5.211983,
+          "elevationFt": 4398
+        },
+        {
+          "distanceKm": 5.460172,
+          "elevationFt": 4409
+        },
+        {
+          "distanceKm": 5.708362,
+          "elevationFt": 4416
+        },
+        {
+          "distanceKm": 5.956552,
+          "elevationFt": 4429
+        },
+        {
+          "distanceKm": 6.204741,
+          "elevationFt": 4434
+        },
+        {
+          "distanceKm": 6.452931,
+          "elevationFt": 4442
+        },
+        {
+          "distanceKm": 6.701121,
+          "elevationFt": 4443
+        },
+        {
+          "distanceKm": 6.94931,
+          "elevationFt": 4443
+        },
+        {
+          "distanceKm": 7.1975,
+          "elevationFt": 4438
+        },
+        {
+          "distanceKm": 7.44569,
+          "elevationFt": 4430
+        },
+        {
+          "distanceKm": 7.693879,
+          "elevationFt": 4424
+        },
+        {
+          "distanceKm": 7.942069,
+          "elevationFt": 4412
+        },
+        {
+          "distanceKm": 8.190259,
+          "elevationFt": 4405
+        },
+        {
+          "distanceKm": 8.438448,
+          "elevationFt": 4404
+        },
+        {
+          "distanceKm": 8.686638,
+          "elevationFt": 4402
+        },
+        {
+          "distanceKm": 8.934828,
+          "elevationFt": 4402
+        },
+        {
+          "distanceKm": 9.183017,
+          "elevationFt": 4402
+        },
+        {
+          "distanceKm": 9.431207,
+          "elevationFt": 4404
+        },
+        {
+          "distanceKm": 9.679397,
+          "elevationFt": 4409
+        },
+        {
+          "distanceKm": 9.927586,
+          "elevationFt": 4413
+        },
+        {
+          "distanceKm": 10.175776,
+          "elevationFt": 4415
+        },
+        {
+          "distanceKm": 10.423966,
+          "elevationFt": 4418
+        },
+        {
+          "distanceKm": 10.672155,
+          "elevationFt": 4419
+        },
+        {
+          "distanceKm": 10.920345,
+          "elevationFt": 4422
+        },
+        {
+          "distanceKm": 11.168534,
+          "elevationFt": 4427
+        },
+        {
+          "distanceKm": 11.416724,
+          "elevationFt": 4427
+        },
+        {
+          "distanceKm": 11.664914,
+          "elevationFt": 4427
+        },
+        {
+          "distanceKm": 11.913103,
+          "elevationFt": 4427
+        },
+        {
+          "distanceKm": 12.161293,
+          "elevationFt": 4426
+        },
+        {
+          "distanceKm": 12.409483,
+          "elevationFt": 4426
+        },
+        {
+          "distanceKm": 12.657672,
+          "elevationFt": 4426
+        },
+        {
+          "distanceKm": 12.905862,
+          "elevationFt": 4426
+        },
+        {
+          "distanceKm": 13.154052,
+          "elevationFt": 4426
+        },
+        {
+          "distanceKm": 13.402241,
+          "elevationFt": 4425
+        },
+        {
+          "distanceKm": 13.650431,
+          "elevationFt": 4428
+        },
+        {
+          "distanceKm": 13.898621,
+          "elevationFt": 4427
+        },
+        {
+          "distanceKm": 14.14681,
+          "elevationFt": 4433
+        },
+        {
+          "distanceKm": 14.395,
+          "elevationFt": 4441
+        },
+        {
+          "distanceKm": 14.64319,
+          "elevationFt": 4449
+        },
+        {
+          "distanceKm": 14.891379,
+          "elevationFt": 4455
+        },
+        {
+          "distanceKm": 15.139569,
+          "elevationFt": 4460
+        },
+        {
+          "distanceKm": 15.387759,
+          "elevationFt": 4466
+        },
+        {
+          "distanceKm": 15.635948,
+          "elevationFt": 4466
+        },
+        {
+          "distanceKm": 15.884138,
+          "elevationFt": 4467
+        },
+        {
+          "distanceKm": 16.132328,
+          "elevationFt": 4467
+        },
+        {
+          "distanceKm": 16.380517,
+          "elevationFt": 4471
+        },
+        {
+          "distanceKm": 16.628707,
+          "elevationFt": 4475
+        },
+        {
+          "distanceKm": 16.876897,
+          "elevationFt": 4472
+        },
+        {
+          "distanceKm": 17.125086,
+          "elevationFt": 4468
+        },
+        {
+          "distanceKm": 17.373276,
+          "elevationFt": 4465
+        },
+        {
+          "distanceKm": 17.621466,
+          "elevationFt": 4463
+        },
+        {
+          "distanceKm": 17.869655,
+          "elevationFt": 4465
+        },
+        {
+          "distanceKm": 18.117845,
+          "elevationFt": 4466
+        },
+        {
+          "distanceKm": 18.366034,
+          "elevationFt": 4467
+        },
+        {
+          "distanceKm": 18.614224,
+          "elevationFt": 4468
+        },
+        {
+          "distanceKm": 18.862414,
+          "elevationFt": 4470
+        },
+        {
+          "distanceKm": 19.110603,
+          "elevationFt": 4471
+        },
+        {
+          "distanceKm": 19.358793,
+          "elevationFt": 4473
+        },
+        {
+          "distanceKm": 19.606983,
+          "elevationFt": 4471
+        },
+        {
+          "distanceKm": 19.855172,
+          "elevationFt": 4468
+        },
+        {
+          "distanceKm": 20.103362,
+          "elevationFt": 4468
+        },
+        {
+          "distanceKm": 20.351552,
+          "elevationFt": 4466
+        },
+        {
+          "distanceKm": 20.599741,
+          "elevationFt": 4470
+        },
+        {
+          "distanceKm": 20.847931,
+          "elevationFt": 4476
+        },
+        {
+          "distanceKm": 21.096121,
+          "elevationFt": 4480
+        },
+        {
+          "distanceKm": 21.34431,
+          "elevationFt": 4493
+        },
+        {
+          "distanceKm": 21.5925,
+          "elevationFt": 4501
+        },
+        {
+          "distanceKm": 21.84069,
+          "elevationFt": 4507
+        },
+        {
+          "distanceKm": 22.088879,
+          "elevationFt": 4506
+        },
+        {
+          "distanceKm": 22.337069,
+          "elevationFt": 4506
+        },
+        {
+          "distanceKm": 22.585259,
+          "elevationFt": 4506
+        },
+        {
+          "distanceKm": 22.833448,
+          "elevationFt": 4508
+        },
+        {
+          "distanceKm": 23.081638,
+          "elevationFt": 4506
+        },
+        {
+          "distanceKm": 23.329828,
+          "elevationFt": 4498
+        },
+        {
+          "distanceKm": 23.578017,
+          "elevationFt": 4485
+        },
+        {
+          "distanceKm": 23.826207,
+          "elevationFt": 4481
+        },
+        {
+          "distanceKm": 24.074397,
+          "elevationFt": 4481
+        },
+        {
+          "distanceKm": 24.322586,
+          "elevationFt": 4480
+        },
+        {
+          "distanceKm": 24.570776,
+          "elevationFt": 4486
+        },
+        {
+          "distanceKm": 24.818966,
+          "elevationFt": 4479
+        },
+        {
+          "distanceKm": 25.067155,
+          "elevationFt": 4480
+        },
+        {
+          "distanceKm": 25.315345,
+          "elevationFt": 4483
+        },
+        {
+          "distanceKm": 25.563534,
+          "elevationFt": 4485
+        },
+        {
+          "distanceKm": 25.811724,
+          "elevationFt": 4488
+        },
+        {
+          "distanceKm": 26.059914,
+          "elevationFt": 4491
+        },
+        {
+          "distanceKm": 26.308103,
+          "elevationFt": 4493
+        },
+        {
+          "distanceKm": 26.556293,
+          "elevationFt": 4495
+        },
+        {
+          "distanceKm": 26.804483,
+          "elevationFt": 4498
+        },
+        {
+          "distanceKm": 27.052672,
+          "elevationFt": 4500
+        },
+        {
+          "distanceKm": 27.300862,
+          "elevationFt": 4503
+        },
+        {
+          "distanceKm": 27.549052,
+          "elevationFt": 4507
+        },
+        {
+          "distanceKm": 27.797241,
+          "elevationFt": 4513
+        },
+        {
+          "distanceKm": 28.045431,
+          "elevationFt": 4517
+        },
+        {
+          "distanceKm": 28.293621,
+          "elevationFt": 4523
+        },
+        {
+          "distanceKm": 28.54181,
+          "elevationFt": 4527
+        },
+        {
+          "distanceKm": 28.79,
+          "elevationFt": 4529
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 12 · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  }
+]

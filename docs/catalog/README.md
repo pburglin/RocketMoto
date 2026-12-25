@@ -843,3 +843,16 @@ All 8,029 forward and 8,054 return samples were within 12 m of ADOT SR 90 geomet
 Use the [Gabbs Valley procedure](#gabbs-valley-road--december-25-2026) with NDOT 47EL vertices 0 through 684 inclusive and FHWA RouteNumber 229. Start 100 m inside the line and retain its endpoint at 40.814458, -115.197825. OSRM reported 33.22 km in 38 minutes, snaps under 3 m, no U-turns, only SR 229 and identical reversed tracks. All 1,661 samples fell within 7 m of both NDOT and FHWA facility type 2. Withhold surface and difficulty. The elevation profile uses 134 zoom 12 terrain estimates. Checked both Famartin photos (Commons 27474183 and 27474189, CC BY-SA 3.0). No corridor flag across 437 published tracks. Chrome and WebKit verified GPX and map handoffs at 390 and 1366 px.
 
 The longer research lead remains separate. OSRM marked a U-turn at 40.628286, -115.267218 outbound and 40.628088, -115.266329 returning. The respective bearings changed from 187 to 142 and 215 to 247 degrees. Neither represents a literal reversal. Inspect the junction and the 35 m maximum displacement independently before considering the extension. Do not ignore U-turn warnings globally.
+
+### Paradise Valley and Jiggs · December 25, 2026
+
+Use the state highway portions of Nevada Rider's [Paradise Valley](https://nevadarider.com/rides-paradise-valley/) and [Jiggs](https://nevadarider.com/rides-jiggs/) itineraries. Omit the connecting roads from Winnemucca and Elko and provide the return through the direction control. Follow the [Gabbs Valley procedure](#gabbs-valley-road--december-25-2026) using NDOT 59HU in stored order and 46EL in reverse. Compare the polylines against both inventories using auditSurface every 20 m. All FHWA records in these two extracts report FACILITY_TYPE 2. Both extracts have surface gaps. Withhold surface and difficulty.
+
+| Ride | OSRM km / min | Samples | Maximum offset to either inventory | FHWA records | Zoom 12 terrain samples | Commons IDs |
+|---|---|---:|---:|---:|---:|---|
+| [SR 290](nevada-sr290.json) | 28.79 / 43 | 1,441 | 5.2 m | 67 | 117 | 33503519, 33503527 |
+| [SR 228](nevada-sr228.json) | 42.95 / 31 | 2,151 | 4.7 m | 109 | 173 | 29115474, 29115462 |
+
+Each driving preview followed only its named highway. Both directions matched point for point after reversal, with no U-turns and snaps below 3 m. Neither ride flagged a corridor overlap at 350 m across 437 published tracks. Visually reviewed the four Famartin photographs under CC BY-SA 3.0. The [Nevada 511 traffic list](https://www.nvroads.com/list/events/traffic) returned no match for 290. It reported flaggers and no passing on SR 228 near Belloak Drive through January 1, 2027. The dated advisory is in the road notes. Recheck before removing it.
+
+The [Genoa itinerary](https://nevadarider.com/rides-lake-tahoe-genoa-loop/) supports only part of SR 206 from Kingsbury Grade to Genoa. Verify the rest separately before including the full state route.

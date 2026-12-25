@@ -92,8 +92,10 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington',
   // Arizona Tucson Saguaro National Park motorcycle tour.
   'https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/',
-  // Nevada Rider Motorcycle Safety Program Secret Pass route page.
+  // Nevada Rider Motorcycle Safety Program reviewed route pages.
   'https://nevadarider.com/rides-secret-pass/',
+  'https://nevadarider.com/rides-paradise-valley/',
+  'https://nevadarider.com/rides-jiggs/',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

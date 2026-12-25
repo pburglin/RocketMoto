@@ -1503,43 +1503,50 @@ test('RM-001 accepts only the reviewed Motorcycle Mojo Arizona itinerary', () =>
   }
 });
 
-test('Nevada Rider Secret Pass source qualifies only at the exact reviewed URL in validator and reconciler', () => {
+test('Nevada Rider reviewed sources qualify only at the exact reviewed URLs in validator and reconciler', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
-  const url = 'https://nevadarider.com/rides-secret-pass/';
-  const route = makeCandidate({ state: 'NV', sources: [url] });
-
-  assert.equal(hasRiderSource([url]), true, url);
-  assert.equal(reconcileHasRiderSource([url]), true, url);
-  assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true, url);
-  assert.equal(evaluateCandidateOffline(route, existing).status, 'ready', url);
-
-  const index = buildSafePublicLiveIndex([{ id: 'nv-secret-pass', title: 'Secret Pass', state: 'NV', sources: [url] }], {
-    complete: true,
-  });
-  assert.equal(index.routes[0].hasRiderSource, true, url);
+  const cases = [
+    { id: 'nv-secret-pass', title: 'Secret Pass', url: 'https://nevadarider.com/rides-secret-pass/', hash: '#secret-pass' },
+    { id: 'nv-paradise-valley', title: 'Paradise Valley', url: 'https://nevadarider.com/rides-paradise-valley/', hash: '#paradise-valley' },
+    { id: 'nv-jiggs', title: 'Jiggs', url: 'https://nevadarider.com/rides-jiggs/', hash: '#jiggs' },
+  ];
 
   // Existing rider domains stay recognized in both scripts.
   const domainUrl = 'https://motorcycleroads.com/synthetic-canyon';
   assert.equal(hasRiderSource([domainUrl]), true, domainUrl);
   assert.equal(reconcileHasRiderSource([domainUrl]), true, domainUrl);
 
-  for (const lookalike of [
-    'https://nevadarider.com/',
-    url.slice(0, -1),
-    url + 'extra',
-    url + '?ref=1',
-    url + '#secret-pass',
-    url + ' ',
-    ' ' + url,
-    url.toUpperCase(),
-    url.replace('https:', 'http:'),
-    url.replace('nevadarider.com', 'www.nevadarider.com'),
-    url.replace('nevadarider.com', 'nevadarider.com.example'),
-    url.replace('nevadarider.com', 'nevadarider.com:443'),
-    url.replace('https://', 'https://user@'),
-    url.replace('rides-secret-pass', 'rides-other'),
-  ]) {
-    assert.equal(hasRiderSource([lookalike]), false, `validator: ${lookalike}`);
-    assert.equal(reconcileHasRiderSource([lookalike]), false, `reconciler: ${lookalike}`);
+  for (const { id, title, url, hash } of cases) {
+    const route = makeCandidate({ state: 'NV', sources: [url] });
+
+    assert.equal(hasRiderSource([url]), true, url);
+    assert.equal(reconcileHasRiderSource([url]), true, url);
+    assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true, url);
+    assert.equal(evaluateCandidateOffline(route, existing).status, 'ready', url);
+
+    const index = buildSafePublicLiveIndex([{ id, title, state: 'NV', sources: [url] }], {
+      complete: true,
+    });
+    assert.equal(index.routes[0].hasRiderSource, true, url);
+
+    for (const lookalike of [
+      'https://nevadarider.com/',
+      url.slice(0, -1),
+      url + 'extra',
+      url + '?ref=1',
+      url + hash,
+      url + ' ',
+      ' ' + url,
+      url.toUpperCase(),
+      url.replace('https:', 'http:'),
+      url.replace('nevadarider.com', 'www.nevadarider.com'),
+      url.replace('nevadarider.com', 'nevadarider.com.example'),
+      url.replace('nevadarider.com', 'nevadarider.com:443'),
+      url.replace('https://', 'https://user@'),
+      url.replace(/\/rides-[^/]+\/$/, '/rides-other/'),
+    ]) {
+      assert.equal(hasRiderSource([lookalike]), false, `validator: ${lookalike}`);
+      assert.equal(reconcileHasRiderSource([lookalike]), false, `reconciler: ${lookalike}`);
+    }
   }
 });
