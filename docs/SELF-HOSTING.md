@@ -165,6 +165,10 @@ Run `node scripts/check-offline-release.mjs` after building. After promotion, ru
 
 On the Offline & Ride Mode tab, check that the offline page is ready and the specific ride is saved. Browser storage can evict these separately. If the page is missing, choose **Check again** while online to fetch and validate it. If the service is inactive, reload online first. Keep a separate GPX backup.
 
+To verify a physical iPhone, save the route in a regular Safari tab. Use the same browser profile throughout. Automation, private tabs, home-screen apps and other profiles can have separate storage. Choose **Check saved ride** and confirm the route, direction, stops and track before leaving coverage. This preview reads the stored package while online. It cannot prove that the service worker will reopen offline.
+
+For an airplane-mode check, stay parked. When calls and data can safely be interrupted, turn on Airplane Mode, turn off Wi-Fi and reload the same Safari tab. Open Ride Mode, check the track and restore connectivity promptly. Keep GPS off unless testing it separately. A reload does not test a cold launch after quitting Safari.
+
 Run `node scripts/test-offline-restart.cjs` with Chrome installed and Playwright on NODE_PATH to simulate an interrupted update, stop the local preview and launch a fresh browser process offline using the saved test profile. This is a desktop browser simulation. Repeat airplane-mode and GPS checks on physical supported devices.
 
 ## 7. Backup and rollback

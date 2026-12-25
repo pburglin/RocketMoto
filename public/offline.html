@@ -386,10 +386,11 @@
   <body>
     <main>
       <header>
-        <div class="brand">RocketMoto · Airplane Mode</div>
-        <h1>You are offline</h1>
-        <p>Check your internet connection and try again to load the latest routes and rider updates. Saved route packages below work offline with high-contrast Ride Mode, opt-in GPS, stops, dated conditions, and GPX export.</p>
+        <div id="page-brand" class="brand">RocketMoto · Airplane Mode</div>
+        <h1 id="page-heading">You are offline</h1>
+        <p id="page-intro">Check your internet connection and try again to load the latest routes and rider updates. Saved route packages below work offline with high-contrast Ride Mode, opt-in GPS, stops, dated conditions, and GPX export.</p>
         <div class="actions">
+          <button id="preview-back-btn" type="button" class="secondary" hidden>Back to route</button>
           <button id="retry-connection-btn" type="button">Try again</button>
           <label class="unit-control" for="distance-unit-select">
             <span>Units</span>
@@ -402,6 +403,11 @@
       </header>
 
       <div id="live-status" class="sr-only" aria-live="polite" role="status"></div>
+
+      <div id="preview-notice" class="status-banner warn" role="alert" hidden>
+        <div id="preview-notice-title" class="status-title"></div>
+        <div id="preview-notice-detail" class="status-detail"></div>
+      </div>
 
       <section id="ride-mode-panel" class="ride-mode" aria-label="Active offline Ride Mode" hidden>
         <div class="ride-header">
@@ -469,7 +475,7 @@
             <button id="ride-delete-btn" type="button" class="danger">Delete this package</button>
           </div>
           <div id="ride-delete-confirm" class="confirm-row" hidden>
-            <span>Delete this offline route package from this device?</span>
+            <span>Delete this offline route package from this browser?</span>
             <button id="ride-delete-yes" type="button" class="danger">Confirm delete</button>
             <button id="ride-delete-no" type="button" class="ghost">Cancel</button>
           </div>
@@ -486,11 +492,11 @@
           </div>
         </div>
         <div id="clear-all-confirm" class="confirm-row" hidden>
-          <span>Remove all saved offline route packages from this device?</span>
+          <span>Remove all saved offline route packages from this browser?</span>
           <button id="clear-all-yes" type="button" class="danger">Confirm delete all</button>
           <button id="clear-all-no" type="button" class="ghost">Cancel</button>
         </div>
-        <div id="offline-packs-container" class="packs-list pack-meta">Checking device storage…</div>
+        <div id="offline-packs-container" class="packs-list pack-meta">Checking browser storage…</div>
       </section>
 
       <p class="note">
@@ -511,6 +517,13 @@
         var EARTH_RADIUS_KM = 6371;
         var SVG_NS = 'http://www.w3.org/2000/svg';
 
+        var pageBrandEl = document.getElementById('page-brand');
+        var pageHeadingEl = document.getElementById('page-heading');
+        var pageIntroEl = document.getElementById('page-intro');
+        var previewBackBtn = document.getElementById('preview-back-btn');
+        var previewNoticeEl = document.getElementById('preview-notice');
+        var previewNoticeTitleEl = document.getElementById('preview-notice-title');
+        var previewNoticeDetailEl = document.getElementById('preview-notice-detail');
         var retryConnectionBtn = document.getElementById('retry-connection-btn');
         var distanceUnitSelect = document.getElementById('distance-unit-select');
         var liveStatusEl = document.getElementById('live-status');
@@ -1070,7 +1083,7 @@
           }
           state.pendingDeleteId = null;
           refreshPacks();
-          announce('Offline route package deleted from this device.');
+          announce('Offline route package deleted from this browser.');
         }
 
         function clearAllPacks() {
@@ -1099,7 +1112,7 @@
           }
           if (clearAllConfirm) clearAllConfirm.hidden = true;
           refreshPacks();
-          announce('All offline route packages deleted from this device.');
+          announce('All offline route packages deleted from this browser.');
         }
 
         function downloadGpx(title, xml) {
@@ -1838,7 +1851,7 @@
           if (packs.length === 0) {
             var empty = document.createElement('p');
             empty.className = 'pack-meta';
-            empty.textContent = 'No offline route packages saved on this device yet. Open a route while online and use Offline & Ride Mode to download one.';
+            empty.textContent = 'No rides saved in this browser profile. Switch to the profile you downloaded in, or go online and save a ride under Offline & Ride Mode. Avoid private tabs.';
             container.appendChild(empty);
             return;
           }
@@ -1973,7 +1986,7 @@
               var confirmRow = document.createElement('div');
               confirmRow.className = 'confirm-row';
               var confirmLabel = document.createElement('span');
-              confirmLabel.textContent = 'Delete "' + pack.title + '" from this device?';
+              confirmLabel.textContent = 'Delete "' + pack.title + '" from this browser?';
               confirmRow.appendChild(confirmLabel);
 
               var yesBtn = document.createElement('button');
@@ -2008,7 +2021,7 @@
             renderStorageSummary(state.packs);
             renderPacksList(state.packs);
           } catch (err) {
-            container.textContent = 'Unable to read device offline storage in this browser context.';
+            container.textContent = 'Unable to read offline storage in this browser context.';
           }
         }
 
@@ -2094,6 +2107,37 @@
           });
         }
 
+        function applySavedRidePreview() {
+          var loc = typeof window !== 'undefined' && window.location;
+          if (!loc || loc.pathname !== '/offline.html' || !/^#ride=/.test(loc.hash)) return;
+          var id = '';
+          try {
+            id = decodeURIComponent(loc.hash.slice(6));
+          } catch (err) {
+            // An invalid link should show the missing-ride notice.
+          }
+          var pack = state.packs.find(function (item) { return item.routeId === id; });
+          pageBrandEl.textContent = 'RocketMoto · Offline preview';
+          pageHeadingEl.textContent = 'Saved ride check';
+          pageIntroEl.textContent = 'Review the copy saved in this browser. To test offline access, disconnect and reload while parked.';
+          retryConnectionBtn.hidden = true;
+          previewBackBtn.hidden = false;
+          previewBackBtn.textContent = pack ? 'Back to route' : 'Browse routes';
+          previewBackBtn.addEventListener('click', function () {
+            window.location.href = pack ? '/routes/' + encodeURIComponent(pack.routeId) : '/';
+          });
+          if (pack) {
+            openRideMode(pack);
+          } else {
+            previewNoticeTitleEl.textContent = 'Saved ride not found in this browser';
+            previewNoticeDetailEl.textContent = 'Use the browser profile you saved it in, or download the ride again while online.';
+            previewNoticeEl.hidden = false;
+          }
+        }
+
+        if (typeof document.addEventListener === 'function') {
+          document.addEventListener('DOMContentLoaded', applySavedRidePreview, { once: true });
+        }
         refreshPacks();
       })();
     </script>

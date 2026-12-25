@@ -195,7 +195,20 @@
       "surfaceBreakdown": {
         "paved": 100
       },
-      "surfaceSourceUrl": "https://www.nps.gov/sagu/planyourvisit/gettingaround.htm"
+      "surfaceSourceUrl": "https://www.nps.gov/sagu/planyourvisit/gettingaround.htm",
+      "technicalSections": [
+        {
+          "id": "cactus-forest-first-descent",
+          "label": "First steep descent",
+          "description": "Watch for the first steep descent after the entrance station."
+        },
+        {
+          "id": "cactus-forest-narrow-turns",
+          "label": "Narrow road and tight bends",
+          "description": "Cyclists share this narrow loop road through tight bends and steep hills."
+        }
+      ],
+      "technicalSourceUrl": "https://www.nps.gov/sagu/planyourvisit/gettingaround.htm"
     }
   }
 ]

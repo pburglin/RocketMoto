@@ -169,7 +169,7 @@ async function checkGps(page, offline) {
       await recheck.click();
       await ready.waitFor();
       assert.equal(await page.evaluate(async () => Boolean(await caches.match('/offline.html'))), true);
-      await page.getByText(/This ride is saved on this device/).waitFor();
+      await page.getByText(/This ride is saved in this browser/).waitFor();
       await page.getByText('Enter Ride Mode', { exact: true }).click();
       await checkGps(page, false);
       simulatePartialDeploy = true;

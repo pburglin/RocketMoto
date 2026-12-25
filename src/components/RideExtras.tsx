@@ -1704,7 +1704,7 @@ export function RideExtras({
     const summary = clearAllOfflinePacks();
     setStorageSummary(summary);
     setSavedPacks([]);
-    notify('Cleared all offline route packages from this device.');
+    notify('Cleared all offline route packages from this browser.');
   };
 
   const packDirectionMismatch = useMemo(
@@ -2530,7 +2530,7 @@ export function RideExtras({
       {activeTab === 'offline' && (
         <div className="re-panel-body" role="tabpanel" aria-label="Offline downloads and Ride Mode">
           <p className="re-meta-muted">
-            Save the track, GPX, chosen stops and dated notices on this device. Ride Mode shows a schematic map. Street maps require a separate download.
+            Save the track, GPX, chosen stops and dated notices in the same browser profile you will ride with. Avoid private tabs. Ride Mode shows a schematic map. Download street maps separately.
           </p>
           <div className="re-actions-row" style={{ alignItems: 'flex-end' }}>
             <div className="field" style={{ flex: '0 1 16rem', minWidth: '12rem' }}>
@@ -2673,7 +2673,7 @@ export function RideExtras({
 
           {packDirectionMismatch && (
             <div className="notice notice-warn" role="status">
-              <strong>Saved offline pack direction mismatch:</strong> The package saved on this device is oriented for the{' '}
+              <strong>Saved offline pack direction mismatch:</strong> The package saved in this browser is oriented for the{' '}
               {reversed ? 'forward' : 'reversed'} direction, while you are viewing the{' '}
               {reversed ? 'reversed' : 'forward'} route. Ride Mode and GPX export use the current{' '}
               {reversed ? 'reversed' : 'forward'} direction — update the offline package to save this direction.
@@ -2701,13 +2701,22 @@ export function RideExtras({
             <div role="status" aria-atomic="true" style={{ flex: '1 1 16rem' }}>
               <strong>{offlineStatusText[offlineStatus]}</strong>
               {offlineStatus === 'ready' && (currentSavedPack
-                ? ' This ride is saved on this device. Keep a GPX backup.'
-                : ' Download this ride before going offline and keep a GPX backup.')}
+                ? ' This ride is saved in this browser. Keep a separate GPX backup.'
+                : ' Download this ride before leaving coverage.')}
               {offlineStatus === 'missing' && ' While online, choose Check again to restore the page. Keep a GPX backup.'}
               {offlineStatus === 'unsupported' && ' Export GPX before leaving coverage. Saved data alone cannot reopen this page offline.'}
               {['uncontrolled', 'timeout', 'unknown'].includes(offlineStatus) &&
                 ' Reload while online and check again. Export GPX before leaving coverage.'}
             </div>
+            {offlineStatus === 'ready' && currentSavedPack && (
+              <a
+                href={`/offline.html#ride=${encodeURIComponent(currentSavedPack.routeId)}`}
+                className="btn btn-secondary btn-sm"
+              >
+                <WifiOff size={14} aria-hidden="true" />
+                Check saved ride
+              </a>
+            )}
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => refreshReadiness(true)}>
               <RefreshCw size={14} aria-hidden="true" />
               Check again
@@ -2796,7 +2805,7 @@ export function RideExtras({
               </ul>
             ) : (
               <p className="re-meta-muted">
-                No routes saved offline on this device yet. Packages include vector track geometry, GPX, loaded stops, and dated public route notices.
+                No offline packages saved yet. Downloads are stored per browser profile and include the vector track, GPX, loaded stops, and dated public notices.
               </p>
             )}
           </div>

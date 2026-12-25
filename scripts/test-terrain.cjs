@@ -47,6 +47,17 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       await page.getByText('Offline & Ride Mode', { exact: true }).click();
       await button('Download offline package').click();
       await button('Update offline package').waitFor();
+      const preview = page.getByRole('link', { name: 'Check saved ride', exact: true });
+      await preview.waitFor();
+      assert.equal(await preview.getAttribute('href'), '/offline.html#ride=' + id);
+      await preview.click();
+      await page.getByRole('heading', { name: 'Saved ride check', exact: true }).waitFor();
+      await page.locator('#ride-map-container svg').waitFor();
+      assert.match(await page.locator('#ride-status-title').innerText(), /GPS is off/);
+      assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+      await page.goto(origin + '/offline.html?missing=1#ride=missing-route');
+      await page.getByRole('heading', { name: 'Saved ride check', exact: true }).waitFor();
+      assert.ok(await page.locator('#ride-mode-panel').isHidden());
       await page.context().setOffline(true);
       const response = await page.goto(origin + '/offline.html');
       assert(response.fromServiceWorker());
@@ -56,7 +67,7 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       await button('Open Ride Mode').click();
       await page.locator('#ride-route-meta').waitFor();
       assert.ok((await page.locator('#ride-route-meta').innerText()).includes(attribution));
-      console.log(width, before.length, 'terrain points mirrored, gain/loss swapped, original restored');
+      console.log(width, before.length, 'terrain points mirrored, gain/loss swapped, original restored, saved preview and offline Ride Mode verified');
       await page.close();
     }
   } finally {

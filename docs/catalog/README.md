@@ -612,3 +612,7 @@ Use [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) one-third arc-second 
 3. Withhold missing cells and elevations outside 0–5000 m for this review. Convert metres to feet by dividing by 0.3048 and rounding once. Apply reviewTerrainProfile without smoothing. For public profiles also apply the 15% limit with exact uniform spacing. Stop on the first failure. Keep the original track SHA-256 guard and tag direct samples with `3dep`.
 
 Camp Verde to the Mogollon Rim (190 samples, peak 7090 ft), Rim Rock Drive (147, 6646 ft) and Wolf Creek Pass (272, 9475 ft) passed. Withhold Bitter Springs, Copper Corridor and Coronado Trail after maximum adjacent changes of 45.81%, 47.67% and 16.24%. Of the 47 public profiles, 19 passed with 8,142 samples, 23 failed the change limit and five encountered negative elevations outside this review's bounds. No extrapolation. The app now ships 142 guarded public terrain estimates. Draft elevation coverage is 53/65.
+
+### Cactus Forest Drive technical notes · December 25, 2026
+
+The [National Park Service guide](https://www.nps.gov/sagu/planyourvisit/gettingaround.htm) identifies a steep descent after the entrance station, tight bends, steep hills and a narrow road shared with cyclists. The [draft](arizona-cactus-forest.json) uses these features as landmarks without assigning a grade or speed. The existing one-way and dated closure notes remain in place.
