@@ -164,14 +164,14 @@ Visually inspected both Commons files. The Independence Monument photograph is g
 
 [Wolf Creek Pass from Francis](utah-highways.json) follows SR 35 for 67.64 km to the 3850 North junction. The [motorcycle itinerary](https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop) travels this road as part of a longer loop. Check [UDOT seasonal status](https://udottraffic.utah.gov/seasonalroads) before riding. The comparison with 359 public and 28 proposed paths found a title match in Colorado on US 160, with no shared corridor. Both photos were inspected visually. The Francis junction image lacks coordinates. The Stockmore Ranger Station image is geotagged 101 m from the track.
 
-[Four research alignments](research/utah.json) need rider evidence and two relevant licensed photos each. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No U-turns or corridor matches surfaced.
+Of the [four research alignments](research/utah.json), Little Cottonwood and Fish Lake are staged. Huntington Canyon is held. Cedar Breaks needs rider evidence and photos. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No U-turns or corridor matches surfaced.
 
 | Draft | Corrected distance | Remaining review |
 | --- | ---: | --- |
 | 16 · Cedar Breaks | 9.36 km | Removed Long Valley Road and SR 143. Hold for reopening after the [winter closure](https://www.nps.gov/cebr/learn/news/seasonal-state-route-148-closure-provides-winter-recreation-access-at-cedar-breaks.htm). |
 | 23 · Little Cottonwood | 12.52 km | Trimmed SR 209 and Alta Entry Road. Check canyon travel restrictions. |
 | 25 · Fish Lake | 9.38 km | Excluded Mytoge Road and FS 640. Confirm public stopping areas. |
-| 42 · Huntington Canyon | 76.78 km | SR 31 accounts for 76.36 km. Verify the unnumbered remainder and road conditions. |
+| 42 · Huntington Canyon | 76.78 km | SR 31 accounts for 76.36 km. Hold for the diversion near SR 264. |
 
 ## California · December 24, 2026
 
@@ -297,3 +297,11 @@ Both tracks had zero reported U-turns. The Harskamp mill and Olst church photos 
 ### Fish Lake · December 24, 2026
 
 [Fish Lake shore](utah-fish-lake.json) covers the lakeside part of the [CanyonChasers route](https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/). See also the [Forest Service byway description](https://www.recreation.gov/gateways/13645). SR 25 matched all 9.38 km with no U-turns and a maximum snap of one metre. No corridor match against 359 public and 54 staged paths. The Pando aerial and Twin Creeks visitor center photos carry CC BY-SA 4.0 and CC0 respectively. The [CC0 deed](https://creativecommons.org/publicdomain/zero/1.0/deed.en) returned HTTP 200. Appending a slash returned 404. Recheck mountain conditions before release.
+
+### Huntington Canyon · December 24, 2026
+
+[Best Biking Roads](https://bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington) and [Recreation.gov](https://www.recreation.gov/camping/gateways/13704) describe the corridor. The [research record](research/utah.json) includes Fairview and Huntington Canyon photos. No overlap flagged against 359 public and 55 staged tracks.
+
+- At 100 m spacing, 768 of 769 samples in each direction were within 100 m of the opposite line when comparing the proposed path against [UDOT](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) object 2465. Maximum offsets were 116.2 m from track to road and 146.5 m from road to track.
+- The unnamed OSRM step runs from 39.677427, −111.313954 to 39.675250, −111.315810. At 10 m spacing, 10 of 44 samples fell more than 100 m from paved [Utah Roads](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0) objects 142317 and 151803. Maximum offset was 122.7 m.
+- Reversing the ride kept the diversion. Forcing the junction at 39.676399, −111.314620 added a U-turn and kept the diversion. Verify road access and recalculate before removing the hold. These findings do not establish a closure.

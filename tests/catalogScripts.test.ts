@@ -1106,3 +1106,26 @@ test('CanyonChasers motorcycle guides qualify only at the exact reviewed URLs', 
     assert.equal(hasRiderSource([lookalike]), false, lookalike);
   }
 });
+
+test('bestbikingroads.de Huntington Canyon source qualifies only at the exact reviewed URL', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const url = 'https://bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington';
+  const route = makeCandidate({ state: 'UT', sources: [url] });
+  assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true, url);
+  assert.equal(evaluateCandidateOffline(route, existing).status, 'ready', url);
+  for (const lookalike of [
+    url + '/extra',
+    url + '/',
+    url + '?ref=1',
+    url + '#top',
+    'https://bestbikingroads.de.example/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington',
+    'https://sub.bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington',
+    'https://www.bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington',
+    'https://bestbikingroads.de:443/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington',
+    'https://user@bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington',
+    'http://bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington',
+    'https://bestbikingroads.de/',
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+});

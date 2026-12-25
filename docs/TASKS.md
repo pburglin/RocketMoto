@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Huntington Canyon · 22:16 Arizona
+
+RM-001, 003. [Junction audit](catalog/README.md#huntington-canyon--december-24-2026) found a 421.6 m diversion near SR 264. Verified two photo credits. Live validation flagged the hold and SQL generation refused the proposal. Confirm access and fix the track before importing. 507 tests, typecheck, build and offline release check passed. The 55 staged proposals exclude Huntington Canyon.
+
 ### Fish Lake · 22:13 Arizona
 
 RM-001, 003. [Fish Lake](catalog/utah-fish-lake.json) passed repeated local imports. Chrome verified six Maps stops, both credits and 176 GPX points at 390 and 1366 px. Local totals reached 55 proposals, 85 photos and 165 tags. 506 tests, typecheck, build and offline release check passed. Huntington Canyon still needs two relevant photos and confirmation of the unnumbered segment.

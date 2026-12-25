@@ -121,6 +121,38 @@
     "end": {
       "lat": 39.33443,
       "lng": -110.96466
-    }
+    },
+    "publicationHold": "OSRM leaves SR 31 at the SR 264 junction. Confirm access and replace the 421.6 m diversion with the verified state alignment before publication.",
+    "description": "Follow SR 31 east from Fairview across the Wasatch Plateau, then descend Huntington Canyon toward Huntington.",
+    "accessNote": "Check high-elevation weather and current UDOT restrictions. The calculated crossing near SR 264 is unresolved.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington",
+      "https://www.recreation.gov/camping/gateways/13704",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0"
+    ],
+    "photos": [
+      {
+        "title": "Fairview, Utah (4).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Fairview%2C_Utah_%284%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Fairview%2C_Utah_(4).jpg",
+        "attribution": "Ken Lund from Las Vegas, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Fairview town center, south of the start — Ken Lund from Las Vegas, Nevada, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "20181012-FS-Manti-Lasal NF-JO-Huntington Canyon (45601276742).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/20181012-FS-Manti-Lasal_NF-JO-Huntington_Canyon_%2845601276742%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:20181012-FS-Manti-Lasal_NF-JO-Huntington_Canyon_(45601276742).jpg",
+        "attribution": "Intermountain Region US Forest Service",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Huntington Canyon after a storm, photographed by John Odle — Intermountain Region US Forest Service, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:20181012-FS-Manti-Lasal_NF-JO-Huntington_Canyon_(45601276742).jpg"
+      }
+    ]
   }
 ]
