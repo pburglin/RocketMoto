@@ -17,6 +17,7 @@ const drafts = [
   ...require('../docs/catalog/arizona-us93.json'),
   ...require('../docs/catalog/netherlands-oesterdam.json'),
   ...require('../docs/catalog/netherlands-lauwersmeer.json'),
+  ...require('../docs/catalog/netherlands-maasduinen.json'),
   ...require('../docs/catalog/netherlands-highways.json'),
   ...require('../docs/catalog/netherlands-veluwe-ijssel.json'),
   ...require('../docs/catalog/france-highways.json'),

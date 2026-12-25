@@ -75,6 +75,8 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://app-ms-portal-prd.azurewebsites.net/nl-nl/blog/routes/motorrijden-op-de-veluwe/',
   'https://stradamotoren.nl/blog/dwars-over-de-veluwe-motorroute/',
   'https://www.motorcamping.eu/motorroutes/nederland',
+  // Noord-Limburg tourism page recommending motorcycling Arcen to Well via Wellerlooi.
+  'https://www.visitnoordlimburg.nl/nl/noord-limburg-op-de-motor-mooie-routes-en-verrassende-tussenstops',
   // Utah Little Cottonwood Canyon motorcycle guide.
   'https://www.canyonchasers.net/maps/?id=36',
   // Utah Cedar Breaks motorcycle guide.

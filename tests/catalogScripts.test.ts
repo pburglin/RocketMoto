@@ -1154,6 +1154,35 @@ test('Dutch Veluwe and national rider context sources qualify only at the three 
   }
 });
 
+test('Visit Noord-Limburg motorcycle source qualifies only at the exact reviewed URL', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const url =
+    'https://www.visitnoordlimburg.nl/nl/noord-limburg-op-de-motor-mooie-routes-en-verrassende-tussenstops';
+  const route = makeCandidate({ state: 'NL', sources: [url], photos: ['File:Limburg.jpg'] });
+  const result = evaluateCandidateOffline(route, existing);
+  assert.equal(result.hasRiderSource, true, url);
+  assert.equal(result.status, 'ready', url);
+  for (const lookalike of [
+    'https://www.visitnoordlimburg.nl/',
+    url + '/',
+    url + '/extra',
+    url + '?ref=1',
+    url + '#arcen',
+    url + ' ',
+    ' ' + url,
+    url.toUpperCase(),
+    url.replace('https:', 'http:'),
+    url.replace('www.', ''),
+    url.replace('visitnoordlimburg.nl', 'visitnoordlimburg.nl.example'),
+    url.replace('visitnoordlimburg.nl', 'visitnoordlimburg.nl:443'),
+    url.replace('https://', 'https://user@'),
+    url.replace('/nl/', '/en/'),
+    url.replace('tussenstops', 'tussenstop'),
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+});
+
 test('CanyonChasers motorcycle guides qualify only at the exact reviewed URLs', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
   const urls = [

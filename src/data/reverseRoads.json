@@ -1732,5 +1732,58 @@
       "distanceKm": 14.58,
       "durationMinutes": 17
     }
+  },
+  {
+    "title": "Arcen to the Well approach via Wellerlooi",
+    "waypoints": [
+      {
+        "lat": 51.474215,
+        "lng": 6.190523
+      },
+      {
+        "lat": 51.497278,
+        "lng": 6.176873
+      },
+      {
+        "lat": 51.507377,
+        "lng": 6.169311
+      },
+      {
+        "lat": 51.538148,
+        "lng": 6.12204
+      },
+      {
+        "lat": 51.548269,
+        "lng": 6.114948
+      }
+    ],
+    "hash": "44c781ff4b094c827e857efddba74ea015dafd2f94457edce389b56f8dbf11bc",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 51.548269,
+          "lng": 6.114948
+        },
+        {
+          "lat": 51.538148,
+          "lng": 6.12204
+        },
+        {
+          "lat": 51.507377,
+          "lng": 6.169311
+        },
+        {
+          "lat": 51.497278,
+          "lng": 6.176873
+        },
+        {
+          "lat": 51.474215,
+          "lng": 6.190523
+        }
+      ],
+      "polyline": "u_syHmiid@xVsObHmEpFiDjOoJlAu@|BwAjA}@pAsAp@_AhCiE|@{A`BqCXe@~GiLpFcJxCaFTe@x@uAbBsCjAkBNYJQNWjDeGvE_I|D{GrQuZf@u@~LySnDyG|Pg_@rEgKrBsFjDiK|IsX|@gCh@sAl@qAhBkDtE_GlDiElFoG`DkDrAgAnB}At@m@z@{@TYX]z@oA`@o@NUfDaFp@y@JM`@a@d@_@b@Y~@m@zLgHnKkG~BeAlDsAbEaBjCoAhCgAjEmBtAe@ZOFLHFH@JEFIDK@O?Qd@c@VY^g@~EeGrAiB~A{BdTm[jCwDrAcBxA_BdAaA|AiAnBkAxBgA`IwDfIkDpBu@fBg@fBa@bAOhAKxAG`B?nBFpBPlCZvC^p@JzCp@~Ah@vAl@",
+      "distanceKm": 10.14,
+      "durationMinutes": 10
+    }
   }
 ]

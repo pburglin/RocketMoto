@@ -1,0 +1,280 @@
+[
+  {
+    "state": "NL",
+    "highway": "N271",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "title": "Arcen to the Well approach via Wellerlooi",
+    "start": {
+      "lat": 51.474215,
+      "lng": 6.190523
+    },
+    "via": [
+      {
+        "lat": 51.497278,
+        "lng": 6.176873
+      },
+      {
+        "lat": 51.507377,
+        "lng": 6.169311
+      },
+      {
+        "lat": 51.538148,
+        "lng": 6.12204
+      }
+    ],
+    "end": {
+      "lat": 51.548269,
+      "lng": 6.114948
+    },
+    "description": "Follow the N271 north along the western edge of De Maasduinen. Pass Hamert and Wellerlooi before finishing on Knikkerdorp outside Well.",
+    "accessNote": "Stay on the main road through the Rooland roundabout. Watch for cyclists at crossings. Check for lane restrictions near Arcen and Well before continuing beyond either endpoint.",
+    "sources": [
+      "https://www.visitnoordlimburg.nl/nl/noord-limburg-op-de-motor-mooie-routes-en-verrassende-tussenstops",
+      "https://www.openstreetmap.org/#map=12/51.512/6.165",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=6.113,51.473,6.195,51.550",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+      "https://www.limburg.nl/onderwerpen/verkeer-vervoer/provinciale-wegen/n271-wellerlooi-werkzaamheden/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "The famous hotel-restaurant Hamert along the Maasriver - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/The_famous_hotel-restaurant_Hamert_along_the_Maasriver_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:The_famous_hotel-restaurant_Hamert_along_the_Maasriver_-_panoramio.jpg",
+        "attribution": "Henk Monster",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Hamert viewed across the Maas, off route — Henk Monster, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 10.13,
+    "durationMinutes": 10,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "polyline": "{pdyHwaxd@wAm@_Bi@{Cq@q@KwC_@mC[qBQoBGaB?yAFiAJcANgB`@gBf@qBt@gIjDaIvDyBfAoBjA}AhAeA`AyA~AsAbBkCvDeTl[_BzBsAhB_FdGc@\\_Av@GMKEK@IDGLCN?P[NqAv@kElBiCfAkCnAcE`BmDrA_CdAoKjG{LfH_Al@c@Xe@^a@`@KLq@x@gD`FOTa@n@{@nAY\\UX{@z@u@l@oB|AsAfAaDjDmFnGmDhEuE~FiBjDm@pAi@rA}@fC}IrXkDhKsBrFsEfK}Pf_@oDxG_MxSg@t@sQtZ}DzGwE~HkDdGOVKPOXkAjBcBrCy@tAUd@yC`FqFbJ_HhLYd@aBpC}@zAiChEq@~@qArAkA|@}BvAmAt@kOnJqFhDcHlEyVrO",
+      "distanceKm": 10.13,
+      "durationMinutes": 10
+    },
+    "details": {
+      "state": "NL",
+      "highway": "N271",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "shortTitle": "Arcen to the Well approach via Wellerlooi",
+      "subtitle": "N271 along De Maasduinen",
+      "region": "Limburg, Netherlands",
+      "roadNotes": "Stay on the main road through the Rooland roundabout. Watch for cyclists at crossings. Check for lane restrictions near Arcen and Well before continuing beyond either endpoint.",
+      "waypoints": [
+        {
+          "lat": 51.474215,
+          "lng": 6.190523
+        },
+        {
+          "lat": 51.497278,
+          "lng": 6.176873
+        },
+        {
+          "lat": 51.507377,
+          "lng": 6.169311
+        },
+        {
+          "lat": 51.538148,
+          "lng": 6.12204
+        },
+        {
+          "lat": 51.548269,
+          "lng": 6.114948
+        }
+      ],
+      "sources": [
+        "https://www.visitnoordlimburg.nl/nl/noord-limburg-op-de-motor-mooie-routes-en-verrassende-tussenstops",
+        "https://www.openstreetmap.org/#map=12/51.512/6.165",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=6.113,51.473,6.195,51.550",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+        "https://www.limburg.nl/onderwerpen/verkeer-vervoer/provinciale-wegen/n271-wellerlooi-werkzaamheden/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "N271 outside Arcen",
+      "endName": "Knikkerdorp near Well",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 89
+        },
+        {
+          "distanceKm": 0.247073,
+          "elevationFt": 78
+        },
+        {
+          "distanceKm": 0.494146,
+          "elevationFt": 92
+        },
+        {
+          "distanceKm": 0.74122,
+          "elevationFt": 83
+        },
+        {
+          "distanceKm": 0.988293,
+          "elevationFt": 70
+        },
+        {
+          "distanceKm": 1.235366,
+          "elevationFt": 72
+        },
+        {
+          "distanceKm": 1.482439,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 1.729512,
+          "elevationFt": 72
+        },
+        {
+          "distanceKm": 1.976585,
+          "elevationFt": 78
+        },
+        {
+          "distanceKm": 2.223659,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 2.470732,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 2.717805,
+          "elevationFt": 61
+        },
+        {
+          "distanceKm": 2.964878,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 3.211951,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 3.459024,
+          "elevationFt": 64
+        },
+        {
+          "distanceKm": 3.706098,
+          "elevationFt": 64
+        },
+        {
+          "distanceKm": 3.953171,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 4.200244,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 4.447317,
+          "elevationFt": 61
+        },
+        {
+          "distanceKm": 4.69439,
+          "elevationFt": 63
+        },
+        {
+          "distanceKm": 4.941463,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 5.188537,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 5.43561,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 5.682683,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 5.929756,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 6.176829,
+          "elevationFt": 83
+        },
+        {
+          "distanceKm": 6.423902,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 6.670976,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 6.918049,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 7.165122,
+          "elevationFt": 63
+        },
+        {
+          "distanceKm": 7.412195,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 7.659268,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 7.906341,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 8.153415,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 8.400488,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 8.647561,
+          "elevationFt": 60
+        },
+        {
+          "distanceKm": 8.894634,
+          "elevationFt": 66
+        },
+        {
+          "distanceKm": 9.141707,
+          "elevationFt": 70
+        },
+        {
+          "distanceKm": 9.38878,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 9.635854,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 9.882927,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 10.13,
+          "elevationFt": 62
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  }
+]

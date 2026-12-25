@@ -151,6 +151,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: arizonaUs93 },
     { default: netherlandsOesterdam },
     { default: netherlandsLauwersmeer },
+    { default: netherlandsMaasduinen },
     { default: netherlandsHighways },
     { default: netherlandsVeluweIjssel },
     { default: franceHighways },
@@ -170,6 +171,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     import('../docs/catalog/arizona-us93.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-oesterdam.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-lauwersmeer.json', { with: { type: 'json' } }),
+    import('../docs/catalog/netherlands-maasduinen.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-highways.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-veluwe-ijssel.json', { with: { type: 'json' } }),
     import('../docs/catalog/france-highways.json', { with: { type: 'json' } }),
@@ -191,6 +193,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     ...arizonaUs93,
     ...netherlandsOesterdam,
     ...netherlandsLauwersmeer,
+    ...netherlandsMaasduinen,
     ...netherlandsHighways,
     ...netherlandsVeluweIjssel,
     ...franceHighways,
@@ -291,4 +294,32 @@ test('Ayvalık to Cunda and Kuşadası to Güzelçamlı reverse routes preserve 
     );
     assert.equal(assessTrackAlignment(reverse.waypoints, reverse.road.geometry).aligned, true, title);
   }
+});
+
+test('N271 Arcen to the Well approach reverse route preserves endpoint continuity', async () => {
+  const { default: drafts } = await import('../docs/catalog/netherlands-maasduinen.json', { with: { type: 'json' } });
+  const title = 'Arcen to the Well approach via Wellerlooi';
+  const draft = drafts.find(d => d.title === title);
+  assert.ok(draft, title);
+  const waypoints = draft.details.waypoints;
+  const geometry = decodePolyline5(draft.roadCache.polyline);
+  const reverse = await resolveReverseRoad(
+    { title: draft.title, waypoints },
+    { ...draft.roadCache, geometry, provider: 'OSRM' },
+    {},
+  );
+  assert.ok(reverse, title);
+  const forwardStart = waypoints[0];
+  const forwardEnd = waypoints[waypoints.length - 1];
+  assert.ok(haversineKm(reverse.waypoints[0], forwardEnd) * 1000 <= 60, `${title} reverse start waypoint`);
+  assert.ok(
+    haversineKm(reverse.waypoints[reverse.waypoints.length - 1], forwardStart) * 1000 <= 60,
+    `${title} reverse end waypoint`,
+  );
+  assert.ok(haversineKm(reverse.road.geometry[0], forwardEnd) * 1000 <= 60, `${title} reverse start track`);
+  assert.ok(
+    haversineKm(reverse.road.geometry[reverse.road.geometry.length - 1], forwardStart) * 1000 <= 60,
+    `${title} reverse end track`,
+  );
+  assert.equal(assessTrackAlignment(reverse.waypoints, reverse.road.geometry).aligned, true, title);
 });
