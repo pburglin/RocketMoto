@@ -44,7 +44,8 @@
     "sources": [
       "https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/",
       "https://www.nps.gov/sagu/planyourvisit/gettingaround.htm",
-      "https://www.nps.gov/sagu/planyourvisit/conditions.htm"
+      "https://www.nps.gov/sagu/planyourvisit/conditions.htm",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     ],
     "photos": [
       {
@@ -127,11 +128,70 @@
       "sources": [
         "https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/",
         "https://www.nps.gov/sagu/planyourvisit/gettingaround.htm",
-        "https://www.nps.gov/sagu/planyourvisit/conditions.htm"
+        "https://www.nps.gov/sagu/planyourvisit/conditions.htm",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Rincon Mountain Visitor Center junction",
-      "endName": "Rincon Mountain Visitor Center junction"
+      "endName": "Rincon Mountain Visitor Center junction",
+      "elevationProfile": [
+        {"distanceKm":0,"elevationFt":3081},
+        {"distanceKm":0.2494,"elevationFt":3081},
+        {"distanceKm":0.4989,"elevationFt":3051},
+        {"distanceKm":0.7483,"elevationFt":3033},
+        {"distanceKm":0.9977,"elevationFt":2992},
+        {"distanceKm":1.2472,"elevationFt":2987},
+        {"distanceKm":1.4966,"elevationFt":2997},
+        {"distanceKm":1.746,"elevationFt":2984},
+        {"distanceKm":1.9955,"elevationFt":2954},
+        {"distanceKm":2.2449,"elevationFt":2956},
+        {"distanceKm":2.4943,"elevationFt":2944},
+        {"distanceKm":2.7438,"elevationFt":2927},
+        {"distanceKm":2.9932,"elevationFt":2924},
+        {"distanceKm":3.2426,"elevationFt":2904},
+        {"distanceKm":3.4921,"elevationFt":2886},
+        {"distanceKm":3.7415,"elevationFt":2874},
+        {"distanceKm":3.9909,"elevationFt":2863},
+        {"distanceKm":4.2404,"elevationFt":2884},
+        {"distanceKm":4.4898,"elevationFt":2898},
+        {"distanceKm":4.7392,"elevationFt":2905},
+        {"distanceKm":4.9887,"elevationFt":2884},
+        {"distanceKm":5.2381,"elevationFt":2881},
+        {"distanceKm":5.4875,"elevationFt":2870},
+        {"distanceKm":5.737,"elevationFt":2849},
+        {"distanceKm":5.9864,"elevationFt":2882},
+        {"distanceKm":6.2358,"elevationFt":2916},
+        {"distanceKm":6.4853,"elevationFt":3024},
+        {"distanceKm":6.7347,"elevationFt":3053},
+        {"distanceKm":6.9842,"elevationFt":3078},
+        {"distanceKm":7.2336,"elevationFt":3089},
+        {"distanceKm":7.483,"elevationFt":3156},
+        {"distanceKm":7.7325,"elevationFt":3166},
+        {"distanceKm":7.9819,"elevationFt":3208},
+        {"distanceKm":8.2313,"elevationFt":3210},
+        {"distanceKm":8.4808,"elevationFt":3183},
+        {"distanceKm":8.7302,"elevationFt":3152},
+        {"distanceKm":8.9796,"elevationFt":3140},
+        {"distanceKm":9.2291,"elevationFt":3159},
+        {"distanceKm":9.4785,"elevationFt":3151},
+        {"distanceKm":9.7279,"elevationFt":3158},
+        {"distanceKm":9.9774,"elevationFt":3173},
+        {"distanceKm":10.2268,"elevationFt":3129},
+        {"distanceKm":10.4762,"elevationFt":3099},
+        {"distanceKm":10.7257,"elevationFt":3123},
+        {"distanceKm":10.9751,"elevationFt":3142},
+        {"distanceKm":11.2245,"elevationFt":3124},
+        {"distanceKm":11.474,"elevationFt":3111},
+        {"distanceKm":11.7234,"elevationFt":3086},
+        {"distanceKm":11.9728,"elevationFt":3111},
+        {"distanceKm":12.2223,"elevationFt":3126},
+        {"distanceKm":12.4717,"elevationFt":3125},
+        {"distanceKm":12.7211,"elevationFt":3105},
+        {"distanceKm":12.9706,"elevationFt":3093},
+        {"distanceKm":13.22,"elevationFt":3081}
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     }
   }
 ]

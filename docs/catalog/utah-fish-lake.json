@@ -35,7 +35,8 @@
     "difficulty": "Moderate",
     "sources": [
       "https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/",
-      "https://www.recreation.gov/gateways/13645"
+      "https://www.recreation.gov/gateways/13645",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     ],
     "photos": [
       {
@@ -108,11 +109,55 @@
       ],
       "sources": [
         "https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/",
-        "https://www.recreation.gov/gateways/13645"
+        "https://www.recreation.gov/gateways/13645",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Southwest Fish Lake approach",
-      "endName": "Northeast end of Fish Lake"
+      "endName": "Northeast end of Fish Lake",
+      "elevationProfile": [
+        {"distanceKm":0,"elevationFt":9036},
+        {"distanceKm":0.2468,"elevationFt":9035},
+        {"distanceKm":0.4937,"elevationFt":9067},
+        {"distanceKm":0.7405,"elevationFt":9009},
+        {"distanceKm":0.9874,"elevationFt":9002},
+        {"distanceKm":1.2342,"elevationFt":8969},
+        {"distanceKm":1.4811,"elevationFt":8912},
+        {"distanceKm":1.7279,"elevationFt":8937},
+        {"distanceKm":1.9747,"elevationFt":8923},
+        {"distanceKm":2.2216,"elevationFt":8910},
+        {"distanceKm":2.4684,"elevationFt":8897},
+        {"distanceKm":2.7153,"elevationFt":8907},
+        {"distanceKm":2.9621,"elevationFt":8939},
+        {"distanceKm":3.2089,"elevationFt":8930},
+        {"distanceKm":3.4558,"elevationFt":8909},
+        {"distanceKm":3.7026,"elevationFt":8882},
+        {"distanceKm":3.9495,"elevationFt":8859},
+        {"distanceKm":4.1963,"elevationFt":8862},
+        {"distanceKm":4.4432,"elevationFt":8886},
+        {"distanceKm":4.69,"elevationFt":8882},
+        {"distanceKm":4.9368,"elevationFt":8873},
+        {"distanceKm":5.1837,"elevationFt":8872},
+        {"distanceKm":5.4305,"elevationFt":8882},
+        {"distanceKm":5.6774,"elevationFt":8899},
+        {"distanceKm":5.9242,"elevationFt":8896},
+        {"distanceKm":6.1711,"elevationFt":8878},
+        {"distanceKm":6.4179,"elevationFt":8869},
+        {"distanceKm":6.6647,"elevationFt":8868},
+        {"distanceKm":6.9116,"elevationFt":8863},
+        {"distanceKm":7.1584,"elevationFt":8860},
+        {"distanceKm":7.4053,"elevationFt":8859},
+        {"distanceKm":7.6521,"elevationFt":8858},
+        {"distanceKm":7.8989,"elevationFt":8869},
+        {"distanceKm":8.1458,"elevationFt":8861},
+        {"distanceKm":8.3926,"elevationFt":8866},
+        {"distanceKm":8.6395,"elevationFt":8883},
+        {"distanceKm":8.8863,"elevationFt":8880},
+        {"distanceKm":9.1332,"elevationFt":8868},
+        {"distanceKm":9.38,"elevationFt":8868}
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     }
   }
 ]

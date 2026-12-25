@@ -317,3 +317,13 @@ The original 9.36 km draft omitted the southern approach. The [revised track](re
 [The clockwise loop](arizona-cactus-forest.json) begins and ends at the visitor center junction. OSRM attributed all 13.22 km to Cactus Forest Drive with no U-turns or snap distance. The [park guide](https://www.nps.gov/sagu/planyourvisit/gettingaround.htm) lists 8 miles (12.9 km). The [motorcycle guide](https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/) supports riding this road, but its 10.3-mile estimate exceeds the measured loop. No duplicate corridor flagged against 359 public and 55 staged tracks.
 
 The signed area of the decoded longitude/latitude ring was negative, confirming clockwise travel. Chrome at 390 and 1366 px preserved all eight Maps stops, both credits and all 729 GPX points in order. Check [park alerts](https://www.nps.gov/sagu/planyourvisit/conditions.htm) before release. The one-way section closes December 27, 2026 from 4:30 to 10 pm local time for the Holiday Caravan. Remove the dated warning and update its regression after the event.
+
+### US terrain profiles · December 24, 2026
+
+Sampled the 31 domestic proposals using [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/). United States 3DEP terrain data courtesy of the U.S. Geological Survey. See [attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) and [Terrarium encoding](https://github.com/tilezen/joerd/blob/master/docs/formats.md). December 2026 is the retrieval date.
+
+Reproduce with [catalog-terrain.mjs](../../scripts/catalog-terrain.mjs). Decode each roadCache polyline at precision 5. Call sampleTrack with the full line and route distanceKm. At each point call terrariumPixel at zoom 11, read the containing pixel of the 256 × 256 PNG at `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/11/{x}/{y}.png`, and call terrariumFeet on the original RGB bytes. Require complete samples including endpoints. No elevation tiles are shipped.
+
+The 19 retained profiles contain 5,297 samples. Treat elevation, peaks and accumulated climb as terrain estimates. The raster may reflect slopes, the ground below bridges or land above tunnels. As a review screen, withhold a profile if any adjacent elevations differ by more than 15% of distance traveled. This is a data quality heuristic, not a posted road grade. Review the 12 withheld rides against finer data before importing estimates.
+
+Across the 56 staged proposals, distance, duration and surface each cover 56, difficulty 55, profile, gain and peak each 21, direction 2, surface breakdown and technical sections 0. Only the first four metrics meet the 95% target. These figures exclude production and held research records.

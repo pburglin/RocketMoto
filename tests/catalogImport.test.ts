@@ -537,7 +537,7 @@ test('Coronado Trail excludes the unresolved Clifton bend and preserves the deta
   assert.deepEqual(east.at(-1), { lat: 34.11095, lng: -109.28353 });
 });
 
-test('Cactus Forest Loop forms an eight-waypoint closed loop with distinct stops, three sources and closure warning', () => {
+test('Cactus Forest Loop forms an eight-waypoint closed loop with distinct stops, four sources and closure warning', () => {
   const [route] = readBatch('arizona-cactus-forest.json');
   const [ride] = extractPayload(buildCatalogImport([route], owner).sql);
   assert.equal(ride.details.state, 'AZ');
@@ -554,6 +554,7 @@ test('Cactus Forest Loop forms an eight-waypoint closed loop with distinct stops
     'https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/',
     'https://www.nps.gov/sagu/planyourvisit/gettingaround.htm',
     'https://www.nps.gov/sagu/planyourvisit/conditions.htm',
+    'https://github.com/tilezen/joerd/blob/master/docs/attribution.md',
   ]);
   assert.match(ride.details.roadNotes, /closes December 27, 2026 from 4:30 to 10 pm/i);
   assert.match(ride.details.roadNotes, /Holiday Caravan/i);
@@ -573,4 +574,24 @@ test('publicationHold blocks SQL generation independently of a matching ready re
     assert.throws(() => buildCatalogImport(rows, owner), /Row 1: .*publicationHold/);
   }
   assert.equal(buildCatalogImport([{ ...row, publicationHold: null }], owner).sql, buildCatalogImport([row], owner).sql);
+});
+
+test('US terrain estimates retain source and sampling limits in the import payload', () => {
+  const rows = Object.keys(expectedBatches).flatMap(readBatch)
+    .filter(row => row.details.elevationSource?.startsWith('Mapzen Terrain Tiles'));
+  assert.ok(rows.length >= 19);
+  const payload = extractPayload(buildCatalogImport(rows, owner).sql);
+  for (const [i, ride] of payload.entries()) {
+    const { elevationProfile, elevationSource, elevationSourceUrl } = ride.details;
+    assert.match(elevationSource, /USGS.*estimate/);
+    assert.equal(elevationSourceUrl, 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md');
+    assert.deepEqual(elevationProfile, rows[i].details.elevationProfile);
+    assert.equal(elevationProfile.length, Math.ceil(ride.distanceKm / 0.25) + 1);
+    for (let j = 1; j < elevationProfile.length; j++) {
+      const a = elevationProfile[j - 1], b = elevationProfile[j];
+      const meters = (b.distanceKm - a.distanceKm) * 1000;
+      assert.ok(meters > 0 && meters <= 250.01, ride.title);
+      assert.ok(Math.abs(b.elevationFt - a.elevationFt) * 0.3048 <= meters * 0.15, ride.title);
+    }
+  }
 });

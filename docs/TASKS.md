@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Terrain profiles · 22:30 Arizona
+
+RM-107. [US terrain estimates and coverage](catalog/README.md#us-terrain-profiles--december-24-2026) added 19 profiles to the two existing French profiles. All 19 charts and attribution links passed Chrome at 390 and 1366 px against local Supabase. 524 tests, typecheck, build and offline release check passed. Review 12 US profiles with steep jumps against higher resolution data. Staged elevation coverage is 21/56, below target. Regenerate validation reports before release.
+
 ### Ride difficulty · 22:26 Arizona
 
 RM-104, 107, 202. [Cactus Forest](https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/) has a documented Easy rating. The [US 89 account](https://www.motorcycleroads.com/motorcycle-roads/arizona/grand-canyon-south-rim) gives no rating, so its proposal now uses Unknown. Chrome at 390 and 1366 px showed Easy only on Cactus Forest. Catalog coverage and route normalization agree. Easy uses the existing lowest skill threshold in recommendations and ride planning. The editor retains existing Easy ratings. New contribution and Passport choices are unchanged. 513 tests, typecheck, build and offline release check passed.
