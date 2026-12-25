@@ -20,6 +20,7 @@ import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCommonsUploadUrl } from './commons-credits.mjs';
 import { decodePolyline5 } from './catalog-corridors.mjs';
+import { PATH_AUDIT_EXCESSIVE_GAP_KM } from './catalog-reconcile.mjs';
 
 const DEFAULT_INPUT = '/tmp/rm24-catalog-research-queue.json';
 const DEFAULT_RECONCILE = '/tmp/rm24-catalog-reconcile-live.json';
@@ -35,6 +36,9 @@ const OSRM_DELAY_MS = 1_100;
 const USER_AGENT = 'RocketMotoCatalogValidator/1.0 (read-only QA; https://rocketmoto.us)';
 
 const INTL_CODES = new Set(['FR', 'GB', 'NL', 'MA', 'TR', 'CN', 'ID']);
+
+// Only this motorcycle guide qualifies from the state library's general archive.
+const NEVADA_MOTORCYCLE_GUIDE = /^https:\/\/epubs\.nsla\.nv\.gov\/statepubs\/epubs\/31428003094758-2015\.pdf(?:#page=[1-9]\d*)?$/;
 
 const MOTORCYCLE_RIDER_DOMAINS = [
   'motorcycleroads.com',
@@ -202,6 +206,7 @@ function isEndpointDup(aStart, aEnd, bStart, bEnd, maxMeters = DUP_ENDPOINT_METE
 function hasRiderSource(sources) {
   if (!Array.isArray(sources)) return false;
   return sources.some((url) => {
+    if (typeof url === 'string' && NEVADA_MOTORCYCLE_GUIDE.test(url)) return true;
     try {
       const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
       return MOTORCYCLE_RIDER_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
@@ -626,6 +631,11 @@ function resolveCandidateStatus({ blockers, warnings, productionExactCount }) {
   return 'needs_review';
 }
 
+function hasExcessivePathGap(path) {
+  return path.some((point, i) => i > 0 &&
+    haversineMeters(path[i - 1], point) > PATH_AUDIT_EXCESSIVE_GAP_KM * 1000);
+}
+
 function evaluateCandidateOffline(candidate, existing) {
   const blockers = [];
   const warnings = [];
@@ -728,6 +738,7 @@ function evaluateCandidateOffline(candidate, existing) {
     if (path.length < 2) {
       warnings.push('invalid_road_cache_polyline');
     } else {
+      if (hasExcessivePathGap(path)) warnings.push('road_cache_excessive_path_gap');
       const endpoints = [
         ['start', candidate.start ?? waypoints[0], path[0]],
         ['end', candidate.end ?? waypoints.at(-1), path.at(-1)],
@@ -941,6 +952,14 @@ async function checkOsrmRoute(waypoints, fetchImpl) {
     return { ok: false, issues: ['invalid_geometry'] };
   }
 
+  if (hasExcessivePathGap(path)) issues.push('excessive_path_gap');
+
+  const distanceKm = Number.isFinite(route.distance) ? Number((route.distance / 1000).toFixed(2)) : null;
+  const durationMinutes = Number.isFinite(route.duration) ? Math.round(route.duration / 60) : null;
+  if (!(distanceKm > 0) || !(durationMinutes > 0)) {
+    return { ok: false, issues: ['invalid_route_metrics'], polyline: route.geometry };
+  }
+
   if (!Array.isArray(data.waypoints) || data.waypoints.length !== waypoints.length) {
     return { ok: false, issues: ['invalid_snap_count'], polyline: route.geometry };
   }
@@ -1003,8 +1022,8 @@ async function checkOsrmRoute(waypoints, fetchImpl) {
 
   return {
     ok: issues.length === 0,
-    distanceKm: Number((Number(route.distance ?? 0) / 1000).toFixed(2)),
-    durationMinutes: Math.round(Number(route.duration ?? 0) / 60),
+    distanceKm,
+    durationMinutes,
     polyline: route.geometry,
     uTurns,
     maxSnapMeters: Math.ceil(maxSnapMeters),

@@ -30,3 +30,21 @@ Review the generated insert-only transaction and verify the target project, acco
 ## Other proposals held for review
 
 The December 24 OSRM pass reported U-turn maneuvers in Markagunt High Plateau, Patchwork Parkway, La Sal Mountain Loop Road, Coal Creek Canyon, Grand Mesa Scenic Byway, Unaweep-Tabeguache Scenic Byway (two), Frontier Pathways and Deckers Run. Inspect each turn against the intended road before using it. The June Lake proposal includes Parker Lake Road and [Caltrans reports seasonal restrictions on SR 158](https://roads.dot.ca.gov/roadscell.php?roadnumber=158). Do not present that draft as an open through ride.
+
+## Five Nevada highways · December 24, 2026
+
+[Reviewed batch](nevada-highways.json). Use the same recheck and generation commands with this input and fresh output filenames. Expect five routes, five stages, five caches, ten photos and fifteen tags on a clean run. No live additions counted.
+
+Each OSRM driving result reported only the intended SR number. Compare each 100 m sample with the nearest [NDOT line](https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1) as above. The highway sections begin and end about 90 m inside the mapped limits to keep routing away from the crossing roads. These are calculated paths, not field surveys. Check current access separately. Sources describe the roads and do not guarantee fuel or services.
+
+| Route and rider evidence | NDOT IDs | Distance | Samples | Largest offset | GPX points |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [SR 278, Eureka to Carlin](https://ridermagazine.com/2024-yamaha-tracer-9-gt-review-road-test/) | 56EU, 56EL | 140.82 km | 1,410 | 9 m | 1,525 |
+| [SR 305, Austin area to Battle Mountain](https://epubs.nsla.nv.gov/statepubs/epubs/31428003094758-2015.pdf#page=19) | 64LA | 140.94 km | 1,411 | 16 m | 651 |
+| [SR 266, Lida Summit](https://ridermagazine.com/visiting-ghostly-towns-in-nevadas-esmeralda-county/) | 54ES | 64.73 km | 647 | 4 m | 625 |
+| [SR 376, Big Smoky Valley](https://ridermagazine.com/2016-honda-africa-twin-dct-touring-review/) | 85NY, 85LA | 160.39 km | 1,606 | 12 m | 982 |
+| [SR 140, Denio Junction](https://ridermagazine.com/road-test-2012-moto-guzzi-stelvio-ntx/) | 21HU | 176.98 km | 1,768 | 6 m | 1,017 |
+
+The reverse screen placed all sampled NDOT points within 100 m of the corresponding track. Additional intermediate points resolved three long gaps on SR 305 and SR 140. Comparing all five with 359 public paths, SR 225 and each other found only short proximity near US 50. SR 278 approached the Austin–Ely ride for 350 m. SR 305 approached Fallon–Austin for 460 m and Carroll Summit for 540 m. None reached the 2 km review threshold. Each image has an individual Commons source and license link in the batch. All ten subjects were inspected.
+
+Wilson Canyon remains on hold. The old proposal spends 17.12 km on SR 339. [NDOT](https://www.dot.nv.gov/Home/Components/News/News/7685/395) and [BLM](https://www.blm.gov/visit/wilson-canyon) identify SR 208 through the canyon. Verify the intended approach and a rider source before publication.

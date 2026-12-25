@@ -8,6 +8,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Nevada batch review · 19:05 Arizona
+
+- RM-001, 003. [Five more Nevada routes](catalog/README.md#five-nevada-highways--december-24-2026) passed live public routing, Commons metadata, visual subject, duplicate and NDOT comparisons. Three long gaps on SR 305 and SR 140 needed extra shaping points. Both the candidate validator and import now screen gaps over 5 km.
+- Local Supabase inserted five routes with five stages, five caches, ten photos and fifteen tags. Repeat added zero. Chrome at 390 and 1366 px showed all ten credits. Each GPX matched its saved geometry point for point. Tests passed 347/347 with typecheck, build and whitespace checks.
+- Six Nevada additions await production import. Keep the live count unchanged. GitHub main is still ac95b33. Supabase project redirected to sign-in and CLI access is unavailable.
+
 ### Nevada import rehearsal · 18:58 Arizona
 
 - RM-001, 003. [Mountain City Highway](catalog/README.md) now runs from the northbound SR 225 carriageway in Elko to Owyhee. Both licensed photos passed metadata and visual checks. No overlap found against 359 public paths. All 1,550 road samples were within 17 m of NDOT route 43EL. Eight other proposals triggered U-turn review in a fresh 39-route pass.

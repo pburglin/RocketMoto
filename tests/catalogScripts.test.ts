@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { encodePolyline5 } from '../src/lib/polyline.ts';
 import assert from 'node:assert/strict';
 import {
   RM107_COVERAGE_FIELDS,
@@ -16,6 +17,7 @@ import {
   buildExistingIndex,
   evaluateCandidateOffline,
   extractLiveIndexFromData,
+  hasRiderSource,
   normalizeCandidateList,
   parseBaselineCsvRows,
   parseSqlDraftRows,
@@ -511,8 +513,8 @@ test('CN motorcycle access checks distinguish the restricted Hangzhou draft from
 test('CLI normalization retains cache geometry and flags either endpoint beyond 250 m', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
   const start = { lat: 38.5, lng: -120.2 };
-  const end = { lat: 43.252, lng: -126.453 };
-  const roadCache = { polyline: '_p~iF~ps|U_ulLnnqC_mqNvxq`@' };
+  const end = { lat: 38.58, lng: -120.2 };
+  const roadCache = { polyline: osrmGeometry };
   const check = (changes: object) => {
     const [candidate] = normalizeCandidateList({
       verifiedCandidatesNeedingScriptAssetAndOsrmCheck: {
@@ -522,36 +524,39 @@ test('CLI normalization retains cache geometry and flags either endpoint beyond 
     return evaluateCandidateOffline(candidate, existing);
   };
   assert.equal(check({ start: { ...start, lat: 38.50224 } }).status, 'ready');
-  const shifted = check({ start: { ...start, lat: 38.50226 }, end: { ...end, lat: 43.255 } });
+  const shifted = check({ start: { ...start, lat: 38.50226 }, end: { ...end, lat: 38.583 } });
   assert.equal(shifted.status, 'needs_review');
   assert.deepEqual(shifted.warnings, ['road_cache_start_offset_m:251', 'road_cache_end_offset_m:334']);
-  const waypointOnly = check({ start: null, end: null, waypoints: [start, { ...end, lat: 43.255 }] });
+  const waypointOnly = check({ start: null, end: null, waypoints: [start, { ...end, lat: 38.583 }] });
   assert.deepEqual(waypointOnly.warnings, ['road_cache_end_offset_m:334']);
   assert.deepEqual(check({ roadCache: { polyline: 'bad' } }).warnings, ['invalid_road_cache_polyline']);
 });
 
-const osrmGeometry = '_p~iF~ps|U_ulLnnqC_mqNvxq`@';
+const osrmStart = { lat: 38.5, lng: -120.2 };
+const osrmEnd = { lat: 38.58, lng: -120.2 };
+const osrmGeometry = encodePolyline5([osrmStart, { lat: 38.54, lng: -120.2 }, osrmEnd]);
 const osrmSnaps = [
   { location: [-120.2, 38.5], distance: 0 },
-  { location: [-126.453, 43.252], distance: 0 },
+  { location: [-120.2, 38.58], distance: 0 },
 ];
 const osrmRoute = {
   geometry: osrmGeometry,
-  distance: 789000,
-  duration: 34500,
-  legs: [{ steps: [{ distance: 789000, maneuver: { type: 'depart' } }] }],
+  distance: 8896,
+  duration: 640,
+  legs: [{ steps: [{ distance: 8896, maneuver: { type: 'depart' } }] }],
 };
 
 async function simulateOsrm(response: object) {
   const candidate = makeCandidate({
     start: { lat: 38.5, lng: -120.2 },
-    end: { lat: 43.252, lng: -126.453 },
+    end: { lat: 38.58, lng: -120.2 },
   });
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
   const { results } = await validateCandidates([candidate], existing, { liveOsrm: true }, async (url: URL) => {
     assert.equal(url.searchParams.get('overview'), 'full');
     assert.equal(url.searchParams.get('steps'), 'true');
-    return Response.json({ code: 'Ok', routes: [osrmRoute], waypoints: osrmSnaps, ...response });
+    // Preserve non-finite test values that JSON.stringify would turn into null.
+    return { ok: true, json: async () => ({ code: 'Ok', routes: [osrmRoute], waypoints: osrmSnaps, ...response }) };
   });
   return results[0];
 }
@@ -599,4 +604,49 @@ test('live Commons requires verified photos even when all supplied URLs are unre
   assert.equal(commonsRequests, 0);
   assert.equal(results[0].status, 'needs_review');
   assert.deepEqual(results[0].warnings, ['commons_verified_below_min:0/2']);
+});
+
+test('only the exact Nevada motorcycle guide qualifies from the state library', () => {
+  const guide = 'https://epubs.nsla.nv.gov/statepubs/epubs/31428003094758-2015.pdf';
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  for (const url of [guide, guide + '#page=19', guide + '#page=1']) {
+    assert.equal(hasRiderSource([url]), true);
+    const candidate = makeCandidate({ state: 'NV', sources: [url] });
+    assert.equal(evaluateCandidateOffline(candidate, existing).status, 'ready');
+  }
+  for (const url of [
+    'https://epubs.nsla.nv.gov/', guide.replace('https:', 'http:'), guide.replace('2015', '2016'),
+    guide.replace('.gov/', '.gov.example/'), guide.replace('.gov/', '.gov:443/'),
+    guide.replace('epubs.', 'user@epubs.'), guide.replace('statepubs', 'other/../statepubs'),
+    guide + '?query=1', guide + '#page=0', guide + '#page=19&foo=1', guide + '#section',
+  ]) {
+    assert.equal(hasRiderSource([url]), false, url);
+  }
+});
+
+test('OSRM distance and duration must stay finite and positive after conversion', async () => {
+  for (const field of ['distance', 'duration']) {
+    for (const value of [undefined, null, '500', NaN, Infinity, -Infinity, -1, 0, 0.01]) {
+      const result = await simulateOsrm({ routes: [{ ...osrmRoute, [field]: value }] });
+      assert.equal(result.status, 'rejected', field + ' ' + String(value));
+      assert.equal(result.osrmCheck.ok, false);
+      assert.deepEqual(result.blockers, ['osrm_issue:invalid_route_metrics']);
+    }
+  }
+});
+
+test('cached and live geometry share the import audit’s 5 km segment limit', async () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  // Keep both endpoints and total length fixed. Only the intermediate vertex moves.
+  for (const [lat, excessive] of [[38.54496, false], [38.54497, true], [38.53503, true]] as const) {
+    const geometry = encodePolyline5([osrmStart, { lat, lng: -120.2 }, osrmEnd]);
+    const candidate = makeCandidate({ start: osrmStart, end: osrmEnd, roadCache: { polyline: geometry } });
+    const cached = evaluateCandidateOffline(normalizeCandidateList([candidate])[0], existing);
+    const live = await simulateOsrm({ routes: [{ ...osrmRoute, geometry }] });
+    assert.equal(cached.status, excessive ? 'needs_review' : 'ready');
+    assert.equal(cached.warnings.includes('road_cache_excessive_path_gap'), excessive);
+    assert.equal(live.status, excessive ? 'rejected' : 'ready');
+    assert.equal(live.blockers.includes('osrm_issue:excessive_path_gap'), excessive);
+    assert.equal(live.polyline, geometry);
+  }
 });

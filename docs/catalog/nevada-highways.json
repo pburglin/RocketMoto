@@ -1,0 +1,566 @@
+[
+  {
+    "state": "NV",
+    "highway": "NV-278",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Eureka–Carlin Highway",
+    "description": "Cross Diamond Valley and follow SR 278 north past Palisade toward Carlin. The ride starts at the US 50 junction outside Eureka.",
+    "start": {
+      "lat": 39.55446,
+      "lng": -115.99013
+    },
+    "via": [
+      {
+        "lat": 39.82755,
+        "lng": -116.16302
+      },
+      {
+        "lat": 40.13741,
+        "lng": -116.19174
+      },
+      {
+        "lat": 40.43681,
+        "lng": -116.1198
+      }
+    ],
+    "end": {
+      "lat": 40.71921,
+      "lng": -116.1335
+    },
+    "photos": [
+      {
+        "title": "2008-07-09 View north along Nevada State Route 278 near Eureka Airport in Diamond Valley.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/2008-07-09_View_north_along_Nevada_State_Route_278_near_Eureka_Airport_in_Diamond_Valley.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2008-07-09_View_north_along_Nevada_State_Route_278_near_Eureka_Airport_in_Diamond_Valley.jpg",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Diamond Valley near Eureka Airport — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "2014-06-21 16 13 12 View north along Nevada State Route 278 (Eureka-Carlin Road) just northeast of Palisade, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/2014-06-21_16_13_12_View_north_along_Nevada_State_Route_278_%28Eureka-Carlin_Road%29_just_northeast_of_Palisade%2C_Nevada.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-06-21_16_13_12_View_north_along_Nevada_State_Route_278_(Eureka-Carlin_Road)_just_northeast_of_Palisade%2C_Nevada.JPG",
+        "license": "CC BY-SA 3.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "SR 278 northeast of Palisade — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "sources": [
+      "https://ridermagazine.com/2024-yamaha-tracer-9-gt-review-road-test/",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+    ],
+    "accessNote": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+    "distanceKm": 140.82,
+    "durationMinutes": 95,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 140.82,
+      "durationMinutes": 95,
+      "polyline": "knlpFfi}bUQFgBp@sL`E}E`BiC|@sAd@uAb@mCbAkA\\iHdCeBj@gKnDgA^{Bx@}@VqBt@aBh@_DfAc@PaBf@_@LuBt@oAb@}Bx@qBp@E@oCbAyC~@mA`@o@TiDjAq@ROD_Bl@cBj@mA`@wTvHeNvEe^~LiMlEe_@fMy@X}@XkC`Au@XaA\\{N|Ey@XaYrJub@zN_YxJODol@fSuC`Ae@PyBr@]NoGxBo@Rc@PgA\\{DrAiBp@{@Zs@VuC`Aw@VwAh@yDnAsGxBwE~AwCfA{@ZiA^_AXkBn@cHbC_@NiBn@_Bh@{@ZUFsAb@gA\\o@VwAd@uCdAq@PcA\\y@ZeA\\_J~C_AXu@XmA^mC~@eCz@gBl@iBp@wCbAy@VqHhCkEzAoLdEcAZk@RyAd@{Ad@g@PmAd@{@Xu@XmC~@uAb@cEtA_Bl@s@T}EbB[LgA^yFlBgCz@g@N_@NcAZwDtAqEzAm@RwAh@kDhAsAf@m@PyAh@UJOD}Bv@gA\\kBp@aDhAaA^eA\\_@Lo@RwBt@cBj@[JcA^k@Pi@ReCz@a@Ni@PeBl@k@T{Bt@wAb@uAf@g@Pa@NiBl@qBr@WH_@Nm@PqDpAw@Xu@Tw@XcA\\qE~A}Ah@c@Re@PqAb@c@Py@VWFs@Ti@P[L_AXsBt@{@Xk@TaBh@eFbBm@Va@LcCz@w@VcCx@qAd@g@Pc@NuAf@}@ZcCx@wG|BkBl@yBt@_@NoE|Ay@Z}DvAy@XWHKDsC~@}Bv@w@XoJbD}Ah@qExAcFfBsGxBs@XqAb@{Bv@oGvB{@Zs@TqBt@yBt@aAZw@XmKpDoCbA{@X}KvDgGrBiEvAeEzAkQhG}IxC}CfAkExAiDjAsDpAgA\\cVnIkAb@oElBiB~@KFwEzByFnCsEbCgVzLiWpM_ErBg@TsIlE_GpCqAt@}H~DuFlCiIhEaBv@sBdA}@f@iEtBiCrAcEpBsCxAkAl@kJvEcAd@_CjA}]nQiGzCqVdM_Bx@{NhHoB~@_B~@}@d@cAl@]TSNqBzAs@j@kBdB_B~AeAnAoBbCaBhC}@tAw@vAw@~Aa@x@q@|A{A|DiApDW`Ae@jBaAlEg@xCo@`Fw@xIc@rFC`@E~@YpDg@`GsI~jA]tDOhAg@vC]~A]xAe@~Am@`Bc@`As@vAADkAhC[f@cArBaBhDy@bBEHWb@mMzWsAzBi@r@W\\g@l@_A`AmChCgAhAeBhBgF~EeBhByExEoCnCgCdCwBzBg@d@eCbCyGvGgCjCi`@~_@yH~HcH|GgFfF{GxG}@~@mAjAcBdBiCdCu@x@sAnAiAjAaA`AaDbD_DvCuAvAwBrB_@b@cC|B[V{@p@o@`@s@^iAf@QDYNeAXeATgAPcAJcADwABu@C}AMo@GoB[a@GqBYqEq@q@M_Da@_GaAiC]{@OcAMcHeAiFw@_BO}@IgBIsBGyACkA?cBDa@?uBF[?w@B}GL_KTyLT{LX}A@qIRkh@dAgDJgBJuALcDf@sAV{b@rKsFpAeATwCb@wBRqAHgBFmA@qBAiBEeAGoAKcBQqDc@c_@}E}C]qPuBqCa@aH_AoBUwCUcBCuCAqGB_AA_G@aVBuBAcAC{BK_AGcCUcEi@y@MqCi@mAYgCg@oB]iAYmBa@qScEwBc@cCg@cEy@oASUEi@IaAKy@Ii@E_BG}@CeCA}BBcAD_G^eCNyBPsBLcG`@oJh@kCRuCNsCPsCNkEZi[jBgAJcCVeARsDt@wHdByCl@{D|@{FlAmOhDcEx@eAPaAHgAFaABmA?}@CcBIg@GwG{@iAMy@MoIeAaAOiGw@aCWkAIkAEiAEgC?gCHyERmCDqBJwDRiBJsPp@aFV_ENuETy@@wBLkDLcBJm@@wT|@aI^cGXoGRaDP_FRgCPuC`@mAVwBf@q@R_Ct@uCdAu@Vo@XiBl@}DzAqBp@o@Xm@RgE|AwBt@}LvEcBh@iI~CcBl@yTfIi@ReFhB{B|@qBp@kBt@oDnA{EhBqA`@iAf@eDjAqDtA}@XuDjAoCv@oB^oBb@u@Lw@PqC`@mD`@cCVcE\\uJbAyBb@iDfAaCdAoDbBmCxAmGpDaBbAgBbAwCzAaAh@qDxB}DzBGBkGdDuGpDcCrA{DzBsFzC}CdBMHkB`AyAx@uBjA_GdDg@XgBz@wAl@kC|@k@P_B^{FhAiAPmAR}Bb@gAP}@RcQ|CyIzAOBoM|B}@PeHlAmOlCcARsDl@uLvBuDn@oB^kQ`DkEr@iMvBqQ`Dwd@dIsCh@yKjBiEx@kEt@qFbAuEx@mIxAkGhA_C^}BXwCV_CNcBFiBBif@EuBAyc@CeDA_b@E_B?kBAi@?{VAqAC_CI{@G}BUmCa@yDw@cE}@sGoAiFgAeJmBcJmBw@O_TkE_Ce@iEu@sBWkAK}BMyCEqJB{a@R_ECuCOu@Gs@IaC]kHgAgCe@aBUyF_A}KcBsEu@aB]{A_@i@OkAc@s@UyH}C_CcAkLyEyAk@}CmA_HuC_G_CwEiBoBm@oCs@qCg@_@G[EqAMaCSy@GiHe@}AM{QmAqGc@iCOsJs@yE[sOeAyBMmF_@iN}@qZsByAMiD_@wSaCcBOe@IkAM}Fq@gAKoC]mI}@{ASoJcAsDc@eAO}BUqH}@o@GgFk@qM{A}Eg@sf@wFiOaB_TcCct@eIkLuAiEe@uPmB{AWuAWgBc@qAa@oAc@cBq@mBaAiC{Ac@[gBsAoB_Bi@i@_Au@k@g@mBcBiC}Be@_@{DiDqEaE}I{HuEeEqAgAyG_GkCaCy@q@iOyMq@o@eGkF_A{@uBiBc@_@oBiBoFuEqHyGgTgRyDgD}QgPiD}CyAkAgJeI_XwUaHiGqGyFeOwMqE}DsLoKo@g@o@k@mHuGoD{CiD}CcDuCoD{CcA_AcB}AwAkAgD}Co@q@a@a@gAoAaMkNiAmAgG_HsBmB_BwAaD}BsA}@}Y_SaCaBiEsCaAm@{GsE}CuBcDyBwDgCqDgCqTaOmD}BeC_BiD_CyKsH_EmCs@g@wBuAkAw@oEyC{@i@mDeBuCkAqBo@qCs@w@QaAOaDa@_AKyCOeAC{@A_B@M?gBFkBNm@Bk@Ho@Hw@LaDd@WDmKdBgAPqDj@oEr@sEn@{F`A}GdAgF|@cEh@oAHwAHqDHeBCsACkAGsEUiH_@}AI_@A_@CgDQyBMgG]yUmAmHOgA?sEDeKPiE@wJPwHJqLN{HLoKRiLb@}VnAoMj@iBHqFXw`@hBsQz@iRx@oKd@}DPqR`AmGX}Qz@qR|@{H^}TdAeLf@}BLuI`@iDNiDNkDRmNp@eNl@_BHqCPkDJiDRcKb@_HZoEZcDN_IZqDPqH`@_FToDLwI^mOv@kHX_CHuDFy@?oDAeDE{CEsC?{B@{CJ{BJiD^iDb@iDf@cDh@}Cd@aDb@_D\\sCb@uC`@aHbAu@LuARwCXiIr@iDTmDX_DVoDRwCRaDRaCToDVyBL}CNsKx@gCPgGf@yGd@gKp@_CRaCNcCPaCNcCP_CNkCTiALoGb@iCRuBNo@DmF\\kJp@uBLuAFu@@w@?{@CeAGkAMu@Io@Iq@MwA_@e@QuBw@yFuB}B{@_DkA{`@kO{@]eBm@mJsDeTeIu@YuBm@_B[uAQu@G}BMyB@yAHsALaALiATuA\\_AXe@PeAb@s@\\qAt@}@j@qAdAmAhAmBjBy@x@yC~CgDfDeHjHqFvF}@x@}@t@aAr@cAp@aAl@eAj@y@`@}Ap@}Ah@_AXmAZ_ARqATmANqCTaAFgA@gA?sACyAEuAMyAQ{D_@_BM_BEo@@m@Bi@BwANo@Ha@F{@LkI~AqBb@yB`@sBb@}Bb@_C`@}Bd@oFjAuB\\yBXwBToFf@qBPy@Hm@F}@Ns@L{@PsAXgA\\yAf@eGlBkBd@q@N{@NuBT{@Hy@FgAB[?M@a@?oBCwAEuBEaBCcBC{IUoNU}BGmCKuFOeKSaGK_C?cCFiCPgCXeANiAVaBZoHxA{E`Ai@JeBRo@Fu@Dw@DmADqAD}@@{FLyADkEL{@DkAHq@FiCZkARs@PcFlA}ElAiCl@c@LqAZeEhAoBf@{Bh@eRxE_GzA{Bl@yBv@mBt@qB~@eCtAgCvAqAv@gBbAyBrAmBfAu@^mAh@}@Zq@Rq@NqAXmCh@mEz@q@Ny@RkA`@s@X{@`@oAn@y@h@aBlAsAlAu@x@o@r@kCbDoCdDiAjAs@n@{@r@y@j@_Ap@eAn@yAt@eAd@_A\\iCz@qDhA{Bt@sFdB{Br@yJzCeCv@g@Po@RmA\\qAb@eF~A_Bf@{Bp@yFjBeA\\q@ZgBbAy@j@}@r@WRe@^ED_@b@aBfBgGdGoEvE{BzB}BbCqBxBWZa@j@[b@[j@o@pAYl@Q`@Wt@Y|@St@WdA]lBKp@In@Gt@Ej@E|@Cx@AtBBvADhADx@JlAJdAPxAfA|G\\|BFp@HbAD`A?pACdBEj@KbAMdAS`AQx@St@Sl@]~@y@|AW`@_@j@c@b@]Z{@r@g@ZiD~AwBx@}ChA}Al@[PSLWRYZWXU\\S\\[v@M^Qn@UdAc@bCUdAUx@GTKTSb@Sb@Wb@Y^g@j@_@\\a@X_@Rg@Vi@P_@Hg@Hu@Fm@@uBLmDRqAHeF\\iEH{BNsBNmK`A{BLyBPm@H]H]HeC|@qBp@iCfAsAj@s@Ta@Lm@Li@FW@WAoAK[Ek@Oa@O[OYS[SWSUS}@eAg@i@y@y@_B{AaBcByAyA}@w@{@s@y@q@o@_@w@[u@WgBi@cEkA}Ag@{@_@g@Yw@i@{AkA][]]g@o@g@q@wAkBa@g@[Wg@a@YSWOa@Ok@U}@YYI[EWCq@Cy@?aAB_@D[Fu@No@PkA^y@TaAPc@Fo@B]?]Ci@E_@E_@Ka@Ma@Q_@U[UUS]]_@c@W]Uc@Yi@iAoCoCyGsGaP_A_C]s@S_@q@cA[c@_@c@a@c@k@g@e@[k@_@k@[e@Ua@Oe@Oy@Qg@Iy@Kk@Co@Am@?yBNoAH_ABm@A]Eq@Is@O_AYm@QcAc@wF}CmOiIwEgCeBaAgHaDoBmA_CkAeB}@aHsDgBaAmEaCkEyBqHgEcEaCUQu@_@gB_AqAq@eH{DgCqAoDoByVuMmC{AwAu@cMcG_DiBsKyFsCyAmFuCwBiAqAq@qBiAiE{B}GsDgDiByLkHwBgA_R{J{C}Ay@g@qB_ByAyAg@o@uAoBiCkEyC_FmD{FaF_Ie@u@_@a@qAqAaBeA[QUIOGcA]s@QSCOC]CkAE{CLy@Bs\\jAqBTeADgBH}AJyAXq@RcHvCiCfAKDMFa@P[JSFa@Ju@HqABa@Ai@E_Ei@eD_@{Fq@cCS{AI_BAqBFo@F{ATe@H}Br@cDlA_Ab@sAh@{CnA_FnBs@\\mHxCgDnAm@RaB\\eBVUDq@DwAJeA?mACqAAsECG?"
+    },
+    "details": {
+      "shortTitle": "Eureka–Carlin Highway",
+      "subtitle": "NV-278 — US 50 north of Eureka to Carlin",
+      "region": "Eureka and Elko counties, NV",
+      "highway": "NV-278",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+      "waypoints": [
+        {
+          "lat": 39.55446,
+          "lng": -115.99013
+        },
+        {
+          "lat": 39.82755,
+          "lng": -116.16302
+        },
+        {
+          "lat": 40.13741,
+          "lng": -116.19174
+        },
+        {
+          "lat": 40.43681,
+          "lng": -116.1198
+        },
+        {
+          "lat": 40.71921,
+          "lng": -116.1335
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/2024-yamaha-tracer-9-gt-review-road-test/",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 50 north of Eureka",
+      "endName": "Carlin"
+    }
+  },
+  {
+    "state": "NV",
+    "highway": "NV-305",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Reese River Valley on SR 305",
+    "description": "Ride north from the US 50 junction west of Austin through the Reese River Valley to Battle Mountain.",
+    "start": {
+      "lat": 39.50142,
+      "lng": -117.08389
+    },
+    "via": [
+      {
+        "lat": 39.78885,
+        "lng": -117.12024
+      },
+      {
+        "lat": 40.06879,
+        "lng": -117.16351
+      },
+      {
+        "lat": 40.36857,
+        "lng": -117.04806
+      },
+      {
+        "lng": -117.05413,
+        "lat": 40.43451
+      }
+    ],
+    "end": {
+      "lat": 40.64167,
+      "lng": -116.93544
+    },
+    "photos": [
+      {
+        "title": "2014-09-08 09 49 15 View south along Nevada State Route 305 (Austin-Battle Mountain Road) about 87.0 miles north of U.S. Route 50 in Battle Mountain, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/2014-09-08_09_49_15_View_south_along_Nevada_State_Route_305_%28Austin-Battle_Mountain_Road%29_about_87.0_miles_north_of_U.S._Route_50_in_Battle_Mountain%2C_Nevada.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-09-08_09_49_15_View_south_along_Nevada_State_Route_305_(Austin-Battle_Mountain_Road)_about_87.0_miles_north_of_U.S._Route_50_in_Battle_Mountain%2C_Nevada.JPG",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Looking south from Battle Mountain — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "2014-09-08 16 48 03 View north along Nevada State Route 305 (Austin-Battle Mountain Road) crossing the Reese River about 20.7 miles north of U.S. Route 50 in Lander County, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/2014-09-08_16_48_03_View_north_along_Nevada_State_Route_305_%28Austin-Battle_Mountain_Road%29_crossing_the_Reese_River_about_20.7_miles_north_of_U.S._Route_50_in_Lander_County%2C_Nevada.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-09-08_16_48_03_View_north_along_Nevada_State_Route_305_(Austin-Battle_Mountain_Road)_crossing_the_Reese_River_about_20.7_miles_north_of_U.S._Route_50_in_Lander_County%2C_Nevada.JPG",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Crossing the Reese River — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "sources": [
+      "https://epubs.nsla.nv.gov/statepubs/epubs/31428003094758-2015.pdf#page=19",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+    ],
+    "accessNote": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+    "distanceKm": 140.94,
+    "durationMinutes": 96,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 140.94,
+      "durationMinutes": 96,
+      "polyline": "{bbpFj}riUE?_CL_CVmAN_ANoAViB`@{@ReHfCcFxCmD|C{QfP}@z@i|@lz@uHhHSPeN`Nk@j@yOxPC@{BbC}L|Mwo@hr@on@rq@iEtEgJbLkJlKKJ_A~@iF~FsXdZaTfUoEnDe@^wCdBwBfAi@ToFzBiEfBoEjB{EpBuD~AkEhBkQjHyCnAaI`DeMbF}B~@{NtGeKhEq@VyGlCgMnFoL|EoFbC_ErAiJfEiBn@qEhBeGdBmDdAcHfAwDb@qG`@mGf@iy@fE}QdAcHb@e@Dam@`DsOx@mLt@aLl@u{@vEaW~AeCLwFZka@zBgGZ{EZaMn@eKj@eAF]BwCViEv@oCl@sBr@sBt@e_@|OyBbAoEtA_EdAcDf@sCVcCJeCBgDCijA_B}DGwLQaDEy^e@yUi@oI[aAEoNi@gSw@k{@iEsFUiUiAwH_@{@E{@G{@Iy@I{@M{@M{@Qy@Qy@Sq@Qq@Sq@S}@[}@]{@_@{@_@}@c@{@e@s@c@s@c@q@g@s@e@q@i@o@i@mz@wq@uSuPkH}FoFmEa@[eQqNkDcCgG{CiHmCwNaFyPiGwPcGyT{HyK}DoSiHiG_CkEwBoJkGECePiLmFuDeAw@mUsPWSgUiP_EqDkCwCoBoCaCoD}C_FyDuGiHkLkDuF[k@}AiCcBaC}AoBuA{AeGsF}Y_ToQmMeLiIiIkD_eAgZ{RwF_CKm@EuAQiI@wUx@mIt@s_@fBubBxHg]dD}Ed@oz@hJ{^rDKFa@TiBD{JpA_BDqBb@_EPQP}Iv@yRbBKBs@P{I\\eIIcU\\cKtBwF|B_L~CwCV{a@m@iFj@sBf@}Aj@qBjAmB`BeCbC}AtCwAzCOn@[hAg@tB_AdCw@|AS^]j@e@h@iDhE{QbMoGpEcChBw@j@iAz@i@b@gBxAaBvAmCfC_BbBeEzE{DzEmHhJkIlKiDlEqAzAoApASTcBzAkB~As@f@UPSLqChBmCrBo@h@k@f@m@h@i@h@k@j@Y\\[\\s@z@i@l@g@n@e@p@i@v@i@x@a@n@_@p@_@p@Ub@Ub@k@hAa@|@a@~@_@~@_@`A]bAu@~BkFjP}@nCoAjDi@fAq@hA{AlBqApAkAz@sCzA_Cp@kBVyBLoBEsAO}Aa@aAWqAg@iBcA}AoAu@{@qDkEeAqAiAcA_Au@_Ak@{BeAoA_@eAUkAMkAGcACyABaAJoANuCf@mFt@cCRkCL{K@wIBcEHuCRwALoB\\iBb@yBp@}Al@_Bp@_ClAoBnAuC|BkAdAaAbAaAfAaAnAsAjBuAzBkAxBmAlCwAvDmA~D}@dDyAbF_AnCw@dB[n@{BdDeC~CwBpBaClBuGbF}IzGwD|BmCbAiCn@aC^cDPgD@qJEyCJqCZ{EbAmEdB}DxBuD|CuB|B{BvCmGtKst@vqAmExF{J~I_CxAcFnCgH`C}EbA_C`@iKrAkb@lFkYrDs`@|EsANkKrAyCLgCBwIIwaAmAaAAaACaAGcAGcAKaAMeAOcAQcAScAWcAWaA[a@M_@Mu@Yu@[u@]s@]{@c@y@e@y@g@w@i@w@i@k@a@i@c@g@c@{f@wb@GEwwB_lBkWcUyI{HOM}NgMeLaKcIgGsFkDmEaCqEwBsKeF_JiEiP{HMGoQsIc]ePsHqDaD{AkAi@_ZmNoFiC_\\wOiMcGkFcCOG{^gQ{FoCuNyGsLyFcFaCEC_HiD_Ac@uWcMiD_BiDaBasBeaA}OyH}pCiqAmCw@gCi@eCi@yBe@iKyAkCUgKg@sEC}FBcABeDFa[`@kT\\sGJwEJqBBg]\\gABiLRkEDaAB{y@nA{OVcSTqKR{|@nAeiBnCiJGaIo@sIuA_FgAeR_HiGcCebBip@kaEs_BkC_A_X{Iu}Ayg@oQiGo|Eg_BgPmF}[sKqBo@wo@_Ts@Ss@Qu@Qc@Is@Ms@My@M{@Mq@Go@Eq@E}@E_ACw@Ay@Am@?m@@m@@_@Ba@@_AFaAHcAJs@Hu@Ju`@zGo_BhXw~C~h@s}Cth@o}@lOiBZ}e@fIyiEjt@mDh@aBTgAJyAH{@DcAB{@@_BAsACeAE}@GeAI}@KaAMuAUmB_@q@QeA[g@OuAc@gAe@mAk@kAi@gAk@gAq@gAu@y@i@e@_@gI{Hk[sZsSaS_OwN[Wys@kr@[[qyBqvBqCmC{b@{a@kJcJiAiAkDeDgHaHq@q@IIaF{Ewj@ui@cRmQOQaCcCak@}i@}FwF{CyC_^_]yAgAgEyC_@SiB{@sCmAyGuBuFaBuEsA_DcAcHwBaF{A}Ao@oAi@wCaB_HoGmF_IeKqTyOq]IMiAaCyPe^oQk_@IOcAuBePq]iLkVs@{AO]IQ{KyUeE}IsHaPmDgHGM_FoKyAyC_BiDuHkPO[u@uASc@c@u@IMQ[y@{AGIEGmBuCKQGKw@iAw@kAGKKOw@kAu@gAGKMSu@gAw@kAGKMQu@gAu@kAKMKQKO"
+    },
+    "details": {
+      "shortTitle": "Reese River Valley on SR 305",
+      "subtitle": "NV-305 — US 50 near Austin to Battle Mountain",
+      "region": "Lander County, NV",
+      "highway": "NV-305",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+      "waypoints": [
+        {
+          "lat": 39.50142,
+          "lng": -117.08389
+        },
+        {
+          "lat": 39.78885,
+          "lng": -117.12024
+        },
+        {
+          "lat": 40.06879,
+          "lng": -117.16351
+        },
+        {
+          "lat": 40.36857,
+          "lng": -117.04806
+        },
+        {
+          "lng": -117.05413,
+          "lat": 40.43451
+        },
+        {
+          "lat": 40.64167,
+          "lng": -116.93544
+        }
+      ],
+      "sources": [
+        "https://epubs.nsla.nv.gov/statepubs/epubs/31428003094758-2015.pdf#page=19",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 50 near Austin",
+      "endName": "Battle Mountain"
+    }
+  },
+  {
+    "state": "NV",
+    "highway": "NV-266",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Lida Summit on SR 266",
+    "description": "Leave US 95 at Lida Junction and head west through Lida and over the summit. The route ends on the Nevada side of the state line.",
+    "start": {
+      "lat": 37.50173,
+      "lng": -117.18548
+    },
+    "via": [
+      {
+        "lat": 37.44509,
+        "lng": -117.33622
+      },
+      {
+        "lat": 37.45264,
+        "lng": -117.51257
+      },
+      {
+        "lat": 37.43681,
+        "lng": -117.67863
+      }
+    ],
+    "end": {
+      "lat": 37.46908,
+      "lng": -117.83879
+    },
+    "photos": [
+      {
+        "title": "Lida Summit, looking west to the Sierra Nevada.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Lida_Summit%2C_looking_west_to_the_Sierra_Nevada.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Lida_Summit%2C_looking_west_to_the_Sierra_Nevada.jpg",
+        "license": "CC BY 2.0",
+        "attribution": "Mark Holloway from Beatty, Nevada, USA",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "West from Lida Summit — Mark Holloway from Beatty, Nevada, USA, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "2015-04-29 19 12 42 View east along Nevada State Route 266 (Lida Road) about 25 miles east of the California state line in Esmeralda County, Nevada.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/2015-04-29_19_12_42_View_east_along_Nevada_State_Route_266_%28Lida_Road%29_about_25_miles_east_of_the_California_state_line_in_Esmeralda_County%2C_Nevada.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2015-04-29_19_12_42_View_east_along_Nevada_State_Route_266_(Lida_Road)_about_25_miles_east_of_the_California_state_line_in_Esmeralda_County%2C_Nevada.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Looking east along Lida Road — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "sources": [
+      "https://ridermagazine.com/visiting-ghostly-towns-in-nevadas-esmeralda-county/",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+    ],
+    "accessNote": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+    "distanceKm": 64.73,
+    "durationMinutes": 71,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 64.73,
+      "durationMinutes": 71,
+      "polyline": "yp{cFfxfjUxAjBjFxGZ`@raAfnApqAhaBr^rd@hNfQtg@lo@dOjRvBnClA~Aj@z@~@`Bh@fAZr@vArDRj@n@zApIvTdYht@rf@dpAHPrP`c@jBzElA|C\\~@bArC\\bAX|@\\nATbANh@XbBL|@rIvu@Jz@BZ?B@JBTBp@@\\@j@@z@Ar@Cx@Ep@Gz@Ix@It@uAxJw`@vuCuEf\\]|EGvAEhBAjBUjmACdH?nC?P@lGn@h}AzAh_En@d{Av@fuB@bCDhCDrAJdBb@zF`Epg@xEnl@\\jENbBHlAH|@VfEFbCBpAAxAE|BItAWpCOvAUdBYxA_@fBY`A_@pAaAlCSb@iArCmC|Fi@vAaClFwBdFy@xBU|@Ov@Kl@W~AMpAIrAIjBI|EM`IAXElCEtCGvFIjDARClAKdBWfCUhBg@fFUxB]zCQxASrCMfBCvAAlA?nCJlFJpDLfF@fABbC?VExAK`BYlBSz@g@zAo@vAu@lAs@lAi@z@y@tAq@`A{AjCkBrC{GtKyArCmArCmApCeAxCM\\w@pBq@tB_@jAu@tB_@x@k@hAoArBeAdBk@~@qAtBo@~@gAlBk@dA[p@[x@Oh@ShAI|@Gz@AbAB~AD`APdCXtDL|BNhC`@`GRnDTpCTbBJj@P|@Rz@ZlA`@|Ap@fC~HnZ|@pEb@~DTlDH~BfA~UF`AN`B@HZpBTbAp@zB`AhCfAvBbMlSxRx[x@|A`A`C~@nDv@lFfAlIpBnOrAlKzAdLTpB\\`Cl@pEVnBXfC@PD`@NtB@\\D|@L|CHfALpAFh@LdA\\dBRz@Rv@Vz@f@nAd@bA~@~A\\j@nAtBjAlBx@rAbAbBR\\f@|@^r@f@fA`A`Ch@zA~@vCpAfEv@zBZ~@Ph@Jl@f@bB`@pAf@~ATz@b@|AZxAVvAPrAFp@LzAFlA@l@@rA@r@?~@CnAI~Bg@xKMfDIzBApA?xAJfCNdCPxBHtB@pAE~AOjDG`AKdCAzA@v@JhBHhA^xBJ`@Nl@h@~Al@tAr@rAf@|@nFxJ|ApCbB`DtEpIjAxBrEnItD|GdBbD|@|AvB`EzCrFv@zAv@bBXt@Rj@VdALf@b@bCFl@Hz@F|@@d@Bd@@|@E|BG|BCh@MhDK`DCrBAhA?nDBlBDzBTvKPtHFlCFtDJhEN~FNzJBlFAXAfD?tB?lACdE?pB?nA?zDE`EAzDAxDAjB?vACdE?dDC~DA~DAnA?pBCbEAzE?hC?rAAfD?nBGrNArBC~GSpGIzASpCS`BQ`BStAe@`DcAtGk@tDSbBMxAGpAEjA?`ABnABbAJjBt@|IRbCFbABj@@z@?pACf@ElAOdHGjEa@jLG~CGrD@pH@rBLhEl@jHd@fFJnAZbEX`D\\fEd@vFJjAPxBJzAF~A@f@?z@AdAAXI|AIbAQpAQjAi@nBSn@e@nAs@tAkBpD_B~CwAhCeDlGoAdCo@fAy@zAy@rAk@z@s@|@aAdAu@r@u@r@mB|AiFhEcCpBiAz@{BfBuC`C{ArAsBzBkAzAm@z@_@h@oAvBiAxB_@|@Sb@q@bBYx@Qh@k@pBUx@a@`BkAzEqEdRcAbEMf@mAjF{@dDU~@w@lCe@xAo@dBu@hBo@xAg@bA{@~A]l@u@pAcBbCsAnB_ApA_@f@mG~Im@x@s@dAsErGqLlPuAtBy@pAcAfB_@r@gA~B]v@{@xBsF~OeA~CyDxK{@dCmAlDsBdG{CvIiCtHsCfIe@pAgEjMeF|NWv@YdAYnAuAxFkAhFaAjE}AfHm@hC_@|ASjAQrAMvAGlAI~BG`BGt@Gb@If@UdA]~@Uh@m@jA_B~BqBnCiBbCm@v@Ud@c@p@o@rA]x@_@fAMb@U~@S|@In@QlAIx@KrACz@Ad@AfB@bF@zAH|[?hE@nCBtB@t@H~ALjAHv@PbAPz@T`Ab@|Ab@fAn@|AjBvDnMrXr@|AfCjFdUff@pDvHfChFt@pAn@fA\\j@p@hA|BjDpAhBrCfETXt@fAx@rAR`@\\x@^z@Z`ATv@XlAPv@|@rFdAlGhAxGv@nEd@pCJp@LbADl@FnA@L?`@?lAErAGbAQrAIf@Kl@UbAYbAwDbNmD`Ma@rAo@zB_@tAkCnJeEbOW`AEPeAfEy@vDqJ~c@uCbNwDlQyCnNoOxs@iEdSw@|DgA~EiD~OuArF_@xAmAjE[|@o@pBiBjFkExLy@dC"
+    },
+    "details": {
+      "shortTitle": "Lida Summit on SR 266",
+      "subtitle": "NV-266 — US 95 at Lida Junction to California state line",
+      "region": "Esmeralda County, NV",
+      "highway": "NV-266",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+      "waypoints": [
+        {
+          "lat": 37.50173,
+          "lng": -117.18548
+        },
+        {
+          "lat": 37.44509,
+          "lng": -117.33622
+        },
+        {
+          "lat": 37.45264,
+          "lng": -117.51257
+        },
+        {
+          "lat": 37.43681,
+          "lng": -117.67863
+        },
+        {
+          "lat": 37.46908,
+          "lng": -117.83879
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/visiting-ghostly-towns-in-nevadas-esmeralda-county/",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 95 at Lida Junction",
+      "endName": "California state line"
+    }
+  },
+  {
+    "state": "NV",
+    "highway": "NV-376",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Big Smoky Valley on SR 376",
+    "description": "Head north from US 6 through Big Smoky Valley. Pass Carvers and continue on SR 376 to the US 50 junction.",
+    "start": {
+      "lat": 38.07192,
+      "lng": -117.12715
+    },
+    "via": [
+      {
+        "lat": 38.40707,
+        "lng": -117.17744
+      },
+      {
+        "lat": 38.74712,
+        "lng": -117.1296
+      },
+      {
+        "lat": 39.08199,
+        "lng": -117.14353
+      }
+    ],
+    "end": {
+      "lat": 39.40369,
+      "lng": -116.94011
+    },
+    "photos": [
+      {
+        "title": "2014-07-30 10 51 33 View south along Nevada State Route 376 (Tonopah-Austin Road) about 80.7 miles north of U.S. Route 6 in Nye County, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/2014-07-30_10_51_33_View_south_along_Nevada_State_Route_376_%28Tonopah-Austin_Road%29_about_80.7_miles_north_of_U.S._Route_6_in_Nye_County%2C_Nevada.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-07-30_10_51_33_View_south_along_Nevada_State_Route_376_(Tonopah-Austin_Road)_about_80.7_miles_north_of_U.S._Route_6_in_Nye_County%2C_Nevada.JPG",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Big Smoky Valley on SR 376 — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "2014-07-30 16 04 45 View north along Nevada State Route 376 (Tonopah-Austin Road) about 53.8 miles north of U.S. Route 6 in Carvers, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/2014-07-30_16_04_45_View_north_along_Nevada_State_Route_376_%28Tonopah-Austin_Road%29_about_53.8_miles_north_of_U.S._Route_6_in_Carvers%2C_Nevada.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-07-30_16_04_45_View_north_along_Nevada_State_Route_376_(Tonopah-Austin_Road)_about_53.8_miles_north_of_U.S._Route_6_in_Carvers%2C_Nevada.JPG",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "SR 376 through Carvers — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "sources": [
+      "https://ridermagazine.com/2016-honda-africa-twin-dct-touring-review/",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+    ],
+    "accessNote": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+    "distanceKm": 160.39,
+    "durationMinutes": 108,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 160.39,
+      "durationMinutes": 108,
+      "polyline": "o|jgFtk{iUSEuFsAyFuAaDy@}@SgBa@sFyAoEeA_FmA}LsCqIsBcFoA_XqGqBe@yCs@QE}Cu@i[uH}ZqHgGyAsG{A{FwAk@K{LyCeUqFoD}@mOoD{_@gJ}JaC[IuEiAeNcDuScFeH_BiHgBkGyAoG{A}Cy@qNgDcPyDc@K}McD_@IwRwEiAYcRoEqM_D{s@aQib@cKgEaAa@KmQiEkJ{By@SiQgE_g@oL{Cu@gAW]KcE_A_g@{L_Cm@_KaCoBe@{IsBwO{DsEgAsFsAcCm@iCm@iAYe]gImWmG_Ba@aNcDOEiAW{_@eJiKiC}NkD{Dw@oCc@qC_@sAMmCW[CcEUuCI{BE}G@eEJkETsCTgCXeEf@cDb@eUxCgANiBRiCNcBBu@?yBKgBQmB[eAU{@Uy@WmBu@iB_AiAq@}A{@aAc@yAe@k@OaASeAMu@IeBE_CDkAJ{@LsAZgA\\}Ap@sBdAySrL}A|@m@\\wF`DsPpJge@|WaB`AOHy]bSgDnBiFvC{MtHsDvBoIzE_DdBcDlBkN`I{h@jZaRnKqAv@aSbLsJrFeMjHwWbOqEjCo@^uz@bf@eXjO{G|D}GzDOJqHdEwHjEa@ViAp@mIvEgBfAuF~Ck_@fT{KfGeCvA{XbPsEhCsj@v[wNhI}KlG_ZxPwEnCqCzAgEdC]R}]fSmAt@{JvFuPtJkCzA{FdDsGtDuEjCoKdGyGzDyAx@ab@bVkAr@eRpKwF`DoLzGgb@fVm@\\_PfJqLzGuL~GcDjB]TsEfCYP}DzB}HpE{A|@yAx@yDxBga@pUgAr@iAl@cBz@_IrEiBbA}A~@_RnKaFtCi@Z{CdBgLtGaB|@{@f@_B~@sCbBwKjG{FfDkMlH{BlA{HtE}A~@IBgCvA}Az@WP{DxBaH|DwAx@uDfBcEdB}EfBgBl@aEfASDcAV}EbAoB\\eEj@iEn@WDgf@~G_Fr@mG|@aDf@gH`Am@HeEn@{En@eEl@}Et@cFp@q@JsOxBeBTgFv@oBXeKxAqBXeAPUDm@HkEj@oRpCkC\\aC^kFt@{Cb@kDd@qCX}CTyCLoBDkC@[?S?U?I?kBCwAEcCMoCUwBWyPqBw_@wEaH{@gC]yAOWE_LuAue@}FuBUw@KwIiAiFm@mC[wBYwAQ_C]mCi@{Co@iAY}Ae@oG}BsCaAca@gN_]mL_FaBuBu@oCcAo^eMwUcIkL}DgGuB}UkIuE_BsGyBuMsEuHkCwCcA}EcBuDsAuFmBqGyB{JiDUIkN}E_DgAeCy@sCeAkC_AsBu@yFmBeFiBeEwA{KwD{OqFuBw@a]mLkJaDwAi@oFiBqWaJ_OeFe^_MgVmIa@OYMc`@{MoJcDkGyBmY{JgDkA{KwDyOqFaCy@y_@wMy_Ag\\ePsFaGqB}B}@}MoE_@O_EyAsE}AkAc@}Ai@sDsAIEkHcCwLeEyT{HwIwCwXqJsCaAuBu@iDmAKCaNyESGwAg@aBk@oAe@iA_@qL_EuP_GqG{BiC{@}MyE}GaCyKyD_F_BuEaByG}B]MgKmDcHeC{@]m@QGCoAg@{MwE}By@yI{CoGuB}FqBOE}HkC{d@aP_IoCeb@{NuCcAq^cMyBs@mDaAkBe@eDq@kCe@GAyEq@uCYwCUmBMqBIuBEyECyFDcADeFVw@Da@Dm@HsCXiBTKBqBXqDp@sCn@sBf@eCt@wA`@aBj@eC`AkBt@uB~@{Ar@uAr@eCrAkBfAiCbBkClBYRkDpCeAz@{AtAkBfB_C`C}AfBqAzAgCbDgF`HuNxR}ArBY`@aGhIsEbGaDzDyKhOy@nAg@x@kVn\\{DnFoSvXsEhGwDfFiA~AePpTmIdLiDtE_@f@sJtMmBjC{FxHmAbBeB~BuBvCuCxDgCpD}@fAqAdBeDpEcF`HiCpDoBlCcN~QWXwG`JIJm@z@kBfC}B|CkH`K_AlAgAxAkLvOuD~EUZCB{AdBs@p@}@z@YT_Az@m@b@[PyA~@u@`@YNwBdAc@Jc@NeAZgCp@gARaARqBRsBNqBDiDN{FL{CJgCJs@@{AFwFNwELuADgCHiLZ}DLwEP{DJcB@}AJu@@cCHiCFiN`@{BFkJT{GTsCH_Sf@wJZaDJ_FRqL\\iEJuCJeCFeHReFJ}CNuM`@cFNeLZcGN{AD{D@y@BwADgOd@aELaQd@kNb@aIT}JXiNb@eITaGN_FL{ERq`@hAyGV]@aGR_@@gIRiBDcPd@uK^u@?wFNyOf@{JXU@eGNqHXuEJmHPkOj@{AFsSd@wL`@aDHeK\\iGPkGN}DLS@M?cCF_L`@sXt@aN\\}K\\oDHE?qEL{Nd@yQh@cGPwRj@}Ob@oM`@kCFcVt@_Vr@wPb@y@Bm[bAE?yKVoGRmHPS@mDN{JVcABwHVkABI?oFRiABuABkFTqFLeIT}ABaBH{BBoB?Q?sA?eCAoACmAEmEWyBSiCW[E_Fs@wB_@wBg@eBa@o@QsEoAKE_@IwFaBiCs@oCy@UGmK{CkBg@sBk@kA_@sDgAaFsAwH{B{EqAoBo@kOuEcBe@yGoBgJmCoLiDsIeC{FaBqGgBoP{EaQcFoMuDsLcDmEmAeCs@y@Wq@U_Co@eA]kC}@}CkA{Am@uBaAMGmDcBgAk@sDeBkWgMa@Q{@a@GEKGsBaAs@_@gGuCcAi@{DiBiB}@oCuAiAi@_Ac@gCqAwHqDsJyEiEuBqEuBwAu@_IwDkFiCmHkDmAm@aGyCyAs@qAm@}E_CkAi@_Ag@w@_@OGs@_@sDeBsAs@GCiFeC}HyDKGUKkB}@kB_AsAo@yCwAyE}BEE_D{A{CyAsDgBiAi@mCsAaBw@oE{BMEu@_@qFmCiCkAuAs@qCuA_DyAgCqAqAo@{Au@KEsMoGiD_BwAw@eAe@{GcDc@UKGkHkDk@[MI}HwDq@[oFkCoAk@IEuL_G[OsIcE{FqCECwBeAkHmDaMeGsEyBaD_BmAi@gEwBgB{@uBeA{C_BaB_AgDqBeAs@OMoDkCy@m@y@q@q@i@aCyBmAkAsBsBqAwA_BaB{DeEu@w@gBmBEEaCiCwFcG_BcBmDqDyGgH}BgCcGoGuE_Fq@q@}DeEeCoC{B_Ca@_@EEoG{GsAyAOOc@e@cBgBSUwD}Do@o@UYyDcEiEoEsB}BeBgBuCaDsBuBeCkCaTaUmFyF{FiGKOsHaIuA}Ag@e@yAaBaLuLgAiA{C_DgAmAwD_EmK_L{AaB_BgB{@{@iLaMmBoBiK_L{JkKm@m@eL}LcDgDmCwCwB{BaCiCmCuCeBkBuHcICAyA_BwDkDiCwBa@]cBoAyCuBaDsB_Ak@k@YoAu@_Ae@C?u@a@cD{AcD{AOGmJ}DoDaBaFuB{YkM}Aq@cgAue@am@wWy@_@uoAij@gEmBiFaCkEoBQI{LsFoPuHk_@_Pi_@aPeXqLy@]iCkAoD{A_GiCsB{@cd@iSen@iXkk@yVcCeAeL_F_@QwPmH_Ac@gH_Dok@mWmTwJIEub@qQq@YSIuTwJ{d@iTc@EqXyL{BaAw`@wP}X}L_J}Duu@g\\ev@w\\qiAig@}V{KaToJwVuKuw@q]qEoBmo@kYuHgDkIsD}HiDKEqv@a]eBw@a}@i`@}IaE_CaAUKoa@uQiJeEmTsJeXoLwEuBsM}FgD{A{QiI_Bu@sF{BkB}@aBw@aH_D"
+    },
+    "details": {
+      "shortTitle": "Big Smoky Valley on SR 376",
+      "subtitle": "NV-376 — US 6 east of Tonopah to US 50 east of Austin",
+      "region": "Nye and Lander counties, NV",
+      "highway": "NV-376",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+      "waypoints": [
+        {
+          "lat": 38.07192,
+          "lng": -117.12715
+        },
+        {
+          "lat": 38.40707,
+          "lng": -117.17744
+        },
+        {
+          "lat": 38.74712,
+          "lng": -117.1296
+        },
+        {
+          "lat": 39.08199,
+          "lng": -117.14353
+        },
+        {
+          "lat": 39.40369,
+          "lng": -116.94011
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/2016-honda-africa-twin-dct-touring-review/",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 6 east of Tonopah",
+      "endName": "US 50 east of Austin"
+    }
+  },
+  {
+    "state": "NV",
+    "highway": "NV-140",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Denio Junction and the Sheldon refuge",
+    "description": "Follow SR 140 west from US 95 through Denio Junction and the Sheldon National Wildlife Refuge toward Oregon. Stay on the highway at the refuge.",
+    "start": {
+      "lat": 41.39577,
+      "lng": -117.78342
+    },
+    "via": [
+      {
+        "lng": -117.92717,
+        "lat": 41.40457
+      },
+      {
+        "lat": 41.47122,
+        "lng": -118.29922
+      },
+      {
+        "lng": -118.32567,
+        "lat": 41.49553
+      },
+      {
+        "lat": 41.80804,
+        "lng": -118.57671
+      },
+      {
+        "lat": 41.89512,
+        "lng": -118.89744
+      }
+    ],
+    "end": {
+      "lat": 41.99324,
+      "lng": -119.32046
+    },
+    "photos": [
+      {
+        "title": "2014-07-06 13 32 44 View west near the east end of Nevada State Route 140 (Denio Road) in Humboldt County, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/2014-07-06_13_32_44_View_west_near_the_east_end_of_Nevada_State_Route_140_%28Denio_Road%29_in_Humboldt_County%2C_Nevada.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-07-06_13_32_44_View_west_near_the_east_end_of_Nevada_State_Route_140_(Denio_Road)_in_Humboldt_County%2C_Nevada.JPG",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Denio Road near US 95 — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "2014-07-06 16 35 24 View east along Nevada State Route 140 (Adel Road) about 22.6 miles east of the Oregon border in the Sheldon National Wildlife Refuge, Nevada.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/2014-07-06_16_35_24_View_east_along_Nevada_State_Route_140_%28Adel_Road%29_about_22.6_miles_east_of_the_Oregon_border_in_the_Sheldon_National_Wildlife_Refuge%2C_Nevada.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2014-07-06_16_35_24_View_east_along_Nevada_State_Route_140_(Adel_Road)_about_22.6_miles_east_of_the_Oregon_border_in_the_Sheldon_National_Wildlife_Refuge%2C_Nevada.JPG",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "SR 140 in the Sheldon National Wildlife Refuge — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "sources": [
+      "https://ridermagazine.com/road-test-2012-moto-guzzi-stelvio-ntx/",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+    ],
+    "accessNote": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+    "distanceKm": 176.98,
+    "durationMinutes": 159,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 176.98,
+      "durationMinutes": 159,
+      "polyline": "mbt{Fjq{mUO|FSfGcNhtFm@hWyAxn@aB~m@gIvgDkBjp@_Bps@g@rZmLpzE{KdrEc@dQ}@la@_@|MmC`eAm@d[mBts@eAvj@iAz`@{BraAC~AIpBUbJK`EoCnjAAb@gAnd@s@nNiBtRmFv`@i@`Ei@`EoChSw@|FoEb\\wDrXc@nDm@vEin@duEud@riDcg@buDi]xhC{l@loEwCnToeA|_IuMhbAcB`Mc@dDk@jEsBhMsAjGuBhIm@vB_@lAaBfFuClHwAjD_C|E}BhEoBfDoDnFc@j@}B|C_sCh_DyoCz{CkuDxdEysA`{AwB|Bsm@rq@i[z]sRhT}k@xo@wj@pn@kRtSwCpCsH`GkFhD{f@~YeFrCiIzEeEbCi\\tRuBnAmKjGmEdC}e@bYkd@~Wgu@lc@swCjeBohAlp@qcAzl@c`@jUoq@x`@yq@fa@wc@tWwz@dg@sXfPgB`A}SbMiPtJsDzBkBdAmMvHgJpFyDzBeJtFiE`C_FxCmPvJiHfEaR|Kax@le@qh@~Zw@d@kHfEypAhv@etAnx@aJnFkKhGaNdIcXzOaAj@aAj@gAl@iAl@wAp@yAp@cAb@eAb@eA`@kA`@IBuAd@uAb@uA`@sA\\uA\\sAZuAXcARC?_APcANaBTaBRqANqAJoAJqAFaBHq@Bq@@kABkA@wA?wA?cEEyNK_^[qf@UIKwHIiECgECuQOkXW}GEuJIaWUoFCq@?s@@q@@s@Bs@Ds@Dy@Hw@Hw@Ls@Jq@Lq@L{@RODC@g@L{@Tk@Pm@Tk@T}@\\{@^{@b@_Af@_Af@_Aj@]V_@Tw@l@w@l@u@n@w@r@w@t@u@v@u@v@s@v@yFbG_DdDgBjBgBjBmEtEc@`@c@`@c@^i@b@k@`@m@\\oGvDaJpFyIjFg@Zg@\\c@\\c@\\c@^[X[Z[Ze@j@c@j@c@l@i@v@SZSZU`@U`@qBhEmEfL{AfDoArBwAtBcAhAm@p@{AtAgFdEo@h@sQxNoQ|NyC`C}B~AwEdCoEfBoEjAuGpAqGjAg\\zFih@lJwl@lKeh@jJcHnAof@vIsf@zImRrD}`AxPed@dIkEv@NfBBZ`@|Ezi@fwGpBfV|Dve@~@|KLjANlANjARhAJl@Jl@XxAZzALf@H^XhAXfAXdA^jA^jA`@hAb@hAb@fA^z@^x@`@x@`@v@b@x@d@x@d@v@fmBdwCb@r@fBxC|@fBnAlCb@fAz\\`_Al@~A\\x@b@~@`@x@^n@^n@j@x@l@x@`AlA`@d@~@z@xAlAjBpA\\RtCvAjHnDjHpDfMfGpHrD~Ax@nBfA`@Xv@j@rB`Bx@v@xEnEd@b@jA~@~@n@vA~@h@Vd@VjBx@~@\\lA`@dAVhATf@HlALdBLpAFrGRlOh@lOh@v@DpAP~@LdANfATv@TjAZjC`A~GdC~PfGhMpExCfAv@XzAn@`@T|@h@h@\\bAz@|@r@pApA`@b@fArAV`@f@t@d@v@f@dAd@`A^x@Xp@Xv@L^`@pAb@|ATz@Jd@Jf@L|@\\vBNfATjCHvALpCBxA?xA@lAEvBOnC[pGGnAk@jJeB`Xy[jqFc@|Fg@rF{@zHaA|GG`@}AnIcCjLsB|JqApGgSp`AyAtH}CnNuG`[gBvImBbJaCdLiLnj@_ElRi@jCS`Aa@`Ck@zD]fC]xCUlCSlCObCMhCM~FElFBbFFzD@\\\\tOVfOj@xTTpKTnIHzEV~Lb@tR@vA@vB?fAAbACzAK`DEtAKtAYvDI|@UvBM`AKx@QfAm@jDcAzE_BdHkCrLs@~CwAvG}AdH_CpKu@fDcAfF{@xEiApGgA`H{@xFiBpLyAhJ_Fl[uJxn@mM|y@i@jDeJll@iAlHuA|I}@bGcAjGMx@m@`Ee@|Cs@fEYbBa@vBe@`CQr@S|@[tAYfAiBjG_@jAwA~DgBtEuAdDWp@m@fBe@`B]jBQdAKr@KbAGv@Gt@Cz@A|@AdA?|@@x@\\pIJfCJjCB~@?~@?vAGhBInAGx@MfAOhAOr@_ElSSlACXCb@?t@@d@Dj@F\\Hh@HZJZPb@P^RVPTRR^ZRJRJPFRDf@FV@Z?z@IfCe@p@IXA\\?b@@j@D^F`@JRFXJt@`@ZTRP\\\\^`@\\f@R`@N\\Rd@L\\Nb@Tv@Jp@Ln@Hv@HhB@l@BvBDfAD|@PrAJj@DNDRJ^Pd@N\\Rb@PZd@t@X\\h@d@`@^lAr@pC|A`D`BpJbF|BnAtAr@h@Xd@Zt@h@|AfA|@t@h@`@~AvAz@x@pAtAbBrBf@p@jAdB~CrF|CvFnCbFbAfBpItO~BdEbB`DzB`EfDtGx@~A`ArBj@jA~@pBxAbD|AnDtx@xkBf@jA\\~@Z|@h@`B\\fAZfA^vAR|@VbATrAXzAV|ATzARxANfANrAF~@JrAV`EPxGHxCPrHH~CVxIJ`EXtLhArb@N|FFnBX`LFzBDbBF`BFfDHhD?bB?rAA~BE~AGxBOrCIxAEt@I~@QnBSdB]bCYdBa@jCm@bEW~AStAiBjLc@vC}@zFwA~Ie@bDu@~EcBjKUtAqA|IcEdX{AfKm@rDWbBm@dEsAzIoA~HwEf[uBdN}B|Nu@bFkCxP}@~FaAlGo@hEeBdL_@fCSjBGj@Ef@Ex@Cl@Cj@Av@CnC?bF@xAAzDFzL@|B?nQHl]@r@JtCFn@JfAPrARhALn@Jb@V|@Vv@l@nBf@tArB~F\\pALf@Jn@Hd@Dd@F|@FjABz@@z@@nA?r@Ct@Ev@Iv@O`ASdAYnAY|@KXO^Yn@a@x@i@|@_B|BkGbJuCdEq@|@}BdDqL~PuBvC_ChDu@bAOT[b@kAjBc@p@{@|Aw@|AgA|B]~@uArDi@zAg@jBw@tCe@pB[~AUjAe@nCc@tCYjBw@dFyAbJqFz]SbBQpAS~Ac@|D]vD]~DInA[lFQbEMfDEzBEvBC~CEtJAzCArHEtIAfFGrOCrDAd@C|AKzBIpBCl@Ef@QpC_@dEShBWtB_@fC]zBmAdGoYzsA[vAqj@njCeAbFWtAMt@UpAQvAa@dDUbCWhDK~BK`DCxACnB@hFDlBBnAFpAT`EJ~A^tDPxA`@pCfB~Kd@zC|AzIbBbKlCxOf@bDL~@Hz@JhB@n@D`B?pAA~@GfBEt@OjBOlAg@bCYtAUt@Wn@]v@gAhCkA|B{ApC}@fBkCvEy@xAuApCiElIsCpFs@tASf@e@pAUr@Sp@Uz@_@dB[pBSpBGnAIjBSxF_@dIOpBMtAOhAUvA]nBQ|@eAnEg@jB{ApFq@fCyApFe@nB_DrLk@lBYx@Qf@w@jBSd@w@xA_@r@[f@U\\[d@cAxAeBjBo@v@kCbCoTfTmDbD}EdE_Ap@w@f@kAt@gCtAqB~@o@VsBr@_F~AuFjB}FlBmFbBgDfAkBp@yCbAgBj@eFbB}E|AuBj@mBd@kEz@kDh@k@JgB\\mBZk@H}@LwDj@}HnAkDf@_AN{B\\kC`@w@JyF~@mAN}B^e@JcAPwDjAg@RcC`AkAh@eAn@sAx@}BzAoA`AiA`AqBnBcA~@eAdAqBjBqCjCiAhAgG`GwApAeF|E}BtBcCxBgA|@eCjBg@^e@\\}CrBiBhAgCvAaEpBgCfAgE`BmCz@q@T}@VqEhA{@RgB^y@LuB^oB^qBXo@LyEr@aBVsDp@gCb@oDj@aG|@{Ch@qCb@oCd@uCd@iCd@c@Jq@Rw@R[J_DbA_Ad@u@^}@h@mDpBeAr@"
+    },
+    "details": {
+      "shortTitle": "Denio Junction and the Sheldon refuge",
+      "subtitle": "NV-140 — US 95 north of Winnemucca to Oregon state line",
+      "region": "Humboldt County, NV",
+      "highway": "NV-140",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 before riding. Plan fuel and water before departure. Endpoints mark the highway segment, not designated stopping areas.",
+      "waypoints": [
+        {
+          "lat": 41.39577,
+          "lng": -117.78342
+        },
+        {
+          "lng": -117.92717,
+          "lat": 41.40457
+        },
+        {
+          "lat": 41.47122,
+          "lng": -118.29922
+        },
+        {
+          "lng": -118.32567,
+          "lat": 41.49553
+        },
+        {
+          "lat": 41.80804,
+          "lng": -118.57671
+        },
+        {
+          "lat": 41.89512,
+          "lng": -118.89744
+        },
+        {
+          "lat": 41.99324,
+          "lng": -119.32046
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/road-test-2012-moto-guzzi-stelvio-ntx/",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 95 north of Winnemucca",
+      "endName": "Oregon state line"
+    }
+  }
+]

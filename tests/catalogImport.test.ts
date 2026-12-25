@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { resolveCommonsCredit } from '../src/lib/commonsCredit.ts';
 import { buildCatalogImport } from '../scripts/build-catalog-import.mjs';
 
 const owner = '12345678-1234-4234-8234-123456789012';
@@ -100,4 +101,48 @@ test('CLI requires explicit owner and writes only a fresh SQL file', t => {
   assert.doesNotMatch(success.stdout, new RegExp(owner));
   assert.equal(run('--owner', owner).status, 1);
   assert.equal(readFileSync(out, 'utf8'), buildCatalogImport(fixture(), owner).sql);
+});
+
+test('RM-001: combined reviewed catalog preserves route details and unique photos with runtime Commons credits', () => {
+  const rows = readdirSync('docs/catalog').filter(name => name.endsWith('.json')).sort()
+    .flatMap(name => JSON.parse(readFileSync(join('docs/catalog', name), 'utf8')));
+  const credits = JSON.parse(readFileSync('public/commons-credits.json', 'utf8'));
+  const { sql, counts } = buildCatalogImport(rows, owner);
+  const payload = extractPayload(sql);
+  assert.deepEqual(counts, { routes: 6, photos: 12, tags: 18 });
+  assert.equal(payload.length, rows.length);
+  const titles = new Set<string>();
+  const files = new Set<string>();
+
+  for (const [i, row] of rows.entries()) {
+    const imported = payload[i];
+    const title = row.title.trim().toLowerCase();
+    assert.ok(!titles.has(title), `Duplicate route: ${row.title}`);
+    titles.add(title);
+    assert.equal(imported.title, row.title);
+    for (const key of ['state', 'highway', 'surface', 'difficulty', 'sources']) {
+      assert.deepEqual(row.details[key], row[key], `${row.title} · ${key}`);
+      assert.deepEqual(imported.details[key], row[key]);
+    }
+    assert.equal(imported.details.roadNotes, row.accessNote);
+    assert.deepEqual(imported.details.waypoints, [row.start, ...row.via, row.end]);
+    assert.equal(imported.photos.length, row.photos.length);
+
+    for (const [order, photo] of row.photos.entries()) {
+      const { url, caption } = photo;
+      assert.deepEqual(imported.photos[order], { url, caption, order });
+      const credit = resolveCommonsCredit(url, credits);
+      assert.ok(credit && credit.status === 'credited', url);
+      assert.equal(credit.fileKey, photo.title.replaceAll(' ', '_'));
+      assert.ok(!files.has(credit.fileKey), `Reused photo: ${credit.fileKey}`);
+      files.add(credit.fileKey);
+      assert.equal(credit.sourceUrl, photo.sourcePage);
+      assert.equal(credit.author, photo.attribution);
+      assert.equal(credit.license, photo.license);
+      assert.equal(credit.licenseUrl, photo.licenseUrl);
+      const suffix = ` — ${credit.author}, Wikimedia Commons • ${credit.license} ${credit.licenseUrl}/`;
+      assert.ok(caption.endsWith(suffix) && caption.slice(0, -suffix.length).trim(), caption);
+    }
+  }
+  assert.equal(files.size, counts.photos);
 });
