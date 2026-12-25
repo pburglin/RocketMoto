@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Indonesia rehearsal · 19:33 Arizona
+
+- RM-002, 003. [Three Indonesia rides](catalog/README.md#indonesia--december-24-2026) brought the local proposal count to 22. Isolated import created three routes, stages, caches and photos plus nine tags. Repeat inserted zero. Chrome at 390 and 1366 px preserved six Maps stops per route and all 2,994 GPX points. 369 tests, typecheck and build passed. Indonesia remains at 22 live. Production upgrade awaits Supabase access.
+
 ### Morocco rehearsal · 19:28 Arizona
 
 - RM-002, 003. [Four Morocco rides](catalog/README.md#morocco--december-24-2026) passed duplicate and road-reference checks. The isolated database inserted four routes, stages, caches and photos plus twelve tags. Repeat inserted zero. Mobile and desktop Chrome preserved all six stops per route in Maps links and all 7,021 GPX points. The live Morocco count remains 21.

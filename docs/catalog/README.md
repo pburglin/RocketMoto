@@ -113,3 +113,15 @@ Moving the shaping points onto through roads removed two U-turns from the A87 an
 The Igherm route follows the shorter [RR116 corridor via the Tagmout area](https://www.marokko-erfahren.de/erleben/orte/igherm-antiatlas). The N13 ride starts beyond the N8 approach outside Azrou and includes 3.19 km mapped as RN13 and RN29. The coastal ride ends before the port approaches. No overlap surfaced against the 359 public paths, fifteen earlier proposals and other rides in the batch.
 
 Distances measure the nearest track segment to each Commons geotag, rounded up to metres. They do not establish viewing direction or a legal stopping place. Inspect the subjects separately. The validator now flags a separation above 5 km for review and preserves missing positions as unknown. All four subjects were reviewed visually. Per-file attribution and license URLs are in the batch.
+
+## Indonesia · December 24, 2026
+
+`indonesia-highways.json` contains three point-to-point proposals with six stops each. The Lombok and Bintan drafts do not close a loop. The Sumatra track includes the elevated road.
+
+| Ride | OSRM driving distance | GPX points |
+| --- | ---: | ---: |
+| [Pusuk Sembalun](https://sisparnas.kemenpar.go.id/p/101172) | 22.71 km | 1,237 |
+| [Kelok Sembilan](https://disparpora.limapuluhkotakab.go.id/destinasi-wisata/kelok-sembilan) | 24.16 km | 842 |
+| [Trikora coast](https://sisparnas.kemenpar.go.id/p/24837) | 34.35 km | 915 |
+
+Reviewed three Commons photos and compared the routes against 359 public tracks, 19 earlier proposals and each other. No duplicate surfaced. Rider descriptions support the destinations. Driving estimates do not verify motorcycle access or current restrictions. Confirm local signage before riding.

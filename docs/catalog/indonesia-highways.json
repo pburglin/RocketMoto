@@ -1,0 +1,324 @@
+[
+  {
+    "state": "ID",
+    "highway": "Pusuk Sembalun",
+    "title": "Pusuk Sembalun mountain road",
+    "description": "Climb the mountain road above Suela, pass Pusuk Sembalun and descend toward the fields of the Sembalun valley.",
+    "accessNote": "Expect steep bends and poor visibility in mist. This ride ends in the valley and does not enter any Rinjani hiking trails. Allow extra time on the climb. The driving estimate excludes stops.",
+    "sources": [
+      "https://www.youtube.com/watch?v=DPuugT1_N_Y",
+      "https://sisparnas.kemenpar.go.id/p/101172",
+      "https://lomboktravel.com/destinations/sembalun/getting-there/"
+    ],
+    "photos": [
+      {
+        "title": "Taman Wisata Pusuk Sembalun di Pulau Lombok.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Taman_Wisata_Pusuk_Sembalun_di_Pulau_Lombok.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Taman_Wisata_Pusuk_Sembalun_di_Pulau_Lombok.jpg",
+        "attribution": "WMWis",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "View from Pusuk Sembalun — WMWis, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "start": {
+      "lat": -8.523264,
+      "lng": 116.573598
+    },
+    "end": {
+      "lat": -8.369346,
+      "lng": 116.535213
+    },
+    "via": [
+      {
+        "lat": -8.479246,
+        "lng": 116.542129
+      },
+      {
+        "lat": -8.445387,
+        "lng": 116.531828
+      },
+      {
+        "lat": -8.415869,
+        "lng": 116.537503
+      },
+      {
+        "lat": -8.40291,
+        "lng": 116.539969
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 22.71,
+    "durationMinutes": 20,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 22.71,
+      "durationMinutes": 20,
+      "polyline": "ju_s@_hofUc@Vo@ZA@QHmAx@UTORSX}@xBw@bBa@z@Qj@gAxBo@bA]r@aEvIc@bAq@lAa@f@MLm@j@A@q@j@i@j@a@h@y@tAm@dAEFCJc@nACFi@hA_@l@KLOHOFYNUNu@f@e@ZoA`AIHEDk@n@KLcAz@KHGDk@^q@^GBk@VKFIBODQJ]B_APmBN[Bc@A{@?u@B_@@UD_@Fy@Nw@JuB^g@FUDODUJsAj@u@Zg@NiAb@cBx@gB~@UNUVo@z@e@v@_@n@u@bAu@`A[T]Nu@VWDMBK@MAq@Cs@EK@MDIFmBpB]TMHkAb@uAp@oAn@s@^s@Xi@Vi@`@m@f@kAjA_@d@KNQ\\_A|Bu@|BId@Gv@CdA?JA\\E\\IRMPc@d@a@b@g@j@aBnB{@fAiB~BmApAoAlAIF[X]ZGDSRIJs@~@aAjAMJQNa@XeBdAgAj@kAh@w@l@c@^}@dAEFIFg@`@qAn@MBSDg@D[J{@\\g@Tg@Vi@Xy@^g@Ti@NSBU?SCUCY?c@@]?KBG@KDC@YPWRKJEBC?A?C?IAMEKCYIc@IOEICIGa@UcAi@a@MYE[E]@]?k@Bg@DoALi@LaA^o@Vs@Pm@Lc@Fm@Do@Ak@CK?E?E@E@IFSNKHOJ]N]Jc@Ns@VOHUPWVURg@\\g@VKFIDIBQBe@?I?UDyA^oAV{A\\gBPuAPg@FG@EBKLGJCLAN?HC`AAx@AFCHCFABCBCBA@C@A@IB_@@m@@i@@g@@a@?a@CUEWGi@Oa@Oa@Qs@UEAwBWKAM?WFSBYJSJIJMRSXQTIDUJYJoAb@GDEFMPQVMNQN[L_@LWLMHUT]l@KRGHYTMHMDg@Di@FWFo@Nc@Rc@RSLKDuBr@qBl@oAb@]Nc@VqAv@s@j@u@v@mA~@c@\\q@r@i@\\OH}Ah@_@Ho@Li@Tg@Vo@j@i@j@aAn@YRe@VaAX_@Lm@Ra@LWBYH{@d@_@P[No@ZYJWBa@Bg@D_@Bq@Pa@Pe@ZWXa@\\SZGNEFGFGBE?GEIIIMUUWMUKe@QQEYAK?QF[Nc@TQDMBc@@O?MBM@MBQHUPWP_@T[LQJ_@RYTKHEBKBS?c@?_@AOAy@IM?Q@I@GDKFQRQJ]FU@W?Q?k@Fm@N_@LIFEFCHERQf@GHGDSH[FWF]HM@o@@y@?UAMAOC_@OIAMAa@@i@BoAHe@D[D_@@e@A]C]C}BGe@?S@YDc@JUBe@BWA_@C[GSIOKUUKMICIA]Dq@Je@NYNKBe@?aAMa@?c@Bc@HOBW@[?Q@QFSFODK@EAGCMOMU?QDQDW?QEQSUQKYEi@Hw@XON]RWLYHU?g@KWQMQOOSWW_@W_@Wa@i@k@SKQEa@FQLMb@K`@Yr@g@t@y@|@u@f@e@Ta@P}Af@_@LSJUHSN_@h@IH]Zg@`@MBQA[Me@Ig@Ak@Ds@H]FQDSBWFUF_@H{@Ro@F_@?SGWO]_@UK[Gk@Bm@Be@?{@AmA@m@?}@@y@?q@Ei@M]Qm@S_BUw@IwAg@UESAM?I@OFc@R{Ap@g@Vo@Re@LuAXs@LaAHq@D[@_@?WISKGQK[Ge@E_@?WEa@AEEAc@?O?UC_@KYS]Wa@YS[MOYUk@a@k@]]Ii@Ci@Fu@NaARe@^]R]ZYJW@_@I]UOKSKMEUAYBSDs@JQ@WFOPITGXCJQ`@]b@[`@GJKDM?YQg@SWG_@Gm@Gg@CWCQCQIIIEOESEOGIMEK?K?QBa@Py@T[@e@G_@Oa@Ok@Sc@QYS_@W[MYGSEWESAW?U@S?WAc@EgAMq@M[IKGCIAE?I@GJUJUDU@SAOGMMK]UKKGGI[C[?]Au@K_@QWSQ]MaAa@i@WYU]Qe@Oa@MQGGGEK?GBIPSb@]`@i@JWF[?OAMEMGGUUi@a@c@a@USMOGMGSCK?O@ODKDGNS^g@\\k@BG?C@CAEAACACAE?K@ODi@VeBx@I@C?EACE?G?KBY?IAGEIEGg@Uc@Kc@?KAK@SBYHMDKFOJKPGNEPCTE\\E^ANENCDGBKDM?M?KAk@KcAMe@A[?QBGBEBCDAF?P@^Jt@H|@@d@C\\CJEHEFGBG@E?E?MCWGc@GO?M@KBIBCFEHAJ?LAL?NAXGLEBEDYFc@F_@DSDGBEFKRGTIZCDG@I@ICYMQKOMMGEAE?GBG@EBGBIAOGQGKCKAE?E@E@EDAFAVGPGPMPMF_@Jg@PYFa@FW@QBKBMDOHE@C?CACCAE?G@ENS^[VSLKVOLINKNUVg@Pe@JSDGDEHEHCPCJIBMAMAIEGIAU?c@Fm@Dm@FS@QBG?EACCAEAE?G?S@QAO?IAEACACC?IAM@M@IDKDKFKNINELEFA@C?E?E?CACCMWS]QOSKq@Y]KUIGCCGCG?G@KBGDERSDG@G@K?GEGMMQMYQIKCIAE@G@ENS@E?GEMII]a@i@g@g@k@Ua@Wi@Uc@Og@EGECEACAMAQ?g@?]AQAE?]EWEYCUAUEa@Ms@O_AYe@Kq@MMEKEMKWUOISI[IKAI?MBKBYLWNQLOHODK@O?WCQEUGc@Aa@@e@Dw@Fu@Fq@Ho@DQ@E@E@E@EDQLMJEBEBK@KAYEc@So@[{@_@q@Ye@Qq@Mk@Qy@Us@Wk@Qw@[q@[s@a@s@e@OI]KYI]MWKa@QkA_@]IM?Q?_ABs@@q@@e@AMAq@G]EG?i@Gs@Ce@@c@B]@UAi@Ca@GiAMWE_@Gy@M{@Gq@Cq@Ie@Kg@M]KwAi@sA]o@M]GUAK@C?I@KBKBYBO@_A?eADyADe@@[AUAm@G[CQAc@CU@i@@kBHC?C?@B?B@NJ|@@NB`@Dx@@ZB|@@PBp@Dh@B`@Dd@@T?HCTCRSl@Up@KVITIVEJYbAQl@k@fBM^EJOh@QbAQzAEVCNAHEDED}@XeA\\MHIFQLgAz@y@p@_@Ts@b@UP]JaB`Au@j@c@b@MNKJGDIB_Bb@uA^k@Xq@^k@VIFUPQXKPKLSNSNk@\\cAx@]\\g@d@a@d@_@d@k@b@u@Z_@NWB_@Bq@CUAK@I@IBGBgAv@QHIBI@KCICSKQMk@o@cAsAs@{@o@w@c@e@a@g@QUIIKKGGOKk@UYOCCECGEKIIIIEGCOIMM][q@u@o@u@OMMQIMYm@Ye@IIIGIESKi@Q_@QSK[ICAGAI?S?[B"
+    },
+    "details": {
+      "shortTitle": "Pusuk Sembalun mountain road",
+      "subtitle": "Pusuk Sembalun — Suela area to Sembalun valley",
+      "region": "East Lombok, Indonesia",
+      "highway": "Pusuk Sembalun",
+      "state": "ID",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Expect steep bends and poor visibility in mist. This ride ends in the valley and does not enter any Rinjani hiking trails. Allow extra time on the climb. The driving estimate excludes stops.",
+      "waypoints": [
+        {
+          "lat": -8.523264,
+          "lng": 116.573598
+        },
+        {
+          "lat": -8.479246,
+          "lng": 116.542129
+        },
+        {
+          "lat": -8.445387,
+          "lng": 116.531828
+        },
+        {
+          "lat": -8.415869,
+          "lng": 116.537503
+        },
+        {
+          "lat": -8.40291,
+          "lng": 116.539969
+        },
+        {
+          "lat": -8.369346,
+          "lng": 116.535213
+        }
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=DPuugT1_N_Y",
+        "https://sisparnas.kemenpar.go.id/p/101172",
+        "https://lomboktravel.com/destinations/sembalun/getting-there/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Suela area",
+      "endName": "Sembalun valley"
+    }
+  },
+  {
+    "state": "ID",
+    "highway": "Sumbar–Riau",
+    "title": "Kelok Sembilan viaducts",
+    "description": "Follow the Sumbar–Riau road past the Harau area and through the stacked bends and viaducts of Kelok Sembilan.",
+    "accessNote": "Allow space for trucks. Keep moving on the bridges and use designated parking for stops.",
+    "sources": [
+      "https://www.dangerousroads.org/asia/indonesia/5248-kelok-sembilan.html",
+      "https://disparpora.limapuluhkotakab.go.id/destinasi-wisata/kelok-sembilan"
+    ],
+    "photos": [
+      {
+        "title": "Jembatan Layang Kelok Sembilan - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Jembatan_Layang_Kelok_Sembilan_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Jembatan_Layang_Kelok_Sembilan_-_panoramio.jpg",
+        "attribution": "Rocky bew-bew",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Kelok Sembilan viaducts — Rocky bew-bew, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "start": {
+      "lat": -0.210241,
+      "lng": 100.645243
+    },
+    "end": {
+      "lat": -0.041397,
+      "lng": 100.694325
+    },
+    "via": [
+      {
+        "lat": -0.150683,
+        "lng": 100.663505
+      },
+      {
+        "lat": -0.120015,
+        "lng": 100.698803
+      },
+      {
+        "lat": -0.088599,
+        "lng": 100.697398
+      },
+      {
+        "lat": -0.068646,
+        "lng": 100.697598
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 24.16,
+    "durationMinutes": 31,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 24.16,
+      "durationMinutes": 31,
+      "polyline": "~`h@wgheRe@@wBJqHJ_BAg@G}A_@sA_@mAWsAYc@KuCk@o@OUECAoBc@m@MoDu@iCo@c@Sw@o@aFiF_FcFaFaF{@kAWa@Yg@i@m@IGUKg@O}@KmJg@w@EqOYIAw@EwAWo@IeC[sAYmA_@iD}@oCo@MGUG[IYISGg@MyCs@aCo@k@QSIMGMGa@Wc@Yc@c@i@m@k@s@y@cAa@e@YU[WOG]SOEOEa@KYEs@Ok@UaBUi@I}@Mw@MeAOeC[EA{AOcCKy@GeBKk@Ck@EqAK{AKk@GaBQc@IaAOq@Iu@Ic@I_BQyAUgCc@_@IYEaHoAgAQo@M_Ca@sDm@OCiBUWGOA_AMMC_@GSGWE}Co@iAWiAUuBc@c@KgAUC?{@Sw@QgAUs@QMC}@Sq@OWG_Du@}Bk@eAYe@KSCc@IeAQwBWg@AiBW[AmASeAOeC_@wAQMC}AI[AY@cAHuBPuDTwCj@}Bd@mCn@gAZQBIBUEQKMQUe@o@mAQUUc@O[OQg@kAOWO_AEg@De@?KBi@F_@TeA`AyDh@qBt@mCDQFSDe@Bm@G}BAWEyACyBIcCMoEC{@?UMeGEwAAm@?k@EaACqBAoB@[Bu@PaB\\e@OU@u@Eo@Oo@KOa@]u@a@QIeAg@mB_A_Ag@}@k@qBsAeBoAs@m@GEi@s@a@g@QUe@i@sBiCeB{B{@iA[g@We@]u@Uk@O[]_AOm@Oo@IuAQoAGa@Sa@]a@k@c@aB{@MGw@e@s@i@kB_BqE{DIGOMQSKW{@_Ga@qCaA_E}@kCIQIY_@cAg@aAaAiAkAiAq@aAYUa@QgA]qB[gFqBmBu@cCsAmAg@yAu@yB_A_Aa@{@c@]KSCSCY@WBUD]Hs@RWFQBS@YAk@Gg@IsAU{@K}B]wB]qBYYCUEe@Ie@MSKUKSMo@_@i@Ya@Sc@O_@O_@OSMMMUUWQQIUGMCS?U?u@B}@AiACo@Cm@Aa@Ao@Ci@E]EOCOEs@I_@Ge@C}@C_@?g@@qBD]@c@Dq@He@Fw@De@Ei@Oc@Qy@]k@U[Gg@Eq@Ay@@gA@eAScAOu@Ee@EW@YD[PYTURYROFSDQD_@Fc@JSFc@Xs@`@wAhAk@j@YRc@Xm@Zg@ROFKFMLMPMRORQRWRWLa@Jc@L_@Li@\\iAz@gAx@s@n@YPYH]JW@WAo@IeAIcBM}@Gq@Cy@C{@Au@?e@BcAB_AJg@Dk@Jw@Rw@ZSHYRIFKFQHSDOBY@mA?yADSAOEq@Sa@KYEq@G{AO}@EaABg@By@JWLMHOJONYVa@TQDQDM@M?q@As@@c@Cg@AQAOEUESCKAI@[FSBUB[AkJMk@?e@Ao@AQCq@Ku@Og@Ie@K]Ii@U]WWKk@Qc@Ek@Ee@?o@Dc@B[Dc@FW?QGOOMOMOQSKSYe@KWOUKMOMMGMEQCq@?k@Au@@c@Aw@Q{@Ue@KOCMCMA[AUCICGEEKGKKOMOWOuCe@k@Ea@AeDKSEQKUOYSq@c@OKSEYAKAQ?Q?OEKEKG_@OUKYGOCSGUCSE_@BOHUDQDm@C_@CQ?UASB]HMDG@OBG?SOEEEGMSMMUES?s@@s@FcALe@Cy@Ei@G_@MWG_@I_@C]C]Gi@Um@[gAe@oC[_@DODMHIP_AlC[Vc@Ne@Ni@Fq@Fm@BgBVi@Iw@i@WA}@@c@Co@Ko@KsAS]IeB[g@KaASk@Gk@Ig@EoAEs@@e@Ay@?]DSFONGLEN@RFXNRRFp@BT?R?rCYjBGx@G^AV@PDNBLFPJHLDLBV?XK`@MRYLUHSFW?SEWE[[a@a@_@[m@[a@Es@Jw@Lu@@m@Ge@Gu@IiAG]@Q?WB[@s@FcAF[?QNc@He@@e@I_@OQAG?MDGDAF@JDBD@j@@J@D@@FAJEBK@O@KCMCY@QFWRGBE?ECAKGW?GACCGAGEUIGI?EJANB\\J^NZHFLBRANEHEPENCH@F@BHCDGBKBQ?KBOBg@PWRIBK?ECIMAKCYCYCWKWEGECECGAI?OB[Da@Fu@Ds@N_@@]@aAKqAD{B@YDQNk@jAIJWTQHSBe@DmB@uCv@iAt@s@j@a@l@K`@Mb@Y`@g@RgAR_AXa@ZwA~AKLQFUBiBOO?MB}A`AGBG@cE_@Q@QDgA^yKdBa@NWPyA~AKDWHcDTa@?[EoAWWCO?S@MFKFSNWP_@XUPKFYR]TOJSBO@g@EYC[?WBc@Du@Fi@AYEy@M{AUe@Ms@]c@a@QQkAmAuAqA]MUCk@Be@Be@@[AYGsBc@mAa@m@YgB{@][YQUCO?QDYLi@\\c@V_@RSHYBa@C[G[GY?q@D_AF]A]E{Aa@_@M"
+    },
+    "details": {
+      "shortTitle": "Kelok Sembilan viaducts",
+      "subtitle": "Sumbar–Riau — Payakumbuh outskirts to North of Kelok Sembilan",
+      "region": "West Sumatra, Indonesia",
+      "highway": "Sumbar–Riau",
+      "state": "ID",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Allow space for trucks. Keep moving on the bridges and use designated parking for stops.",
+      "waypoints": [
+        {
+          "lat": -0.210241,
+          "lng": 100.645243
+        },
+        {
+          "lat": -0.150683,
+          "lng": 100.663505
+        },
+        {
+          "lat": -0.120015,
+          "lng": 100.698803
+        },
+        {
+          "lat": -0.088599,
+          "lng": 100.697398
+        },
+        {
+          "lat": -0.068646,
+          "lng": 100.697598
+        },
+        {
+          "lat": -0.041397,
+          "lng": 100.694325
+        }
+      ],
+      "sources": [
+        "https://www.dangerousroads.org/asia/indonesia/5248-kelok-sembilan.html",
+        "https://disparpora.limapuluhkotakab.go.id/destinasi-wisata/kelok-sembilan"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Payakumbuh outskirts",
+      "endName": "North of Kelok Sembilan"
+    }
+  },
+  {
+    "state": "ID",
+    "highway": "Jalan Wisata Bahari",
+    "title": "Trikora coast on Bintan",
+    "description": "Follow the east coast road north from the Kawal area, past the maritime museum and fishing villages toward Trikora Beach.",
+    "accessNote": "Stay on the public road. Beach access and parking are separate from this ride.",
+    "sources": [
+      "https://www.youtube.com/watch?v=lvaixhDUWmI",
+      "https://sisparnas.kemenpar.go.id/p/24837",
+      "https://www.indonesia.travel/us/en/destination/sumatra/riau-islands/bintan-island---trikora-beach"
+    ],
+    "photos": [
+      {
+        "title": "Panorama Pantai Trikora - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Panorama_Pantai_Trikora_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Panorama_Pantai_Trikora_-_panoramio.jpg",
+        "attribution": "Dj Onces Saputra",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Trikora Beach — Dj Onces Saputra, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "start": {
+      "lat": 0.991758,
+      "lng": 104.634859
+    },
+    "end": {
+      "lat": 1.175591,
+      "lng": 104.52253
+    },
+    "via": [
+      {
+        "lat": 1.040112,
+        "lng": 104.654372
+      },
+      {
+        "lat": 1.069864,
+        "lng": 104.644373
+      },
+      {
+        "lat": 1.124329,
+        "lng": 104.598922
+      },
+      {
+        "lat": 1.185369,
+        "lng": 104.575135
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 34.35,
+    "durationMinutes": 26,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 34.35,
+      "durationMinutes": 26,
+      "polyline": "ou`E{ns}ROWw@s@gAeAIKEIEIGOEWCO?U?MDWNc@z@_CBK^cALe@F[Ba@?iA@eCAe@CUI]O]Q][k@]o@k@_Ay@gAa@e@QQa@]a@]u@k@}@k@m@]yAy@_B_A}A}@MIUOm@_@eAm@mA_AoBiBqAoAi@c@KGMGSMqDoAaCy@e@Oe@Ky@Q}@O}Ba@m@Ik@K]C_@Ay@C}@I[Ge@IyCu@SEe@MiHcBaBa@{Aa@gA[cBq@_EcB}EqBGCsBw@[Ii@GaAIo@C{@AoDGwAC{CCaBGm@C{DOm@E[Ee@OmAe@qEgBoAe@k@O[EYAgAEcBAeABWEOEOKMQQ[QOWOc@Ku@Ks@KeBKi@CoBIaB@cAAcD?cB?g@CSAa@GwAWoDy@_@Kq@Ug@UqAo@_@Sy@a@qAo@cAa@w@SKCaDu@OEUEUGSIQGOIKGwHqEwA{@uBqA_@UWMWK_@MWGc@E[Ca@AYAS?_@@[?yADo@@k@@o@B[@S@iAD]By@F[Da@FWDWDQDi@N{@Xi@Tq@XgCjAm@\\wAp@iAh@YNSPMPMTILQVIHIHGDKDSFO@OCQCUESGUI[Oa@U]QSMSKq@]YS[SUOWOQKUMWKo@Ss@Uc@OWIs@Q]Ga@Ec@G}@Ic@Gk@EYAU@O@Q@OBUDOFIDMFQJOJgA|@{AlAiChBaAp@WPg@d@a@b@QRaBtB{C|Da@d@e@l@Yd@[h@q@jAKLKLWTMJIFKJMJWN]RkAn@KDq@ZuAl@yAr@QHQPMHSNWTYRYP[NUHSBOB]Di@Ha@DYBI@Q?KAM?QAQAUA_@E_@CQAM?K@ODYDWFm@Ji@JMDQBQBK@K?MAOA]G[IYIOEOI]MWMg@YQMIGQU_@o@Qa@Ua@U_@OUIKOIYQUIk@OcAYo@SYIYIq@Qm@Kw@Og@EQ?U?O?O@K@SBSDUF_@Fg@Hg@Hy@PoAV}@Xe@NYLc@T[PqA|@aAn@kAt@{A~@mAz@a@ZURSXSZMVu@lAm@bA[d@STUXUXSReAbAqApAwAvAqCnCiAbAwApAi@d@]T]Rm@Tg@R_@PYP[XiA`Ay@t@eA|@mC~BkA`AaAz@g@\\]TYNUN]NaA`@kAd@KFKDeChAuCrAwB~@gDbBcEnBgBx@wAr@}A`AgAp@u@^UJc@JwAZ_ARoB^aAXKBc@Ho@JQ@kCPw@@S?MA{@O{DcAYIsAY{@IyAF_EXeCRs@Iy@WkC_AsBo@}@O}@F}@TyFdCeGjCiIlEsIbEy@\\k@PSHUFm@N{AZc@Fg@De@@e@?{AAo@AUASAMAOCWKuCaAa@Oe@M_A[{@e@YUk@a@c@_@{@q@SKOEQEWAY@]@YBUDc@PuBbAq@ZYL]Nw@Zw@VaAZ{@V{@VYJ{@d@qDhBiBfAm@p@sB~CcFtHsD~F{BxDeArB_AhBq@|AQfAMl@GPYz@u@tBaAtB_AhB_AhBoDbJkDfNQt@Or@Op@I`@C`@@VBb@Fh@Lx@DZB^FfA@f@?f@AZEZGh@ERStAGRWt@M`@e@zAw@tB}@nBu@bB{@`BkCdEcAbBo@lAoAlEKVsB~E[t@Ql@Gd@?d@^pC@l@Cb@E\\K`@U`AiBnGu@fCw@hCg@bBa@|Au@pAcB`Ci@hA[fASlAi@`BeAjAcCtAoDrA_BnAmAx@s@RuAJkB`@}HfCSHeAr@sBlBwAnA{DtCiCtBc@^_@^wBdCgCjCwC`Dm@f@iBt@wApAeAxAoAzBw@z@oA~@y@l@_A|@mBvAo@f@oBbB}BrByAx@wBhAiB`A{CrAMJSLSHOFQFUJUPe@d@g@\\wA~@m@^a@V}@f@_@NWJ_@FoCVgANw@LaCd@]J]LUTg@l@g@l@i@l@u@j@mAp@o@\\}@j@q@d@c@h@Yd@qBrCWVu@bA[`@w@x@qAzAm@j@a@b@SPURSLwCjAgBx@c@Na@Nc@JgALq@JgAHc@?qBCgCUgCQyGu@uKuAyCg@oEmAsCw@_Cu@cCs@q@OgAS{B]{D[mCM]@[@yAZuB^SBK@Q?QCUCmAc@mAc@q@Q}@Oo@Mk@QaCu@QEQEQ?UBm@Hy@Nm@Nw@\\w@X_Bp@o@To@NkAXe@Fg@F]DSA]I{Ao@aBSgAGyBNWD{CXwBPW?UIQIe@_@][q@[aAWq@OUOQWSa@c@i@_@_@WM]GU@YDe@PkAh@qAn@uAz@aAp@_Aj@i@Xs@TeBd@cBZ\\`AZfAVbAPZb@l@l@r@TZFVFPCb@Ml@a@zB]lDIz@BX?RJ\\Nf@N^VX\\Xl@Zn@ZXNVRLLHTDZBn@R`FHpFAd@KXWn@eB|BqBbCQVET@XDPZ`AXz@j@fAZnAFZNr@\\~@Nj@Jn@LjBBl@@X@b@@\\DVL^pBxFx@|BZz@d@~@Jj@@TATw@bDOf@Gh@Cb@Gf@Qr@iAxDIVOX]`@k@l@g@d@]^SZOXI^EZEl@CXBXD`@F`@P~@Hf@B`@Bn@BnAHlAVzC@NBNJ`@Rx@DZ@Z@b@Cj@Ed@KfAGfAC~@?z@?t@Bl@FzADx@Bj@DXDRFRJPLNPNLJRLPJj@Tt@Tv@^RJPRHJDLFTHd@Ff@DRHPJLNJTPd@TzAr@h@Xf@Z`@^RPLRF^Bn@PfAJ~BAdCFh@Dp@K~@A^A^A`AAz@BnBD`@@NBJJNBXRv@Pt@Pn@Df@CfA[~A?fBHx@`@|@tFxJJR\\h@pAdC|AjCTj@b@nBXvAPv@Pf@T|@p@|Cf@bDp@|JTzBb@rGNxA`@hC`A`E"
+    },
+    "details": {
+      "shortTitle": "Trikora coast on Bintan",
+      "subtitle": "Jalan Wisata Bahari — Kawal area to Trikora coast",
+      "region": "Riau Islands, Indonesia",
+      "highway": "Jalan Wisata Bahari",
+      "state": "ID",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Stay on the public road. Beach access and parking are separate from this ride.",
+      "waypoints": [
+        {
+          "lat": 0.991758,
+          "lng": 104.634859
+        },
+        {
+          "lat": 1.040112,
+          "lng": 104.654372
+        },
+        {
+          "lat": 1.069864,
+          "lng": 104.644373
+        },
+        {
+          "lat": 1.124329,
+          "lng": 104.598922
+        },
+        {
+          "lat": 1.185369,
+          "lng": 104.575135
+        },
+        {
+          "lat": 1.175591,
+          "lng": 104.52253
+        }
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=lvaixhDUWmI",
+        "https://sisparnas.kemenpar.go.id/p/24837",
+        "https://www.indonesia.travel/us/en/destination/sumatra/riau-islands/bintan-island---trikora-beach"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Kawal area",
+      "endName": "Trikora coast"
+    }
+  }
+]

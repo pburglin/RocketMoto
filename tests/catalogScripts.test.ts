@@ -741,3 +741,21 @@ test('Commons geotag checks measure the nearest route segment and warn only beyo
   }
   assert.equal((await check(0, 0)).status, 'needs_review');
 });
+
+test('Indonesian ride descriptions qualify only at the two exact reviewed YouTube URLs', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  for (const id of ['lvaixhDUWmI', 'DPuugT1_N_Y']) {
+    const url = `https://www.youtube.com/watch?v=${id}`;
+    const route = makeCandidate({ state: 'ID', sources: [url], photos: ['File:Ride.jpg'] });
+    assert.equal(evaluateCandidateOffline(route, existing).status, 'ready');
+    for (const other of [
+      url + '&t=1', url + '#part', url + ' ', ' ' + url, url.toLowerCase(),
+      url.replace('https:', 'http:'), url.replace('www.', ''), url.replace('.com/', '.com:443/'),
+      url.replace('www.', 'user@www.'), url.replace('youtube.com', 'youtube.com.example'),
+      `https://youtu.be/${id}`, `https://www.youtube.com/embed/${id}`,
+      'https://www.youtube.com/watch?v=01234567890',
+    ]) {
+      assert.equal(hasRiderSource([other]), false, other);
+    }
+  }
+});

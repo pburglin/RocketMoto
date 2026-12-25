@@ -44,6 +44,14 @@ const NEVADA_MOTORCYCLE_GUIDE = /^https:\/\/epubs\.nsla\.nv\.gov\/statepubs\/epu
 const ESTEREL_MOTORCYCLE_ITINERARY =
   'https://circuits.esterel-cotedazur.com/itineraire/moto-frejus-nice-par-le-bord-de-mer-retour-grasse/pdf/';
 
+// Reviewed individual itineraries and ride descriptions. Keep the hosts outside the domain list.
+const EXACT_RIDER_SOURCES = new Set([
+  ESTEREL_MOTORCYCLE_ITINERARY,
+  ESTEREL_MOTORCYCLE_ITINERARY + '#page=1',
+  'https://www.youtube.com/watch?v=lvaixhDUWmI',
+  'https://www.youtube.com/watch?v=DPuugT1_N_Y',
+]);
+
 const MOTORCYCLE_RIDER_DOMAINS = [
   'motorcycleroads.com',
   'pashnit.com',
@@ -211,7 +219,7 @@ function hasRiderSource(sources) {
   if (!Array.isArray(sources)) return false;
   return sources.some((url) => {
     if (typeof url === 'string' && NEVADA_MOTORCYCLE_GUIDE.test(url)) return true;
-    if (url === ESTEREL_MOTORCYCLE_ITINERARY || url === ESTEREL_MOTORCYCLE_ITINERARY + '#page=1') return true;
+    if (EXACT_RIDER_SOURCES.has(url)) return true;
     try {
       const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
       return MOTORCYCLE_RIDER_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
