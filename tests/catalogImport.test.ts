@@ -170,6 +170,7 @@ const expectedBatches = {
   'arizona-cactus-forest.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
+  'arizona-sr188.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr85.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr86.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
@@ -590,6 +591,28 @@ test('SR 86 starts near Tucson, has 8 waypoints, and ends at the SR 85 junction 
   assert.ok(haversineMeters(path[0], start) <= 10);
   assert.ok(haversineMeters(path.at(-1), junction) <= 10);
   assert.ok(path.every(point => point.lng > -112.7 || point.lat <= 32.2656));
+});
+
+test('SR 188 south runs from US 60 to Roosevelt Lake Bridge with 7 waypoints and pullout warning', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-sr188.json'), owner).sql);
+  const start = { lat: 33.416305, lng: -110.828508 };
+  const end = { lat: 33.67676, lng: -111.161036 };
+  const path = decodePolyline5(ride.roadCache.polyline);
+  assert.equal(ride.details.state, 'AZ');
+  assert.equal(ride.details.highway, 'AZ-188');
+  assert.equal(ride.details.surface, 'paved');
+  assert.equal(ride.details.difficulty, 'Unknown');
+  assert.equal(ride.details.waypoints.length, 7);
+  assert.deepEqual(ride.start, start);
+  assert.deepEqual(ride.end, end);
+  assert.ok(path.length >= 2);
+  assert.ok(haversineMeters(path[0], start) <= 10);
+  assert.ok(haversineMeters(path.at(-1), end) <= 10);
+  assert.ok(path.every(point => point.lat <= 33.677 && point.lng >= -111.162));
+  assert.match(ride.description, /Young/);
+  assert.match(ride.description, /Apache Trail/);
+  assert.match(ride.details.roadNotes, /legal pullout/i);
+  assert.match(ride.details.roadNotes, /AZ 511/i);
 });
 
 test('SR 92 starts southbound clear of the East Busby Drive spur and ends before the Lowell junction', () => {

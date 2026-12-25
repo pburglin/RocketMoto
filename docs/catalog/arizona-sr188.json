@@ -1,0 +1,130 @@
+[
+  {
+    "state": "AZ",
+    "title": "Roosevelt Lake Bridge from US 60",
+    "highway": "AZ-188",
+    "start": {
+      "lat": 33.416305,
+      "lng": -110.828508
+    },
+    "via": [
+      {
+        "lat": 33.456608,
+        "lng": -110.844173
+      },
+      {
+        "lat": 33.524583,
+        "lng": -110.90955
+      },
+      {
+        "lat": 33.594687,
+        "lng": -110.991435
+      },
+      {
+        "lat": 33.66381,
+        "lng": -111.121878
+      },
+      {
+        "lat": 33.674389,
+        "lng": -111.147651
+      }
+    ],
+    "end": {
+      "lat": 33.67676,
+      "lng": -111.161036
+    },
+    "description": "Follow State Route 188 northwest from US 60 toward Roosevelt Lake. Stay on the highway past the turn for Young and the Apache Trail junction, then cross the steel arch bridge near Theodore Roosevelt Dam.",
+    "accessNote": "The track ends on the highway. Continue to a legal pullout before stopping. Check AZ 511 for road closures and storm damage before riding.",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "sources": [
+      "https://ridermagazine.com/gila-county-loop-a-nice-place-to-ride-in-winter/",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
+    ],
+    "photos": [
+      {
+        "title": "Roosevelt Lake Bridge.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Roosevelt_Lake_Bridge.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Roosevelt_Lake_Bridge.jpg",
+        "attribution": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Roosevelt Lake Bridge — Bernard Gagnon, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Theodore Roosevelt Dam.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Theodore_Roosevelt_Dam.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_Dam.jpg",
+        "attribution": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Theodore Roosevelt Dam near the crossing — Bernard Gagnon, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 47.97,
+    "durationMinutes": 43,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 47.97,
+      "durationMinutes": 43,
+      "polyline": "}r}jEdemcTQFG@YFY@WCYIMEKKIGGKIQKWu@_Cg@uASi@S_@S]UYWYUSYUWMUMYI[GYEYE]AY?sA?_@?}A@i@?k@?cA?eA?eA?cB?eD?I?i@@{@@{@Bw@F}@Fw@FYDg@FC?q@Jq@JgDn@yEz@eP|CcIzAeCd@aB`@eCn@qCp@mBd@k@N_@Fm@Jq@F_AD_A?cGq@y@Gq@AeA@y@No@R{@d@k@^i@d@g@r@e@v@]~@Uz@O~@SpAMp@Id@]pB_@zByAvIi@`Bq@dBaBfCmDdDkCtAgCn@{APwAFkFSyAG}CA{ADkATsAd@yAjA_BpAyIfR_BfBiBtAyB|@}Bn@sJrAcDtA}ClCwKrNuCzCkDvCoD~BiMpHcB~@qF|CmBfAsBv@aIxCeG~BmCbAcDz@kDj@{EX_U@qJIcI@eADoAJmBVqBb@mE|A_FrCqBdBsIpJoDtDiDvDgApAmAdA_B|@cBj@uKrBiDjAuB~AqEhEaB|@cBh@_b@hKgCj@qBReB@aESyBA}AP{AZwAh@}DzAiCb@qCDyR]iDEyCEwN^oBNsBf@cBr@cBpAaBbBkA`CaAjCgB`G{@zDS|C?zH\\jNVhDf@lDv@bDhC~H^vCJvBIxBgC`U_A`EmAdCaBnBkCxAuJbDmBfA_An@kA~AgAhBo@|C_@lCcBxPUlCCdBDjBTjBPlAb@lAp@jBpA~Cr@lBt@lCd@bCZ|BLpAHnADjABpA?vAA|AIhBQzBU~A]pBc@hBe@|Ae@tAk@rA}@bBw@lAcBxBkAnA{AxAqBlA}BjAuDlAkDlBuCtBwDbFqEzHqCbFyBdEgAzD{@tEkBbNyD|Xe@rDsA`IkAjEiBrEmBjDuAlBwAhBeBbBgBvAeG`E}F|DmD~BuAjAmAnAwAjBiA`BmItMcExGsArBwAfBmAlAiA|@_BfA}A~@qAn@gBp@{Bd@{ATuBVmJf@_Hl@yB\\cBb@{CvAoEnCyDhCgElCeEnCqDjBwDbAsAVqC\\{BDsACkA?kIJqAHiANoATmDz@gAVuAh@gAb@yAt@aC`BwB~AsG~EoDlCoDnC_C|BsBtCsAhCoArCiAtCwGvPkAvDaA~Dk@jD_@nDe@fFg@`Ei@zDoAxFqE|OeBfGmAfDqCfHcDtGkCtEsC~DuCtDwC~CeI|I_JtJ_EdEcClDaBdD_ArCs@`DeDtOuBtHy@vBy@rBwA`DkB`EuDbIoDzHo@tAiAbCmBhEUd@_CtE_@p@s@hAs@bAqAxA}AxAg@`@GDKJYT}A`A}Az@}Ap@uHnE{AfAuD|C_Az@gEpEuBzCoExH}@fBwArCs@fBcAxC}@vCK^u@dDiAdG[bBi@hEyFzv@uBpYqA|QeA`NY~DYxDiCz]q@|Ia@bFKxA_AnG{@`EkBvG{A|DeBnDiBbDiE~FaF~EeEzCeMlIeFjDsg@z\\wDfCgA`Ao@t@m@~@e@|@m@dBYhASpAOpAc@bIa@jHGx@K|@WrAQt@Sr@_@~@w@zAyAzCqOnZiCdFS`@Q\\aDlGS`@_CrEyAtCgC|EuVbf@qCpFaBhDaBbD{MxWaMpV}AzCgC`FiF`K{Zfm@_IvOkCjFy@dB]|@g@nAW|@]vA]~ASpAStAIt@SrCSjEGr@Gl@In@[|AQn@g@xAa@x@c@v@k@x@m@t@{A|B]p@[z@Qj@Kl@GTKr@Ih@OvAc@~Di@`Fe@zDOlAAJKrACjAX~GTxEBj@@jAGbAa@tBu@`BiAtAiB|B]p@]dAs@|CU|@Ur@k@bAc@f@g@`@o@^m@TkAPy@?oDYwADeB`@eAj@{@t@m@x@c@z@c@rAUtAI|BNfDFfATpEXvE^rFVhAd@dAl@|@TV\\`@`AbAj@t@N\\TbAH|AObBWx@o@tAuAhDqCzGuBpEe@fAkAlCy@~Aw@nAeAbAoAj@WF_@J"
+    },
+    "details": {
+      "shortTitle": "Roosevelt Lake Bridge from US 60",
+      "subtitle": "AZ-188 — US 60 to Roosevelt Lake Bridge",
+      "region": "Gila County, Arizona",
+      "highway": "AZ-188",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "roadNotes": "The track ends on the highway. Continue to a legal pullout before stopping. Check AZ 511 for road closures and storm damage before riding.",
+      "waypoints": [
+        {
+          "lat": 33.416305,
+          "lng": -110.828508
+        },
+        {
+          "lat": 33.456608,
+          "lng": -110.844173
+        },
+        {
+          "lat": 33.524583,
+          "lng": -110.90955
+        },
+        {
+          "lat": 33.594687,
+          "lng": -110.991435
+        },
+        {
+          "lat": 33.66381,
+          "lng": -111.121878
+        },
+        {
+          "lat": 33.674389,
+          "lng": -111.147651
+        },
+        {
+          "lat": 33.67676,
+          "lng": -111.161036
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/gila-county-loop-a-nice-place-to-ride-in-winter/",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 188 just north of US 60 near Globe",
+      "endName": "Northwest end of Roosevelt Lake Bridge",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
+    }
+  }
+]
