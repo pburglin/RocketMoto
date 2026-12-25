@@ -493,6 +493,37 @@ test('RM-107 flat elevation profile satisfies elevationProfile and peakElevation
   assert.equal(flat.fields.direction, false);
 });
 
+test('RM-107 and live index preserve mixed-case Easy difficulty while suppressing invalid values', () => {
+  const index = buildSafePublicLiveIndex(
+    [
+      { id: 'easy-1', title: 'Synthetic Easy Road', difficulty: ' EaSy ' },
+      { id: 'invalid-1', title: 'Synthetic Invalid Road', difficulty: 'extreme' },
+    ],
+    { complete: true },
+  );
+
+  assert.equal(index.routes[0].difficulty, 'Easy');
+  assert.equal(index.routes[1].difficulty, 'Unknown');
+
+  const easyEval = evaluateRm107RouteCoverage({
+    distanceKm: 10,
+    durationMinutes: 15,
+    surface: 'paved',
+    difficulty: ' eAsY ',
+    effectiveWaypoints: [SYNTH_START, SYNTH_END],
+  });
+  assert.equal(easyEval.fields.difficulty, true);
+
+  const invalidEval = evaluateRm107RouteCoverage({
+    distanceKm: 10,
+    durationMinutes: 15,
+    surface: 'paved',
+    difficulty: 'extreme',
+    effectiveWaypoints: [SYNTH_START, SYNTH_END],
+  });
+  assert.equal(invalidEval.fields.difficulty, false);
+});
+
 test('CN motorcycle access checks distinguish the restricted Hangzhou draft from uncertain Hunan routing', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
   const check = (title: string, state = 'CN') => evaluateCandidateOffline(makeCandidate({ title, state }), existing);

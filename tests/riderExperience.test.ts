@@ -349,6 +349,22 @@ test('RM-201: switching active bike updates compatibility and RM-104 ranking', (
   });
   assert.equal(withAdv.items[0]?.route.id, 'dirt-loop');
 
+  const easy = makeRoute({ id: 'easy-loop', surface: 'paved', difficulty: 'Easy' });
+  const beginner = { ...streetBike, skill: 'Beginner' as const };
+  assert.equal(evaluateBikeCompatibility(easy, beginner, 'km').skillStatus, 'match');
+  const filtered = buildRecommendations({
+    routes: [pavedRoute, easy, backcountryRoute],
+    origin: PHOENIX,
+    favoriteIds: [],
+    queueRouteIds: [],
+    completedIds: [],
+    activityMap: {},
+    prefs: createDefaultRiderPrefs(),
+    activeBike: beginner,
+    filters: { difficulty: 'Easy' },
+  });
+  assert.deepEqual(filtered.items.map(item => item.route.id), [easy.id]);
+
   // Unknown surface/difficulty are never guessed as mismatch
   const unknownRoute = makeRoute({ id: 'unk', surface: 'unknown', difficulty: 'Unknown' });
   const unkCheck = evaluateBikeCompatibility(unknownRoute, streetBike, 'mi');

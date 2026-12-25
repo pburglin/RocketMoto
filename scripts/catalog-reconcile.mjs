@@ -36,7 +36,7 @@ const MAX_VARINT_SHIFT = 35;
 const RM107_COVERAGE_TARGET_PERCENT = 95;
 const RM107_SOURCE_CONTRACT = 'src/lib/rideBriefing.ts';
 const RM107_SURFACE_VALUES = new Set(['paved', 'mixed', 'gravel']);
-const RM107_DIFFICULTY_VALUES = new Set(['moderate', 'technical', 'backcountry']);
+const RM107_DIFFICULTY_VALUES = new Set(['easy', 'moderate', 'technical', 'backcountry']);
 const RM107_DIRECTION_VALUES = new Set(['one_way', 'out_and_back', 'loop', 'either']);
 const RM107_BREAKDOWN_KEYS = ['paved', 'mixed', 'gravel', 'dirt', 'unknown'];
 const RM107_LOOP_CLOSURE_KM = 0.5;
@@ -1177,6 +1177,7 @@ function normalizeSurfaceValue(raw) {
 function normalizeDifficultyValue(raw) {
   if (typeof raw !== 'string') return 'Unknown';
   const v = raw.trim().toLowerCase();
+  if (v === 'easy') return 'Easy';
   if (v === 'moderate') return 'Moderate';
   if (v === 'technical') return 'Technical';
   if (v === 'backcountry') return 'Backcountry';

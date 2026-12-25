@@ -6,7 +6,7 @@
     "description": "Ride north from Flagstaff past the turnoffs for Sunset Crater and Wupatki. The pines give way to open country as US 89 descends toward the Little Colorado River at Cameron.",
     "accessNote": "Stay on US 89 and finish south of the SR 64 junction. Check AZ 511 for wind, ice and closures. Respect Navajo Nation access rules and use designated stops.",
     "surface": "paved",
-    "difficulty": "Easy",
+    "difficulty": "Unknown",
     "start": {
       "lat": 35.2498,
       "lng": -111.560021
@@ -80,7 +80,7 @@
       "highway": "US-89",
       "state": "AZ",
       "surface": "paved",
-      "difficulty": "Easy",
+      "difficulty": "Unknown",
       "roadNotes": "Stay on US 89 and finish south of the SR 64 junction. Check AZ 511 for wind, ice and closures. Respect Navajo Nation access rules and use designated stops.",
       "waypoints": [
         {

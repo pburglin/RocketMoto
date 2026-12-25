@@ -103,7 +103,7 @@ export interface RouteItem {
   description: string;
   roadNotes: string;
   surface: SurfaceType;
-  difficulty: 'Moderate' | 'Technical' | 'Backcountry' | 'Unknown';
+  difficulty: 'Easy' | 'Moderate' | 'Technical' | 'Backcountry' | 'Unknown';
   elevationGainFt: number;
   peakElevationFt: number;
   distanceKm: number;

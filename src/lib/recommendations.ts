@@ -65,6 +65,7 @@ const SKILL_RANK: Record<BikeSkillLevel, number> = {
 };
 
 const DIFFICULTY_RANK: Record<Exclude<RouteItem['difficulty'], 'Unknown'>, number> = {
+  Easy: 1,
   Moderate: 1,
   Technical: 2,
   Backcountry: 3,

@@ -951,6 +951,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                 onChange={(e) => setDifficulty(e.target.value as RouteItem['difficulty'])}
               >
                 <option value="Unknown">Not specified</option>
+                {existing?.difficulty === 'Easy' && <option value="Easy">Easy</option>}
                 <option value="Moderate">Moderate</option>
                 <option value="Technical">Technical</option>
                 <option value="Backcountry">Backcountry</option>

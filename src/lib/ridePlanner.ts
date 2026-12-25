@@ -165,6 +165,7 @@ const SKILL_LEVEL_RANK: Record<string, number> = {
 };
 
 const DIFFICULTY_RANK: Record<RouteItem['difficulty'], number> = {
+  Easy: 1,
   Moderate: 1,
   Unknown: 1,
   Technical: 2,

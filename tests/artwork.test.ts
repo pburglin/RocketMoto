@@ -110,12 +110,17 @@ test('normalizePhotoSource accepts https, blob, data URIs, and raw base64 blobs 
 });
 
 test('metadata formatters never emit UNKNOWN or dangling separators', () => {
+  assert.equal(normalizeDifficulty('easy'), 'Easy');
+  assert.equal(normalizeDifficulty('  EaSy \t\n '), 'Easy');
+  assert.equal(normalizeDifficulty('EASY'), 'Easy');
   assert.equal(normalizeDifficulty('technical'), 'Technical');
   assert.equal(normalizeDifficulty('mystery'), 'Unknown');
   assert.equal(formatSurfaceLabel('unknown'), null);
   assert.equal(formatDifficultyLabel('Unknown'), null);
+  assert.equal(formatDifficultyLabel('  easy '), 'Easy');
   assert.equal(formatSurfaceDifficulty('unknown', 'Unknown'), '');
   assert.equal(formatSurfaceDifficulty('paved', 'Unknown'), 'Paved');
+  assert.equal(formatSurfaceDifficulty('paved', 'EASY'), 'Paved · Easy');
   assert.equal(formatSurfaceDifficulty('unknown', 'Backcountry'), 'Backcountry');
   assert.equal(formatSurfaceDifficulty('gravel', 'Technical'), 'Gravel · Technical');
   assert.equal(formatRouteMeta(['', 'Unknown', 'Paved', null, 'Moderate']), 'Paved · Moderate');

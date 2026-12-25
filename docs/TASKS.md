@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Ride difficulty · 22:26 Arizona
+
+RM-104, 107, 202. [Cactus Forest](https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/) has a documented Easy rating. The [US 89 account](https://www.motorcycleroads.com/motorcycle-roads/arizona/grand-canyon-south-rim) gives no rating, so its proposal now uses Unknown. Chrome at 390 and 1366 px showed Easy only on Cactus Forest. Catalog coverage and route normalization agree. Easy uses the existing lowest skill threshold in recommendations and ride planning. The editor retains existing Easy ratings. New contribution and Passport choices are unchanged. 513 tests, typecheck, build and offline release check passed.
+
 ### One-way trips · 22:24 Arizona
 
 RM-001, 302. The catalog importer, projected reads and aligned stage details now preserve explicit direction. Cactus Forest is marked one-way. Chrome with a disposable local rider verified disabled Reverse after adding it through My List. A simulated legacy reversed read blocked GPX and new shares until Forward restored the ride. Unit checks also cover one-way metadata discovered during GPX export. Existing issued snapshots are unchanged. Text-only direction hints still warn. Verify signed-in behavior after deployment. 512 tests, typecheck, build and offline release check passed.

@@ -179,6 +179,7 @@ export function normalizeSurface(raw: unknown): SurfaceType {
 export function normalizeDifficulty(raw: unknown): RouteItem['difficulty'] {
   if (typeof raw !== 'string') return 'Unknown';
   const v = raw.trim().toLowerCase();
+  if (v === 'easy') return 'Easy';
   if (v === 'moderate') return 'Moderate';
   if (v === 'technical') return 'Technical';
   if (v === 'backcountry') return 'Backcountry';
