@@ -5,8 +5,11 @@ import {
   isVerifiedTrailTrack,
   ONE_WAY_ROUTE_WARNING,
 } from './trailFidelity.ts';
+import { formatTechnicalSectionsForGpx, sanitizeHttpsUrl } from './technicalNotes.ts';
 import { assessTrackAlignment } from './trackAlignment.ts';
 import type { DistanceUnit, LatLng, RouteItem } from '../types.ts';
+
+export { sanitizeHttpsUrl };
 
 export type ConfidenceTier =
   | 'verified_track'
@@ -207,19 +210,6 @@ export function normalizeVerificationDate(raw: unknown, nowMs = Date.now()): str
   const parsed = Date.parse(trimmed);
   if (!Number.isFinite(parsed) || parsed > nowMs) return null;
   return new Date(parsed).toISOString();
-}
-
-export function sanitizeHttpsUrl(raw: unknown): string | null {
-  if (typeof raw !== 'string') return null;
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol !== 'https:') return null;
-    return parsed.toString();
-  } catch {
-    return null;
-  }
 }
 
 export function isLoopTrack(points: LatLng[]): boolean {
@@ -625,13 +615,15 @@ export function buildRouteDownload(
   road: LatLng[] | null | undefined,
   original: LatLng[] | null | undefined,
   assessment: RouteConfidenceAssessment,
-  provenance?: Pick<RouteProvenanceMeta, 'direction'> | null,
+  provenance?: Pick<RouteProvenanceMeta, 'direction' | 'technicalSections' | 'technicalSourceUrl' | 'sources'> | null,
 ): string {
   const isOneWay = route.direction === 'one_way' || provenance?.direction === 'one_way';
-  const withOneWay = (description: string | undefined): string => {
+  const technicalGpx = formatTechnicalSectionsForGpx(provenance);
+  const withNotices = (description: string | undefined): string => {
     const base = description?.trim() ?? '';
-    if (!isOneWay || base.includes(ONE_WAY_ROUTE_WARNING)) return base;
-    return [ONE_WAY_ROUTE_WARNING, base].filter(Boolean).join(' ');
+    const oneWayPrefix = isOneWay && !base.includes(ONE_WAY_ROUTE_WARNING) ? ONE_WAY_ROUTE_WARNING : '';
+    const techSuffix = technicalGpx && !base.includes(technicalGpx) ? technicalGpx : '';
+    return [oneWayPrefix, base, techSuffix].filter(Boolean).join(' ');
   };
 
   if (isValidTrack(original)) {
@@ -642,7 +634,7 @@ export function buildRouteDownload(
       ? `[${originalWarning}] ${route.description || ''}`.trim()
       : route.description;
     return buildGpxTrackXml(
-      { ...route, description: withOneWay(baseDesc) },
+      { ...route, description: withNotices(baseDesc) },
       original,
       route.waypoints,
     );
@@ -655,7 +647,7 @@ export function buildRouteDownload(
   const baseDesc = warning
     ? `[${warning}] ${route.description || ''}`.trim()
     : route.description;
-  const metadata = { ...route, description: withOneWay(baseDesc) };
+  const metadata = { ...route, description: withNotices(baseDesc) };
   return buildGpxTrackXml(metadata, saved ? road : route.waypoints, route.waypoints, {
     isEstimate: assessment.isTrail && !assessment.isExplicitlyVerified,
   });

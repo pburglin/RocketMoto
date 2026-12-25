@@ -178,7 +178,7 @@ function loadOfflineHtmlHarness(storageEntries: Record<string, string>, language
   return { getEl, store, windowListeners };
 }
 
-test('buildOfflineRoutePackage stores structured bounds without formatted distance prose or GPX changes', () => {
+test('buildOfflineRoutePackage stores structured bounds without formatted distance prose or GPX geometry changes', () => {
   const route = makeRoute();
   const basePack = buildOfflineRoutePackage({
     route,
@@ -233,9 +233,12 @@ test('buildOfflineRoutePackage stores structured bounds without formatted distan
   assert.equal(techNotes[1].startKm, 16.2);
   assert.equal(techNotes[1].endKm, 17.2);
 
-  // Raw route metadata and GPX XML are unchanged.
+  // Only the GPX description gains warnings. Keep structured distances out of the text.
   assert.equal(pack.distanceKm, basePack.distanceKm);
-  assert.equal(pack.gpxXml, basePack.gpxXml);
+  assert.match(pack.gpxXml, /SR 88 linked tight curves.*SR 88 bend series/);
+  assert.doesNotMatch(pack.gpxXml, /13\.4|14\.6|16\.2|17\.2/);
+  const withoutDescription = (xml: string) => xml.replace(/<desc>[^<]*<\/desc>/, '');
+  assert.equal(withoutDescription(pack.gpxXml), withoutDescription(basePack.gpxXml));
 });
 
 test('buildOfflineRoutePackage preserves reversed order and remapped bounds from current start', () => {

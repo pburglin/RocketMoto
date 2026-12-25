@@ -796,7 +796,7 @@ export function RouteDetails() {
       displayRoad?.geometry,
       displayProvenance.preservedTrack,
       gpxAssessment,
-      displayProvenance,
+      rideExtrasProvenance,
     );
     const blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);

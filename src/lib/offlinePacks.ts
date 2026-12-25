@@ -8,7 +8,16 @@ import {
   type OfflineConditionsStatus,
   type OfflineTrackSourceKind,
 } from './offlinePackInputs.ts';
-import { assessRouteConfidence, isValidTrack, normalizeVerificationDate, sanitizeHttpsUrl, type RouteProvenanceMeta } from './routeConfidence.ts';
+import { assessRouteConfidence, isValidTrack, normalizeVerificationDate, type RouteProvenanceMeta } from './routeConfidence.ts';
+import {
+  extractListedTechSourceHostname,
+  formatTechnicalSectionsForGpx,
+  getTechnicalDescriptionLimit,
+  MAX_TECHNICAL_SECTION_NOTES,
+  sanitizeTechDisplayText,
+  TECHNICAL_LABEL_MAX_LENGTH,
+  TECHNICAL_MILEPOST_MAX_LENGTH,
+} from './technicalNotes.ts';
 import { buildGpxTrackXml, isTrailRoute, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { PathStatus, StorageLike } from './ridePlanner.ts';
 import type { RouteStop } from './stopsWeather.ts';
@@ -111,35 +120,6 @@ function utf8Bytes(text: string): number {
   return text.length;
 }
 
-const MAX_TECHNICAL_SECTION_NOTES = 12;
-
-function sanitizeTechDisplayText(value: unknown, maxLength: number): string {
-  if (typeof value !== 'string') return '';
-  return value.replace(/https?:\/\/\S+/gi, '').replace(/\s+/g, ' ').trim().slice(0, maxLength).trim();
-}
-
-function extractListedTechSourceHostname(provenance?: RouteProvenanceMeta | null): string | null {
-  if (!provenance) return null;
-  const techUrl = sanitizeHttpsUrl(provenance.technicalSourceUrl);
-  if (!techUrl || !Array.isArray(provenance.sources)) return null;
-  try {
-    const parsed = new URL(techUrl);
-    if (parsed.protocol !== 'https:' || parsed.username || parsed.password || !parsed.hostname) {
-      return null;
-    }
-    const isListed = provenance.sources.some((entry) => {
-      const candidate = sanitizeHttpsUrl(entry);
-      if (!candidate) return false;
-      const candidateParsed = new URL(candidate);
-      return !candidateParsed.username && !candidateParsed.password && candidate === techUrl;
-    });
-    if (!isListed) return null;
-    return parsed.hostname.length <= 253 ? parsed.hostname : null;
-  } catch {
-    return null;
-  }
-}
-
 function sanitizeTechnicalSectionBounds(
   section: unknown,
   maxDistanceKm: number,
@@ -168,11 +148,10 @@ function buildTechnicalSectionNotes(
   for (const section of sections) {
     if (notes.length >= MAX_TECHNICAL_SECTION_NOTES) break;
     if (!section || typeof section !== 'object') continue;
-    const label = sanitizeTechDisplayText(section.label, 100);
+    const label = sanitizeTechDisplayText(section.label, TECHNICAL_LABEL_MAX_LENGTH);
     if (!label) continue;
-    const milepost = sanitizeTechDisplayText(section.milepost, 40);
-    // Reserve room for the whole hostname so a clipped domain cannot misidentify a source.
-    const descriptionLimit = sourceHost ? Math.min(400, 436 - sourceHost.length) : 400;
+    const milepost = sanitizeTechDisplayText(section.milepost, TECHNICAL_MILEPOST_MAX_LENGTH);
+    const descriptionLimit = getTechnicalDescriptionLimit(sourceHost);
     const description = sanitizeTechDisplayText(section.description, descriptionLimit);
     const details = [
       milepost ? `Milepost: ${milepost}` : '',
@@ -269,8 +248,10 @@ export function buildOfflineRoutePackage(params: {
       : '';
   const guidance = reviewedRoadGuidance(route);
   const gpxGuidance = guidance && !route.description?.includes(guidance.text) ? guidance.text : '';
+  const technicalGpx = formatTechnicalSectionsForGpx(params.provenance);
+  const gpxTechnical = technicalGpx && !route.description?.includes(technicalGpx) ? technicalGpx : '';
   const gpxXml = buildGpxTrackXml(
-    { ...route, description: [trackWarning, gpxOneWay, gpxGuidance, route.description, warning].filter(Boolean).join(' ') },
+    { ...route, description: [trackWarning, gpxOneWay, gpxGuidance, route.description, gpxTechnical, warning].filter(Boolean).join(' ') },
     resolvedTrack,
     waypoints,
     { isEstimate: trail && pathStatus === 'approximate_corridor' && !warning && !trackWarning },
