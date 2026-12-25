@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Offline ride restrictions · 22:59 Arizona
+
+RM-301, 107. New packages include technical notes with source hostnames and one-way warnings on saved cards, in Ride Mode and in the GPX description. Refresh older downloads to receive them. The restart harness injects fictional guidance into a disposable build only. Chrome passed offline reopening, GPS recovery, guidance and GPX checks at 390 and 1366 px with the server stopped. 558 tests, typecheck, build and offline release check passed. Physical device and production checks remain open.
+
 ### Path changes · 22:56 Arizona
 
 RM-101, 107. The editor previews which inherited briefing values a path change will remove. Validate percentages before routing. Local Chrome and SQL confirmed an invalid decimal total sent no routing request, a corrected seven-point edit retained the original six-point GPX and cleared stale surface, elevation and technical details, and a title-only save retained track, sources and sections. 554 tests, typecheck, build and offline release check passed. Production verification pending.

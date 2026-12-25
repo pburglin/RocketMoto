@@ -825,6 +825,7 @@ export function RideExtras({
     setOfflineError(null);
     const pack = buildOfflineRoutePackage({
       route,
+      provenance,
       trackPoints: effectiveTrackPoints,
       trackSource: resolvedTrack.source,
       stops: stopsResult?.stops ?? [],
@@ -1587,6 +1588,7 @@ export function RideExtras({
               onClick={() => {
                 const pack = currentSavedPack ?? buildOfflineRoutePackage({
                   route,
+                  provenance,
                   trackPoints: effectiveTrackPoints,
                   trackSource: resolvedTrack.source,
                   stops: stopsResult?.stops ?? [],
@@ -1834,6 +1836,7 @@ export function RideExtras({
               onClick={() => {
                 const pack = currentSavedPack ?? buildOfflineRoutePackage({
                   route,
+                  provenance,
                   trackPoints: rideTrack,
                   trackSource: resolvedTrack.source,
                   stops: rideStops,

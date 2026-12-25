@@ -398,3 +398,138 @@ test('RM-003/107/301: Arizona winter guidance is dated, route-specific and prese
     }
   }
 });
+
+test('RM-301/107: one-way direction prepends route_note and warns in GPX description', () => {
+  const fromRoute = buildOfflineRoutePackage({
+    route: { ...SAMPLE_ROUTE, direction: 'one_way' },
+    downloadedAt: '2026-12-24T16:00:00Z',
+  });
+  assert.equal(fromRoute.conditions[0].source, 'route_note');
+  assert.equal(fromRoute.conditions[0].label, 'One-way route');
+  assert.match(fromRoute.conditions[0].details, /one-way/i);
+  assert.match(fromRoute.conditions[0].details, /follow saved direction only/i);
+  assert.equal(fromRoute.conditions[1].id, `note-${SAMPLE_ROUTE.id}`);
+  assert.match(fromRoute.gpxXml, /<desc>.*One-way route.*follow saved direction only.*<\/desc>/i);
+
+  const fromProvenance = buildOfflineRoutePackage({
+    route: SAMPLE_ROUTE,
+    provenance: { direction: 'one_way' },
+    downloadedAt: '2026-12-24T16:00:00Z',
+  });
+  assert.equal(fromProvenance.conditions[0].id, `one-way-${SAMPLE_ROUTE.id}`);
+  assert.equal(fromProvenance.conditions[0].source, 'route_note');
+  assert.match(fromProvenance.conditions[0].details, /follow saved direction only/i);
+  assert.match(fromProvenance.gpxXml, /<desc>.*One-way route.*follow saved direction only.*<\/desc>/i);
+
+  const twoWay = buildOfflineRoutePackage({
+    route: { ...SAMPLE_ROUTE, direction: 'out_and_back' },
+    provenance: { direction: 'either' },
+    downloadedAt: '2026-12-24T16:00:00Z',
+  });
+  assert.equal(twoWay.conditions.some((c) => c.id === `one-way-${SAMPLE_ROUTE.id}`), false);
+  assert.doesNotMatch(twoWay.gpxXml, /follow saved direction only/i);
+});
+
+test('RM-301/107: technical sections export as bounded route_note entries with hostname-only attribution and no leakage', () => {
+  const listedSource = 'https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm?token=SECRET_TOKEN';
+  const sections = Array.from({ length: 15 }, (_, idx) => ({
+    id: `PRIVATE_ID_${idx + 1}`,
+    label: `  Section ${idx + 1} ${'L'.repeat(120)}  `,
+    milepost: `  MP ${idx + 1} ${'M'.repeat(60)}  `,
+    description: `  Tight switchback ${idx + 1} https://evil.example/leak?key=SECRET_DESC ${'D'.repeat(450)}  `,
+    difficulty: 'Technical' as const,
+    coords: { lat: 39.06, lng: -108.73 },
+    ...({ reviewerNote: 'SECRET_REVIEWER_NOTE', email: 'rider@private.example' } as Record<string, unknown>),
+  }));
+
+  const pack = buildOfflineRoutePackage({
+    route: SAMPLE_ROUTE,
+    provenance: {
+      sources: [listedSource],
+      technicalSourceUrl: listedSource,
+      technicalSections: [
+        { id: 'empty', label: '   ', description: 'Should be skipped' },
+        ...sections,
+      ],
+    },
+    downloadedAt: '2026-12-24T16:00:00Z',
+  });
+
+  const techNotes = pack.conditions.filter((c) => c.id.startsWith(`tech-${SAMPLE_ROUTE.id}-`));
+  assert.equal(techNotes.length, 12);
+  for (const note of techNotes) {
+    assert.equal(note.source, 'route_note');
+    assert.ok(note.label.length <= 100);
+    assert.ok(note.details.length <= 500);
+    assert.match(note.details, /^Milepost: MP \d+/);
+    assert.match(note.details, /Tight switchback \d+/);
+    assert.match(note.details, /Source: www\.nps\.gov$/);
+    assert.doesNotMatch(note.details, /https?:\/\//i);
+  }
+
+  const json = JSON.stringify(pack);
+  for (const forbidden of [
+    'SECRET_TOKEN',
+    'SECRET_DESC',
+    'SECRET_REVIEWER_NOTE',
+    'PRIVATE_ID_',
+    'rider@private.example',
+    'evil.example',
+    'rim-rock-drive-colorado-national-monument.htm',
+    '-108.73',
+  ]) {
+    assert.equal(json.includes(forbidden), false, `Pack leaked forbidden text: ${forbidden}`);
+  }
+});
+
+test('RM-301/107: technicalSourceUrl omits attribution unless HTTPS, credential-free, and listed in sources', () => {
+  const baseSection = [{ id: 's1', label: 'Narrow tunnel', milepost: '3.2', description: 'Watch clearance.' }];
+  const cases = [
+    {
+      name: 'unlisted URL',
+      sources: ['https://other.example/doc'],
+      technicalSourceUrl: 'https://www.nps.gov/doc',
+    },
+    {
+      name: 'credentialed URL',
+      sources: ['https://user:pass@www.nps.gov/doc'],
+      technicalSourceUrl: 'https://user:pass@www.nps.gov/doc',
+    },
+    {
+      name: 'non-HTTPS URL',
+      sources: ['http://www.nps.gov/doc'],
+      technicalSourceUrl: 'http://www.nps.gov/doc',
+    },
+  ];
+
+  for (const tc of cases) {
+    const pack = buildOfflineRoutePackage({
+      route: SAMPLE_ROUTE,
+      provenance: {
+        sources: tc.sources,
+        technicalSourceUrl: tc.technicalSourceUrl,
+        technicalSections: baseSection,
+      },
+      downloadedAt: '2026-12-24T16:00:00Z',
+    });
+    const tech = pack.conditions.find((c) => c.id === `tech-${SAMPLE_ROUTE.id}-1`);
+    assert.ok(tech, tc.name);
+    assert.equal(tech.details.includes('Source:'), false, tc.name);
+    assert.equal(JSON.stringify(pack).includes('user:pass'), false, tc.name);
+  }
+});
+
+test('technical attribution retains the complete hostname at the note size limit', () => {
+  const host = 'a'.repeat(60) + '.' + 'b'.repeat(60) + '.example.org';
+  const url = 'https://' + host + '/guide';
+  const pack = buildOfflineRoutePackage({
+    route: SAMPLE_ROUTE,
+    provenance: {
+      sources: [url], technicalSourceUrl: url,
+      technicalSections: [{ id: 'bend', label: 'Bend', milepost: 'M'.repeat(40), description: 'D'.repeat(500) }],
+    },
+  });
+  const note = pack.conditions.find(item => item.id.startsWith('tech-'))!;
+  assert.ok(note.details.length <= 500);
+  assert.ok(note.details.endsWith(host));
+});

@@ -77,6 +77,19 @@ async function checkGps(page, offline) {
   let server, ctx;
   try {
     await build({
+      // Fictional restrictions only in this temporary test build.
+      plugins: [{
+        name: 'offline-briefing-fixture',
+        enforce: 'pre',
+        transform(code, id) {
+          if (!id.endsWith('/src/data/seed.ts')) return;
+          return code.replace("id: 'yarnell-hill',", `id: 'yarnell-hill',
+            direction: 'one_way',
+            technicalSections: [{ id: 'test', label: 'Fixture bend', description: 'Synthetic offline guidance' }],
+            technicalSourceUrl: 'https://example.org/briefing',
+            sources: ['https://example.org/briefing'],`);
+        },
+      }],
       define: {
         'import.meta.env.VITE_SUPABASE_URL': '""',
         'import.meta.env.VITE_SUPABASE_ANON_KEY': '""',
@@ -166,12 +179,18 @@ async function checkGps(page, offline) {
       assert.ok(response.fromServiceWorker());
       assert.equal(await reopened.locator('body').getAttribute('data-wrong-version'), null);
       assert.equal(await reopened.evaluate(() => navigator.onLine), false);
+      assert.match(await reopened.locator('#offline-packs-container').innerText(), /One-way/i);
       await reopened.getByRole('button', { name: 'Open Ride Mode', exact: true }).click();
       assert.match(await reopened.locator('#ride-route-title').innerText(), /Yarnell/i);
+      assert.match(await reopened.locator('#ride-route-badges').innerText(), /One-way/i);
+      const notices = await reopened.locator('#ride-conditions-container').textContent();
+      assert.match(notices, /Synthetic offline guidance/);
+      assert.match(notices, /example\.org/);
       await checkGps(reopened, true);
       const download = reopened.waitForEvent('download');
       await reopened.locator('#ride-gpx-btn').click();
       const xml = readFileSync(await (await download).path(), 'utf8');
+      assert.match(xml, /one-way/i);
       assert.match(xml, /<trkpt lat="33\.96860*" lon="-112\.72960*"/);
       assert.ok((xml.match(/<trkpt /g) || []).length >= 6);
       await ctx.close();

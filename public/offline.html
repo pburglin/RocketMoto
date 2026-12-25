@@ -809,6 +809,7 @@
             difficulty: typeof raw.difficulty === 'string' ? raw.difficulty.slice(0, 40) : '',
             distanceKm: typeof raw.distanceKm === 'number' && Number.isFinite(raw.distanceKm) ? raw.distanceKm : 0,
             durationMinutes: typeof raw.durationMinutes === 'number' && Number.isFinite(raw.durationMinutes) ? raw.durationMinutes : 0,
+            oneWay: conditions.some(function (item) { return item.source === 'route_note' && item.id === 'one-way-' + raw.routeId; }),
             trackWarning: trackWarning,
             pathStatus: trackWarning ? 'estimated' : typeof raw.pathStatus === 'string' ? raw.pathStatus.slice(0, 40) : '',
             trackPoints: trackPoints,
@@ -1048,6 +1049,14 @@
           if (status === 'calculated') return 'Calculated route';
           if (status === 'estimated') return 'Estimated path';
           return status ? status.replace(/[_-]+/g, ' ') : 'Saved track';
+        }
+
+        function appendDirectionBadge(pack, container) {
+          if (!pack.oneWay) return;
+          var badge = document.createElement('span');
+          badge.className = 'badge warn';
+          badge.textContent = 'One-way · Follow saved direction only';
+          container.appendChild(badge);
         }
 
         function conditionSourceLabel(source) {
@@ -1510,6 +1519,7 @@
           rideMetaEl.textContent = metaParts.join(' · ');
 
           clearChildren(rideBadgesEl);
+          appendDirectionBadge(pack, rideBadgesEl);
           var statusBadge = document.createElement('span');
           statusBadge.className = 'badge ' + (pack.pathStatus === 'verified' ? 'ok' : 'warn');
           statusBadge.textContent = pack.trackWarning || pathStatusBadgeLabel(pack.pathStatus);
@@ -1599,6 +1609,7 @@
 
             var badges = document.createElement('div');
             badges.className = 'badge-row';
+            appendDirectionBadge(pack, badges);
             var pBadge = document.createElement('span');
             pBadge.className = 'badge ' + (pack.pathStatus === 'verified' ? 'ok' : 'warn');
             pBadge.textContent = pack.trackWarning || pathStatusBadgeLabel(pack.pathStatus);

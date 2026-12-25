@@ -8,7 +8,7 @@ import {
   type OfflineConditionsStatus,
   type OfflineTrackSourceKind,
 } from './offlinePackInputs.ts';
-import { isValidTrack } from './routeConfidence.ts';
+import { isValidTrack, sanitizeHttpsUrl, type RouteProvenanceMeta } from './routeConfidence.ts';
 import { buildGpxTrackXml, isTrailRoute } from './trailFidelity.ts';
 import type { PathStatus, StorageLike } from './ridePlanner.ts';
 import type { RouteStop } from './stopsWeather.ts';
@@ -107,8 +107,75 @@ function utf8Bytes(text: string): number {
   return text.length;
 }
 
+const MAX_TECHNICAL_SECTION_NOTES = 12;
+
+function sanitizeTechDisplayText(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/https?:\/\/\S+/gi, '').replace(/\s+/g, ' ').trim().slice(0, maxLength).trim();
+}
+
+function extractListedTechSourceHostname(provenance?: RouteProvenanceMeta | null): string | null {
+  if (!provenance) return null;
+  const techUrl = sanitizeHttpsUrl(provenance.technicalSourceUrl);
+  if (!techUrl || !Array.isArray(provenance.sources)) return null;
+  try {
+    const parsed = new URL(techUrl);
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password || !parsed.hostname) {
+      return null;
+    }
+    const isListed = provenance.sources.some((entry) => {
+      const candidate = sanitizeHttpsUrl(entry);
+      if (!candidate) return false;
+      const candidateParsed = new URL(candidate);
+      return !candidateParsed.username && !candidateParsed.password && candidate === techUrl;
+    });
+    if (!isListed) return null;
+    return parsed.hostname.length <= 253 ? parsed.hostname : null;
+  } catch {
+    return null;
+  }
+}
+
+function buildTechnicalSectionNotes(
+  route: RouteItem,
+  provenance: RouteProvenanceMeta | null | undefined,
+  reportedAt: string,
+): OfflineConditionItem[] {
+  const sections = provenance?.technicalSections;
+  if (!Array.isArray(sections) || sections.length === 0) return [];
+  const sourceHost = extractListedTechSourceHostname(provenance);
+  const notes: OfflineConditionItem[] = [];
+  for (const section of sections) {
+    if (notes.length >= MAX_TECHNICAL_SECTION_NOTES) break;
+    if (!section || typeof section !== 'object') continue;
+    const label = sanitizeTechDisplayText(section.label, 100);
+    if (!label) continue;
+    const milepost = sanitizeTechDisplayText(section.milepost, 40);
+    // Reserve room for the whole hostname so a clipped domain cannot misidentify a source.
+    const descriptionLimit = sourceHost ? Math.min(400, 436 - sourceHost.length) : 400;
+    const description = sanitizeTechDisplayText(section.description, descriptionLimit);
+    const details = [
+      milepost ? `Milepost: ${milepost}` : '',
+      description,
+      sourceHost ? `Source: ${sourceHost}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ')
+      .slice(0, 500);
+    notes.push({
+      id: `tech-${route.id}-${notes.length + 1}`,
+      label,
+      details,
+      source: 'route_note',
+      reportedAt,
+    });
+  }
+  return notes;
+}
+
 export function buildOfflineRoutePackage(params: {
   route: RouteItem;
+  provenance?: RouteProvenanceMeta | null;
   trackPoints?: LatLng[] | null;
   trackSource?: OfflineTrackSourceKind;
   stops?: readonly RouteStop[];
@@ -159,8 +226,12 @@ export function buildOfflineRoutePackage(params: {
     : effectiveSource === 'waypoints_fallback' && !trail
       ? '[Waypoint estimate — unverified path]'
       : '';
+  const isOneWay = route.direction === 'one_way' || params.provenance?.direction === 'one_way';
+  const oneWayNotice = isOneWay
+    ? 'One-way route — follow saved direction only.'
+    : '';
   const gpxXml = buildGpxTrackXml(
-    { ...route, description: [trackWarning, route.description, warning].filter(Boolean).join(' ') },
+    { ...route, description: [trackWarning, oneWayNotice, route.description, warning].filter(Boolean).join(' ') },
     resolvedTrack,
     waypoints,
     { isEstimate: trail && pathStatus === 'approximate_corridor' && !warning && !trackWarning },
@@ -206,14 +277,25 @@ export function buildOfflineRoutePackage(params: {
   }
 
   const guidance = reviewedRoadGuidance(route);
+  const noteTimestamp = route.updatedAt ?? route.createdAt ?? downloadedAt;
+  const technicalConditions = buildTechnicalSectionNotes(route, params.provenance, noteTimestamp);
   const sanitizedConditions: OfflineConditionItem[] = [
+    ...(isOneWay
+      ? [{
+          id: `one-way-${route.id}`,
+          label: 'One-way route',
+          details: oneWayNotice,
+          source: 'route_note' as const,
+          reportedAt: noteTimestamp,
+        }]
+      : []),
     ...(route.roadNotes?.trim()
       ? [{
           id: `note-${route.id}`,
           label: 'Route guidance notice',
           details: route.roadNotes.trim().slice(0, 600),
           source: 'route_note' as const,
-          reportedAt: route.updatedAt ?? route.createdAt ?? downloadedAt,
+          reportedAt: noteTimestamp,
         }]
       : []),
     ...(guidance ? [{
@@ -223,6 +305,7 @@ export function buildOfflineRoutePackage(params: {
       source: 'route_note' as const,
       reportedAt: guidance.reviewedAt,
     }] : []),
+    ...technicalConditions,
     ...sanitizedExternalConditions,
   ];
 
