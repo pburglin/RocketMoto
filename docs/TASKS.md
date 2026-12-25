@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Matching PostgreSQL restore rehearsal · 20:33 Arizona
+
+- RM-106, 302. Tested the production-matched 15.8.1.038 image with networking disabled. [Local PostGIS ownership](SELF-HOSTING.md#compare-restored-data-before-migration) blocked the first restore. A new database restored all 1,000 synthetic points with SRID 4326 as the local extension owner. Generated schema upgrade matches the previously rehearsed SQL byte for byte. Production backup and actual restore remain outstanding.
+
 ### CLI access and California J41 · 20:32 Arizona
 
 - Release. Authorized the CLI in Safari and verified the expected healthy production project on PostgreSQL 15.8.1.038. The default CLI login cannot read routes. Automatic review rejected switching to postgres. Scoped permission requested for backup, checks and conditional upgrade. No production data changes.

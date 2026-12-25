@@ -188,6 +188,8 @@ With local PostgreSQL service definitions and a private temporary directory, run
 
 Keep the comparison files private and dispose of them after verification. A mismatch requires investigation before migration. This compares table data, policies and RLS flags for public, auth and storage, plus public routine definitions. For anon and authenticated it also compares effective permissions and grant options on public relations, columns, routines and sequences, plus schema privileges for public, auth, storage and extensions. Both roles must exist. Compare matching PostgreSQL major versions. It does not verify sequence positions, role membership graphs, future default grants, external storage objects, archive authenticity or working authentication.
 
+For staging on the Supabase PostgreSQL 15.8.1.038 image, check the owner of `spatial_ref_sys` before restoring. The image creates this PostGIS 3.3.7 table under `supabase_admin`. An offline test with a custom-format archive failed while copying the extension data as the ordinary local database owner. Restore into a new empty staging database using the authorized local extension owner with `pg_restore --exit-on-error`. Discard partial test restores. Keep the extension data in the archive and avoid changing production grants.
+
 Investigate extension table and column differences separately. A local restore recreated the PostGIS geography_columns, geometry_columns and spatial_ref_sys objects with fewer direct permissions than the source. Compare information_schema.table_privileges and column_privileges, then confirm extension ownership through pg_depend. Do not automatically grant broader access to make a checksum match. Run the application checks separately.
 
 ### Rollback policy
