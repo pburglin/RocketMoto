@@ -187,6 +187,7 @@ const expectedBatches = {
   'arizona-us60-west.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr73.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-topock.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-us70.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-us93.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-us89.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-white-mountains.json': { routes: 2, photos: 4, tags: 6 },
@@ -795,6 +796,14 @@ test('SR 92 starts southbound clear of the East Busby Drive spur and ends before
   assert.deepEqual(path[0], { lat: 31.54857, lng: -110.25742 });
   assert.ok(path[1].lat < path[0].lat);
   assert.deepEqual(path.at(-1), { lat: 31.42705, lng: -109.89351 });
+});
+
+test('US 70 preserves one route, two photos and 1197 forward track points', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-us70.json'), owner).sql);
+  assert.equal(ride.title, 'Globe to Thatcher on US 70');
+  assert.equal(ride.details.state, 'AZ');
+  assert.equal(ride.photos.length, 2);
+  assert.equal(decodePolyline5(ride.roadCache.polyline).length, 1197);
 });
 
 test('US 89 stays northbound and ends before the Desert View approach', () => {

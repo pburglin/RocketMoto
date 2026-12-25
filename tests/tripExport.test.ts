@@ -21,6 +21,7 @@ import turkeyHighways from '../docs/catalog/turkey-highways.json' with { type: '
 import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' };
 import arizonaSr90 from '../docs/catalog/arizona-sr90.json' with { type: 'json' };
 import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' };
+import arizonaUs70 from '../docs/catalog/arizona-us70.json' with { type: 'json' };
 import arizonaUs89 from '../docs/catalog/arizona-us89.json' with { type: 'json' };
 import arizonaUs93South from '../docs/catalog/arizona-us93-south.json' with { type: 'json' };
 import arizonaUs60West from '../docs/catalog/arizona-us60-west.json' with { type: 'json' };
@@ -450,6 +451,7 @@ const catalogDrafts = [
   ...arizonaSr86,
   ...arizonaSr90,
   ...arizonaSr92,
+  ...arizonaUs70,
   ...arizonaUs89,
   ...arizonaUs93South,
   ...arizonaUs60West,
@@ -481,6 +483,7 @@ const REQUIRED_REVERSE_TITLES = [
   arizonaSr86[0].title,
   arizonaSr90[0].title,
   arizonaSr92[0].title,
+  arizonaUs70[0].title,
   arizonaUs89[0].title,
   'Brenda to the Wickenburg approach on US 60',
   'Black Canyon to the Kingman approach on US 93',
@@ -744,4 +747,30 @@ test('RM-003/302: personal export warns on a saved trail bypass, preserves rever
   });
   assert.match(original, /Preserved original GPX track/);
   assert.doesNotMatch(original, /Waypoint mismatch|-112.660000/);
+});
+
+test('RM-001: owner GPX export covers Globe to Thatcher on US 70 in both directions', async () => {
+  const title = 'Globe to Thatcher on US 70';
+  const entry = reverseRoads.find((row) => row.title === title);
+  assert.ok(entry, `Missing reverseRoads entry: ${title}`);
+  const route = makeCatalogRoute('az-us70', title);
+  let trip = createTrip('US 70 GPX');
+  const d1 = trip.days[0].id;
+  trip = addRideToDay(trip, d1, route.id, { route });
+  trip = addRideToDay(trip, d1, route.id, { route, reversed: true });
+
+  const result = await prepareOwnerTripGpxExport({
+    trip,
+    existingRoutesById: new Map([[route.id, route]]),
+  });
+
+  assert.equal(result.status, 'ready');
+  const trkBlocks = result.xml.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(trkBlocks.length, 2);
+  const forwardPts = parseTrackPoints(trkBlocks[0]);
+  const reversePts = parseTrackPoints(trkBlocks[1]);
+  assert.equal(forwardPts.length, 1197);
+  assert.equal(reversePts.length, 1187);
+  assert.deepEqual(forwardPts, decodePolyline5(route.roadCache!.polyline).map(toFixedPt));
+  assert.deepEqual(reversePts, decodePolyline5(entry.reverse.polyline).map(toFixedPt));
 });

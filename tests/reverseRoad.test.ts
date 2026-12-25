@@ -146,6 +146,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: arizonaSr86 },
     { default: arizonaSr90 },
     { default: arizonaSr92 },
+    { default: arizonaUs70 },
     { default: arizonaUs89 },
     { default: arizonaUs93South },
     { default: arizonaUs60West },
@@ -170,6 +171,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     import('../docs/catalog/arizona-sr86.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-sr90.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-sr92.json', { with: { type: 'json' } }),
+    import('../docs/catalog/arizona-us70.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-us89.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-us93-south.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-us60-west.json', { with: { type: 'json' } }),
@@ -196,6 +198,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     ...arizonaSr86,
     ...arizonaSr90,
     ...arizonaSr92,
+    ...arizonaUs70,
     ...arizonaUs89,
     ...arizonaUs93South,
     ...arizonaUs60West,
@@ -370,4 +373,20 @@ test('SR 90 Benson outskirts to Sierra Vista via Whetstone reverse route preserv
   const { default: drafts } = await import('../docs/catalog/arizona-sr90.json', { with: { type: 'json' } });
   const title = 'Benson outskirts to Sierra Vista via Whetstone';
   await assertReverseEndpointContinuity(drafts.find(d => d.title === title), title);
+});
+
+test('US 70 Globe to Thatcher reverse route preserves endpoint continuity', async () => {
+  const { default: drafts } = await import('../docs/catalog/arizona-us70.json', { with: { type: 'json' } });
+  const title = 'Globe to Thatcher on US 70';
+  const draft = drafts.find(d => d.title === title);
+  await assertReverseEndpointContinuity(draft, title);
+  assert.ok(draft, title);
+  assert.equal(decodePolyline5(draft.roadCache.polyline).length, 1197);
+  const reverse = await resolveReverseRoad(
+    { title: draft.title, waypoints: draft.details.waypoints },
+    { ...draft.roadCache, geometry: decodePolyline5(draft.roadCache.polyline), provider: 'OSRM' },
+    {},
+  );
+  assert.ok(reverse, title);
+  assert.equal(reverse.road.geometry.length, 1187);
 });
