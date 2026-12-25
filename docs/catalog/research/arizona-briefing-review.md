@@ -4,9 +4,9 @@ This inventory covers repository drafts. Live coverage is measured separately.
 
 ## Verified Draft Counts
 
-- **Arizona draft files:** 22
-- **Routes (including SR 90 in `arizona-sr90.json`):** 30
-- **Complete for both `details.surfaceBreakdown` and `details.direction`:** 18
+- **Arizona draft files:** 23
+- **Routes (including SR 90 in `arizona-sr90.json`):** 31
+- **Complete for both `details.surfaceBreakdown` and `details.direction`:** 19
 - **Missing `details.surfaceBreakdown`:** 0 (`arizona-sr188.json` already populated as `{ "paved": 100 }` with Layer 54 `surfaceSourceUrl`)
 - **Missing `details.direction`:** 12
 
