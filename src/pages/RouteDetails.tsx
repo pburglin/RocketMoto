@@ -2,7 +2,7 @@ import { useConditionClock } from '../lib/useConditionClock';
 import { CommonsCredit } from '../components/CommonsCredit';
 import { parseCommonsUploadUrl } from '../lib/commonsCredit';
 import { live } from '../lib/backend';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -151,6 +151,10 @@ function isMissingStageTableError(err: unknown): boolean {
   return typeof code === 'string' && MISSING_STAGE_TABLE_CODES.has(code);
 }
 
+const TamiamiAlternative = lazy(() => import('../components/TamiamiAlternative').catch(() => ({
+  default: () => <p role="alert">Could not load the US 41 preview. Reload while online to try again.</p>,
+})));
+
 export function RouteDetails() {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
@@ -244,6 +248,7 @@ export function RouteDetails() {
   const anchorRequestKey = digestAnchor ? `${navKey}::${route?.id ?? id ?? ''}::#${digestAnchor}` : null;
   const conditionsSettled = Boolean(route && !conditionsLoading && conditionsSettledKey === route.id);
   const currentLookupKey = id ? makeRouteRefreshKey(navKey, id) : '';
+  const [previewScope, setPreviewScope] = useState<string | null>(null);
   const directionScopeKey = `${navKey}::${id ?? ''}::${waypointsKey}`;
   const reversed = Boolean(route && reversedScopeKey === directionScopeKey);
 
@@ -890,6 +895,24 @@ export function RouteDetails() {
                           ))}
                         </div>
                       </>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {guidance?.alternative === 'tamiami' && (
+                <div style={{ display: 'grid', gap: '0.7rem', minWidth: 0 }}>
+                  <button type="button" className="btn btn-secondary btn-sm"
+                    aria-expanded={previewScope === directionScopeKey}
+                    aria-controls="us41-preview"
+                    onClick={() => setPreviewScope(current => current === directionScopeKey ? null : directionScopeKey)}>
+                    {previewScope === directionScopeKey ? 'Hide US 41 alternative' : 'Preview US 41 alternative'}
+                  </button>
+                  <div id="us41-preview" hidden={previewScope !== directionScopeKey}>
+                    {previewScope === directionScopeKey && (
+                      <Suspense fallback={<p role="status">Loading US 41 preview…</p>}>
+                        <TamiamiAlternative distanceUnit={distanceUnit} theme={theme} reversed={reversed} onReverse={toggleReversed} />
+                      </Suspense>
                     )}
                   </div>
                 </div>

@@ -2,6 +2,7 @@ import type { LatLng, RouteItem } from '../types.ts';
 import { waypointsMatchExact } from './polyline.ts';
 
 export interface RoadGuidance {
+  alternative?: 'tamiami';
   reviewedAt: string;
   text: string;
   sources: readonly { label: string; url: string }[];
@@ -116,6 +117,7 @@ const carrollSummit: RoadGuidance = {
 };
 
 const tamiamiTrail: RoadGuidance = {
+  alternative: 'tamiami',
   reviewedAt: '2026-12-25T15:38:00Z',
   text: 'Reviewed December 25, 2026 (UTC). The saved route takes I-75 across the Everglades and includes toll roads. It bypasses historic US 41. Check the map and GPX before riding and verify tolls.',
   sources: [
