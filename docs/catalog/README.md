@@ -366,3 +366,26 @@ The importer requires a listed source and a breakdown totaling 100%. It does not
 | Fish Lake | 0025P, 32 segments plus Fremont River Road objects 175755 and 325376 | 470 | 4.14 m |
 
 All listed segments carried code P. The Fish Lake routing engine calls the full track SR 25, while the inventory switches to Fremont River Road near Bowery Haven. The route description follows the inventory. This evidence describes construction surface, not current suitability or access.
+
+### Arizona pavement review · December 24, 2026
+
+[ADOT 2025 TravelSurfaceType](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54) covers travel lanes separately from shoulders. Fetch WGS84 geometry for each listed RouteId (two leading spaces, right-padded to 32 characters). Run [auditSurface](../../scripts/audit-surface.mjs) on decoded tracks at approximately 20 m spacing. Maximum offsets below are rounded up to the next tenth of a meter.
+
+| Ride | ID | Samples | Max m | Materials |
+| --- | --- | ---: | ---: | --- |
+| Echo Cliffs on US 89 from Cameron toward Page | U 089 | 6265 | 22.5 | AC, PCC, PPC, MBL |
+| Bitter Springs to Navajo Bridge on US 89A | UA089 | 1132 | 4.3 | AC |
+| Kaibab Plateau descent from Jacob Lake to Fredonia | UA089 | 2360 | 7.2 | AC |
+| Sonoita grasslands on SR 83 | S 083 | 1981 | 5.9 | AC, MBL |
+| Kayenta to the Utah line | U 163 | 1861 | 8.9 | AC |
+| Camp Verde to the Mogollon Rim on SR 260 | S 260 | 2352 | 7.8 | AC, BST |
+| Clints Well to Winslow on SR 87 | S 087 | 4073 | 7.4 | AC, PCC, BST |
+| Bisbee to Douglas on SR 80 | S 080 | 1926 | 5.8 | AC, MBH, PCC |
+| Sonoita to the Tombstone junction via Fairbank | S 082 | 2849 | 4.5 | AC, MBL, PPC |
+| Sierra Vista to Bisbee on SR 92 | S 092 | 2682 | 10 | AC |
+| Flagstaff to the Cameron approach on US 89 | U 089 | 3474 | 15.6 | AC, Combo, Bonded Wearing Course |
+| Pinetop to Eagar through the White Mountains | S 260 | 3657 | 10.9 | AC, PCC |
+
+AC, PCC and PPC denote asphaltic, Portland cement and polyester polymer concrete. MBL and MBH denote mixed bituminous treatments. BST is bituminous surface treatment. The US 89 combination records specify a bonded wearing course, polymer-modified membrane and asphalt. All 34,612 nearest samples correspond to paved materials. The estimates reflect the inventory year and do not certify current pavement condition.
+
+The Copper Corridor requires US 70 through Globe and a check of the short unnamed connector. Including US 70 reduced the largest offset from 1,579 m to 39.1 m. The Coronado Trail comparison with US 191 and US 180 still leaves a 7.67 km maximum offset near the temporary alignment. Keep percentages off both pending confirmation.
