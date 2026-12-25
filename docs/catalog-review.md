@@ -276,3 +276,9 @@ The 95% target requires 398 rides per field. Distance and duration cover 418, su
 The public index has 426 unique IDs, zero duplicates. The 415-route sweep plus 11 individually verified additions covers every ID in both Explore and direct-link results. The five new [Turkish rides](catalog/research/turkey-access.md) passed live Chrome and WebKit at 390 and 1366 px, including map, photo attribution and exact forward and return GPX tracks. Repeat the complete sweep after the final imports.
 
 The reviewed briefing report requires 405 rides per field to meet 95%. Distance and duration cover 426 rides each. Surface covers 302, difficulty 292, elevation gain, peak and profile 249 each, direction 36, surface breakdown 36 and technical sections 20.
+
+### December 25, 2026 · 428 public routes
+
+The public index has 428 unique IDs, zero duplicates. The 415-route sweep plus 13 individually verified additions covers every ID in both Explore and direct-link results. The seven new [Turkish rides](catalog/research/turkey-access.md) passed live Chrome and WebKit at 390 and 1366 px, including map, photo attribution and exact forward and return GPX tracks. Repeat the complete sweep after the final imports.
+
+The reviewed briefing report requires 407 rides per field to meet 95%. Distance and duration cover 428 rides each. Surface covers 304, difficulty 294, elevation gain, peak and profile 250 each, direction 36, surface breakdown 36 and technical sections 20.
