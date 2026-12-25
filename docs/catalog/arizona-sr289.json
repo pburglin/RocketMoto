@@ -37,7 +37,8 @@
       "https://www.dangerousroads.org/north-america/usa/4732-ruby-road.html",
       "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
       "https://azdot.gov/projects/southcentral-district-projects/sr-289-i-19-to-pena-blanca-lake-pavement-rehabilitation",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17"
     ],
     "photos": [
       {
@@ -116,7 +117,8 @@
         "https://www.dangerousroads.org/north-america/usa/4732-ruby-road.html",
         "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
         "https://azdot.gov/projects/southcentral-district-projects/sr-289-i-19-to-pena-blanca-lake-pavement-rehabilitation",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "West of I-19 Exit 12",
@@ -388,7 +390,16 @@
         }
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "technicalSections": [
+        {
+          "id": "ruby-road-switchback",
+          "label": "Sharp bends and switchback",
+          "description": "SR 289 includes sharp bends and a pronounced switchback between I-19 and Peña Blanca Lake. The reference number follows the highway inventory.",
+          "milepost": "ADOT ref. measure 8.4 (approx.)"
+        }
+      ],
+      "technicalSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17"
     }
   }
 ]

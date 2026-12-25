@@ -49,7 +49,8 @@
       "https://www.az511.gov/",
       "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
       "https://www.arcgis.com/home/item.html?id=d903901ec1604ab5a37932b6dbbc2f3a",
-      "https://azdot.gov/news/project-spotlight-us-191-through-clifton-morenci-gets-fresh-surface"
+      "https://azdot.gov/news/project-spotlight-us-191-through-clifton-morenci-gets-fresh-surface",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17"
     ],
     "photos": [
       {
@@ -136,7 +137,8 @@
         "https://www.az511.gov/",
         "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
         "https://www.arcgis.com/home/item.html?id=d903901ec1604ab5a37932b6dbbc2f3a",
-        "https://azdot.gov/news/project-spotlight-us-191-through-clifton-morenci-gets-fresh-surface"
+        "https://azdot.gov/news/project-spotlight-us-191-through-clifton-morenci-gets-fresh-surface",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Morenci",
@@ -144,7 +146,22 @@
       "surfaceBreakdown": {
         "paved": 100
       },
-      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+      "technicalSections": [
+        {
+          "id": "us191-morenci-sharp-bends",
+          "label": "Sharp bends near Morenci",
+          "description": "Two sharp bends on US 191 near Morenci. Reference numbers follow the highway inventory.",
+          "milepost": "ADOT ref. measures 170.7–171.1 (approx.)"
+        },
+        {
+          "id": "us191-morenci-switchbacks",
+          "label": "Switchbacks north of the mine",
+          "description": "Repeated switchbacks along US 191 north of the Morenci mine. Reference numbers follow the highway inventory.",
+          "milepost": "ADOT ref. measures 180.7–188.6 (approx.)"
+        }
+      ],
+      "technicalSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17"
     }
   },
   {

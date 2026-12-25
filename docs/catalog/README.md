@@ -445,3 +445,18 @@ Run `node scripts/build-terrain-fallback.mjs rejected.json tiles13 13 --list-til
 The [2024 federal inventory](https://www.arcgis.com/home/item.html?id=d903901ec1604ab5a37932b6dbbc2f3a) fills the UX191 gap in the state inventory above. Query the [full join](https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0/query) with WGS84 envelope -109.46,33.04,-109.30,33.19. Retain the 164 UX191 records with surface code 6. They span measures 0 to 14.3435 without gaps. Objects 870761, 868804, 876817 and 821669 cover 9.4 through 9.8. [ADOT also documents asphalt rehabilitation](https://azdot.gov/news/project-spotlight-us-191-through-clifton-morenci-gets-fresh-surface) near Morenci.
 
 With the 2025 ADOT travel surfaces for U 191, UX191 and U 180 with trailing 2, auditSurface matched 3,982 asphalt concrete, 1,382 bituminous surface treated, 1,458 mixed bituminous and 385 federal code 6 samples. Maximum offset 56.75 m, consistent with the separate agency alignment review above. The staged 100% paved estimate covers the 7,207 samples. Mine realignments and temporary bypasses can change actual conditions.
+
+### Arizona technical sections · December 25
+
+Use findBends in scripts/catalog-bends.mjs with the decoded polyline5 track. Compare headings over approximately 60 m on both sides of each sample and vertex. Retain changes of at least 60 degrees and keep the strongest candidate within 140 m. Project candidates onto WGS84 line segments from [ADOT EngineeringCurve 2025](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17) using projectPointToSegment. Inspect the adjacent records and road designation to exclude intersections or access roads. This screen identifies selected bends. It cannot establish safe speeds, road access or an overall difficulty rating.
+
+| Road | Reviewed segment | ADOT example object IDs |
+| --- | --- | --- |
+| Apache Trail SR 88 | 13.4–14.6 km from stored start, six bends | 39158, 39179, 39189, 39205, 39217, 39240 |
+| Apache Trail SR 88 | 16.2–17.2 km, three bends | 39355, 39394, 39415 |
+| Wickenburg to Prescott SR 89 | 79.5–80.2 km, two bends | 44048, 44083 |
+| Wickenburg to Prescott SR 89 | 84.1–85.7 km, three bends | 44372, 44438, 44469 |
+| Ruby Road SR 289 | Near agency measure 8.4, roughly 138 degrees across the switchback | 73754 |
+| Coronado Trail US 191 | Agency measures near 170.7 and 171.0, then multiple switchbacks from 180.7 through 188.6 | 102723, 102764, 102955, 103008, 103176, 103932 |
+
+The first four entries use estimated trip distances. Each candidate matched its agency road within 5 m. Browser checks require a matching route ID, track digest and length within 10 m of the reviewed length. The staged sections use agency reference measures that remain fixed for either travel direction. Ruby Road excludes the gravel continuation to Arivaca. Ratings for that continuation cannot establish the difficulty of the paved lake approach.

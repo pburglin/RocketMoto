@@ -666,6 +666,22 @@ test('SR 289 Ruby Road preserves six stops, 100% paved ADOT HPMS source, and exc
   assert.doesNotMatch(ride.details.highway, /FR\s*39/i);
   assert.match(ride.description, /unpaved continuation toward Arivaca is outside this ride/i);
   assert.match(ride.details.roadNotes, /paved lake approach/i);
+  const hpmsGeometryUrl = 'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17';
+  const expectedSections = [
+    {
+      id: 'ruby-road-switchback',
+      label: 'Sharp bends and switchback',
+      description: 'SR 289 includes sharp bends and a pronounced switchback between I-19 and Peña Blanca Lake. The reference number follows the highway inventory.',
+      milepost: 'ADOT ref. measure 8.4 (approx.)',
+    },
+  ];
+  assert.equal(ride.details.technicalSourceUrl, hpmsGeometryUrl);
+  assert.ok(ride.details.sources.includes(hpmsGeometryUrl));
+  assert.deepEqual(ride.details.technicalSections, expectedSections);
+  assert.deepEqual(
+    extractRouteProvenance(ride.details).technicalSections,
+    expectedSections.map(section => ({ ...section, difficulty: undefined, coords: undefined })),
+  );
 });
 
 test('SR 92 starts southbound clear of the East Busby Drive spur and ends before the Lowell junction', () => {
@@ -722,6 +738,30 @@ test('Coronado Trail excludes the unresolved Clifton bend and preserves the deta
   assert.deepEqual(north[0], { lat: 33.06891, lng: -109.34485 });
   assert.ok(north.every(point => point.lat > 33.06));
   assert.deepEqual(north.at(-1), { lat: 33.8594, lng: -109.16172 });
+  const hpmsGeometryUrl = 'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17';
+  const expectedSections = [
+    {
+      id: 'us191-morenci-sharp-bends',
+      label: 'Sharp bends near Morenci',
+      description: 'Two sharp bends on US 191 near Morenci. Reference numbers follow the highway inventory.',
+      milepost: 'ADOT ref. measures 170.7–171.1 (approx.)',
+    },
+    {
+      id: 'us191-morenci-switchbacks',
+      label: 'Switchbacks north of the mine',
+      description: 'Repeated switchbacks along US 191 north of the Morenci mine. Reference numbers follow the highway inventory.',
+      milepost: 'ADOT ref. measures 180.7–188.6 (approx.)',
+    },
+  ];
+  assert.equal(trail.details.technicalSourceUrl, hpmsGeometryUrl);
+  assert.ok(trail.details.sources.includes(hpmsGeometryUrl));
+  assert.deepEqual(trail.details.technicalSections, expectedSections);
+  assert.deepEqual(
+    extractRouteProvenance(trail.details).technicalSections,
+    expectedSections.map(section => ({ ...section, difficulty: undefined, coords: undefined })),
+  );
+  assert.equal(rim.details.technicalSections, undefined);
+  assert.equal(rim.details.technicalSourceUrl, undefined);
   const east = decodePolyline5(rim.roadCache.polyline);
   assert.deepEqual(east[0], { lat: 34.14766, lng: -109.9628 });
   assert.deepEqual(east.at(-1), { lat: 34.11095, lng: -109.28353 });

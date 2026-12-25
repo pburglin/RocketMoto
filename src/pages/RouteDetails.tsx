@@ -60,6 +60,11 @@ import {
   type RouteProvenanceMeta,
 } from '../lib/routeConfidence';
 import { loadTerrainFallback } from '../lib/terrainFallback';
+import {
+  formatTechnicalFallbackSections,
+  loadTechnicalFallback,
+  type ResolvedTechnicalFallback,
+} from '../lib/technicalFallback';
 import { reviewedRoadGuidance } from '../lib/roadGuidance';
 import { buildRideBriefing } from '../lib/rideBriefing';
 import {
@@ -206,6 +211,7 @@ export function RouteDetails() {
     key: string;
     road: RoadRouteResult | null;
     terrain?: RouteProvenanceMeta;
+    technical?: ResolvedTechnicalFallback;
     provenance: RouteProvenanceMeta;
   } | null>(null);
   const [trackLoadError, setTrackLoadError] = useState<{
@@ -411,12 +417,28 @@ export function RouteDetails() {
       const meta = provenanceResult.provenance;
       const loaded = { key: keyForRun, road, provenance: meta };
       setLoadedTrack(loaded);
-      // Optional terrain never delays navigation or replaces an imported profile.
-      if (road && !meta.elevationProfile?.length && !meta.preservedTrack?.length && !meta.importedFromGpx) {
-        void loadTerrainFallback(current.id, road.geometry, road.distanceKm, signal).then(terrain => {
-          if (!terrain || signal.aborted || trackReqIdRef.current !== reqId) return;
-          setLoadedTrack(previous => previous === loaded ? { ...loaded, terrain } : previous);
-        });
+      // Optional fallbacks never delay navigation or replace imported/existing route data.
+      if (road && !meta.preservedTrack?.length && !meta.importedFromGpx) {
+        if (!meta.elevationProfile?.length) {
+          void loadTerrainFallback(current.id, road.geometry, road.distanceKm, signal).then(terrain => {
+            if (!terrain || signal.aborted || trackReqIdRef.current !== reqId) return;
+            setLoadedTrack(previous =>
+              previous && previous.key === loaded.key && previous.road === loaded.road
+                ? { ...previous, terrain }
+                : previous,
+            );
+          });
+        }
+        if (!meta.technicalSections?.length) {
+          void loadTechnicalFallback(current.id, road.geometry, road.distanceKm, signal).then(technical => {
+            if (!technical || signal.aborted || trackReqIdRef.current !== reqId) return;
+            setLoadedTrack(previous =>
+              previous && previous.key === loaded.key && previous.road === loaded.road
+                ? { ...previous, technical }
+                : previous,
+            );
+          });
+        }
       }
     });
 
@@ -667,12 +689,32 @@ export function RouteDetails() {
   const confidenceAssessment = memoizedConfidence!;
   const isVerifiedTrail = confidenceAssessment.isExplicitlyVerified && isVerifiedTrailTrack(route, calculatedRoad?.geometry);
   const isTrailEstimate = confidenceAssessment.isTrail && !isVerifiedTrail;
+  const technicalFallbackMeta =
+    trackReady &&
+    loadedTrack.technical &&
+    calculatedRoad &&
+    !displayProvenance.technicalSections?.length &&
+    !displayProvenance.preservedTrack?.length &&
+    !displayProvenance.importedFromGpx
+      ? formatTechnicalFallbackSections(
+          loadedTrack.technical,
+          calculatedRoad.distanceKm,
+          distanceUnit,
+          reversed,
+        )
+      : null;
+  const briefingProvenance: RouteProvenanceMeta = trackReady
+    ? {
+        ...displayProvenance,
+        ...(loadedTrack.terrain ?? {}),
+        ...(technicalFallbackMeta ?? {}),
+        sources: displayProvenance.sources,
+      }
+    : displayProvenance;
   const briefing = buildRideBriefing(activeRoute, {
     road: displayRoad,
     distanceFromUserKm: effectiveDistanceFromUserKm,
-    provenance: trackReady && loadedTrack.terrain
-      ? { ...displayProvenance, ...loadedTrack.terrain, sources: displayProvenance.sources }
-      : displayProvenance,
+    provenance: briefingProvenance,
     reversed,
   });
   const googleToStartUrl = activeLocation
