@@ -55,11 +55,9 @@ Live baseline from `docs/catalog-review.md`: **14 / 25** (`11` remaining). Note:
 - **Rider references:**
   - `bestbikingroads.com` — *Veluwe & Posbank region* (allowlisted; canonical deep URL pending local resolution)
   - Supplementary (non-allowlisted): `wheelswork.com`, `motarva.com`, `veluwe.nl`
-- **Official access source & rules (CRITICAL RESTRICTION — verified):**
-  - Effective **1 July 2024**, Gemeente Rheden & Rozendaal permanently restrict motorized access (`motorrijders.nl`, `nieuws.nl`, `studiorheden.nl`, `veluwe.nl`):
-    - **Closed to motorized traffic (cars, motorcycles, mopeds)** on **all weekends (Sat–Sun)**, **official public holidays**, and **daily throughout July & August**: `Bovenallee` (between Kluizenaarsweg and Beekhuizen parking), `Beekhuizenseweg` (central Posbank stretch), and `Diepesteeg` (to De Lappendeken parking).
-    - **Permanently closed:** road to `Signaal Imbosch` fire tower.
-    - **Remains accessible:** `Schietbergseweg` converted to two-way access to Paviljoen De Posbank and central parking. Open on regular weekdays outside July–August. Official municipal decree URL pending local resolution.
+- **Access review, December 25, 2026.** Hold the through loop. [Rheden traffic order 2024-237517](https://zoek.officielebekendmakingen.nl/gmb-2024-237517.html), decisions 1–5, closes parts of Diepesteeg, Beekhuizenseweg and Bovenallee to ordinary motorcycle traffic on weekends, national holidays and throughout July and August. Check the mapped boundaries before considering a weekday ride.
+  - [Natuurmonumenten](https://www.natuurmonumenten.nl/bezoekerscentrum-veluwezoom/vanaf-1-juli-posbank-deels-dicht-voor-auto-s-en-motoren) identifies Schietbergseweg as the pavilion parking approach even during partial closures. Exclude the permanently closed Signaal Imbosch tower road.
+  - Decisions 7–10 remove the previous one-way rule on the Schietbergseweg approach, specify sunset-to-sunrise closures and provide for dynamic parking controls. Review a daylight out-and-back from Rheden separately. Confirm current access, parking signs and the turnaround before staging.
 - **Wikimedia Commons photos (license/API check provisional):**
   1. `https://commons.wikimedia.org/wiki/File:Posbank.jpg` — License: `provisional — pending local --live-commons check`
 - **Local comparison note:** Check live 14 NL entries for Veluwe/Posbank; if imported, must display prominent weekday/off-peak access notice.
