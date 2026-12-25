@@ -1,0 +1,266 @@
+[
+  {
+    "state": "AZ",
+    "title": "Camp Verde to the Mogollon Rim on SR 260",
+    "highway": "AZ-260",
+    "description": "Take SR 260 east out of Camp Verde. The highway winds up from the Verde Valley, crosses forested high country and turns south to meet SR 87.",
+    "accessNote": "Watch for changing temperatures, storms and winter closures on the climb. Check AZ 511 before leaving Camp Verde.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 34.547804,
+      "lng": -111.833066
+    },
+    "via": [
+      {
+        "lat": 34.521276,
+        "lng": -111.77543
+      },
+      {
+        "lat": 34.501617,
+        "lng": -111.721856
+      },
+      {
+        "lat": 34.506704,
+        "lng": -111.652638
+      },
+      {
+        "lat": 34.509261,
+        "lng": -111.555967
+      },
+      {
+        "lat": 34.471637,
+        "lng": -111.44929
+      }
+    ],
+    "end": {
+      "lat": 34.458741,
+      "lng": -111.438445
+    },
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/route-260-to-87",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Fort Verde Commanding Officer Quarters (2753904939).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Fort_Verde_Commanding_Officer_Quarters_%282753904939%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Fort_Verde_Commanding_Officer_Quarters_(2753904939).jpg",
+        "attribution": "Allie_Caulfield from Germany",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Commanding officer’s quarters at Fort Verde near the start — Allie_Caulfield from Germany, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "2016-366-205 Turn up the Monsoon to 11 (27891462433).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/2016-366-205_Turn_up_the_Monsoon_to_11_%2827891462433%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2016-366-205_Turn_up_the_Monsoon_to_11_(27891462433).jpg",
+        "attribution": "cogdogblog",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Monsoon clouds seen from a hillside off SR 260 — cogdogblog, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 47.03,
+    "durationMinutes": 38,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 47.03,
+      "durationMinutes": 38,
+      "polyline": "wrzqEtkqiTBM^sAZs@\\}@l@gA~@wAnL_PjUi[RWfFgHLQ`IwKPYvDeFjAeBnAqBb@w@f@_AZk@\\s@r@}Av@mBz@}BZw@f@qAj@{Ab@qAx@wB\\y@HQN]`@s@PUNWTWrBgCr@{@zD_FhB{BvAgBlDkE`GkHf@q@Ze@R]Vi@Re@Ne@Pm@Lo@Lk@Fk@Fm@@UB_A?e@?o@Gy@Eq@Gi@eAuHsCqSe@aDa@{CoAaJcAmHe@cDYsBq@_F_A}GSoAK{@Gm@ASCc@Ai@Ay@?O@M?S@Q@MFaAT_B`@{AxAsDN]LY|@wBb@cA|@uBd@eAvAgDpA_DxAiDXm@\\s@@CT_@^g@NQNORU|AoAdCiArEsBlCoAfIwDr@]`Ac@DCtCcAVEf@CD?xAAdAFzDNfADrA?nAEbAIt@GfC[hDw@zAe@nDqA`HyCzBaAtBaAjAq@fByArAwAlAiBhA{BvA_F~Nsh@d@qCLeCEuCOoBMkA_@cBi@aB}a@yv@_AcCe@qBUuASaCGaDJwCP_BVwA^wA^aAd@qAbAiB`BoBbHuFdAgA|@{Af@qB~BoR~Eqa@n@_Eh@sAPa@|AaCpEaFdAmB`@qAPqAl@{GRkA`AqCdAwBhAiAbD}B~@q@`@e@HKh@q@f@gAbCqEvAcBdAg@vC}@tBw@`Ag@|AaBx@cBlBeF`A_BpJ{H|@sAv@kBdAcDxA{Ef@sBTwB?{AJiFVcDZiBbAcDdBuFz@eBp@u@rA_A~@_@tA]nDm@zAc@`Ao@bA_A|FeIn@kAj@eBVgBDcBM_Ca@wBq@eBkAwAuAcAmAg@cAKmBa@qAm@eA}@SUa@c@w@iB{CoLiCyJeA{Dk@eBiAkC}BgFiEqIeEgJaC{Ey@eAo@i@qAy@qAu@o@c@c@e@y@oAi@wAYkA_@wA_@aA[i@gAyAuBiBs@_Aq@aAa@gAa@kB_@kBc@{BgAqCqBgCmGaHwDqE_DiDiCaDo@kAO_@a@iAWmAUuAM{ASoFGcD@_D@iCEaD_@{FIwBAaCDyDJ}CZ{KDaCC}BOaB}@wKKwCAk@AoBXgOTeDV_BnB}IpAiE\\u@f@_A~@mAjEaEx@}@fLqOdAwA`AcBdAuB`A_ClBwGnAiDd@w@n@}@xAkAxAc@dCa@dC_@~@WfAk@l@e@dAoAPUj@yA^}Az@{Fl@sCp@_CfAiCnA_CrB{CvAwApEkD~MaKtB}AbAcApBsC`BiDfAcEb@kCVmCH}CCcCQoHa@cSCkAE{@MqBY}Bg@oCoBwJ_AeF]iDMuBGmDJgHLaH?}@AoAEyAQkC]qCk@mCk@uBq@kBk@mAi@eA_PwWoGaKiCkE}BwDeN{ToF}IwFeJwIsNiD}FyBeD_BsCyAaCMUEIuAyBiA}BuA{DgAkEmA}Fy@cGiB_KkB{KmB_L{H{d@g@eGIcCImCAOQiGOeFWmCi@}C{DoO[_BQgBQgBK_BC}B?gADqD?K?uHSkCi@gCeA{B}DaGyBoDeAcC_AgCm@wBsAkG_CeKgDiOeFiTMm@CIc@oBmDeO{CuN}AiHeAmGsE{a@CQi@}Em@{EG{A@}ARqDv@gEBKvAuC`BwBf@e@b@a@tJmFfBmBn@{Af@sBR{Bo@wP?cCJcBL_Bv@}DzAqDlFkIz@qDJqDGkBw@_Fk@wEAcCZiCbAsCpDqFr@eBb@qC\\aGDu@\\qFpAaFlAiC~AgBxGqG|AkCbAiCnCqI?AR{@pCqIzCsG`AcBxBmEf@aAxKaTvAsCx@aB`CmEFMdCoFrCsFx@eBBGvAkBb@sArBkCjA{A~DqCd@M~WgITIv@Y~CcA|dAa\\\\K|TcHtHaC`@MtFgBnUoHJC|GuBvGsBhBm@pBo@hB{@jB}A~AaB`BaDxA{Et@mBz@eAbBuAjBo@xBW|Be@fBe@f@]~AiArC}C|@eB|@_Ch@_BfAmBlAsAFE"
+    },
+    "details": {
+      "shortTitle": "Camp Verde to the Mogollon Rim on SR 260",
+      "subtitle": "AZ-260 — Camp Verde to SR 87 junction",
+      "region": "Yavapai and Coconino counties, Arizona",
+      "highway": "AZ-260",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Watch for changing temperatures, storms and winter closures on the climb. Check AZ 511 before leaving Camp Verde.",
+      "waypoints": [
+        {
+          "lat": 34.547804,
+          "lng": -111.833066
+        },
+        {
+          "lat": 34.521276,
+          "lng": -111.77543
+        },
+        {
+          "lat": 34.501617,
+          "lng": -111.721856
+        },
+        {
+          "lat": 34.506704,
+          "lng": -111.652638
+        },
+        {
+          "lat": 34.509261,
+          "lng": -111.555967
+        },
+        {
+          "lat": 34.471637,
+          "lng": -111.44929
+        },
+        {
+          "lat": 34.458741,
+          "lng": -111.438445
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/route-260-to-87",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Camp Verde",
+      "endName": "SR 87 junction"
+    }
+  },
+  {
+    "state": "AZ",
+    "title": "Clints Well to Winslow on SR 87",
+    "highway": "AZ-87",
+    "description": "Follow SR 87 northeast through ponderosa country. The forest opens into long views across the plateau before the road reaches Winslow near historic Route 66.",
+    "accessNote": "Check AZ 511 for snow, strong winds and closures. Plan fuel before leaving the Clints Well area and watch for wildlife.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 34.552425,
+      "lng": -111.303924
+    },
+    "via": [
+      {
+        "lat": 34.603058,
+        "lng": -111.237843
+      },
+      {
+        "lat": 34.624638,
+        "lng": -111.151765
+      },
+      {
+        "lat": 34.666765,
+        "lng": -111.107572
+      },
+      {
+        "lat": 34.729813,
+        "lng": -111.073702
+      },
+      {
+        "lat": 34.897701,
+        "lng": -110.857519
+      },
+      {
+        "lat": 34.982456,
+        "lng": -110.716864
+      }
+    ],
+    "end": {
+      "lat": 35.019868,
+      "lng": -110.699198
+    },
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/route-260-to-87",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/",
+      "https://azdot.gov/about/historic-and-scenic-roads/list-historic-roads",
+      "https://azdot.gov/adot-blog/throwback-thursday-turning-point"
+    ],
+    "photos": [
+      {
+        "title": "Sunset to Moonrise Along AZ 87 (15153640735).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Sunset_to_Moonrise_Along_AZ_87_%2815153640735%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sunset_to_Moonrise_Along_AZ_87_(15153640735).jpg",
+        "attribution": "cogdogblog",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Panorama of SR 87 south of Winslow at sunset — cogdogblog, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "La Posada entrance Winslow AZ 2026-04-06 12-03-15 1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/La_Posada_entrance_Winslow_AZ_2026-04-06_12-03-15_1.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:La_Posada_entrance_Winslow_AZ_2026-04-06_12-03-15_1.jpg",
+        "attribution": "G. Edward Johnson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "La Posada entrance in Winslow near the finish — G. Edward Johnson, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 81.43,
+    "durationMinutes": 74,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "distanceKm": 81.43,
+      "durationMinutes": 74,
+      "polyline": "uo{qEn`jfTK}WCcHOe`@CoCE_AO_BQ}AW}AWeA]qAk@wAc@_Ak@eAq@cA_AiA{C}CcXeXcHeHuSyScZiZyi@_j@_JaJeEgEo^w^{MaN}M{MwQeRcEaE}BeB}BoBoAmAcAmAu@wAu@oBa@aBk@eCq@qBk@yAu@iBw@{A{@cBs@iAi@q@y@aAs@y@s@w@y@u@iBeB{@y@gAcAs@o@cAq@{@k@oAs@uAu@}Aw@yAw@cAo@_Aq@mAcAyBwBGKqAeBiAiBcAmBo@wAkAkCs@cBuEyKs@qBe@aC[yCGmDJoBNmBl@yCtAuDh@mAj@uB`@}BNiC?mCIaBO{Ac@mCsB}KiAuGu@kE_@qCYaCS}BWuEQaIImLGgP]sm@A}BAuAMyR?q@?}GEoBO{AOmAe@aB_@y@}@wAkJkKkF}FwCgDOQqCgD_@_@i@cAsAkC_A{B{CqJwC}JeDqKuCoJ}CsJsB{GgBeGiBgGkAwDa@uAaC{HcFoP_C{Hq@eEUyCAqCH{CJkDC{CQ{Cq@qFo@mEOqAm@aEwBuQOsAcBuMiAwIeCmSsAyJa@kEY}EKuC@wGFeUHcQE_DOsD[{Fo@oIImASoEs@aLk@kEw@{D{Jsa@_@{AyAoFiBuEoD_HeBeC}BeB{BaAkB[gBI}BHqCNcNp@{DFwDGmHu@kJoAa\\iEoDo@{KaA{DFo[tD_ENoDE}Ei@k_@uGkEg@oBGmCIgBDeIdAyF`BiClAgCxA}ExDuEdDsB`AmExAiEv@}_@jCaJ?oCQyFu@kPiDwGyB_FqCoOcL_EiCeC}@qRqFwHcCiC}A{EkEu`@{`@eDcDcP_PyFqE{BwAs^kSsVkN_FmDkCiCy[}^eBwBaBqDg@yCUmEVeKIuBO}Ac@_CUq@a@oAak@{hAqa@yx@sGoMc~Ao~C}KsT{HsOk]_r@}BaEcBkBmDcCaMsEqD_BsG}CqGmDqNkJcJqHkzDqtDolAajA_VmUkT{UsDqEauBamCw@eA}EiGiEqFeEmFkDiEuHwJkDqEgDiEsE_GeHcJqDsEqFmHsEkG{E_HuEcHiDeFaCsDsA{BuCyEaAaBcEaHyEmImBmDkAyBu@wAg@aAmDyGoDyGsE{IqAaCoCeFkFwJkCeF}BqEgCyEsCqFqBsDqBuD_CsEeCwEkBmDaB{CqBwDuB_EwBcEcCqEkCcFgBgDwB_EoD}GuAiCqByDkBmDcE}HmDyGsB{DaDeGkBmD_B{CaAiBkAwBeAoByAsCeBaD}BqEeCsEuBaEsB{DQ[{C}F_EwHqEqIqByDqCgFsBwDoFeKyAsCaFcJ{C}F}AuC}@cBoA_CiC}EeC}EgCsEgBiDuCuFaCoE}AsCgBkDsBwD_BwC{AuCeBcDuAmC}BuEkCoFmCcGiBaEeBcEgAmCeAmCyCwHkB{EuAsDyB}FcBqE_BeEoAaDaBkE{CcIiAwCyB}FOe@oJuVwKoYmEmLYq@aBcEeHqQaPw]mQ_`@cUsf@oSoc@qI_RaQg_@kTge@qRab@_Pq]}Qw`@uK{UwPcZaPeVcX_^sIqJsHuHeEwE_@_@kSeT_B}A_@]OOeIqH}@y@q@k@{AqAoEsDg[kVuImGiF_DqF}CoE{ByF_CkGuBcHsBoFoAkCi@iF}@uMeBePgB_Fk@]E[C{KyAw@McCa@qBYiASw@MkDu@cASiBc@cD_Aw@Ui@O}EaBiEiBsAi@gAc@kBs@a@Sk@Wu@]o@W_@QUMi@["
+    },
+    "details": {
+      "shortTitle": "Clints Well to Winslow on SR 87",
+      "subtitle": "AZ-87 — Clints Well area to Winslow",
+      "region": "Coconino and Navajo counties, Arizona",
+      "highway": "AZ-87",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check AZ 511 for snow, strong winds and closures. Plan fuel before leaving the Clints Well area and watch for wildlife.",
+      "waypoints": [
+        {
+          "lat": 34.552425,
+          "lng": -111.303924
+        },
+        {
+          "lat": 34.603058,
+          "lng": -111.237843
+        },
+        {
+          "lat": 34.624638,
+          "lng": -111.151765
+        },
+        {
+          "lat": 34.666765,
+          "lng": -111.107572
+        },
+        {
+          "lat": 34.729813,
+          "lng": -111.073702
+        },
+        {
+          "lat": 34.897701,
+          "lng": -110.857519
+        },
+        {
+          "lat": 34.982456,
+          "lng": -110.716864
+        },
+        {
+          "lat": 35.019868,
+          "lng": -110.699198
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/route-260-to-87",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/",
+        "https://azdot.gov/about/historic-and-scenic-roads/list-historic-roads",
+        "https://azdot.gov/adot-blog/throwback-thursday-turning-point"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Clints Well area",
+      "endName": "Winslow"
+    }
+  }
+]

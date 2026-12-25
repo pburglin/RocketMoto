@@ -220,3 +220,16 @@ Two other leads remain on hold. The continuation of SR 80 east of Douglas shares
 [US 89](arizona-us89.json) follows the opening leg of the [Motorcycle Roads ride](https://www.motorcycleroads.com/motorcycle-roads/arizona/grand-canyon-south-rim) along [ADOT’s historic Flagstaff–Cameron highway](https://azdot.gov/about/historic-and-scenic-roads/list-historic-roads). The original calculation included two U-turns and 2.25 km of buffered overlap with Desert View Drive. Revised endpoints and fewer intermediate stops kept the track northbound throughout. The ride finishes south of SR 64. A second comparison with 359 public and 38 staged tracks found no overlap.
 
 OSRM returned 69.32 km entirely on US 89 with no U-turns and a maximum 5 m snap. All 696 samples in each direction fell within 14 m of the corresponding path using [ADOT feature 5924](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6), vertices 110–1160 inclusive. The two reviewed CC BY-SA 2.0 images show open country north of Flagstaff and the Cameron Trading Post beyond the endpoint. The latter is a destination photo. Check [AZ 511](https://www.az511.gov/) for current conditions.
+
+### Verde Valley and Winslow · December 24, 2026
+
+[Two separate highway proposals](arizona-rim-highways.json) follow the [Camp Verde ride and its suggested Winslow continuation](https://www.motorcycleroads.com/motorcycle-roads/arizona/route-260-to-87). The gap between them deliberately avoids the existing Lake Mary Road ride. Neither route showed buffered overlap against 359 public tracks, 39 earlier proposals or the other new route.
+
+| Highway | [ADOT](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6) feature and inclusive vertices | OSRM distance | Max snap | Track / agency samples | Max separation either way |
+| --- | --- | ---: | ---: | ---: | ---: |
+| SR 260 from Camp Verde toward SR 87 | 3332 · 1480–3890 | 47.03 km | 4 m | 472 / 471 | 7.3 m |
+| SR 87 northeast of Clints Well to Winslow | 3263 · 9250–11435 | 81.43 km | 2 m | 816 / 816 | 6.4 m |
+
+Both calculations stayed on the named highway with zero U-turns. The generic highway heuristic counted 89.6% on SR 87 because 8.51 km used the SR reference instead of AZ. Both references match the same road. See [ADOT’s account of the paved Clints Well–Winslow section](https://azdot.gov/adot-blog/throwback-thursday-turning-point). These checks establish alignment only. Check [AZ 511](https://www.az511.gov/) for current access.
+
+Reviewed Commons images of Fort Verde and clouds above SR 260, plus a sunset panorama along SR 87 and the entrance to La Posada in Winslow. The landmark photos show nearby places. No stop or detour to those sites is encoded. Individual attribution and license links are in the proposal.

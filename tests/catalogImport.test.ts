@@ -168,6 +168,7 @@ const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-us89.json': { routes: 1, photos: 2, tags: 3 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
   'california-j41.json': { routes: 1, photos: 2, tags: 3 },
@@ -482,4 +483,17 @@ test('US 89 stays northbound and ends before the Desert View approach', () => {
   assert.deepEqual(path[0], { lat: 35.24977, lng: -111.55998 });
   assert.deepEqual(path.at(-1), { lat: 35.84311, lng: -111.43426 });
   assert.ok(path.every((p, i) => i === 0 || p.lat >= path[i - 1].lat));
+});
+
+test('Rim highway rides stop before the shared SR 87 segment and resume beyond Lake Mary Road', () => {
+  const [verde, winslow] = extractPayload(buildCatalogImport(readBatch('arizona-rim-highways.json'), owner).sql);
+  const west = decodePolyline5(verde.roadCache.polyline);
+  const east = decodePolyline5(winslow.roadCache.polyline);
+  assert.equal(verde.details.highway, 'AZ-260');
+  assert.deepEqual(west[0], { lat: 34.5478, lng: -111.83307 });
+  assert.deepEqual(west.at(-1), { lat: 34.45875, lng: -111.43843 });
+  assert.equal(winslow.details.highway, 'AZ-87');
+  assert.deepEqual(east[0], { lat: 34.55243, lng: -111.30392 });
+  assert.deepEqual(east.at(-1), { lat: 35.01987, lng: -110.6992 });
+  assert.ok(east.every(p => p.lng > -111.31));
 });
