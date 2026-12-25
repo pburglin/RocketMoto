@@ -10,7 +10,11 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 RM-001–003. Use separate Antigravity agents for route onboarding, detailed review and corrections. Use Codex as backup. Assign each agent its own research file. Return the proposed change, sources, validation result and unresolved issues to the coordinator. Keep status and release decisions in this pipeline. First assignments cover Arizona candidates, Huntington Canyon and Peak to Peak.
 
-The Peak to Peak advisory passed 585 local tests, typecheck and build. It applies to the original ID and title only and travels with newly saved or refreshed offline packages. Local Chrome at 390 and 1366 px verified the warning, source link, Google Maps area and offline restart. Fresh backup restore passed 11 checks with only known extension privilege differences. Pending deployment.
+The Peak to Peak advisory passed 585 local tests, typecheck and build. It applies to the original ID and title only and travels with newly saved or refreshed offline packages. Local Chrome at 390 and 1366 px verified the warning, source link, Google Maps area and offline restart. Fresh backup restore passed 11 checks with only known extension privilege differences.
+
+At 00:44 Arizona, GitHub main 4c1ed13 reached Netlify deploy 6b2e1ea285f3c0facabc31ef. Live offline assets matched. Chrome verified the advisory, area link and offline restart at 390 px. One desktop service worker wait expired at 24 seconds. Both fresh 1366 px repeats passed with a 60-second limit. Cause unconfirmed.
+
+Review drafts for [Arizona](catalog/research/arizona-onboarding.md), [Huntington Canyon](catalog/research/huntington-canyon.md) and [Peak to Peak](catalog/research/peak-to-peak.md) remain unpublished. Northern SR 188 overlaps AZ-188 to Mesa. Check the southern segment ending at Roosevelt Lake Bridge against all tracks. Keep Huntington Canyon on hold for the SR 264 detour.
 
 ### Offline verification and track review · 00:37 Arizona
 
