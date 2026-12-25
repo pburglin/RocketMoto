@@ -270,3 +270,9 @@ Public read returned 418 distinct IDs and zero duplicates. All IDs appeared in s
 On e488c13 Chrome verified all 11 technical fallback routes in both directions at 390 and 1366 px. Each of 44 cases compared section order, source attribution and exact geometry across online, offline page and Ride Mode GPX. The Harquahala label fix passed both locally and live. These browser checks do not test physical GPS recovery.
 
 The 95% target requires 398 rides per field. Distance and duration cover 418, surface 294, difficulty 284, elevation gain, peak and profile 244 each, direction 33, surface breakdown 36, technical sections 20. Counts include matching reviewed fallback data. [Arizona bend evidence](catalog/README.md#arizona-centerline-bend-review--december-25-2026).
+
+### December 25, 2026 · 426 public routes
+
+The public index has 426 unique IDs, zero duplicates. The 415-route sweep plus 11 individually verified additions covers every ID in both Explore and direct-link results. The five new [Turkish rides](catalog/research/turkey-access.md) passed live Chrome and WebKit at 390 and 1366 px, including map, photo attribution and exact forward and return GPX tracks. Repeat the complete sweep after the final imports.
+
+The reviewed briefing report requires 405 rides per field to meet 95%. Distance and duration cover 426 rides each. Surface covers 302, difficulty 292, elevation gain, peak and profile 249 each, direction 36, surface breakdown 36 and technical sections 20.
