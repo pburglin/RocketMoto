@@ -632,7 +632,7 @@ export function evaluateRideProgress(params: {
     recoveryHint = 'GPS fix is over 30 seconds old — position may lag. Move to clearer sky view or tap Retry GPS.';
   } else if (typeof accuracyMeters === 'number' && Number.isFinite(accuracyMeters) && accuracyMeters > GPS_WEAK_ACCURACY_METERS) {
     gpsStatus = 'weak_accuracy';
-    recoveryHint = `GPS accuracy is wide (±${Math.round(accuracyMeters)} m). Off-course cues may be noisy in canyons or tree cover.`;
+    recoveryHint = 'GPS accuracy is weak. Move to a clearer sky view if safe — off-course cues may be noisy in canyons or tree cover.';
   }
 
   if (trackPoints.length === 0) {

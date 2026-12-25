@@ -537,7 +537,7 @@ export function RouteConditionsPanel({
               className="input"
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
-              placeholder="e.g. Deep washout near creek crossing at mile 6"
+              placeholder="e.g. Deep washout near creek crossing"
               maxLength={140}
               required
             />

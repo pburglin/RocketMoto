@@ -1,4 +1,4 @@
-import { haversineKm, polylineDistanceKm } from './geo.ts';
+import { formatDistance, formatElevation, haversineKm, KM_PER_MILE, polylineDistanceKm } from './geo.ts';
 import {
   buildGpxTrackXml,
   isTrailRoute,
@@ -6,7 +6,7 @@ import {
   ONE_WAY_ROUTE_WARNING,
 } from './trailFidelity.ts';
 import { assessTrackAlignment } from './trackAlignment.ts';
-import type { LatLng, RouteItem } from '../types.ts';
+import type { DistanceUnit, LatLng, RouteItem } from '../types.ts';
 
 export type ConfidenceTier =
   | 'verified_track'
@@ -126,7 +126,8 @@ const LOOP_CLOSURE_KM = 0.5;
 const MIN_LOOP_DISTANCE_KM = 1.5;
 const DEFAULT_DEVIATION_THRESHOLD_KM = 0.15;
 const BYPASS_MIN_POINTS = 2;
-const METERS_TO_FEET = 3.28084;
+const METERS_PER_FOOT = 0.3048;
+const METERS_TO_FEET = 1 / METERS_PER_FOOT;
 export const MAX_GPX_BYTES = 5 * 1024 * 1024;
 const MAX_SHAPING_WAYPOINTS = 18;
 export const MAX_PRESERVED_TRACK_POINTS = 5000;
@@ -610,6 +611,22 @@ export function buildRouteDownload(
   });
 }
 
+export function formatShortOffset(meters: number, unit: DistanceUnit = 'km'): string {
+  if (!Number.isFinite(meters) || meters <= 0) {
+    return unit === 'mi' ? '0 ft' : '0 m';
+  }
+  if (unit === 'mi') {
+    if (meters >= 0.1 * KM_PER_MILE * 1000) {
+      return formatDistance(meters / 1000, 'mi', 2);
+    }
+    return formatElevation(meters / METERS_PER_FOOT, 'mi');
+  }
+  if (meters >= 1000) {
+    return formatDistance(meters / 1000, 'km', 2);
+  }
+  return `${Math.round(meters)} m`;
+}
+
 /**
  * Classifies route confidence strictly from explicit evidence.
  * NEVER infers verification from a cached OSRM/road path alone.
@@ -618,6 +635,7 @@ export function assessRouteConfidence(
   route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified' | 'waypoints' | 'updatedAt' | 'createdAt'>,
   roadGeometry: LatLng[] | null | undefined,
   provenance: RouteProvenanceMeta = {},
+  unit: DistanceUnit = 'km',
 ): RouteConfidenceAssessment {
   const isTrail = isTrailRoute(route);
   const hasMatchedRoad = isValidTrack(roadGeometry);
@@ -637,7 +655,7 @@ export function assessRouteConfidence(
         alignment.endpointMismatch && 'Start or finish differs.',
         alignment.outOfOrder && 'Waypoints occur out of order.',
         Number.isFinite(alignment.maxOffsetMeters) && alignment.maxOffsetMeters > 0 &&
-          `Largest offset about ${Math.round(alignment.maxOffsetMeters)} m.`,
+          `Largest offset about ${formatShortOffset(alignment.maxOffsetMeters, unit)}.`,
       ].filter(Boolean).join(' ');
       return {
         tier: 'insufficient_evidence',
@@ -1033,6 +1051,25 @@ export function pointToPolylineDistanceKm(p: LatLng, polyline: LatLng[]): number
   return best;
 }
 
+export function formatNavigationDeviationSummary(
+  report: Pick<
+    NavigationDeviationReport,
+    'hasDeviation' | 'bypassDetected' | 'loopDetected' | 'maxDeviationKm' | 'deviationPercent'
+  >,
+  unit: DistanceUnit = 'km',
+): string {
+  const maxDist = formatDistance(report.maxDeviationKm, unit, 2);
+  if (report.bypassDetected) {
+    return report.loopDetected
+      ? `Loop / trail bypass detected: path diverges up to ${maxDist} (${report.deviationPercent}% of track) while start and finish match.`
+      : `Trail bypass detected: path diverges up to ${maxDist} (${report.deviationPercent}% of track) from the reference line.`;
+  }
+  if (report.hasDeviation) {
+    return `Navigation deviation up to ${maxDist} (${report.deviationPercent}% of track differs from reference).`;
+  }
+  return 'Tracks align within tolerance.';
+}
+
 /**
  * Detects navigation deviations between a reference track (e.g. preserved GPX or
  * verified trail track) and a candidate track (e.g. calculated road route or
@@ -1043,9 +1080,10 @@ export function pointToPolylineDistanceKm(p: LatLng, polyline: LatLng[]): number
 export function detectNavigationDeviations(
   referenceTrack: LatLng[],
   candidateTrack: LatLng[],
-  options: { thresholdKm?: number } = {},
+  options: { thresholdKm?: number; unit?: DistanceUnit } = {},
 ): NavigationDeviationReport {
   const thresholdKm = options.thresholdKm ?? DEFAULT_DEVIATION_THRESHOLD_KM;
+  const unit: DistanceUnit = options.unit ?? 'km';
   const refPts = isValidTrack(referenceTrack) ? referenceTrack : [];
   const candPts = isValidTrack(candidateTrack) ? candidateTrack : [];
   const referenceDistanceKm = polylineDistanceKm(refPts);
@@ -1123,14 +1161,16 @@ export function detectNavigationDeviations(
     endpointsMatch &&
     (reverseDeviated >= BYPASS_MIN_POINTS || segments.length > 0);
 
-  let summary = 'Tracks align within tolerance.';
-  if (bypassDetected) {
-    summary = loopDetected
-      ? `Loop / trail bypass detected: path diverges up to ${maxDev.toFixed(2)} km (${deviationPercent}% of track) while start and finish match.`
-      : `Trail bypass detected: path diverges up to ${maxDev.toFixed(2)} km (${deviationPercent}% of track) from the reference line.`;
-  } else if (hasDeviation) {
-    summary = `Navigation deviation up to ${maxDev.toFixed(2)} km (${deviationPercent}% of track differs from reference).`;
-  }
+  const summary = formatNavigationDeviationSummary(
+    {
+      hasDeviation,
+      bypassDetected,
+      loopDetected,
+      maxDeviationKm: maxDev,
+      deviationPercent,
+    },
+    unit,
+  );
 
   return {
     hasDeviation,
@@ -1151,15 +1191,21 @@ export function formatCorrectionReportDetails(params: {
   note: string;
   proposedPoints: LatLng[];
   deviation: NavigationDeviationReport | null;
+  unit?: DistanceUnit;
 }): string {
   const coords = params.proposedPoints
     .map((p, idx) => `${idx + 1}: ${p.lat.toFixed(5)},${p.lng.toFixed(5)}`)
     .join('; ');
+  const deviationSummary = params.deviation
+    ? params.unit
+      ? formatNavigationDeviationSummary(params.deviation, params.unit)
+      : params.deviation.summary
+    : '';
   const parts = [
     'Map-based track correction proposal',
     params.note.trim(),
     params.proposedPoints.length > 0 ? `Proposed points (${params.proposedPoints.length}): ${coords}` : '',
-    params.deviation ? `Deviation check: ${params.deviation.summary}` : '',
+    deviationSummary ? `Deviation check: ${deviationSummary}` : '',
   ].filter(Boolean);
   return parts.join(' | ');
 }

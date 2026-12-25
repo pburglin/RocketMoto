@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Bike, Check, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
-import { kmToMiles, milesToKm } from '../lib/geo';
+import { formatDistance } from '../lib/geo';
+import { distanceInputToKm, KM_PER_MILE, kmToDistanceInput } from '../lib/tripPlanner';
+import type { DistanceUnit } from '../types';
 import {
   BIKE_SKILL_LEVELS,
   BIKE_TERRAIN_OPTIONS,
@@ -15,9 +17,25 @@ import {
 import { useRiderPrefs } from '../lib/useRiderPrefs';
 import './RiderExperience.css';
 
-function formatRangeValue(rangeKm: number, unit: 'mi' | 'km'): string {
-  const val = unit === 'mi' ? kmToMiles(rangeKm) : rangeKm;
-  return `${Math.round(val)} ${unit}`;
+function getBikeRangeLimits(unit: DistanceUnit): { min: number; max: number } {
+  if (unit === 'mi') {
+    return {
+      min: Math.ceil((MIN_BIKE_RANGE_KM / KM_PER_MILE) * 10) / 10,
+      max: Math.floor((MAX_BIKE_RANGE_KM / KM_PER_MILE) * 10) / 10,
+    };
+  }
+  return {
+    min: MIN_BIKE_RANGE_KM,
+    max: MAX_BIKE_RANGE_KM,
+  };
+}
+
+function formatRangeValue(rangeKm: number, unit: DistanceUnit): string {
+  return formatDistance(rangeKm, unit, 0);
+}
+
+function formatRangeInput(rangeKm: number, unit: DistanceUnit): string {
+  return String(kmToDistanceInput(rangeKm, unit, unit === 'mi' ? 1 : 1));
 }
 
 export function GaragePanel() {
@@ -78,15 +96,48 @@ function GaragePanelInner({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [rangeInput, setRangeInput] = useState(distanceUnit === 'mi' ? '180' : '290');
+  const [rangeInputUnit, setRangeInputUnit] = useState<DistanceUnit>(distanceUnit);
+  const [originalRangeKm, setOriginalRangeKm] = useState<number | null>(null);
+  const [dirtyRangeKm, setDirtyRangeKm] = useState<number | null>(null);
+  const [rangeDirty, setRangeDirty] = useState(false);
   const [skill, setSkill] = useState<BikeSkillLevel>('Intermediate');
   const [terrain, setTerrain] = useState<string[]>(['paved', 'curves']);
   const [makeActive, setMakeActive] = useState(true);
   const [formError, setFormError] = useState<string | null>(null);
 
+  const rangeLimits = getBikeRangeLimits(distanceUnit);
+  const canonicalRangeKm = !rangeDirty && originalRangeKm !== null ? originalRangeKm : dirtyRangeKm;
+  const displayedRangeInput =
+    rangeInputUnit !== distanceUnit && canonicalRangeKm !== null && Number.isFinite(canonicalRangeKm)
+      ? formatRangeInput(canonicalRangeKm, distanceUnit)
+      : rangeInput;
+
+  const displayedRangeNum = Number(displayedRangeInput);
+  const rangeInputMin =
+    canonicalRangeKm !== null &&
+    sanitizeBikeRangeKm(canonicalRangeKm) !== null &&
+    Number.isFinite(displayedRangeNum) &&
+    displayedRangeNum < rangeLimits.min
+      ? displayedRangeNum
+      : rangeLimits.min;
+
+  useLayoutEffect(() => {
+    if (rangeInputUnit === distanceUnit) return;
+    if (canonicalRangeKm !== null && Number.isFinite(canonicalRangeKm)) {
+      setRangeInput(formatRangeInput(canonicalRangeKm, distanceUnit));
+    }
+    setRangeInputUnit(distanceUnit);
+  }, [canonicalRangeKm, distanceUnit, rangeInputUnit]);
+
   const openAdd = () => {
+    const defaultInput = distanceUnit === 'mi' ? '180' : '290';
     setEditingId(null);
     setName('');
-    setRangeInput(distanceUnit === 'mi' ? '180' : '290');
+    setRangeInput(defaultInput);
+    setRangeInputUnit(distanceUnit);
+    setOriginalRangeKm(null);
+    setDirtyRangeKm(distanceInputToKm(Number(defaultInput), distanceUnit));
+    setRangeDirty(true);
     setSkill('Intermediate');
     setTerrain(['paved', 'curves']);
     setMakeActive(true);
@@ -97,7 +148,11 @@ function GaragePanelInner({
   const openEdit = (bike: GarageBike) => {
     setEditingId(bike.id);
     setName(bike.name);
-    setRangeInput(String(Math.round(distanceUnit === 'mi' ? kmToMiles(bike.rangeKm) : bike.rangeKm)));
+    setRangeInput(formatRangeInput(bike.rangeKm, distanceUnit));
+    setRangeInputUnit(distanceUnit);
+    setOriginalRangeKm(bike.rangeKm);
+    setDirtyRangeKm(null);
+    setRangeDirty(false);
     setSkill(bike.skill);
     setTerrain(bike.terrain.length > 0 ? [...bike.terrain] : []);
     setMakeActive(bike.id === activeBikeId);
@@ -118,13 +173,15 @@ function GaragePanelInner({
       setFormError('Enter a motorcycle name (e.g. Yamaha Tenere 700).');
       return;
     }
-    const rawNum = Number(rangeInput);
-    const rangeKmCandidate = distanceUnit === 'mi' ? milesToKm(rawNum) : rawNum;
-    const rangeKm = sanitizeBikeRangeKm(rangeKmCandidate);
+    let rangeKm: number | null;
+    if (!rangeDirty && originalRangeKm !== null) {
+      rangeKm = originalRangeKm;
+    } else {
+      const rangeKmCandidate = dirtyRangeKm;
+      rangeKm = rangeKmCandidate !== null ? sanitizeBikeRangeKm(rangeKmCandidate) : null;
+    }
     if (rangeKm === null) {
-      const minLabel = distanceUnit === 'mi' ? Math.round(kmToMiles(MIN_BIKE_RANGE_KM)) : MIN_BIKE_RANGE_KM;
-      const maxLabel = distanceUnit === 'mi' ? Math.round(kmToMiles(MAX_BIKE_RANGE_KM)) : MAX_BIKE_RANGE_KM;
-      setFormError(`Enter a range between ${minLabel} and ${maxLabel} ${distanceUnit}.`);
+      setFormError(`Enter a range between ${rangeLimits.min} and ${rangeLimits.max} ${distanceUnit}.`);
       return;
     }
 
@@ -228,11 +285,23 @@ function GaragePanelInner({
                 id="garage-bike-range"
                 type="number"
                 className="input tabular"
-                value={rangeInput}
-                onChange={(e) => setRangeInput(e.target.value)}
-                min={distanceUnit === 'mi' ? 10 : 15}
-                max={distanceUnit === 'mi' ? 930 : 1500}
-                step="1"
+                value={displayedRangeInput}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  setRangeInput(raw);
+                  setRangeInputUnit(distanceUnit);
+                  setRangeDirty(true);
+                  const trimmed = raw.trim();
+                  const parsed = Number(trimmed);
+                  setDirtyRangeKm(
+                    trimmed !== '' && Number.isFinite(parsed)
+                      ? distanceInputToKm(parsed, distanceUnit)
+                      : null,
+                  );
+                }}
+                min={rangeInputMin}
+                max={rangeLimits.max}
+                step="any"
                 required
               />
             </div>

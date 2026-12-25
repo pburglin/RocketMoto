@@ -9,6 +9,7 @@ import {
   formatCoord,
   formatDistance,
   formatDuration,
+  formatElevation,
   lookupAddressOnline,
   polylineDistanceKm,
 } from '../lib/geo';
@@ -20,6 +21,7 @@ import {
   MAX_GPX_BYTES,
   buildEditorProvenancePayload,
   detectNavigationDeviations,
+  formatNavigationDeviationSummary,
   parseGpxXml,
   sanitizeHttpsUrl,
   type RouteProvenanceMeta,
@@ -34,7 +36,27 @@ import {
   waypointsEqual,
   type RoadRouteResult,
 } from '../lib/routing';
-import type { LatLng, RouteItem, RouteTag, SurfaceType } from '../types';
+import type { DistanceUnit, LatLng, RouteItem, RouteTag, SurfaceType } from '../types';
+
+const METERS_PER_FOOT = 0.3048;
+
+function elevationFtToDisplayInput(canonicalFt: string, unit: DistanceUnit): string {
+  const trimmed = canonicalFt.trim();
+  if (!trimmed) return '';
+  if (unit === 'mi') return canonicalFt;
+  const ft = Number(trimmed);
+  if (!Number.isFinite(ft)) return '';
+  return String(Math.round(ft * METERS_PER_FOOT));
+}
+
+function displayElevationToCanonicalFt(raw: string, unit: DistanceUnit): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const num = Number(trimmed);
+  if (!Number.isFinite(num)) return '';
+  if (unit === 'mi') return trimmed;
+  return String(Math.round(num / METERS_PER_FOOT));
+}
 import '../styles/ride-briefing.css';
 
 const ALL_TAGS: RouteTag[] = [
@@ -71,6 +93,8 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   );
   const [elevationGainFt, setElevationGainFt] = useState(String(existing?.elevationGainFt ?? 0));
   const [peakElevationFt, setPeakElevationFt] = useState(String(existing?.peakElevationFt ?? 0));
+  const [elevationGainDraft, setElevationGainDraft] = useState<{ unit: DistanceUnit; raw: string } | null>(null);
+  const [peakElevationDraft, setPeakElevationDraft] = useState<{ unit: DistanceUnit; raw: string } | null>(null);
   const [heroImage, setHeroImage] = useState(existing?.heroImage ?? '/yarnell.webp');
   const [hasCustomArtwork, setHasCustomArtwork] = useState<boolean>(Boolean(existing?.hasCustomArtwork));
   const [tags, setTags] = useState<Set<RouteTag>>(new Set(existing?.tags ?? ['scenic', 'curves']));
@@ -88,7 +112,12 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const [geoMsg, setGeoMsg] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   // RM-101 & RM-107 provenance / GPX preservation / briefing metadata
-  const [gpxMsg, setGpxMsg] = useState<string | null>(null);
+  const [gpxImportInfo, setGpxImportInfo] = useState<{
+    pointCount: number;
+    distanceKm: number;
+    isLoop: boolean;
+    hasElevationData: boolean;
+  } | null>(null);
   const [gpxError, setGpxError] = useState<string | null>(null);
   const [importedFromGpx, setImportedFromGpx] = useState(false);
   const [importedAt, setImportedAt] = useState<string | null>(null);
@@ -170,6 +199,8 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       setDifficulty(existing.difficulty);
       setElevationGainFt(String(existing.elevationGainFt));
       setPeakElevationFt(String(existing.peakElevationFt));
+      setElevationGainDraft(null);
+      setPeakElevationDraft(null);
       setHeroImage(existing.heroImage);
       setHasCustomArtwork(Boolean(existing.hasCustomArtwork));
       setTags(new Set(existing.tags));
@@ -181,7 +212,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       setNeedsApproxConfirm(false);
       setGpxReplaced(false);
       setGpxHasElevation(false);
-      setGpxMsg(null);
+      setGpxImportInfo(null);
       setGpxError(null);
       setLoadedProvenance({});
       setProvenanceLoadedForId(null);
@@ -426,8 +457,8 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     if (!preservedTrack || preservedTrack.length < 2) return null;
     const candidate = activeCalculatedRoad?.geometry ?? waypoints;
     if (candidate.length < 2) return null;
-    return detectNavigationDeviations(preservedTrack, candidate);
-  }, [preservedTrack, activeCalculatedRoad, waypoints]);
+    return detectNavigationDeviations(preservedTrack, candidate, { unit: distanceUnit });
+  }, [preservedTrack, activeCalculatedRoad, waypoints, distanceUnit]);
 
   if (live && !state.stageSupport) {
     return (
@@ -540,7 +571,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const handleGpxFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const input = e.target;
     const file = input.files?.[0];
-    setGpxMsg(null);
+    setGpxImportInfo(null);
     setGpxError(null);
     if (!file) return;
     if (!file.name.toLowerCase().endsWith('.gpx') && !file.type.includes('gpx') && !file.type.includes('xml')) {
@@ -593,9 +624,14 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
         setElevationGainFt('0');
         setPeakElevationFt('0');
       }
-      setGpxMsg(
-        `Preserved ${parsed.trackPoints.length} GPX track points (${parsed.distanceKm.toFixed(1)} km${parsed.isLoop ? ', loop detected' : ''}${parsed.hasElevationData ? ', elevation profile extracted' : ', no elevation data in file'}). Saving keeps verification off until reviewed.`,
-      );
+      setElevationGainDraft(null);
+      setPeakElevationDraft(null);
+      setGpxImportInfo({
+        pointCount: parsed.trackPoints.length,
+        distanceKm: parsed.distanceKm,
+        isLoop: parsed.isLoop,
+        hasElevationData: parsed.hasElevationData,
+      });
     };
     reader.onerror = () => {
       input.value = '';
@@ -663,7 +699,8 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       return;
     }
     if (!hasDistinctWaypoints(waypoints)) {
-      setFormError('Add at least two distinct waypoints (more than 50 m apart) before saving.');
+      const minSpacingLabel = formatElevation(50 / METERS_PER_FOOT, distanceUnit);
+      setFormError(`Add at least two distinct waypoints (more than ${minSpacingLabel} apart) before saving.`);
       return;
     }
 
@@ -883,7 +920,13 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                 onChange={handleGpxFileUpload}
                 aria-label="Import GPX track file"
               />
-              {gpxMsg && <p role="status" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ok)' }}>{gpxMsg}</p>}
+              {gpxImportInfo && (
+                <p role="status" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ok)' }}>
+                  Preserved {gpxImportInfo.pointCount} GPX track points ({formatDistance(gpxImportInfo.distanceKm, distanceUnit, 1)}
+                  {gpxImportInfo.isLoop ? ', loop detected' : ''}
+                  {gpxImportInfo.hasElevationData ? ', elevation profile extracted' : ', no elevation data in file'}). Saving keeps verification off until reviewed.
+                </p>
+              )}
               {gpxError && (
                 <div role="alert" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                   <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--danger)', flex: '1 1 200px' }}>{gpxError}</p>
@@ -921,7 +964,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                       ? 'Deviation vs preserved GPX'
                       : 'Matches preserved GPX track'}
                 </strong>
-                <span style={{ color: 'var(--ink-muted)' }}>{gpxDeviation.summary}</span>
+                <span style={{ color: 'var(--ink-muted)' }}>{formatNavigationDeviationSummary(gpxDeviation, distanceUnit)}</span>
               </div>
             )}
 
@@ -1122,25 +1165,41 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.75rem' }}>
             <div className="field">
-              <label htmlFor="route-gain">Elevation gain (ft)</label>
+              <label htmlFor="route-gain">Elevation gain ({distanceUnit === 'km' ? 'm' : 'ft'})</label>
               <input
                 id="route-gain"
                 type="number"
                 min="0"
                 className="input"
-                value={elevationGainFt}
-                onChange={(e) => setElevationGainFt(e.target.value)}
+                value={
+                  elevationGainDraft && elevationGainDraft.unit === distanceUnit
+                    ? elevationGainDraft.raw
+                    : elevationFtToDisplayInput(elevationGainFt, distanceUnit)
+                }
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  setElevationGainDraft({ unit: distanceUnit, raw });
+                  setElevationGainFt(displayElevationToCanonicalFt(raw, distanceUnit));
+                }}
               />
             </div>
             <div className="field">
-              <label htmlFor="route-peak">Peak elevation (ft)</label>
+              <label htmlFor="route-peak">Peak elevation ({distanceUnit === 'km' ? 'm' : 'ft'})</label>
               <input
                 id="route-peak"
                 type="number"
                 min="0"
                 className="input"
-                value={peakElevationFt}
-                onChange={(e) => setPeakElevationFt(e.target.value)}
+                value={
+                  peakElevationDraft && peakElevationDraft.unit === distanceUnit
+                    ? peakElevationDraft.raw
+                    : elevationFtToDisplayInput(peakElevationFt, distanceUnit)
+                }
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  setPeakElevationDraft({ unit: distanceUnit, raw });
+                  setPeakElevationFt(displayElevationToCanonicalFt(raw, distanceUnit));
+                }}
               />
             </div>
           </div>
@@ -1201,7 +1260,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             <label>Technical sections (optional, evidence-only)</label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 110px', gap: '0.45rem' }}>
               <input type="text" className="input" placeholder="Section label (e.g. Creek crossing)" value={newTechLabel} onChange={(e) => setNewTechLabel(e.target.value)} />
-              <input type="text" className="input" placeholder="Milepost" value={newTechMilepost} onChange={(e) => setNewTechMilepost(e.target.value)} />
+              <input type="text" className="input" placeholder={distanceUnit === 'km' ? 'KM marker' : 'Milepost'} value={newTechMilepost} onChange={(e) => setNewTechMilepost(e.target.value)} />
             </div>
             <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
               <input type="text" className="input" style={{ flex: '1 1 200px' }} placeholder="Short guidance note (optional)" value={newTechDesc} onChange={(e) => setNewTechDesc(e.target.value)} />

@@ -21,7 +21,7 @@ import { RouteImage } from './RouteImage';
 import { formatSurfaceDifficulty, normalizeDisplayText } from '../lib/artwork';
 import { loadExplorePrefs } from '../lib/explorePreferences';
 import { formatDistance, formatDuration } from '../lib/geo';
-import { HOME_RADIUS_KM, HOME_RADIUS_MILES } from '../lib/nearby';
+import { HOME_RADIUS_KM } from '../lib/nearby';
 import {
   buildRecommendations,
   buildResumeSummary,
@@ -171,7 +171,7 @@ function HomePersonalizationInner({
     return evaluateBikeCompatibility(resume.nextRoute, activeBike, distanceUnit);
   }, [resume.nextRoute, activeBike, distanceUnit]);
 
-  const radiusLabel = distanceUnit === 'mi' ? `${HOME_RADIUS_MILES} mi` : `${HOME_RADIUS_KM} km`;
+  const radiusLabel = formatDistance(HOME_RADIUS_KM, distanceUnit, 0);
 
   const handleDismiss = async (route: RouteItem) => {
     const surface: Exclude<SurfaceType, 'unknown'> | undefined =

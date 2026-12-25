@@ -58,6 +58,12 @@ import {
 import type { EnsureRouteResult } from '../lib/routeRefresh';
 import { createSeedState } from '../data/seed';
 import { haversineKm, lookupLocalPlace, nextStageNumber } from '../lib/geo';
+import {
+  getPreferredGuestOrRegionalUnit,
+  resolveEffectiveDistanceUnit,
+  writeEffectiveDistanceUnit,
+  writeGuestDistanceUnit,
+} from '../lib/distancePreference';
 import { normalizePhotoSource } from '../lib/artwork';
 import { isYouTubeUrl, normalizeMediaSource } from '../lib/video';
 import { buildRouteActivityMap, HOME_RADIUS_KM, resolveEffectiveOrigin, type ActiveLocation } from '../lib/nearby';
@@ -280,13 +286,23 @@ function Store({
   );
 
   const [guestTheme, setGuestTheme] = useState<ThemeMode>('dark');
+  const [guestDistanceUnit, setGuestDistanceUnit] = useState<DistanceUnit>(() =>
+    getPreferredGuestOrRegionalUnit(),
+  );
   const [guestUseCurrentLocation, setGuestUseCurrentLocation] = useState<boolean>(true);
   const [guestAutoRoadRouting, setGuestAutoRoadRouting] = useState<boolean>(false);
 
   const theme: ThemeMode = activeUser?.theme ?? guestTheme;
-  const distanceUnit: DistanceUnit = activeUser?.distanceUnit ?? 'mi';
+  const distanceUnit: DistanceUnit = resolveEffectiveDistanceUnit({
+    activeUserUnit: activeUser?.distanceUnit,
+    guestChoice: guestDistanceUnit,
+  });
   const useCurrentLocation: boolean = activeUser ? activeUser.useCurrentLocation : guestUseCurrentLocation;
   const autoRoadRouting: boolean = activeUser ? activeUser.autoRoadRouting : guestAutoRoadRouting;
+
+  useEffect(() => {
+    writeEffectiveDistanceUnit(distanceUnit);
+  }, [distanceUnit]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -385,6 +401,13 @@ function Store({
 
   const setDistanceUnit = useCallback(
     (unit: DistanceUnit) => {
+      if (!activeUser) {
+        setGuestDistanceUnit(unit);
+        writeGuestDistanceUnit(unit);
+        writeEffectiveDistanceUnit(unit);
+        notify(`Units set to ${unit === 'mi' ? 'miles' : 'kilometers'}`);
+        return;
+      }
       setState((prev) => {
         if (!prev.activeUserId) return prev;
         return {
@@ -392,9 +415,10 @@ function Store({
           users: prev.users.map((u) => (u.id === prev.activeUserId ? { ...u, distanceUnit: unit } : u)),
         };
       });
+      writeEffectiveDistanceUnit(unit);
       notify(`Units set to ${unit === 'mi' ? 'miles' : 'kilometers'}`);
     },
-    [notify],
+    [activeUser, notify],
   );
 
   const setUseCurrentLocation = useCallback(
@@ -1823,7 +1847,16 @@ function Store({
     value.resetDemoData = () => { };
     value.updateProfile = p => write(id => saveProfile(client, id, p), 'Profile updated', undefined, { profileOnly: true });
     value.setTheme = theme => userId ? value.updateProfile({ theme }) : setGuestTheme(theme);
-    value.setDistanceUnit = distanceUnit => value.updateProfile({ distanceUnit });
+    value.setDistanceUnit = nextUnit => {
+      if (!userId) {
+        setGuestDistanceUnit(nextUnit);
+        writeGuestDistanceUnit(nextUnit);
+        writeEffectiveDistanceUnit(nextUnit);
+        notify(`Units set to ${nextUnit === 'mi' ? 'miles' : 'kilometers'}`);
+        return;
+      }
+      return value.updateProfile({ distanceUnit: nextUnit });
+    };
     value.setUseCurrentLocation = enabled => {
       if (!enabled) {
         gpsRequests.cancel();

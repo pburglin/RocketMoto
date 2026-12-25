@@ -14,7 +14,7 @@ import {
   normalizeDisplayText,
 } from '../lib/artwork';
 import { getNextRouteIndex, shouldIgnoreHeroArrowKey } from '../lib/homeKeys';
-import { HOME_RADIUS_KM, HOME_RADIUS_MILES, selectHomeRoutes } from '../lib/nearby';
+import { HOME_RADIUS_KM, selectHomeRoutes } from '../lib/nearby';
 
 export function Home() {
   const { state } = useApp();
@@ -157,10 +157,7 @@ function RiderHome() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [nearbyRoutes, selectedIndex]);
 
-  const radiusLabel =
-    distanceUnit === 'mi'
-      ? `${HOME_RADIUS_MILES} mi`
-      : `${HOME_RADIUS_KM} km`;
+  const radiusLabel = formatDistance(HOME_RADIUS_KM, distanceUnit, 0);
 
   const surfaceLabel = selectedRoute ? formatSurfaceLabel(selectedRoute.surface) : null;
   const difficultyLabel = selectedRoute ? formatDifficultyLabel(selectedRoute.difficulty) : null;
@@ -253,7 +250,7 @@ function RiderHome() {
                   <span className="tabular">
                     {routeStats.distanceFromUserKm !== null
                       ? `${formatDistance(routeStats.distanceFromUserKm, distanceUnit, 0)} from origin`
-                      : '0 mi from origin'}
+                      : `${formatDistance(0, distanceUnit, 0)} from origin`}
                   </span>
                 </span>
               </div>

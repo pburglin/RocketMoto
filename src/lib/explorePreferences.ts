@@ -1,7 +1,7 @@
 import { haversineKm } from './geo.ts';
 import type { ActiveLocation } from './nearby.ts';
-import type { LatLng, RouteTag } from '../types.ts';
-import type { ExploreSortOption, ExploreSurfaceFilter } from './explore.ts';
+import type { DistanceUnit, LatLng, RouteTag } from '../types.ts';
+import { convertDistanceFilterValue, type ExploreSortOption, type ExploreSurfaceFilter } from './explore.ts';
 import {
   clampZoom,
   isValidBounds,
@@ -44,6 +44,7 @@ export interface PersistedExplorePrefs {
   surface: ExploreSurfaceFilter;
   maxFromUser: string;
   maxRouteLength: string;
+  distanceUnit?: DistanceUnit;
   sortBy: ExploreSortOption;
   hideCompleted: boolean;
   origin: ExploreOriginPref;
@@ -227,6 +228,11 @@ export function validateExplorePrefs(raw: unknown): PersistedExplorePrefs | null
       ? (obj.viewMode as ExploreViewMode)
       : 'split';
 
+  const distanceUnit: DistanceUnit | undefined =
+    obj.distanceUnit === 'mi' || obj.distanceUnit === 'km'
+      ? obj.distanceUnit
+      : undefined;
+
   return {
     version: EXPLORE_PREFS_VERSION,
     query,
@@ -234,6 +240,7 @@ export function validateExplorePrefs(raw: unknown): PersistedExplorePrefs | null
     surface,
     maxFromUser: sanitizeDistanceInput(obj.maxFromUser),
     maxRouteLength: sanitizeDistanceInput(obj.maxRouteLength),
+    ...(distanceUnit ? { distanceUnit } : {}),
     sortBy,
     hideCompleted: Boolean(obj.hideCompleted),
     origin: sanitizeOrigin(obj.origin),
@@ -327,9 +334,24 @@ export function isExploreSyncedHistoryState(state: unknown): state is ExploreHis
 export function resolveInitialExplorePrefs(
   searchParams: URLSearchParams,
   persisted: PersistedExplorePrefs | null,
-  options?: { historyState?: unknown; activeUserId?: string | null },
+  options?: { historyState?: unknown; activeUserId?: string | null; distanceUnit?: DistanceUnit },
 ): PersistedExplorePrefs {
-  const base = persisted ?? defaultExplorePrefs();
+  const targetUnit = options?.distanceUnit;
+  const baseRaw = persisted ?? defaultExplorePrefs();
+  const base: PersistedExplorePrefs = { ...baseRaw };
+
+  if (targetUnit && base.distanceUnit && base.distanceUnit !== targetUnit) {
+    if (base.maxFromUser) {
+      base.maxFromUser = convertDistanceFilterValue(base.maxFromUser, base.distanceUnit, targetUnit);
+    }
+    if (base.maxRouteLength) {
+      base.maxRouteLength = convertDistanceFilterValue(base.maxRouteLength, base.distanceUnit, targetUnit);
+    }
+    base.distanceUnit = targetUnit;
+  } else if (targetUnit && !base.distanceUnit) {
+    base.distanceUnit = targetUnit;
+  }
+
   if (isExploreSyncedHistoryState(options?.historyState)) {
     return base;
   }
@@ -338,6 +360,11 @@ export function resolveInitialExplorePrefs(
   }
 
   const next: PersistedExplorePrefs = { ...base };
+  const rawUrlUnit = searchParams.get('unit');
+  const urlUnit: DistanceUnit | undefined =
+    rawUrlUnit === 'mi' || rawUrlUnit === 'km' ? rawUrlUnit : undefined;
+  const sourceUnit = urlUnit ?? targetUnit ?? baseRaw.distanceUnit;
+  const effectiveTargetUnit = targetUnit ?? urlUnit ?? baseRaw.distanceUnit;
 
   if (searchParams.has('q')) {
     next.query = (searchParams.get('q') ?? '').slice(0, 200);
@@ -356,10 +383,21 @@ export function resolveInitialExplorePrefs(
     }
   }
   if (searchParams.has('radius')) {
-    next.maxFromUser = sanitizeDistanceInput(searchParams.get('radius') ?? '');
+    const rawRadius = sanitizeDistanceInput(searchParams.get('radius') ?? '');
+    next.maxFromUser =
+      rawRadius && sourceUnit && effectiveTargetUnit && sourceUnit !== effectiveTargetUnit
+        ? convertDistanceFilterValue(rawRadius, sourceUnit, effectiveTargetUnit)
+        : rawRadius;
   }
   if (searchParams.has('maxLen')) {
-    next.maxRouteLength = sanitizeDistanceInput(searchParams.get('maxLen') ?? '');
+    const rawMaxLen = sanitizeDistanceInput(searchParams.get('maxLen') ?? '');
+    next.maxRouteLength =
+      rawMaxLen && sourceUnit && effectiveTargetUnit && sourceUnit !== effectiveTargetUnit
+        ? convertDistanceFilterValue(rawMaxLen, sourceUnit, effectiveTargetUnit)
+        : rawMaxLen;
+  }
+  if (effectiveTargetUnit) {
+    next.distanceUnit = effectiveTargetUnit;
   }
   if (searchParams.has('sort')) {
     const rawSort = searchParams.get('sort') as ExploreSortOption | null;

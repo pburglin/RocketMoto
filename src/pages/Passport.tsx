@@ -358,8 +358,8 @@ export function Passport() {
   );
 
   const summary = useMemo(
-    () => buildPassportSummary(userId, visibleCompletions, state.routes, ownerCheckins),
-    [userId, visibleCompletions, state.routes, ownerCheckins],
+    () => buildPassportSummary(userId, visibleCompletions, state.routes, ownerCheckins, distanceUnit),
+    [userId, visibleCompletions, state.routes, ownerCheckins, distanceUnit],
   );
   const {
     visibleItems: visibleHistory,

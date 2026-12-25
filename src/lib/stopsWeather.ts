@@ -1,6 +1,6 @@
-import { haversineKm } from './geo.ts';
+import { formatDistance, haversineKm, kmToMiles } from './geo.ts';
 import { isValidLatLng } from './routeConfidence.ts';
-import type { LatLng } from '../types.ts';
+import type { DistanceUnit, LatLng } from '../types.ts';
 
 export type StopLayer = 'fuel' | 'rest' | 'services' | 'viewpoints';
 
@@ -428,8 +428,10 @@ export function analyzeFuelGaps(params: {
   fuelStopsLoaded: boolean;
   bikeRangeKm: number | null;
   bikeName?: string | null;
+  distanceUnit?: DistanceUnit;
 }): FuelGapAnalysis {
   const { routeDistanceKm, stops, fuelStopsLoaded, bikeRangeKm, bikeName } = params;
+  const unit: DistanceUnit = params.distanceUnit === 'mi' ? 'mi' : 'km';
   const safeDist = Math.max(0, Number.isFinite(routeDistanceKm) ? routeDistanceKm : 0);
   const validRange = typeof bikeRangeKm === 'number' && Number.isFinite(bikeRangeKm) && bikeRangeKm > 0 ? bikeRangeKm : null;
   const usableRangeKm = validRange !== null ? validRange * USABLE_FUEL_RANGE_FACTOR : null;
@@ -474,14 +476,14 @@ export function analyzeFuelGaps(params: {
           message: exceedsSingleTank
             ? `Route exceeds the full tank range of ${labelBike}. Load the Fuel layer and confirm a refueling stop.`
             : exceedsUsable
-            ? `Route (${safeDist.toFixed(1)} km) exceeds 80% usable range (${usableRangeKm.toFixed(1)} km) on ${labelBike}. Load the Fuel layer to verify stations.`
-            : `Route fits within ${usableRangeKm.toFixed(1)} km usable range if starting with a full tank. Load Fuel stops to confirm.`,
+            ? `Route (${formatDistance(safeDist, unit, 1)}) exceeds 80% usable range (${formatDistance(usableRangeKm, unit, 1)}) on ${labelBike}. Load the Fuel layer to verify stations.`
+            : `Route fits within ${formatDistance(usableRangeKm, unit, 1)} usable range if starting with a full tank. Load Fuel stops to confirm.`,
         },
       ],
       suggestions: exceedsUsable
         ? [
             'Enable the Fuel layer to locate gas stations along the corridor.',
-            `Plan to refuel before ${usableRangeKm.toFixed(0)} km (leaves a 20% safety reserve).`,
+            `Plan to refuel before ${formatDistance(usableRangeKm, unit, 0)} (leaves a 20% safety reserve).`,
           ]
         : ['Start with a full tank and load the Fuel layer if riding beyond this route.'],
     };
@@ -507,16 +509,16 @@ export function analyzeFuelGaps(params: {
     if (gap > maxGapKm) maxGapKm = gap;
 
     let status: FuelGapSegment['status'] = 'ok';
-    let message = `${gap.toFixed(1)} km — within usable range.`;
+    let message = `${formatDistance(gap, unit, 1)} — within usable range.`;
 
     if (gap > validRange) {
       status = 'gap_exceeds_range';
       hasCritical = true;
-      message = `${gap.toFixed(1)} km exceeds full tank range (${validRange.toFixed(0)} km) of ${labelBike}.`;
+      message = `${formatDistance(gap, unit, 1)} exceeds full tank range (${formatDistance(validRange, unit, 0)}) of ${labelBike}.`;
     } else if (gap > usableRangeKm) {
       status = 'reserve_warning';
       hasWarning = true;
-      message = `${gap.toFixed(1)} km dips into your 20% reserve (usable: ${usableRangeKm.toFixed(0)} km).`;
+      message = `${formatDistance(gap, unit, 1)} dips into your 20% reserve (usable: ${formatDistance(usableRangeKm, unit, 0)}).`;
     }
 
     segments.push({
@@ -530,16 +532,16 @@ export function analyzeFuelGaps(params: {
 
   const suggestions: string[] = [];
   if (hasCritical) {
-    suggestions.push(`Carry auxiliary fuel or detour off-route before ${usableRangeKm.toFixed(0)} km from the last confirmed station.`);
-    suggestions.push(`Out-and-back turnaround option: turn around at ${(usableRangeKm / 2).toFixed(0)} km if no fuel is confirmed ahead.`);
+    suggestions.push(`Carry auxiliary fuel or detour off-route before ${formatDistance(usableRangeKm, unit, 0)} from the last confirmed station.`);
+    suggestions.push(`Out-and-back turnaround option: turn around at ${formatDistance(usableRangeKm / 2, unit, 0)} if no fuel is confirmed ahead.`);
     suggestions.push('Verify station hours — remote desert/mountain stations may be closed or cash-only.');
   } else if (hasWarning) {
     suggestions.push('Top off completely before entering the highlighted reserve segment.');
     suggestions.push('Check the Services layer for nearby towns with alternate fuel detours.');
   } else if (fuelStops.length === 0) {
-    suggestions.push(`No fuel stations loaded inside the corridor, but total distance (${safeDist.toFixed(1)} km) fits within usable range on a full tank.`);
+    suggestions.push(`No fuel stations loaded inside the corridor, but total distance (${formatDistance(safeDist, unit, 1)}) fits within usable range on a full tank.`);
   } else {
-    suggestions.push(`Estimated fuel gaps fit within ${labelBike}'s ${usableRangeKm.toFixed(0)} km usable range.`);
+    suggestions.push(`Estimated fuel gaps fit within ${labelBike}'s ${formatDistance(usableRangeKm, unit, 0)} usable range.`);
   }
 
   return {
@@ -841,7 +843,7 @@ export function formatTemperature(tempC: number | null, unit: 'mi' | 'km'): stri
 export function formatWindSpeed(kmh: number | null, unit: 'mi' | 'km'): string {
   if (kmh === null || !Number.isFinite(kmh)) return '—';
   if (unit === 'mi') {
-    return `${Math.round(kmh * 0.621371)} mph`;
+    return `${Math.round(kmToMiles(kmh))} mph`;
   }
   return `${Math.round(kmh)} km/h`;
 }

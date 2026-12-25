@@ -112,7 +112,7 @@ export const SEED_ROUTES: RouteItem[] = [
     subtitle: 'Roll out of Cave Creek and follow the sweepers down to the lake.',
     region: 'Tonto National Forest',
     description:
-      'Turning east off Cave Creek Road, Bartlett Dam Road winds 15 miles through open desert ridges and tight downhill hairpins before opening to wide water views at the marina. One of the closest rhythm roads to North Phoenix.',
+      'Turning east off Cave Creek Road, Bartlett Dam Road winds through open desert ridges and tight downhill hairpins before opening to wide water views at the marina. One of the closest rhythm roads to North Phoenix.',
     roadNotes:
       'Confirm boat-traffic weekends and Tonto pass requirements before stopping at shoreline areas. Expect cyclists and occasional javelina at dawn.',
     surface: 'paved',

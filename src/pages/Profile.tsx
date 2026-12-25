@@ -11,8 +11,62 @@ import { SavedRideDigestPanel } from '../components/SavedRideDigestPanel';
 import { InstallRocketMotoButton } from '../components/InstallRocketMoto';
 import { MoreButton, useVisibleItems } from '../components/PagedMore';
 import { formatDateShort, formatDistance, lookupLocalPlace } from '../lib/geo';
+import type { DistanceUnit } from '../types';
 import { Passport } from './Passport';
 import '../components/RiderExperience.css';
+
+function DistanceUnitSetting({
+  distanceUnit,
+  onChange,
+  description,
+}: {
+  distanceUnit: DistanceUnit;
+  onChange: (unit: DistanceUnit) => void;
+  description: string;
+}) {
+  return (
+    <div style={{ display: 'grid', gap: '0.45rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '0.75rem',
+          flexWrap: 'wrap',
+        }}
+      >
+        <span id="profile-distance-units-label" style={{ fontSize: '0.88rem', fontWeight: 600 }}>
+          Distance units
+        </span>
+        <div
+          role="group"
+          aria-labelledby="profile-distance-units-label"
+          style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}
+        >
+          <button
+            type="button"
+            aria-pressed={distanceUnit === 'mi'}
+            className={`btn btn-sm ${distanceUnit === 'mi' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => onChange('mi')}
+          >
+            Miles (mi)
+          </button>
+          <button
+            type="button"
+            aria-pressed={distanceUnit === 'km'}
+            className={`btn btn-sm ${distanceUnit === 'km' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => onChange('km')}
+          >
+            Kilometers (km)
+          </button>
+        </div>
+      </div>
+      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
+        {description}
+      </p>
+    </div>
+  );
+}
 
 export function Profile() {
   const {
@@ -79,19 +133,33 @@ export function Profile() {
 
   if (live && !activeUser) {
     return (
-      <main className="container section" style={{ maxWidth: 500 }}>
+      <main className="container section" style={{ maxWidth: 500, display: 'grid', gap: '1rem' }}>
         <Account />
+        <section className="panel" aria-label="Distance preferences">
+          <DistanceUnitSetting
+            distanceUnit={distanceUnit}
+            onChange={setDistanceUnit}
+            description="Defaults to your region's distance unit. Choosing Miles (mi) or Kilometers (km) saves your override on this device."
+          />
+        </section>
       </main>
     );
   }
   if (!activeUser) {
     return (
       <div className="container section">
-        <div className="panel" style={{ maxWidth: 520, margin: '2rem auto', textAlign: 'center' }}>
-          <h1 className="panel-title">Guest mode</h1>
-          <p style={{ color: 'var(--ink-muted)' }}>
+        <div className="panel" style={{ maxWidth: 520, margin: '2rem auto', textAlign: 'center', display: 'grid', gap: '1rem' }}>
+          <h1 className="panel-title" style={{ marginBottom: 0 }}>Guest mode</h1>
+          <p style={{ color: 'var(--ink-muted)', margin: 0 }}>
             Pick a demo rider in the top bar to manage profile details, preferences, and ride history.
           </p>
+          <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem', textAlign: 'left' }}>
+            <DistanceUnitSetting
+              distanceUnit={distanceUnit}
+              onChange={setDistanceUnit}
+              description="Defaults to your region's distance unit. Choosing Miles (mi) or Kilometers (km) saves your override for this demo session."
+            />
+          </div>
         </div>
       </div>
     );
@@ -201,25 +269,15 @@ export function Profile() {
           </div>
 
           <div style={{ display: 'grid', gap: '0.85rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Distance units</span>
-              <div style={{ display: 'flex', gap: '0.35rem' }}>
-                <button
-                  type="button"
-                  className={`btn btn-sm ${distanceUnit === 'mi' ? 'btn-primary' : 'btn-secondary'}`}
-                  onClick={() => setDistanceUnit('mi')}
-                >
-                  Miles
-                </button>
-                <button
-                  type="button"
-                  className={`btn btn-sm ${distanceUnit === 'km' ? 'btn-primary' : 'btn-secondary'}`}
-                  onClick={() => setDistanceUnit('km')}
-                >
-                  Kilometers
-                </button>
-              </div>
-            </div>
+            <DistanceUnitSetting
+              distanceUnit={distanceUnit}
+              onChange={setDistanceUnit}
+              description={
+                live
+                  ? "Defaults to your region's distance unit. Choosing Miles (mi) or Kilometers (km) saves your override to your account."
+                  : "Defaults to your region's distance unit. Choosing Miles (mi) or Kilometers (km) saves your override for this demo session."
+              }
+            />
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>Interface theme</span>

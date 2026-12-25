@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
 import { db, invalidConfig } from '../lib/backend';
+import { getPreferredGuestOrRegionalUnit } from '../lib/distancePreference';
 import { isRouteDetailRoute, isSearchRoute } from '../lib/explore';
 import { isHomeRoute } from '../lib/homeScope';
 import { isLeaderboardsRoute } from '../lib/leaderboardScope';
@@ -93,7 +94,13 @@ export function Session({ children }: { children: (session?: SessionInit) => Rea
         e.preventDefault();
         const username = String(new FormData(e.currentTarget).get('username')).trim();
         try {
-          await checked(db!.from('users').insert({ id: user.id, username }));
+          await checked(
+            db!.from('users').insert({
+              id: user.id,
+              username,
+              distance_unit: getPreferredGuestOrRegionalUnit(),
+            }),
+          );
           setRetry(n => n + 1);
         } catch { window.alert('Unable to create profile. Check the username and account permissions.'); }
       }}>

@@ -394,7 +394,7 @@ test('RM-003/107/301: Arizona winter guidance is dated, route-specific and prese
     } else {
       assert.deepEqual(urls, stateUrls);
       assert.match(note.details, /SR 366 for November 15, 2026/);
-      assert.match(note.details, /only the unpaved section beyond the end of pavement, half a mile past Shannon Campground/);
+      assert.match(note.details, /only the unpaved section beyond the end of pavement past Shannon Campground/);
       assert.doesNotMatch(note.details, /North Rim|May 15/);
     }
   }
@@ -435,7 +435,7 @@ test('RM-003: Peak to Peak Highway guidance requires exact id and title and warn
   assert.equal(note.reportedAt, guidance.reviewedAt);
   assert.equal(note.details, guidance.text);
   assert.match(note.details, /southern Colorado \(37\.6781, -106\.5861\)/);
-  assert.match(note.details, /55-mile/);
+  assert.match(note.details, /Peak to Peak Highway scenic byway corridor/);
   assert.match(note.details, /Check the start point and full track before navigating or downloading offline maps/);
   assert.doesNotMatch(note.details, /https?:/);
 });

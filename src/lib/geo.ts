@@ -392,12 +392,14 @@ export function nextStageNumber(routes: Pick<RouteItem, 'stageNumber'>[]): strin
   return String(maxNum + 1).padStart(2, '0');
 }
 
+export const KM_PER_MILE = 1.609344;
+
 export function kmToMiles(km: number): number {
-  return km * 0.621371;
+  return km / KM_PER_MILE;
 }
 
 export function milesToKm(mi: number): number {
-  return mi / 0.621371;
+  return mi * KM_PER_MILE;
 }
 
 export function formatDistance(km: number, unit: DistanceUnit, decimals = 1): string {

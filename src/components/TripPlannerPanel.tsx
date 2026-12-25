@@ -24,7 +24,7 @@ import { useApp } from '../context/AppStore';
 import { useRideQueue } from '../context/RideQueueContext';
 import { normalizeDisplayText } from '../lib/artwork';
 import { db, live } from '../lib/backend';
-import { formatDateShort, formatDistance, formatDuration, formatElevation, kmToMiles, milesToKm } from '../lib/geo';
+import { formatDateShort, formatDistance, formatDuration, formatElevation } from '../lib/geo';
 import { buildQrSvgPath, encodeQrMatrix } from '../lib/qrCode';
 import { hydrateRouteRoadCaches, loadRoutesByIdsBatched } from '../lib/repository';
 import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
@@ -47,7 +47,10 @@ import {
   computeFuelGapsForDay,
   computeTripTotals,
   createTrip,
+  distanceInputToKm,
+  getTripRangeLimits,
   hasBlockedReversal,
+  kmToDistanceInput,
   reconcileSavedTrip,
   generateShareToken,
   knownRideGainFt,
@@ -79,7 +82,7 @@ import {
   revokeOwnerTripShare,
   saveOwnerTrip,
 } from '../lib/tripPlannerBackend';
-import type { RouteItem } from '../types';
+import type { DistanceUnit, RouteItem } from '../types';
 
 function downloadTextFile(filename: string, content: string, mime = 'application/gpx+xml'): void {
   const blob = new Blob([content], { type: mime });
@@ -401,8 +404,41 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
   const [connectorDraftKey, setConnectorDraftKey] = useState<string | null>(null);
   const [connectorDraftLabel, setConnectorDraftLabel] = useState('');
   const [connectorDraftDistance, setConnectorDraftDistance] = useState('');
+  const [connectorDraftDistanceUnit, setConnectorDraftDistanceUnit] = useState<DistanceUnit>(distanceUnit);
+  const [connectorDraftOriginalKm, setConnectorDraftOriginalKm] = useState<number | null>(null);
+  const [connectorDraftKm, setConnectorDraftKm] = useState<number | null>(null);
+  const [connectorDraftDistanceDirty, setConnectorDraftDistanceDirty] = useState(false);
   const [connectorDraftMinutes, setConnectorDraftMinutes] = useState('');
   const [connectorDraftSurface, setConnectorDraftSurface] = useState('');
+
+  const canonicalConnectorKm =
+    !connectorDraftDistanceDirty && connectorDraftOriginalKm !== null
+      ? connectorDraftOriginalKm
+      : connectorDraftKm;
+  const displayedConnectorDraftDistance =
+    connectorDraftKey !== null &&
+    connectorDraftDistanceUnit !== distanceUnit &&
+    canonicalConnectorKm !== null &&
+    Number.isFinite(canonicalConnectorKm)
+      ? String(kmToDistanceInput(canonicalConnectorKm, distanceUnit, 1))
+      : connectorDraftDistance;
+
+  useLayoutEffect(() => {
+    if (connectorDraftDistanceUnit === distanceUnit) return;
+    if (
+      connectorDraftKey !== null &&
+      canonicalConnectorKm !== null &&
+      Number.isFinite(canonicalConnectorKm)
+    ) {
+      setConnectorDraftDistance(String(kmToDistanceInput(canonicalConnectorKm, distanceUnit, 1)));
+    }
+    setConnectorDraftDistanceUnit(distanceUnit);
+  }, [
+    canonicalConnectorKm,
+    connectorDraftDistanceUnit,
+    connectorDraftKey,
+    distanceUnit,
+  ]);
 
   // Export & Share state
   const [includeNotesInGpx, setIncludeNotesInGpx] = useState(false);
@@ -856,8 +892,9 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
   const latestShare = activeTripShares.find((s) => s.id === latestShareId && !s.revokedAt);
   const latestShareUrl = latestShare?.url;
 
+  const rangeLimits = getTripRangeLimits(distanceUnit);
   const formatRangeInput = (km: number) =>
-    distanceUnit === 'mi' ? Math.round(kmToMiles(km)) : Math.round(km);
+    kmToDistanceInput(km, distanceUnit, 0);
 
   return (
     <div className="trip-shell">
@@ -971,13 +1008,13 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                   id="trip-tank-input"
                   className="input tabular"
                   type="number"
-                  min={15}
-                  max={distanceUnit === 'mi' ? 1200 : 2000}
+                  min={rangeLimits.tankMin}
+                  max={rangeLimits.tankMax}
                   value={formatRangeInput(activeTrip.tankRangeKm)}
                   onChange={(e) => {
                     const num = Number(e.target.value);
                     if (!Number.isFinite(num) || num <= 0) return;
-                    const km = distanceUnit === 'mi' ? milesToKm(num) : num;
+                    const km = distanceInputToKm(num, distanceUnit);
                     mutateActiveTrip((t) => updateTripSettings(t, { tankRangeKm: km }));
                   }}
                 />
@@ -988,13 +1025,13 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                   id="trip-reserve-input"
                   className="input tabular"
                   type="number"
-                  min={0}
-                  max={distanceUnit === 'mi' ? 300 : 500}
+                  min={rangeLimits.reserveMin}
+                  max={rangeLimits.reserveMax}
                   value={formatRangeInput(activeTrip.reserveBufferKm)}
                   onChange={(e) => {
                     const num = Number(e.target.value);
                     if (!Number.isFinite(num) || num < 0) return;
-                    const km = distanceUnit === 'mi' ? milesToKm(num) : num;
+                    const km = distanceInputToKm(num, distanceUnit);
                     mutateActiveTrip((t) => updateTripSettings(t, { reserveBufferKm: km }));
                   }}
                 />
@@ -1080,7 +1117,7 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
           <div className="trip-days-list">
             {activeTrip.days.map((day) => {
               const dayTotals = computeDayTotals(day, routesById, activeTrip.tankRangeKm, activeTrip.reserveBufferKm);
-              const fuelGaps = computeFuelGapsForDay(day, routesById, activeTrip.tankRangeKm, activeTrip.reserveBufferKm);
+              const fuelGaps = computeFuelGapsForDay(day, routesById, activeTrip.tankRangeKm, activeTrip.reserveBufferKm, distanceUnit);
               const fuelRides = day.rides.map(entry => ({
                 id: entry.id,
                 reversed: entry.reversed,
@@ -1374,7 +1411,13 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                                     }
                                     setConnectorDraftKey(pairKey);
                                     setConnectorDraftLabel(conn?.label ?? 'Highway connector');
-                                    setConnectorDraftDistance(String(conn ? (distanceUnit === 'mi' ? kmToMiles(conn.distanceKm).toFixed(1) : conn.distanceKm.toFixed(1)) : '10'));
+                                    setConnectorDraftDistance(
+                                      conn ? String(kmToDistanceInput(conn.distanceKm, distanceUnit, 1)) : '10',
+                                    );
+                                    setConnectorDraftDistanceUnit(distanceUnit);
+                                    setConnectorDraftOriginalKm(conn ? conn.distanceKm : null);
+                                    setConnectorDraftKm(conn ? conn.distanceKm : distanceInputToKm(10, distanceUnit));
+                                    setConnectorDraftDistanceDirty(!conn);
                                     setConnectorDraftMinutes(String(conn?.durationMinutes ?? 15));
                                     setConnectorDraftSurface(conn?.surfaceNote ?? '');
                                   }}
@@ -1389,10 +1432,12 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                                 className="passport-checkin-form"
                                 onSubmit={(e) => {
                                   e.preventDefault();
-                                  const rawDist = Number(connectorDraftDistance);
-                                  const distKm = Number.isFinite(rawDist)
-                                    ? (distanceUnit === 'mi' ? milesToKm(rawDist) : rawDist)
-                                    : 0;
+                                  const distKm =
+                                    !connectorDraftDistanceDirty && connectorDraftOriginalKm !== null
+                                      ? connectorDraftOriginalKm
+                                      : connectorDraftKm !== null && Number.isFinite(connectorDraftKm)
+                                        ? connectorDraftKm
+                                        : 0;
                                   const mins = Number(connectorDraftMinutes);
                                   mutateActiveTrip((t) =>
                                     upsertDayConnector(t, day.id, {
@@ -1415,7 +1460,26 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                                   </div>
                                   <div className="field">
                                     <label>Distance ({distanceUnit})</label>
-                                    <input className="input tabular" type="number" step="0.1" min="0" value={connectorDraftDistance} onChange={(e) => setConnectorDraftDistance(e.target.value)} />
+                                    <input
+                                      className="input tabular"
+                                      type="number"
+                                      step="0.1"
+                                      min="0"
+                                      value={displayedConnectorDraftDistance}
+                                      onChange={(e) => {
+                                        const raw = e.target.value;
+                                        setConnectorDraftDistance(raw);
+                                        setConnectorDraftDistanceUnit(distanceUnit);
+                                        setConnectorDraftDistanceDirty(true);
+                                        const trimmed = raw.trim();
+                                        const parsed = Number(trimmed);
+                                        setConnectorDraftKm(
+                                          trimmed !== '' && Number.isFinite(parsed)
+                                            ? distanceInputToKm(parsed, distanceUnit)
+                                            : null,
+                                        );
+                                      }}
+                                    />
                                   </div>
                                   <div className="field">
                                     <label>Minutes</label>

@@ -1,11 +1,11 @@
 import { live, db } from '../lib/backend';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Clock, ListOrdered, Menu, Moon, Plus, Shield, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
+import { Check, Clock, ListOrdered, Menu, Moon, Plus, Shield, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 
 export function TopBar() {
-  const { state, activeUser, moderation, theme, setTheme, switchUser, resetDemoData } = useApp();
+  const { state, activeUser, moderation, theme, distanceUnit, setTheme, setDistanceUnit, switchUser, resetDemoData } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
   const [riderOpen, setRiderOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -33,6 +33,60 @@ export function TopBar() {
     { to: '/leaderboards', label: 'Leaderboards' },
     { to: '/faq', label: 'FAQ' },
   ];
+
+  const renderDistanceUnitsMenu = () => (
+    <div
+      role="group"
+      aria-labelledby="topbar-distance-units-heading"
+      style={{
+        borderTop: '1px solid var(--line)',
+        marginTop: '0.25rem',
+        paddingTop: '0.35rem',
+        display: 'grid',
+        gap: '0.2rem',
+      }}
+    >
+      <div
+        id="topbar-distance-units-heading"
+        style={{
+          padding: '0.25rem 0.6rem 0.15rem',
+          fontSize: '0.72rem',
+          fontWeight: 600,
+          color: 'var(--ink-dim)',
+          textTransform: 'uppercase',
+          letterSpacing: '0.06em',
+        }}
+      >
+        Distance units
+      </div>
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked={distanceUnit === 'mi'}
+        className={`dropdown-item${distanceUnit === 'mi' ? ' active' : ''}`}
+        onClick={() => {
+          setDistanceUnit('mi');
+          setRiderOpen(false);
+        }}
+      >
+        <span>Miles (mi)</span>
+        {distanceUnit === 'mi' && <Check size={15} aria-hidden="true" style={{ marginLeft: 'auto', flexShrink: 0 }} />}
+      </button>
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked={distanceUnit === 'km'}
+        className={`dropdown-item${distanceUnit === 'km' ? ' active' : ''}`}
+        onClick={() => {
+          setDistanceUnit('km');
+          setRiderOpen(false);
+        }}
+      >
+        <span>Kilometers (km)</span>
+        {distanceUnit === 'km' && <Check size={15} aria-hidden="true" style={{ marginLeft: 'auto', flexShrink: 0 }} />}
+      </button>
+    </div>
+  );
 
   return (
     <header className="topbar">
@@ -115,6 +169,7 @@ export function TopBar() {
                 <span>Moderation queue</span>
               </Link>}
               <Link className="dropdown-item" role="menuitem" to="/profile" onClick={()=>setRiderOpen(false)}>{activeUser?'Profile & preferences':'Sign in or register'}</Link>
+              {renderDistanceUnitsMenu()}
               {activeUser && <button className="dropdown-item" role="menuitem" onClick={async()=>{
                 const {error}=await db!.auth.signOut();
                 if(error) window.alert(error.message);
@@ -169,6 +224,7 @@ export function TopBar() {
                     <User size={15} aria-hidden="true" />
                     <span>Profile &amp; preferences</span>
                   </Link>
+                  {renderDistanceUnitsMenu()}
                   <button
                     type="button"
                     className="dropdown-item"

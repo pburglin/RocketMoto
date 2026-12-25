@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import { Columns2, List, LocateFixed, Map as MapIcon, MapPin, Search, X } from 'lucide-react';
 import { useApp } from '../context/AppStore';
@@ -14,7 +14,9 @@ import {
   EXPLORE_MAX_MAP_PINS,
   EXPLORE_PAGE_SIZE,
   fetchExploreBoundedPage,
+  fromKmLimit,
   paginateExploreMemory,
+  toKmLimit,
   type ExploreFilters,
   type ExploreQuerySource,
   type ExploreRouteEntry,
@@ -48,7 +50,7 @@ import {
   type ExploreSheetSnap,
 } from '../lib/exploreScroll';
 import { lookupAddressOnline } from '../lib/geo';
-import type { LatLng, RouteTag } from '../types';
+import type { DistanceUnit, LatLng, RouteTag } from '../types';
 
 const ALL_TAGS: readonly RouteTag[] = EXPLORE_ALLOWED_TAGS;
 type SheetSnap = ExploreSheetSnap;
@@ -121,7 +123,7 @@ function SearchResultsInner({
       prefs: resolveInitialExplorePrefs(
         incomingParams,
         loadExplorePrefs(activeUserId),
-        { historyState: incomingHistoryState, activeUserId },
+        { historyState: incomingHistoryState, activeUserId, distanceUnit },
       ),
       shouldPersistOnMount: hasIncomingUrl,
     };
@@ -143,6 +145,9 @@ function SearchResultsInner({
   const [selectedTags, setSelectedTags] = useState<Set<RouteTag>>(() => new Set(initialPrefs.tags));
   const [maxFromUser, setMaxFromUser] = useState(initialPrefs.maxFromUser);
   const [maxRouteLength, setMaxRouteLength] = useState(initialPrefs.maxRouteLength);
+  const [limitUnit, setLimitUnit] = useState<DistanceUnit>(distanceUnit);
+  const maxFromKmRef = useRef<number | null>(toKmLimit(initialPrefs.maxFromUser, distanceUnit));
+  const maxRouteLenKmRef = useRef<number | null>(toKmLimit(initialPrefs.maxRouteLength, distanceUnit));
   const [surface, setSurface] = useState<ExploreSurfaceFilter>(initialPrefs.surface);
   const [sortBy, setSortBy] = useState<ExploreSortOption>(initialPrefs.sortBy);
   const [hideCompleted, setHideCompleted] = useState(initialPrefs.hideCompleted);
@@ -257,6 +262,27 @@ function SearchResultsInner({
   const persisted = exploreMapForPersistence(activeLocation, mapCenter, activeBounds, privateViews);
   const { mapCenter: savedCenter, bounds: savedBounds } = persisted;
 
+  const displayedMaxFromUser =
+    limitUnit !== distanceUnit && maxFromKmRef.current !== null
+      ? fromKmLimit(maxFromKmRef.current, distanceUnit, 2)
+      : maxFromUser;
+  const displayedMaxRouteLength =
+    limitUnit !== distanceUnit && maxRouteLenKmRef.current !== null
+      ? fromKmLimit(maxRouteLenKmRef.current, distanceUnit, 2)
+      : maxRouteLength;
+
+  // Preserve physical distance across unit switches without cumulative rounding drift or render lag.
+  useLayoutEffect(() => {
+    if (limitUnit === distanceUnit) return;
+    if (maxFromKmRef.current !== null) {
+      setMaxFromUser(fromKmLimit(maxFromKmRef.current, distanceUnit, 2));
+    }
+    if (maxRouteLenKmRef.current !== null) {
+      setMaxRouteLength(fromKmLimit(maxRouteLenKmRef.current, distanceUnit, 2));
+    }
+    setLimitUnit(distanceUnit);
+  }, [distanceUnit, limitUnit]);
+
   // Persist explicit criteria immediately for the active rider/guest (never stores exact GPS coords).
   useEffect(() => {
     if (mapCenter && !savedCenter) privateViews.add(mapCenter);
@@ -272,8 +298,9 @@ function SearchResultsInner({
       query,
       tags: sortedTags,
       surface,
-      maxFromUser,
-      maxRouteLength,
+      maxFromUser: displayedMaxFromUser,
+      maxRouteLength: displayedMaxRouteLength,
+      distanceUnit,
       sortBy,
       hideCompleted,
       origin: originPref,
@@ -287,8 +314,9 @@ function SearchResultsInner({
     query,
     tagsKey,
     surface,
-    maxFromUser,
-    maxRouteLength,
+    displayedMaxFromUser,
+    displayedMaxRouteLength,
+    distanceUnit,
     sortBy,
     hideCompleted,
     originPref,
@@ -308,8 +336,9 @@ function SearchResultsInner({
   useEffect(() => {
     const next = new URLSearchParams();
     if (query.trim()) next.set('q', query.trim());
-    if (maxFromUser) next.set('radius', maxFromUser);
-    if (maxRouteLength) next.set('maxLen', maxRouteLength);
+    if (displayedMaxFromUser) next.set('radius', displayedMaxFromUser);
+    if (displayedMaxRouteLength) next.set('maxLen', displayedMaxRouteLength);
+    if (displayedMaxFromUser || displayedMaxRouteLength) next.set('unit', distanceUnit);
     if (surface !== 'all') next.set('surface', surface);
     if (sortBy !== 'distance') next.set('sort', sortBy);
     if (hideCompleted) next.set('hideDone', '1');
@@ -329,8 +358,9 @@ function SearchResultsInner({
     }
   }, [
     query,
-    maxFromUser,
-    maxRouteLength,
+    displayedMaxFromUser,
+    displayedMaxRouteLength,
+    distanceUnit,
     surface,
     sortBy,
     hideCompleted,
@@ -366,14 +396,14 @@ function SearchResultsInner({
       query: debouncedQuery,
       tags: sortedTags,
       surface,
-      maxFromUser,
-      maxRouteLength,
+      maxFromUser: displayedMaxFromUser,
+      maxRouteLength: displayedMaxRouteLength,
       sortBy,
       hideCompleted,
       distanceUnit,
       signedIn,
     }),
-    [debouncedQuery, tagsKey, surface, maxFromUser, maxRouteLength, sortBy, hideCompleted, distanceUnit, signedIn],
+    [debouncedQuery, tagsKey, surface, displayedMaxFromUser, displayedMaxRouteLength, sortBy, hideCompleted, distanceUnit, signedIn],
   );
 
   const demoEntries = useMemo<ExploreRouteEntry[]>(() => {
@@ -390,8 +420,8 @@ function SearchResultsInner({
       q: debouncedQuery.trim(),
       tags: tagsKey,
       surface,
-      maxFromUser,
-      maxRouteLength,
+      maxFromUser: displayedMaxFromUser,
+      maxRouteLength: displayedMaxRouteLength,
       sortBy,
       hideCompleted: Boolean(signedIn && hideCompleted),
       distanceUnit,
@@ -404,8 +434,8 @@ function SearchResultsInner({
       debouncedQuery,
       tagsKey,
       surface,
-      maxFromUser,
-      maxRouteLength,
+      displayedMaxFromUser,
+      displayedMaxRouteLength,
       sortBy,
       hideCompleted,
       signedIn,
@@ -825,6 +855,9 @@ function SearchResultsInner({
     setQuery('');
     setDebouncedQuery('');
     setSelectedTags(new Set());
+    maxFromKmRef.current = null;
+    maxRouteLenKmRef.current = null;
+    setLimitUnit(distanceUnit);
     setMaxFromUser('');
     setMaxRouteLength('');
     setSurface('all');
@@ -1041,10 +1074,13 @@ function SearchResultsInner({
               type="number"
               min="1"
               className="input"
-              value={maxFromUser}
+              value={displayedMaxFromUser}
               onChange={(e) => {
+                const nextVal = e.target.value;
                 shouldPersistRef.current = true;
-                setMaxFromUser(e.target.value);
+                maxFromKmRef.current = toKmLimit(nextVal, distanceUnit);
+                setLimitUnit(distanceUnit);
+                setMaxFromUser(nextVal);
               }}
               placeholder={distanceUnit === 'mi' ? 'e.g. 80' : 'e.g. 130'}
             />
@@ -1057,10 +1093,13 @@ function SearchResultsInner({
               type="number"
               min="1"
               className="input"
-              value={maxRouteLength}
+              value={displayedMaxRouteLength}
               onChange={(e) => {
+                const nextVal = e.target.value;
                 shouldPersistRef.current = true;
-                setMaxRouteLength(e.target.value);
+                maxRouteLenKmRef.current = toKmLimit(nextVal, distanceUnit);
+                setLimitUnit(distanceUnit);
+                setMaxRouteLength(nextVal);
               }}
               placeholder={distanceUnit === 'mi' ? 'e.g. 40' : 'e.g. 65'}
             />

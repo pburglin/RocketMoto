@@ -15,6 +15,7 @@ class FakeElement {
   hidden = false;
   disabled = false;
   type = '';
+  value = '';
   textContent = '';
   style: Record<string, string> = {};
   attributes = new Map<string, string>();
@@ -102,6 +103,9 @@ function createOfflineHarness(initialStorage: Record<string, string>, initialNow
 
   const body = new FakeElement('body');
   const storageMap = new Map<string, string>(Object.entries(initialStorage));
+  if (!storageMap.has('rocketmoto.distanceUnit.v1')) {
+    storageMap.set('rocketmoto.distanceUnit.v1', 'km');
+  }
   const readKeys: string[] = [];
   const removedKeys: string[] = [];
   const swMessages: unknown[] = [];
@@ -213,6 +217,12 @@ function createOfflineHarness(initialStorage: Record<string, string>, initialNow
     emitFix: (lat: number, lng: number, accuracy: number, timestamp: number) => {
       assert.ok(onSuccess, 'GPS watch must be active before emitting a fix');
       onSuccess({ coords: { latitude: lat, longitude: lng, accuracy }, timestamp });
+    },
+    selectUnit: (unit: 'km' | 'mi') => {
+      const sel = elementsById.get('distance-unit-select');
+      assert.ok(sel, 'distance-unit-select must exist');
+      sel.value = unit;
+      sel.dispatch('change');
     },
     emitGpsError: (code: number) => {
       assert.ok(onError, 'GPS watch must be active before emitting an error');
@@ -713,4 +723,48 @@ test('RM-301: invalid fix accuracy or timestamp clears prior navigation cues', (
     assert.match(h.el('ride-status-detail').textContent, /Invalid GPS reading/);
     assert.equal(h.el('ride-status-banner').getAttribute('role'), 'alert');
   }
+});
+
+test('RM-301: Ride Mode verifies both km and mi units without starting GPS or hiding warnings', () => {
+  const now = Date.parse('2026-12-24T17:00:00Z');
+  const h = createOfflineHarness({
+    'rocketmoto.distanceUnit.v1': 'km',
+    'rocketmoto-offline-packs-index-v1': JSON.stringify([{ routeId: SAMPLE_PACK.routeId }]),
+    'rocketmoto-offline-pack-v1:yarnell-hill': JSON.stringify(SAMPLE_PACK),
+  }, now);
+  const el = (id: string) => h.elementsById.get(id)!;
+
+  el('offline-packs-container').findButtons('Open Ride Mode')[0].click();
+  assert.equal(h.getWatchCount(), 0);
+  assert.ok(el('ride-route-meta').textContent.includes('44.2 km'));
+
+  // Toggling units while GPS is off must never start GPS
+  h.selectUnit('mi');
+  assert.equal(h.getWatchCount(), 0);
+  assert.ok(el('ride-route-meta').textContent.includes('27.5 mi'));
+  assert.match(el('ride-status-title').textContent, /GPS is off/);
+
+  // Start GPS and verify weak accuracy in both units
+  el('gps-toggle-btn').click();
+  assert.equal(h.getWatchCount(), 1);
+  h.emitFix(34.05, -112.795, 151, now - 1000);
+  assert.match(el('ride-status-title').textContent, /Weak GPS accuracy/);
+  assert.equal(el('metric-accuracy').textContent, '±495 ft');
+  h.selectUnit('km');
+  assert.equal(h.getWatchCount(), 1);
+  assert.match(el('ride-status-title').textContent, /Weak GPS accuracy/);
+  assert.equal(el('metric-accuracy').textContent, '±151 m');
+
+  // Stale off-track warning persists and converts accuracy in both units
+  h.emitFix(34.05, -112.795, 8, now);
+  assert.match(el('ride-status-title').textContent, /OFF COURSE/);
+  h.setNowMs(now + 35000);
+  h.tickStaleTimer();
+  assert.match(el('ride-status-title').textContent, /stale/);
+  assert.equal(el('metric-accuracy').textContent, '±8 m');
+  h.selectUnit('mi');
+  assert.equal(h.getWatchCount(), 1);
+  assert.match(el('ride-status-title').textContent, /stale/);
+  assert.equal(el('metric-accuracy').textContent, '±26 ft');
+  assert.equal(el('metric-cross-track').textContent, '—');
 });

@@ -24,7 +24,7 @@ import { offlineMapAreaUrl } from '../lib/offlineMapArea';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
 import { useGarage } from '../lib/useGarage';
-import { formatDistance, formatDuration, haversineKm, lookupLocalPlace } from '../lib/geo';
+import { formatDistance, formatDuration, haversineKm, KM_PER_MILE, lookupLocalPlace } from '../lib/geo';
 import { normalizeDisplayText } from '../lib/artwork';
 import {
   hydrateRouteRoadCaches,
@@ -39,6 +39,7 @@ import {
   clearSavedRidePlans,
   loadSavedRidePlans,
   planMyRideWithRouting,
+  reformatPlannedLoopForUnit,
   removeSavedRidePlan,
   saveRidePlan,
   type PlannedRideLoop,
@@ -85,8 +86,33 @@ import {
 import type { RouteCondition } from '../lib/routeConditions';
 import type { RouteProvenanceMeta } from '../lib/routeConfidence';
 import type { RoadRouteResult } from '../lib/routing';
-import type { LatLng, RouteItem } from '../types';
+import type { DistanceUnit, LatLng, RouteItem } from '../types';
 import '../styles/rideExtras.css';
+
+const MANUAL_RANGE_MIN_KM = 20;
+const MANUAL_RANGE_MAX_KM = 1200;
+const STRICT_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+
+type PlanNoticeState =
+  | { kind: 'text'; message: string }
+  | { kind: 'truncated'; shown: number; total: number; radiusKm: number };
+
+function rangeKmToDisplayValue(km: number, unit: DistanceUnit): string {
+  const value = unit === 'mi' ? km / KM_PER_MILE : km;
+  const rounded = Math.round(value * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+function formatShortDistance(meters: number, unit: DistanceUnit): string {
+  const safeMeters = Number.isFinite(meters) ? Math.max(0, meters) : 0;
+  if (unit === 'mi') {
+    const feet = Math.round(safeMeters / 0.3048);
+    if (feet < 1000) return `${feet.toLocaleString()} ft`;
+    return formatDistance(safeMeters / 1000, 'mi', 2);
+  }
+  if (safeMeters < 1000) return `${Math.round(safeMeters)} m`;
+  return formatDistance(safeMeters / 1000, 'km', 2);
+}
 
 export interface RideExtrasProps {
   route: RouteItem;
@@ -428,7 +454,7 @@ export function RideExtras({
   const [variantOffset, setVariantOffset] = useState<number>(0);
   const [excludedPlanIds, setExcludedPlanIds] = useState<string[]>([]);
   const [planResult, setPlanResult] = useState<RidePlanResult | null>(null);
-  const [planNotice, setPlanNotice] = useState<string | null>(null);
+  const [planNotice, setPlanNotice] = useState<PlanNoticeState | null>(null);
   const [planLoading, setPlanLoading] = useState<boolean>(false);
   const planAbortRef = useRef<AbortController | null>(null);
   const alternativesCacheRef = useRef<Map<string, LocalAlternativesResult>>(new Map());
@@ -440,7 +466,10 @@ export function RideExtras({
   const weatherGeneration = useRef(0);
   const [stopsResult, setStopsResult] = useState<StopsFetchResult | null>(null);
   const [stopsLoading, setStopsLoading] = useState<boolean>(false);
-  const [manualRangeKm, setManualRangeKm] = useState<string>('');
+  const [manualRangeKm, setManualRangeKm] = useState<number | null>(null);
+  const [manualRangeInput, setManualRangeInput] = useState<string>('');
+  const [manualRangeUnit, setManualRangeUnit] = useState<DistanceUnit>(distanceUnit);
+  const [manualRangeBadInput, setManualRangeBadInput] = useState<boolean>(false);
   const [departureLocal, setDepartureLocal] = useState<string>(() => defaultDepartureLocalValue());
   const [weatherResult, setWeatherResult] = useState<RouteWeatherResult | null>(null);
   const [weatherLoading, setWeatherLoading] = useState<boolean>(false);
@@ -464,6 +493,19 @@ export function RideExtras({
   const watchRef = useRef<{ geo: Geolocation; id: number | null } | null>(null);
   const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
   const lastAlertMsRef = useRef<number>(0);
+
+  const displayedManualRangeInput =
+    manualRangeUnit !== distanceUnit && manualRangeKm !== null && Number.isFinite(manualRangeKm)
+      ? rangeKmToDisplayValue(manualRangeKm, distanceUnit)
+      : manualRangeInput;
+
+  useLayoutEffect(() => {
+    if (manualRangeUnit === distanceUnit) return;
+    if (manualRangeKm !== null && Number.isFinite(manualRangeKm)) {
+      setManualRangeInput(rangeKmToDisplayValue(manualRangeKm, distanceUnit));
+    }
+    setManualRangeUnit(distanceUnit);
+  }, [distanceUnit, manualRangeKm, manualRangeUnit]);
 
   useEffect(() => {
     planAbortRef.current?.abort();
@@ -594,7 +636,7 @@ export function RideExtras({
       setPlanNotice(null);
       try {
         let candidatePool: RouteItem[] = [];
-        let notice: string | null = null;
+        let notice: PlanNoticeState | null = null;
 
         if (live && db) {
           const client = db;
@@ -620,14 +662,14 @@ export function RideExtras({
             } catch {
               if (controller.signal.aborted) return;
               localResult = { routes: [], source: 'unavailable', total: 0, truncated: false };
-              notice = 'Could not load nearby catalog alternatives right now — planning from this route only.';
+              notice = { kind: 'text', message: 'Could not load nearby catalog alternatives right now — planning from this route only.' };
             }
           }
 
           if (localResult.source === 'unavailable' && !notice) {
-            notice = 'Nearby route search is unavailable on this backend — planning from this route only.';
+            notice = { kind: 'text', message: 'Nearby route search is unavailable on this backend — planning from this route only.' };
           } else if (localResult.truncated) {
-            notice = `Showing matches from the closest ${localResult.routes.length} of ${localResult.total} routes within ${formatDistance(radiusKm, distanceUnit, 0)}.`;
+            notice = { kind: 'truncated', shown: localResult.routes.length, total: localResult.total, radiusKm };
           }
 
           // Never rely on scoped `state.routes` as catalog in live mode.
@@ -678,6 +720,7 @@ export function RideExtras({
             excludeRouteIds: nextExcluded,
             variantOffset: nextOffset,
             maxResults: 3,
+            distanceUnit,
           },
           { signal: controller.signal },
         );
@@ -697,7 +740,7 @@ export function RideExtras({
   );
 
   const handleExportReadyGpx = (plan: PlannedRideLoop) => {
-    const exported = buildReadyPlannedLoopGpx(plan);
+    const exported = buildReadyPlannedLoopGpx(plan, distanceUnit);
     if (!exported.ok) {
       notify(exported.reasons[0] ?? 'This loop is not verified for ready GPX export.');
       return;
@@ -752,12 +795,81 @@ export function RideExtras({
     }
   };
 
+  const manualRangeMinDisplay = distanceUnit === 'mi'
+    ? Math.ceil((MANUAL_RANGE_MIN_KM / KM_PER_MILE) * 10) / 10
+    : MANUAL_RANGE_MIN_KM;
+  const manualRangeMaxDisplay = distanceUnit === 'mi'
+    ? Math.floor((MANUAL_RANGE_MAX_KM / KM_PER_MILE) * 10) / 10
+    : MANUAL_RANGE_MAX_KM;
+
+  const formattedPlanNotice = useMemo<string | null>(() => {
+    if (!planNotice) return null;
+    if (planNotice.kind === 'truncated') {
+      return `Showing matches from the closest ${planNotice.shown} of ${planNotice.total} routes within ${formatDistance(planNotice.radiusKm, distanceUnit, 0)}.`;
+    }
+    return planNotice.message;
+  }, [planNotice, distanceUnit]);
+
+  const formattedPlanResult = useMemo<RidePlanResult | null>(() => {
+    if (!planResult) return null;
+    return {
+      ...planResult,
+      plans: planResult.plans.map((plan) => reformatPlannedLoopForUnit(plan, distanceUnit)),
+    };
+  }, [planResult, distanceUnit]);
+
+  const manualRangeValidationError = useMemo<string | null>(() => {
+    const trimmed = displayedManualRangeInput.trim();
+    if (manualRangeBadInput) {
+      return `Enter a valid number between ${manualRangeMinDisplay} and ${manualRangeMaxDisplay.toLocaleString()} ${distanceUnit}.`;
+    }
+    if (!trimmed) return null;
+    if (manualRangeKm === null || !Number.isFinite(manualRangeKm)) {
+      return `Enter a valid number between ${manualRangeMinDisplay} and ${manualRangeMaxDisplay.toLocaleString()} ${distanceUnit}.`;
+    }
+    if (manualRangeKm < MANUAL_RANGE_MIN_KM || manualRangeKm > MANUAL_RANGE_MAX_KM) {
+      return `Enter a range between ${manualRangeMinDisplay} and ${manualRangeMaxDisplay.toLocaleString()} ${distanceUnit}.`;
+    }
+    return null;
+  }, [displayedManualRangeInput, manualRangeBadInput, manualRangeKm, manualRangeMinDisplay, manualRangeMaxDisplay, distanceUnit]);
+
+  const handleManualRangeChange = (raw: string, isBadInput = false) => {
+    setManualRangeBadInput(isBadInput);
+    setManualRangeInput(raw);
+    setManualRangeUnit(distanceUnit);
+    const trimmed = raw.trim();
+    if (isBadInput || !trimmed) {
+      setManualRangeKm(null);
+      return;
+    }
+    if (!STRICT_NUMBER_RE.test(trimmed)) {
+      setManualRangeKm(null);
+      return;
+    }
+    const parsed = Number(trimmed);
+    if (!Number.isFinite(parsed)) {
+      setManualRangeKm(null);
+      return;
+    }
+    setManualRangeKm(distanceUnit === 'mi' ? parsed * KM_PER_MILE : parsed);
+  };
+
+  const hasManualRangeEntry = manualRangeBadInput || displayedManualRangeInput.trim().length > 0;
   const effectiveBikeRangeKm = useMemo<number | null>(() => {
-    const parsedManual = Number.parseFloat(manualRangeKm);
-    if (Number.isFinite(parsedManual) && parsedManual > 0) return parsedManual;
+    if (hasManualRangeEntry) {
+      if (
+        manualRangeKm !== null &&
+        Number.isFinite(manualRangeKm) &&
+        manualRangeKm >= MANUAL_RANGE_MIN_KM &&
+        manualRangeKm <= MANUAL_RANGE_MAX_KM
+      ) {
+        return manualRangeKm;
+      }
+      return null;
+    }
     if (activeBike && Number.isFinite(activeBike.rangeKm) && activeBike.rangeKm > 0) return activeBike.rangeKm;
     return null;
-  }, [manualRangeKm, activeBike]);
+  }, [hasManualRangeEntry, manualRangeKm, activeBike]);
 
   const fuelAnalysis = useMemo(
     () =>
@@ -766,9 +878,10 @@ export function RideExtras({
         stops: stopsResult?.stops ?? [],
         fuelStopsLoaded: Boolean(stopsResult && stopsResult.layersRequested.includes('fuel') && stopsResult.status !== 'unavailable'),
         bikeRangeKm: effectiveBikeRangeKm,
-        bikeName: activeBike?.name ?? (manualRangeKm ? 'custom tank range' : null),
+        bikeName: hasManualRangeEntry ? 'custom tank range' : activeBike?.name ?? null,
+        distanceUnit,
       }),
-    [route.distanceKm, stopsResult, effectiveBikeRangeKm, activeBike?.name, manualRangeKm],
+    [route.distanceKm, stopsResult, effectiveBikeRangeKm, activeBike?.name, hasManualRangeEntry, distanceUnit],
   );
 
   const departureIso = parseLocalDeparture(departureLocal);
@@ -1176,51 +1289,51 @@ export function RideExtras({
             </span>
           </div>
 
-          {planNotice && (
+          {formattedPlanNotice && (
             <div className="re-timestamp" role="status">
-              {planNotice}
+              {formattedPlanNotice}
             </div>
           )}
 
-          {planResult && planResult.routingMessage && (
-            planResult.routingStatus === 'unavailable' || planResult.routingStatus === 'partial' || planResult.routingStatus === 'not_run' ? (
+          {formattedPlanResult && formattedPlanResult.routingMessage && (
+            formattedPlanResult.routingStatus === 'unavailable' || formattedPlanResult.routingStatus === 'partial' || formattedPlanResult.routingStatus === 'not_run' ? (
               <div className="notice notice-warn" role="status">
                 <strong>
-                  {planResult.routingStatus === 'partial'
+                  {formattedPlanResult.routingStatus === 'partial'
                     ? 'Partial road routing:'
                     : 'Road routing unavailable:'}
                 </strong>{' '}
-                {planResult.routingMessage}
+                {formattedPlanResult.routingMessage}
               </div>
             ) : (
               <div className="re-timestamp" role="status">
-                {planResult.routingMessage}
-                {planResult.routedAt ? ` · Checked ${new Date(planResult.routedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}
+                {formattedPlanResult.routingMessage}
+                {formattedPlanResult.routedAt ? ` · Checked ${new Date(formattedPlanResult.routedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}
               </div>
             )
           )}
 
-          {planResult && planResult.noMatchReason && (
+          {formattedPlanResult && formattedPlanResult.noMatchReason && (
             <div className="notice notice-warn" role="status">
               <strong style={{ display: 'block', color: 'var(--ink)' }}>No matching loops found</strong>
-              <span>{planResult.noMatchReason}</span>
-              {planResult.closestOption && (
+              <span>{formattedPlanResult.noMatchReason}</span>
+              {formattedPlanResult.closestOption && (
                 <div style={{ marginTop: '0.35rem', fontSize: '0.8rem' }}>
-                  Closest route: <strong>{planResult.closestOption.title}</strong> ({formatDuration(planResult.closestOption.totalMinutes)} · {formatDistance(planResult.closestOption.totalDistanceKm, distanceUnit)}) — {planResult.closestOption.reason}
+                  Closest route: <strong>{formattedPlanResult.closestOption.title}</strong> ({formatDuration(formattedPlanResult.closestOption.totalMinutes)} · {formatDistance(formattedPlanResult.closestOption.totalDistanceKm, distanceUnit)}) — {formattedPlanResult.closestOption.reason}
                 </div>
               )}
             </div>
           )}
 
-          {planResult && planResult.exhaustedVariations && (
+          {formattedPlanResult && formattedPlanResult.exhaustedVariations && (
             <p className="re-meta-muted" role="status">
-              You have cycled through all {planResult.eligibleCount} matching loop(s) — showing top picks again.
+              You have cycled through all {formattedPlanResult.eligibleCount} matching loop(s) — showing top picks again.
             </p>
           )}
 
-          {planResult && planResult.plans.length > 0 && (
+          {formattedPlanResult && formattedPlanResult.plans.length > 0 && (
             <div className="re-card-grid">
-              {planResult.plans.map((plan) => (
+              {formattedPlanResult.plans.map((plan) => (
                 <article key={plan.id} className="re-card">
                   <div className="re-card-head">
                     <div>
@@ -1400,21 +1513,28 @@ export function RideExtras({
               </a>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
                 <label htmlFor="re-manual-range" className="re-meta-muted">
-                  Override range (km):
+                  Override range ({distanceUnit}):
                 </label>
                 <input
                   id="re-manual-range"
                   type="number"
-                  min={20}
-                  max={1200}
+                  min={manualRangeMinDisplay}
+                  max={manualRangeMaxDisplay}
+                  step="any"
+                  aria-invalid={manualRangeValidationError !== null}
                   className="input"
                   style={{ width: 96, padding: '0.35rem 0.5rem' }}
-                  value={manualRangeKm}
-                  onChange={(e) => setManualRangeKm(e.target.value)}
-                  placeholder={activeBike ? String(Math.round(activeBike.rangeKm)) : 'e.g. 240'}
+                  value={displayedManualRangeInput}
+                  onChange={(e) => handleManualRangeChange(e.target.value, e.target.validity?.badInput === true)}
+                  placeholder={activeBike ? rangeKmToDisplayValue(activeBike.rangeKm, distanceUnit) : (distanceUnit === 'mi' ? 'e.g. 150' : 'e.g. 240')}
                 />
               </div>
             </div>
+            {manualRangeValidationError && (
+              <p className="re-meta-muted" role="alert" style={{ color: 'var(--danger, #ff453a)', marginTop: '0.25rem' }}>
+                {manualRangeValidationError}
+              </p>
+            )}
 
             {stopsResult && (
               <div className="re-timestamp">
@@ -1448,7 +1568,7 @@ export function RideExtras({
 
             {stopsResult?.status === 'empty' && (
               <p className="re-meta-muted" role="status">
-                No mapped stops returned within 15 km of this corridor for the selected layers.
+                No mapped stops returned within {formatDistance(15, distanceUnit, 0)} of this corridor for the selected layers.
               </p>
             )}
           </div>
@@ -1462,7 +1582,9 @@ export function RideExtras({
               Each gap includes the straight-line distance back to the track and out to the next station.
               Actual detours may be longer. Station access and hours are unconfirmed.
             </p>
-            {fuelAnalysis.status === 'no_range' ? (
+            {manualRangeValidationError ? (
+              <p className="notice notice-warn" role="alert">{manualRangeValidationError}</p>
+            ) : fuelAnalysis.status === 'no_range' ? (
               <p className="notice">{fuelAnalysis.suggestions[0]}</p>
             ) : (
               <>
@@ -1793,14 +1915,14 @@ export function RideExtras({
             ) : offCourse ? (
               <>
                 <AlertTriangle size={18} aria-hidden="true" style={{ marginRight: 8, verticalAlign: 'middle' }} />
-                OFF COURSE · {rideProgress.crossTrackMeters} m from track · Head {rideProgress.cardinalDirection} ({rideProgress.bearingToTrackDeg}°)
+                OFF COURSE · {formatShortDistance(rideProgress.crossTrackMeters ?? 0, distanceUnit)} from track · Head {rideProgress.cardinalDirection} ({rideProgress.bearingToTrackDeg}°)
               </>
             ) : rideProgress.gpsStatus === 'lost' ? (
               gpsActive ? 'Waiting for GPS fix — stay stopped safely until signal locks.' : 'GPS paused — tap Start GPS to begin live off-course cues.'
             ) : rideProgress.gpsStatus === 'stale' || rideProgress.gpsStatus === 'weak_accuracy' ? (
               rideProgress.recoveryHint
             ) : (
-              `ON COURSE · ${rideProgress.crossTrackMeters ?? 0} m from track`
+              `ON COURSE · ${formatShortDistance(rideProgress.crossTrackMeters ?? 0, distanceUnit)} from track`
             )}
           </div>
 
@@ -1808,7 +1930,7 @@ export function RideExtras({
             <div className="rm-ride-stat">
               <div className="rm-ride-stat-label">Off-track</div>
               <div className="rm-ride-stat-value">
-                {showTelemetry && rideProgress.crossTrackMeters !== null ? `${rideProgress.crossTrackMeters} m` : '—'}
+                {showTelemetry && rideProgress.crossTrackMeters !== null ? formatShortDistance(rideProgress.crossTrackMeters, distanceUnit) : '—'}
               </div>
             </div>
             <div className="rm-ride-stat">
@@ -1826,7 +1948,7 @@ export function RideExtras({
             <div className="rm-ride-stat">
               <div className="rm-ride-stat-label">GPS health</div>
               <div className="rm-ride-stat-value">
-                {showTelemetry && gpsAccuracy !== null ? `±${Math.round(gpsAccuracy)}m` : rideProgress.gpsStatus.toUpperCase()}
+                {showTelemetry && gpsAccuracy !== null ? `±${formatShortDistance(gpsAccuracy, distanceUnit)}` : rideProgress.gpsStatus.toUpperCase()}
               </div>
             </div>
           </div>

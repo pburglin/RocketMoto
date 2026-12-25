@@ -1,5 +1,7 @@
-import { kmToMiles } from './geo.ts';
-import type { LatLng, RouteCompletion, RouteItem, SurfaceType } from '../types.ts';
+import { formatDistance, KM_PER_MILE } from './geo.ts';
+import type { DistanceUnit, LatLng, RouteCompletion, RouteItem, SurfaceType } from '../types.ts';
+
+const METERS_PER_FOOT = 0.3048;
 
 export type PassportConditionTag =
   | 'dry'
@@ -257,15 +259,25 @@ export function applyUndoCompletion(
   };
 }
 
-export function computePassportAchievements(metrics: {
-  totalRides: number;
-  totalDistanceKm: number;
-  totalElevationGainFt: number;
-  uniqueRegionCount: number;
-  surfaceBreakdown: Record<SurfaceType, number>;
-  checkinCount: number;
-}): PassportAchievement[] {
-  const totalMiles = Math.round(kmToMiles(metrics.totalDistanceKm));
+export function computePassportAchievements(
+  metrics: {
+    totalRides: number;
+    totalDistanceKm: number;
+    totalElevationGainFt: number;
+    uniqueRegionCount: number;
+    surfaceBreakdown: Record<SurfaceType, number>;
+    checkinCount: number;
+  },
+  unit: DistanceUnit = 'mi',
+): PassportAchievement[] {
+  const totalMiles = Math.round(metrics.totalDistanceKm / KM_PER_MILE);
+  const totalKm = Math.round(metrics.totalDistanceKm);
+  const isMetric = unit === 'km';
+  const target100Km = Math.round(100 * KM_PER_MILE);
+  const target500Km = Math.round(500 * KM_PER_MILE);
+  const target100Label = formatDistance(100 * KM_PER_MILE, unit, 0);
+  const target500Label = formatDistance(500 * KM_PER_MILE, unit, 0);
+  const targetClimbM = Math.round(5000 * METERS_PER_FOOT);
   const hasPaved = metrics.surfaceBreakdown.paved > 0;
   const hasDirt = metrics.surfaceBreakdown.gravel > 0 || metrics.surfaceBreakdown.mixed > 0;
   const mixedCount = (hasPaved ? 1 : 0) + (hasDirt ? 1 : 0);
@@ -282,21 +294,25 @@ export function computePassportAchievements(metrics: {
     },
     {
       id: 'hundred-club',
-      title: '100-Mile Club',
-      description: 'Accumulate 100 miles across completed rides.',
+      title: isMetric ? `${target100Label} Club` : '100-Mile Club',
+      description: isMetric
+        ? `Accumulate ${target100Label} across completed rides.`
+        : 'Accumulate 100 miles across completed rides.',
       earned: totalMiles >= 100,
-      progress: Math.min(totalMiles, 100),
-      target: 100,
-      unitLabel: 'mi',
+      progress: isMetric ? Math.min(totalKm, target100Km) : Math.min(totalMiles, 100),
+      target: isMetric ? target100Km : 100,
+      unitLabel: isMetric ? 'km' : 'mi',
     },
     {
       id: 'five-hundred-miles',
       title: 'Long-Haul Rider',
-      description: 'Accumulate 500 miles across completed rides.',
+      description: isMetric
+        ? `Accumulate ${target500Label} across completed rides.`
+        : 'Accumulate 500 miles across completed rides.',
       earned: totalMiles >= 500,
-      progress: Math.min(totalMiles, 500),
-      target: 500,
-      unitLabel: 'mi',
+      progress: isMetric ? Math.min(totalKm, target500Km) : Math.min(totalMiles, 500),
+      target: isMetric ? target500Km : 500,
+      unitLabel: isMetric ? 'km' : 'mi',
     },
     {
       id: 'regional-explorer',
@@ -319,11 +335,15 @@ export function computePassportAchievements(metrics: {
     {
       id: 'high-country',
       title: 'High Country',
-      description: 'Climb 5,000 cumulative feet across completed rides.',
+      description: isMetric
+        ? `Climb ${targetClimbM.toLocaleString()} cumulative meters across completed rides.`
+        : 'Climb 5,000 cumulative feet across completed rides.',
       earned: metrics.totalElevationGainFt >= 5000,
-      progress: Math.min(Math.round(metrics.totalElevationGainFt), 5000),
-      target: 5000,
-      unitLabel: 'ft',
+      progress: isMetric
+        ? Math.min(Math.round(metrics.totalElevationGainFt * METERS_PER_FOOT), targetClimbM)
+        : Math.min(Math.round(metrics.totalElevationGainFt), 5000),
+      target: isMetric ? targetClimbM : 5000,
+      unitLabel: isMetric ? 'm' : 'ft',
     },
     {
       id: 'trail-scout',
@@ -355,6 +375,7 @@ export function buildPassportSummary(
   completions: RouteCompletion[],
   routes: RouteItem[],
   checkins: PassportCheckin[],
+  unit: DistanceUnit = 'mi',
 ): PassportSummary {
   const emptySurfaces: Record<SurfaceType, number> = {
     unknown: 0,
@@ -380,7 +401,7 @@ export function buildPassportSummary(
         uniqueRegionCount: 0,
         surfaceBreakdown: emptySurfaces,
         checkinCount: 0,
-      }),
+      }, unit),
       history: [],
       checkinCount: 0,
     };
@@ -475,7 +496,7 @@ export function buildPassportSummary(
       uniqueRegionCount: realRegionCount,
       surfaceBreakdown,
       checkinCount: ownCheckins.length,
-    }),
+    }, unit),
     history,
     checkinCount: ownCheckins.length,
   };

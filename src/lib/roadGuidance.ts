@@ -47,13 +47,13 @@ const northRim: RoadGuidance = {
 
 const swiftTrail: RoadGuidance = {
   reviewedAt: '2026-12-25T04:29:49Z',
-  text: 'Reviewed December 25, 2026 (UTC). ADOT scheduled a winter closure on SR 366 for November 15, 2026. The closure covers only the unpaved section beyond the end of pavement, half a mile past Shannon Campground. Recheck AZ511 for current restrictions along the entire route before travel.',
+  text: 'Reviewed December 25, 2026 (UTC). ADOT scheduled a winter closure on SR 366 for November 15, 2026. The closure covers only the unpaved section beyond the end of pavement past Shannon Campground. Recheck AZ511 for current restrictions along the entire route before travel.',
   sources: arizonaWinterSources,
 };
 
 const peakToPeak: RoadGuidance = {
   reviewedAt: '2026-12-25T07:37:09Z',
-  text: 'Reviewed December 25, 2026 (UTC). This saved track starts in southern Colorado (37.6781, -106.5861), far beyond the 55-mile Peak to Peak Highway byway. Check the start point and full track before navigating or downloading offline maps.',
+  text: 'Reviewed December 25, 2026 (UTC). This saved track starts in southern Colorado (37.6781, -106.5861), far beyond the Peak to Peak Highway scenic byway corridor. Check the start point and full track before navigating or downloading offline maps.',
   sources: [
     {
       label: 'Colorado DOT Peak to Peak',

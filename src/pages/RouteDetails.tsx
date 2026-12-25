@@ -410,7 +410,7 @@ export function RouteDetails() {
   const mapsSegments = buildGoogleMapsSegments(route.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
   const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
   const hasPreservedGpx = Boolean(provenance.preservedTrack && provenance.preservedTrack.length >= 2);
-  const confidenceAssessment = assessRouteConfidence(route, calculatedRoad?.geometry, provenance);
+  const confidenceAssessment = assessRouteConfidence(route, calculatedRoad?.geometry, provenance, distanceUnit);
   const isVerifiedTrail = confidenceAssessment.isExplicitlyVerified && isVerifiedTrailTrack(route, calculatedRoad?.geometry);
   const isTrailEstimate = confidenceAssessment.isTrail && !isVerifiedTrail;
   const briefing = buildRideBriefing(route, {

@@ -1,8 +1,10 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ComputedRouteStats, DistanceUnit, LatLng, RouteItem, RouteTag, SurfaceType } from '../types.ts';
-import { haversineKm, milesToKm } from './geo.ts';
+import { haversineKm, KM_PER_MILE } from './geo.ts';
 import { readRoute } from './legacy.ts';
 import { isPointInBounds, isValidBounds, type ExploreBounds, type ExploreMapPin } from './exploreMap.ts';
+
+export { KM_PER_MILE };
 
 export const EXPLORE_PAGE_SIZE = 20;
 export const EXPLORE_DEBOUNCE_MS = 250;
@@ -68,7 +70,25 @@ export function toKmLimit(raw: string, unit: DistanceUnit): number | null {
   if (!trimmed) return null;
   const parsed = Number(trimmed);
   if (!Number.isFinite(parsed) || parsed <= 0) return null;
-  return unit === 'mi' ? milesToKm(parsed) : parsed;
+  return unit === 'mi' ? parsed * KM_PER_MILE : parsed;
+}
+
+export function fromKmLimit(km: number | null | undefined, unit: DistanceUnit, precision = 2): string {
+  if (typeof km !== 'number' || !Number.isFinite(km) || km <= 0) return '';
+  const value = unit === 'mi' ? km / KM_PER_MILE : km;
+  return Number(value.toFixed(precision)).toString();
+}
+
+export function convertDistanceFilterValue(
+  raw: string,
+  fromUnit: DistanceUnit,
+  toUnit: DistanceUnit,
+  precision = 2,
+): string {
+  if (fromUnit === toUnit) return raw;
+  const km = toKmLimit(raw, fromUnit);
+  if (km === null) return '';
+  return fromKmLimit(km, toUnit, precision);
 }
 
 export function dedupeExploreEntries(

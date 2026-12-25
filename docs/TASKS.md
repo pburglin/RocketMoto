@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Distance preferences · 01:01 Arizona
+
+RM-107, RM-201–203, RM-301–303. Regional default for guests and new profiles from Netlify country, browser region fallback. Existing saved account values remain authoritative. Guest overrides stay on device. The offline page starts with the last effective unit. Account menu and Profile switches cover fuel gaps, range inputs, GPS, editor, Explore, trip plans, passport and ride summaries. Preserve physical distances and official road markers. User-authored descriptions are unchanged.
+
+619 tests, typecheck and build passed. Local Chrome at 390 and 1366 px verified a 150 mi motorcycle, repeated 100 mi ↔ 160.9 km override switches, usable range, gap text, Explore filters, offline restart and GPS recovery. A synthetic local account retained both preferences after reload. Backup restore verified 11 checks with known extension privilege differences only. Verify regional default and hosted flows after promotion.
+
 ### SR 288 · 00:51 Arizona
 
 RM-001, RM-003, RM-107. [Young Highway](catalog/research/young-highway.md) staged locally. 84.81 km, estimated 59% paved and 41% gravel. Maximum offset from ADOT HPMS was 27.05 m across 4,247 track samples and 20.32 m across 4,245 reverse samples. Compared with 359 live and 60 staged tracks. Only SR 188 matched within 350 m for 0.5 km at the junction. No duplicate flagged.

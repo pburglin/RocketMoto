@@ -1,9 +1,9 @@
-import { haversineKm } from './geo.ts';
+import { formatDistance, haversineKm } from './geo.ts';
 import { assessTrackAlignment, TRACK_ALIGNMENT_METERS } from './trackAlignment.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import { fetchRoadRoute } from './routing.ts';
 import { buildGpxTrackXml, isTrailRoute, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
-import type { LatLng, RouteItem } from '../types.ts';
+import type { DistanceUnit, LatLng, RouteItem } from '../types.ts';
 
 export interface ActiveBikeLike {
   name: string;
@@ -55,6 +55,7 @@ export interface RidePlanRequest {
   excludeRouteIds?: readonly string[];
   variantOffset?: number;
   maxResults?: number;
+  distanceUnit?: DistanceUnit;
 }
 
 export interface PlannedRideLoop {
@@ -94,6 +95,8 @@ export interface PlannedRideLoop {
   compatibilityNotes: string[];
   warnings: string[];
   rangeStatus: 'no_bike' | 'ok' | 'refuel_needed';
+  bikeName?: string;
+  safeRangeKm?: number;
   score: number;
   waypoints: LatLng[];
   generatedAt: string;
@@ -300,7 +303,9 @@ export function checkPlannedLoopGpxReadiness(
     | 'routeTrack'
     | 'waypoints'
   > & Partial<Pick<PlannedRideLoop, 'origin' | 'startPoint' | 'endPoint' | 'isClosedLoop' | 'returnMode'>>,
+  distanceUnit: DistanceUnit = 'km',
 ): PlannedGpxReadiness {
+  const unit: DistanceUnit = distanceUnit === 'mi' ? 'mi' : 'km';
   const reasons: string[] = [];
 
   if (isTrailRoute(plan)) {
@@ -318,7 +323,10 @@ export function checkPlannedLoopGpxReadiness(
   if (!hasValidTrack) {
     reasons.push('Route track geometry is missing or contains invalid coordinates.');
   } else if (plan.pathStatus !== 'approximate_corridor' && !assessTrackAlignment(plan.waypoints, plan.routeTrack).aligned) {
-    reasons.push('Route track must pass within 250 m of each shaping waypoint in order before ready GPX export.');
+    const alignLabel = unit === 'mi'
+      ? `${Math.round(TRACK_ALIGNMENT_METERS / 0.3048)} ft`
+      : `${TRACK_ALIGNMENT_METERS} m`;
+    reasons.push(`Route track must pass within ${alignLabel} of each shaping waypoint in order before ready GPX export.`);
   }
 
   const hasOrigin = isValidCoord(plan.origin);
@@ -526,6 +534,63 @@ interface ClosestRejected {
   gapScore: number;
 }
 
+const BIKE_RANGE_NOTE_RE = /^Within .+ safe range \(.+ reserve-adjusted\)$/;
+const BIKE_RANGE_WARNING_RE = /^Total loop \(.+\) exceeds 85% reserve range \(.+\) for .+ — plan fuel stop$/;
+const ALIGNMENT_REASON_RE = /^Route track must pass within .+ of each shaping waypoint in order before ready GPX export\.$/;
+
+function formatBikeRangeNote(bikeName: string, safeRangeKm: number, unit: DistanceUnit): string {
+  return `Within ${bikeName} safe range (${formatDistance(safeRangeKm, unit, 0)} reserve-adjusted)`;
+}
+
+function formatBikeRangeWarning(
+  totalDistanceKm: number,
+  safeRangeKm: number,
+  bikeName: string,
+  unit: DistanceUnit,
+): string {
+  return `Total loop (${formatDistance(totalDistanceKm, unit, 1)}) exceeds 85% reserve range (${formatDistance(safeRangeKm, unit, 0)}) for ${bikeName} — plan fuel stop`;
+}
+
+export function reformatPlannedLoopForUnit(
+  plan: PlannedRideLoop,
+  distanceUnit: DistanceUnit = 'km',
+): PlannedRideLoop {
+  const unit: DistanceUnit = distanceUnit === 'mi' ? 'mi' : 'km';
+  const gpxReadiness = checkPlannedLoopGpxReadiness(plan, unit);
+  const freshAlignmentReason = gpxReadiness.reasons.find((r) => ALIGNMENT_REASON_RE.test(r)) ?? null;
+
+  const compatibilityNotes = plan.compatibilityNotes.flatMap((note) => {
+    if (BIKE_RANGE_NOTE_RE.test(note)) {
+      if (plan.bikeName && typeof plan.safeRangeKm === 'number' && Number.isFinite(plan.safeRangeKm)) {
+        return [formatBikeRangeNote(plan.bikeName, plan.safeRangeKm, unit)];
+      }
+      return [];
+    }
+    return [note];
+  });
+
+  const warnings = plan.warnings.flatMap((warning) => {
+    if (BIKE_RANGE_WARNING_RE.test(warning)) {
+      if (plan.bikeName && typeof plan.safeRangeKm === 'number' && Number.isFinite(plan.safeRangeKm)) {
+        return [formatBikeRangeWarning(plan.totalDistanceKm, plan.safeRangeKm, plan.bikeName, unit)];
+      }
+      return [];
+    }
+    if (ALIGNMENT_REASON_RE.test(warning)) {
+      return freshAlignmentReason ? [freshAlignmentReason] : [];
+    }
+    return [warning];
+  });
+
+  return {
+    ...plan,
+    gpxReady: gpxReadiness.ready,
+    gpxBlockedReasons: gpxReadiness.reasons,
+    compatibilityNotes,
+    warnings,
+  };
+}
+
 function buildScoredCandidate(params: {
   route: RouteItem;
   origin: LatLng;
@@ -537,6 +602,7 @@ function buildScoredCandidate(params: {
   outbound: ConnectorLeg;
   back: ConnectorLeg;
   nowIso: string;
+  distanceUnit?: DistanceUnit;
 }): { ok: true; candidate: ScoredCandidate } | { ok: false; rejected: ClosestRejected } {
   const {
     route,
@@ -550,6 +616,7 @@ function buildScoredCandidate(params: {
     back,
     nowIso,
   } = params;
+  const unit: DistanceUnit = params.distanceUnit === 'mi' ? 'mi' : 'km';
 
   const totalDistanceKm = Math.round((outbound.distanceKm + route.distanceKm + back.distanceKm) * 10) / 10;
   const totalMinutes = outbound.durationMinutes + Math.round(route.durationMinutes) + back.durationMinutes;
@@ -597,7 +664,7 @@ function buildScoredCandidate(params: {
     returnGeometry: back.geometry,
     routeTrack,
     waypoints: route.waypoints,
-  });
+  }, unit);
 
   const compatibilityNotes: string[] = [];
   const warnings: string[] = [];
@@ -675,18 +742,20 @@ function buildScoredCandidate(params: {
 
   // Bike range and skill checks
   let rangeStatus: PlannedRideLoop['rangeStatus'] = 'no_bike';
+  let planBikeName: string | undefined;
+  let planSafeRangeKm: number | undefined;
   if (activeBike && Number.isFinite(activeBike.rangeKm) && activeBike.rangeKm > 0) {
     const safeRangeKm = activeBike.rangeKm * BIKE_SAFE_RANGE_FACTOR;
+    planBikeName = activeBike.name;
+    planSafeRangeKm = safeRangeKm;
     if (totalDistanceKm <= safeRangeKm) {
       rangeStatus = 'ok';
       score += 10;
-      compatibilityNotes.push(`Within ${activeBike.name} safe range (${Math.round(safeRangeKm)} km reserve-adjusted)`);
+      compatibilityNotes.push(formatBikeRangeNote(activeBike.name, safeRangeKm, unit));
     } else {
       rangeStatus = 'refuel_needed';
       score -= 6;
-      warnings.push(
-        `Total loop (${totalDistanceKm.toFixed(1)} km) exceeds 85% reserve range (${Math.round(safeRangeKm)} km) for ${activeBike.name} — plan fuel stop`,
-      );
+      warnings.push(formatBikeRangeWarning(totalDistanceKm, safeRangeKm, activeBike.name, unit));
     }
 
     if (bikeSkillRank !== null) {
@@ -741,6 +810,8 @@ function buildScoredCandidate(params: {
     compatibilityNotes,
     warnings,
     rangeStatus,
+    ...(planBikeName !== undefined ? { bikeName: planBikeName } : {}),
+    ...(planSafeRangeKm !== undefined ? { safeRangeKm: planSafeRangeKm } : {}),
     score,
     waypoints: route.waypoints.length > 0 ? route.waypoints.map((p) => ({ lat: p.lat, lng: p.lng })) : [route.startPoint, route.endPoint],
     generatedAt: nowIso,
@@ -933,6 +1004,7 @@ export function planMyRide(request: RidePlanRequest): RidePlanResult {
       outbound,
       back,
       nowIso,
+      distanceUnit: request.distanceUnit,
     });
 
     if (!built.ok) {
@@ -1122,6 +1194,7 @@ export async function planMyRideWithRouting(
       outbound: estOut,
       back: estBack,
       nowIso,
+      distanceUnit: request.distanceUnit,
     });
 
     if (!built.ok) {
@@ -1232,6 +1305,7 @@ export async function planMyRideWithRouting(
       outbound: outboundRes.leg,
       back: backRes.leg,
       nowIso,
+      distanceUnit: request.distanceUnit,
     });
 
     if (!built.ok) {
@@ -1297,7 +1371,8 @@ export async function planMyRideWithRouting(
  * or straight-line connector estimates as verified. For ride-ready exports, use
  * `buildReadyPlannedLoopGpx`.
  */
-export function buildPlannedLoopGpx(plan: PlannedRideLoop): string {
+export function buildPlannedLoopGpx(plan: PlannedRideLoop, distanceUnit: DistanceUnit = 'km'): string {
+  const unit: DistanceUnit = distanceUnit === 'mi' ? 'mi' : 'km';
   const fullTrack = assembleLoopTrack(plan);
   const hasEstimatedConnectors =
     plan.outboundConnectorStatus === 'estimated' ||
@@ -1319,7 +1394,7 @@ export function buildPlannedLoopGpx(plan: PlannedRideLoop): string {
       title: `${plan.title} Loop from ${plan.originLabel}`,
       description: [
         oneWayNote,
-        `Outbound (${plan.outboundKm.toFixed(1)} km) + route (${plan.routeDistanceKm.toFixed(1)} km) + return (${plan.returnKm.toFixed(1)} km).`,
+        `Outbound (${formatDistance(plan.outboundKm, unit, 1)}) + route (${formatDistance(plan.routeDistanceKm, unit, 1)}) + return (${formatDistance(plan.returnKm, unit, 1)}).`,
         connectorNote,
       ].filter(Boolean).join(' '),
       surface: plan.surface,
@@ -1335,8 +1410,8 @@ export function buildPlannedLoopGpx(plan: PlannedRideLoop): string {
  * Strict ready-GPX export: rejects unverified trails, approximate corridors,
  * missing geometry, and straight-line/estimated connectors.
  */
-export function buildReadyPlannedLoopGpx(plan: PlannedRideLoop): ReadyGpxResult {
-  const readiness = checkPlannedLoopGpxReadiness(plan);
+export function buildReadyPlannedLoopGpx(plan: PlannedRideLoop, distanceUnit: DistanceUnit = 'km'): ReadyGpxResult {
+  const readiness = checkPlannedLoopGpxReadiness(plan, distanceUnit);
   if (!readiness.ready) {
     return {
       ok: false,
@@ -1345,7 +1420,7 @@ export function buildReadyPlannedLoopGpx(plan: PlannedRideLoop): ReadyGpxResult 
   }
   return {
     ok: true,
-    gpxXml: buildPlannedLoopGpx(plan),
+    gpxXml: buildPlannedLoopGpx(plan, distanceUnit),
     filenameHint: `${plan.title}-loop`,
   };
 }

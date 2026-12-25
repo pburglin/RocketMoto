@@ -10,9 +10,11 @@ import {
   Undo2,
 } from 'lucide-react';
 import { formatCoord, formatDateShort } from '../lib/geo';
+import { useApp } from '../context/AppStore';
 import {
   detectNavigationDeviations,
   formatCorrectionReportDetails,
+  formatNavigationDeviationSummary,
   type NavigationDeviationReport,
   type RouteConfidenceAssessment,
   type RouteProvenanceMeta,
@@ -50,6 +52,7 @@ export function RouteConfidencePanel({
   onClearCorrectionPoints,
   onSubmitCorrection,
 }: RouteConfidencePanelProps) {
+  const { distanceUnit } = useApp();
   const [note, setNote] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitMsg, setSubmitMsg] = useState<string | null>(null);
@@ -58,16 +61,16 @@ export function RouteConfidencePanel({
   const trackDeviation: NavigationDeviationReport | null = useMemo(() => {
     const preserved = provenance.preservedTrack;
     if (preserved && preserved.length >= 2 && candidateTrack && candidateTrack.length >= 2) {
-      return detectNavigationDeviations(preserved, candidateTrack);
+      return detectNavigationDeviations(preserved, candidateTrack, { unit: distanceUnit });
     }
     return null;
-  }, [provenance.preservedTrack, candidateTrack]);
+  }, [provenance.preservedTrack, candidateTrack, distanceUnit]);
 
   // Detect deviation between user's proposed map-based correction pins and the current route line
   const correctionDeviation: NavigationDeviationReport | null = useMemo(() => {
     if (correctionPoints.length < 2 || referenceTrack.length < 2) return null;
-    return detectNavigationDeviations(referenceTrack, correctionPoints);
-  }, [correctionPoints, referenceTrack]);
+    return detectNavigationDeviations(referenceTrack, correctionPoints, { unit: distanceUnit });
+  }, [correctionPoints, referenceTrack, distanceUnit]);
 
   const Icon =
     assessment.tier === 'verified_track'
@@ -86,6 +89,7 @@ export function RouteConfidencePanel({
         note: note.trim() || 'See proposed map correction coordinates.',
         proposedPoints: correctionPoints,
         deviation: correctionDeviation,
+        unit: distanceUnit,
       });
       const ok = await onSubmitCorrection(formatted);
       if (ok) {
@@ -191,7 +195,7 @@ export function RouteConfidencePanel({
                   : 'Preserved GPX matches active track'}
             </span>
           </div>
-          <span style={{ color: 'var(--ink-muted)' }}>{trackDeviation.summary}</span>
+          <span style={{ color: 'var(--ink-muted)' }}>{formatNavigationDeviationSummary(trackDeviation, distanceUnit)}</span>
         </div>
       )}
 
@@ -248,7 +252,7 @@ export function RouteConfidencePanel({
                   className={`rm-deviation-box${correctionDeviation.hasDeviation ? '' : ' rm-deviation-box--ok'}`}
                   role="status"
                 >
-                  <span>{correctionDeviation.summary}</span>
+                  <span>{formatNavigationDeviationSummary(correctionDeviation, distanceUnit)}</span>
                 </div>
               )}
 

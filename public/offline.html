@@ -125,9 +125,35 @@
         opacity: 0.55;
         cursor: not-allowed;
       }
-      button:focus-visible {
+      button:focus-visible,
+      select:focus-visible {
         outline: 3px solid var(--ink);
         outline-offset: 3px;
+      }
+      .unit-control {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 54px;
+        padding: 0.35rem 0.75rem;
+        border: 2px solid var(--line);
+        background: #151310;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 800;
+        border-radius: 4px;
+      }
+      .unit-control select {
+        background: #000000;
+        color: var(--ink);
+        border: 1px solid var(--course);
+        border-radius: 4px;
+        padding: 0.35rem 0.5rem;
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 800;
+        min-height: 36px;
+        cursor: pointer;
       }
       .storage-bar {
         display: flex;
@@ -365,6 +391,13 @@
         <p>Check your internet connection and try again to load the latest routes and rider updates. Saved route packages below work offline with high-contrast Ride Mode, opt-in GPS, stops, dated conditions, and GPX export.</p>
         <div class="actions">
           <button id="retry-connection-btn" type="button">Try again</button>
+          <label class="unit-control" for="distance-unit-select">
+            <span>Units</span>
+            <select id="distance-unit-select" aria-label="Distance units">
+              <option value="mi">Miles (mi / ft)</option>
+              <option value="km">Kilometers (km / m)</option>
+            </select>
+          </label>
         </div>
       </header>
 
@@ -468,6 +501,9 @@
       (function () {
         var INDEX_KEY = 'rocketmoto-offline-packs-index-v1';
         var PREFIX = 'rocketmoto-offline-pack-v1:';
+        var DISTANCE_UNIT_KEY = 'rocketmoto.distanceUnit.v1';
+        var KM_PER_MILE = 1.609344;
+        var METERS_PER_FOOT = 0.3048;
         var QUOTA_BYTES = 4 * 1024 * 1024;
         var OFF_COURSE_METERS = 120;
         var GPS_STALE_MS = 30000;
@@ -476,6 +512,7 @@
         var SVG_NS = 'http://www.w3.org/2000/svg';
 
         var retryConnectionBtn = document.getElementById('retry-connection-btn');
+        var distanceUnitSelect = document.getElementById('distance-unit-select');
         var liveStatusEl = document.getElementById('live-status');
         var container = document.getElementById('offline-packs-container');
         var storageBar = document.getElementById('storage-bar');
@@ -515,7 +552,61 @@
 
         if (!container) return;
 
+        function detectDefaultDistanceUnit() {
+          try {
+            var candidates = [];
+            if (typeof navigator !== 'undefined' && navigator) {
+              if (typeof navigator.language === 'string' && navigator.language) {
+                candidates.push(navigator.language);
+              }
+              if (Array.isArray(navigator.languages)) {
+                for (var i = 0; i < navigator.languages.length; i++) {
+                  if (typeof navigator.languages[i] === 'string' && navigator.languages[i]) {
+                    candidates.push(navigator.languages[i]);
+                  }
+                }
+              }
+            }
+            if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+              var intlLocale = Intl.DateTimeFormat().resolvedOptions().locale;
+              if (typeof intlLocale === 'string' && intlLocale) {
+                candidates.push(intlLocale);
+              }
+            }
+            if (candidates.length > 0) {
+              var parts = String(candidates[0]).split(/[-_]/);
+              for (var j = 1; j < parts.length; j++) {
+                var part = parts[j];
+                if (part.length === 1) break;
+                if (/^us$/i.test(part)) return 'mi';
+              }
+            }
+          } catch (e) {
+            // Ignore locale detection errors.
+          }
+          return 'km';
+        }
+
+        function readDistanceUnit() {
+          try {
+            var stored = window.localStorage.getItem(DISTANCE_UNIT_KEY);
+            if (stored === 'mi' || stored === 'km') return stored;
+          } catch (e) {
+            // Ignore storage access errors.
+          }
+          return detectDefaultDistanceUnit();
+        }
+
+        function writeDistanceUnit(unit) {
+          try {
+            window.localStorage.setItem(DISTANCE_UNIT_KEY, unit === 'mi' ? 'mi' : 'km');
+          } catch (e) {
+            // Ignore storage write errors.
+          }
+        }
+
         var state = {
+          distanceUnit: readDistanceUnit(),
           packs: [],
           activePack: null,
           watchId: null,
@@ -527,6 +618,10 @@
           wakeLock: null,
           pendingDeleteId: null,
         };
+
+        if (distanceUnitSelect) {
+          distanceUnitSelect.value = state.distanceUnit;
+        }
 
         function announce(msg) {
           if (liveStatusEl) {
@@ -575,10 +670,49 @@
           return h + 'h ' + m + 'm';
         }
 
-        function formatDistancePair(km) {
+        function kmToMiles(km) {
+          return km / KM_PER_MILE;
+        }
+
+        function formatDistance(km, unit, decimals) {
           var safeKm = Number.isFinite(km) && km >= 0 ? km : 0;
-          var mi = safeKm * 0.621371;
-          return safeKm.toFixed(1) + ' km (' + mi.toFixed(1) + ' mi)';
+          var u = unit === 'mi' ? 'mi' : 'km';
+          var precision = typeof decimals === 'number' && Number.isFinite(decimals) ? decimals : 1;
+          if (u === 'mi') {
+            return kmToMiles(safeKm).toFixed(precision) + ' mi';
+          }
+          return safeKm.toFixed(precision) + ' km';
+        }
+
+        function formatShortDistanceFromMeters(meters, unit) {
+          var safeM = Number.isFinite(meters) && meters >= 0 ? meters : 0;
+          if (unit === 'mi') {
+            var mi = safeM / (KM_PER_MILE * 1000);
+            if (mi >= 1) {
+              return mi.toFixed(2) + ' mi';
+            }
+            return Math.round(safeM / METERS_PER_FOOT) + ' ft';
+          }
+          if (safeM >= 1000) {
+            return (safeM / 1000).toFixed(2) + ' km';
+          }
+          return Math.round(safeM) + ' m';
+        }
+
+        function formatAccuracy(accuracyMeters, unit) {
+          var safeM = Number.isFinite(accuracyMeters) && accuracyMeters >= 0 ? accuracyMeters : 0;
+          if (unit === 'mi') {
+            return '±' + Math.round(safeM / METERS_PER_FOOT) + ' ft';
+          }
+          return '±' + Math.round(safeM) + ' m';
+        }
+
+        function formatElevation(feet, unit) {
+          if (!Number.isFinite(feet) || feet <= 0) return '';
+          if (unit === 'km') {
+            return Math.round(feet * METERS_PER_FOOT).toLocaleString() + ' m';
+          }
+          return Math.round(feet).toLocaleString() + ' ft';
         }
 
         function isConditionExpired(cond, nowMs) {
@@ -645,6 +779,7 @@
           var trackPoints = Array.isArray(params.trackPoints) ? params.trackPoints : [];
           var waypoints = Array.isArray(params.waypoints) && params.waypoints.length > 0 ? params.waypoints : trackPoints;
           var threshold = typeof params.offCourseThresholdMeters === 'number' ? params.offCourseThresholdMeters : OFF_COURSE_METERS;
+          var unit = (params.unit === 'mi' || params.unit === 'km') ? params.unit : state.distanceUnit;
 
           if (!isValidCoord(position)) {
             return {
@@ -672,7 +807,7 @@
             recoveryHint = 'GPS fix is over 30 seconds old — position may lag. Move to clearer sky view or tap Retry GPS.';
           } else if (accuracyMeters !== null && Number.isFinite(accuracyMeters) && accuracyMeters > GPS_WEAK_ACCURACY_METERS) {
             gpsStatus = 'weak_accuracy';
-            recoveryHint = 'GPS accuracy is wide (±' + Math.round(accuracyMeters) + ' m). Course cues are paused until accuracy improves.';
+            recoveryHint = 'GPS accuracy is wide (' + formatAccuracy(accuracyMeters, unit) + '). Course cues are paused until accuracy improves.';
           }
 
           if (gpsStatus !== 'ok' || trackPoints.length === 0) {
@@ -809,6 +944,8 @@
             difficulty: typeof raw.difficulty === 'string' ? raw.difficulty.slice(0, 40) : '',
             distanceKm: typeof raw.distanceKm === 'number' && Number.isFinite(raw.distanceKm) ? raw.distanceKm : 0,
             durationMinutes: typeof raw.durationMinutes === 'number' && Number.isFinite(raw.durationMinutes) ? raw.durationMinutes : 0,
+            elevationGainFt: typeof raw.elevationGainFt === 'number' && Number.isFinite(raw.elevationGainFt) && raw.elevationGainFt >= 0 ? raw.elevationGainFt : 0,
+            peakElevationFt: typeof raw.peakElevationFt === 'number' && Number.isFinite(raw.peakElevationFt) && raw.peakElevationFt >= 0 ? raw.peakElevationFt : 0,
             oneWay: conditions.some(function (item) { return item.source === 'route_note' && item.id === 'one-way-' + raw.routeId; }),
             trackWarning: trackWarning,
             pathStatus: trackWarning ? 'estimated' : typeof raw.pathStatus === 'string' ? raw.pathStatus.slice(0, 40) : '',
@@ -1095,10 +1232,10 @@
 
             var metaParts = [];
             if (typeof stop.distanceAlongKm === 'number') {
-              metaParts.push('Km ' + stop.distanceAlongKm.toFixed(1) + ' along route');
+              metaParts.push(formatDistance(stop.distanceAlongKm, state.distanceUnit, 1) + ' along route');
             }
             if (typeof stop.offsetFromRouteKm === 'number') {
-              metaParts.push(stop.offsetFromRouteKm.toFixed(1) + ' km off track');
+              metaParts.push(formatDistance(stop.offsetFromRouteKm, state.distanceUnit, 1) + ' off track');
             }
             if (stop.openingHours) {
               metaParts.push('Hours: ' + stop.openingHours);
@@ -1301,12 +1438,11 @@
             nowMs: nowMs,
             trackPoints: pack.trackPoints,
             waypoints: pack.waypoints,
+            unit: state.distanceUnit,
           });
 
           if (est.crossTrackMeters !== null) {
-            metricCrossTrack.textContent = est.crossTrackMeters >= 1000
-              ? (est.crossTrackMeters / 1000).toFixed(2) + ' km'
-              : est.crossTrackMeters + ' m';
+            metricCrossTrack.textContent = formatShortDistanceFromMeters(est.crossTrackMeters, state.distanceUnit);
           } else {
             metricCrossTrack.textContent = '—';
           }
@@ -1315,10 +1451,10 @@
             : '—';
           metricProgress.textContent = est.gpsStatus === 'ok' ? est.progressPercent + '%' : '—';
           metricNextWp.textContent = est.distanceToNextWaypointKm !== null
-            ? est.distanceToNextWaypointKm.toFixed(1) + ' km'
+            ? formatDistance(est.distanceToNextWaypointKm, state.distanceUnit, 1)
             : '—';
           metricAccuracy.textContent = (typeof state.lastFix.accuracy === 'number' && Number.isFinite(state.lastFix.accuracy))
-            ? '±' + Math.round(state.lastFix.accuracy) + ' m'
+            ? formatAccuracy(state.lastFix.accuracy, state.distanceUnit)
             : '—';
           metricFixAge.textContent = est.fixAgeSeconds !== null
             ? est.fixAgeSeconds + 's'
@@ -1331,7 +1467,7 @@
           } else if (est.isOffCourse) {
             setBanner(
               'alert',
-              'OFF COURSE · ' + est.crossTrackMeters + ' m from track',
+              'OFF COURSE · ' + formatShortDistanceFromMeters(est.crossTrackMeters, state.distanceUnit) + ' from track',
               'Head ' + est.cardinalDirection + ' (' + est.bearingToTrackDeg + '°) toward the nearest saved track segment.' + (est.recoveryHint ? ' ' + est.recoveryHint : ''),
               'alert'
             );
@@ -1340,7 +1476,7 @@
           } else {
             setBanner(
               'ok',
-              'On course · ' + (est.crossTrackMeters !== null ? est.crossTrackMeters + ' m from track' : 'tracking'),
+              'On course · ' + (est.crossTrackMeters !== null ? formatShortDistanceFromMeters(est.crossTrackMeters, state.distanceUnit) + ' from track' : 'tracking'),
               'Fresh GPS fix. Keep eyes on the road and verify closures ahead.',
               'status'
             );
@@ -1501,6 +1637,41 @@
           updateRideTelemetry();
         }
 
+        function renderRideModeMeta(pack) {
+          if (!pack) return;
+          var metaParts = [];
+          if (pack.region) metaParts.push(pack.region);
+          metaParts.push(formatDistance(pack.distanceKm, state.distanceUnit, 1));
+          if (pack.elevationGainFt > 0) {
+            metaParts.push('Gain ' + formatElevation(pack.elevationGainFt, state.distanceUnit));
+          }
+          if (pack.peakElevationFt > 0) {
+            metaParts.push('Peak ' + formatElevation(pack.peakElevationFt, state.distanceUnit));
+          }
+          var dur = formatDuration(pack.durationMinutes);
+          if (dur) metaParts.push(dur);
+          if (pack.downloadedAt) metaParts.push('Saved ' + formatDateLabel(pack.downloadedAt));
+          rideMetaEl.textContent = metaParts.join(' · ');
+        }
+
+        function applyDistanceUnit(nextUnit, persist) {
+          var normalized = nextUnit === 'mi' ? 'mi' : 'km';
+          state.distanceUnit = normalized;
+          if (distanceUnitSelect) {
+            distanceUnitSelect.value = normalized;
+          }
+          if (persist) {
+            writeDistanceUnit(normalized);
+          }
+          if (state.activePack) {
+            renderRideModeMeta(state.activePack);
+            renderStops(state.activePack);
+            updateRideTelemetry();
+          }
+          renderPacksList(state.packs);
+          announce('Distance units set to ' + (normalized === 'mi' ? 'miles' : 'kilometers') + '.');
+        }
+
         function openRideMode(pack) {
           if (state.activePack && state.activePack.routeId !== pack.routeId) {
             stopGpsWatch(false);
@@ -1510,13 +1681,7 @@
           ridePanel.hidden = false;
           rideTitleEl.textContent = pack.title;
 
-          var metaParts = [];
-          if (pack.region) metaParts.push(pack.region);
-          metaParts.push(formatDistancePair(pack.distanceKm));
-          var dur = formatDuration(pack.durationMinutes);
-          if (dur) metaParts.push(dur);
-          if (pack.downloadedAt) metaParts.push('Saved ' + formatDateLabel(pack.downloadedAt));
-          rideMetaEl.textContent = metaParts.join(' · ');
+          renderRideModeMeta(pack);
 
           clearChildren(rideBadgesEl);
           appendDirectionBadge(pack, rideBadgesEl);
@@ -1599,7 +1764,13 @@
 
             var metaParts = [];
             if (pack.region) metaParts.push(pack.region);
-            metaParts.push(Math.round(pack.distanceKm || 0) + ' km');
+            metaParts.push(formatDistance(pack.distanceKm || 0, state.distanceUnit, 1));
+            if (pack.elevationGainFt > 0) {
+              metaParts.push('Gain ' + formatElevation(pack.elevationGainFt, state.distanceUnit));
+            }
+            if (pack.peakElevationFt > 0) {
+              metaParts.push('Peak ' + formatElevation(pack.peakElevationFt, state.distanceUnit));
+            }
             if (pack.downloadedAt) metaParts.push('Saved ' + formatDateLabel(pack.downloadedAt));
             if (pack.sizeBytes > 0) metaParts.push(formatBytes(pack.sizeBytes));
             var meta = document.createElement('div');
@@ -1752,6 +1923,11 @@
             window.location.reload();
           });
         }
+        if (distanceUnitSelect) {
+          distanceUnitSelect.addEventListener('change', function () {
+            applyDistanceUnit(distanceUnitSelect.value, true);
+          });
+        }
         if (gpsToggleBtn) {
           gpsToggleBtn.addEventListener('click', function () {
             if (state.gpsActive) {
@@ -1813,6 +1989,14 @@
           window.addEventListener('beforeunload', function () {
             stopGpsWatch(false);
             stopWakeLock();
+          });
+          window.addEventListener('storage', function (evt) {
+            if (evt && (evt.key === DISTANCE_UNIT_KEY || evt.key === null)) {
+              var nextUnit = readDistanceUnit();
+              if (nextUnit !== state.distanceUnit) {
+                applyDistanceUnit(nextUnit, false);
+              }
+            }
           });
         }
 

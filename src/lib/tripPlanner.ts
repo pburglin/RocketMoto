@@ -1,9 +1,9 @@
-import { haversineKm } from './geo.ts';
+import { formatDistance, haversineKm, KM_PER_MILE } from './geo.ts';
 import { savedTrackWarning } from './offlinePackInputs.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import type { RouteProvenanceMeta } from './routeConfidence.ts';
 import { isUnverifiedTrailEstimate, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
-import type { LatLng, RouteItem } from '../types.ts';
+import type { DistanceUnit, LatLng, RouteItem } from '../types.ts';
 
 export type TripStopKind = 'lodging' | 'meetup' | 'fuel' | 'note';
 
@@ -168,10 +168,56 @@ export interface TripShareRecord {
   createdAt: string;
 }
 
+export { KM_PER_MILE };
+export const MIN_TANK_RANGE_KM = 20;
+export const MAX_TANK_RANGE_KM = 2000;
+export const MAX_RESERVE_BUFFER_KM = 500;
 export const DEFAULT_TANK_RANGE_KM = 240; // ~149 mi typical ADV / street range
 export const DEFAULT_RESERVE_BUFFER_KM = 40; // ~25 mi reserve cushion
 export const CONNECTOR_ROAD_FACTOR = 1.25;
 export const CONNECTOR_AVG_KMH = 68;
+
+export function distanceInputToKm(value: number, unit: DistanceUnit): number {
+  return unit === 'mi' ? value * KM_PER_MILE : value;
+}
+
+export function kmToDistanceInput(km: number, unit: DistanceUnit, decimals = 1): number {
+  const raw = unit === 'mi' ? km / KM_PER_MILE : km;
+  const factor = 10 ** decimals;
+  return Math.round(raw * factor) / factor;
+}
+
+export function getTripRangeLimits(unit: DistanceUnit): {
+  tankMin: number;
+  tankMax: number;
+  reserveMin: number;
+  reserveMax: number;
+} {
+  if (unit === 'mi') {
+    return {
+      tankMin: Math.ceil(MIN_TANK_RANGE_KM / KM_PER_MILE),
+      tankMax: Math.floor(MAX_TANK_RANGE_KM / KM_PER_MILE),
+      reserveMin: 0,
+      reserveMax: Math.floor(MAX_RESERVE_BUFFER_KM / KM_PER_MILE),
+    };
+  }
+  return {
+    tankMin: MIN_TANK_RANGE_KM,
+    tankMax: MAX_TANK_RANGE_KM,
+    reserveMin: 0,
+    reserveMax: MAX_RESERVE_BUFFER_KM,
+  };
+}
+
+export function formatFuelGapMessage(
+  gap: Pick<FuelGapAlert, 'severity' | 'tankRangeKm' | 'safeRangeKm' | 'cumulativeSinceFuelKm' | 'afterLabel'>,
+  distanceUnit: DistanceUnit = 'km',
+): string {
+  if (gap.severity === 'critical') {
+    return `Exceeds estimated tank range (${formatDistance(gap.tankRangeKm, distanceUnit, 0)}) by ${formatDistance(gap.cumulativeSinceFuelKm - gap.tankRangeKm, distanceUnit, 1)} after ${gap.afterLabel}. Add a fuel stop or split the day.`;
+  }
+  return `Enters reserve buffer (${formatDistance(gap.safeRangeKm, distanceUnit, 0)} safe range) after ${gap.afterLabel}. Plan fuel before departing.`;
+}
 
 const ONE_WAY_KEYWORD_RE = /\b(one[- ]?way|northbound only|southbound only|eastbound only|westbound only|clockwise only|counter[- ]?clockwise only|directional)\b/i;
 const STEEP_OR_TECH_RE = /\b(switchbacks?|hairpins?|single[- ]?track|ledge|cliff|steep|drop[- ]?off|washout|rock garden)\b/i;
@@ -185,12 +231,12 @@ function makeLocalId(prefix: string): string {
 
 function clampTankRange(rangeKm: number): number {
   if (!Number.isFinite(rangeKm) || rangeKm <= 0) return DEFAULT_TANK_RANGE_KM;
-  return Math.min(2000, Math.max(20, Math.round(rangeKm)));
+  return Math.min(MAX_TANK_RANGE_KM, Math.max(MIN_TANK_RANGE_KM, Math.round(rangeKm)));
 }
 
 function clampReserveBuffer(bufferKm: number, tankRangeKm: number): number {
   const requested = Number.isFinite(bufferKm) && bufferKm >= 0 ? Math.round(bufferKm) : DEFAULT_RESERVE_BUFFER_KM;
-  return Math.min(requested, 500, tankRangeKm - 5);
+  return Math.min(requested, MAX_RESERVE_BUFFER_KM, tankRangeKm - 5);
 }
 
 function renumberDays(days: TripDay[]): TripDay[] {
@@ -836,6 +882,7 @@ export function computeFuelGapsForDay(
   routesById: Map<string, RouteItem>,
   tankRangeKm: number,
   reserveBufferKm: number,
+  distanceUnit: DistanceUnit = 'km',
 ): FuelGapAlert[] {
   const safeTank = clampTankRange(tankRangeKm);
   const safeBuffer = clampReserveBuffer(reserveBufferKm, safeTank);
@@ -878,10 +925,16 @@ export function computeFuelGapsForDay(
         tankRangeKm: safeTank,
         deficitKm,
         severity,
-        message:
-          severity === 'critical'
-            ? `Exceeds estimated tank range (${safeTank} km) by ${(cumulativeKm - safeTank).toFixed(1)} km after ${label}. Add a fuel stop or split the day.`
-            : `Enters reserve buffer (${safeRangeKm} km safe range) after ${label}. Plan fuel before departing.`,
+        message: formatFuelGapMessage(
+          {
+            severity,
+            tankRangeKm: safeTank,
+            safeRangeKm,
+            cumulativeSinceFuelKm: cumulativeKm,
+            afterLabel: label,
+          },
+          distanceUnit,
+        ),
       });
     }
   }
