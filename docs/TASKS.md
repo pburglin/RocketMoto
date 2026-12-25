@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Arizona centerline review · 20:44 Arizona
+
+- RM-003. [State and county evidence](road-evidence.md#arizona-state-and-county-centerlines--december-24-2026) covers the outstanding eastern Rim Road section and both Middlemarch approaches. All 699 Rim samples matched both datasets within 17 m. Swift Trail ends on the Riggs Flat campground road. East Rucker Canyon Road explains the ride title but the Price Canyon endpoint discrepancy remains. Replayed five complete exports with the new offline CLI. 432 tests, typecheck and build passed. No track edits.
+
 ### Arizona track review · 20:41 Arizona
 
 - RM-003, 101. [Forest Service comparison](road-evidence.md#arizona-forest-track-comparison--december-24-2026) supports the western Rim Road and three Middlemarch sections. Rucker follows FR 74 and FR 317 but misses most of FR 74 E. Confirm intended canyon before any edit. Both Chrome layouts preserved Maps stops and GPX coordinates. 37 of 359 public tracks still flagged. 428 tests, typecheck and build passed.

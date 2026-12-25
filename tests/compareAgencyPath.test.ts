@@ -59,3 +59,10 @@ test('invalid points, empty parts and zero-length lines fail instead of bridging
     assert.throws(() => compareAgencyPath(track, bad), /Esri/);
   }
 });
+
+test('accepts the uppercase object IDs provided by ADOT and Coconino County', () => {
+  const road = { attributes: { OBJECTID: 25681 }, geometry: { paths: [[[0, 0], [0.01, 0]]] } };
+  const result = compareAgencyPath(track, [road]);
+  assert.equal(result.perFeature[0].objectid, 25681);
+  assert.equal(result.trackToAgency.within100m, result.trackToAgency.samples);
+});

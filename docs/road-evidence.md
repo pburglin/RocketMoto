@@ -184,3 +184,30 @@ Use [compareAgencyPath](../scripts/compare-agency-path.mjs) with a decoded publi
 - The Coconino Rim Road feature ends near 34.40259, −111.09274. Obtain the eastern road record before validating the remaining roughly 29 km. Middlemarch still needs evidence for its approaches and the breaks between forest sections.
 - The Rucker ride follows Tex Canyon and finishes on Price Canyon. The saved finish is within 1 m of FR 317, about 5 km from FR 74 E and 680.7 m from the requested endpoint. Confirm whether the author intended Price Canyon or a turn onto FR 74 E. Snapping the endpoint alone would leave the naming discrepancy unresolved. Retain the original and the mismatch warning.
 - Chrome at 390 and 1366 px rendered map paths from the public API in the local release build. Google Maps links retained 8, 6 and 4 ordered stops respectively. GPX exports matched all 1,440, 1,153 and 2,327 original coordinates in order. Only the Rucker route showed the saved track mismatch. External navigation was not started.
+
+## Arizona state and county centerlines · December 24, 2026
+
+The [ADOT 2025 All Roads Network](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6) and [Coconino County Streets](https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/County_Streets/FeatureServer/0) fill gaps in the earlier Forest Service review. All distances below are sampled, rounded up to whole metres. Numbers identify the features in the December snapshot. Road location alone cannot establish surface, access, current closures or suitability for a motorcycle.
+
+| Ride | Selected centerlines | Saved samples within 100 m | Maximum | Agency samples within 100 m |
+| --- | --- | ---: | ---: | ---: |
+| Rim Road | ADOT 25681, two western parts | 699/699 | 17 m | 703/703 |
+| Rim Road | Coconino County, 162 RIM RD features | 699/699 | 17 m | 945/945 |
+| Middlemarch | ADOT 15060 and 16298 | 334/334 | 8 m | 334/334 |
+| [Swift Trail](https://rocketmoto.us/routes/2045e686-04fb-4856-97f2-3c8fb12c82ac) | ADOT 3364, 34730 and 33417 | 543/543 | 62 m | 1,004/1,020 |
+| Rucker and Leslie | ADOT 15525, 17085, 13202, 14985, 13998, 15415, 13469 and 15202 | 989/989 | 62 m | 999/2,850 |
+
+- Retain the 69.77 km Rim Road track. Both sources cover the eastern 29 km. The ADOT Rim Road endpoints match within 3 m. The separately named OLD RIM RD feature 25313 is a different alignment. Exclude the detached third part of 25681 east of longitude −110.88, beyond this ride. County selection uses Fullname equal to RIM RD inside the WGS84 envelope −111.41, 34.29, −110.88, 34.47.
+- Both directions of the Middlemarch comparison support the full road including the approaches. The state road data identify the western highway as SR 80.
+- Swift Trail ends within 4 m of the Riggs Flat campground road. The largest offset occurs at the start. Its two Maps stops cannot encode all bends. Chrome at 390 and 1366 px rendered the map, retained both stops and exported all 2,501 original points in order.
+- East Rucker Canyon Road (13998) is distinct from the Forest Service feature named 74 E. The ride does use East Rucker Canyon Road before Tex Canyon, Highway 80 and Price Canyon. The state lines extend far beyond the ride. Confirm the intended final stop before editing because the waypoint still misses the saved finish by 681 m. Preserve the original.
+
+### Replay the comparison
+
+Export the selected features as Esri JSON with geometry, object IDs and output WKID 4326. Check returned IDs against the expected selection. For multipart roads retain only the reviewed sections described above. Save the decoded public track as a JSON array of objects with numeric lat and lng fields. Run from the repository root.
+
+```sh
+node scripts/audit-agency-export.mjs --track track.json --agency features.json
+```
+
+The command returns counts in both directions and per-feature summaries. It rejects service errors, transfer-limit flags, duplicate or missing object IDs and incompatible coordinate systems. A broad Swift Trail request returned exactly 1,000 features with the transfer limit flag. The final comparison used a fresh query restricted to the listed IDs.
