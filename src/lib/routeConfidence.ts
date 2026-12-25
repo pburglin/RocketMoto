@@ -165,6 +165,50 @@ export function normalizeIsoDate(raw: unknown): string | null {
   return new Date(parsed).toISOString();
 }
 
+const ISO_VERIFICATION_DATE_RE =
+  /^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(?:Z|[+-](\d{2}):(\d{2}))?)?$/i;
+
+/**
+ * Strictly validates an ISO verification date: rejects rollover calendar dates
+ * (e.g. 2025-02-29, 2025-04-31), out-of-range times, and future timestamps.
+ */
+export function normalizeVerificationDate(raw: unknown, nowMs = Date.now()): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  const match = trimmed.match(ISO_VERIFICATION_DATE_RE);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const checkDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    checkDate.getUTCFullYear() !== year ||
+    checkDate.getUTCMonth() !== month - 1 ||
+    checkDate.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  if (match[4] !== undefined) {
+    const hour = Number(match[4]);
+    const minute = Number(match[5]);
+    const second = match[6] !== undefined ? Number(match[6]) : 0;
+    if (hour > 23 || minute > 59 || second > 59) return null;
+  }
+  if (match[7] !== undefined) {
+    const tzHour = Number(match[7]);
+    const tzMinute = Number(match[8]);
+    if (tzHour > 23 || tzMinute > 59) return null;
+  }
+
+  const parsed = Date.parse(trimmed);
+  if (!Number.isFinite(parsed) || parsed > nowMs) return null;
+  return new Date(parsed).toISOString();
+}
+
 export function sanitizeHttpsUrl(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
@@ -298,7 +342,7 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
 
   return {
     sources,
-    verifiedAt: normalizeIsoDate(obj.verifiedAt),
+    verifiedAt: normalizeVerificationDate(obj.verifiedAt),
     provenanceSource: typeof obj.provenanceSource === 'string' && obj.provenanceSource.trim()
       ? obj.provenanceSource.trim().slice(0, 160)
       : null,
@@ -591,8 +635,14 @@ export function buildRouteDownload(
   };
 
   if (isValidTrack(original)) {
+    const originalWarning = assessment.trackWarning
+      ? `Saved road comparison warning (does not affect this preserved original GPX import): ${assessment.trackWarning}`
+      : undefined;
+    const baseDesc = originalWarning
+      ? `[${originalWarning}] ${route.description || ''}`.trim()
+      : route.description;
     return buildGpxTrackXml(
-      { ...route, description: withOneWay(route.description) },
+      { ...route, description: withOneWay(baseDesc) },
       original,
       route.waypoints,
     );
@@ -641,9 +691,11 @@ export function assessRouteConfidence(
   const hasMatchedRoad = isValidTrack(roadGeometry);
   const activePoints = hasMatchedRoad ? roadGeometry! : route.waypoints;
   const isLoop = isLoopTrack(activePoints);
-  const hasImportedGpx = Boolean(provenance.importedFromGpx || isValidTrack(provenance.preservedTrack));
-  const preservedTrackPointCount = isValidTrack(provenance.preservedTrack) ? provenance.preservedTrack.length : 0;
-  const verifiedAt = normalizeIsoDate(provenance.verifiedAt);
+  const preservedTrack = isValidTrack(provenance.preservedTrack) ? provenance.preservedTrack : null;
+  const hasImportedGpx = Boolean(provenance.importedFromGpx || preservedTrack);
+  const preservedTrackPointCount = preservedTrack ? preservedTrack.length : 0;
+  const verifiedAt = normalizeVerificationDate(provenance.verifiedAt);
+  const missingOriginalGpx = provenance.importedFromGpx === true && !preservedTrack;
 
   if (hasMatchedRoad) {
     const alignment = assessTrackAlignment(route.waypoints, roadGeometry);
@@ -673,13 +725,36 @@ export function assessRouteConfidence(
         isExplicitlyVerified: false,
       };
     }
+
+    if (preservedTrack && !tracksIdentical(preservedTrack, roadGeometry)) {
+      const deviation = detectNavigationDeviations(preservedTrack, roadGeometry, { unit });
+      if (deviation.hasDeviation) {
+        const trackWarning = `Saved track mismatch. ${deviation.summary}`;
+        return {
+          tier: 'insufficient_evidence',
+          badgeLabel: 'Track mismatch',
+          headline: 'Check the saved track before riding',
+          detail: trackWarning,
+          trackWarning,
+          sourceLabel: provenance.provenanceSource || 'Preserved GPX + saved route geometry',
+          verifiedAt: null,
+          hasImportedGpx,
+          originalFilename: provenance.originalFilename ?? null,
+          preservedTrackPointCount,
+          isTrail,
+          isLoop,
+          isExplicitlyVerified: false,
+        };
+      }
+    }
   }
 
-  // Explicit verification requires backend trailVerified === true AND matching loaded track geometry.
-  // For trail routes we reuse isVerifiedTrailTrack directly.
-  // For non-trail routes, we still require trailVerified === true AND matched geometry AND explicit verifiedAt date.
-  const isVerifiedTrail = hasMatchedRoad && isVerifiedTrailTrack(route, roadGeometry);
-  const isVerifiedPaved = !isTrail && route.trailVerified === true && hasMatchedRoad && Boolean(verifiedAt);
+  // Explicit verification requires backend trailVerified === true, matching loaded
+  // track geometry (including preserved GPX when present), and an explicit valid
+  // non-future verifiedAt date on ANY surface. When importedFromGpx is true and
+  // preservedTrack is missing, never claim verified.
+  const isVerifiedTrail = !missingOriginalGpx && hasMatchedRoad && isVerifiedTrailTrack(route, roadGeometry) && Boolean(verifiedAt);
+  const isVerifiedPaved = !missingOriginalGpx && !isTrail && route.trailVerified === true && hasMatchedRoad && Boolean(verifiedAt);
   const isExplicitlyVerified = isVerifiedTrail || isVerifiedPaved;
 
   if (isExplicitlyVerified) {
@@ -706,9 +781,15 @@ export function assessRouteConfidence(
     return {
       tier: 'calculated_route',
       badgeLabel: 'Calculated route',
-      headline: 'Calculated road route (not independently verified)',
-      detail: 'Geometry comes from a cached road calculation (OSRM / OpenStreetMap) matching saved waypoints. Confirm turns and access before riding.',
-      sourceLabel: provenance.provenanceSource || 'OSRM / OpenStreetMap driving calculation',
+      headline: missingOriginalGpx
+        ? 'Original GPX missing — cannot verify against import'
+        : 'Calculated road route (not independently verified)',
+      detail: missingOriginalGpx
+        ? 'This route is marked as imported from GPX, but the original imported track is missing. Geometry comes from a cached road calculation (OSRM / OpenStreetMap) matching saved waypoints and cannot be verified against the original import.'
+        : 'Geometry comes from a cached road calculation (OSRM / OpenStreetMap) matching saved waypoints. Confirm turns and access before riding.',
+      sourceLabel: missingOriginalGpx
+        ? (provenance.provenanceSource || 'Cached road calculation (original GPX missing)')
+        : (provenance.provenanceSource || 'OSRM / OpenStreetMap driving calculation'),
       verifiedAt: null,
       hasImportedGpx,
       originalFilename: provenance.originalFilename ?? null,
@@ -724,10 +805,16 @@ export function assessRouteConfidence(
     return {
       tier: 'calculated_route',
       badgeLabel: 'Calculated estimate',
-      headline: 'Unverified trail calculation — verify before riding',
-      detail: 'Cached geometry is not explicitly verified as an accurate trail track. Road routers often bypass unpaved sections; check the GPX and land-manager maps.',
+      headline: missingOriginalGpx
+        ? 'Original GPX missing — unverified trail calculation'
+        : 'Unverified trail calculation — verify before riding',
+      detail: missingOriginalGpx
+        ? 'This route is marked as imported from GPX, but the original imported track is missing. Cached geometry cannot be verified against the original import; road routers often bypass unpaved sections, so check land-manager maps.'
+        : 'Cached geometry is not explicitly verified as an accurate trail track. Road routers often bypass unpaved sections; check the GPX and land-manager maps.',
       sourceLabel: hasImportedGpx
-        ? (provenance.provenanceSource || 'Imported GPX + unverified road cache')
+        ? (provenance.provenanceSource || (missingOriginalGpx
+          ? 'Unverified road cache (original GPX missing)'
+          : 'Imported GPX + unverified road cache'))
         : (provenance.provenanceSource || 'Unverified cached road calculation'),
       verifiedAt: null,
       hasImportedGpx,
@@ -742,15 +829,21 @@ export function assessRouteConfidence(
   return {
     tier: 'insufficient_evidence',
     badgeLabel: 'Insufficient evidence',
-    headline: 'Insufficient route verification evidence',
-    detail: hasImportedGpx
-      ? 'Original GPX points are preserved, but no verified track record is attached yet.'
-      : route.waypoints.length <= 2
-        ? 'Only start and end coordinates are available. Actual road or trail geometry is unconfirmed.'
-        : 'Only unverified shaping waypoints are available without a matching verified or calculated track.',
-    sourceLabel: hasImportedGpx
-      ? (provenance.provenanceSource || 'Imported GPX (unverified)')
-      : (provenance.provenanceSource || (route.waypoints.length <= 2 ? 'Endpoints only' : 'Shaping waypoints only')),
+    headline: missingOriginalGpx
+      ? 'Original GPX missing — insufficient verification evidence'
+      : 'Insufficient route verification evidence',
+    detail: missingOriginalGpx
+      ? 'This route is marked as imported from GPX, but the original imported track is missing and cannot be verified.'
+      : hasImportedGpx
+        ? 'Original GPX points are preserved, but no verified track record is attached yet.'
+        : route.waypoints.length <= 2
+          ? 'Only start and end coordinates are available. Actual road or trail geometry is unconfirmed.'
+          : 'Only unverified shaping waypoints are available without a matching verified or calculated track.',
+    sourceLabel: missingOriginalGpx
+      ? (provenance.provenanceSource || 'Imported GPX (original track missing)')
+      : hasImportedGpx
+        ? (provenance.provenanceSource || 'Imported GPX (unverified)')
+        : (provenance.provenanceSource || (route.waypoints.length <= 2 ? 'Endpoints only' : 'Shaping waypoints only')),
     verifiedAt: null,
     hasImportedGpx,
     originalFilename: provenance.originalFilename ?? null,
@@ -1070,6 +1163,98 @@ export function formatNavigationDeviationSummary(
   return 'Tracks align within tolerance.';
 }
 
+const MIN_KM_PER_DEG_LAT = 110.5;
+const DEG_TO_RAD = Math.PI / 180;
+
+interface SegmentBounds {
+  minLat: Float64Array;
+  maxLat: Float64Array;
+  minLng: Float64Array;
+  maxLng: Float64Array;
+  wrapsLng: Uint8Array;
+}
+
+function tracksIdentical(a: readonly LatLng[], b: readonly LatLng[]): boolean {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i].lat !== b[i].lat || a[i].lng !== b[i].lng) return false;
+  }
+  return true;
+}
+
+function buildSegmentBounds(polyline: readonly LatLng[]): SegmentBounds {
+  const segCount = Math.max(0, polyline.length - 1);
+  const minLat = new Float64Array(segCount);
+  const maxLat = new Float64Array(segCount);
+  const minLng = new Float64Array(segCount);
+  const maxLng = new Float64Array(segCount);
+  const wrapsLng = new Uint8Array(segCount);
+  for (let i = 0; i < segCount; i += 1) {
+    const a = polyline[i];
+    const b = polyline[i + 1];
+    minLat[i] = a.lat < b.lat ? a.lat : b.lat;
+    maxLat[i] = a.lat > b.lat ? a.lat : b.lat;
+    minLng[i] = a.lng < b.lng ? a.lng : b.lng;
+    maxLng[i] = a.lng > b.lng ? a.lng : b.lng;
+    wrapsLng[i] = maxLng[i] - minLng[i] > 180 ? 1 : 0;
+  }
+  return { minLat, maxLat, minLng, maxLng, wrapsLng };
+}
+
+function nearestSegmentDistanceKm(
+  p: LatLng,
+  polyline: readonly LatLng[],
+  bounds: SegmentBounds,
+  hintIndex: number,
+): { distKm: number; segIndex: number } {
+  const segCount = polyline.length - 1;
+  if (segCount <= 0) {
+    return {
+      distKm: polyline.length === 1 ? haversineKm(p, polyline[0]) : Number.POSITIVE_INFINITY,
+      segIndex: 0,
+    };
+  }
+
+  let bestIdx = hintIndex >= 0 && hintIndex < segCount ? hintIndex : 0;
+  let best = pointToSegmentDistanceKm(p, polyline[bestIdx], polyline[bestIdx + 1]);
+  if (bestIdx + 1 < segCount) {
+    const nextDist = pointToSegmentDistanceKm(p, polyline[bestIdx + 1], polyline[bestIdx + 2]);
+    if (nextDist < best) {
+      best = nextDist;
+      bestIdx += 1;
+    }
+  }
+  if (best === 0) return { distKm: 0, segIndex: bestIdx };
+
+  const { minLat, maxLat, minLng, maxLng, wrapsLng } = bounds;
+  const pLat = p.lat;
+  const pLng = p.lng;
+  let latTol = best / MIN_KM_PER_DEG_LAT;
+  let cosBound = Math.max(0.01, Math.cos(Math.min(89.5, Math.abs(pLat) + latTol) * DEG_TO_RAD));
+  let lngTol = best / (MIN_KM_PER_DEG_LAT * cosBound);
+  let checkLng = Math.abs(pLat) + latTol < 89.5 && pLng - lngTol >= -180 && pLng + lngTol <= 180;
+
+  for (let i = 0; i < segCount; i += 1) {
+    if (!wrapsLng[i]) {
+      if (maxLat[i] < pLat - latTol || minLat[i] > pLat + latTol) continue;
+      if (checkLng && (maxLng[i] < pLng - lngTol || minLng[i] > pLng + lngTol)) continue;
+    }
+    const dist = pointToSegmentDistanceKm(p, polyline[i], polyline[i + 1]);
+    if (dist < best) {
+      best = dist;
+      bestIdx = i;
+      if (best === 0) break;
+      latTol = best / MIN_KM_PER_DEG_LAT;
+      cosBound = Math.max(0.01, Math.cos(Math.min(89.5, Math.abs(pLat) + latTol) * DEG_TO_RAD));
+      lngTol = best / (MIN_KM_PER_DEG_LAT * cosBound);
+      checkLng = Math.abs(pLat) + latTol < 89.5 && pLng - lngTol >= -180 && pLng + lngTol <= 180;
+    }
+  }
+
+  return { distKm: best, segIndex: bestIdx };
+}
+
 /**
  * Detects navigation deviations between a reference track (e.g. preserved GPX or
  * verified trail track) and a candidate track (e.g. calculated road route or
@@ -1087,9 +1272,10 @@ export function detectNavigationDeviations(
   const refPts = isValidTrack(referenceTrack) ? referenceTrack : [];
   const candPts = isValidTrack(candidateTrack) ? candidateTrack : [];
   const referenceDistanceKm = polylineDistanceKm(refPts);
-  const candidateDistanceKm = polylineDistanceKm(candPts);
+  const sameTrack = refPts.length >= 2 && tracksIdentical(refPts, candPts);
+  const candidateDistanceKm = sameTrack ? referenceDistanceKm : polylineDistanceKm(candPts);
   const distanceDeltaKm = candidateDistanceKm - referenceDistanceKm;
-  const loopDetected = isLoopTrack(refPts) || isLoopTrack(candPts);
+  const loopDetected = isLoopTrack(refPts) || (!sameTrack && isLoopTrack(candPts));
 
   if (refPts.length < 2 || candPts.length < 2) {
     return {
@@ -1107,6 +1293,31 @@ export function detectNavigationDeviations(
     };
   }
 
+  if (sameTrack) {
+    return {
+      hasDeviation: false,
+      bypassDetected: false,
+      loopDetected,
+      maxDeviationKm: 0,
+      meanDeviationKm: 0,
+      deviationPercent: 0,
+      referenceDistanceKm: Number(referenceDistanceKm.toFixed(2)),
+      candidateDistanceKm: Number(candidateDistanceKm.toFixed(2)),
+      distanceDeltaKm: 0,
+      segments: [],
+      summary: formatNavigationDeviationSummary(
+        {
+          hasDeviation: false,
+          bypassDetected: false,
+          loopDetected,
+          maxDeviationKm: 0,
+          deviationPercent: 0,
+        },
+        unit,
+      ),
+    };
+  }
+
   let maxDev = 0;
   let totalDev = 0;
   let deviatedCount = 0;
@@ -1114,9 +1325,13 @@ export function detectNavigationDeviations(
   let activeSeg: DeviationSegment | null = null;
 
   // 1. Check candidate points against reference polyline (detects reroutes/bypasses)
+  const refBounds = buildSegmentBounds(refPts);
+  let refHint = 0;
   for (let idx = 0; idx < candPts.length; idx += 1) {
     const pt = candPts[idx];
-    const dist = pointToPolylineDistanceKm(pt, refPts);
+    const nearest = nearestSegmentDistanceKm(pt, refPts, refBounds, refHint);
+    refHint = nearest.segIndex;
+    const dist = nearest.distKm;
     totalDev += dist;
     if (dist > maxDev) maxDev = dist;
     if (dist > thresholdKm) {
@@ -1138,10 +1353,14 @@ export function detectNavigationDeviations(
   if (activeSeg) segments.push(activeSeg);
 
   // 2. Reverse check: reference points against candidate polyline (detects bypassed/dropped trail or loop legs)
+  const candBounds = buildSegmentBounds(candPts);
+  let candHint = 0;
   let reverseMax = 0;
   let reverseDeviated = 0;
   for (const refPt of refPts) {
-    const dist = pointToPolylineDistanceKm(refPt, candPts);
+    const nearest = nearestSegmentDistanceKm(refPt, candPts, candBounds, candHint);
+    candHint = nearest.segIndex;
+    const dist = nearest.distKm;
     if (dist > reverseMax) reverseMax = dist;
     if (dist > thresholdKm) reverseDeviated += 1;
   }

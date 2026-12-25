@@ -1,5 +1,6 @@
 import { formatDistance, haversineKm } from './geo.ts';
 import { assessTrackAlignment, TRACK_ALIGNMENT_METERS } from './trackAlignment.ts';
+import { assessRouteConfidence } from './routeConfidence.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import { fetchRoadRoute } from './routing.ts';
 import { buildGpxTrackXml, isTrailRoute, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
@@ -224,21 +225,47 @@ function decodeValidRoadCacheTrack(
   return decoded;
 }
 
+type PathClassificationRoute = Pick<
+  RouteItem,
+  'surface' | 'tags' | 'difficulty' | 'trailVerified' | 'verifiedAt' | 'importedFromGpx' | 'waypoints'
+> &
+  Partial<Pick<RouteItem, 'createdAt' | 'updatedAt'>>;
+
 export function resolvePathStatus(
-  route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified' | 'roadCache' | 'waypoints' | 'startPoint' | 'endPoint'>,
+  route: PathClassificationRoute & Pick<RouteItem, 'roadCache' | 'startPoint' | 'endPoint'>,
 ): PathStatus {
-  return classifyPath(route, decodeValidRoadCacheTrack(route) !== null);
+  return classifyPath(route, decodeValidRoadCacheTrack(route));
 }
 
 function classifyPath(
-  route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified'>,
-  hasRoadCache: boolean,
+  route: PathClassificationRoute,
+  savedTrack: LatLng[] | null,
 ): PathStatus {
   if (isTrailRoute(route)) {
-    // Never infer trail verification from a cached path alone.
-    return route.trailVerified === true && hasRoadCache ? 'verified_track' : 'approximate_corridor';
+    // Never infer trail verification from a flag or cached path alone.
+    // Require a matched track and valid verifiedAt date via assessRouteConfidence,
+    // and treat GPX-imported routes conservatively when preserved points are unavailable.
+    if (!savedTrack || route.importedFromGpx === true) {
+      return 'approximate_corridor';
+    }
+    const assessment = assessRouteConfidence(
+      {
+        surface: route.surface,
+        tags: route.tags,
+        difficulty: route.difficulty,
+        trailVerified: route.trailVerified,
+        waypoints: route.waypoints,
+        createdAt: route.createdAt ?? '',
+        updatedAt: route.updatedAt,
+      },
+      savedTrack,
+      { verifiedAt: route.verifiedAt },
+    );
+    return assessment.isExplicitlyVerified && Boolean(assessment.verifiedAt)
+      ? 'verified_track'
+      : 'approximate_corridor';
   }
-  return hasRoadCache ? 'saved_road' : 'approximate_corridor';
+  return savedTrack ? 'saved_road' : 'approximate_corridor';
 }
 
 function fallbackTrack(route: Pick<RouteItem, 'waypoints' | 'startPoint' | 'endPoint'>): LatLng[] {
@@ -644,7 +671,7 @@ function buildScoredCandidate(params: {
   }
 
   const savedTrack = decodeValidRoadCacheTrack(route);
-  const pathStatus = classifyPath(route, savedTrack !== null);
+  const pathStatus = classifyPath(route, savedTrack);
   const reusesVerifiedPath = pathStatus === 'verified_track';
   const isClosedLoop = haversineKm(route.startPoint, route.endPoint) <= CLOSED_LOOP_THRESHOLD_KM;
   const roadPrefMatched = matchesRoadPreference(route, roadPreference);
@@ -680,7 +707,9 @@ function buildScoredCandidate(params: {
   } else {
     warnings.push(
       isTrailRoute(route)
-        ? 'Unverified trail corridor — not confirmed open and blocked from ready GPX'
+        ? route.importedFromGpx === true
+          ? 'Imported GPX trail points unavailable in planner summary — treated as unverified and blocked from ready GPX'
+          : 'Unverified trail corridor — not confirmed open and blocked from ready GPX'
         : 'Uses approximate waypoint corridor — verify path and blocked from ready GPX',
     );
   }

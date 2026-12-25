@@ -8,7 +8,7 @@ import {
   type OfflineConditionsStatus,
   type OfflineTrackSourceKind,
 } from './offlinePackInputs.ts';
-import { isValidTrack, sanitizeHttpsUrl, type RouteProvenanceMeta } from './routeConfidence.ts';
+import { assessRouteConfidence, isValidTrack, normalizeVerificationDate, sanitizeHttpsUrl, type RouteProvenanceMeta } from './routeConfidence.ts';
 import { buildGpxTrackXml, isTrailRoute, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { PathStatus, StorageLike } from './ridePlanner.ts';
 import type { RouteStop } from './stopsWeather.ts';
@@ -39,6 +39,7 @@ export interface OfflineRoutePackage {
   trackSource?: OfflineTrackSourceKind;
   trackWarning?: string;
   alignmentChecked?: boolean;
+  verifiedAt?: string;
   trackPoints: LatLng[];
   waypoints: LatLng[];
   gpxXml: string;
@@ -215,12 +216,22 @@ export function buildOfflineRoutePackage(params: {
 
   const trackWarning = effectiveSource === 'saved_road' ? savedTrackWarning(route, resolvedTrack) : undefined;
   const trail = isTrailRoute(route);
+  const confidenceProvenance: RouteProvenanceMeta = {
+    ...(params.provenance ?? {}),
+    verifiedAt: params.provenance ? params.provenance.verifiedAt : route.verifiedAt,
+  };
+  const importedFromGpx = Boolean(params.provenance?.importedFromGpx || route.importedFromGpx);
+  const routeConfidence =
+    effectiveSource === 'saved_road' && !trackWarning && trail && !importedFromGpx
+      ? assessRouteConfidence(route, resolvedTrack, confidenceProvenance)
+      : null;
+  const verifiedAt = routeConfidence?.isExplicitlyVerified ? routeConfidence.verifiedAt : null;
   // Sparse fallback is never marked verified or saved_road.
   // A road verification flag cannot attest to a separately imported GPX.
   const pathStatus: PathStatus = trackWarning || effectiveSource !== 'saved_road'
     ? 'approximate_corridor'
     : !trail ? 'saved_road'
-    : route.trailVerified === true ? 'verified_track' : 'approximate_corridor';
+    : routeConfidence?.isExplicitlyVerified && verifiedAt ? 'verified_track' : 'approximate_corridor';
   const warning = effectiveSource === 'preserved_gpx'
     ? '[Imported GPX — unverified path]'
     : effectiveSource === 'waypoints_fallback' && !trail
@@ -329,6 +340,7 @@ export function buildOfflineRoutePackage(params: {
     pathStatus,
     trackSource: effectiveSource,
     alignmentChecked: effectiveSource === 'saved_road',
+    ...(pathStatus === 'verified_track' && verifiedAt ? { verifiedAt } : {}),
     trackWarning,
     trackPoints: resolvedTrack,
     waypoints,
@@ -412,6 +424,10 @@ export function getOfflinePack(routeId: string, storage?: StorageLike): OfflineR
       }
     }
     if (pack.trackWarning) pack.pathStatus = 'approximate_corridor';
+    if (pack.pathStatus === 'verified_track' && !normalizeVerificationDate(pack.verifiedAt)) {
+      pack.pathStatus = 'approximate_corridor';
+      delete pack.verifiedAt;
+    }
     return pack;
   } catch {
     return null;

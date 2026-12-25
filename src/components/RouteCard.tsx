@@ -6,7 +6,7 @@ import { formatDistance, formatDuration, formatElevation } from '../lib/geo';
 import { formatSurfaceDifficulty, normalizeDisplayText } from '../lib/artwork';
 import { formatActivityLabel } from '../lib/nearby';
 import { reconcileBriefingMetrics } from '../lib/rideBriefing';
-import { assessRouteConfidence } from '../lib/routeConfidence';
+import { assessRouteConfidence, isValidTrack } from '../lib/routeConfidence';
 import type { ConditionSummary } from '../lib/routeConditions';
 import type { ComputedRouteStats, LatLng, RouteActivityInfo, RouteItem } from '../types';
 import '../styles/ride-briefing.css';
@@ -37,19 +37,29 @@ export function RouteCard({
   const displaySubtitle = normalizeDisplayText(route.subtitle);
   const displayRegion = normalizeDisplayText(route.region);
   const metrics = reconcileBriefingMetrics(route, null, stats.distanceFromUserKm);
-  const confidence = assessRouteConfidence(route, roadGeometry);
-  const confMod =
-    confidence.tier === 'verified_track'
-      ? 'verified'
-      : confidence.tier === 'calculated_route'
-        ? 'calc'
-        : 'low';
-  const confShortLabel =
-    confidence.tier === 'verified_track'
+  const hasLoadedGeometry = isValidTrack(roadGeometry);
+  const confidence = hasLoadedGeometry ? assessRouteConfidence(route, roadGeometry) : null;
+  const confClassName = confidence
+    ? `rm-conf-card-badge rm-conf-card-badge--${
+        confidence.tier === 'verified_track'
+          ? 'verified'
+          : confidence.tier === 'calculated_route'
+            ? 'calc'
+            : 'low'
+      }`
+    : 'rm-conf-card-badge';
+  const confShortLabel = confidence
+    ? confidence.tier === 'verified_track'
       ? 'Verified track'
       : confidence.tier === 'calculated_route'
         ? 'Calculated'
-        : 'Unverified';
+        : confidence.badgeLabel === 'Track mismatch'
+          ? 'Track mismatch'
+          : 'Unverified'
+    : 'Check track';
+  const confExplanation = confidence
+    ? confidence.headline
+    : 'Track geometry is not loaded in this summary view. Open route details to check saved track and verification status.';
 
   return (
     <article className="route-card">
@@ -87,7 +97,11 @@ export function RouteCard({
         )}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-          <span className={`rm-conf-card-badge rm-conf-card-badge--${confMod}`}>
+          <span
+            className={confClassName}
+            title={confExplanation}
+            aria-label={`${confShortLabel}: ${confExplanation}`}
+          >
             {confShortLabel}
           </span>
           {conditionSummary && conditionSummary.overallStatus === 'official_restriction' && (

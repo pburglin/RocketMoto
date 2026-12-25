@@ -318,7 +318,6 @@ function selectPlannerCandidatesForHydration(params: {
 
   const scoreCandidate = (candidate: RouteItem): number => {
     let score = 0;
-    if (candidate.trailVerified === true) score += 20;
     if (params.roadPreference !== 'any') {
       const hit = params.roadPreference === 'backcountry'
         ? candidate.difficulty === 'Backcountry' || candidate.tags.includes('dirt') || candidate.surface === 'gravel'

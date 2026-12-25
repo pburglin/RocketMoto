@@ -293,6 +293,8 @@ export const ROUTE_STAGE_CARD_PROJECTION = [
   'waypoints:details->waypoints',
   'updated_at:details->updatedAt',
   'trail_verified:details->trailVerified',
+  'verified_at:details->verifiedAt',
+  'imported_from_gpx:details->importedFromGpx',
   'direction:details->direction',
 ].join(',');
 
@@ -310,6 +312,8 @@ const PROJECTED_STAGE_KEY_MAP: ReadonlyArray<[string, keyof RouteItem]> = [
   ['waypoints', 'waypoints'],
   ['updated_at', 'updatedAt'],
   ['trail_verified', 'trailVerified'],
+  ['verified_at', 'verifiedAt'],
+  ['imported_from_gpx', 'importedFromGpx'],
   ['direction', 'direction'],
 ];
 

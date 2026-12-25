@@ -22,6 +22,7 @@ import {
   moveRideToDay,
   removeRideFromDay,
   removeTripDay,
+  resolveEffectiveTripTrack,
   sanitizeSnapshotForRecipient,
   sanitizeTripFilename,
   sharedTripClimb,
@@ -526,7 +527,7 @@ test('GPX export rejects decoded tracks with invalid coordinates or >500m endpoi
     },
   });
 
-  // Verified trail route with valid matching roadCache geometry
+  // Verified trail route with valid matching roadCache geometry and verification date
   const verifiedTrailRoute = makeRoute({
     id: 'r-verified-trail',
     title: 'Verified Dirt Track',
@@ -534,6 +535,7 @@ test('GPX export rejects decoded tracks with invalid coordinates or >500m endpoi
     difficulty: 'Backcountry',
     tags: ['dirt'],
     trailVerified: true,
+    verifiedAt: '2026-12-20T00:00:00Z',
     waypoints: sparseWaypoints,
     startPoint: start,
     endPoint: end,
@@ -832,4 +834,99 @@ test('RM-107/302: forward one-way multi-day GPX and guest GPX include consistent
   );
   const optInTracks = optInGpx.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
   assert.equal(optInTracks[0].split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
+});
+
+test('RM-101/107: trip trail verification requires valid date evidence and rejects imported GPX flags', () => {
+  const start = { lat: 34.2, lng: -112.7 };
+  const mid = { lat: 34.4, lng: -112.5 };
+  const end = { lat: 34.54, lng: -112.46 };
+  const sparseWaypoints = [start, mid, end];
+  const validGeometry = [
+    start,
+    { lat: 34.3, lng: -112.6 },
+    mid,
+    { lat: 34.47, lng: -112.48 },
+    end,
+  ];
+  const baseTrail = makeRoute({
+    id: 'trail-verify-gate',
+    title: 'Date Gate Trail',
+    surface: 'gravel',
+    difficulty: 'Backcountry',
+    tags: ['dirt'],
+    trailVerified: true,
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: {
+      waypoints: sparseWaypoints.map((p) => ({ ...p })),
+      polyline: encodePolyline5(validGeometry),
+      distanceKm: 60,
+      durationMinutes: 65,
+    },
+  });
+
+  // Missing date -> unverified
+  assert.equal(resolveEffectiveTripTrack(baseTrail, false).isUnverifiedTrail, true);
+
+  // A newer stage read can explicitly revoke a stale summary date.
+  const staleSummary = { ...baseTrail, verifiedAt: '2024-01-01' };
+  assert.equal(resolveEffectiveTripTrack(staleSummary, false, { verifiedAt: null }).isUnverifiedTrail, true);
+
+  // Invalid date on provenance must not fall back to valid route.verifiedAt
+  assert.equal(
+    resolveEffectiveTripTrack(
+      { ...baseTrail, verifiedAt: '2026-12-20T00:00:00Z' },
+      false,
+      { verifiedAt: 'not-a-date' },
+    ).isUnverifiedTrail,
+    true,
+  );
+
+  // Valid provenance date -> verified
+  assert.equal(
+    resolveEffectiveTripTrack(baseTrail, false, { verifiedAt: '2026-12-20T12:30:00Z' }).isUnverifiedTrail,
+    false,
+  );
+
+  // Valid route.verifiedAt fallback when provenance is unavailable
+  assert.equal(
+    resolveEffectiveTripTrack({ ...baseTrail, verifiedAt: '2026-12-21T08:00:00Z' }, false).isUnverifiedTrail,
+    false,
+  );
+
+  // Imported GPX flag on provenance or route -> unverified
+  assert.equal(
+    resolveEffectiveTripTrack(baseTrail, false, {
+      verifiedAt: '2026-12-20T12:30:00Z',
+      importedFromGpx: true,
+    }).isUnverifiedTrail,
+    true,
+  );
+  assert.equal(
+    resolveEffectiveTripTrack(
+      { ...baseTrail, verifiedAt: '2026-12-20T12:30:00Z', importedFromGpx: true },
+      false,
+    ).isUnverifiedTrail,
+    true,
+  );
+
+  // Preserved imported GPX track remains unverified
+  const preserved = resolveEffectiveTripTrack(
+    { ...baseTrail, verifiedAt: '2026-12-20T12:30:00Z' },
+    false,
+    { verifiedAt: '2026-12-20T12:30:00Z', importedFromGpx: true, preservedTrack: validGeometry },
+  );
+  assert.equal(preserved.source, 'preserved_gpx');
+  assert.equal(preserved.isUnverifiedTrail, true);
+
+  // GPX output marks unverified trail when verifiedAt is missing
+  let trip = createTrip('Date Gate GPX');
+  trip = addRideToDay(trip, trip.days[0].id, baseTrail.id, { route: baseTrail });
+  const unverifiedGpx = buildTripGpxXml(trip, new Map([[baseTrail.id, baseTrail]]));
+  assert.match(unverifiedGpx, /Unverified trail path/);
+  const verifiedGpx = buildTripGpxXml(trip, new Map([[baseTrail.id, baseTrail]]), {
+    provenanceByRouteId: new Map([[baseTrail.id, { verifiedAt: '2026-12-20T12:30:00Z' }]]),
+  });
+  assert.doesNotMatch(verifiedGpx, /Unverified trail path/);
 });

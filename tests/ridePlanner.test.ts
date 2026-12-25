@@ -16,6 +16,8 @@ import {
   type StorageLike,
 } from '../src/lib/ridePlanner.ts';
 import { ONE_WAY_ROUTE_WARNING } from '../src/lib/trailFidelity.ts';
+import { readRoute } from '../src/lib/legacy.ts';
+import { readStageCardDetails, ROUTE_STAGE_CARD_PROJECTION } from '../src/lib/repository.ts';
 import type { LatLng, RouteItem } from '../src/types.ts';
 
 function makeRoadCache(
@@ -197,6 +199,7 @@ const CATALOG: RouteItem[] = [
     ],
     tags: ['dirt', 'desert', 'scenic'],
     trailVerified: true,
+    verifiedAt: '2026-12-01T00:00:00.000Z',
     roadCache: makeRoadCache(
       [
         { lat: 33.892, lng: -112.398 },
@@ -475,6 +478,7 @@ test('RM-202: resolvePathStatus rejects malformed roadCache polylines', () => {
     difficulty: 'Backcountry',
     tags: ['dirt'],
     trailVerified: true,
+    verifiedAt: '2026-12-01T00:00:00.000Z',
     startPoint: { lat: 33.8, lng: -112.2 },
     endPoint: { lat: 33.9, lng: -112.2 },
     roadCache: {
@@ -699,6 +703,7 @@ test('RM-101/202: saved calculated road is usable but never marked reusesVerifie
     surface: 'gravel',
     difficulty: 'Moderate',
     trailVerified: true,
+    verifiedAt: '2026-12-01T00:00:00.000Z',
   };
   const approxPaved: RouteItem = {
     ...baseRoute,
@@ -934,6 +939,7 @@ test('RM-101/202: GPX readiness rejects discontinuous legs, trail bypasses, and 
     difficulty: 'Backcountry',
     tags: ['dirt'],
     trailVerified: true,
+    verifiedAt: '2026-12-01T00:00:00.000Z',
     distanceKm: 30,
     durationMinutes: 60,
     startPoint: loopOrigin,
@@ -1053,4 +1059,98 @@ test('RM-107/202: planned loops preserve optional direction, warn once in GPX, a
   );
   assert.equal(sanitized.length, 1);
   assert.equal(sanitized[0].direction, undefined);
+});
+
+test('RM-101/107: trail verification requires valid verifiedAt date and rejects importedFromGpx without preserved track', () => {
+  const verified = CATALOG.find((r) => r.id === 'castle-hot-springs')!;
+  assert.equal(resolvePathStatus(verified), 'verified_track');
+
+  // Missing verifiedAt date -> downgraded to approximate_corridor
+  const missingDate: RouteItem = { ...verified, verifiedAt: undefined };
+  assert.equal(resolvePathStatus(missingDate), 'approximate_corridor');
+
+  // Invalid verifiedAt date -> downgraded to approximate_corridor
+  const invalidDate: RouteItem = { ...verified, verifiedAt: 'not-a-valid-date' };
+  assert.equal(resolvePathStatus(invalidDate), 'approximate_corridor');
+
+  // importedFromGpx without preserved points in planner summary -> conservative downgrade
+  const importedGpx: RouteItem = { ...verified, importedFromGpx: true };
+  assert.equal(resolvePathStatus(importedGpx), 'approximate_corridor');
+
+  const res = planMyRide({
+    origin: PEORIA_ORIGIN,
+    originLabel: 'Peoria, AZ',
+    timeBudgetMinutes: 240,
+    activeBike: { name: 'ADV 700', rangeKm: 320, terrain: ['paved', 'mixed', 'gravel'], skill: 'Advanced' },
+    terrainPreference: 'gravel',
+    roadPreference: 'any',
+    existingRoutes: [
+      { ...missingDate, id: 'trail-missing-date' },
+      { ...invalidDate, id: 'trail-invalid-date' },
+      { ...importedGpx, id: 'trail-imported-gpx' },
+    ],
+    maxResults: 3,
+  });
+
+  assert.equal(res.plans.length, 3);
+  for (const plan of res.plans) {
+    assert.equal(plan.pathStatus, 'approximate_corridor');
+    assert.equal(plan.reusesVerifiedPath, false);
+    assert.equal(plan.gpxReady, false);
+    assert.equal(buildReadyPlannedLoopGpx(plan).ok, false);
+  }
+  const gpxPlan = res.plans.find((p) => p.routeId === 'trail-imported-gpx')!;
+  assert.ok(gpxPlan.warnings.some((w) => w.toLowerCase().includes('imported gpx')));
+});
+
+test('RM-101/107: lightweight stage projections and readRoute carry verifiedAt and importedFromGpx without heavy fields', () => {
+  assert.ok(ROUTE_STAGE_CARD_PROJECTION.includes('verified_at:details->verifiedAt'));
+  assert.ok(ROUTE_STAGE_CARD_PROJECTION.includes('imported_from_gpx:details->importedFromGpx'));
+  assert.equal(ROUTE_STAGE_CARD_PROJECTION.includes('preservedTrack'), false);
+  assert.equal(ROUTE_STAGE_CARD_PROJECTION.includes('elevationProfile'), false);
+  assert.equal(ROUTE_STAGE_CARD_PROJECTION.includes('roadCache'), false);
+
+  const projected = readStageCardDetails({
+    route_id: 'r-1',
+    trail_verified: true,
+    verified_at: '2026-12-01T00:00:00.000Z',
+    imported_from_gpx: true,
+  });
+  assert.equal(projected.trailVerified, true);
+  assert.equal(projected.verifiedAt, '2026-12-01T00:00:00.000Z');
+  assert.equal(projected.importedFromGpx, true);
+
+  const start = { lat: 33.892, lng: -112.398 };
+  const end = { lat: 33.982, lng: -112.362 };
+  const row = {
+    id: 'r-1',
+    title: 'Projected Trail',
+    description: 'Test',
+    created_by: 'u-1',
+    created_at: '2026-01-01T00:00:00.000Z',
+    start_point: JSON.stringify({ type: 'Point', coordinates: [start.lng, start.lat] }),
+    end_point: JSON.stringify({ type: 'Point', coordinates: [end.lng, end.lat] }),
+    distance: 40,
+    duration: '01:00:00',
+    upvotes: 5,
+    downvotes: 0,
+    route_tags: [{ tag: 'dirt' }],
+  };
+
+  const aligned = readRoute(row, 0, {
+    ...projected,
+    waypoints: [start, end],
+  });
+  assert.equal(aligned.trailVerified, true);
+  assert.equal(aligned.verifiedAt, '2026-12-01T00:00:00.000Z');
+  assert.equal(aligned.importedFromGpx, true);
+
+  // Misaligned waypoints drop stage provenance fields
+  const misaligned = readRoute(row, 0, {
+    ...projected,
+    waypoints: [{ lat: 34.0, lng: -112.0 }, end],
+  });
+  assert.equal(misaligned.trailVerified, undefined);
+  assert.equal(misaligned.verifiedAt, undefined);
+  assert.equal(misaligned.importedFromGpx, undefined);
 });

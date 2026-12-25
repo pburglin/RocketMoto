@@ -9,7 +9,10 @@ import {
   extractRouteProvenance,
   formatCorrectionReportDetails,
   isLoopTrack,
+  normalizeIsoDate,
+  normalizeVerificationDate,
   parseGpxXml,
+  pointToPolylineDistanceKm,
   sampleShapingWaypoints,
 } from '../src/lib/routeConfidence.ts';
 import { buildRideBriefing } from '../src/lib/rideBriefing.ts';
@@ -471,7 +474,23 @@ test('a bypass revokes paved and trail verification and flags only the saved tra
     const imported = parseGpxXml(buildRouteDownload(route, road, original, assessment));
     assert.ok(imported.ok);
     assert.deepEqual(imported.trackPoints, original);
-    assert.equal(imported.description, route.description);
+    assert.match(imported.description!, /Saved road comparison warning.*does not affect this preserved original GPX import/i);
+    assert.match(imported.description!, /Saved track mismatch.*Missed waypoint 2/);
+    assert.ok(imported.description!.includes(route.description));
+    const importedOneWay = parseGpxXml(
+      buildRouteDownload(
+        { ...route, direction: 'one_way' as const },
+        road,
+        original,
+        assessment,
+        { direction: 'one_way' },
+      ),
+    );
+    assert.ok(importedOneWay.ok);
+    assert.deepEqual(importedOneWay.trackPoints, original);
+    assert.equal(importedOneWay.description!.split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
+    assert.match(importedOneWay.description!, /Saved road comparison warning.*does not affect this preserved original GPX import/i);
+    assert.ok(importedOneWay.description!.includes(route.description));
     const fallback = parseGpxXml(buildRouteDownload(route, null, null, assessRouteConfidence(route, null)));
     assert.ok(fallback.ok);
     assert.match(fallback.description!, /Estimate only/);
@@ -481,10 +500,12 @@ test('a bypass revokes paved and trail verification and flags only the saved tra
 
 test('detail actions wait for both track sources and exclude previous navigation results', () => {
   const details = readFileSync('src/pages/RouteDetails.tsx', 'utf8');
-  assert.match(details, /trackKey = JSON.stringify\(\[location.key, route\?\.id, route\?\.updatedAt, route\?\.waypoints\]/);
+  assert.match(details, /trackKey = JSON\.stringify\(\[location.key, route\?\.id, route\?\.updatedAt, route\?\.waypoints\]/);
   assert.match(details, /trackReady = loadedTrack\?\.key === trackKey/);
-  assert.match(details, /Promise\.all\(\[\s+loadRouteRoadCache.*catch.*null.*\s+loadRouteProvenanceMeta.*catch.*\s+\]\).then/);
-  assert.match(details, /if \(!signal.aborted\) setLoadedTrack/);
+  assert.match(details, /const provenancePromise = loadRouteProvenanceMeta\(current\.id, \{\s*signal,\s*localFallback: current,\s*throwOnError: true,/);
+  assert.match(details, /Promise\.all\(\[\s+loadRouteRoadCache\(current\.id, current\.waypoints, \{ signal \}\)\.catch\(\(\) => null\),\s+provenancePromise,\s+\]\)\.then/);
+  assert.match(details, /if \(signal\.aborted \|\| trackReqIdRef\.current !== reqId\) return;/);
+  assert.match(details, /if \(!provenanceResult\.ok\) \{\s*setLoadedTrack\(null\);\s*setTrackLoadError\(/);
   assert.match(details, /trackReady \? \(\s+<RideBriefingPanel/);
   assert.match(details, /trackReady \? \(\s+<RideExtras/);
 });
@@ -575,4 +596,212 @@ test('RM-107: buildRouteDownload adds one-way warning on all paths for route or 
   );
   assert.ok(twoWayGpx.ok);
   assert.equal(countWarning(twoWayGpx.description ?? ''), 0);
+});
+
+test('RM-101: preserved GPX divergence revokes verification despite matching waypoints and keeps original GPX', () => {
+  // Endpoints and middle shaping waypoint match the calculated road,
+  // but preserved GPX takes a different canyon between waypoints.
+  const road: LatLng[] = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.02, lng: -112.0 },
+    { lat: 34.04, lng: -112.0 },
+    { lat: 34.06, lng: -112.0 },
+    { lat: 34.08, lng: -112.0 },
+  ];
+  const preservedGpx: LatLng[] = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.02, lng: -112.03 },
+    { lat: 34.04, lng: -112.0 },
+    { lat: 34.06, lng: -112.03 },
+    { lat: 34.08, lng: -112.0 },
+  ];
+  const waypoints = [road[0], road[2], road[4]];
+
+  for (const surface of ['paved', 'gravel'] as const) {
+    const route = {
+      title: 'Canyon Bypass Test',
+      description: 'Preserved GPX differs from calculated road.',
+      tags: surface === 'gravel' ? ['dirt' as const] : [],
+      surface,
+      difficulty: 'Moderate' as const,
+      trailVerified: true,
+      createdAt: '2025-01-01',
+      waypoints,
+    };
+    const assessment = assessRouteConfidence(route, road, {
+      verifiedAt: '2025-11-15T12:00:00Z',
+      importedFromGpx: true,
+      originalFilename: 'canyon.gpx',
+      preservedTrack: preservedGpx,
+    });
+    assert.equal(assessment.tier, 'insufficient_evidence');
+    assert.equal(assessment.badgeLabel, 'Track mismatch');
+    assert.equal(assessment.isExplicitlyVerified, false);
+    assert.equal(assessment.verifiedAt, null);
+    assert.equal(assessment.hasImportedGpx, true);
+    assert.equal(assessment.preservedTrackPointCount, preservedGpx.length);
+    assert.equal(assessment.originalFilename, 'canyon.gpx');
+    assert.match(assessment.trackWarning ?? '', /Saved track mismatch\./);
+    assert.match(assessment.trackWarning ?? '', /bypass/i);
+
+    const downloaded = parseGpxXml(buildRouteDownload(route, road, preservedGpx, assessment));
+    assert.ok(downloaded.ok);
+    assert.deepEqual(downloaded.trackPoints, preservedGpx);
+    assert.match(downloaded.description ?? '', /Saved road comparison warning.*does not affect this preserved original GPX import/i);
+    assert.match(downloaded.description ?? '', /bypass/i);
+    assert.ok((downloaded.description ?? '').includes(route.description));
+  }
+});
+
+test('RM-101: dropped loop leg in road revokes verification despite matching waypoints', () => {
+  const fullLoop = squareLoop();
+  const truncatedRoad: LatLng[] = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.02, lng: -112.0 },
+    { lat: 34.04, lng: -112.0 },
+    { lat: 34.0, lng: -112.0 },
+  ];
+  const waypoints = [fullLoop[0], fullLoop[2], fullLoop[6]];
+  const route = {
+    title: 'Loop Leg Check',
+    description: 'Road omits eastern loop leg.',
+    tags: ['dirt' as const],
+    surface: 'gravel' as const,
+    difficulty: 'Backcountry' as const,
+    trailVerified: true,
+    createdAt: '2025-01-01',
+    waypoints,
+  };
+  const assessment = assessRouteConfidence(route, truncatedRoad, {
+    verifiedAt: '2025-11-15T12:00:00Z',
+    importedFromGpx: true,
+    preservedTrack: fullLoop,
+  });
+  assert.equal(assessment.tier, 'insufficient_evidence');
+  assert.equal(assessment.badgeLabel, 'Track mismatch');
+  assert.equal(assessment.isExplicitlyVerified, false);
+  assert.equal(assessment.verifiedAt, null);
+  assert.equal(assessment.preservedTrackPointCount, fullLoop.length);
+  assert.match(assessment.trackWarning ?? '', /Loop \/ trail bypass detected/i);
+
+  const downloaded = parseGpxXml(buildRouteDownload(route, truncatedRoad, fullLoop, assessment));
+  assert.ok(downloaded.ok);
+  assert.deepEqual(downloaded.trackPoints, fullLoop);
+  assert.match(downloaded.description ?? '', /Saved road comparison warning.*does not affect this preserved original GPX import/i);
+  assert.match(downloaded.description ?? '', /Loop \/ trail bypass detected/i);
+  assert.ok((downloaded.description ?? '').includes(route.description));
+});
+
+test('RM-101: importedFromGpx without preservedTrack never claims verified and explains missing original', () => {
+  const road = linePoints(5);
+  for (const surface of ['paved', 'gravel'] as const) {
+    const route = {
+      surface,
+      tags: surface === 'gravel' ? ['dirt' as const] : [],
+      difficulty: surface === 'gravel' ? ('Backcountry' as const) : ('Moderate' as const),
+      trailVerified: true,
+      waypoints: [road[0], road[4]],
+      createdAt: '2025-01-01T00:00:00Z',
+    };
+    const withRoad = assessRouteConfidence(route, road, {
+      importedFromGpx: true,
+      verifiedAt: '2025-11-15T12:00:00Z',
+      originalFilename: 'lost.gpx',
+      preservedTrack: null,
+    });
+    assert.notEqual(withRoad.tier, 'verified_track');
+    assert.notEqual(withRoad.badgeLabel, 'Verified track');
+    assert.equal(withRoad.isExplicitlyVerified, false);
+    assert.equal(withRoad.verifiedAt, null);
+    assert.equal(withRoad.preservedTrackPointCount, 0);
+    assert.match(withRoad.headline, /missing/i);
+    assert.match(withRoad.detail, /original imported track is missing/i);
+
+    const withoutRoad = assessRouteConfidence(route, null, {
+      importedFromGpx: true,
+      verifiedAt: '2025-11-15T12:00:00Z',
+      preservedTrack: null,
+    });
+    assert.equal(withoutRoad.tier, 'insufficient_evidence');
+    assert.equal(withoutRoad.isExplicitlyVerified, false);
+    assert.match(withoutRoad.headline, /missing/i);
+    assert.match(withoutRoad.detail, /original imported track is missing/i);
+    assert.doesNotMatch(withoutRoad.detail, /points are preserved/i);
+  }
+});
+
+test('RM-107: verification requires explicit valid nonfuture date on every surface and guards bad calendar dates', () => {
+  const road = linePoints(5);
+  const futureDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  const invalidDates = [
+    undefined,
+    null,
+    '',
+    'not-a-date',
+    '2025-02-29',
+    '2025-02-30T12:00:00Z',
+    '2025-04-31T00:00:00Z',
+    '2025-13-01',
+    '2025-00-10',
+    '2025-11-15T25:00:00Z',
+    '2099-01-01T00:00:00Z',
+    futureDate,
+  ];
+
+  for (const surface of ['paved', 'mixed', 'gravel'] as const) {
+    const route = {
+      surface,
+      tags: surface === 'gravel' ? ['dirt' as const] : [],
+      difficulty: surface === 'gravel' ? ('Backcountry' as const) : ('Moderate' as const),
+      trailVerified: true,
+      waypoints: [road[0], road[4]],
+      createdAt: '2025-01-01T00:00:00Z',
+    };
+    for (const badVerifiedAt of invalidDates) {
+      const assessment = assessRouteConfidence(route, road, { verifiedAt: badVerifiedAt });
+      assert.equal(assessment.isExplicitlyVerified, false, `${surface} should reject ${String(badVerifiedAt)}`);
+      assert.equal(assessment.tier, 'calculated_route', `${surface} should stay calculated for ${String(badVerifiedAt)}`);
+      assert.equal(assessment.verifiedAt, null, `${surface} should clear verifiedAt for ${String(badVerifiedAt)}`);
+    }
+
+    const validLeap = assessRouteConfidence(route, road, { verifiedAt: '2024-02-29' });
+    assert.equal(validLeap.tier, 'verified_track', `${surface} should accept valid leap date`);
+    assert.equal(validLeap.isExplicitlyVerified, true);
+    assert.equal(validLeap.verifiedAt, '2024-02-29T00:00:00.000Z');
+  }
+
+  // Bad calendar dates are rejected in verifiedAt without breaking other metadata dates
+  const parsedProv = extractRouteProvenance({
+    verifiedAt: '2025-02-29',
+    importedAt: '2025-02-29',
+  });
+  assert.equal(parsedProv.verifiedAt, null);
+  assert.equal(parsedProv.importedAt, normalizeIsoDate('2025-02-29'));
+
+  const nowMs = Date.parse('2026-12-25T12:00:00.000Z');
+  assert.equal(normalizeVerificationDate('2026-12-25T12:00:00.000Z', nowMs), '2026-12-25T12:00:00.000Z');
+  assert.equal(normalizeVerificationDate('2026-12-25T12:00:00.001Z', nowMs), null);
+});
+
+test('detectNavigationDeviations short-circuits identical tracks and matches exact distance with spatial culling', () => {
+  const longTrack = linePoints(500, 0.001, 0.0005);
+  const copyTrack = longTrack.map((p) => ({ ...p }));
+  const sameReport = detectNavigationDeviations(longTrack, copyTrack);
+  assert.equal(sameReport.hasDeviation, false);
+  assert.equal(sameReport.maxDeviationKm, 0);
+  assert.equal(sameReport.distanceDeltaKm, 0);
+  assert.deepEqual(sameReport.segments, []);
+
+  // Introduce a single mid-track detour spike and verify exact distance matches brute force
+  const spiked = longTrack.map((p, i) => (i === 250 ? { lat: p.lat, lng: p.lng + 0.02 } : { ...p }));
+  const spikeReport = detectNavigationDeviations(longTrack, spiked);
+  const bruteForceMax = Math.max(
+    ...spiked.map((pt) => pointToPolylineDistanceKm(pt, longTrack)),
+    ...longTrack.map((pt) => pointToPolylineDistanceKm(pt, spiked)),
+  );
+  assert.equal(spikeReport.hasDeviation, true);
+  assert.equal(spikeReport.maxDeviationKm, Number(bruteForceMax.toFixed(3)));
+  assert.equal(spikeReport.segments.length, 1);
+  assert.equal(spikeReport.segments[0].startIndex, 250);
+  assert.equal(spikeReport.segments[0].endIndex, 250);
 });

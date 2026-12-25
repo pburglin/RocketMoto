@@ -1,8 +1,8 @@
 import { formatDistance, haversineKm, KM_PER_MILE } from './geo.ts';
 import { savedTrackWarning } from './offlinePackInputs.ts';
 import { parseRoadCacheRow } from './polyline.ts';
-import type { RouteProvenanceMeta } from './routeConfidence.ts';
-import { isUnverifiedTrailEstimate, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
+import { assessRouteConfidence, type RouteProvenanceMeta } from './routeConfidence.ts';
+import { isTrailRoute, isUnverifiedTrailEstimate, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { DistanceUnit, LatLng, RouteItem } from '../types.ts';
 
 export type TripStopKind = 'lodging' | 'meetup' | 'fuel' | 'note';
@@ -481,7 +481,18 @@ export interface TripGpxSourceCounts {
 export function resolveEffectiveTripTrack(
   route: Pick<
     RouteItem,
-    'waypoints' | 'startPoint' | 'endPoint' | 'roadCache' | 'surface' | 'tags' | 'difficulty' | 'trailVerified'
+    | 'waypoints'
+    | 'startPoint'
+    | 'endPoint'
+    | 'roadCache'
+    | 'surface'
+    | 'tags'
+    | 'difficulty'
+    | 'trailVerified'
+    | 'verifiedAt'
+    | 'importedFromGpx'
+    | 'updatedAt'
+    | 'createdAt'
   >,
   reversed: boolean,
   provenance?: RouteProvenanceMeta | null,
@@ -519,12 +530,23 @@ export function resolveEffectiveTripTrack(
   if (cached && isValidTrackGeometry(cached.geometry, expectedStart, expectedEnd) &&
       isValidTrackGeometry(cached.geometry, route.startPoint, route.endPoint)) {
     const trackWarning = savedTrackWarning(route, cached.geometry);
+    const trail = isTrailRoute(route);
+    const confidenceProvenance: RouteProvenanceMeta = {
+      ...(provenance ?? {}),
+      verifiedAt: provenance ? provenance.verifiedAt : route.verifiedAt,
+    };
+    const importedFromGpx = Boolean(provenance?.importedFromGpx || route.importedFromGpx);
+    const confidence = trail && !trackWarning && !importedFromGpx
+      ? assessRouteConfidence(route, cached.geometry, confidenceProvenance)
+      : null;
+    const isUnverifiedTrail =
+      trail && !(confidence?.isExplicitlyVerified && Boolean(confidence.verifiedAt));
     return {
       points: reversed ? [...cached.geometry].reverse() : [...cached.geometry],
       source: 'cached_road',
       isEstimate: false,
       trackWarning,
-      isUnverifiedTrail: isUnverifiedTrailEstimate(route, trackWarning ? null : cached.geometry),
+      isUnverifiedTrail,
       preservedRejected,
     };
   }
@@ -541,7 +563,18 @@ export function resolveEffectiveTripTrack(
 function getEffectiveTripTrack(
   route: Pick<
     RouteItem,
-    'waypoints' | 'startPoint' | 'endPoint' | 'roadCache' | 'surface' | 'tags' | 'difficulty' | 'trailVerified'
+    | 'waypoints'
+    | 'startPoint'
+    | 'endPoint'
+    | 'roadCache'
+    | 'surface'
+    | 'tags'
+    | 'difficulty'
+    | 'trailVerified'
+    | 'verifiedAt'
+    | 'importedFromGpx'
+    | 'updatedAt'
+    | 'createdAt'
   >,
   reversed: boolean,
   provenance?: RouteProvenanceMeta | null,

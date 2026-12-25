@@ -77,5 +77,7 @@ export function readRoute(row: LegacyRoute, index: number, extra: Partial<RouteI
       ? { direction: meta.direction }
       : {}),
     ...(meta.trailVerified === true ? { trailVerified: true } : {}),
+    ...(typeof meta.verifiedAt === 'string' && meta.verifiedAt.trim().length > 0 ? { verifiedAt: meta.verifiedAt.trim() } : {}),
+    ...(meta.importedFromGpx === true ? { importedFromGpx: true } : {}),
   };
 }

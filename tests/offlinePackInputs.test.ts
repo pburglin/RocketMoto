@@ -175,7 +175,7 @@ test('RM-101/301: validated saved road geometry is used when preserved GPX is ab
   assert.equal(resolved.isValidatedSavedRoad, true);
 
   const pack = buildOfflineRoutePackage({
-    route: TRAIL_ROUTE,
+    route: { ...TRAIL_ROUTE, verifiedAt: '2026-12-20T00:00:00Z' },
     trackPoints: resolved.trackPoints,
     trackSource: resolved.source,
     downloadedAt: '2026-12-24T16:00:00Z',

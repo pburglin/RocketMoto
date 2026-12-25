@@ -123,6 +123,8 @@ export interface RouteItem {
   featured?: boolean;
   direction?: 'one_way' | 'out_and_back' | 'loop' | 'either';
   trailVerified?: boolean;
+  verifiedAt?: string;
+  importedFromGpx?: boolean;
   roadCache?: {
     waypoints: LatLng[];
     polyline: string;

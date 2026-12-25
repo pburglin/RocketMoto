@@ -51,7 +51,12 @@ import {
 } from '../lib/routeProximity';
 import { loadRouteRoadCache } from '../lib/roadCache';
 import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
-import { assessRouteConfidence, buildRouteDownload, type RouteProvenanceMeta } from '../lib/routeConfidence';
+import {
+  assessRouteConfidence,
+  buildRouteDownload,
+  extractRouteProvenance,
+  type RouteProvenanceMeta,
+} from '../lib/routeConfidence';
 import { reviewedRoadGuidance } from '../lib/roadGuidance';
 import { buildRideBriefing } from '../lib/rideBriefing';
 import {
@@ -82,6 +87,14 @@ import {
 import type { RoadRouteResult } from '../lib/routing';
 import type { LatLng, RouteReport } from '../types';
 import '../styles/ride-briefing.css';
+
+const MISSING_STAGE_TABLE_CODES = new Set(['42P01', 'PGRST205']);
+
+function isMissingStageTableError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const code = (err as { code?: unknown }).code;
+  return typeof code === 'string' && MISSING_STAGE_TABLE_CODES.has(code);
+}
 
 export function RouteDetails() {
   const { id } = useParams<{ id: string }>();
@@ -129,8 +142,14 @@ export function RouteDetails() {
     road: RoadRouteResult | null;
     provenance: RouteProvenanceMeta;
   } | null>(null);
-  // Effects run after render. Never expose a previous route's actions during that window.
+  const [trackLoadError, setTrackLoadError] = useState<{
+    key: string;
+    message: string;
+  } | null>(null);
+  const [trackRetryCount, setTrackRetryCount] = useState(0);
+  // Effects run after render. Never expose a previous route's actions or errors during that window.
   const trackReady = loadedTrack?.key === trackKey;
+  const activeTrackError = !trackReady && trackLoadError?.key === trackKey ? trackLoadError.message : null;
   const calculatedRoad = trackReady ? loadedTrack.road : null;
   const provenance: RouteProvenanceMeta = trackReady ? loadedTrack.provenance : {};
   const [conditions, setConditions] = useState<RouteCondition[]>([]);
@@ -150,6 +169,7 @@ export function RouteDetails() {
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const lookupManagerRef = useRef(createMissingRouteLookupManager());
   const conditionsReqIdRef = useRef(0);
+  const trackReqIdRef = useRef(0);
   const navKey = location.key || 'default';
   const currentLookupKey = id ? makeRouteRefreshKey(navKey, id) : '';
   const directionScopeKey = `${navKey}::${id ?? ''}::${waypointsKey}`;
@@ -253,20 +273,58 @@ export function RouteDetails() {
   // Never calls OSRM when viewing routes.
   // Lazily load provenance & briefing metadata (RM-101 / RM-107).
   useEffect(() => {
+    const reqId = ++trackReqIdRef.current;
+    const keyForRun = trackKey;
     setLoadedTrack(null);
+    setTrackLoadError(null);
     const current = routeRef.current;
     if (!current) return;
     const controller = new AbortController();
     const { signal } = controller;
+
+    const provenancePromise = loadRouteProvenanceMeta(current.id, {
+      signal,
+      localFallback: current,
+      throwOnError: true,
+    }).then(
+      (meta) => ({ ok: true as const, provenance: meta }),
+      (err: unknown) => {
+        if (isMissingStageTableError(err)) {
+          return { ok: true as const, provenance: extractRouteProvenance(current) };
+        }
+        return { ok: false as const, error: err };
+      },
+    );
+
     // Publish both sources together so a slower GPX import always takes priority.
     Promise.all([
       loadRouteRoadCache(current.id, current.waypoints, { signal }).catch(() => null),
-      loadRouteProvenanceMeta(current.id, { signal, localFallback: current }).catch(() => ({})),
-    ]).then(([road, provenance]) => {
-      if (!signal.aborted) setLoadedTrack({ key: trackKey, road, provenance });
+      provenancePromise,
+    ]).then(([road, provenanceResult]) => {
+      if (signal.aborted || trackReqIdRef.current !== reqId) return;
+      if (!provenanceResult.ok) {
+        setLoadedTrack(null);
+        setTrackLoadError({
+          key: keyForRun,
+          message: 'Could not load saved track details. Check your connection and try again.',
+        });
+        return;
+      }
+      setTrackLoadError(null);
+      setLoadedTrack({ key: keyForRun, road, provenance: provenanceResult.provenance });
     });
-    return () => controller.abort();
-  }, [trackKey]);
+
+    return () => {
+      controller.abort();
+      if (trackReqIdRef.current === reqId) {
+        trackReqIdRef.current += 1;
+      }
+    };
+  }, [trackKey, trackRetryCount]);
+
+  const handleRetryTrackLoad = useCallback(() => {
+    setTrackRetryCount((n) => n + 1);
+  }, []);
 
   const refreshConditions = useCallback(async (routeId: string, signal?: AbortSignal) => {
     const reqId = ++conditionsReqIdRef.current;
@@ -370,6 +428,11 @@ export function RouteDetails() {
     };
   }, [provenance, reversed]);
 
+  const memoizedConfidence = useMemo(
+    () => (route ? assessRouteConfidence(route, calculatedRoad?.geometry, provenance, distanceUnit) : null),
+    [route, calculatedRoad?.geometry, provenance, distanceUnit],
+  );
+
   if (!route) {
     const trackedStatus = live && isValidRouteId(id)
       ? lookupManagerRef.current.getStatus(navKey, id)
@@ -459,7 +522,7 @@ export function RouteDetails() {
   const mapsSegments = buildGoogleMapsSegments(activeRoute.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
   const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
   const hasPreservedGpx = Boolean(provenance.preservedTrack && provenance.preservedTrack.length >= 2);
-  const confidenceAssessment = assessRouteConfidence(route, calculatedRoad?.geometry, provenance, distanceUnit);
+  const confidenceAssessment = memoizedConfidence!;
   const isVerifiedTrail = confidenceAssessment.isExplicitlyVerified && isVerifiedTrailTrack(route, calculatedRoad?.geometry);
   const isTrailEstimate = confidenceAssessment.isTrail && !isVerifiedTrail;
   const briefing = buildRideBriefing(activeRoute, {
@@ -954,8 +1017,29 @@ export function RouteDetails() {
                   conditionsLoading={conditionsLoading}
                   conditionsError={conditionsError}
                 />
+              ) : activeTrackError ? (
+                <div className="panel" role="alert" style={{ display: 'grid', gap: '0.65rem' }}>
+                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                    <AlertTriangle size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} aria-hidden="true" />
+                    <strong style={{ color: 'var(--ink)' }}>Ride planner unavailable</strong>
+                  </div>
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+                    {activeTrackError} Exports and track-dependent planning are paused until retry succeeds.
+                  </p>
+                  <div>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={handleRetryTrackLoad}
+                      aria-label="Retry loading saved track details for ride planner"
+                    >
+                      <RefreshCw size={14} aria-hidden="true" />
+                      Retry
+                    </button>
+                  </div>
+                </div>
               ) : (
-                <p className="panel">Loading ride tools…</p>
+                <p className="panel" role="status">Loading ride tools…</p>
               )}
             </div>
 
@@ -1080,6 +1164,27 @@ export function RouteDetails() {
                 bookmarkCount={stats.bookmarkCount}
                 completionCount={stats.completionCount}
               />
+            ) : activeTrackError ? (
+              <div className="panel" role="alert" style={{ display: 'grid', gap: '0.65rem' }}>
+                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                  <AlertTriangle size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} aria-hidden="true" />
+                  <strong style={{ color: 'var(--ink)' }}>Could not load saved track</strong>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+                  {activeTrackError} GPX download and route briefing are disabled until retry succeeds.
+                </p>
+                <div>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={handleRetryTrackLoad}
+                    aria-label="Retry loading saved track details"
+                  >
+                    <RefreshCw size={14} aria-hidden="true" />
+                    Retry
+                  </button>
+                </div>
+              </div>
             ) : (
               <p className="panel" role="status">Loading saved track…</p>
             )}

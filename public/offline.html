@@ -877,6 +877,44 @@
           };
         }
 
+        var ISO_VERIFICATION_DATE_RE =
+          /^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(?:Z|[+-](\d{2}):(\d{2}))?)?$/i;
+
+        function normalizeVerificationDate(raw, nowMs) {
+          if (typeof raw !== 'string') return null;
+          var trimmed = raw.trim();
+          if (!trimmed) return null;
+          var match = trimmed.match(ISO_VERIFICATION_DATE_RE);
+          if (!match) return null;
+          var year = Number(match[1]);
+          var month = Number(match[2]);
+          var day = Number(match[3]);
+          if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+          var checkDate = new Date(Date.UTC(year, month - 1, day));
+          if (
+            checkDate.getUTCFullYear() !== year ||
+            checkDate.getUTCMonth() !== month - 1 ||
+            checkDate.getUTCDate() !== day
+          ) {
+            return null;
+          }
+          if (match[4] !== undefined) {
+            var hour = Number(match[4]);
+            var minute = Number(match[5]);
+            var second = match[6] !== undefined ? Number(match[6]) : 0;
+            if (hour > 23 || minute > 59 || second > 59) return null;
+          }
+          if (match[7] !== undefined) {
+            var tzHour = Number(match[7]);
+            var tzMinute = Number(match[8]);
+            if (tzHour > 23 || tzMinute > 59) return null;
+          }
+          var parsed = Date.parse(trimmed);
+          var limitMs = typeof nowMs === 'number' ? nowMs : Date.now();
+          if (!Number.isFinite(parsed) || parsed > limitMs) return null;
+          return new Date(parsed).toISOString();
+        }
+
         function sanitizePack(raw, expectedRouteId) {
           if (!raw || typeof raw !== 'object') return null;
           if (raw.schemaVersion !== 1 || typeof raw.routeId !== 'string') return null;
@@ -885,9 +923,15 @@
           if (!Array.isArray(raw.trackPoints) || raw.trackPoints.length < 2 || !raw.trackPoints.every(isValidCoord)) return null;
           var trackPoints = raw.trackPoints.map(function (p) { return { lat: p.lat, lng: p.lng }; });
           var trackWarning = typeof raw.trackWarning === 'string' ? raw.trackWarning.trim().slice(0, 240) : '';
+          var verifiedAt = normalizeVerificationDate(raw.verifiedAt);
           if (!trackWarning && raw.alignmentChecked !== true &&
               ['verified', 'verified_track', 'saved_road', 'calculated'].indexOf(raw.pathStatus) >= 0) {
             trackWarning = 'Waypoint alignment unchecked. Update this offline package before riding.';
+          }
+          if (!trackWarning &&
+              (raw.pathStatus === 'verified' || raw.pathStatus === 'verified_track') &&
+              !verifiedAt) {
+            trackWarning = 'Verification date missing or invalid. Update this offline package before riding.';
           }
           var waypoints = Array.isArray(raw.waypoints)
             ? raw.waypoints.filter(isValidCoord).map(function (p) { return { lat: p.lat, lng: p.lng }; })
@@ -949,6 +993,7 @@
             oneWay: conditions.some(function (item) { return item.source === 'route_note' && item.id === 'one-way-' + raw.routeId; }),
             trackWarning: trackWarning,
             pathStatus: trackWarning ? 'estimated' : typeof raw.pathStatus === 'string' ? raw.pathStatus.slice(0, 40) : '',
+            verifiedAt: !trackWarning && (raw.pathStatus === 'verified' || raw.pathStatus === 'verified_track') && verifiedAt ? verifiedAt : '',
             trackPoints: trackPoints,
             waypoints: waypoints,
             gpxXml: typeof raw.gpxXml === 'string' ? raw.gpxXml : '',

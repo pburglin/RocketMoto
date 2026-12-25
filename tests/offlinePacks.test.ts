@@ -778,3 +778,185 @@ test('technical attribution retains the complete hostname at the note size limit
   assert.ok(note.details.length <= 500);
   assert.ok(note.details.endsWith(host));
 });
+
+test('RM-101/107: saved road trail verification requires valid date evidence and rejects imported GPX flags', () => {
+  const trackPoints = [
+    SAMPLE_ROUTE.startPoint,
+    { lat: 34.05, lng: -112.8 },
+    { lat: 34.1, lng: -112.8 },
+    { lat: 34.15, lng: -112.8 },
+    SAMPLE_ROUTE.endPoint,
+  ];
+  const baseTrail: RouteItem = {
+    ...SAMPLE_ROUTE,
+    id: 'trail-date-gate',
+    surface: 'gravel',
+    difficulty: 'Backcountry',
+    tags: ['dirt'],
+    trailVerified: true,
+  };
+
+  // No date evidence anywhere -> approximate_corridor
+  const missingDate = buildOfflineRoutePackage({
+    route: baseTrail,
+    trackPoints,
+    trackSource: 'saved_road',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(missingDate.trackSource, 'saved_road');
+  assert.equal(missingDate.pathStatus, 'approximate_corridor');
+  assert.equal(missingDate.verifiedAt, undefined);
+  assert.match(missingDate.gpxXml, /Estimated trail corridor/);
+
+  // A newer stage read can explicitly revoke a stale summary date.
+  const staleSummary = { ...baseTrail, verifiedAt: '2024-01-01' };
+  assert.equal(buildOfflineRoutePackage({
+    route: staleSummary, trackPoints, trackSource: 'saved_road', provenance: { verifiedAt: null },
+  }).pathStatus, 'approximate_corridor');
+
+  // Invalid date on provenance must not be replaced by a valid route.verifiedAt fallback
+  const invalidProvDate = buildOfflineRoutePackage({
+    route: { ...baseTrail, verifiedAt: '2026-12-20T00:00:00Z' },
+    provenance: { verifiedAt: 'not-a-date' },
+    trackPoints,
+    trackSource: 'saved_road',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(invalidProvDate.pathStatus, 'approximate_corridor');
+  assert.equal(invalidProvDate.verifiedAt, undefined);
+
+  // Calendar rollover invalid date and future date -> approximate_corridor
+  const rolloverDate = buildOfflineRoutePackage({
+    route: baseTrail,
+    provenance: { verifiedAt: '2025-02-29T00:00:00Z' },
+    trackPoints,
+    trackSource: 'saved_road',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(rolloverDate.pathStatus, 'approximate_corridor');
+  assert.equal(rolloverDate.verifiedAt, undefined);
+
+  const futureDate = buildOfflineRoutePackage({
+    route: baseTrail,
+    provenance: { verifiedAt: '2099-01-01T00:00:00Z' },
+    trackPoints,
+    trackSource: 'saved_road',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(futureDate.pathStatus, 'approximate_corridor');
+  assert.equal(futureDate.verifiedAt, undefined);
+
+  // Valid provenance date with matched track -> verified_track
+  const provVerified = buildOfflineRoutePackage({
+    route: baseTrail,
+    provenance: { verifiedAt: '2026-12-20T12:30:00Z' },
+    trackPoints,
+    trackSource: 'saved_road',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(provVerified.pathStatus, 'verified_track');
+  assert.equal(provVerified.verifiedAt, '2026-12-20T12:30:00.000Z');
+  assert.doesNotMatch(provVerified.gpxXml, /Estimated trail corridor/);
+
+  // Fallback to route.verifiedAt when provenance is unavailable
+  const routeFallbackVerified = buildOfflineRoutePackage({
+    route: { ...baseTrail, verifiedAt: '2026-12-21T08:00:00Z' },
+    trackPoints,
+    trackSource: 'saved_road',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(routeFallbackVerified.pathStatus, 'verified_track');
+  assert.equal(routeFallbackVerified.verifiedAt, '2026-12-21T08:00:00.000Z');
+
+  // Imported GPX flag on provenance or route prevents verified_track
+  const gpxProv = buildOfflineRoutePackage({
+    route: baseTrail,
+    provenance: { verifiedAt: '2026-12-20T12:30:00Z', importedFromGpx: true },
+    trackPoints,
+    trackSource: 'saved_road',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(gpxProv.pathStatus, 'approximate_corridor');
+  assert.equal(gpxProv.verifiedAt, undefined);
+
+  const gpxRoute = buildOfflineRoutePackage({
+    route: { ...baseTrail, verifiedAt: '2026-12-20T12:30:00Z', importedFromGpx: true },
+    trackPoints,
+    trackSource: 'saved_road',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(gpxRoute.pathStatus, 'approximate_corridor');
+  assert.equal(gpxRoute.verifiedAt, undefined);
+
+  // Preserved imported GPX path always stays unverified
+  const preserved = buildOfflineRoutePackage({
+    route: { ...baseTrail, verifiedAt: '2026-12-20T12:30:00Z' },
+    provenance: { verifiedAt: '2026-12-20T12:30:00Z', importedFromGpx: true, preservedTrack: trackPoints },
+    trackPoints,
+    trackSource: 'preserved_gpx',
+    downloadedAt: '2026-12-25T00:00:00Z',
+  });
+  assert.equal(preserved.trackSource, 'preserved_gpx');
+  assert.equal(preserved.pathStatus, 'approximate_corridor');
+  assert.equal(preserved.verifiedAt, undefined);
+  assert.match(preserved.gpxXml, /Imported GPX — unverified path/);
+});
+
+test('RM-101/107: getOfflinePack downgrades stale legacy verified_track without valid verifiedAt date', () => {
+  const storage = makeMemoryStorage();
+  const trackPoints = [
+    SAMPLE_ROUTE.startPoint,
+    { lat: 34.05, lng: -112.8 },
+    { lat: 34.1, lng: -112.8 },
+    { lat: 34.15, lng: -112.8 },
+    SAMPLE_ROUTE.endPoint,
+  ];
+  const baseTrail: RouteItem = {
+    ...SAMPLE_ROUTE,
+    id: 'legacy-no-date',
+    surface: 'gravel',
+    difficulty: 'Backcountry',
+    tags: ['dirt'],
+    trailVerified: true,
+    verifiedAt: '2026-12-20T00:00:00Z',
+  };
+
+  // Aligned legacy pack with missing verifiedAt -> downgraded
+  const noDate = buildOfflineRoutePackage({ route: baseTrail, trackPoints, trackSource: 'saved_road' });
+  delete noDate.verifiedAt;
+  assert.equal(saveOfflinePack(noDate, storage).ok, true);
+  assert.equal(getOfflinePack(baseTrail.id, storage)?.pathStatus, 'approximate_corridor');
+
+  // Aligned legacy pack with invalid verifiedAt -> downgraded
+  const badDate = { ...noDate, routeId: 'legacy-bad-date', verifiedAt: 'invalid-date' };
+  assert.equal(saveOfflinePack(badDate, storage).ok, true);
+  assert.equal(getOfflinePack('legacy-bad-date', storage)?.pathStatus, 'approximate_corridor');
+  assert.equal(getOfflinePack('legacy-bad-date', storage)?.verifiedAt, undefined);
+
+  // Aligned legacy pack with rollover invalid date -> downgraded, path kept usable
+  const rolloverLegacy = { ...noDate, routeId: 'legacy-rollover-date', verifiedAt: '2025-02-29T00:00:00Z' };
+  assert.equal(saveOfflinePack(rolloverLegacy, storage).ok, true);
+  const loadedRollover = getOfflinePack('legacy-rollover-date', storage);
+  assert.equal(loadedRollover?.pathStatus, 'approximate_corridor');
+  assert.equal(loadedRollover?.verifiedAt, undefined);
+  assert.deepEqual(loadedRollover?.trackPoints, trackPoints);
+
+  // Aligned legacy pack with future verifiedAt -> downgraded, path kept usable
+  const futureLegacy = { ...noDate, routeId: 'legacy-future-date', verifiedAt: '2099-01-01T00:00:00Z' };
+  assert.equal(saveOfflinePack(futureLegacy, storage).ok, true);
+  const loadedFuture = getOfflinePack('legacy-future-date', storage);
+  assert.equal(loadedFuture?.pathStatus, 'approximate_corridor');
+  assert.equal(loadedFuture?.verifiedAt, undefined);
+  assert.deepEqual(loadedFuture?.trackPoints, trackPoints);
+
+  // Aligned pack with valid ISO verifiedAt -> preserved
+  const validPack = buildOfflineRoutePackage({
+    route: { ...baseTrail, id: 'valid-dated' },
+    trackPoints,
+    trackSource: 'saved_road',
+  });
+  assert.equal(saveOfflinePack(validPack, storage).ok, true);
+  const loadedValid = getOfflinePack('valid-dated', storage);
+  assert.equal(loadedValid?.pathStatus, 'verified_track');
+  assert.equal(loadedValid?.verifiedAt, '2026-12-20T00:00:00.000Z');
+});
