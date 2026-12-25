@@ -135,6 +135,7 @@ function formatShortDistance(meters: number, unit: DistanceUnit): string {
 export interface RideExtrasProps {
   offlineElevation?: { elevationGainFt: number; peakElevationFt: number; terrainEstimate: boolean };
   route: RouteItem;
+  preferenceWaypoints?: readonly LatLng[];
   reversed?: boolean;
   calculatedRoad?: RoadRouteResult | null;
   provenance?: RouteProvenanceMeta | null;
@@ -515,6 +516,7 @@ function VectorTrackMap({ trackPoints, waypoints, stops, userPos, nearestPoint }
 export function RideExtras({
   offlineElevation,
   route,
+  preferenceWaypoints,
   reversed = false,
   calculatedRoad,
   provenance,
@@ -528,8 +530,8 @@ export function RideExtras({
   const planScopeId = activeUser?.id ?? 'guest';
 
   const forwardWaypoints = useMemo(
-    () => (reversed ? [...route.waypoints].reverse() : route.waypoints),
-    [route.waypoints, reversed],
+    () => (preferenceWaypoints ? [...preferenceWaypoints] : reversed ? [...route.waypoints].reverse() : route.waypoints),
+    [preferenceWaypoints, route.waypoints, reversed],
   );
   const waypointsKey = route.waypoints
     .map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`)

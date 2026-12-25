@@ -94,6 +94,7 @@ import {
   makeRouteRefreshKey,
   type MissingRouteLookupStatus,
 } from '../lib/routeRefresh';
+import { resolveReverseRoad, type ReverseRoad } from '../lib/reverseRoad';
 import type { RoadRouteResult } from '../lib/routing';
 import type { LatLng, RouteReport } from '../types';
 import '../styles/ride-briefing.css';
@@ -196,7 +197,7 @@ export function RouteDetails() {
   const rideKey = route
     ? JSON.stringify([activeUser?.id ?? 'guest', `${route.id}::${waypointsKey}`])
     : '';
-  const trackKey = JSON.stringify([location.key, route?.id, route?.updatedAt, route?.waypoints]);
+  const trackKey = JSON.stringify([location.key, route?.id, route?.title, route?.direction, route?.updatedAt, route?.waypoints]);
   const routeRef = useRef(route);
   routeRef.current = route;
 
@@ -212,6 +213,7 @@ export function RouteDetails() {
   const [loadedTrack, setLoadedTrack] = useState<{
     key: string;
     road: RoadRouteResult | null;
+    reverseRoad?: ReverseRoad | null;
     terrain?: RouteProvenanceMeta;
     technical?: ResolvedTechnicalFallback;
     reviewedMapPins?: LatLng[];
@@ -406,7 +408,7 @@ export function RouteDetails() {
     Promise.all([
       loadRouteRoadCache(current.id, current.waypoints, { signal }).catch(() => null),
       provenancePromise,
-    ]).then(([road, provenanceResult]) => {
+    ]).then(async ([road, provenanceResult]) => {
       if (signal.aborted || trackReqIdRef.current !== reqId) return;
       if (!provenanceResult.ok) {
         setLoadedTrack(null);
@@ -416,9 +418,16 @@ export function RouteDetails() {
         });
         return;
       }
-      setTrackLoadError(null);
       const meta = provenanceResult.provenance;
-      const loaded = { key: keyForRun, road, provenance: meta };
+      let reverseRoad: ReverseRoad | null = null;
+      try {
+        reverseRoad = await resolveReverseRoad(current, road, meta, signal);
+      } catch {
+        reverseRoad = null;
+      }
+      if (signal.aborted || trackReqIdRef.current !== reqId) return;
+      setTrackLoadError(null);
+      const loaded = { key: keyForRun, road, reverseRoad, provenance: meta };
       setLoadedTrack(loaded);
       // Optional fallbacks never delay navigation or replace imported/existing route data.
       if (road && !meta.preservedTrack?.length && !meta.importedFromGpx) {
@@ -574,8 +583,25 @@ export function RouteDetails() {
     }));
   }, [photos, route]);
 
+  const reverseNotice = "The reverse track uses separate pins for divided roads. Check signs and current access before riding.";
+  const activeReverseRoad = reversed && trackReady ? loadedTrack.reverseRoad ?? null : null;
+
   const displayRoute = useMemo(() => {
     if (!route || !reversed) return route;
+    if (activeReverseRoad) {
+      const reverseWaypoints = activeReverseRoad.waypoints;
+      return {
+        ...route,
+        description: [reverseNotice, route.description].filter(Boolean).join(" "),
+        roadNotes: [reverseNotice, route.roadNotes].filter(Boolean).join(" "),
+        waypoints: reverseWaypoints,
+        startPoint: reverseWaypoints[0] ?? route.endPoint,
+        endPoint: reverseWaypoints[reverseWaypoints.length - 1] ?? route.startPoint,
+        distanceKm: activeReverseRoad.road.distanceKm,
+        durationMinutes: activeReverseRoad.road.durationMinutes,
+        roadCache: undefined,
+      };
+    }
     const reversedWaypoints = [...route.waypoints].reverse();
     return {
       ...route,
@@ -583,15 +609,16 @@ export function RouteDetails() {
       startPoint: reversedWaypoints[0] ?? route.endPoint,
       endPoint: reversedWaypoints[reversedWaypoints.length - 1] ?? route.startPoint,
     };
-  }, [route, reversed]);
+  }, [route, reversed, activeReverseRoad, reverseNotice]);
 
   const displayRoad = useMemo<RoadRouteResult | null>(() => {
+    if (activeReverseRoad) return activeReverseRoad.road;
     if (!calculatedRoad || !reversed) return calculatedRoad;
     return {
       ...calculatedRoad,
       geometry: [...calculatedRoad.geometry].reverse(),
     };
-  }, [calculatedRoad, reversed]);
+  }, [activeReverseRoad, calculatedRoad, reversed]);
 
   const displayProvenance = useMemo<RouteProvenanceMeta>(() => {
     if (!reversed || !provenance.preservedTrack || provenance.preservedTrack.length < 2) {
@@ -716,9 +743,11 @@ export function RouteDetails() {
   const metaLine = formatRouteMeta([normalizeDisplayText(route.region), surfaceLabel, difficultyLabel]);
 
   const isOneWayRoute = (provenance.direction ?? route.direction) === 'one_way';
-  const reversedWarningText = isOneWayRoute
-    ? 'This route is marked one-way. Reversed one-way roads and access are not verified.'
-    : 'Reversed view: one-way roads and access are not verified.';
+  const reversedWarningText = activeReverseRoad
+    ? reverseNotice
+    : isOneWayRoute
+      ? 'This route is marked one-way. Reversed one-way roads and access are not verified.'
+      : 'Reversed view: one-way roads and access are not verified.';
   const effectiveDistanceFromUserKm = reversed && activeLocation
     ? haversineKm(activeLocation.coords, activeRoute.startPoint)
     : stats.distanceFromUserKm;
@@ -1193,17 +1222,19 @@ export function RouteDetails() {
                 <>
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
                     <span style={{ flex: '1 1 240px' }}>
-                      {calculatedRoad
-                        ? `Saved road route: ${formatDistance(calculatedRoad.distanceKm, distanceUnit)} · ${formatDuration(calculatedRoad.durationMinutes)} (OpenStreetMap data).`
+                      {displayRoad
+                        ? `${activeReverseRoad ? 'Reverse road route' : 'Saved road route'}: ${formatDistance(displayRoad.distanceKm, distanceUnit)} · ${formatDuration(displayRoad.durationMinutes)} (OpenStreetMap data).`
                         : isAuthor
                           ? 'Showing approximate waypoint corridor. Use Edit to calculate and save road geometry.'
                           : 'Showing approximate waypoint corridor. Road geometry is calculated when the route owner creates or edits this route.'}
                       {' '}Google Maps may reroute onto faster paved roads.
                       {' '}{hasPreservedGpx
                         ? 'Download GPX track uses the original import.'
-                        : hasSavedRoadTrack
-                          ? 'Download GPX track uses the saved path.'
-                          : 'Download GPX track connects waypoints with straight lines only.'}
+                        : activeReverseRoad
+                          ? 'Download GPX track uses this reverse path.'
+                          : hasSavedRoadTrack
+                            ? 'Download GPX track uses the saved path.'
+                            : 'Download GPX track connects waypoints with straight lines only.'}
                     </span>
                   </div>
                   {isVerifiedTrail && (
@@ -1302,6 +1333,7 @@ export function RouteDetails() {
                 <RideExtras
                   key={rideKey}
                   route={activeRoute}
+                  preferenceWaypoints={route.waypoints}
                   offlineElevation={{
                     elevationGainFt: briefing.elevationGainFt ?? 0,
                     peakElevationFt: briefing.peakElevationFt ?? 0,

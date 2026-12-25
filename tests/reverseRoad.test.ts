@@ -1,0 +1,164 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import turkeyCoasts from '../docs/catalog/turkey-coasts.json' with { type: 'json' };
+import { haversineKm, polylineDistanceKm } from '../src/lib/geo.ts';
+import { decodePolyline5 } from '../src/lib/polyline.ts';
+import { resolveReverseRoad } from '../src/lib/reverseRoad.ts';
+import type { RoadRouteResult } from '../src/lib/routing.ts';
+import { assessTrackAlignment } from '../src/lib/trackAlignment.ts';
+import type { LatLng, RouteItem } from '../src/types.ts';
+
+const firstDraft = turkeyCoasts[0];
+
+function makeForwardFixture(): {
+  route: Pick<RouteItem, 'title' | 'waypoints' | 'direction'>;
+  road: RoadRouteResult;
+} {
+  const waypoints: LatLng[] = firstDraft.details.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }));
+  const geometry = decodePolyline5(firstDraft.roadCache.polyline);
+  assert.ok(geometry.length >= 2, 'Expected valid decoded forward geometry');
+  return {
+    route: {
+      title: firstDraft.title,
+      waypoints,
+      direction: 'either',
+    },
+    road: {
+      geometry,
+      distanceKm: firstDraft.roadCache.distanceKm,
+      durationMinutes: firstDraft.roadCache.durationMinutes,
+      provider: 'OSRM',
+    },
+  };
+}
+
+test('RM-003: resolves verified reverse road for Alanya east coast to Anamur', async () => {
+  const { route, road } = makeForwardFixture();
+  const result = await resolveReverseRoad(route, road, {});
+  assert.ok(result, 'Expected verified reverse road for turkey-coasts first draft');
+  assert.equal(result.road.provider, 'OSRM');
+  assert.ok(result.waypoints.length >= 2);
+  assert.ok(result.road.geometry.length >= 2);
+
+  const forwardStart = route.waypoints[0];
+  const forwardEnd = route.waypoints[route.waypoints.length - 1];
+  const reverseStart = result.waypoints[0];
+  const reverseEnd = result.waypoints[result.waypoints.length - 1];
+  const reverseGeomStart = result.road.geometry[0];
+  const reverseGeomEnd = result.road.geometry[result.road.geometry.length - 1];
+
+  assert.ok(haversineKm(reverseStart, forwardEnd) * 1000 <= 60);
+  assert.ok(haversineKm(reverseEnd, forwardStart) * 1000 <= 60);
+  assert.ok(haversineKm(reverseGeomStart, forwardEnd) * 1000 <= 60);
+  assert.ok(haversineKm(reverseGeomEnd, forwardStart) * 1000 <= 60);
+
+  const lengthDiffRatio = Math.abs(result.road.distanceKm - road.distanceKm) / road.distanceKm;
+  assert.ok(lengthDiffRatio <= 0.02, `Reverse distance drift ${lengthDiffRatio} exceeded 2%`);
+
+  const decodedDiffRatio =
+    Math.abs(polylineDistanceKm(result.road.geometry) - road.distanceKm) / road.distanceKm;
+  assert.ok(decodedDiffRatio <= 0.02, `Decoded reverse polyline drift ${decodedDiffRatio} exceeded 2%`);
+
+  assert.equal(assessTrackAlignment(result.waypoints, result.road.geometry).aligned, true);
+});
+
+test('RM-003: returns fresh arrays without leaking shared mutable state', async () => {
+  const { route, road } = makeForwardFixture();
+  const first = await resolveReverseRoad(route, road, {});
+  assert.ok(first);
+  const savedLat = first.waypoints[0].lat;
+  const savedGeomLat = first.road.geometry[0].lat;
+
+  first.waypoints[0].lat = 0;
+  first.waypoints.push({ lat: 1, lng: 1 });
+  first.road.geometry[0].lat = 0;
+  first.road.geometry.push({ lat: 1, lng: 1 });
+
+  const second = await resolveReverseRoad(route, road, {});
+  assert.ok(second);
+  assert.equal(second.waypoints[0].lat, savedLat);
+  assert.equal(second.road.geometry[0].lat, savedGeomLat);
+  assert.notEqual(second.waypoints.length, first.waypoints.length);
+  assert.notEqual(second.road.geometry.length, first.road.geometry.length);
+});
+
+test('RM-003: fails closed on missing road, title, pins, or digest mismatch', async () => {
+  const { route, road } = makeForwardFixture();
+
+  assert.equal(await resolveReverseRoad(route, null, {}), null);
+  assert.equal(await resolveReverseRoad({ ...route, title: `${route.title} (edited)` }, road, {}), null);
+
+  const shiftedWaypoints = route.waypoints.map((p, idx) =>
+    idx === 1 ? { lat: p.lat + 0.001, lng: p.lng } : { ...p },
+  );
+  assert.equal(await resolveReverseRoad({ ...route, waypoints: shiftedWaypoints }, road, {}), null);
+
+  const reversedWaypoints = [...route.waypoints].reverse();
+  assert.equal(await resolveReverseRoad({ ...route, waypoints: reversedWaypoints }, road, {}), null);
+
+  const alteredGeometry = road.geometry.map((p, idx) =>
+    idx === 2 ? { lat: p.lat + 0.001, lng: p.lng } : { ...p },
+  );
+  assert.equal(await resolveReverseRoad(route, { ...road, geometry: alteredGeometry }, {}), null);
+});
+
+test('RM-003: fails closed on one-way markers or imported/preserved tracks', async () => {
+  const { route, road } = makeForwardFixture();
+
+  assert.equal(await resolveReverseRoad({ ...route, direction: 'one_way' }, road, {}), null);
+  assert.equal(await resolveReverseRoad(route, road, { direction: 'one_way' }), null);
+  assert.equal(await resolveReverseRoad(route, road, { importedFromGpx: true }), null);
+  assert.equal(
+    await resolveReverseRoad(route, road, { preservedTrack: road.geometry.slice(0, 2) }),
+    null,
+  );
+});
+
+test('RM-003: guards pre-aborted signal, in-flight abort, and crypto errors', async (t) => {
+  const { route, road } = makeForwardFixture();
+
+  assert.equal(await resolveReverseRoad(route, road, {}, AbortSignal.abort()), null);
+
+  const originalDigest = globalThis.crypto.subtle.digest.bind(globalThis.crypto.subtle);
+  const controller = new AbortController();
+  const abortMock = t.mock.method(
+    globalThis.crypto.subtle,
+    'digest',
+    async (algorithm: AlgorithmIdentifier, data: BufferSource) => {
+      const digest = await originalDigest(algorithm, data);
+      controller.abort();
+      return digest;
+    },
+  );
+  assert.equal(await resolveReverseRoad(route, road, {}, controller.signal), null);
+  abortMock.mock.restore();
+
+  t.mock.method(globalThis.crypto.subtle, 'digest', async () => {
+    throw new Error('crypto unavailable');
+  });
+  assert.equal(await resolveReverseRoad(route, road, {}), null);
+});
+
+test('each reverse catalog entry resolves only for the matching forward route and pins', async () => {
+  const { default: highways } = await import('../docs/catalog/turkey-highways.json', { with: { type: 'json' } });
+  const { default: entries } = await import('../src/data/reverseRoads.json', { with: { type: 'json' } });
+  const drafts = [...turkeyCoasts, ...highways];
+  assert.equal(new Set(entries.map(entry => entry.title)).size, entries.length);
+  for (const entry of entries) {
+    const draft = drafts.find(row => row.title === entry.title);
+    assert.ok(draft);
+    const route = { title: draft.title, waypoints: draft.details.waypoints };
+    const road = {
+      ...draft.roadCache, geometry: decodePolyline5(draft.roadCache.polyline), provider: 'OSRM' as const,
+    };
+    const result = await resolveReverseRoad(route, road, {});
+    assert.ok(result, draft.title);
+    assert.deepEqual(result.road.geometry, decodePolyline5(entry.reverse.polyline));
+    assert.deepEqual(result.waypoints, entry.reverse.waypoints);
+    assert.equal(result.road.distanceKm, entry.reverse.distanceKm);
+    assert.equal(result.road.durationMinutes, entry.reverse.durationMinutes);
+    const edited = structuredClone(route);
+    edited.waypoints[1].lat += 0.000001;
+    assert.equal(await resolveReverseRoad(edited, road, {}), null);
+  }
+});

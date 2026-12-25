@@ -500,7 +500,7 @@ test('a bypass revokes paved and trail verification and flags only the saved tra
 
 test('detail actions wait for both track sources and exclude previous navigation results', () => {
   const details = readFileSync('src/pages/RouteDetails.tsx', 'utf8');
-  assert.match(details, /trackKey = JSON\.stringify\(\[location.key, route\?\.id, route\?\.updatedAt, route\?\.waypoints\]/);
+  assert.match(details, /trackKey = JSON\.stringify\(\[location.key, route\?\.id, route\?\.title, route\?\.direction, route\?\.updatedAt, route\?\.waypoints\]/);
   assert.match(details, /trackReady = loadedTrack\?\.key === trackKey/);
   assert.match(details, /const provenancePromise = loadRouteProvenanceMeta\(current\.id, \{\s*signal,\s*localFallback: current,\s*throwOnError: true,/);
   assert.match(details, /Promise\.all\(\[\s+loadRouteRoadCache\(current\.id, current\.waypoints, \{ signal \}\)\.catch\(\(\) => null\),\s+provenancePromise,\s+\]\)\.then/);

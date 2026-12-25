@@ -1,0 +1,356 @@
+[
+  {
+    "title": "Alanya east coast to Anamur",
+    "waypoints": [
+      {
+        "lat": 36.49902,
+        "lng": 32.083284
+      },
+      {
+        "lat": 36.34533,
+        "lng": 32.251487
+      },
+      {
+        "lat": 36.260581,
+        "lng": 32.322244
+      },
+      {
+        "lat": 36.133659,
+        "lng": 32.47982
+      },
+      {
+        "lat": 36.092864,
+        "lng": 32.613191
+      },
+      {
+        "lat": 36.044762,
+        "lng": 32.789134
+      },
+      {
+        "lat": 36.063566,
+        "lng": 32.827707
+      }
+    ],
+    "hash": "bddf8df41aa5fdd015f900cedc4891d9f6a5fcf645d61dd9ac9fd3e3420022bb",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 36.063721,
+          "lng": 32.827517
+        },
+        {
+          "lat": 36.044799,
+          "lng": 32.789004
+        },
+        {
+          "lat": 36.092864,
+          "lng": 32.613191
+        },
+        {
+          "lat": 36.133659,
+          "lng": 32.47982
+        },
+        {
+          "lat": 36.345411,
+          "lng": 32.251601
+        },
+        {
+          "lat": 36.499085,
+          "lng": 32.0834
+        }
+      ],
+      "polyline": "gub{E_sjgE^`@tCzB|IbIjK|J|GjGpOnNVV~@x@PNzIvH`CvBbA~@zHzGnG~FnKxJxF`Fj@f@fB~AhHnGfB`BbBhBz@pAb@r@d@|@Td@t@lBFVf@zAd@lBVtAJv@TzBDfB?bBBbA?@@rA?jAE`AQvBQvA[fBaAfEy@lDe@vAYv@c@x@k@z@qAjA_B`A}FtDmCrBuA`As@`AYh@g@nBSbBItBBpAH`APbAZz@d@x@d@t@r@v@x@d@`@NXHhATtA@x@KfLiBxBYvAKvBDlAHlNpBdATbBh@nC|A`An@vAjAjApAjAbBlA~Bt@nBf@fBnF|TXfBNjA@`AAlCAn@Dd@B`@?x@ItCIbBK`BqA`LQtAWxAkCxK_@zAUtAUvASzAOxAQ`CMjBGpBCfB@hBFhEHpAJpAv@xFJhAD`AD`A?bAC|@E|@M~@Mp@Qv@a@vAg@dB]|@[p@_@l@kF|Hi@t@c@d@kAl@aFlBi@Xe@Vc@V]VWXU\\S`@Qd@Qr@Kn@Ef@C`@?\\An@@f@Dr@Hp@Nx@bAfENfABjAGlAMx@[dAWn@iB`Co@hAa@v@_@jAc@jBMfAE~@AdEO`B[~Ac@nAm@hAyBnD]l@[~@SxAGv@KxDMfBKx@O~@Ut@]p@Wd@oFnHi@z@g@lA[|A]jCa@zEqEtv@eAbOIfB@|AHvAX`A^~@t@r@|AdAzApAx@x@r@hAj@vAb@xAT|AFpAKnKKnBSdBc@rAu@lAcB~B_@x@UxAItA@tAL|A\\nAt@lAh@p@jAn@z@XjARlCAfFS~@@hAXz@p@n@`AXbAJvAEhA[bBkBbI[|@iBxEkAzDoKv_@gB`GsBdFuMt\\cMz\\eKfW}C`Io@fBm@nBSl@[dA[vAw@nFa@xBc@zCm@bFsFbl@WvAc@bAi@z@q@j@qBfAiA~@aAjA{@xAo@bBkA|Eq@tCUbBIrACnBBxALvApCzQDt@Ar@ElAARCZGnAQbA[|@a@t@s@x@k@f@o@^y@Xo@L{@Bm@Cq@O{Cy@e@C}@KeA@oA?sABuBDq@Fe@BWCUMeA{@]Mc@CYBsCfAuB`AyAjAy@f@{@`@c@Fc@Gm@E_@H_@Vc@^c@n@uBtCm@h@g@TeA`@UHSNQZKf@Ox@O\\SVy@h@MPOXI`@Av@El@Sz@Sl@KLIJg@NUFKJIZCr@Az@CbAGf@Q\\[^m@n@]Zm@Tq@PUPORIZIb@M\\QTUPKHMN[p@]~@Qp@EVEXAh@Al@Ax@Dx@Ab@Kj@Yr@Mh@GZ@`@LrAHr@L`@PPfAXJNFPATEVKRU\\y@|@SZsAxB]p@Wh@Ql@Qz@Y`Aa@`AUb@WXKHMBU@UG[QY_@q@cAk@c@u@_@e@_@_@[IIKUE_@Kc@Y}@OWSQc@W]c@Wa@Si@K]A[Bi@EgAEgAByBC_@K[QSUGW@YHs@TUNQPQTWh@]dAMXUP]Bg@IcBe@cBy@i@WmA{@_BsAo@q@g@{@w@_BSm@Sw@_@cBeBkFk@yA_@g@uCoCcA_AqAs@qAcAuAcAgAe@s@Ki@ByCPeAFiBPu@Xg@j@_@f@Yh@Mb@Kb@Ef@Cf@@b@F`Ab@~Bf@nBFZA^Qf@K`@@b@LdAFbANl@Vn@`@\\PXJb@`@dEV`B@j@Ah@Mt@WdAKr@El@A|AE^M\\aAxASTUHW@QEQQgAgBW]UUg@Wi@[UYw@_BaAwASMQEY?WRYj@[pAYdEMp@Wn@UXWHgBP_ABsAP_BVwA@aB?e@?i@Ae@Ak@Je@N_At@eA~@i@n@Yh@Ed@@b@L^p@x@d@n@Rd@Pz@J~@Dx@?j@Hb@Tb@b@b@z@j@d@f@r@hAp@v@|@dAx@t@LXDh@AhAGr@MXWLa@De@J_@Rm@l@q@x@e@dAe@bA_@`@w@b@]NWTO^Ed@@l@Ad@KXULa@Pa@Pm@L[DcAKW?U?[Lu@d@k@j@WVSHU@S?UFSNc@j@Yd@WR]Pc@H_@BUD[L_@VSTKNGTATJXRZx@~@p@r@d@`@d@^\\^NZVp@Xv@PZRPZLXFf@Nr@Rl@N`@JVNTZXl@Ld@L^ZZl@VXVHTBZ?\\G`@@ZH\\LNXHfABnAHt@Jl@V\\V\\\\Vf@Lf@Fj@@n@EdAGz@Cd@Bb@Rh@Ld@Fb@@l@Er@Gh@AZHXLVVVXRtB`AdE~BVTJTBBP`@Ff@HrBDrCCt@G\\MZQTWPc@ZSPw@b@m@T_@FWLSNk@~@[h@W\\SRMVG`@?j@Jx@Tz@Dd@Cr@Iv@Uv@W\\iAnAWRSVIV?^D^`@dArAxBf@^pAn@nAp@|@z@Vb@Hb@Cf@K^S\\[L[Va@d@o@z@_CfBk@b@W\\_@`Ac@~@c@b@i@\\IZ@l@b@zBZz@VZrAXb@V`@b@Rj@LfAFd@Xd@nAz@b@XdCbCh@x@Ll@NdB@x@ATGTKViAtAy@pA_@^_@Xa@XSVKZG`@Kz@Mn@[zAQ|@Qd@Ud@g@bAWbAIb@C^WfFEt@Eh@I`@OZc@p@Yj@G\\C\\AXD|@Ad@ARERGPMPSVi@d@u@p@g@h@_@\\[\\WL[F[DUDUFKHKJENEVCZ?^@d@B\\Fh@Pt@Nr@Tr@JTj@x@`@r@FLTlAVr@b@dATn@J`@BZ?f@Ef@Ih@]bBUv@KRQHK@UGWQOQ{@sAOS]Ya@SSQo@s@YUi@a@YK}@[wAe@OCMDMJIVGTIj@K^K`@IPORMFQ?QAcBQa@E}@[QEI@ODMLSVWXy@z@OLSLMBQ@OASGUESAUFk@\\o@^c@VQFQ?MCWGWCKBKJCFCL?nAAp@Ch@En@G^IXIRONWNQJMJQZMXMVEXC\\?^D`@Vz@n@nBRz@@^Eb@Kb@ER@^BVFTFRV\\JP@PATGTMT[j@IPCVAZ@ZNr@l@tAFZB\\CTQX_@TKVARH`@J^@f@M^SVK`@?v@Bp@Iv@[r@Mh@?r@NjBNhBLxDGhB]xBa@`CWlAe@fAe@bAk@bAmB~BYf@O\\Ol@Ip@SxCSjBYdD?\\?^?NHrARrAj@dBb@p@bB`Bz@r@`@N^NbDr@hB^dBv@dAn@d@\\Zn@^|@NfAFh@V|EJbDEbECVKzBAl@HhANn@DRZ`A^~@P`AFhA?xCKfCMrAa@hBO~@Cj@Df@RZXNR?hBJ`@?`@I\\[B[VkDDi@Nk@^m@vBkBd@[\\K^BLNDRARMLYBk@J]Vg@f@c@x@Sz@Ct@LnARx@NTNBTIJY?s@M}B?a@F]X[VI`@DXNX^bAxD\\tAVd@\\Vh@Fj@M`C{AlAm@l@Qp@Cx@L~@Xt@b@^^Z`@Ll@B|@C|@Qx@Yv@g@n@a@j@Mh@?p@Fj@Lj@Bh@?l@Gd@a@x@]l@Qn@UhAWr@c@f@sC|Au@d@q@t@c@t@m@dBa@fBOhAC~@DnANdAR~@bBtDn@nAn@lA`@rALn@Fp@Az@Kl@Ux@Q`@]Po@Nc@T_@f@uCrGIf@Eb@Dd@Nt@Lt@Bf@Cf@Qh@uBzCs@r@_@f@Qf@El@Dn@Rn@NVfBvCb@dAPj@Dt@Ez@QvACt@Hj@d@rBJf@@f@Gv@Uh@oAvAg@h@[n@Ir@An@Pz@N~@Bj@Ih@Sf@c@d@{@h@k@`@g@j@k@~Au@pBs@nAgAzAk@b@o@Ti@@[EOSEWJ[V[dBwA~@cAhB}CxAsCZo@Ji@D[EWMOWEWJUVe@rAm@`A_DjDcEbFm@d@cBl@m@`@q@`Ac@f@OPa@Va@Fq@GeCgAeCcAcAUs@G_E@_DFs@J{@RwAl@}@T{@Jo@GgAYqAc@{@Kw@Ci@Jo@Vg@`@_@v@k@hA_@f@k@ZeA^i@VY^U`AMrBGbAYbAc@~@{@~@gAzAk@fAc@pASnAIbA?|@NhA\\rA|@lBjAzBn@vAZjAH~@Cz@Qz@QZQTSRYPc@\\ONIRE^m@rG@`@HZRTz@jAnBjDj@lBZrATvATjAHv@Bn@Ap@Et@KfASjAM\\OZQVSXq@r@u@h@sA`AuAbAuAfAyAbA_At@QRUVS`@O\\Sn@Uf@OVQRe@b@w@`@y@`@u@^UNIPITCXDXFRJPrA~Ab@l@P\\Ld@L`@Fd@Fj@Bl@?bACh@Gj@Ol@Sh@e@~@S`@QVk@n@iAv@UTUXS\\S`@e@zAWv@Sf@S\\UT[Ne@Jc@Hm@FYJgGjBc@PSLIHq@r@WRa@Va@Ts@VoA`@}Aj@sAj@i@Vc@XWVW\\Wj@G`@O`AKv@K^IPWXWN_@Ha@HUJSJSXYl@Wh@Yb@e@d@i@b@e@b@OPOVYr@a@z@]b@UTUPg@Xk@Vy@V[FYBaAFaAF]D]H_@N]R]ZW\\KPIVKp@Kn@Mj@Up@]r@w@hA}ElGc@j@OZQj@Gf@El@?|@?~AA|@If@K^Y~@Kd@E`@Cb@@^LdA@b@@`@EZGXO\\STWTsCrCaA`Ae@l@MVE\\Af@Dn@Ft@?`@AZG^Sh@[f@a@^SJSHSBS@g@Ei@McASWAUAU?SBe@Nc@X{AxAqApAoArA[f@_@p@k@fASf@Ol@Gd@Gh@IbBG|@Il@E^Kf@K\\w@fBWl@G\\Gb@Cd@Cn@@pAAt@On@O^SXa@`@QVO^Ip@Gf@YzBObASv@]|@Wd@Yd@{@jAU\\Qb@Ij@GhA]`UCz@GtAIn@M`@QZ[\\w@d@a@Pa@Z]V_@`@g@l@S`@Ob@Kr@Ix@k@zIOpAMr@Mh@Yt@[p@oCxFW`@W\\kAtAYb@Qb@Qn@Ot@cB|I[`A[n@c@l@_@Zs@^YL[PQPSXUb@Sf@eBlE[fAUl@a@bASVSTi@^UJc@Ja@Cc@S_@YUa@Ka@Ka@E}@GeBGgCCg@G[Kc@Se@MSW]UUeBiAg@c@SYUg@GWI]Ec@Cu@@{BA_@G_@Ic@O]U]QSUOWO]I_@C]?_@F[Lm@^qA|@WRg@Xi@L_@Dc@C[Ec@OqAo@{@_@}Aw@k@W_@S}@c@g@Us@Ye@Oa@I_@Gu@Es@A[?[DiBTqDb@iBToBT}BZuC\\uDf@aAPs@P{@Xu@V{@b@oAr@iExBgAb@}B~@c@Vq@`@s@j@g@`@o@^o@\\}BpAg@Vu@`@iAl@u@`@gAj@iCvAeBbAeGhBkBb@[LYP[VUTOROXMTMXK^ETI\\ETCZC^ExFClCGt@Kd@GXQb@QZQVY^[Te@T[Ha@J]@m@AeAI{@Cs@?i@Dq@Hg@Ji@Li@Ru@^m@b@i@d@e@d@a@h@]h@_@t@Yv@kD~JaA|B{AtBgCbCuOlQgCfCaCdBiErBaDzAgB|@aAp@eAz@g@j@u@z@gAvAy@zAe@x@cApCy@~CYxBQzAI|AAxABdBDtALvANrAP|@TjA\\bBz@tDtD|OdAjEh@tB~@xDv@dD`@lCPfBBtA?rBQ|CYtB}AzHqAvFg@dBq@bBaA|Ao@|@yAxA_@\\ONm@j@qFjEeBvA{@z@mE~EsBhBu@l@{@h@yLlGyBv@gBf@eBd@aAZqAl@kAp@wAbA[RaGjEgCjBgInGkAl@u@\\}@VeAX_@HWFyBd@kATaAHoBHcF@iF@kD?cDFiHd@w@FgIl@gKt@}ANuATgBXkAXaCx@mB~@oAt@eAp@k@^QNw@p@}@|@y@dA}AtBiAlBgArB{AnDqC~G}BfEUl@EHYv@_@fAa@nAg@pAaJxSaBvDGNyPja@mEdK{ArDoK`WmHrPqAzCg@`Bc@nBYdBQpAE`@U~CI~AEp@Q`DUdC[rBo@vBaAzBsB|CmL`Oa@l@GHa@n@qCpE_F~GyRdXuDlFy@jAqAdBmHpJ{@hAsEdH_AvA_A~AgAvBiAfCg@zAg@bB_@vA_@dBe@tB_CzKw@bDwAtE_@~@c@|@Yj@_@l@a@r@Yj@y@bB_@p@uBvCyDtEqDnD{B|BwLrLMLmErEaA~@QRa@^cCdCiDfD}@z@k@j@{@x@o@n@mBdBA@URSVMNGHQTi@j@_D`DONcB`ByC|CmCjC_A~@cCzBIFWZgDpDyFxFwA~A{FpF{GdHKJuHvHuGnHkDpD_AdAmIdJgClCmArAkKfLiLxLIJGDEFc@j@kBxBm@l@w@z@_BjBqAxAkB~BmE~F{ArBc@b@k@d@_Ad@aA^IBSH[JSFa@LmIdCqItDq@^wBrAoChBWRw@p@sC`CgCdCoDjDoClCcInHm@d@k@b@aB~@cBn@uCbAqLnCoJ`ByIbCmG|DyFhEgHvHwFzHcBlByArAQL]Nu@No@NyAd@}Bv@u@TcDlAqD|AsAn@oA|@aAz@q@`Ae@p@k@dAYf@_@bAkBlFoAnDk@rAa@p@c@l@aBbBy@r@eAn@cAh@aBj@uB`@{@JiCL{FT_BLM@wBXwDvAeB|@cBdA}AjAsBdBkBbB}AtA{BnBmC`B{BnA{BfA}CvAeEnBkBfA{AdAkBxAiBhB_ChCg@h@_BbBsD`Ea@d@{BdCaB`BoCzCqIrISRGBGDEHQX{FbHyE|F{AzBcBzCoBhEwBzEqEfKsLjX]p@S\\S\\aBfCuXf^}@fAgDlDwCpBiDlBoEjBaG`C}CxAiCrBaCfCaC`DcBdDkEbKw@zBIVkBhFu@nB_IhSoCfHaEtGoFxIcIfK}I~L{AnCuAjDs@hCCNEFCHAJAJQx@qA~GyBrJk@pC]fDOtAk@nKOjBW`BYlAa@~AIZI^_@`Ba@nAUf@S`@CDa@f@qm@fl@kNtMgUtT{BxBq@j@s@h@q@f@s@f@gBlAs@`@u@d@}E|Bw@^oA`@sSrHeE~AwMxEiAb@a@PwAh@iC`AmDtAsBz@YNOFa@Ri@XkA~@gAdAiBhBuPrPiAjAgBfBkAhAsArAkDfDy@v@{HvHiYjYkKhKoBpBgAjAqAjBmBfCu@rAo@lAsAdCy@nBw@pBc@nAaAxCiAzDcCxL_@`BWz@i@pA[n@[l@y@lAuGjIGFA@{BnC_NlQoA`BmA~AcSlWUXsFnHiCjD{CvEk@v@g@n@m@h@m@`@o@ZuCjAs@\\w@h@o@r@W`@c@v@]~@eCjHm@lAs@hAy@`AcA|@k@^k@X{Ad@gBXu@DuDJeBFO@W?A?O@Q@{BHqBJgCPeBRaEf@q@JgBVSBYHYHsAl@}@`@s@XKDcA`@kAd@{@\\yBhA}A~@k@`@iAv@qBrAmBrAMHSNmAz@yAdAsBvAYTuB|AIFsI`GyHxFEDUP[Ze@d@sAnAkAhAiHxIoAzAk@r@_AhAgKtM?@w@|@gKvMqA`BoB`CYZ}BtCs@z@y@`ASVILcBxB}DvEk@n@yAhBcApAyDzEi@n@IJMR{ApBIJ_AhASTaDzDKLg@l@uB|BiGhGUTgC`Cw@v@SNc@`@OLi@j@o@h@}A|AeBbBsBnBEFoCfCKJEBUV{BxBqJ`JcA~@}KpKYVaLpKe@d@EDGFOLqElE",
+      "distanceKm": 108.91,
+      "durationMinutes": 97
+    }
+  },
+  {
+    "title": "Anamur to Silifke via Aydıncık",
+    "waypoints": [
+      {
+        "lat": 36.082267,
+        "lng": 32.851558
+      },
+      {
+        "lat": 36.096004,
+        "lng": 33.055841
+      },
+      {
+        "lat": 36.132035,
+        "lng": 33.283967
+      },
+      {
+        "lat": 36.159175,
+        "lng": 33.402989
+      },
+      {
+        "lat": 36.201321,
+        "lng": 33.638538
+      },
+      {
+        "lat": 36.281863,
+        "lng": 33.828204
+      },
+      {
+        "lat": 36.368343,
+        "lng": 33.951271
+      }
+    ],
+    "hash": "a2cf2f0b29cf79ab42fc083663efbe27a12939063d46fb9b2a7087c3bbf6c0a3",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 36.368259,
+          "lng": 33.951123
+        },
+        {
+          "lat": 36.282021,
+          "lng": 33.827951
+        },
+        {
+          "lat": 36.201474,
+          "lng": 33.6384
+        },
+        {
+          "lat": 36.159232,
+          "lng": 33.402898
+        },
+        {
+          "lat": 36.132035,
+          "lng": 33.283967
+        },
+        {
+          "lat": 36.096108,
+          "lng": 33.055888
+        },
+        {
+          "lat": 36.082166,
+          "lng": 32.851553
+        }
+      ],
+      "polyline": "sd~|EoafnE@AjDcCl@c@n@[t@Wz@?n@Lp@^h@p@dGdJhOrU|DdGHLnApBhDjFlAlBnBzCxJpOPVjAlBx@rAxA~BrAtB`DbF`@r@fBnCRXZf@tAbBzA~A`C~BtBlBtSlRbFrEdC|BlDbDDDd@`@dBnBhAlBp@xA~AlEnHtSN`@nLl\\Nb@dFrN~A`FBH~AnH`BjIjC~Mz@fEb@~B~CrMDN\\hBrBlKHXfAnCnCnFd@z@|AnCzAtBV^tL`PlIdLFHHJpC|Dj@z@`D|E~C|EvCrEtIzMdAbBnAnBfC~DjE`HZf@lE~GnAlBz@tArAxBP^N^XrAJ|@TbCt@|KPdCBTHpAp@dIl@fJP~AT~A\\~Ad@`B`CvGnG`OlAdCdB|BlBlBnBnAhElB~BlAlBlAh@\\x@r@pArAtAhBzDrGhAxBfAhB|@fAj@h@l@b@ZVpBhAjGvBbA\\jBp@`B~@rAx@~E|DxCdCxB|BVXBDFFxAnBvA`CtBhE`AxB\\n@NVLPb@h@`@b@d@b@d@^x@f@x@^jCt@f@Rf@Vl@\\d@\\j@h@l@l@v@fAr@rAP`@Rh@Rn@P|@Lx@J`AJlCBxCBdF@l@Ff@JpAXtAZrAL\\N\\`@x@p@`At@|@rH`Jf@l@fBjBdAjArApA`At@tAbAnGlEbMdJ~@j@|@l@|@n@|@p@x@r@z@t@x@v@v@x@t@x@v@|@p@z@r@~@n@~@n@`Ar@bAn@z@j@bAl@hAf@hAd@lA^jA~F~Ql@hBT|@|AzDpAfD`@lAR|@NrA`@xD~BhTb@vDd@xCXhA^bAv@jA~@bAfAv@x@^nAXdCZlC\\`Cb@dC`@dBd@jA`@ZNlBvAbA~@`AnAp@dAdAjBf@dAnC~Ebl@~`AzBtDdChDrC~DfBlCfAhBV^Nb@\\fAVz@RfAn@fDv@lE^nCjAxGx@nEZvA^nA~@bCxAjDdAfCvCtHjD~HvCzGhAzC~AzDpAtDh@fBl@nBxAvEp@`Ct@|Ap@lAv@tAdAbBdArANPPJ@JFJFFHBH?Xf@nBjBvBlBvA|ApBtBp@r@t@v@hBlBzB|BlBjBjBrB~CnDfCxCvDzEfBrCr@fAbA~A~BlEz@pBt@lBlAvCz@dCn@lBz@rCb@`Bj@`C`@fBb@lB\\nBfA|Fd@hCh@bE|@`FDV`A~Fv@zD~@hFf@lDb@fCf@|CBJd@xBf@xB`@hBh@bBn@`BnA`D|@~BlAdCr@bBr@xAVr@j@dAt@xAXj@l@lApBhD|@vBxAhDbAbCv@hC~@jEf@jDb@rEnBdVTtC`@pEf@nE`A`FhAnElVx_AxA~Ff@dCp@fDt@lEd@~CLnARnB`@rDb@rERvCNnELjEJjCfAhe@Bb@DfCrAhk@L|EL`DJ|B^|EXvD`@jCf@tDr@tD`AzDz@`EbJp`@~ArH@HDLpApFhCdLdBvHh@~BzCtMl@jCbIx[~AnGv@lCv@bCjAnDdAnD^tAV`A`AzCxBbFzArChA`Cv@~AlAxChArCrHfPr@pAVl@r@~ATb@t@|Ar@`Br@fBfD`Iz@zBbAjC~@|Ct@bCv@rCx@zCv@nCn@tCl@zCj@zCjD|RbCjN\\rBn@bD`ApEj@bCfApDPt@X~@nKlXTj@dBjEdBzDzAnClBtCdBvBtBrBp@~@fA`B|@nBxAnDj@`B^t@FN`AtBv@lBpBnC~DjEpAlB~@dBfAdDz@dEj@fBj@dA~Vrd@zKfPlAdBhAbArAr@lC`AjDpAj@^dBxAbBjB`HhI|FfH~KxN~EnJhBnElAbDv@bEVxBV`CTdI?hPIjEKbBKpAa@dD]jBUt@u@bC}@`C_AxBa@jA[nASdAQpAg@dEm@rEuAlM_@rE?D]vNW`CKf@ENGPK^Yx@_@n@a@r@u@x@}@v@iAhA_@h@i@~@]p@Yx@SfAIx@GnAA|@?~@@b@Dl@Lx@Nr@Rp@Xv@d@hAd@z@bB|ClA`Ct@pBb@`B`ElOdClJjCtJpAjFpAzE`DdLzBhIrC~JhA`G@F@Hd@zEPzC?`CIpAKrAUrAWtAw@|Cc@fAq@rAqB`Di@hAe@bAg@dAg@|@oAhBuArBe@t@a@p@i@vA]jASx@[~AOrAEh@Cn@ErAA~@@bAnB`e@XnAbAlD`ClHbDpIbBdErBzDb@v@`@v@d@hALf@Lp@b@rDFv@Bj@Cf@Il@a@hAw@nBeAdCO`@Yr@c@rA]bAUx@WdA_@~AIfAIbACdABf@B`@RhAT|@j@nArDfGvB|DdFhIdFzIlAhBbBpBlCpCjD~DbApAr@xAj@pBRfAFbA@f@G|AUpE[lFW~Ao@hCmAnCiAnBy@zAo@|A[hBIjCIxBSzAm@fCw@zCQfAEfBE~AAv@Df@Jl@Nd@n@lAlBjDjAfB`@rAXpALjADfACbACj@U|@]x@u@`AyBhCu@x@qB~B}B|Be@z@Wp@IXY~@_@pBMdCBtBDxA@`AHjALt@`@~A^v@j@bAt@z@d@n@v@h@fAt@nBhAtBnA|BtAjAx@hAfAf@f@r@bAl@lAb@dA\\|AZdB\\fFVnB^jAdAnBp@fAn@jAl@lBRpAHx@F~B?dEBzBAbCGhA_@zBk@fBk@nA{@nAeAnAeBbBeC`CiDdDUTwCvCmBxBkAt@}@\\q@HgAH}@Kq@Qq@Qi@U[Us@o@wA_BuEwFaD_EuAwAcAs@sAg@{A[yGcAcCYcGs@_AKo@@u@HiARgAZcAl@aB~AmC|C{DtEeClCsEdF_CjCi@t@Wh@UzAEhAAlA@lE@tDDjBFjAPdA`@bB|@rAz@dAnCtB`BbAnCjB`ClAlChA~Bh@zDx@jC^|Bd@dAb@r@d@p@x@b@r@f@bAVr@Nx@FxAC|AUhCg@hHc@lGO`CBfANvAV`A`@n@x@r@p@VzBv@rCvAbBp@^N~Ah@tA\\~Aj@lAd@l@Xj@b@h@d@h@v@b@|@n@|APx@Pz@JlADjAGtBK~BQzFIfDUxGO|CMxFA|ABtALtBLbBV~AJn@XfA`AzC|@rCfAvDn@bB^|@Xb@t@v@rAtAdC~BPPbCzBz@z@z@dAx@pAnAlClAbCpA`Cv@|A|@lBdBjDz@tAjA~BnArCbAvBf@~@r@bAjAxAhAdAnBdAbBbArCdBNFfBz@dA`@hAj@fAd@jAl@nB|@jAr@jAjAx@lA|AhCz@|Ad@vAZnAHbABdAA~@Cv@Iv@O~@q@dBkAbC_A~Ak@`Ae@^_@Xi@Re@Js@D[@e@Ea@K]Ks@_@u@o@k@k@]g@s@e@c@Qg@Mg@Kw@C[@gANgCn@}Bn@iAd@s@X{@t@u@n@i@p@i@|@i@jAa@fAW`ASjAS|AMlAClA?dANnAPlABRZpAf@fBbA~BxAfDx@tBlAfD~ApDj@pBL|@D`@HvA@nAAl@KhAMpB]jD]lE]dEYpCMnBIz@q@zGU~BEf@U`C]bESxB]vEM`BSdCAJAFK~@AJANYnCEd@]vDc@`Fe@nFa@`FGn@Bv@?^JlEVdCBPNt@b@rBRb@bA|BZn@dBzD`@hARh@l@xCPfBLfCDxF@`ABlC?PBr@@LNpFj@|UD|@JfARpA\\dCZrAVx@pClIfQxd@`ApBjCvFbBnDdChF^f@dCnDzCjEnBpCLPDB|ChBpJ|GpD`D|BrEVz@lAhEdKl^zDbNbAlERjBHr@TpBd@~DtAtFjAbCLXdG|Hz@`BVrBJbBGjBC^o@|BwDlDaHtGi@fAId@K`A@hALfB^~@zDpBXZXV`@j@DbAK|ByAxFIpA@HLvA`ItVbBnDL`@`BrFJvAANUjLDlF^tAn@|Ba@nA]bAA\\HVHDNFr@j@f@pA@vAIvAo@bBSdANj@r@`ANj@SbBBZHRl@h@Zl@R`ASjCFxAz@bBNlAOt@aCjEoBn@QRCZJ\\pD`Cb@d@LVDRBXAVERMZOTc@b@iD`Ak@j@wChJCP?H@JBLHHNLTVBP@VCXCZyBpJUvGEfOj@lEApCyCpGyCjDe@hAMpA@`G^rCCnBj@xC|A|Dh@bHj@dBHb@Vn@St@_@f@o@r@k@Nw@JQFKHKHIJIJGNELENCPAN?h@J|CbDpjA@xAHdBJtCx@t[JnCb@zTBxIj@|t@QbD[~DmAnMa@fGs@fUiCrw@iAz_@\\pP\\zFFz@ThCLfBHzB@bA@p@@xACfAC`AItBKdB_@|Di@`F]hDMdAEf@MdBe@zFaCnY[`Ew@vGsArG_BfHkDjOe@bDMhASlBMhDGpC?JAlFGzR@\\j@dVJhEDhAHxABp@l@tH?J|@fLl@jI^rDDd@p@fDhD`P`AtFf@vD@Hj@dHNhAf@~Dl@|Dh@jC|@pE|@vCz@hCj@hAVd@NXtOrUdBtCnAbCl@vAf@xBV|BFrGVpCr@`EnB~JpDhRfAxEf@xAf@x@HVx@jBpGbO|HlPjCvF|CbG~AzCtAvB~EjGpTpVvJ|KfQxRlBdCvA|BjBjDBFfCnH`CrHtBvKf@dBbA`AnAf@fAHbDL|AZbDtBpFzDdBvBpE~KdBtBlBzAlDzCdEdFbBhDpDjKvDbIzArEp@dCnAnMvCri@P`GEtAS`BsCrNm@|Cc@`DOrC@ZFzAP|Bn@xGFvBCnMEfWGpBuDvUQdBGpA@v@J|@h@nFRhB?DThDF|AEvAMZQXk@h@g@Tc@LYFa@?m@Ew@Is@Eg@@S?UF_@Le@\\U\\Qd@O`A@bAHz@Tx@rAvCxEfKr@nBR`AJvAD`H@vAEhC?BSlAYhAe@dAu@x@cAv@gDfCe@j@i@nAc@~AyC~LY|AIpAGvBDhBVfC`AhGT|BNdBDjA?zAGjAIr@Y|AwAhGeCzJ}@bDQp@UlAMvAG|B@hCL~E@nACtAKhBYdCw@zDgBbJOpAGbACfADfB^dLBr@C~@MvCOjCe@|F[lEUnC]rEu@rJI~@e@tG{@vJw@`K_@dE}@|KMbBIvAOpDElCItDAbB@xA@dAB~@JlE@p@HvFJxEP`OPrMD~CJxGFhFLjI@v@FrEPhGHfLX|Ol@zd@B`CX~F^lE@DN`Af@fB`@bAlA|BdE`IvFrKxBfELTfF|HfBtAbHzC~HpFlCrAzG~B`FzCbAvApB|DlClElAtCrBvCTl@F|@y@lFI|A?nGK`B[xCIrAB|Al@dJm@bP?`ATnB|@~BpBzC~AjB^j@Bd@Ql@mBpAq@`@_@d@K\\EZH|AD|BDfBPfAb@jAZ\\d@\\nDdAt@Zt@t@Zf@Zr@VfAVdClAlNX`DVxBPrAN|@Pv@Pv@`@pA`@lAd@lA\\r@`@t@h@~@hFzHjAnBt@~Ap@xAVt@`@jAVx@Np@ZxARlANlANvAN|ADfABnA@pAApAClAEtAInAShBWfBQ`AS|@w@vCcGlRsXn|@wH~UsAbFa@nB_@hDS|CK~BBjCHpCXfD\\lCVhAn@bC`AvCbB~DpCbG^x@bCnFfFnLNZFN~@rBnBnElHjPxHvPPMR@",
+      "distanceKm": 119.98,
+      "durationMinutes": 90
+    }
+  },
+  {
+    "title": "Sinop to the Samsun coast via Bafra",
+    "waypoints": [
+      {
+        "lat": 42.00437,
+        "lng": 35.093106
+      },
+      {
+        "lat": 41.867105,
+        "lng": 35.064402
+      },
+      {
+        "lat": 41.700718,
+        "lng": 35.330929
+      },
+      {
+        "lat": 41.58727,
+        "lng": 35.838537
+      },
+      {
+        "lat": 41.539497,
+        "lng": 35.94471
+      },
+      {
+        "lat": 41.360117,
+        "lng": 36.233665
+      }
+    ],
+    "hash": "c0dccd0e5985c0ae0bc80c4ca307878b7746b260026ded1a77bf8cc12dc7a791",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.360135,
+          "lng": 36.234046
+        },
+        {
+          "lat": 41.539581,
+          "lng": 35.944813
+        },
+        {
+          "lat": 41.700816,
+          "lng": 35.330958
+        },
+        {
+          "lat": 41.867181,
+          "lng": 35.064493
+        },
+        {
+          "lat": 42.004298,
+          "lng": 35.093223
+        }
+      ],
+      "polyline": "{cm{Fy}c|EGAI?IDGFCHs@d@wK~HkEzCe@XaDpBaAb@cA\\}MpEiH`CmDhAwDnAqCdA_Aj@e@d@QNKLk@j@wAvAGFmEpEeLtLmAbBoF`JMTcEfHwCdFADSXOVoAnCaBtCaCfEU`@yAhCy@xAyChFe@|@iAnBw@rAgCnEeCjEwQn[oCxC_EbDuHlGe@^i@d@aAz@ePpNkCnCkIzKgIdLcAbBSVW`@_AtA}@pAEFkAdBQVg@dAe@bA{@hBO\\mF`L[n@mCxFyAnCKPOb@aAhCoCnG{CrGmAlCk@jAm@rAk@lAiAfCKRSd@g@v@{@nAeC~Ba@ZsChBwA|@cBfAuAz@mDxBq@b@kFfDYPgBhAkEtCcBzAs@p@o@n@aDlDKL_BrBs@|@mAhBs@fAoAnB[h@_C~DcBtCKNuA`COV{AdCgErGKNEDYd@EHMXgDnGsCjF}AlC{BpDyC~EwEvH{AlCs@~AO^Yb@ABeBlDwDjFmDhG{AjCwAdCc@v@Wb@KP_BrCaBrC}EnISXoBdDMVILUb@mAhCq@lA_A`B{DdGEHoFzIqAlBIHw@bAk@t@eAlA[ZoBtBo@l@cBtAqJ~HkA|@oCrBqAbA_GvE_BnAaIjGwHdGwLnJuAfAWRc@^gAz@gDlCuBfBqAlAiBdCg@j@W`@a@n@CDsArBe@hAm@tAGTcApCq@`CU|@s@hCeAdEQp@}EfRgAhEQt@y@~Co@hBe@jA_@v@sArBk@v@qAvAg@^SPSLeF|CkC`ByCjBw@l@}@d@_@RC@KFWNcDpBkElC}JdGcBpAyAfAOLc@\\]\\QPi@l@ONo@d@iCvCiF~FwGrHaB`BeDpD}HpIgXtXq@t@sApA[VeAz@cBhAcI`EyGhDs@^cH|EmHfFcFpDm@b@wBrB}A`By@`AsB|CqBfDsBlEITaClHc@`BSv@YlAKb@e@hBc@bBm@tBq@bCGRM`@[tAW|@]rA}EpR[lAKd@gFbScCbJ}B|ImAzEK\\aKd`@GXsBzHgF`SkDzM}C~KKZK`@qDjNoJf]{D|MENOj@aD|MiEdP_D|KkDpMcHrYwEnPoA`FaA`F_BdLsAbKE`@EXi@nGEZIhAiB`QiCpUw@tHMx@qAfHiElQyAdIaA~FGl@qAlOMnAKjAW|CGr@It@Gv@MxAEd@Ep@Y`DMxACb@CRANq@xJm@pIk@hIiCt^U`DsApRCZW|CgBjUsAdQc@vFKv@g@bEY~CE^A`@k@fK[nFGhAqAlOEl@oApN_@vDu@~DeA`DeA~BaAbBaBlBQTORsA|AwAfA{GrEmNbJsKtGqH~DMHi@\\OJcEdD{CpCeCjCGLcBlCkAxCeAhDe@|BQv@m@rEg@tGEnBBpBn@fNJzCGtC_@~Ck@fC{@lBc@v@c@p@a@f@a@b@[\\a@\\e@Z{@f@wBhAiE|BkH|Dg@Vm@ZgAj@iB~@yDlBeIdEmBpAoB~AeBdBgAvA}BlDy@tAs@tAoAvCYx@_@dAWr@U|@}@zDSfAUrAOlA[tC_@nDe@dEi@dFWbCcAjJgA|KeA|JCd@QjBGr@gBbQg@bE[|BM`ASrAc@hCa@|B_@lBWfAgApE[dAg@fB]dAm@fBsDfKaExKwBrFWr@m@`Bc@pAyA~DkC`HcCvG]n@Ob@[dAYx@Un@Qn@Oh@sAtEa@|AOd@IVUn@Yr@iGxPm@zAaCfFmBdF{@dCmAtCo@tAe@dAsAdEeBlFaBlE{@bDcAtDuDzPI\\CHm@rCIZqAhGi@dCmCxMGT]fBsCbMqGpZ_DpMS~@kAxFy@rDMl@kB`GsBpFsCjGwCnFuCdE{D`FILgFdF}CnCaCtA}FtCWN[P_EdCaBbAaDrAiHjC_IlBmVlEaDl@uA`@mB~@kBjAkBzAaCrCoB~CeBtDoAvEu@nEs@|FGh@y@jIyApO_A`IcAlHKdAMfAc@dFGr@_AnL]pFC|AEnDB`HNrG@\\b@~FdCvXh@pHJfAL|@tAxKvGvq@|Dba@R|Bt@tIh@bJVvJ@bFElH@fAVtODrGBhDEfCE|AAh@OxCSjDi@nGQlB_@bEs@|HMjAKfASbCUhBOlAQ~AGn@IbAMpAShDe@~GQrB}@~JkCvZmCzZqAtIw@jIaOf}@_BjIKd@G`@CJgBhM_Lpq@cD|RmChPoBjLkBtKEZMfA[zJIrKBtAPhIbB`NV|A`CtOL|@DZLr@~@vE\\rBFf@bEnZJ~@~A~PjAlVIhR@dAR~R?lJAt}@DhGQxGa@dH_ApPeAnMs@jN}@fN}@rJOvBIbAUzEYpHe@~GWfEG|@_AtKcBtL}Fv[}@|EETgBtJ_C`MgAnFo@|CYfBGd@MdAWtBc@zG[lEUxHSnGUxTEvHEvEC|FK|JMdKSfQIdHEdDIvG?bAEdDC|CIvCMxCK`BEv@QnBWzBm@fEG`@]|BIp@sAjMs@vGi@lFKz@KzAQxBI`Ae@|UIlGGrDGxD{@xPCf@s@`NA^C\\GbACl@C\\Cl@GdA]zGk@bLMdCIrAo@lKIfAM|Cu@|IgC~XeAhG{BpJ{FdV{AfF]lAU|@yAtGgBpHkCfLQv@CLyAhG[xAoAdG_ClM_BbIoFnSgApFgA~GCP[pBoAxISbBc@bDYxB]pCI~@KbAs@bIs@|FgAtJ{Kd}@QrAsFjd@{Dx[y@fGo@hFgAnFi@rBg@hB_ClGWp@Sn@kC~Ha@fAYr@qG~PIPcBbGsApG{@xGkInm@[dCe@rCUzASrAG\\CPANUjBe@bF[rCQxAm@lEm@~Eo@pGcAfFq@lCeBpFoHdTqOpd@}AjEqCbGib@nv@mTh]sA~Ao@v@_@f@QTMRk@`AeBpC{BhDm@v@kAfBkAbC{o@h_B_G|I}JxHsJbEcHzCuCfAeC~@gBz@w@`@m@d@gBzAkAxA{@vAs@nBYfAa@~AOpAShB_@lDEvCw@j\\_CdaAs@jIyAzJkBzFoLlZ{BhGs@vDk@|IcAhi@]tG{@tH_CtLgD~NsBtImBvIcCdMoAzI_AzI}@zHoArJ}@nGM~@u@hGg@hDk@`Dy@~DwDlN{AtFyElPuBvHsC~Jk@fC_@vB[fDGbCE~NCzFIhEOnD_@zDEd@_A~HgBhOuAhLcAvHy@jFuA`HI`@yBhKYrA}@xEg@vDSvBSbDaApQk@rHc@lDy@hEgA`EqAzDqB|FeAjD}@pEy@xF_A|HmA`KaB|JSz@gCfLqG~TqBpIy@bEoAlHmA`IiD`S{CrJy@pCMf@Of@Sr@aAtC}@`CgAxBgAvBsBhCcC~BkCxBaBxAu@p@mBfBoAnA_ApAu@jAwI~Oo@`AwBxCm@n@k@f@wVpQwFvDaKvHy]zTcNdHo[hVs@r@k@p@gBhCs@tAqA|CcEvK}GrQqBtFcAzBqA`CsBxCY`@]d@GHaC~C{@zAu@tA{@bBiAdDgA`EkA|E}@jFQhA]|Bu@jE_AxFo@rDo@hCGXSv@{@`CqApCeCvEqBzDuK~S_A`Cw@xBsAjEuApD{EhK_EdIsC~Fs@vAoArB}AnBiG`HaApAkCzDwAvBcAjAcA`AoAz@kAv@oAl@kBr@aG`ByAh@gCdAgDvBkB~AmC`DGFuA`BORSRGF{@p@qBxAqA|@oAf@wAf@_BXmVjBuAToAZkAb@sAj@kAl@u@f@}@n@}@v@o@n@o@n@{@fAc@p@{ApC}AzCqFfKmDlHuBxD{AlCmBpC_@`@sBzB{JfJaHfGoG~EgBrAkGjGuFvFwL|N{Yf^o@v@wGvIo@v@iHvI_RbWk@t@oAjAqAfA}Ax@}@^aAVoATqAPy@Du@BqDEyFMcEMO?oNi@mKJ}DAcE@mAJcAPuAXo@Rw@VeAj@iBbAwAjA{@r@a@`@a@b@GFgEbGyGbJoCtDoCbDwBtByI`Gq@b@MHuCvBqB~AQJqB~A{HnG{D`DOLgEjDeAjAuAvBy@hBeA`Dg@nBk@~COz@m@fDs@hDMl@w@vDcA`E_AhDkBlHW~@mBlHiBhFy@vBk@pAwD`IqA`DkA`DkAzDi@tBCLe@nBu@~Co@tCs@dDERQ~@mArGy@tDcAtE{@|DcA|EkAzEo@lBiA~CwA`DeAbC}EzKuA~Cw@fBoDxHoF`M_BdFuAfFc@nBc@tBa@zBq@`Fi@bF{@nGs@lFGf@KdAQjCk@pIOxDIjC{@rXYzI?v@WbJ]jKEnAQhHmAj`@YtMSrGYbGg@`G_@hCc@bCuAvFqAvDyAdDKRaFnIsHnMm@dAkH`Mo@`AyCbFcCdEcGdKaJpO}ClC{AdA{Aj@oATgAPcD@iCIkAI}EsAoAe@yD_AeBa@kBIyBC_BRkCj@wAX}DnAwBx@wC|@}GtB}A`@s@PiF~AeI|BgDbAiCx@sDhAgEpAcFrAuCf@wAFsDIgC_@gCu@cOgG}CqA{CmBe@]w@g@m@g@aB{A{JkLgEiEiFcEiDaCuHmFoC{Bg@c@a@c@[a@y@aAmA}AKM_ByBmAaBaK}MiDkD_B{AeB{AkQ{Ns@o@}BqB}IaI{CqCuD}D{DeDqJwI_HkGiCqBuCmC{AoAqA{@yA_A}@e@q@Yw@WwAm@{Ac@cBWiEm@wBG{A@uAFoDb@sNbB_[`B}]kB}NaEeD_A{QqFcJqBqPoDwh@sDgAMaBOsAEwAA{A@q@HUDW@cAF{Bp@mDnAyCfAwBz@iCv@_C`@qBFoAIaBUuCy@qCuAw@g@cCoAuCaBqCwAkC_BgCeBeCwAaB_Aq@]q@a@cTkKmCwAgCsAm@UiAa@eAYqAUUEwAOmAE{A@eBH}ARwBh@wBt@kG|CeAh@oE`C{Ax@WLoAl@SJmCzAc@Tk@XMFSJi@Xc@R_AZoAXmANeADeBAwAEkAEmAAoBGsACe@AgDKwAGgAIsGi@g@Gi@IcAUaAYeBo@q@Wg@[m@a@_@_@WUQS",
+      "distanceKm": 137.53,
+      "durationMinutes": 98
+    }
+  },
+  {
+    "title": "Gökova plain to the Fethiye approach",
+    "waypoints": [
+      {
+        "lat": 37.035542,
+        "lng": 28.400134
+      },
+      {
+        "lat": 36.991937,
+        "lng": 28.642557
+      },
+      {
+        "lat": 36.927158,
+        "lng": 28.741484
+      },
+      {
+        "lat": 36.793017,
+        "lng": 28.826397
+      },
+      {
+        "lat": 36.747084,
+        "lng": 29.005687
+      },
+      {
+        "lat": 36.68714,
+        "lng": 29.103024
+      }
+    ],
+    "hash": "6218e30749983931131379a983f98b0db11e077ff3ef9a93d30721d106ed0ae9",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 36.687417,
+          "lng": 29.103076
+        },
+        {
+          "lat": 36.747182,
+          "lng": 29.005746
+        },
+        {
+          "lat": 36.793116,
+          "lng": 28.826466
+        },
+        {
+          "lat": 36.927203,
+          "lng": 28.741603
+        },
+        {
+          "lat": 37.035663,
+          "lng": 28.400183
+        }
+      ],
+      "polyline": "ko|~EgespDYrEa@zDEb@s@rG{@bIi@bFU`CWtBw@hEGZQlAAROvBM~BO~A{@fI{@|HAF}@jI[pCo@|FGp@{@rHu@`Fc@|BETyAjGy@vCcAtCeApCkBlEYr@Uh@}JrUIPwD~I{G|O{CfHc@fAa@hA]rAWhA[fB]rBQjAIjACPA`A@VDbBA`ACt@OrAM|@[rAUr@Sj@Wj@e@~@q@~@k@n@i@f@g@^mBpAw@n@IDeA~@{@`AsBnCIJ[f@oBpCm@z@aChDGHc@n@a@p@i@lAKXUp@[fAK\\Qv@I^[vAi@fCO`ACNK|@APC^K|BIpAO~Ai@`EO`BClA@x@Bv@Hx@PdAh@dBl@hBj@zBRnABj@?r@G`AMx@Yz@]p@U\\]Zu@d@s@TaANiENkDHaDFgALaAR_AVsAh@OFQHk@\\OLs@f@y@z@m@v@sGrKgAtBW|@Il@Cn@@v@H|@Pt@Tl@`@x@xC`FTl@Tt@Hr@Bv@A`AYdHGbAMt@Ol@[h@_@b@e@Vm@Pg@B_@Eu@QuB}@o@UkAOuACoND_B@mC@s@F{@LgAXo@TgAj@o@d@u@t@u@x@g@n@Y`@a@j@SVq@|@e@d@k@`@YLoAf@cAT_AHgGRaGJ_AFu@N]Jq@Z}IrF{BvAmHrEu@`@e@Pa@Je@FwADcE@uDF}@Ho@Po@Xq@d@q@r@cDfF_@h@k@j@_Af@s@J]B[?s@Ok@WeAu@g@Y{@[iAMaAAaBT{F`AaEt@e@Pg@T_@Te@b@i@l@_@v@Y|@Mr@Mz@MxAaCz^?dAB~@Jx@V~@h@fAlAvB^|@T|@Lx@Hz@?~@E~@ObAYhA[p@a@t@eEzFm@jAe@nAADW|@YrAQ|AEf@EjA?jALhLJnKDhAJx@X~AFPPp@P^~IfQtIvPbCzE~AvDfArClAfEn@rCVlAXzA^hCdCjQp@xEHl@nEb[Z`DT~CFvBBhB@tBIfFGrBG`ACh@GbAALK`BIlASrAO`A]tBc@lB{@zDsAdFmDhJ_CjG}@tBaAtAoAhAi@\\w@\\gATuA@gAQ}@[q@_@k@e@c@g@_A_B{@mBm@qAu@kAu@u@eAu@q@Ou@E{@F_Bb@gKdDoBh@_A`@eAz@eAtAk@`Ae@tA_@|AYlBMfBSlCQrAU|@c@x@qCdDQTKN_@p@_@~@U`AWtBKb@S^WXUNUFg@?g@O_@Y[o@Mi@M_AY}EOgASgAYs@e@y@c@i@s@e@u@Sm@Eo@Fo@N]Py@j@s@bAUp@Kh@_C~MSxAiAvI}ArJQ~@oAjGEN}CpNs@`DyCnMc@pBMbAIp@Ef@El@EhA@`ABt@Dp@NtATnAZrATr@Vn@n@jAp@bAj@f@jA`AxAfAj@n@pB~AzD~C`AjAf@fAZ`AN|@HvAAZCt@KrACZk@xIWhDUdBSdAe@tA_HjRsCtIaBvEs@fCi@|BsEnTwCnNo@fDiBhJ]nBW~BEtADvBTbB^~Af@vApAtBfBpCb@bAXbANrB@|Bc@nJE~@EbBAjD?xD@zAB~AD|BLfD`@~DZtCnFdZvDte@^xIHbB@vAFbDZnPP|FVlIHbCThI@bH@t@F|APpCL`DFhCBbCAhBCpAOjC[bC_@tB]vAc@vAi@nAm@nAgAhBqD`FqA~Bk@vAYtA{A`JoAtEyDtJuO``@iCzGcCfG_@r@e@|@{@rAo@|@kAjAs@r@{IxGkCrB_A`As@v@cC~CeEfFmDhEmBxCiB~Cq@dAgA|AgArAeBhBgB|AaBlAeGvDuKdHkInF{EfCc@X_GlEuA|@mBlAkBjAcC`BkA~@s@n@q@r@o@r@yArBA@kAtBaAvBo@jBqChJu@`CA@c@rAu@bBuArCk@`As@dAaApAm@v@oAnAkAbA]^sBdC{CjD}J`L}DdDcBdAqAh@uGnCyBf@qANqCTgKdCkBb@yCt@aA`@IBWJ_@RKFo@ZqAz@oA~@KHcB~AoB|BqBtCEJu@bBWn@KTk@tBWlAmA|FYlA{@`D_@nAuAbDq@pAa@|@c@x@_@p@Wh@KNINe@v@sAdBeCxDgAbByBjDcDjFqCrEaA~Ak@|@e@x@qCnE_AzAuA|BkAnBEFKN}AfCuGhKw@lA{@tAcDbFeA`BsD~FuAxBm@`A[d@_FdIcAxAcCtDyAvBSVMPOVyAjCaAtBqBnEwBvF{@rBKTiAnCgAjC]t@s@bBsBhFwAdDa@r@{@hAgAdAs@n@]Zg@d@aBdBkAfAc@^i@\\}BpA_Bn@qBr@kAd@aCz@kDlAkBr@{Al@cC~@iC|@uDtAcDlA_Cz@WHwCdA}CjAaEzAiNfFcC|@WLQFG@_DfA_DfA_Bn@aAb@m@Tk@X}Ar@mAp@eAr@u@h@s@j@uAlAaDxCwAnAmBfBI?IDGHCH?HaB`B_A~@YXa@Zu@n@{@t@k@f@k@j@cAbAcB|A_A|@iBzAg@b@m@f@k@f@kAz@mBjAi@Xw@`@s@`@q@\\mAf@k@NkAXy@LyATgAHu@FyADg@?m@?kA?aACm@C_AGw@K_AIm@K]I_ASq@Qi@Og@Ow@[i@Uc@Qs@Wu@U{@Mm@Ei@Ak@Ai@BU@a@D[Da@Fi@LWFa@Pa@Pe@Tg@\\c@^]^{@dAo@n@_@\\q@h@c@Xa@Xs@^{@d@u@^o@Ti@Hc@De@BmANs@Ng@Hi@HW@g@BS?]AQCcAKo@Es@CY?]@e@?q@H[Di@NYJ]POHMHk@^]X_@^_@b@g@n@i@x@i@|@oBdDkAnBa@p@i@t@m@x@o@v@k@p@_@^s@l@uAbAu@d@e@Vc@Xu@b@_Bx@}Ap@y@^mAf@aA^qAj@cBn@cA\\gAh@cBfA_B`Au@l@u@p@e@d@i@`@g@Xu@Xm@Va@PYRWPg@Vc@Ne@LaALsAP_@B_@DaBTwBReBNWBaCTWFoARcD\\kAPeAJw@J}@LmBRoK`AiFd@}CZmBNi@FwAFg@@g@Ao@Ak@Cs@GgAEcAGiAGCAyBWMAcCW}BS_@C}AKaDU_DScEYQCQAwAKaBM}DYgDSiDUaEYsCUwCS}@GsAEgCEeCAaCFcAB_AD}ANsAN{@J_ALgARuAZcB\\qAVsAZwA\\u@Vq@XKFGB_Bt@iAh@qB`AeA^mA`@w@N{@Pu@Pm@JoAJy@@mADk@FiAFeCTyCRmCNaCJaCJmAF_@Bw@Be@BeEPeCJ}@BwA@y@B}@F{@BI@YDQDQDyAZu@Tu@Ts@V_A\\aA`@cA`@w@\\eBv@oBz@yEvB_FzBs@ZuErB_@PoFbCmBx@kB|@cBt@QFiAh@wDdBkClAcCdAoDbBmD|ASJmBx@_DvAuHdD_@R}At@sAt@i@\\WPa@X}AlAkAhAyAbBgAvAsArBaAdBWl@k@pAe@pAm@hBe@`Bk@dCmBdJOr@}D`SGVwBhK[tAyBfIU|@IZWbAk@vCg@dC{@bE{@nC_AzCIPm@pBe@|As@zBYbAwBlHm@lBe@zA}BbH_AvCwB|GkAbDOh@C@CDCFAH?H@@IJo@zBs@fCk@fBy@rCELi@dBQj@u@bCcBjFmA~DuClJkB~FiAhD}@lCe@pAi@|AQd@]dAe@~A}@pC{B~H}@bDMb@a@xAu@|BOd@Sf@]x@]v@[v@Qb@Q^IRITOb@u@`CMd@KZIXQd@Qd@]z@gArCeAnCO`@gCxGGPw@rBIXO^y@|Bg@rA}A`Eo@`B}A~DuAtDq@lBgAdCu@hBCDCJe@zAgAfD{AjEaDjIe@vAaAfCu@rB{EfLgBfEk@vA]z@[v@m@xAABuBlF}CrHqBzEmBtEWp@M\\O`@KZI^Ib@Ib@Ij@Cd@Ej@Al@?n@@j@@l@Bf@Bh@Fh@Hj@Hh@Lp@T|@`@`B\\|AXjAP~@P`AF^Pr@Jn@Fb@Fh@Dh@Bn@@p@@|@?h@E|AC|A?n@?d@@h@@j@Dj@Dj@Fn@Fj@Hh@Hh@Lj@Px@`@rB\\jBJl@Fd@Df@Dh@@t@@hAAr@An@Ch@Ef@Ef@Gd@QhAUrA[hBKj@Gh@Kn@Ir@Gj@Ef@Ej@Cl@Ct@Ah@Af@Ar@?b@Bn@Bp@Dv@F~@Hn@Hn@Hh@H^Z~A\\bBFTd@lBT~@H\\BHNp@h@fCl@nCx@nDzA~GpAhGfBlId@lBh@|Bb@vBVdARbAT`AJb@Np@Pl@Vv@\\bABDN\\HPFNzVzp@dAzCZfAZjANx@x@pERdBPjBPrCHvC?pBCtCShCO~AAHCTARIv@QhB_@nCk@fCa@~Au@|ByAlDuDdI}FnMcCrFa@~@{@pBuKnUsS`d@oAtCu@vBq@xB_@~A[~AUbBKbAQjCc@jLOfCUzBMz@UtAYvAUx@a@vAeAjCaAnBaFlJ_AnBw@nBe@tAc@vAuCxKkAzDK\\GV}DlPs@dC[~@k@rA]r@}@`Bo@`AeArAmAnA_Ax@eAr@iAn@iGvCyA~@sAhAqAvAw@fAe@t@q@lBk@pAi@bB[|AK`BM`BwAra@MhEm@jHSzAa@xBS|@Wz@gA`DyOla@gMb\\_CnGcAdCgAlDUpACLM|@AFAJ[fCGtBEpBKrBGzC?xCBnBFlBLdBX|BT`DTpBrAbM~Fhj@@P@JDTz@dGBRfDpXbCnSPdBXnCdBpPhBzPNvAP|BFvABtA?rAC|BGpA[~C]vBYnAm@rBs@pBy@hBi@~@m@|@gAvAq@v@u@p@y@p@cIbGu@p@q@r@cArAg@z@u@~A]`AYfAWjA[tBOzBC~BBjABn@Dr@Hr@Fj@PfAf@zBjClH\\jAVbAPfALhAH|AHtBF`C?jBCtBQfFe@hKc@dKm@zMEhAOhDa@hJElAQ|DMpEKbBAHQpBi@~D]vBc@vBaFbT_C|Ji@`Ce@pBw@fD_AbEkD`OsC~Lk@dCiBrIaAhEkDdOyAhFEJo@xBe@vA_AnC_BbEiDnIkDfIqE~KiArCkGpOmClGq@lBaAvCq@zBm@~By@vDa@xBo@jDsGt`@Kj@c@nCcA`GeGh]qA|FMx@Gb@CNg@vC]zCYhB",
+      "distanceKm": 88.07,
+      "durationMinutes": 69
+    }
+  },
+  {
+    "title": "Safranbolu to Kastamonu via Araç",
+    "waypoints": [
+      {
+        "lat": 41.224224,
+        "lng": 32.721091
+      },
+      {
+        "lat": 41.227059,
+        "lng": 33.116639
+      },
+      {
+        "lat": 41.242003,
+        "lng": 33.326512
+      },
+      {
+        "lat": 41.363053,
+        "lng": 33.76689
+      }
+    ],
+    "hash": "535b48e6d26dbab812bf9a7b86cf91b5477caa0c57d17431ca58a531037299c5",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.363125,
+          "lng": 33.7672
+        },
+        {
+          "lat": 41.242003,
+          "lng": 33.326512
+        },
+        {
+          "lat": 41.227331,
+          "lng": 33.116632
+        },
+        {
+          "lat": 41.224365,
+          "lng": 32.721087
+        }
+      ],
+      "polyline": "qvm{F_dbmEKDMHu@n@GR?ZVtBXhCB`@d@hI\\hCf@~BJb@DRz@~Cr@`DXlBT`ET`Eb@hCv@vC\\hBDdBQpBw@fBiAbAmATyACyAy@_A{Aa@cBw@iHk@_Ek@}By@_BsAoAyAk@eBOkBNsAn@q@j@Y`@aEtGq@vBUz@QhAIhAAx@DbDh@rKj@pK`@hEpAzIhA|FrBzHlKf_@p@hDp@nFVzEF|CAfHE`S?vGJzDTnENbED|ADxABbADhAl@bElApFH\\f@pDL~BD|D?zD?~H@nEPlE\\|Dr@fFfAdGxD~Rv@hEp@vD`@zCZdEJjDB~CEjGK~H[|SMxGCfEJvC\\fEbArJTrD@xDMfEYpDyA`MW`EGnDBnE\\nFR~APnAp@~C`AfDrInUhBvFlAjF`ArGpDbWbAvHbAdKNzAPjAPhA|@lEnAnEbBtEhBpDlB|CjBbCbChCfCtBdDtBxFxC~IzEtKzFzOlIlF|CpDxCdDpDbD~EbB`DfBnEvBlHtBrI\\lB\\dC^bFHnC@pAAbCIxC[vD_B|Ka@fGIbFBjDXbGp@rFbA~E|AdFtBtElB~ClGxIhFhH^d@tAfBnKrMbIlKlJbMfCxDbClEnBrEvElLhB~DdCxDjAzApAvAhAfA|GnFdC|BPLxFxE`BtAHHvDjCxZvWxA|@zAl@~Bl@dC\\`B\\rAn@`Al@r@h@dA|@hAlA`A`Bj@lAh@dB^hBThBLlBJjHBbAL|CXdELdDZlQ@~GQxGc@jEo@bEuD`NM^}@fCo@lCW|BOxDHrCTxCt@dDdAlC~CtFjBdDn@lBj@rB\\lBXvBp@zHxBp`@PxBBhCGtBWpBe@hCm@bCmCnJYdBO`BEpB@fBHpBRtBZ~Bd@hCz@xFj@hF^lDjAjLV|Af@|Br@fBj@z@Zh@f@h@fA`AtEbCdBfBrA|Bz@~CTbD?lCYpDoB~Hi@pCUtCBfC^vCl@bCtBlHt@rDVtDHnDFtQHzDh@`KzCr\\l@`INhDDhD?^@ZVxIBhCEdDq@nSGrCD~BHrBR|B\\zBZdBb@nBb@zAnBnG\\fBPnAJnAHxAB`BG|BeCh\\MdDDnDZxD`@xCn@rCxFbR|@jEjDdZf@zCf@nBv@|BxFfMvA~BzAnBnBpBrBjArJpFxDzB\\RJHdGfDzBrApBxAhBbB`BrBbBnCvAjDhBtF|@rEv@dGPhFC`FQrCm@hFiAhGeC~H_AbCyJjXc@nBMhBBfCd@tED|BGhAe@rBi@nAwArA]^iBnBsA`Cy@dC[~BGlCLlHj@pFz@xE|ClI`AnDfB`Kn@xCnAjDzDtGdFjIjE|HvApEjAxHdG`c@h@tD~@hMr@jPl@tFZlB~ApJd@`EJlCFbPTnEx@tC~@dC~AnChInL`DrEdSp[fCfEfBrEjA~D~@|F^~FfAzNTfDl@~HXzDh@~JTdGBnCUpE[xGB~FHtEp@jLRlDBlCg@lYBbEF~@Jt@N~@Nv@Tx@Rp@Pd@Xr@Zj@n@|@l@z@lB~AnBv@lKxB~Ah@fBhAzHtIvCbExCbFzEzIpDpGTh@dAfCvAtDpBzHbBdHhAvErAdCdB~BrChC|BtAb@TjCrAhNfHfCvAnApArA|BvAbDr@xC`@bCHdAFjA?`BAnAAZI`Bc@|EM~AIpA?`AFhBF^TjAb@xApAdBvBnC`I`Kh@~@Vz@|@rDVdAPb@t@rDTdAZrAZjAXtA`AfEXtAf@tBz@pD~@xDJ`@Rh@Vb@`@^\\Nn@Jv@CpC_@VCjAMdDm@z@YvC_BpAo@~@Ux@E|AE|AFZBlAPvAf@rA~@z@bALLbAfBh@tA`@bCNvB?tBOjC{@|FWhBsBhOIv@K|@aBzNSnDCrEH`GFnG?tBFpBLtBPfBZjBf@zBd@`Bl@dBnA`CvA|BpCxD~BzDfAvBb@zAd@pBXxBTtCNhCJvAT`DZ|D|@jO|AvUx@nJVxF@lAA`AMfFG`DAx@G|GMzCqA|LQpBmBxR{C~Yu@zIo@dHM|DA`CD`D\\bGd@~Gf@`Gd@xGr@pJN~BH|@j@nI\\tEt@`KZpEb@bFZhCb@jCrBvIfF`QpGzTbBhHz@xEv@hHDx@N~Ct@~Ot@bQRrCx@dGxAhHbCxLhBzKr@dEP`BPjEHpMApF?nB?pD?tGAlDiA|Zq@~OGdFAvBNrFv@dKfA~I~Fhd@jB`OpAvKBVFZdDdWtAvM\\hKCnGM`DK~BSxBm@tFq@xDs@hDaAdD_AzCuAjEg@bBmAzDaCtHaCtJgCnKwAzHcBfIqC`OeBdJkAhFgB|EeAlCYt@qAjDaCdHaCnGoCfHaCrGeC|GyBhFaBjEq@|BK^[tBMnAMxB?lCDxBFnAThB\\dBf@hBv@dBdBzC|A`C~AtC|@~Bl@lBf@xBZjBN|ALfBBfB?tCBpGCtRDdPG`EEhDC~CAbA@fBFnIClIMjGIzBM|D[vGg@rGWdDi@xFi@rGc@rFSdFKfEA~AEdDChBEfGAjAAdCMlMEvDM|GE~ICr@OjCSpC]~Co@vEq@bFCP_@hDWbDI|@GlBK`DYtCg@|C_@hB{@jDaB~G}@pD]pBQjAO|AM`BQfDWhGYvEMhCQlB[xBa@fCg@`Cs@zBw@`CwBjFqBtEgA|CgAlCyA~Dc@vA[`BQfBItAG~A?~AHlCRxBT`BRdAnBlI`BfHdChL|A|G`BjHpAnGl@dCZnALj@J^T`A^`BTjA`AjEr@~DZxBNfBR~BHlBD`EF`FFnDJhCJxA@NRtAF\\v@hFt@lCr@zCt@xDf@`ELlBFhBHrBFtDGdFIjGGzF@vEEjDM|FKpDAdCIjIIhH?P?p@?tA?tCNrDPbFRvDb@nEZ|Ch@hDz@nE~@zDjA`E`AlCx@xBx@xBhAbCnB`E|AjDjB|DtAtClF`LhCpG`A`CrArClCrF`BnDdAfCXz@Vr@x@vCv@vDz@xFf@fEn@`Fp@|Fl@~EZnCjCtT^tD`@tDZlBVtAJ^H\\f@hBb@vAbAxBd@jAhBxCfIbNjCzEfBzCbA|Bj@rAb@tAh@jB^xAj@pC`@hC\\xCXdC^|DVxCb@xEPtAZ`B`@rBb@bBx@jCl@hBfBxDrEzIPZL\\BHDHFDR`@nA|Bn@fAh@t@`AjBl@hAdAnChAlDz@pCl@lBt@~BdAvD|@xCn@nBx@fCd@tAfAjDp@`C^zAbA`Ff@|Bl@lCv@pDz@|Db@rBHh@RpAXrCT`CThCPvBFrA@p@BfBQpESrBg@zDSjBQrBGtBEhB?zAFzAHhAPhBPrA^nBtA~F`BbGnAfFl@~Bt@jBhEtPj@`Db@tDHtDA`DUvDETq@jEu@lD_ArCuAnC_BzBoBpBgAbAcCxBa@\\cOjOgD`F_BrEmA|Fc@jDOrD@~CPfDb@lDvCfQP`E@ZGzLg@`b@S`O?jHBRDd@Fr@|DrTnBvNx@fNApI_@xM}@tMgCzSYbCQ`DJfGt@rGbClM~CzMfCbMt@lIf@vKr@rO^zF|@dHAJ@JBJFHFz@Z|B`AtDfAzC~EhMtAnE|@nEt@xHJxAFv@FpDErDYvDu@tEeAvEiNhg@oB`KaAtOEtETtK?hD_@hFk@xCw@xCkF~Mw@pA{@lAmArAsAfAaCfBa@Z}AxAqB~BiApBcBnE{@~CaA`Eg@~Am@|Aw@bBo@dAa@f@sAzAiBdBg@b@cAdAaAdA{@tAcBrC}@hB{@lBaA~Cy@nCm@nBm@vByD|LsDhMy@dCuAdDgAlBaCzCoAhAiBfAaBn@_EdBeEpBk@^uBvBaBnBeA|AgAnCa@zAK^I`@k@xC]dEa@rFk@`Gi@fFMjAIv@SpB[vDY`Da@pDYtCAbBPpDl@bDvAjCtAlBbBjA`Cz@nB^lGhAbHxAfBr@rCtBtApBR^tApCjA|Cx@xDR`CJnCClAO`D?PCj@YbOOlGe@dG}@|GyAxGyEhR_AdFa@nEIzBGdFDhEZpE`@vDpBfMLt@v@~G^|DV|EDrEIzDa@tFs@pEw@`F}@zCu@|BmA~BeBnBaBnA}PtJ_At@iAjAs@lAMRk@nAo@jBa@rA]jBQbC?nB",
+      "distanceKm": 101.54,
+      "durationMinutes": 72
+    }
+  },
+  {
+    "title": "Urla area to Çeşme",
+    "waypoints": [
+      {
+        "lat": 38.321673,
+        "lng": 26.717138
+      },
+      {
+        "lat": 38.319403,
+        "lng": 26.64638
+      },
+      {
+        "lat": 38.30673,
+        "lng": 26.582331
+      },
+      {
+        "lat": 38.301168,
+        "lng": 26.481009
+      },
+      {
+        "lat": 38.298343,
+        "lng": 26.389641
+      },
+      {
+        "lat": 38.320913,
+        "lng": 26.310032
+      }
+    ],
+    "hash": "a08eea8c7ae4cc08d2d732ca446c4819ab29523569f824892f12a5e80d8665b1",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 38.320811,
+          "lng": 26.310116
+        },
+        {
+          "lat": 38.298185,
+          "lng": 26.389555
+        },
+        {
+          "lat": 38.301168,
+          "lng": 26.481009
+        },
+        {
+          "lat": 38.30673,
+          "lng": 26.582331
+        },
+        {
+          "lat": 38.319243,
+          "lng": 26.646506
+        },
+        {
+          "lat": 38.321556,
+          "lng": 26.717218
+        }
+      ],
+      "polyline": "ap{hFguq_D[s@EOCGUm@]u@Wm@Yk@U_@c@g@a@_@YU[Se@Ws@[a@Q_A_@eCo@MEwBk@_B[eAKgASwAM{@M}Bm@m@SYCi@?OBIWq@oB_@yAMaAGiAA{@Cy@BgAJmARuBXyBP}AViBRaBX{@Tq@rAwCt@kAfCkDbAsAVa@dAyAbE{FbDmEbCaDlFmHFKl@}@HKRa@R]d@uAl@yAtA}CjAaDvCaHvB}Ej@oAVm@tAaDl@uAdCsF|BuEf@kA`@aAvBsFpC_HtCyG|@sBxCyGtA_DfEmJfBeEtBcEVu@Xo@^y@`D}HjFaMzAgDRc@p@_BpCsGTg@`EwJpBaFf@yAvAyEhAcFh@}Bt@_E\\sBHi@X{BD[BYLuAb@sEl@{G~@wJp@qGhDy[BYlCiWHy@Hq@|@kJBSFa@T_C`@cD^qDPaBZ_Cd@uCr@oD\\sBZwAf@uBvAaFrCoIfAeClCkHjAuCdCcG`AeC~G_Qp@gAn@w@xAgApAk@l@Mr@K~CS|D[d_@aBP@PBVFXL~CvBvEtC^N^HZ@`@CVIVKVSRQ~HcP~@iBhFyK^w@FMbAuBvAyCTu@Rq@L{@L{@j@kFF{@Dy@B}@EuBa@yGMgBi@sJ}@{O_@uG}@qPeBo[wCki@KyBUqF[sDYeDAKmAwIW_B_AoFs@cDw@_DgC_I_DeHwQ}[mAuBcIqNgAmBuH_NcBwCoFwJ]m@cEsHaDcHoZcy@GO{R_i@}EqM_BiEsAwEeBoIiAsIg@wHCa@QwJDqFRkFbA}LdGgu@l@aF~@mFtAmFzFcSjF{QlCgJ|@cC`@eAx@}An@eAjAkBtCeDb[mVxCkCFKfCyC~BqDpBcEx@_C`@kAhAwEz@_Fn@wIhBm^VgIB_BEwEOkEi@gGw@yFqC_U}@{GsAsKk@qEmB{NaHsi@MeAu@gHi@wEGa@i@sEmAgHyEi_@eEm\\a@gCw@}Bw@yAaAeA_BgA}@]q@QgG_AiAe@eBaAyBeAw@Q{@?m@Jk@T{@f@sC|BuDlCi@Vu@Jw@C_AUaAm@iCsCeAs@uCqAqAs@aAw@y@mAy@uB{AsEcA_ESqA[mBc@sE}@cLyBqXg@uEuAgIkBaIOqBBgAHiAjB_IXaBZiJVeEd@eDp@iDrCiLjAqEt@eFXgEHoC?yCUqHG{B[_JMeFU{Fa@mDa@{CqAkHw@}EOwBK_CIoJMsBWmBc@oBi@kBu@cBaEkHOg@_AgCc@qAk@mBs@cCcA_DsDqMkAgE}BwIsAwEoBcHGQyD{MkBwEeAkB}@uA}AqBuAuA_EqDaAoAoAoBo@gBSm@EKCEIUGYKg@SiAWuBE_@IeC?{@BgANwBN}Af@wCj@iBl@yAh@kAPc@~CsGtBiEvAuCvAwCjCiFn@wAlCiFt@_BvAsEZyAVuBNwB@mBGwF@uAF{ARuB\\cBZyA^oAd@mAxDiIfBeFbC_Jj@sBZaCLmAjBkRZiBh@oBXo@Vo@Xu@BABA@ABEDM?OAGAGEEECAA@QC_@Eu@CqBC}BA}@CoB@{@NyCXmEDaADeADaBB_B?yQCqG?mDDaBH_BNaBHk@PqABSBWVmBJiB@uBCcBEm@Gi@Ig@Oo@iE_Q{@yCo@eB}@}AeAsAoAkAyA}@eL{EyB}@_DyAeA}@[]EGmAeBM_@qAkD}@gCgBiF_HiSIUc@sA{Ngc@EM",
+      "distanceKm": 43.04,
+      "durationMinutes": 37
+    }
+  }
+]

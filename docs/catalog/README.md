@@ -548,3 +548,20 @@ All three Indonesian, four Moroccan and four Scottish drafts passed reverse geom
 Cide–Sinop now ends at 42.01433, 35.05519. Removing the shaping pin at 41.977347, 33.738185 alone removed both reverse U-turns but left a 154 m discrepancy. Ending before the final divided approach kept the first 5,687 points exactly. The revised ride is 239.21 km and 212 minutes, superseding the earlier table. Do not assume a continuous connection to the next draft. Neither preview contained U-turns. The reverse maximum was 52.6 m. Recheck KGM access before publication.
 
 For Scotland query the [trunk road inventory](https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2) in WGS84 with ROAD_UID in A86, A87, A85 and A835. The extract returned 187 features. Run auditSurface at 20 m spacing on each road with SECTION_TY as the category. The A86 had 837 of 2,862 samples nearest narrow two-lane sections (FID 2003–2006). The A87 had 1,009 of 3,900 (734–738). Maximum offsets were within 11.5 and 18.7 m respectively. The A85 and A835 samples matched ordinary two-lane sections. No widths or speeds inferred.
+
+### Separate Turkish reverse tracks · December 25, 2026
+
+The six reverse holds above apply to reversing forward pins literally. [Separate return paths](../../src/data/reverseRoads.json) now supply the Route Details direction switch, its planner, map links, offline package and GPX on matching drafts. Original tracks and pins are unchanged. These paths do not verify motorcycle access. Confirm KGM notices before publication. Other consumers that simply reverse a forward line, including independent trip exports, have not been cleared by this review.
+
+| Forward draft | Reverse pins | Reverse km | Minutes | Track points | Max ordered offset (m) |
+|---|---:|---:|---:|---:|---:|
+| Alanya–Anamur | 6 | 108.91 | 97 | 2,265 | 64 |
+| Anamur–Silifke | 7 | 119.98 | 90 | 1,531 | 88 |
+| Sinop–Atakum | 5 | 137.53 | 98 | 1,339 | 51 |
+| Gökova–Fethiye | 5 | 88.07 | 69 | 1,444 | 53 |
+| Safranbolu–Kastamonu | 4 | 101.54 | 72 | 1,124 | 62 |
+| Urla–Çeşme | 6 | 43.04 | 37 | 478 | 55 |
+
+Source [OSRM](https://project-osrm.org/) driving on © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Initial search used reversed bearings on divided roads. Remove pins that induced turnarounds or side trips. To reproduce final previews, request reverse.waypoints in stored travel order with six decimal coordinates, full geometry, polyline5 and steps, without bearing constraints. Pass the original forward polyline, a reversed copy of reverse.waypoints, that OSRM response and true to reviewStagedDirection. Maximums above rounded up. Every preview passed, with no U-turns. Repeat each Maps leg separately for more than five pins with the last pin shared. Joined tracks exactly reproduced the full lines. Actual Google Maps routing may differ.
+
+The app checks original title, ordered pins and SHA-256 of the encoded forward track before using a separate return path. Imported tracks and one-way routes are excluded. Run [the browser smoke](../../scripts/test-reverse-roads.cjs) with RM_PREVIEW set to a live-configured build. It substitutes staged reads in an isolated browser without creating accounts or publishing rides.
