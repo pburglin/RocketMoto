@@ -34,6 +34,11 @@ import {
   type LocalAlternativesResult,
 } from '../lib/repository';
 import { loadRouteRoadCache } from '../lib/roadCache';
+import {
+  patchRoutePreferences,
+  readRoutePreferences,
+  type RoutePreferences,
+} from '../lib/routePreferences';
 import { isTrailRoute, sanitizeGpxFilename } from '../lib/trailFidelity';
 import {
   buildReadyPlannedLoopGpx,
@@ -102,6 +107,13 @@ const STRICT_NUMBER_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 type PlanNoticeState =
   | { kind: 'text'; message: string }
   | { kind: 'truncated'; shown: number; total: number; radiusKm: number };
+
+function isValidManualRangeKm(km: number | null): km is number {
+  return km !== null && Number.isFinite(km) && km >= MANUAL_RANGE_MIN_KM && km <= MANUAL_RANGE_MAX_KM;
+}
+
+const EMPTY_STOP_IDS: string[] = [];
+const EMPTY_STOP_LAYERS: Record<string, StopLayer> = {};
 
 function rangeKmToDisplayValue(km: number, unit: DistanceUnit): string {
   const value = unit === 'mi' ? km / KM_PER_MILE : km;
@@ -531,6 +543,29 @@ export function RideExtras({
   const forwardWaypointsRef = useRef(forwardWaypoints);
   forwardWaypointsRef.current = forwardWaypoints;
 
+  const initialPrefsRef = useRef<RoutePreferences | null>(null);
+  if (initialPrefsRef.current === null) {
+    initialPrefsRef.current = readRoutePreferences(rideKey);
+  }
+  const initialPrefs = initialPrefsRef.current;
+  const initialValidRangeKm = isValidManualRangeKm(initialPrefs.manualRangeKm)
+    ? initialPrefs.manualRangeKm
+    : null;
+  const hasRestoredStopChoices =
+    initialPrefs.addedIds.length > 0 || initialPrefs.dismissedIds.length > 0;
+  const hasAnyRestoredPrefs =
+    hasRestoredStopChoices || initialValidRangeKm !== null || initialPrefs.itineraryOnly;
+  const lastSavedPrefsRef = useRef<Omit<RoutePreferences, 'reversed'>>({
+    selectedLayers: initialPrefs.selectedLayers,
+    itineraryOnly: initialPrefs.itineraryOnly,
+    addedIds: initialPrefs.addedIds,
+    addedLayers: initialPrefs.addedLayers,
+    dismissedIds: initialPrefs.dismissedIds,
+    manualRangeKm: initialValidRangeKm,
+  });
+  const autoFetchedRestoredRef = useRef(false);
+  const [prefsSaveStatus, setPrefsSaveStatus] = useState<'idle' | 'saved' | 'error'>('idle');
+
   const [activeTab, setActiveTab] = useState<ExtrasTab>('planner');
   const [cachedGeometry, setCachedGeometry] = useState<LatLng[] | null>(null);
 
@@ -550,19 +585,19 @@ export function RideExtras({
   const [savedPlans, setSavedPlans] = useState<SavedRidePlan[]>(() => loadSavedRidePlans(planScopeId));
 
   // RM-203 state
-  const [selectedLayers, setSelectedLayers] = useState<StopLayer[]>(['fuel', 'rest']);
-  const [itineraryOnly, setItineraryOnly] = useState(false);
+  const [selectedLayers, setSelectedLayers] = useState<StopLayer[]>(() => initialPrefs.selectedLayers);
+  const [itineraryOnly, setItineraryOnly] = useState<boolean>(() => initialPrefs.itineraryOnly);
   const [corridorMapOpen, setCorridorMapOpen] = useState<boolean>(false);
   const [selectedStopId, setSelectedStopId] = useState<string | null>(null);
   const [addedStopState, setAddedStopState] = useState<{
     key: string;
     ids: string[];
     layers: Record<string, StopLayer>;
-  }>(() => ({ key: rideKey, ids: [], layers: {} }));
+  }>(() => ({ key: rideKey, ids: initialPrefs.addedIds, layers: initialPrefs.addedLayers }));
   const [dismissedStopState, setDismissedStopState] = useState<{
     key: string;
     ids: string[];
-  }>(() => ({ key: rideKey, ids: [] }));
+  }>(() => ({ key: rideKey, ids: initialPrefs.dismissedIds }));
   const corridorMapRef = useRef<HTMLDivElement | null>(null);
   const stopsDebounceRef = useRef<number | null>(null);
   const stopsGeneration = useRef(0);
@@ -583,8 +618,10 @@ export function RideExtras({
     );
   }, [stopsState, reversed]);
   const [stopsLoading, setStopsLoading] = useState<boolean>(false);
-  const [manualRangeKm, setManualRangeKm] = useState<number | null>(null);
-  const [manualRangeInput, setManualRangeInput] = useState<string>('');
+  const [manualRangeKm, setManualRangeKm] = useState<number | null>(() => initialValidRangeKm);
+  const [manualRangeInput, setManualRangeInput] = useState<string>(() =>
+    initialValidRangeKm !== null ? rangeKmToDisplayValue(initialValidRangeKm, distanceUnit) : '',
+  );
   const [manualRangeUnit, setManualRangeUnit] = useState<DistanceUnit>(distanceUnit);
   const [manualRangeBadInput, setManualRangeBadInput] = useState<boolean>(false);
   const [departureLocal, setDepartureLocal] = useState<string>(() => defaultDepartureLocalValue());
@@ -645,11 +682,53 @@ export function RideExtras({
 
   useEffect(() => clearStopsDebounce, [clearStopsDebounce]);
 
-  useLayoutEffect(() => {
-    setItineraryOnly(false);
-    setAddedStopState({ key: rideKey, ids: [], layers: {} });
-    setDismissedStopState({ key: rideKey, ids: [] });
-  }, [rideKey]);
+  const persistedManualRangeKm =
+    !manualRangeBadInput && isValidManualRangeKm(manualRangeKm) ? manualRangeKm : null;
+
+  useEffect(() => {
+    const prev = lastSavedPrefsRef.current;
+    const patch: Partial<RoutePreferences> = {};
+
+    if (selectedLayers !== prev.selectedLayers) {
+      patch.selectedLayers = selectedLayers;
+    }
+    if (itineraryOnly !== prev.itineraryOnly) {
+      patch.itineraryOnly = itineraryOnly;
+    }
+    const currentAddedIds = addedStopState.key === rideKey ? addedStopState.ids : EMPTY_STOP_IDS;
+    if (currentAddedIds !== prev.addedIds) {
+      patch.addedIds = currentAddedIds;
+    }
+    const currentAddedLayers = addedStopState.key === rideKey ? addedStopState.layers : EMPTY_STOP_LAYERS;
+    if (currentAddedLayers !== prev.addedLayers) {
+      patch.addedLayers = currentAddedLayers;
+    }
+    const currentDismissedIds = dismissedStopState.key === rideKey ? dismissedStopState.ids : EMPTY_STOP_IDS;
+    if (currentDismissedIds !== prev.dismissedIds) {
+      patch.dismissedIds = currentDismissedIds;
+    }
+    if (persistedManualRangeKm !== prev.manualRangeKm) {
+      patch.manualRangeKm = persistedManualRangeKm;
+    }
+
+    if (Object.keys(patch).length === 0) {
+      setPrefsSaveStatus((status) => (status === 'error' ? 'idle' : status));
+      return;
+    }
+
+    const ok = patchRoutePreferences(rideKey, patch);
+    if (ok) {
+      lastSavedPrefsRef.current = {
+        selectedLayers: patch.selectedLayers ?? prev.selectedLayers,
+        itineraryOnly: patch.itineraryOnly ?? prev.itineraryOnly,
+        addedIds: patch.addedIds ?? prev.addedIds,
+        addedLayers: patch.addedLayers ?? prev.addedLayers,
+        dismissedIds: patch.dismissedIds ?? prev.dismissedIds,
+        manualRangeKm: 'manualRangeKm' in patch ? persistedManualRangeKm : prev.manualRangeKm,
+      };
+    }
+    setPrefsSaveStatus(ok ? 'saved' : 'error');
+  }, [rideKey, selectedLayers, itineraryOnly, addedStopState, dismissedStopState, persistedManualRangeKm]);
 
   const resetWeather = useCallback(() => {
     weatherGeneration.current++;
@@ -1012,6 +1091,15 @@ export function RideExtras({
   const handleLoadStops = async () => {
     await loadStopsForLayers(selectedLayers);
   };
+
+  useEffect(() => {
+    if (activeTab !== 'stops') return;
+    if (autoFetchedRestoredRef.current) return;
+    if (!hasRestoredStopChoices) return;
+    if (selectedLayers.length === 0) return;
+    autoFetchedRestoredRef.current = true;
+    void loadStopsForLayers(selectedLayers);
+  }, [activeTab, hasRestoredStopChoices, selectedLayers, loadStopsForLayers]);
 
   const layersAlreadyLoaded = (layers: readonly StopLayer[]): boolean => {
     if (layers.length === 0) return true;
@@ -2010,6 +2098,20 @@ export function RideExtras({
               <MapPin size={15} aria-hidden="true" />
               Optional corridor layers
             </h3>
+            <p
+              className="re-meta-muted"
+              role="status"
+              aria-live="polite"
+              style={prefsSaveStatus === 'error' ? { color: 'var(--accent)', margin: 0 } : { margin: 0 }}
+            >
+              {prefsSaveStatus === 'error'
+                ? 'Not saved in this browser — storage unavailable. Changes apply for this session only.'
+                : prefsSaveStatus === 'saved'
+                  ? 'Saved in this browser.'
+                  : hasAnyRestoredPrefs
+                    ? 'Restored from this browser.'
+                    : 'Stop choices autosave in this browser.'}
+            </p>
             <div className="re-layer-toggles">
               {STOP_LAYERS.map((layer) => {
                 const active = selectedLayers.includes(layer);
@@ -2064,10 +2166,17 @@ export function RideExtras({
                 />
               </div>
             </div>
-            {manualRangeValidationError && (
+            {manualRangeValidationError ? (
               <p className="re-meta-muted" role="alert" style={{ color: 'var(--danger, #ff453a)', marginTop: '0.25rem' }}>
                 {manualRangeValidationError}
               </p>
+            ) : (
+              initialValidRangeKm !== null &&
+              isValidManualRangeKm(manualRangeKm) && (
+                <p className="re-meta-muted" style={{ marginTop: '0.25rem' }}>
+                  Restored range override applies instead of your bike range until cleared.
+                </p>
+              )
             )}
 
             {stopsResult && (

@@ -52,6 +52,7 @@ import {
 } from '../lib/routeProximity';
 import { loadRouteRoadCache } from '../lib/roadCache';
 import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
+import { patchRoutePreferences, readRoutePreferences } from '../lib/routePreferences';
 import {
   assessRouteConfidence,
   buildRouteDownload,
@@ -185,6 +186,9 @@ export function RouteDetails() {
   const waypointsKey = route
     ? route.waypoints.map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`).join(';')
     : '';
+  const rideKey = route
+    ? JSON.stringify([activeUser?.id ?? 'guest', `${route.id}::${waypointsKey}`])
+    : '';
   const trackKey = JSON.stringify([location.key, route?.id, route?.updatedAt, route?.waypoints]);
   const routeRef = useRef(route);
   routeRef.current = route;
@@ -234,7 +238,8 @@ export function RouteDetails() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [lookupState, setLookupState] = useState<{ key: string; status: MissingRouteLookupStatus } | null>(null);
   const [lookupRetryCount, setLookupRetryCount] = useState(0);
-  const [reversedScopeKey, setReversedScopeKey] = useState<string | null>(null);
+  const [reversedState, setReversedState] = useState<{ key: string; reversed: boolean } | null>(null);
+  const [directionStorageError, setDirectionStorageError] = useState<{ key: string; failed: boolean } | null>(null);
 
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const lookupManagerRef = useRef(createMissingRouteLookupManager());
@@ -252,11 +257,23 @@ export function RouteDetails() {
   const currentLookupKey = id ? makeRouteRefreshKey(navKey, id) : '';
   const [previewScope, setPreviewScope] = useState<string | null>(null);
   const directionScopeKey = `${navKey}::${id ?? ''}::${waypointsKey}`;
-  const reversed = Boolean(route && reversedScopeKey === directionScopeKey);
+  const reversed = useMemo(() => {
+    if (!route) return false;
+    if (reversedState?.key === rideKey) return reversedState.reversed;
+    return readRoutePreferences(rideKey).reversed;
+  }, [route, rideKey, reversedState]);
+  const directionStorageFailed = Boolean(route && directionStorageError?.key === rideKey && directionStorageError.failed);
+  const reversedRef = useRef(reversed);
+  reversedRef.current = reversed;
 
   const toggleReversed = useCallback(() => {
-    setReversedScopeKey((prev) => (prev === directionScopeKey ? null : directionScopeKey));
-  }, [directionScopeKey]);
+    if (!route) return;
+    const nextReversed = !reversedRef.current;
+    reversedRef.current = nextReversed;
+    setReversedState({ key: rideKey, reversed: nextReversed });
+    const saved = patchRoutePreferences(rideKey, { reversed: nextReversed });
+    setDirectionStorageError({ key: rideKey, failed: !saved });
+  }, [route, rideKey]);
 
   // On missing valid route ID in live mode, check existence via indexed query and
   // hydrate full state only if present. Shares in-flight promises across StrictMode
@@ -307,7 +324,6 @@ export function RouteDetails() {
     setReportReason('surface');
     setReportDetails('');
     setConfirmDelete(false);
-    setReversedScopeKey(null);
     if (shouldResetScrollToTop(navigationTypeRef.current, locationHashRef.current)) {
       window.scrollTo?.({ top: 0, behavior: 'auto' });
     }
@@ -319,7 +335,6 @@ export function RouteDetails() {
     setCorrectionPoints([]);
     setPickingConditionPin(false);
     setDraftConditionPin(null);
-    setReversedScopeKey(null);
   }, [waypointsKey]);
 
   const handleSelectNearbyRoute = useCallback(
@@ -1029,6 +1044,11 @@ export function RouteDetails() {
                   {reversed ? 'Viewing start-to-end reversed' : 'Viewing original direction'}
                 </span>
               </div>
+              {directionStorageFailed && (
+                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--accent)' }} role="status">
+                  Direction kept for this session only — browser storage unavailable.
+                </p>
+              )}
               {reversed && (
                 <div className="notice notice-warn" role="note" style={{ display: 'flex', gap: '0.55rem', alignItems: 'flex-start' }}>
                   <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
@@ -1156,6 +1176,11 @@ export function RouteDetails() {
                   {reversed ? 'Planner using reversed track' : 'Planner using original track'}
                 </span>
               </div>
+              {directionStorageFailed && (
+                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--accent)' }} role="status">
+                  Direction kept for this session only — browser storage unavailable.
+                </p>
+              )}
               {reversed && (
                 <div className="notice notice-warn" role="note" style={{ display: 'flex', gap: '0.55rem', alignItems: 'flex-start' }}>
                   <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
@@ -1164,6 +1189,7 @@ export function RouteDetails() {
               )}
               {trackReady ? (
                 <RideExtras
+                  key={rideKey}
                   route={activeRoute}
                   offlineElevation={{
                     elevationGainFt: briefing.elevationGainFt ?? 0,

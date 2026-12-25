@@ -92,10 +92,11 @@ function parseRequestedLayers(postData) {
     browser = await chromium.launch({ channel: 'chrome' });
 
     for (const width of [390, 1366]) {
-      const page = await browser.newPage({
+      const context = await browser.newContext({
         viewport: { width, height: 844 },
         serviceWorkers: 'block',
       });
+      const page = await context.newPage();
       page.setDefaultTimeout(8000);
 
       let overpassMode = 'normal';
@@ -178,18 +179,37 @@ function parseRequestedLayers(postData) {
         });
       };
 
+      let toolkit;
+      let fuelPanel;
+      let fuelPlanPanel;
+      let rangeInput;
+      let loadStopsBtn;
+      let corridorToggleBtn;
+      let mapRegion;
+      let infoCard;
+      let itineraryRegion;
+      let only;
+      let reverseBtn;
+
+      const openFuelTab = async () => {
+        toolkit = page.locator('section.re-root');
+        await toolkit.waitFor();
+        await toolkit.getByRole('tab', { name: /Fuel, stops & weather/i }).click();
+        fuelPanel = toolkit.getByRole('tabpanel', { name: /Fuel, stops and weather/i });
+        await fuelPanel.waitFor();
+        fuelPlanPanel = fuelPanel.locator('.fuel-plan-panel');
+        rangeInput = fuelPanel.locator('#re-manual-range');
+        loadStopsBtn = fuelPanel.getByRole('button', { name: 'Load selected stops' });
+        corridorToggleBtn = fuelPanel.getByRole('button', { name: /corridor map/i });
+        mapRegion = fuelPanel.getByRole('region', { name: 'Route corridor map with stops and services' });
+        infoCard = fuelPanel.locator('article.rm-corridor-info');
+        itineraryRegion = fuelPanel.getByRole('region', { name: 'Corridor itinerary' });
+        only = fuelPanel.getByRole('checkbox', { name: 'Your stops only' });
+        reverseBtn = page.getByRole('button', { name: /Reverse direction/i }).last();
+      };
+
       await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/routes/yarnell-hill`);
-      const toolkit = page.locator('section.re-root');
-      await toolkit.waitFor();
-
-      await toolkit.getByRole('tab', { name: /Fuel, stops & weather/i }).click();
-      const fuelPanel = toolkit.getByRole('tabpanel', { name: /Fuel, stops and weather/i });
-      await fuelPanel.waitFor();
-
-      const fuelPlanPanel = fuelPanel.locator('.fuel-plan-panel');
-      const rangeInput = fuelPanel.locator('#re-manual-range');
-      const loadStopsBtn = fuelPanel.getByRole('button', { name: 'Load selected stops' });
-      const corridorToggleBtn = fuelPanel.getByRole('button', { name: /corridor map/i });
+      await openFuelTab();
 
       // Default demo guest uses miles (mi).
       assert.equal(
@@ -225,7 +245,6 @@ function parseRequestedLayers(postData) {
 
       // 2. Open CorridorMap & enable all four layers (Fuel + Rest default on).
       await corridorToggleBtn.click();
-      const mapRegion = fuelPanel.getByRole('region', { name: 'Route corridor map with stops and services' });
       await mapRegion.waitFor();
       await mapRegion.locator('.leaflet-container').waitFor();
 
@@ -253,7 +272,6 @@ function parseRequestedLayers(postData) {
       await assertNoOverflow();
 
       // 3. Click real marker pins and verify selected stop info card below map.
-      const infoCard = fuelPanel.locator('article.rm-corridor-info');
       await mapRegion.locator('.rm-corridor-pin--fuel').click();
       await infoCard.waitFor();
       assert.ok((await infoCard.innerText()).includes('Congress Fuel Stop'));
@@ -348,10 +366,8 @@ function parseRequestedLayers(postData) {
       await fuelPanel.getByRole('button', { name: 'Services', exact: true }).click();
       await mapRegion.locator('.rm-corridor-pin--services').waitFor();
 
-      const itineraryRegion = fuelPanel.getByRole('region', { name: 'Corridor itinerary' });
       await itineraryRegion.waitFor();
 
-      const only = fuelPanel.getByRole('checkbox', { name: 'Your stops only' });
       const beforeFilter = await readTelemetry();
       await only.check();
       await fuelPanel.getByText(/No active stops in Your stops/).waitFor();
@@ -382,7 +398,6 @@ function parseRequestedLayers(postData) {
 
       // Reverse direction toggle near main route map reverses start/end and selected order,
       // keeps selection, and toggles back.
-      const reverseBtn = page.getByRole('button', { name: /Reverse direction/i }).last();
       await reverseBtn.waitFor();
       await reverseBtn.click();
 
@@ -402,7 +417,27 @@ function parseRequestedLayers(postData) {
       );
       await assertNoOverflow();
 
+      // Reload while reversed with both stops; verify auto-loaded itinerary keeps direction, order, and export.
+      await page.reload();
+      await openFuelTab();
+      await itineraryRegion.waitFor();
+      await itineraryRegion.locator('table.ci-table tbody tr:not(.ci-row-anchor):not(.ci-row-empty)').first().waitFor();
+      const reloadedReversedState = await readItineraryState(itineraryRegion);
+      assert.deepEqual(reloadedReversedState, reversedState);
+      const reloadedReversedMaps = await readGoogleMapsChain(itineraryRegion);
+      assert.deepEqual(reloadedReversedMaps, reversedMaps);
+      await assertNoOverflow();
+
+      // Re-open corridor map so subsequent direction/removal assertions check pins and toggle state.
+      await corridorToggleBtn.click();
+      await mapRegion.waitFor();
+      await mapRegion.locator('.leaflet-container').waitFor();
+      assert.ok(await only.isChecked());
+      await mapRegion.locator('.rm-corridor-pin--fuel').waitFor();
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--services').count(), 1);
+
       // Toggle back to forward direction.
+      await reverseBtn.waitFor();
       await reverseBtn.click();
       const restoredState = await readItineraryState(itineraryRegion);
       assert.deepEqual(restoredState.visits, ['Congress Fuel Stop', 'Summit Cafe']);
@@ -452,6 +487,36 @@ function parseRequestedLayers(postData) {
       assert.ok(kmlText.includes('-112.790300,34.197200,0'), 'Expected remaining stop coordinates in KML');
       assert.ok(!kmlText.includes('Congress Fuel Stop'), 'Did not expect removed stop in KML');
       assert.ok(kmlText.includes(`Total: ${formatDistance(yarnellKm, 'mi', 1)}`), 'Expected preferred mi total in KML');
+      await assertNoOverflow();
+
+      // Reload after removal with "Your stops only" checked; verify dismissed ids, layers, toggle, and manual range persist.
+      await only.check();
+      await page.reload();
+      await openFuelTab();
+      await itineraryRegion.waitFor();
+      await itineraryRegion.locator('table.ci-table tbody tr:not(.ci-row-anchor):not(.ci-row-empty)').first().waitFor();
+      assert.equal(await fuelPanel.getByRole('button', { name: 'Fuel', exact: true }).getAttribute('aria-pressed'), 'true');
+      assert.equal(await fuelPanel.getByRole('button', { name: 'Services', exact: true }).getAttribute('aria-pressed'), 'true');
+      assert.equal(await fuelPanel.getByRole('button', { name: 'Rest', exact: true }).getAttribute('aria-pressed'), 'false');
+      assert.equal(await fuelPanel.getByRole('button', { name: 'Viewpoints', exact: true }).getAttribute('aria-pressed'), 'false');
+      assert.equal(await rangeInput.inputValue(), String(range180Mi));
+      assert.deepEqual(await readTelemetry(), tel180);
+      assert.deepEqual(await readItineraryState(itineraryRegion), afterRemoveState);
+      const restoreRemovedBtn = itineraryRegion.getByRole('button', { name: /Restore removed/i });
+      await restoreRemovedBtn.waitFor();
+      assert.ok(
+        (await restoreRemovedBtn.innerText()).includes('1'),
+        'Expected 1 dismissed stop to persist after reload',
+      );
+      await corridorToggleBtn.click();
+      await mapRegion.waitFor();
+      await mapRegion.locator('.leaflet-container').waitFor();
+      assert.ok(await only.isChecked());
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--fuel').count(), 0);
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--services').count(), 1);
+      await only.uncheck();
+      await mapRegion.locator('.rm-corridor-pin--services').waitFor();
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--fuel').count(), 0);
       await assertNoOverflow();
 
       // Clear itinerary and restore removed stop so fuel planning checks run cleanly below.
@@ -568,7 +633,7 @@ function parseRequestedLayers(postData) {
       );
       await assertNoOverflow();
 
-      await page.close();
+      await context.close();
       console.log('Corridor plan smoke passed at', width);
     }
   } finally {
