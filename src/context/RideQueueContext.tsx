@@ -1,5 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { live } from '../lib/backend';
+import { isHomeRoute } from '../lib/homeScope';
+import {
+  attachHomeRefreshListeners,
+  createHomeRefreshCoalescer,
+  HOME_REFRESH_COOLDOWN_MS,
+  shouldAcceptQueueSnapshot,
+  type HomeRefreshCoalescer,
+} from '../lib/homeRefresh';
 import {
   EMPTY_RIDE_QUEUE,
   addToQueue,
@@ -54,6 +63,10 @@ export function RideQueueProvider({ children }: { children: React.ReactNode }) {
 
 function RideQueueInner({ children, userId }: { children: React.ReactNode; userId: string | null }) {
   const { notify } = useApp();
+  const { pathname } = useLocation();
+  const onHome = isHomeRoute(pathname);
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
 
   // Demo mode: strictly in-memory map keyed by rider ID (no browser persistence).
   const [demoQueues, setDemoQueues] = useState<Record<string, RiderRideQueue>>({});
@@ -66,6 +79,16 @@ function RideQueueInner({ children, userId }: { children: React.ReactNode; userI
 
   const reqSeqRef = useRef(0);
   const busyRef = useRef(false);
+  const mutationSeqRef = useRef(0);
+  const silentInFlightRef = useRef(false);
+  const lastRefreshAtRef = useRef(0);
+  const coalescerRef = useRef<HomeRefreshCoalescer | null>(null);
+  const liveQueueRef = useRef<RiderRideQueue>(liveQueue);
+  liveQueueRef.current = liveQueue;
+  const loadedRef = useRef<boolean>(loaded);
+  loadedRef.current = loaded;
+  const loadingRef = useRef<boolean>(loading);
+  loadingRef.current = loading;
   const activeUserRef = useRef<string | null>(userId);
   activeUserRef.current = userId;
 
@@ -73,6 +96,9 @@ function RideQueueInner({ children, userId }: { children: React.ReactNode; userI
 
   const reload = useCallback(async () => {
     const seq = ++reqSeqRef.current;
+    silentInFlightRef.current = false;
+    lastRefreshAtRef.current = Date.now();
+    coalescerRef.current?.markRefreshed(lastRefreshAtRef.current);
     if (!live || !supabaseClient || !userId) {
       setLiveQueue(EMPTY_RIDE_QUEUE);
       setLoaded(true);
@@ -85,6 +111,8 @@ function RideQueueInner({ children, userId }: { children: React.ReactNode; userI
     setError(null);
     const res = await loadRiderRideQueue(supabaseClient, userId);
     if (seq !== reqSeqRef.current || activeUserRef.current !== userId) return;
+    lastRefreshAtRef.current = Date.now();
+    coalescerRef.current?.markRefreshed(lastRefreshAtRef.current);
     if (res.ok) {
       setLiveQueue(res.queue);
       setLoaded(true);
@@ -96,10 +124,49 @@ function RideQueueInner({ children, userId }: { children: React.ReactNode; userI
     setLoading(false);
   }, [supabaseClient, userId]);
 
+  const refreshSilently = useCallback(async () => {
+    if (!live || !supabaseClient || !userId) return;
+    if (!isHomeRoute(pathnameRef.current)) return;
+    if (!loadedRef.current || loadingRef.current || busyRef.current || silentInFlightRef.current) {
+      return;
+    }
+
+    silentInFlightRef.current = true;
+    const seqAtStart = reqSeqRef.current;
+    const mutationSeqAtStart = mutationSeqRef.current;
+
+    try {
+      const res = await loadRiderRideQueue(supabaseClient, userId);
+      if (
+        !res.ok ||
+        seqAtStart !== reqSeqRef.current ||
+        activeUserRef.current !== userId ||
+        busyRef.current ||
+        mutationSeqAtStart !== mutationSeqRef.current ||
+        !isHomeRoute(pathnameRef.current)
+      ) {
+        return;
+      }
+      lastRefreshAtRef.current = Date.now();
+      coalescerRef.current?.markRefreshed(lastRefreshAtRef.current);
+      const current = liveQueueRef.current;
+      const incoming = res.queue;
+      if (!shouldAcceptQueueSnapshot(current, incoming)) return;
+      setLiveQueue(incoming);
+    } catch {
+      // Preserve existing queue and layout silently on transient background refresh failures.
+    } finally {
+      silentInFlightRef.current = false;
+    }
+  }, [supabaseClient, userId]);
+
   // Clear stale state and reload whenever the signed-in user changes or signs out.
   useEffect(() => {
     reqSeqRef.current += 1;
     busyRef.current = false;
+    silentInFlightRef.current = false;
+    lastRefreshAtRef.current = 0;
+    coalescerRef.current?.cancelPending();
     setSaving(false);
     setError(null);
     if (!live) {
@@ -117,6 +184,36 @@ function RideQueueInner({ children, userId }: { children: React.ReactNode; userI
     setLoaded(false);
     void reload();
   }, [userId, reload]);
+
+  // Silently refresh the signed-in rider's queue when live Home regains focus/visibility
+  // or is restored from bfcache.
+  useEffect(() => {
+    if (!live || !supabaseClient || !userId || !onHome) return;
+    const coalescer = createHomeRefreshCoalescer({
+      cooldownMs: HOME_REFRESH_COOLDOWN_MS,
+      canRun: () =>
+        document.visibilityState === 'visible' &&
+        loadedRef.current &&
+        !loadingRef.current &&
+        !busyRef.current &&
+        isHomeRoute(pathnameRef.current),
+      run: () => refreshSilently(),
+    });
+    coalescerRef.current = coalescer;
+    if (lastRefreshAtRef.current > 0) {
+      coalescer.markRefreshed(lastRefreshAtRef.current);
+    }
+    const detach = attachHomeRefreshListeners(() => {
+      coalescer.trigger();
+    });
+    return () => {
+      detach();
+      coalescer.dispose();
+      if (coalescerRef.current === coalescer) {
+        coalescerRef.current = null;
+      }
+    };
+  }, [supabaseClient, userId, onHome, refreshSilently]);
 
   const queue: RiderRideQueue = useMemo(() => {
     if (!userId) return EMPTY_RIDE_QUEUE;
@@ -172,6 +269,7 @@ function RideQueueInner({ children, userId }: { children: React.ReactNode; userI
       }
 
       busyRef.current = true;
+      mutationSeqRef.current += 1;
       setSaving(true);
       setError(null);
       const seqAtStart = reqSeqRef.current;
@@ -187,11 +285,15 @@ function RideQueueInner({ children, userId }: { children: React.ReactNode; userI
           return false;
         }
         if (res.ok) {
+          lastRefreshAtRef.current = Date.now();
+          coalescerRef.current?.markRefreshed(lastRefreshAtRef.current);
           setLiveQueue(res.queue);
           if (next.toast) notify(next.toast);
           return true;
         }
         if (res.conflict) {
+          lastRefreshAtRef.current = Date.now();
+          coalescerRef.current?.markRefreshed(lastRefreshAtRef.current);
           setLiveQueue(res.latest);
           setError(res.error);
           notify(res.error);

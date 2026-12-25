@@ -132,6 +132,171 @@
   align-items: center;
 }
 
+/* RM-104 Recommendation filters (native details disclosure) */
+.rec-filters {
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  margin-bottom: 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.rec-filters-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.rec-filters-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rec-filters-summary:hover {
+  color: var(--course);
+}
+
+.rec-filters-summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.rec-filters-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding-inline: 0.35rem;
+  background: var(--course-soft);
+  border: 1px solid var(--course);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rec-filters-chevron {
+  transition: transform 150ms ease;
+  flex-shrink: 0;
+}
+
+.rec-filters[open] .rec-filters-chevron {
+  transform: rotate(180deg);
+}
+
+.rec-filters-summary-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.rec-filters-panel {
+  border-top: 1px solid var(--line);
+  padding: 0.85rem;
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.rec-filters-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 560px) {
+  .rec-filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .rec-filters-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rec-filter-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.rec-filter-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+}
+
+.rec-filter-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.35rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.rec-filter-control:focus-visible {
+  border-color: var(--course);
+}
+
+.rec-filters-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.rec-filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.rec-filter-check input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--course);
+  flex-shrink: 0;
+}
+
+.rec-filters-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.rec-filters-scope {
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+
 /* RM-104 Recommendation cards */
 .rec-grid {
   display: grid;

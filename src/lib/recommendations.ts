@@ -429,14 +429,18 @@ export function buildRecommendations(input: {
         reasons.push(`Shares ${matchedFavTags.slice(0, 2).join(', ')} with Favorites`);
       }
 
-      // Difficulty signals
+      // Difficulty signals (separate attribution for Favorites vs My List)
       if (route.difficulty !== 'Unknown') {
         const fDiff = favProfile.difficulties.get(route.difficulty) ?? 0;
         const qDiff = queueProfile.difficulties.get(route.difficulty) ?? 0;
         if (fDiff > 0) score += 8 * (fDiff / favProfile.count);
         if (qDiff > 0) score += 9 * (qDiff / queueProfile.count);
-        if (qDiff > 0 || fDiff > 0) {
-          reasons.push(`${route.difficulty} difficulty aligns with your picks`);
+        if (fDiff > 0 && qDiff > 0) {
+          reasons.push(`${route.difficulty} difficulty aligns with Favorites & My list`);
+        } else if (qDiff > 0) {
+          reasons.push(`${route.difficulty} difficulty aligns with My list`);
+        } else if (fDiff > 0) {
+          reasons.push(`${route.difficulty} difficulty aligns with Favorites`);
         }
       }
 
@@ -517,6 +521,7 @@ export interface ResumeSummary {
   nextPosition: number; // 1-based position in My List, or 0 if none
   nextDistanceFromUserKm: number | null;
   queueTotalCount: number;
+  completedCount: number;
   unavailableCount: number;
   favoritesCount: number;
   favoritePreviews: Array<{ id: string; title: string }>;
@@ -525,12 +530,14 @@ export interface ResumeSummary {
 
 /**
  * Builds the RM-105 "Pick up where I left off" summary for signed-in Home.
+ * Skips completed and unavailable routes without mutating My List order.
  * Strictly excludes private queue notes so shared-device Home never leaks notes.
  */
 export function buildResumeSummary(input: {
   queueItems: RideQueueItem[];
   routes: RouteItem[];
   favoriteIds: string[];
+  completedIds?: string[];
   origin: LatLng | null;
   explorePrefs: PersistedExplorePrefs | null;
 }): ResumeSummary {
@@ -538,15 +545,21 @@ export function buildResumeSummary(input: {
   for (const r of input.routes) {
     if (r?.id) routeById.set(r.id, r);
   }
+  const completedSet = new Set(input.completedIds ?? []);
 
   let nextRoute: RouteItem | null = null;
   let nextPosition = 0;
+  let completedCount = 0;
   let unavailableCount = 0;
 
   for (let i = 0; i < input.queueItems.length; i += 1) {
     const found = routeById.get(input.queueItems[i].routeId);
     if (!found) {
       unavailableCount += 1;
+      continue;
+    }
+    if (completedSet.has(found.id)) {
+      completedCount += 1;
       continue;
     }
     if (!nextRoute) {
@@ -573,6 +586,7 @@ export function buildResumeSummary(input: {
     nextPosition,
     nextDistanceFromUserKm,
     queueTotalCount: input.queueItems.length,
+    completedCount,
     unavailableCount,
     favoritesCount: uniqueFavIds.length,
     favoritePreviews,
@@ -603,6 +617,11 @@ export function buildLastExploreLink(
   if (prefs.tags && prefs.tags.length > 0) {
     for (const tag of prefs.tags) params.append('tag', tag);
     labels.push(prefs.tags.slice(0, 2).join(', '));
+  }
+  // The rider's persisted Explore state restores map bounds privately.
+  if (prefs.bounds) labels.push('Saved map area');
+  if ((prefs.maxFromUser || prefs.maxRouteLength) && prefs.distanceUnit) {
+    params.set('unit', prefs.distanceUnit);
   }
   if (prefs.maxFromUser) {
     params.set('radius', prefs.maxFromUser);

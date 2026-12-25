@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Bell,
   Bike,
   Bookmark,
+  ChevronDown,
   Compass,
   EyeOff,
   ListOrdered,
@@ -11,6 +12,7 @@ import {
   Navigation,
   RotateCcw,
   ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   ThumbsDown,
   Undo2,
@@ -19,7 +21,8 @@ import { useApp } from '../context/AppStore';
 import { useRideQueue } from '../context/RideQueueContext';
 import { RouteImage } from './RouteImage';
 import { formatSurfaceDifficulty, normalizeDisplayText } from '../lib/artwork';
-import { loadExplorePrefs } from '../lib/explorePreferences';
+import { fromKmLimit, toKmLimit } from '../lib/explore';
+import { EXPLORE_ALLOWED_TAGS, loadExplorePrefs } from '../lib/explorePreferences';
 import { formatDistance, formatDuration } from '../lib/geo';
 import { HOME_RADIUS_KM } from '../lib/nearby';
 import {
@@ -27,12 +30,31 @@ import {
   buildResumeSummary,
   evaluateBikeCompatibility,
   type BikeCompatibility,
+  type RecommendationFilters,
 } from '../lib/recommendations';
 import { buildSavedRideDigest } from '../lib/rideDigest';
 import { useRiderPrefs } from '../lib/useRiderPrefs';
 import { useSavedRideDigest } from '../lib/useSavedRideDigest';
-import type { RouteItem, SurfaceType } from '../types';
+import type { DistanceUnit, RouteItem, RouteTag, SurfaceType } from '../types';
 import './RiderExperience.css';
+
+type SuggestionSurfaceFilter = 'all' | Exclude<SurfaceType, 'unknown'>;
+type SuggestionDifficultyFilter = 'all' | Exclude<RouteItem['difficulty'], 'Unknown'>;
+
+const SURFACE_OPTIONS: ReadonlyArray<{ value: SuggestionSurfaceFilter; label: string }> = [
+  { value: 'all', label: 'All surfaces' },
+  { value: 'paved', label: 'Paved' },
+  { value: 'mixed', label: 'Mixed' },
+  { value: 'gravel', label: 'Gravel' },
+];
+
+const DIFFICULTY_OPTIONS: ReadonlyArray<{ value: SuggestionDifficultyFilter; label: string }> = [
+  { value: 'all', label: 'All difficulties' },
+  { value: 'Easy', label: 'Easy' },
+  { value: 'Moderate', label: 'Moderate' },
+  { value: 'Technical', label: 'Technical' },
+  { value: 'Backcountry', label: 'Backcountry' },
+];
 
 interface HomePersonalizationProps {
   onRequestGps: () => void;
@@ -77,6 +99,50 @@ function HomePersonalizationInner({
   } = useRiderPrefs();
 
   const [lastDismissed, setLastDismissed] = useState<{ routeId: string; title: string } | null>(null);
+  const filterIdPrefix = useId();
+  const [surfaceFilter, setSurfaceFilter] = useState<SuggestionSurfaceFilter>('all');
+  const [difficultyFilter, setDifficultyFilter] = useState<SuggestionDifficultyFilter>('all');
+  const [selectedTag, setSelectedTag] = useState<RouteTag | 'all'>('all');
+  const [maxRouteKm, setMaxRouteKm] = useState<number | null>(null);
+  const [maxDistanceDraft, setMaxDistanceDraft] = useState('');
+  const [maxDistanceUnit, setMaxDistanceUnit] = useState<DistanceUnit>(distanceUnit);
+  const [includeCompleted, setIncludeCompleted] = useState(false);
+
+  const maxDistanceInputValue =
+    maxDistanceUnit === distanceUnit
+      ? maxDistanceDraft
+      : maxRouteKm !== null
+        ? fromKmLimit(maxRouteKm, distanceUnit, 2)
+        : '';
+
+  const recommendationFilters = useMemo<RecommendationFilters>(
+    () => ({
+      surface: surfaceFilter,
+      difficulty: difficultyFilter,
+      requiredTags: selectedTag === 'all' ? undefined : [selectedTag],
+      maxRouteKm,
+      includeCompleted,
+    }),
+    [surfaceFilter, difficultyFilter, selectedTag, maxRouteKm, includeCompleted],
+  );
+
+  const activeFilterCount =
+    (surfaceFilter !== 'all' ? 1 : 0) +
+    (difficultyFilter !== 'all' ? 1 : 0) +
+    (selectedTag !== 'all' ? 1 : 0) +
+    (maxRouteKm !== null ? 1 : 0) +
+    (includeCompleted ? 1 : 0);
+  const hasActiveFilters = activeFilterCount > 0;
+
+  const handleClearFilters = () => {
+    setSurfaceFilter('all');
+    setDifficultyFilter('all');
+    setSelectedTag('all');
+    setMaxRouteKm(null);
+    setMaxDistanceDraft('');
+    setMaxDistanceUnit(distanceUnit);
+    setIncludeCompleted(false);
+  };
 
   const favoriteIds = useMemo(() => state.bookmarks[userId] ?? [], [state.bookmarks, userId]);
   const queueRouteIds = useMemo(() => queue.items.map((item) => item.routeId), [queue.items]);
@@ -94,10 +160,11 @@ function HomePersonalizationInner({
         queueItems: queue.items,
         routes: state.routes,
         favoriteIds,
+        completedIds,
         origin: activeLocation?.coords ?? null,
         explorePrefs,
       }),
-    [queue.items, state.routes, favoriteIds, activeLocation, explorePrefs],
+    [queue.items, state.routes, favoriteIds, completedIds, activeLocation, explorePrefs],
   );
 
   const recommendations = useMemo(
@@ -114,6 +181,7 @@ function HomePersonalizationInner({
         distanceUnit,
         radiusKm: HOME_RADIUS_KM,
         limit: 6,
+        filters: recommendationFilters,
       }),
     [
       state.routes,
@@ -125,6 +193,7 @@ function HomePersonalizationInner({
       prefs,
       activeBike,
       distanceUnit,
+      recommendationFilters,
     ],
   );
 
@@ -227,7 +296,9 @@ function HomePersonalizationInner({
     recommendations.mode === 'needs-origin'
       ? `Set a starting city, ZIP code, or use current location to see suggestions within ${radiusLabel}.`
       : recommendations.mode === 'personalized'
-        ? `Ranked from your Favorites (${recommendations.favoriteSignalCount}) and My list (${recommendations.queueSignalCount}) within ${radiusLabel}. Queued and completed rides stay out of this section.`
+        ? includeCompleted
+          ? `Ranked from your Favorites (${recommendations.favoriteSignalCount}) and My list (${recommendations.queueSignalCount}) within ${radiusLabel}. Completed rides are included. Queued rides stay out.`
+          : `Ranked from your Favorites (${recommendations.favoriteSignalCount}) and My list (${recommendations.queueSignalCount}) within ${radiusLabel}. Queued and completed rides stay out of this section.`
         : recommendations.mode === 'personalization-off'
           ? `Personalization is turned off. Showing neutral local picks within ${radiusLabel} of ${activeLocation?.label ?? 'your origin'}.`
           : `Save Favorites or add rides to My list to personalize suggestions. Showing local picks within ${radiusLabel}.`;
@@ -274,11 +345,15 @@ function HomePersonalizationInner({
                     <ListOrdered size={14} aria-hidden="true" />
                     Next in My list
                   </span>
-                  {resume.nextRoute && (
+                  {resume.nextRoute ? (
                     <span className="tabular">
                       #{resume.nextPosition} of {resume.queueTotalCount}
                     </span>
-                  )}
+                  ) : resume.queueTotalCount > 0 ? (
+                    <span className="tabular">
+                      {resume.queueTotalCount} saved
+                    </span>
+                  ) : null}
                 </div>
 
                 {resume.nextRoute ? (
@@ -311,15 +386,32 @@ function HomePersonalizationInner({
                         </span>
                       </div>
                     )}
+                    {resume.completedCount > 0 && (
+                      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
+                        {resume.completedCount} completed {resume.completedCount === 1 ? 'ride stays' : 'rides stay'} in My list and {resume.completedCount === 1 ? 'is' : 'are'} skipped here.
+                      </p>
+                    )}
                     {resume.unavailableCount > 0 && (
                       <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
                         {resume.unavailableCount} queued {resume.unavailableCount === 1 ? 'route is' : 'routes are'} currently unavailable.
                       </p>
                     )}
                   </>
-                ) : (
+                ) : resume.queueTotalCount === 0 ? (
                   <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
                     Your ordered ride queue is empty. Add a route to keep your next ride ready here.
+                  </p>
+                ) : resume.completedCount > 0 && resume.unavailableCount === 0 ? (
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+                    All {resume.queueTotalCount} queued {resume.queueTotalCount === 1 ? 'ride is' : 'rides are'} completed. Your My list order is unchanged.
+                  </p>
+                ) : resume.unavailableCount > 0 && resume.completedCount === 0 ? (
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+                    All {resume.queueTotalCount} queued {resume.queueTotalCount === 1 ? 'route is' : 'routes are'} currently unavailable. Your My list order is unchanged.
+                  </p>
+                ) : (
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+                    All {resume.queueTotalCount} queued rides are either completed ({resume.completedCount}) or unavailable ({resume.unavailableCount}). Your My list order is unchanged.
                   </p>
                 )}
               </div>
@@ -335,9 +427,16 @@ function HomePersonalizationInner({
                     </Link>
                   </>
                 ) : (
-                  <Link to="/search" className="btn btn-secondary btn-sm">
-                    Find your next ride
-                  </Link>
+                  <>
+                    {resume.queueTotalCount > 0 && (
+                      <Link to="/my-list" className="btn btn-secondary btn-sm">
+                        Manage My list
+                      </Link>
+                    )}
+                    <Link to="/search" className="btn btn-secondary btn-sm">
+                      Find your next ride
+                    </Link>
+                  </>
                 )}
               </div>
             </article>
@@ -494,6 +593,137 @@ function HomePersonalizationInner({
             </div>
           )}
 
+          {recommendations.hasOrigin && (
+            <details className="rec-filters">
+              <summary className="rec-filters-summary">
+                <span className="rec-filters-summary-label">
+                  <SlidersHorizontal size={14} aria-hidden="true" />
+                  <span>Filters</span>
+                  {hasActiveFilters && (
+                    <span className="rec-filters-count tabular" aria-label={`${activeFilterCount} active`}>
+                      {activeFilterCount}
+                    </span>
+                  )}
+                  <ChevronDown size={14} className="rec-filters-chevron" aria-hidden="true" />
+                </span>
+                {hasActiveFilters && (
+                  <span className="rec-filters-summary-meta tabular" role="status" aria-live="polite">
+                    {recommendations.eligibleCount === 0
+                      ? 'No matches'
+                      : recommendations.eligibleCount > recommendations.items.length
+                        ? `${recommendations.items.length} of ${recommendations.eligibleCount} shown`
+                        : `${recommendations.eligibleCount} ${recommendations.eligibleCount === 1 ? 'match' : 'matches'}`}
+                  </span>
+                )}
+              </summary>
+
+              <div className="rec-filters-panel">
+                <div className="rec-filters-grid">
+                  <label className="rec-filter-field" htmlFor={`${filterIdPrefix}-surface`}>
+                    <span className="rec-filter-label">Surface</span>
+                    <select
+                      id={`${filterIdPrefix}-surface`}
+                      className="rec-filter-control"
+                      value={surfaceFilter}
+                      onChange={(e) => setSurfaceFilter(e.target.value as SuggestionSurfaceFilter)}
+                    >
+                      {SURFACE_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="rec-filter-field" htmlFor={`${filterIdPrefix}-difficulty`}>
+                    <span className="rec-filter-label">Difficulty</span>
+                    <select
+                      id={`${filterIdPrefix}-difficulty`}
+                      className="rec-filter-control"
+                      value={difficultyFilter}
+                      onChange={(e) => setDifficultyFilter(e.target.value as SuggestionDifficultyFilter)}
+                    >
+                      {DIFFICULTY_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="rec-filter-field" htmlFor={`${filterIdPrefix}-tag`}>
+                    <span className="rec-filter-label">Tag</span>
+                    <select
+                      id={`${filterIdPrefix}-tag`}
+                      className="rec-filter-control"
+                      value={selectedTag}
+                      onChange={(e) => setSelectedTag(e.target.value as RouteTag | 'all')}
+                    >
+                      <option value="all">All tags</option>
+                      {EXPLORE_ALLOWED_TAGS.map((tag) => (
+                        <option key={tag} value={tag}>
+                          {tag.charAt(0).toUpperCase() + tag.slice(1)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="rec-filter-field" htmlFor={`${filterIdPrefix}-max-distance`}>
+                    <span className="rec-filter-label">Max distance ({distanceUnit})</span>
+                    <input
+                      id={`${filterIdPrefix}-max-distance`}
+                      className="rec-filter-control tabular"
+                      type="number"
+                      inputMode="decimal"
+                      min="1"
+                      step="any"
+                      placeholder="No limit"
+                      value={maxDistanceInputValue}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        setMaxDistanceDraft(raw);
+                        setMaxDistanceUnit(distanceUnit);
+                        setMaxRouteKm(toKmLimit(raw, distanceUnit));
+                      }}
+                    />
+                  </label>
+                </div>
+
+                <div className="rec-filters-footer">
+                  <label className="rec-filter-check" htmlFor={`${filterIdPrefix}-include-completed`}>
+                    <input
+                      id={`${filterIdPrefix}-include-completed`}
+                      type="checkbox"
+                      checked={includeCompleted}
+                      onChange={(e) => setIncludeCompleted(e.target.checked)}
+                    />
+                    <span>Include completed rides</span>
+                  </label>
+
+                  <div className="rec-filters-actions">
+                    <span className="rec-filters-scope tabular">
+                      {hasActiveFilters
+                        ? recommendations.eligibleCount === 0
+                          ? `0 matching routes within ${radiusLabel}`
+                          : recommendations.eligibleCount > recommendations.items.length
+                            ? `Showing ${recommendations.items.length} of ${recommendations.eligibleCount} matches`
+                            : `${recommendations.eligibleCount} ${recommendations.eligibleCount === 1 ? 'match' : 'matches'}`
+                        : `Within ${radiusLabel} · queued excluded`}
+                    </span>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={handleClearFilters}
+                      disabled={!hasActiveFilters}
+                    >
+                      Clear all filters
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          )}
+
           {!recommendations.hasOrigin ? (
             <div className="panel" style={{ display: 'grid', gap: '0.75rem', justifyItems: 'start' }}>
               <p style={{ margin: 0, color: 'var(--ink-muted)', maxWidth: '58ch' }}>
@@ -597,11 +827,26 @@ function HomePersonalizationInner({
           ) : (
             <div className="panel" style={{ display: 'grid', gap: '0.75rem', justifyItems: 'start' }}>
               <p style={{ margin: 0, color: 'var(--ink-muted)', maxWidth: '58ch' }}>
-                {recommendations.hiddenDismissedCount > 0
-                  ? `You hid ${recommendations.hiddenDismissedCount} nearby ${recommendations.hiddenDismissedCount === 1 ? 'route' : 'routes'}. Reset suggestions to see them again.`
-                  : `No unseen, unqueued routes remain within ${radiusLabel} of ${activeLocation?.label ?? 'your origin'}.`}
+                {hasActiveFilters
+                  ? `No suggestions match your active ${activeFilterCount === 1 ? 'filter' : `${activeFilterCount} filters`} within ${radiusLabel} of ${activeLocation?.label ?? 'your origin'}.${
+                      recommendations.hiddenDismissedCount > 0
+                        ? ` ${recommendations.hiddenDismissedCount} nearby ${recommendations.hiddenDismissedCount === 1 ? 'route is' : 'routes are'} hidden by your preferences.`
+                        : ''
+                    }`
+                  : recommendations.hiddenDismissedCount > 0
+                    ? `You hid ${recommendations.hiddenDismissedCount} nearby ${recommendations.hiddenDismissedCount === 1 ? 'route' : 'routes'}. Reset suggestions to see them again.`
+                    : `No unseen, unqueued routes remain within ${radiusLabel} of ${activeLocation?.label ?? 'your origin'}.`}
               </p>
               <div className="resume-actions">
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={handleClearFilters}
+                  >
+                    Clear all filters
+                  </button>
+                )}
                 {recommendations.hiddenDismissedCount > 0 && (
                   <button
                     type="button"

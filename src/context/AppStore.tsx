@@ -36,6 +36,12 @@ import {
   saveProfile,
 } from '../lib/repository';
 import {
+  attachHomeRefreshListeners,
+  createHomeRefreshCoalescer,
+  HOME_REFRESH_COOLDOWN_MS,
+  type HomeRefreshCoalescer,
+} from '../lib/homeRefresh';
+import {
   createEmptyHomeRouteBuckets,
   collectMissingHomeRouteIds,
   HOME_COLLECTION_MAX_IDS,
@@ -234,6 +240,12 @@ function Store({
   const homeNearbyLoadedOriginRef = useRef<string | null>(null);
   const homeCollectionsGuardRef = useRef(0);
   const homeCollectionsLoadedRef = useRef(false);
+  const homeCollectionsInFlightRef = useRef(false);
+  const homeCollectionsLastRefreshAtRef = useRef(0);
+  const homeCollectionsCoalescerRef = useRef<HomeRefreshCoalescer | null>(null);
+  const homeCollectionsMutationSeqRef = useRef(0);
+  const busy = useRef(false);
+  const pathnameRef = useRef('/');
   const homeCollectionHydrationInFlightRef = useRef<Set<string>>(new Set());
   const personalCollectionsGuardRef = useRef(0);
   const personalLoadedFlagsRef = useRef<{ collections: boolean; ownRoutes: boolean; tripRouteIds: boolean }>({
@@ -253,6 +265,9 @@ function Store({
       homeHydrationTokenRef.current += 1;
       homeNearbyGuardRef.current += 1;
       homeCollectionsGuardRef.current += 1;
+      homeCollectionsInFlightRef.current = false;
+      homeCollectionsCoalescerRef.current?.dispose();
+      homeCollectionsCoalescerRef.current = null;
       personalHydrationTokenRef.current += 1;
       personalCollectionsGuardRef.current += 1;
     };
@@ -1048,66 +1063,144 @@ function Store({
     }
   }, [activeUser?.id]);
 
-  const refreshHomeCollections = useCallback(async (expectedUserId: string, signal?: AbortSignal) => {
-    if (!db || fullLoadedRef.current) return;
-    const client = db;
-    const seq = ++homeCollectionsGuardRef.current;
-    const token = homeHydrationTokenRef.current;
-
-    setHomeScopeStatus((prev) => ({
-      ...prev,
-      active: true,
-      collectionsLoading: true,
-      collectionsError: null,
-    }));
-
-    try {
-      const activeSession = (await client.auth.getSession()).data.session;
-      if (signal?.aborted || seq !== homeCollectionsGuardRef.current || token !== homeHydrationTokenRef.current) {
-        return;
-      }
-      if ((activeSession?.user.id ?? null) !== expectedUserId) return;
-
-      const collections = await loadOwnHomeCollections(client, expectedUserId, {
-        maxIds: HOME_COLLECTION_MAX_IDS,
-        signal,
-      });
-      if (signal?.aborted || seq !== homeCollectionsGuardRef.current || token !== homeHydrationTokenRef.current) {
-        return;
-      }
-      const postSession = (await client.auth.getSession()).data.session;
-      if (
-        signal?.aborted ||
-        fullLoadedRef.current ||
-        seq !== homeCollectionsGuardRef.current ||
-        (postSession?.user.id ?? null) !== expectedUserId
-      ) {
-        return;
+  const refreshHomeCollections = useCallback(
+    async (
+      expectedUserId: string,
+      signal?: AbortSignal,
+      options?: { silent?: boolean },
+    ) => {
+      if (!db || fullLoadedRef.current) return;
+      const silent = Boolean(options?.silent);
+      if (silent) {
+        if (
+          !homeCollectionsLoadedRef.current ||
+          busy.current ||
+          homeCollectionsInFlightRef.current ||
+          !isHomeRoute(pathnameRef.current)
+        ) {
+          return;
+        }
+      } else {
+        homeCollectionsLastRefreshAtRef.current = Date.now();
+        homeCollectionsCoalescerRef.current?.markRefreshed(homeCollectionsLastRefreshAtRef.current);
       }
 
-      homeCollectionsLoadedRef.current = true;
-      setState((prev) => (fullLoadedRef.current ? prev : mergeHomeOwnCollections(prev, collections, expectedUserId)));
-      setHomeScopeStatus((prev) => ({
-        ...prev,
-        collectionsLoading: false,
-        collectionsError: null,
-        collectionsTruncated: collections.truncated,
-      }));
+      const client = db;
+      const seq = ++homeCollectionsGuardRef.current;
+      const token = homeHydrationTokenRef.current;
+      const mutationSeqAtStart = homeCollectionsMutationSeqRef.current;
+      homeCollectionsInFlightRef.current = true;
 
-      if (collections.bookmarkIds.length > 0) {
-        void hydrateHomeRouteIds(collections.bookmarkIds);
+      if (!silent) {
+        setHomeScopeStatus((prev) => ({
+          ...prev,
+          active: true,
+          collectionsLoading: true,
+          collectionsError: null,
+        }));
       }
-    } catch (e) {
-      if (signal?.aborted || seq !== homeCollectionsGuardRef.current || token !== homeHydrationTokenRef.current) {
-        return;
+
+      try {
+        const activeSession = (await client.auth.getSession()).data.session;
+        if (
+          signal?.aborted ||
+          seq !== homeCollectionsGuardRef.current ||
+          token !== homeHydrationTokenRef.current
+        ) {
+          return;
+        }
+        if ((activeSession?.user.id ?? null) !== expectedUserId) return;
+        if (
+          silent &&
+          (busy.current ||
+            mutationSeqAtStart !== homeCollectionsMutationSeqRef.current ||
+            !isHomeRoute(pathnameRef.current))
+        ) {
+          return;
+        }
+
+        const collections = await loadOwnHomeCollections(client, expectedUserId, {
+          maxIds: HOME_COLLECTION_MAX_IDS,
+          signal,
+        });
+        if (
+          signal?.aborted ||
+          seq !== homeCollectionsGuardRef.current ||
+          token !== homeHydrationTokenRef.current
+        ) {
+          return;
+        }
+        const postSession = (await client.auth.getSession()).data.session;
+        if (
+          signal?.aborted ||
+          fullLoadedRef.current ||
+          seq !== homeCollectionsGuardRef.current ||
+          (postSession?.user.id ?? null) !== expectedUserId
+        ) {
+          return;
+        }
+        if (
+          silent &&
+          (busy.current ||
+            mutationSeqAtStart !== homeCollectionsMutationSeqRef.current ||
+            !isHomeRoute(pathnameRef.current))
+        ) {
+          return;
+        }
+
+        homeCollectionsLoadedRef.current = true;
+        homeCollectionsLastRefreshAtRef.current = Date.now();
+        homeCollectionsCoalescerRef.current?.markRefreshed(homeCollectionsLastRefreshAtRef.current);
+        setState((prev) =>
+          fullLoadedRef.current ? prev : mergeHomeOwnCollections(prev, collections, expectedUserId),
+        );
+        if (silent) {
+          setHomeScopeStatus((prev) =>
+            prev.collectionsTruncated === collections.truncated &&
+            prev.collectionsError === null &&
+            !prev.collectionsLoading
+              ? prev
+              : {
+                  ...prev,
+                  collectionsLoading: false,
+                  collectionsError: null,
+                  collectionsTruncated: collections.truncated,
+                },
+          );
+        } else {
+          setHomeScopeStatus((prev) => ({
+            ...prev,
+            collectionsLoading: false,
+            collectionsError: null,
+            collectionsTruncated: collections.truncated,
+          }));
+        }
+
+        if (collections.bookmarkIds.length > 0) {
+          void hydrateHomeRouteIds(collections.bookmarkIds);
+        }
+      } catch (e) {
+        if (
+          silent ||
+          signal?.aborted ||
+          seq !== homeCollectionsGuardRef.current ||
+          token !== homeHydrationTokenRef.current
+        ) {
+          return;
+        }
+        setHomeScopeStatus((prev) => ({
+          ...prev,
+          collectionsLoading: false,
+          collectionsError: e instanceof Error ? e.message : 'Unable to load saved collections',
+        }));
+      } finally {
+        if (seq === homeCollectionsGuardRef.current) {
+          homeCollectionsInFlightRef.current = false;
+        }
       }
-      setHomeScopeStatus((prev) => ({
-        ...prev,
-        collectionsLoading: false,
-        collectionsError: e instanceof Error ? e.message : 'Unable to load saved collections',
-      }));
-    }
-  }, [hydrateHomeRouteIds]);
+    },
+    [hydrateHomeRouteIds],
+  );
 
   const moderationTokenRef = useRef(0);
   const refreshModerationStatus = useCallback(async () => {
@@ -1198,9 +1291,7 @@ function Store({
     resetDemoData,
   };
 
-  const busy = useRef(false);
   const { pathname } = useLocation();
-  const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
   const onHome = isHomeRoute(pathname);
   const personalKind = getPersonalScopeKind(pathname);
@@ -1261,6 +1352,37 @@ function Store({
       controller.abort();
     };
   }, [onHome, activeUser?.id, homeRetryTick, refreshHomeCollections]);
+
+  // Silently refresh own Home collections (favorites, completions, ratings) when a
+  // signed-in live Home tab regains focus/visibility or is restored from bfcache.
+  useEffect(() => {
+    if (!db || !onHome || fullLoadedRef.current || !activeUser?.id) return;
+    const expectedUserId = activeUser.id;
+    const coalescer = createHomeRefreshCoalescer({
+      cooldownMs: HOME_REFRESH_COOLDOWN_MS,
+      canRun: () =>
+        document.visibilityState === 'visible' &&
+        homeCollectionsLoadedRef.current &&
+        !fullLoadedRef.current &&
+        !busy.current &&
+        isHomeRoute(pathnameRef.current),
+      run: () => refreshHomeCollections(expectedUserId, undefined, { silent: true }),
+    });
+    homeCollectionsCoalescerRef.current = coalescer;
+    if (homeCollectionsLastRefreshAtRef.current > 0) {
+      coalescer.markRefreshed(homeCollectionsLastRefreshAtRef.current);
+    }
+    const detach = attachHomeRefreshListeners(() => {
+      coalescer.trigger();
+    });
+    return () => {
+      detach();
+      coalescer.dispose();
+      if (homeCollectionsCoalescerRef.current === coalescer) {
+        homeCollectionsCoalescerRef.current = null;
+      }
+    };
+  }, [onHome, activeUser?.id, refreshHomeCollections]);
 
   // Scoped Home: load bounded nearby route summaries via Explore RPC and scoped activity timestamps.
   useEffect(() => {
@@ -1664,6 +1786,9 @@ function Store({
       if (!userId) { notify('Sign in from the rider menu first'); return false; }
       if (busy.current) { notify('Please wait for the previous save'); return false; }
       busy.current = true;
+      if (!options?.profileOnly) {
+        homeCollectionsMutationSeqRef.current += 1;
+      }
       let saved = false;
       try {
         const session = (await client.auth.getSession()).data.session;

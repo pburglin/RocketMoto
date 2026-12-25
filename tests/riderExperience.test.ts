@@ -19,7 +19,7 @@ import {
   evaluateBikeCompatibility,
 } from '../src/lib/recommendations.ts';
 import { buildSavedRideDigest } from '../src/lib/rideDigest.ts';
-import { defaultExplorePrefs } from '../src/lib/explorePreferences.ts';
+import { defaultExplorePrefs, resolveInitialExplorePrefs } from '../src/lib/explorePreferences.ts';
 import type { RouteActivityInfo, RouteItem } from '../src/types.ts';
 import type { PublicDigestCondition, PublicTrackEvidence } from '../src/lib/rideDigestBackend.ts';
 
@@ -171,6 +171,140 @@ test('RM-104: Favorites and My List independently influence ranking and explain 
   assert.equal(queueOnly.items[0]?.route.id, 'cand-gravel');
   assert.ok(queueOnly.items[0].reasons.some((r) => r.includes('My list')));
   assert.ok(!queueOnly.items.some((item) => item.route.id === 'queue-gravel'));
+
+  // Difficulty explanation names the actual collection (Favorites, My list, or both)
+  const diffOnlyFav = makeRoute({
+    id: 'diff-fav',
+    surface: 'unknown',
+    difficulty: 'Technical',
+    tags: [],
+    distanceKm: 100,
+  });
+  const diffOnlyQueue = makeRoute({
+    id: 'diff-queue',
+    surface: 'unknown',
+    difficulty: 'Backcountry',
+    tags: [],
+    distanceKm: 100,
+  });
+  const diffCandFav = makeRoute({
+    id: 'diff-cand-fav',
+    surface: 'unknown',
+    difficulty: 'Technical',
+    tags: [],
+    distanceKm: 30,
+  });
+  const diffCandQueue = makeRoute({
+    id: 'diff-cand-queue',
+    surface: 'unknown',
+    difficulty: 'Backcountry',
+    tags: [],
+    distanceKm: 30,
+  });
+
+  const diffFavRes = buildRecommendations({
+    routes: [diffOnlyFav, diffCandFav, diffCandQueue],
+    origin: PHOENIX,
+    favoriteIds: ['diff-fav'],
+    queueRouteIds: [],
+    completedIds: [],
+    activityMap: {},
+    prefs,
+    activeBike: null,
+  });
+  assert.equal(diffFavRes.items[0]?.route.id, 'diff-cand-fav');
+  assert.ok(
+    diffFavRes.items[0].reasons.some((r) => r === 'Technical difficulty aligns with Favorites'),
+  );
+
+  const diffQueueRes = buildRecommendations({
+    routes: [diffOnlyQueue, diffCandFav, diffCandQueue],
+    origin: PHOENIX,
+    favoriteIds: [],
+    queueRouteIds: ['diff-queue'],
+    completedIds: [],
+    activityMap: {},
+    prefs,
+    activeBike: null,
+  });
+  assert.equal(diffQueueRes.items[0]?.route.id, 'diff-cand-queue');
+  assert.ok(
+    diffQueueRes.items[0].reasons.some((r) => r === 'Backcountry difficulty aligns with My list'),
+  );
+
+  const diffBothRes = buildRecommendations({
+    routes: [diffOnlyFav, diffOnlyQueue, diffCandFav, diffCandQueue],
+    origin: PHOENIX,
+    favoriteIds: ['diff-fav'],
+    queueRouteIds: ['diff-queue'],
+    completedIds: [],
+    activityMap: {},
+    prefs,
+    activeBike: null,
+  });
+  const diffCandFavBoth = diffBothRes.items.find((i) => i.route.id === 'diff-cand-fav');
+  const diffCandQueueBoth = diffBothRes.items.find((i) => i.route.id === 'diff-cand-queue');
+  assert.ok(diffCandFavBoth?.reasons.includes('Technical difficulty aligns with Favorites'));
+  assert.ok(diffCandQueueBoth?.reasons.includes('Backcountry difficulty aligns with My list'));
+
+  // Shared difficulty across both collections explains Favorites & My list
+  const diffQueueTech = makeRoute({
+    id: 'diff-queue-tech',
+    surface: 'unknown',
+    difficulty: 'Technical',
+    tags: [],
+    distanceKm: 100,
+  });
+  const diffSharedRes = buildRecommendations({
+    routes: [diffOnlyFav, diffQueueTech, diffCandFav],
+    origin: PHOENIX,
+    favoriteIds: ['diff-fav'],
+    queueRouteIds: ['diff-queue-tech'],
+    completedIds: [],
+    activityMap: {},
+    prefs,
+    activeBike: null,
+  });
+  assert.ok(
+    diffSharedRes.items[0]?.reasons.includes('Technical difficulty aligns with Favorites & My list'),
+  );
+
+  // Changing Favorites while keeping My List fixed shifts ranking independently
+  const favAndQueueBefore = buildRecommendations({
+    routes,
+    origin: PHOENIX,
+    favoriteIds: ['fav-paved'],
+    queueRouteIds: ['queue-gravel'],
+    completedIds: [],
+    activityMap: {},
+    prefs,
+    activeBike: null,
+  });
+  const gravelFav = makeRoute({
+    id: 'fav-gravel-2',
+    surface: 'gravel',
+    difficulty: 'Backcountry',
+    tags: ['dirt', 'desert'],
+    distanceKm: 82,
+  });
+  const favAndQueueAfterFavChange = buildRecommendations({
+    routes: [...routes, gravelFav],
+    origin: PHOENIX,
+    favoriteIds: ['fav-gravel-2'],
+    queueRouteIds: ['queue-gravel'],
+    completedIds: [],
+    activityMap: {},
+    prefs,
+    activeBike: null,
+  });
+  assert.equal(favAndQueueAfterFavChange.items[0]?.route.id, 'cand-gravel');
+  assert.notDeepEqual(
+    favAndQueueBefore.items[0]?.reasons,
+    favAndQueueAfterFavChange.items[0]?.reasons,
+  );
+  assert.ok(
+    favAndQueueAfterFavChange.items[0].reasons.some((r) => r.includes('Favorites & My list')),
+  );
 });
 
 test('RM-104: hides completed, queued, favorited, out-of-radius, duplicate, and filtered-out routes', () => {
@@ -201,6 +335,50 @@ test('RM-104: hides completed, queued, favorited, out-of-radius, duplicate, and 
     result.items.map((i) => i.route.id),
     ['keep-me'],
   );
+
+  // includeCompleted: true allows completed routes back while still hiding queued/favorited/filtered
+  const withCompleted = buildRecommendations({
+    routes,
+    origin: PHOENIX,
+    favoriteIds: ['fav-r'],
+    queueRouteIds: ['queued-r'],
+    completedIds: ['completed-r'],
+    activityMap: {},
+    prefs: createDefaultRiderPrefs(),
+    activeBike: null,
+    filters: { surface: 'mixed', maxRouteKm: 100, includeCompleted: true },
+  });
+  assert.deepEqual(
+    withCompleted.items.map((i) => i.route.id).sort(),
+    ['completed-r', 'keep-me'],
+  );
+});
+
+test('RM-104: requiredTags filters require all requested tags before ranking', () => {
+  const routes = [
+    makeRoute({ id: 'both-tags', tags: ['scenic', 'curves', 'mountain'], baseUpvotes: 1 }),
+    makeRoute({ id: 'only-scenic', tags: ['scenic'], baseUpvotes: 50 }),
+    makeRoute({ id: 'only-mountain', tags: ['mountain'], baseUpvotes: 50 }),
+    makeRoute({ id: 'no-match', tags: ['desert'], baseUpvotes: 100 }),
+  ];
+
+  const result = buildRecommendations({
+    routes,
+    origin: PHOENIX,
+    favoriteIds: [],
+    queueRouteIds: [],
+    completedIds: [],
+    activityMap: {},
+    prefs: createDefaultRiderPrefs(),
+    activeBike: null,
+    filters: { requiredTags: ['scenic', 'mountain'] },
+  });
+
+  assert.deepEqual(
+    result.items.map((i) => i.route.id),
+    ['both-tags'],
+  );
+  assert.equal(result.eligibleCount, 1);
 });
 
 test('RM-106: dismissal, undo, personalization toggle, empty account fallback, and reset never wipe collections', () => {
@@ -395,6 +573,7 @@ test('RM-105: resume summary picks first available queued route and strictly exc
 
   assert.equal(summary.nextRoute?.id, 'r2');
   assert.equal(summary.nextPosition, 2);
+  assert.equal(summary.completedCount, 0);
   assert.equal(summary.unavailableCount, 1);
   assert.ok(summary.nextDistanceFromUserKm !== null);
   assert.equal(summary.favoritesCount, 1);
@@ -403,6 +582,82 @@ test('RM-105: resume summary picks first available queued route and strictly exc
   assert.ok(!JSON.stringify(summary).includes(secretNote));
 
   assert.equal(buildLastExploreLink(defaultExplorePrefs()), null);
+});
+
+test('RM-105: resume skips completed and unavailable routes while preserving queue order and positions', () => {
+  const r1 = makeRoute({ id: 'r1', title: 'First Ride' });
+  const r2 = makeRoute({ id: 'r2', title: 'Second Ride' });
+  const r3 = makeRoute({ id: 'r3', title: 'Third Ride' });
+  const queueItems = [
+    { routeId: 'r1' },
+    { routeId: 'missing-route' },
+    { routeId: 'r2' },
+    { routeId: 'r3' },
+  ];
+
+  // Mixed completion + unavailable: r1 completed, missing unavailable -> next is r2 at #3 of 4
+  const mixed = buildResumeSummary({
+    queueItems,
+    routes: [r1, r2, r3],
+    favoriteIds: [],
+    completedIds: ['r1'],
+    origin: PHOENIX,
+    explorePrefs: null,
+  });
+  assert.equal(mixed.nextRoute?.id, 'r2');
+  assert.equal(mixed.nextPosition, 3);
+  assert.equal(mixed.queueTotalCount, 4);
+  assert.equal(mixed.completedCount, 1);
+  assert.equal(mixed.unavailableCount, 1);
+  assert.deepEqual(
+    queueItems.map((item) => item.routeId),
+    ['r1', 'missing-route', 'r2', 'r3'],
+  );
+
+  // All completed
+  const allCompleted = buildResumeSummary({
+    queueItems: [{ routeId: 'r1' }, { routeId: 'r2' }],
+    routes: [r1, r2],
+    favoriteIds: [],
+    completedIds: ['r1', 'r2'],
+    origin: PHOENIX,
+    explorePrefs: null,
+  });
+  assert.equal(allCompleted.nextRoute, null);
+  assert.equal(allCompleted.nextPosition, 0);
+  assert.equal(allCompleted.queueTotalCount, 2);
+  assert.equal(allCompleted.completedCount, 2);
+  assert.equal(allCompleted.unavailableCount, 0);
+
+  // All unavailable
+  const allUnavailable = buildResumeSummary({
+    queueItems: [{ routeId: 'gone-1' }, { routeId: 'gone-2' }],
+    routes: [r1, r2],
+    favoriteIds: [],
+    completedIds: [],
+    origin: PHOENIX,
+    explorePrefs: null,
+  });
+  assert.equal(allUnavailable.nextRoute, null);
+  assert.equal(allUnavailable.nextPosition, 0);
+  assert.equal(allUnavailable.queueTotalCount, 2);
+  assert.equal(allUnavailable.completedCount, 0);
+  assert.equal(allUnavailable.unavailableCount, 2);
+
+  // Mixed all completed or unavailable (none remaining)
+  const noneRemainingMixed = buildResumeSummary({
+    queueItems: [{ routeId: 'r1' }, { routeId: 'gone-1' }],
+    routes: [r1],
+    favoriteIds: [],
+    completedIds: ['r1'],
+    origin: PHOENIX,
+    explorePrefs: null,
+  });
+  assert.equal(noneRemainingMixed.nextRoute, null);
+  assert.equal(noneRemainingMixed.nextPosition, 0);
+  assert.equal(noneRemainingMixed.queueTotalCount, 2);
+  assert.equal(noneRemainingMixed.completedCount, 1);
+  assert.equal(noneRemainingMixed.unavailableCount, 1);
 });
 
 test('RM-204: digest is opt-in, uses active public conditions and real track evidence, never leaks private notes, and ignores generic saves', () => {
@@ -994,4 +1249,17 @@ test('riderPrefs controller: unavailable adapter clears prior scope and demo mod
   assert.equal(controller.getViewFor('demo-a').prefs.digest.enabled, true);
   assert.equal(controller.getViewFor('demo-b').prefs.digest.enabled, false);
   assert.equal(controller.getViewFor(null).prefs.digest.enabled, false);
+});
+
+test('RM-105: return to Explore preserves physical limits after unit changes and keeps bounds private', () => {
+  const prefs = { ...defaultExplorePrefs(), bounds: { south: 31, west: -112, north: 33, east: -110 } };
+  assert.equal(buildLastExploreLink(prefs)?.href, '/search');
+  const saved = { ...prefs, distanceUnit: 'mi' as const, maxRouteLength: '100', maxFromUser: '50' };
+  const link = buildLastExploreLink(saved)!;
+  const params = new URL(link.href, 'https://example.test').searchParams;
+  assert.equal(params.has('bbox'), false);
+  const next = resolveInitialExplorePrefs(params, saved, { distanceUnit: 'km' });
+  assert.ok(Math.abs(Number(next.maxRouteLength) - 160.9344) < 0.01);
+  assert.ok(Math.abs(Number(next.maxFromUser) - 80.4672) < 0.01);
+  assert.deepEqual(next.bounds, prefs.bounds);
 });
