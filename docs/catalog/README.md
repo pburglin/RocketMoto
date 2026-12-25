@@ -48,3 +48,19 @@ Each OSRM driving result reported only the intended SR number. Compare each 100 
 The reverse screen placed all sampled NDOT points within 100 m of the corresponding track. Additional intermediate points resolved three long gaps on SR 305 and SR 140. Comparing all five with 359 public paths, SR 225 and each other found only short proximity near US 50. SR 278 approached the Austin–Ely ride for 350 m. SR 305 approached Fallon–Austin for 460 m and Carroll Summit for 540 m. None reached the 2 km review threshold. Each image has an individual Commons source and license link in the batch. All ten subjects were inspected.
 
 Wilson Canyon remains on hold. The old proposal spends 17.12 km on SR 339. [NDOT](https://www.dot.nv.gov/Home/Components/News/News/7685/395) and [BLM](https://www.blm.gov/visit/wilson-canyon) identify SR 208 through the canyon. Verify the intended approach and a rider source before publication.
+
+## Arizona highways · December 24, 2026
+
+[Arizona batch](arizona-highways.json). Follow the same recheck and import procedure with a new filename. Expected first insert counts are three routes, three stages, three caches, six photos and nine tags. These are calculated tracks using OpenStreetMap data. Riding conditions and availability can change. Check [AZ511](https://az511.gov/) before departure.
+
+Compared samples at 100 m intervals against the [ADOT state highway system](https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89), using minimum distance to individual segments without joining disconnected features. These tests check mapped road proximity only.
+
+| Rider reference | ADOT roads | Distance | Samples | Largest offset | GPX points |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Copper Corridor loop](https://www.motorcycleroads.com/motorcycle-roads/arizona/superior-winkleman-globe-triangle) | SR 177, SR 77, US 70 and US 60 | 147.25 km | 1,474 | 39 m | 2,641 |
+| [Sonoita north](https://www.motorcycleroads.com/motorcycle-roads/arizona/arizona-state-route-83-from-sonoita-to-sahuarita-road) | SR 83 | 39.51 km | 396 | 5 m | 509 |
+| [Kayenta toward Monument Valley](https://ridermagazine.com/riding-in-the-shadow-of-giants-monument-valley-by-motorcycle/) | US 163 | 37.15 km | 372 | 8 m | 262 |
+
+The revised loop stays on US 60 through Globe instead of detouring onto Broad Street. Compared with all 359 public tracks, the loop is within the 350 m corridor screen of Salt River Canyon for 2.95 km around Globe. The Kayenta ride approaches the Four Corners route for 1.75 km before the highways diverge. The distinct destinations and remaining paths support separate listings. The Sonoita segment ends south of I-10. The Arizona US 163 ride ends before Utah and excludes the tribal park drive.
+
+The former Ray Mine photo lacked attribution metadata. Replaced with the Apache Leap view by Marine 69-71. Inspected all six thumbnails. The JSON includes author, license and original Commons page per file. Repeat live validation returned identical polylines and six successful photo checks.

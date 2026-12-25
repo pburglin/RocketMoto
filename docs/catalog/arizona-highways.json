@@ -1,0 +1,342 @@
+[
+  {
+    "state": "AZ",
+    "title": "Copper Corridor Triangle",
+    "highway": "AZ-177 / AZ-77 / US-60",
+    "description": "Leave Superior on SR 177 past the Ray copper mine. Turn north on SR 77 at Winkelman, cross El Capitan Pass and return through Globe and Miami on US 60.",
+    "start": {
+      "lat": 33.29158,
+      "lng": -111.096425
+    },
+    "via": [
+      {
+        "lat": 33.114131,
+        "lng": -110.957552
+      },
+      {
+        "lat": 33.010868,
+        "lng": -110.810183
+      },
+      {
+        "lat": 32.989857,
+        "lng": -110.769695
+      },
+      {
+        "lat": 33.1911,
+        "lng": -110.805501
+      },
+      {
+        "lat": 33.360317,
+        "lng": -110.735979
+      },
+      {
+        "lat": 33.391647,
+        "lng": -110.784065
+      },
+      {
+        "lat": 33.362375,
+        "lng": -110.974893
+      }
+    ],
+    "end": {
+      "lat": 33.29158,
+      "lng": -111.096425
+    },
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "accessNote": "Watch for mining trucks and changing traffic around Globe. Check AZ511 for work zones.",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Superior-Apache_Leap_Mountain.jpg",
+        "title": "Superior-Apache Leap Mountain.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Superior-Apache_Leap_Mountain.jpg",
+        "attribution": "Marine 69-71",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Apache Leap above Superior — Marine 69-71, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/El_Capitan_Pass.jpg",
+        "title": "El Capitan Pass.jpg",
+        "attribution": "Denver Gingerich",
+        "license": "CC BY-SA 2.0",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:El_Capitan_Pass.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "El Capitan Pass marker — Denver Gingerich, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/superior-winkleman-globe-triangle",
+      "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89"
+    ],
+    "distanceKm": 147.25,
+    "durationMinutes": 146,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 147.25,
+      "durationMinutes": 146,
+      "polyline": "kgejEtoaeTHL\\^\\PTFP@^ERCRIFAXKFCJC\\IPCRCPCRA\\?`A@xCZvCZn@Hj@Lr@Rz@VrAd@|DdBtAl@TH\\Lb@Lf@Lj@Jx@Hv@Bd@@|@Cv@Gl@Kr@M`AU~@UtAYLAx@I|@Gh@?tAFt@Jz@NHB`@J~@VdAXNDn@Ld@Jl@Fp@Bt@@v@A|@I~@OrAY|A]vBe@|J{BzOiDrBc@jAQ`AItAIxACtA@j@B`ADrBP`G\\vCRrAJnBN|@JjATn@RbAb@n@\\|@l@j@`@lAz@nAn@`A`@dAZ~@TjAP|@Hx@Dx@@tB?jBHtANdB`@~Af@lD~AdAXbB`@r@Hl@Bh@Ap@Ct@Ih@Kr@On@Un@Wn@Wr@_@j@_@b@a@f@i@j@s@l@}@f@y@l@y@b@m@f@m@f@e@f@_@v@e@fAg@jA]z@SdAMdAGlAAbNGjBA|B?`CG`AGbAO`BWzA]`Bc@hAKlAM|@?r@?xAF`A@p@BbAAf@EXCTE`@GLEn@ObAe@bAi@jAkA|@w@hAaAz@w@r@o@l@i@pFkFb@k@\\k@d@oA^mATs@R}@TcAVoARmAPu@Vm@^i@j@q@`AeAvNoOVa@Te@Tk@bBqEdCsGRi@Ts@Rq@Ts@XkAPs@fCaLRq@Z}@Vg@^o@`@i@l@m@fAs@r@]z@_@v@[p@[n@_@j@a@h@c@b@c@n@s@n@}@b@u@h@kA^cA`@yAX{ALeAJqAHuBHkBHy@Ny@Rs@^s@lAoBJS|AiCjCkEt@eAh@m@r@i@l@]xCqAvCuAhAg@bAi@z@k@v@o@|@aA`@a@r@aA~@sArAiBt@}@d@g@^]|D_CdC{AXQvAy@zAcAj@[j@Qz@Oz@I`DS~C]~@Wd@WlAm@xA}@bBo@pA[`Bq@xAaA`FiEpAu@dBo@dB_@hBKh@ElAC|@W|@g@`AmAxAoBh@o@ZWNKdAk@x@YlAUrAC`GEhAMj@Kf@Mt@UrAi@\\M|@e@h@_@v@i@XWZ]ZY~A{Az@u@X[PQTYJQR_@N[FSFYF[D]@[Bc@?QCi@Iy@Og@wBkHgAuD[mAKg@Ea@C]Am@Bg@@OF]DWH]J_@R]N[VYX[\\U^Sb@M`@G\\E^?`@?p@HdYlC|AJl@?tBM|By@t@i@dAkAdAwAT[zAyB~AqAhAk@x@Ul@Gv@MtBc@pBaAdBkBnAuCh@iBX_Ap@yBz@}Ab@w@b@g@f@a@vDgDdCyBt@i@f@o@nAmBjAkCp@yBh@iDJiBDsBI}CoA{LGaBDiAXoCx@aETgBFy@?aCQuD]cHKwCD}BJwBn@{Eh@wDVkAd@sAv@qAr@y@dCyCn@cAf@kAh@uCbA_KRgAPgATu@v@cBn@_ApBsBtFmFtA{AnEaFzAiBpBiCjB}BrF_HhCsDfAwBbBkCxByC`C}BhDgDnAeB`AiBfAeC`AaBhAkAjAy@hAe@fASbAIbAA`F?hBEpAQxA_@vh@cSpHmCtEkAdYsFdL}BhMkChH}BpFeCpFiCzDkBbBuAjAmAr@mA|@cBhAuDvAoIv@cDbAmCp@qAf@}@hA{Av@}@j@g@l@e@jAo@nCwArAc@pAWfCg@LA|AUtAUl@KzAa@~Aw@|BoB|@iALO`AkADGnBuBHK^c@~NmQjC_Fp@aBd@cB|@wE^qGFaGJ_GRyDr@uGhAqGzAyEPc@n@_BfCcFbCwDJMfAsAxAgBfCwCfC_DpFsGnAeBfAeBlCqEbAsBzBwEzByEdLyU`L{UfA{B~CyG~CyGfDaHbCyEnCoDRWb@i@tAwAnAiA~@s@vAcAl@a@x@c@tAs@pAi@hBu@XKdFiBrFmBnHkCl\\mLjDsAjRyGx@[`IsCfFgBVMjAc@bBk@x@]`Bs@xEgCl@a@zAgAl@a@lDyChDeDbIaJ`MaNvBkC~AkBbBaBdF}FPU|CgDZ]|AcBnC_DjBwBdAkAjCkCDGbBoBr@{@dBqBbCkCtBaC|@aAjNuOb@a@j@q@r@{@xA_BfE{El@o@rP_RtDuF~AaDtAeD~CuJlAkDrA}ClAaCLSlBqCnAaBvAyA~ZuZbD}Cz@s@|AiArBkAtAk@xd@oPzAq@pAq@JG`BeAnA{@dA}@lAgA~BeCdAwAjAeBt@oA~@eBn@wAl@{Af@sAb@wAjGwUpDgNV}@Po@|BsHnAsDxBiE`EoH`AgB`AkBb@{@f@iATk@f@{Ar@qCh@{CbEkW~A}Jr@aDZgAXcAh@uAbAuBdG{KnBiDjCwExA_CbAgCZcBPmA|@{Kb@qDhBeIn@kDX}B`@iG`@eI`@sGNeCLgBX{FTqDNiCj@uD~@}Df@oAf@kA\\u@dAsBlDmHhA_Ed@iD^wDf@kEh@eHRwGFwBVkIBcB?sAK}A_@yBo@uDQaB?wCJ}AT_BLk@b@oBDO^}AxB}JfBaI|BgK|AyGx@{Cf@gAdAyAxA_B~CmCfAqAz@cBtBmFnE}L~@yCt@yEVyB`@cCVmAXeA\\{@v@yAj@y@~@iAlHuH\\]^]~C}CdDeC\\UfBgAtViOvB_BnBsB`E{FbEqFjBsBfAmArGqHtAuCf@wBLoB@i@@cC?qF?cF?cF?oB?gA?e@?{@[GUEU?eB?y@?[@MBKBcA@_A?cA?eH@_J@i@?i@Ak@Ak@Cu@C{@G_AKe@Em@Ie@Ik@Kk@K_AUw@So@Sm@SCAe@Qg@Sg@S_@Qo@[o@]}@k@uCmBgCiBgBsAaDsB{@_@aAYcDk@mASiAYo@Yo@]q@e@i@c@k@k@e@m@e@{@_@}@Us@S{@KeAGgAA{B@mC@sE@qGMkBIw@Mu@mBwHi@{Aq@oAmA{AsAkAiDiCgDeCiCkBiB{AmAkAgAqAEE}JiNiCsD_AkAs@q@{AcAgBq@iGqBsC_AcAk@{@o@{@{@s@cAy@_BaBgD{AcDeBqDqBcE{@_B}@yA[e@cCgDsC_Ee@}@c@gA[}@WaAaAmFg@mCS}@Yy@g@qAm@gAcAsAgAeAsAcAi@[m@WuB{@uBaA{EsBqBy@}@W_AS_BYmCMsHOqBDqBRsB`@sBd@mBd@y@Ju@FmA@s@IqB_@y@Yw@_@w@i@u@o@g@g@cEqEgF}F_BkBqCaDu@_Am@eAk@wAc@_Bm@kEkA{Ia@uBg@cBg@gAo@aAcAqA{AuA{@i@u@_@iAa@mA_@cDUoACkBEwDKuEOiA?s@BaBP}AXoBj@mEpAeFhBiBj@cEp@aB\\cAb@{@h@oAdAiAlA{EjF_BbB}AtAmCjBuAl@uHtC_Cr@kAd@gE`BcEpAWHmC~@gCf@yC\\iBBi@?kBIkBi@mAk@}@}@_AkAs@{AoCgGkBsBcAs@}As@qAUeAKqCC_B@kAKmAU_A]_Ao@eBqAgDeDuA_BW[iBoCcAgAsAkAoDmAyDyAoCaAeCw@_AY_EcBaIiCqCs@aBOwCP}An@}@n@iA`A{@|Ai@bBm@jCeA|Fs@jE}ApI_@bBuAjH}@tDkAbD}AjCqA~Bk@lAm@~@qArBaCxDkE|Fk@l@yJlJmBtB_B~BaA`B_AtBgBlFm@fCc@fCc@dEuA`MwA`MUjBW~Bw@xE}@rDsBnGwFdQq@vBw@nCeAbDe@~A{@bCoA`Ee@xAcFfP_E|Lk@bBUt@wGxSY|@yFpQiArCqAxBoBvBaCjBuCvA}EbBaCt@eV`IeVzHyD~AuDjBsC`BaCfBqA`AeB|AeD~CsG`IkC`D{GjIiLvNqKrM{AlB_BlBmEnF_Xp\\_D~DqChDoD`FgAjBgAjBy@zAoBxDiEnF_KdIyTfPoClBiAd@_Bj@uAV{ANsA@cBEoAQkAWgBk@mGmCuBc@_AIiACsA@aCPcGlAsET_XfAyBZoAj@qA|@gAjAmBbC}AtAw@f@wAp@qFrBsAt@gAt@mD~CuC~B_Af@_A\\iAPaBFaE?gABsFb@wE\\eHn@iDXeABmAGqAYoBo@eF}BGEmDeBcBs@uGuB{DqAcBiAg@i@e@m@m@gA{B{Fc@o@]c@m@i@w@e@y@UOCq@OqDc@y@Gy@?yAFcDTiABcAIq@GuAUcA]{DmBsBu@wB[qB@yE\\q@BwAEuDe@yIqAyB}@oAi@qA{@yFgEiBaAeDy@uC}@eBoAcAsAu@{A{BaE_CyAaBa@}CM{DS}Ew@iImCkDkAsCqBsBeCyG{I{A_BuB}AuK_G_DaB}E_C}EeBsAW_D}@_Eg@g@GcG_@iCAeDSiDy@uEmCmEgEyBgB{AcAaAk@{Bo@{JcD}IeC}Aa@cDg@eEi@sJ{@{EQsCOYCkDCE?eAKiBWaFu@cImBeBm@kBu@o@Ye@Yo@Yi@]_IyEgAo@wMkIsAs@uAg@iAYw@Sw@Kq@IqEi@sC]eCYgEg@i@O{@UcAa@w@e@k@k@[i@o@w@o@yAW{@SmAMeAUkCOqAMy@Ok@[cASc@Ye@Ya@[_@e@g@WSg@Yw@g@y@]_AU}@UcA]o@]]Uc@]k@m@o@aAe@{@]y@Oo@My@QcAQkAi@eDa@gA]y@MO]a@c@e@a@c@{@o@q@g@iCyAEAsCiBkBiAwHoEyBiA}CsAm@Yu@i@YSa@[]_@We@a@q@Wu@_@gAcBuHo@sAk@_A]e@i@e@c@[gAo@AA{E_CsEgC{FqCkW}MiE}BeBu@q@Si@Q{@Qw@MiAUwEm@c@EKAg@Iy@Qa@Mk@Qc@O{@[qE{BuK{E_DyAgBo@yAe@wAWMC{AYkAQqC[mFy@sEiAsBq@_LyDyWeJgBi@cAi@}@]}@_@wAs@}@i@gBoA_C_BuIaHe@[y@o@y@e@y@_@w@]w@W{Bo@eFaAaDw@g@K_@I_A[y@[k@Um@[wAw@OIgImFiGcEeDqB_GqDg@_@u@]m@Sw@Oo@M{@?w@AyBPgCV_AJm@@g@?w@Gw@K{@Y_Ac@aKsGgE_CyE_CwImCuA[mCc@}AWmCYeCSyBMaAAgCAiADi@BoBB{@Bg@DkAJqKdBgBd@i@Je@NcXjJcBj@sAh@gCzAuA|@gCpBuAlAqAz@gAh@qAj@aATkF`AkAPwAPqR~CoOtBoBRiMpAwTxBkCXu\\nDsD`@g@FqAJYBa@CSEuAbGw@pCcAvCe@pAg@nAe@fAu@|Ay@`B_AbB_DfFa@n@e@t@KP_@l@q@fAgE`Hs@hA{@xAaCxDcAhBs@lAy@bBgAdCq@bBo@bBaCbGeAxByBdEu@nAaCjD}ArBa@d@cIdJqB|BUVe@h@]`@iBpBaA~@eB~AoDtCk@h@}AxAu@v@o@x@k@x@g@t@Y^S\\[f@]h@[d@MPKPCBq@bAeAdB_@l@oAlBY`@OTGHSXu@`AOPUXGHY^_AlAORQTGHIHq@z@c@p@g@|@Wj@Up@IXGNKd@ELKn@EXE`@IbAEpA@`ADbA@VLfAF`@F^FV\\vANh@Pv@Rt@V`AJ`@T~@^xAXnAPr@H^\\xAZrATbADPDNTbA\\rADPZlAdAjELj@`@zAXpALd@HZVdAHZHTPh@Xp@R`@pA`Ch@bAJRNXRh@Nf@Lj@Jn@FfAAh@Aj@Il@Kl@Ql@O`@Q`@Yb@WZa@`@YT[PQHUHYHa@Jq@Pe@Nk@Pi@N_@NuAd@{@Z}B|@c@PqAd@qAd@EBs@V]Li@T[JcA^[JYFa@Jg@FWBq@Jc@La@Ny@b@uAz@MHEBSLkAt@IDYL_@N]Js@P_@JWHc@RU?OHSLCBQJk@b@YPMFMFYJYHUBQNYBi@Dq@FK@U@g@D_@Dg@Hg@Hg@JE@YD}@JcALE?_AJ[@[Bu@@O@U?a@AM?QASAY@G?a@@]BA@]B[DE@]Fc@J_@LSH_@P_@Rc@Xc@Zc@`@gBdBUR[V[Vg@^e@VKFm@\\i@V}@\\y@XoA\\cAXe@N]LKDg@To@Xg@\\g@Za@XYRYVQN]\\_@`@CDk@r@UZKPSZY`@GJ[j@]r@Wn@Up@e@bB]nAGVa@xAELk@jBADg@dBe@`BW|@iCzIO`@Sf@QZKPORSTYV_@V]RcBr@c@Ra@T]V]^[\\GNIJO\\O^M`@I`@Gd@Ed@Cf@?f@@b@Bd@Db@@VDn@Fr@@BBd@Db@TpCVnDFn@B`@NdBBd@JfAJvAB\\BXFp@Ft@F|@LzADd@Bb@D`@LjB^~ED`@Fp@Dl@H|@JhAHnAF`A@h@@Z@^?`@Ab@Ap@Cl@IdBG`BCp@C|@Az@@v@Bz@@VB\\Fx@Dd@BLHp@BLFd@Np@Nt@Pn@Vv@`@`Ad@fA\\t@FL@J@HFNHRXp@\\t@\\v@Vp@Vl@Rh@JXTr@HXPf@ZfAz@|CZtAJd@Nn@Ln@N|@\\`Cr@pFJt@NjANjAN`A@FXbB^~Br@~DPdADNDTBHFTHZJ^X|@fDvJvAdEFPrA~DRj@b@lAn@dBNb@|@`CLf@Pv@F`@BLDh@Dp@@x@ArA?^?n@ArB?pD?t@Bv@Fr@BXLp@Nr@xAjFv@tCPj@Pb@T`@\\h@Z`@TTRNZh@LRFLHNf@jAnClG`@`ABTBJBLb@`Ad@dAb@bAh@pAFLTj@nAvCb@`AJVP^jC`GRf@P`@Td@T^PVRTPRX^RR@BPPRXT\\nA~BHLVd@NTNVTX`@f@n@p@t@z@f@h@NRLRLRJRHTHVFTDVBVBX@XAZ?^?R@NBNAN?P@^B`@D`@FXH^N^N\\l@hAHNd@|@HNFLJRZf@^j@HLRVx@bA`@j@\\f@Zl@b@x@FJFLXh@BBdApBDJFJj@hA`AfBlBpDbDhGFLFJdBdDPZrCnFFLHL^v@`CnEZl@\\j@JPHJPXPRTTLJVTTNRLVN|At@VLl@XjAj@PJZRXPXVPNVZRVRXNVTh@Pb@d@zAx@tCL`@H`@H`@F\\D`@Bb@Bj@?VB`ADr@H`ANbANv@Nn@Tt@Tl@Vd@Xh@Vb@LPLN^d@h@h@\\X\\V^Tp@d@d@Z\\XVVl@p@n@x@zAtBRXLP~BbDnAdBFJ|@nATZZ^f@t@~@nAh@v@`AtA^f@d@x@^t@r@dBhApCn@dBjCvGP\\P\\P^hB~CR`@Pb@L^Nf@Jl@Jt@Bh@BZ?B?F@@VjHB`@@V@j@?RAp@El@Kp@Mh@Of@Sh@c@jASh@Mh@Mz@Ip@?DEv@?p@?p@Dn@Fj@Jl@Pt@Vn@^z@`@x@BBHLJLTV^Zf@\\x@d@zA`Af@`@\\`@\\d@Zh@\\t@\\`A`@pAf@hBTt@X~@f@|Ah@vAn@|Ap@dB|FnMd@hAbAjChA`Cx@~A~DnHr@nAvApDz@tB~@`Bn@t@`ArAhAlB|@hB^hATt@Px@Nv@Jt@Fn@HjAJx@NtANrALp@Lt@bAlF^`DBh@DjABj@?n@CtF?^AJ?l@A|DDdCVdDf@lD^vBj@`DbApIRrBT~AHl@Hl@R`ABJPj@Tn@Zp@l@fA~@jArB~ApAt@tBj@jCLtBXlANz@VbBbA~AzAl@x@h@|@z@xCPdBJbBArBIrAe@vBi@zAmDrFmAbCWbASrAIbB@dB\\lCn@rCp@dEVlCFfCDpBD~BDpBDbBCnAIpASpAUrAWz@_@l@qAjB_EjDqCzCcAtA]p@Wx@e@jDU~DYbEYnDEz@@jARxCT~BFbBAhCCjCAz@BdALnBVpA`@rA~AnCp@jAdArAh@l@~@p@\\Vl@XpBr@bAZXHd@TB@bAb@`Al@jAz@~A`BjGhHr@x@|@|@x@t@t@j@`Aj@x@`@t@ZbFbBh@Rh@Xj@Z`@XXTb@^^`@j@r@`@l@Zj@FJZr@Vl@pBpFpAlDjDlJZv@X|@vAtDxEnM^z@l@nAh@~@`@n@`@j@Zd@`@b@f@p@lB`Cz@bArBdCtAzAfFpGjBrBf@f@NL\\ZnAbAbDfC|@x@n@n@b@n@^p@Vl@Rh@Rt@Rr@L~@HfAJzC`@hNBh@RfHp@zIJtAfAdODpA@x@Ap@?r@Ar@Er@Iz@Gt@Gp@Gx@Cj@Cv@Ap@Dt@Df@Jl@Hf@Nh@lE`JXj@Zr@Vr@Ld@Jf@NbALfAFx@RxB\\|Ap@xBr@`B~A`En@fAn@x@z@~@bBtA`DhC^Z~@|@dAhBx@jBd@tAt@jBpA|D~@lBxAdCt@zA~AnErA`Cz@fArAdA~An@zATrCJjFVdAH~@JZF~Cj@tD`AxCt@\\HhAVtCr@fFtA|BbAh@d@hCxBtBxA~Ap@|AVhCFlBBnEVnBZ`EdA|BlAr@x@fAfBr@xBRtAHhAJ|HB~BH|GJrC`@hIn@nFdCpM\\`B\\nAn@nC|@nD\\vA`BtJ~@dGl@`EFp@Db@Bh@@^@d@Al@Ab@Eh@Ef@WxBGd@AZC`@?^?Z@\\@d@D`@Hp@Hb@BFH`@Pp@Tj@P\\NVZ`@`@f@j@n@p@x@V`@R^LRL\\JVH`@Lf@Hh@Dh@BXBf@?`@A`@C\\Cf@E^G^Mv@WfAOz@Kj@Gd@E`@C\\Ab@A\\?j@@`@@b@Db@Fr@LfAZ`B@FN|@^xCLj@J^FTFPDPJRHNLVLVTf@P`@HPJZJd@HXF`@VrAF\\H\\Lb@N`@DNFNFNHNNXPX`@p@Vd@Rd@Pb@Pl@Rj@Vz@Xz@T|@Tz@Jb@H`@F^B\\Dh@@R@T@b@@l@Bj@DZBVDVFVFZFXHXNn@Pz@T~@R~@HZf@~BlFxUl@jCLj@Ll@Jr@Jv@Db@Bb@B\\Dd@@d@@b@?d@C`BCjAChADp@Fp@Jl@Pr@J^JZVn@LTNXRXd@l@b@d@d@\\XPXNb@N~@Vn@LzA^f@Jb@Dn@@Z@l@Ah@ERCd@KPGTKTKTMrAqApA}A`@g@`@e@^_@^_@xBuBTQ^UPIROTKVK^Mz@Mp@GTAV?~@D^Dx@PRFbAb@\\R`@\\NNTX`@d@JLR\\Zn@L^Tt@Nj@Jt@Hr@@V@h@?r@Ap@Cr@Ad@@z@Dx@F`AJn@Lb@Nf@\\|@f@vAF|@h@pBF\\B^?ZCXETIVGR@NBXHDVNZ\\\\f@"
+    },
+    "details": {
+      "shortTitle": "Copper Corridor Triangle",
+      "subtitle": "AZ-177 / AZ-77 / US-60 — Superior via Winkelman and Globe",
+      "region": "Pinal and Gila counties, AZ",
+      "highway": "AZ-177 / AZ-77 / US-60",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Watch for mining trucks and changing traffic around Globe. Check AZ511 for work zones.",
+      "waypoints": [
+        {
+          "lat": 33.29158,
+          "lng": -111.096425
+        },
+        {
+          "lat": 33.114131,
+          "lng": -110.957552
+        },
+        {
+          "lat": 33.010868,
+          "lng": -110.810183
+        },
+        {
+          "lat": 32.989857,
+          "lng": -110.769695
+        },
+        {
+          "lat": 33.1911,
+          "lng": -110.805501
+        },
+        {
+          "lat": 33.360317,
+          "lng": -110.735979
+        },
+        {
+          "lat": 33.391647,
+          "lng": -110.784065
+        },
+        {
+          "lat": 33.362375,
+          "lng": -110.974893
+        },
+        {
+          "lat": 33.29158,
+          "lng": -111.096425
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/superior-winkleman-globe-triangle",
+        "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Superior",
+      "endName": "Superior"
+    }
+  },
+  {
+    "state": "AZ",
+    "title": "Sonoita grasslands on SR 83",
+    "highway": "AZ-83",
+    "description": "Follow SR 83 north from the SR 82 junction in Sonoita. Cross the rolling grasslands and pass Sahuarita Road before the I-10 interchange.",
+    "start": {
+      "lat": 31.680014,
+      "lng": -110.655789
+    },
+    "via": [
+      {
+        "lat": 31.769707,
+        "lng": -110.683399
+      },
+      {
+        "lat": 31.862291,
+        "lng": -110.690932
+      }
+    ],
+    "end": {
+      "lat": 31.997903,
+      "lng": -110.686855
+    },
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "accessNote": "Watch for animals and changing visibility on the rolling grades. Check AZ511 before departure.",
+    "photos": [
+      {
+        "title": "Sonoita Hills.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Sonoita_Hills.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sonoita_Hills.jpg",
+        "attribution": "cobalt123",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Hills north of Sonoita — cobalt123, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "Sonoita Arizona 2014.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Sonoita_Arizona_2014.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sonoita_Arizona_2014.JPG",
+        "attribution": "The Old Pueblo",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Main junction in Sonoita — The Old Pueblo, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/arizona-state-route-83-from-sonoita-to-sahuarita-road",
+      "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89"
+    ],
+    "distanceKm": 39.51,
+    "durationMinutes": 35,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 39.51,
+      "durationMinutes": 35,
+      "polyline": "aoj`EtmkbT?Cy@AI?{@?iB@yE?{LCqQSeEEgBA}RMkSS}HAqIAkm@J}a@JaIEuD?wDAoQFuK`@_Il@cH~@oFv@gEv@}FbBiJrC_JtDcGrCEBC@KDcFjCsDpBaMtG}@d@yEdCOJ[NaUpLEB}e@nWw_@dSMFuBfA}HdEoKtFwP~I_VfM_KhFcNlHoBfA{A|@kAp@wBpAoG~DeCzAcChBiAx@gAx@qB|AiL`J}@n@}DxCcPlM{HlGuB`BkA~@kF`E_DfCqB~Am@b@u@h@kBnA}AbAKHqCzAcCvAq@^[NaAh@kAh@wBbAsBx@wBx@}B~@}@d@UH}EdBq@VaHzBgA`@mA`@[Fg@L_@HWDc@Di@Di@HgCPy@Hc@Jg@La@L]Na@Re@VqBlAo@^a@Rk@Vi@Pa@Ji@Ne@Je@JuB\\g@Jc@Ja@Lk@R_@La@Tc@Ve@^_@Zc@b@c@f@_@d@[d@QZU^Yj@a@v@k@dAW`@Y`@]`@_@\\g@d@[V_@Va@Ve@X{BzAwLlG{Ax@qEbCmAp@m@X[Lw@Zq@Tc@No@Pe@Le@Lo@Ls@Lo@Hw@Hq@Hq@Dg@@k@Bq@@m@?y@Ao@Cu@Cw@Gs@GkAMu@MmAWmBa@kAWq@Mk@Eo@Ig@Es@Ao@?s@B{@Fm@Js@Nw@Pk@Py@`@i@Vo@`@a@\\w@t@sAnA_BbBiAdA_@Xk@Xa@L_@He@H_@B[@k@Cc@Gc@K[Ie@SyAs@k@Wg@Qa@Me@Eg@Ck@@i@Dk@Ji@NyAd@}@Xc@Ja@Dc@?_@A]E[G_@K[M[O[S]YW[SYU]O]M_@Me@Ie@Iw@Kq@Ms@]sBIo@Eq@Es@CaAA_AB{B?q@Cw@Eq@Em@O_AOs@CQo@wCsA{GgCyLQs@MYGOGKMSw@_Aq@g@m@Yk@Kk@IaA?wHN_W`@}AAsA[mAm@}@{@sDcFw@s@cAk@cAUuAMo@Ae@AeGGgGEU?a@Ac@EUCc@Ig@Oi@QiDuAsAk@eDqAc@Qk@UqEiBqCgA{EmBmFwBgCeAu@[cCaA{GkCuAk@q@W_@Q[KYQUO[SYQ_@[]YUUWWgAoAw@_A[[YYQMSO]U]Oa@Qi@Qc@Q[K_AWa@K}@o@aAcAwBwCaAm@gAWaDo@yAu@u@}@i@mAwDwK_BcFSo@Ok@Ou@Ku@O}AOsDG}AMqAQoAQ}@_@}Ac@sAm@qAo@mAi@y@]c@oAsA_CcBcCmA{A]_C]_DOcGBqCOuAa@gAe@iA{@uAmA_@]e@e@e@]g@[k@Yo@ScBY}AEkMc@]CQAy@GwCc@cCs@{Bs@uC{AcBgA}BoBoFcG_D_DcAaAmDqCyAmAyD_CaBaAyAy@gJ{DMEkCy@iJsBu@K}Cc@wG}@m@EUEOEaAQkCa@wA]qAg@wAu@uA}@uAaAuAu@iBu@wBa@mS_DcEk@aD_@e@GkJ}AOEcDs@mBk@_AWuCiAOG}@]oAe@{GsCkHyCkAe@o@WkBo@{@Uc@My@Us@Ok@M_BU}@Ma@EsAM}AK{@CaACy@A{@?{@?{@BcADQ@_@B[BoD^eLlAsC\\eFn@uBZqB\\cB^eH~A}FdBgw@zUuBn@ODcGhBaEpA}DnAcFxAuNnEcJnCcD`AyBp@g@N[JaAX{H`C_ZdJgWbI[J_AX_AX_AXCBwF`BcKrCwH|BiGlB[J}@X]Jo]jKoOvEoGnB{FhByPdFuPfF}IlCcF~AaGhBYJcIpCgTtIwB|@gIfD@@"
+    },
+    "details": {
+      "shortTitle": "Sonoita grasslands on SR 83",
+      "subtitle": "AZ-83 — Sonoita to South of Interstate 10",
+      "region": "Santa Cruz and Pima counties, AZ",
+      "highway": "AZ-83",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Watch for animals and changing visibility on the rolling grades. Check AZ511 before departure.",
+      "waypoints": [
+        {
+          "lat": 31.680014,
+          "lng": -110.655789
+        },
+        {
+          "lat": 31.769707,
+          "lng": -110.683399
+        },
+        {
+          "lat": 31.862291,
+          "lng": -110.690932
+        },
+        {
+          "lat": 31.997903,
+          "lng": -110.686855
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/arizona-state-route-83-from-sonoita-to-sahuarita-road",
+        "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Sonoita",
+      "endName": "South of Interstate 10"
+    }
+  },
+  {
+    "state": "AZ",
+    "title": "Kayenta to the Utah line",
+    "highway": "US-163",
+    "description": "Head north on US 163 from US 160 in Kayenta. Look for Agathla Peak and Owl Rock on the approach to Monument Valley. This route stays on the highway and ends before the Utah line.",
+    "start": {
+      "lat": 36.708702,
+      "lng": -110.247859
+    },
+    "via": [
+      {
+        "lat": 36.805248,
+        "lng": -110.232815
+      },
+      {
+        "lat": 36.930306,
+        "lng": -110.22142
+      }
+    ],
+    "end": {
+      "lat": 36.997642,
+      "lng": -110.175989
+    },
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "accessNote": "Watch for blowing sand. Stay on US 163. The tribal park drive and side roads are outside this ride.",
+    "photos": [
+      {
+        "title": "2013-09-22 13 27 44 View north along U.S. Route 163 towards Agathla Peak and Owl Rock with dust and sand blowing across the highway.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/2013-09-22_13_27_44_View_north_along_U.S._Route_163_towards_Agathla_Peak_and_Owl_Rock_with_dust_and_sand_blowing_across_the_highway.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2013-09-22_13_27_44_View_north_along_U.S._Route_163_towards_Agathla_Peak_and_Owl_Rock_with_dust_and_sand_blowing_across_the_highway.JPG",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Agathla Peak and Owl Rock in blowing dust — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "2013-09-22 13 38 15 View north along U.S. Route 163 towards Monument Valley.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/2013-09-22_13_38_15_View_north_along_U.S._Route_163_towards_Monument_Valley.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2013-09-22_13_38_15_View_north_along_U.S._Route_163_towards_Monument_Valley.JPG",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "North toward Monument Valley — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "sources": [
+      "https://ridermagazine.com/riding-in-the-shadow-of-giants-monument-valley-by-motorcycle/",
+      "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89"
+    ],
+    "distanceKm": 37.15,
+    "durationMinutes": 34,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 37.15,
+      "durationMinutes": 34,
+      "polyline": "kt`_Fbx{_TcExBaCrAcB~@s@`@uBhAqBhA}Ax@}DxBaAh@cGbD{DxByAt@}GtDgDjBwEhC_FlCsEdCgA\\aARsADo@Aq@Gu@O[GqAk@OIMKiA}@}@eAo@kA_@gAYcAw@{CaAcEuAyFSy@oAgFuBuI_@}A[iASs@K[O_@M]Se@a@_Ac@aAa@w@e@w@_@m@s@cAm@w@UWo@o@qCeCeA_AeFsEiEwDe@a@YWMM]]QOQQ_@_@_@]WUmAoAw@w@u@s@}@w@o@m@gAaAaFmEQO[Y[Wa@_@]Ya@_@_@]SQWWAAi@k@_@c@a@e@W[QUc@k@]i@SY]i@e@w@]g@]k@a@m@qHcLmAkB}AwB{A_BiB}A}AgAmBoA}FwD{GaE_CcAqEeA}C[yCIgBFcPbAqIp@{SnAyOdAcEXaJn@mId@mCRiBN_CN}DXgMx@wIj@yF^uCRsDTcEXiPfA}Hh@mHd@eQjAsWhBcRdAgJn@sNbAaIh@cLr@_DXuBNkBN}Jn@wAHcLn@sUdBqMv@gL|@qKp@{Dl@oDhAoJfEkQtHyE|BcDzBsBjByOxSiJnLoHnJmB~CiB|DaBxD_CvFiAnCyD|IiEvJyDxJmAbDkAdGg@~Dm@fJWxCS`Ba@fBs@fBo@lA}CpCqSfOeM~IcDhCkB`A_Cj@mCBkLJkDDoCAaCQgB]sAi@mK_G_K{FaSsL{OcJgHcEqKmG_RkKkEiCaFyCwHmE}FoDsIuEqCkBwBoAuAw@oBgAmIwEmPoJyFgDaPgJsK}Fg[eQaJaFaQmJ}PmJcPyIgIgEgSeLmLmGwYePmJmF}HcEcSuKy]}RcKiGiC}Aa@]yJcG{HiF_QiKwGqEoIkFuLaIkN{JuN}JuIiGuN}JWQKI[WqCuBmJmGsGwE{IgGiZ}S}PyL}[eUoIaGqJ{GiFuD_H}E_EuCab@uY{BkAeBo@aBi@wC{@wCy@uDeA_Cq@qUuGwDgAsc@cM"
+    },
+    "details": {
+      "shortTitle": "Kayenta to the Utah line",
+      "subtitle": "US-163 — Kayenta to Arizona–Utah line",
+      "region": "Navajo County, AZ",
+      "highway": "US-163",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Watch for blowing sand. Stay on US 163. The tribal park drive and side roads are outside this ride.",
+      "waypoints": [
+        {
+          "lat": 36.708702,
+          "lng": -110.247859
+        },
+        {
+          "lat": 36.805248,
+          "lng": -110.232815
+        },
+        {
+          "lat": 36.930306,
+          "lng": -110.22142
+        },
+        {
+          "lat": 36.997642,
+          "lng": -110.175989
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/riding-in-the-shadow-of-giants-monument-valley-by-motorcycle/",
+        "https://www.arcgis.com/home/item.html?id=981f821037564077b129ebcff2ddde89"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Kayenta",
+      "endName": "Arizona–Utah line"
+    }
+  }
+]

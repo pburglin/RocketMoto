@@ -109,7 +109,7 @@ test('RM-001: combined reviewed catalog preserves route details and unique photo
   const credits = JSON.parse(readFileSync('public/commons-credits.json', 'utf8'));
   const { sql, counts } = buildCatalogImport(rows, owner);
   const payload = extractPayload(sql);
-  assert.deepEqual(counts, { routes: 6, photos: 12, tags: 18 });
+  assert.deepEqual(counts, { routes: 9, photos: 18, tags: 27 });
   assert.equal(payload.length, rows.length);
   const titles = new Set<string>();
   const files = new Set<string>();

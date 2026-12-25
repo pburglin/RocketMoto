@@ -650,3 +650,34 @@ test('cached and live geometry share the import audit’s 5 km segment limit', a
     assert.equal(live.polyline, geometry);
   }
 });
+
+test('live Commons uses the credit parser for required authors, safe links and public domain exceptions', async () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const candidate = makeCandidate({ state: 'FR', photos: ['File:Mesa_raymine.jpg'] });
+  const check = async (extmetadata: object) => {
+    const image = { mime: 'image/jpeg', width: 1600, height: 900, extmetadata };
+    const { results } = await validateCandidates([candidate], existing, { liveCommons: true }, async () =>
+      Response.json({ query: { pages: { '1': { title: 'File:Mesa raymine.jpg', imageinfo: [image] } } } }));
+    return results[0];
+  };
+  const by = {
+    LicenseShortName: { value: 'CC BY 2.0' },
+    LicenseUrl: { value: 'https://creativecommons.org/licenses/by/2.0/' },
+  };
+  for (const meta of [by, { ...by, Artist: { value: 'Own work' } }]) {
+    const missing = await check(meta);
+    assert.equal(missing.status, 'needs_review');
+    assert.equal(missing.commonsChecks[0].ok, false);
+    assert.deepEqual(missing.commonsChecks[0].issues, ['missing_author']);
+    assert.ok(missing.warnings.includes('commons_verified_below_min:0/1'));
+  }
+  const credited = await check({ ...by, Attribution: { value: '<b>Jane &amp; Co</b>' } });
+  assert.equal(credited.status, 'ready');
+  assert.equal(credited.commonsChecks[0].artist, 'Jane & Co');
+  const unsafe = await check({ ...by, Artist: { value: 'Jane' }, LicenseUrl: { value: 'https://example.org/' } });
+  assert.equal(unsafe.status, 'needs_review');
+  assert.ok(unsafe.commonsChecks[0].issues.includes('missing_license_url'));
+  const pd = await check({ LicenseShortName: { value: 'Public domain' } });
+  assert.equal(pd.status, 'ready');
+  assert.equal(pd.commonsChecks[0].artist, null);
+});

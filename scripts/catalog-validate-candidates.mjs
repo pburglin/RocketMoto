@@ -18,7 +18,7 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseCommonsUploadUrl } from './commons-credits.mjs';
+import { normalizeExtMetadata, parseCommonsUploadUrl } from './commons-credits.mjs';
 import { decodePolyline5 } from './catalog-corridors.mjs';
 import { PATH_AUDIT_EXCESSIVE_GAP_KM } from './catalog-reconcile.mjs';
 
@@ -861,10 +861,6 @@ function extractCommonsTitle(rawRef) {
   return null;
 }
 
-function stripHtml(value) {
-  return String(value ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-}
-
 async function checkCommonsFile(fileTitle, fetchImpl) {
   const url = new URL('https://commons.wikimedia.org/w/api.php');
   url.searchParams.set('action', 'query');
@@ -894,16 +890,14 @@ async function checkCommonsFile(fileTitle, fetchImpl) {
   const mime = String(info.mime ?? '').toLowerCase();
   const width = Number(info.width ?? 0);
   const height = Number(info.height ?? 0);
-  const meta = info.extmetadata ?? {};
-  const license = stripHtml(meta.LicenseShortName?.value ?? meta.UsageTerms?.value ?? '');
-  const artist = stripHtml(meta.Artist?.value ?? '');
-  const licenseUrl = stripHtml(meta.LicenseUrl?.value ?? '');
-
-  const issues = [];
+  const fileKey = fileTitle.slice('File:'.length).trim().replace(/\s+/g, '_');
+  const { credit, issues: creditIssues } = normalizeExtMetadata(fileKey, info);
+  const issues = creditIssues.map(issue => issue.code);
+  const license = credit?.license ?? null;
   if (!ALLOWED_IMAGE_MIME.has(mime)) issues.push(`disallowed_mime:${mime || 'missing'}`);
   if (width < MIN_PHOTO_WIDTH) issues.push(`width_below_${MIN_PHOTO_WIDTH}:${width}`);
   if (width <= height) issues.push(`not_landscape:${width}x${height}`);
-  if (!license || DISALLOWED_LICENSE_RE.test(license) || !ALLOWED_LICENSE_RE.test(license)) {
+  if (credit && (DISALLOWED_LICENSE_RE.test(license) || !ALLOWED_LICENSE_RE.test(license))) {
     issues.push(`license_unverified:${license || 'missing'}`);
   }
   if (/The_Coasting_Pilot|Barbed_wire_\(21583514911\)|high_altitude-low_opening_student_pulls_his_rip_cord/i.test(fileTitle)) {
@@ -916,10 +910,10 @@ async function checkCommonsFile(fileTitle, fetchImpl) {
     mime,
     width,
     height,
-    license: license || null,
-    licenseUrl: licenseUrl || null,
-    artist: artist || null,
-    ok: issues.length === 0,
+    license,
+    licenseUrl: credit?.licenseUrl ?? null,
+    artist: credit?.author ?? null,
+    ok: Boolean(credit) && issues.length === 0,
     issues,
   };
 }
