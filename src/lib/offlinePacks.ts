@@ -1,3 +1,4 @@
+import { reviewedRoadGuidance } from './roadGuidance.ts';
 import { haversineKm } from './geo.ts';
 import {
   decodeValidatedRouteRoadCache,
@@ -204,6 +205,7 @@ export function buildOfflineRoutePackage(params: {
     });
   }
 
+  const guidance = reviewedRoadGuidance(route);
   const sanitizedConditions: OfflineConditionItem[] = [
     ...(route.roadNotes?.trim()
       ? [{
@@ -214,6 +216,13 @@ export function buildOfflineRoutePackage(params: {
           reportedAt: route.updatedAt ?? route.createdAt ?? downloadedAt,
         }]
       : []),
+    ...(guidance ? [{
+      id: `guidance-${route.id}`,
+      label: 'Road surface and restrictions',
+      details: guidance.text,
+      source: 'route_note' as const,
+      reportedAt: guidance.reviewedAt,
+    }] : []),
     ...sanitizedExternalConditions,
   ];
 
@@ -228,7 +237,7 @@ export function buildOfflineRoutePackage(params: {
     durationMinutes: route.durationMinutes,
     elevationGainFt: route.elevationGainFt,
     peakElevationFt: route.peakElevationFt,
-    roadNotes: route.roadNotes,
+    roadNotes: guidance ? [route.roadNotes, guidance.text].filter(Boolean).join('\n\n') : route.roadNotes,
     pathStatus,
     trackSource: effectiveSource,
     alignmentChecked: effectiveSource === 'saved_road',

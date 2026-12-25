@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Moki Dugway review · 20:49 Arizona
+
+- RM-003, 107, 301. [UDOT and Utah Roads](road-evidence.md#moki-dugway-state-inventory--december-24-2026) support the full SR 261 portion in both directions within 5 m. Check the unnamed final approach separately. Added sourced guidance and dated offline notes. Local Chrome at 390 and 1366 px verified three links, three Maps stops, all 796 GPX points and both saved notices with networking disabled after loading the offline page. Physical device cold start remains open. 433 tests, typecheck and build passed.
+
 ### Arizona centerline review · 20:44 Arizona
 
 - RM-003. [State and county evidence](road-evidence.md#arizona-state-and-county-centerlines--december-24-2026) covers the outstanding eastern Rim Road section and both Middlemarch approaches. All 699 Rim samples matched both datasets within 17 m. Swift Trail ends on the Riggs Flat campground road. East Rucker Canyon Road explains the ride title but the Price Canyon endpoint discrepancy remains. Replayed five complete exports with the new offline CLI. 432 tests, typecheck and build passed. No track edits.

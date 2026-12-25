@@ -13,6 +13,7 @@ import {
   listOfflinePacks,
   saveOfflinePack,
 } from '../src/lib/offlinePacks.ts';
+import { reviewedRoadGuidance } from '../src/lib/roadGuidance.ts';
 import type { StorageLike } from '../src/lib/ridePlanner.ts';
 import type { RouteItem } from '../src/types.ts';
 
@@ -321,4 +322,40 @@ test('RM-003/301: legacy verified downloads are rechecked in memory before displ
   assert.deepEqual(loaded.trackPoints, SAMPLE_ROUTE.waypoints);
   assert.match(loaded.gpxXml, /Waypoint mismatch/);
   assert.equal(legacy.gpxXml, '<gpx/>');
+});
+
+test('RM-003/107/301: Moki Dugway guidance requires both identifiers and keeps original notes and links separate', () => {
+  const route = Object.freeze({
+    ...SAMPLE_ROUTE,
+    id: 'ed55d92b-6c39-4930-9d28-e45805a50836',
+    title: 'Moki Dugway',
+    roadNotes: 'Gravel switchbacks. Watch for traffic.',
+  });
+  for (const other of [{ ...route, id: 'copy' }, { ...route, title: 'Moki Dugway detour' }]) {
+    assert.equal(reviewedRoadGuidance(other), null);
+    const plain = buildOfflineRoutePackage({ route: other });
+    assert.equal(plain.roadNotes, route.roadNotes);
+    assert.equal(plain.conditions.length, 1);
+  }
+
+  const guidance = reviewedRoadGuidance(route);
+  assert.ok(guidance);
+  assert.deepEqual(guidance.sources.map(source => source.url), [
+    'https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0',
+    'https://connect.udot.utah.gov/wp-content/uploads/2019/11/Secondary-Highway-Restriction-map-NEW-1-1.pdf#page=2',
+    'https://www.blm.gov/sites/blm.gov/files/Utah_Cedar_Mesa_Trip_Planner.pdf',
+  ]);
+  const pack = buildOfflineRoutePackage({ route, downloadedAt: '2026-12-26T16:00:00Z' });
+  assert.ok(pack.roadNotes.startsWith(route.roadNotes));
+  assert.ok(pack.roadNotes.includes(guidance.text));
+  assert.equal(pack.conditions[0].details, route.roadNotes);
+  const note = pack.conditions[1];
+  assert.equal(note.source, 'route_note');
+  assert.equal(note.reportedAt, guidance.reviewedAt);
+  assert.equal(note.details, guidance.text);
+  assert.match(note.details, /paved.*improved.*6\.97 to 9\.68/);
+  assert.match(note.details, /UDOT prohibits oversize or overweight vehicles or loads between reference posts 7 and 10/);
+  assert.match(note.details, /Check current restrictions/);
+  assert.match(note.details, /Visit with Respect.*designated roads/);
+  assert.doesNotMatch(note.details, /https?:|grade|%/i);
 });

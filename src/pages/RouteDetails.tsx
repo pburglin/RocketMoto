@@ -50,6 +50,7 @@ import {
 import { loadRouteRoadCache } from '../lib/roadCache';
 import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
 import { assessRouteConfidence, buildRouteDownload, type RouteProvenanceMeta } from '../lib/routeConfidence';
+import { reviewedRoadGuidance } from '../lib/roadGuidance';
 import { buildRideBriefing } from '../lib/rideBriefing';
 import {
   formatConditionAge,
@@ -396,6 +397,7 @@ export function RouteDetails() {
   }
 
   const stats = getRouteStats(route);
+  const guidance = reviewedRoadGuidance(route);
   const creator = state.users.find((u) => u.id === route.createdBy);
   const isAuthor = activeUser?.id === route.createdBy;
   const comments = state.comments.filter((c) => c.routeId === route.id);
@@ -624,6 +626,18 @@ export function RouteDetails() {
                     Road guidance notice
                   </strong>
                   <span>{normalizeDisplayText(route.roadNotes)}</span>
+                  {guidance && (
+                    <>
+                      <p style={{ margin: '0.65rem 0' }}>{guidance.text}</p>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
+                        {guidance.sources.map(({ label, url }) => (
+                          <a key={url} href={url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                            {label}
+                          </a>
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 

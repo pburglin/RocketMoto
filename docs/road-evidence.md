@@ -211,3 +211,13 @@ node scripts/audit-agency-export.mjs --track track.json --agency features.json
 ```
 
 The command returns counts in both directions and per-feature summaries. It rejects service errors, transfer-limit flags, duplicate or missing object IDs and incompatible coordinate systems. A broad Swift Trail request returned exactly 1,000 features with the transfer limit flag. The final comparison used a fresh query restricted to the listed IDs.
+
+## Moki Dugway state inventory · December 24, 2026
+
+The [saved ride](https://rocketmoto.us/routes/ed55d92b-6c39-4930-9d28-e45805a50836) travels south. The [UDOT route network](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) measures SR 261 in the opposite direction. Object 2451, route 0261PM, spans US 163 to SR 95. Compare the saved line at zero-based vertices 44 through 726 inclusive. Both junctions are within 4 m of these vertices. All 528 track samples and all 527 UDOT samples were within 5 m of the other line. The track stays on the highway through the switchbacks. The [feature inventory](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Highway_Feature_Inventory/FeatureServer/0) locates the separate Valley of the Gods turn at measure 6.434.
+
+The full 64.62 km track includes about 6.71 km before the SR 95 junction and 5.29 km after US 163. Combining UDOT objects 3090, 2451 and 3107 covers 639 of 648 ride samples within 100 m. Maximum offset is 397.2 m. A public OSRM check of the finish returned Main Avenue, East 3rd Avenue and unnamed roads. Verify destination and public access to that final approach before endorsing the complete ride. Preserve the original.
+
+[Utah Roads](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0) returned 103 contiguous HWY 261 segments. Sorted by DOT_F_MILE, the surface code is P (paved) from 0 to 6.96657114, I (improved) to 9.677 on object 358637, then P to 32.691. The saved notes describe gravel. Improved alone does not specify aggregate or grade. Keep the mixed classification. The UDOT network and Utah Roads use slightly different end measures. Do not interpolate exact surface boundaries from overall ride mileage.
+
+[UDOT secondary restrictions](https://connect.udot.utah.gov/wp-content/uploads/2019/11/Secondary-Highway-Restriction-map-NEW-1-1.pdf#page=2) prohibit oversize or overweight vehicles or loads at reference posts 7–10. The [BLM Cedar Mesa guide](https://www.blm.gov/sites/blm.gov/files/Utah_Cedar_Mesa_Trip_Planner.pdf) directs visitors to designated roads. Check current restrictions before riding. Exact posted grade remains unresolved.
