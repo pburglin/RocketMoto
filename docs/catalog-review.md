@@ -286,3 +286,7 @@ The reviewed briefing report requires 407 rides per field to meet 95%. Distance 
 ### December 25, 2026 · 429 public routes
 
 The 415-route sweep and 14 individual additions cover all 429 unique public IDs in Explore and direct-link results. No duplicate IDs. Repeat the sweep after the last import. The 95% target requires 408 rides per field. Distance and duration each cover 429, surface 305, difficulty 295, elevation gain, peak and profile 251 each, direction and surface breakdown 36 each, technical sections 20.
+
+### December 25, 2026 · 430 public routes
+
+The 415-route sweep and 15 individual additions cover all 430 unique public IDs in Explore and direct-link results. No duplicate IDs. Repeat the sweep after the last import. The 95% target requires 409 rides per field. Distance and duration each cover 430, surface 306, difficulty 296, elevation gain, peak and profile 252 each, direction and surface breakdown 36 each, technical sections 20.
