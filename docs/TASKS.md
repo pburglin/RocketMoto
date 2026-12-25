@@ -8,6 +8,11 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Morocco rehearsal · 19:28 Arizona
+
+- RM-002, 003. [Four Morocco rides](catalog/README.md#morocco--december-24-2026) passed duplicate and road-reference checks. The isolated database inserted four routes, stages, caches and photos plus twelve tags. Repeat inserted zero. Mobile and desktop Chrome preserved all six stops per route in Maps links and all 7,021 GPX points. The live Morocco count remains 21.
+- Across the 19 local additions, confirmed 19 caches and 28 photos. Rechecking OSRM matched all saved polylines exactly. Commons checks passed for 28 images. Of those, 23 had coordinates within 413 m and five lacked location data. 366 tests passed, plus typecheck, build and whitespace checks. No live database changes. Supabase CLI still lacks access.
+
 ### UK rehearsal · 19:22 Arizona
 
 - RM-002, 003. [Four Scottish routes](catalog/README.md#scotland--december-24-2026) passed duplicate checks, road and photo review after removing three U-turns. Local Supabase inserted four rides, four stages, four caches, four photos and twelve tags. Repeat inserted zero. The UK count remains 21 pending live verification.

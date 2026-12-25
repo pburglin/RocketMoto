@@ -699,3 +699,45 @@ test('French motorcycle evidence is limited to the reviewed Estérel itinerary a
     guide.replace('itineraire', 'another/../itineraire'), guide + '#page=1&other',
   ]) assert.equal(hasRiderSource([other]), false, other);
 });
+
+test('Commons geotag checks measure the nearest route segment and warn only beyond 5 km', async () => {
+  const candidate = makeCandidate({ state: 'MA', start: osrmStart, end: osrmEnd, photos: ['File:Road.jpg'] });
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  async function check(lat: unknown, lng: unknown, coordinates?: object[], liveOsrm = true) {
+    const { results } = await validateCandidates([candidate], existing, { liveCommons: true, liveOsrm }, async (url: URL) => {
+      if (url.hostname === 'router.project-osrm.org') {
+        return Response.json({ code: 'Ok', routes: [osrmRoute], waypoints: osrmSnaps });
+      }
+      assert.equal(url.searchParams.get('prop'), 'imageinfo|coordinates');
+      const extmetadata = {
+        LicenseShortName: { value: 'Public domain' },
+        GPSLatitude: { value: lat }, GPSLongitude: { value: lng },
+      };
+      const imageinfo = [{ mime: 'image/jpeg', width: 1200, height: 900, extmetadata }];
+      return Response.json({ query: { pages: { '1': { title: 'File:Road.jpg', imageinfo, coordinates } } } });
+    });
+    return results[0];
+  }
+
+  // Midpoint of the final segment, more than 2 km from any vertex.
+  const onRoute = await check('38.56', '-120.2');
+  assert.equal(onRoute.commonsChecks[0].routeDistanceMeters, 0);
+  assert.equal(onRoute.status, 'ready');
+  const close = await check(38.62496, -120.2);
+  assert.equal(close.status, 'ready');
+  assert.equal(close.commonsChecks[0].routeDistanceMeters, 5000);
+  const far = await check(38.62497, -120.2);
+  assert.equal(far.status, 'needs_review');
+  assert.equal(far.commonsChecks[0].ok, true);
+  assert.deepEqual(far.blockers, []);
+  assert.equal(far.commonsChecks[0].routeDistanceMeters, 5001);
+  assert.equal(far.warnings[0], 'commons_photo_over_5km:File:Road.jpg:5001m');
+  const fallback = await check(undefined, undefined, [{ lat: 38.56, lon: -120.2 }]);
+  assert.equal(fallback.commonsChecks[0].routeDistanceMeters, 0);
+  for (const missing of [await check(null, ''), await check(undefined, -120.2), await check('bad', -120.2),
+    await check(91, -120.2), await check(0, 0, undefined, false)]) {
+    assert.equal(missing.status, 'ready');
+    assert.equal(missing.commonsChecks[0].routeDistanceMeters, null);
+  }
+  assert.equal((await check(0, 0)).status, 'needs_review');
+});

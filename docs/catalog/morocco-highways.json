@@ -1,0 +1,426 @@
+[
+  {
+    "state": "MA",
+    "highway": "RN10",
+    "title": "Taliouine to Tazenakht",
+    "description": "Ride east from the saffron-growing area around Taliouine across the high country to Tazenakht on the N10.",
+    "accessNote": "Check mountain weather and fuel availability before leaving Taliouine.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/n10-taroudannt-ouarzazate",
+      "https://fr.wikipedia.org/wiki/Route_nationale_10_(Maroc)"
+    ],
+    "photos": [
+      {
+        "title": "Taliouine.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Taliouine.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Taliouine.JPG",
+        "attribution": "Julian Nyča",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Taliouine — Julian Nyča, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "start": {
+      "lat": 30.531132,
+      "lng": -7.916854
+    },
+    "end": {
+      "lat": 30.57648,
+      "lng": -7.205095
+    },
+    "via": [
+      {
+        "lat": 30.501726,
+        "lng": -7.876179
+      },
+      {
+        "lat": 30.471987,
+        "lng": -7.732833
+      },
+      {
+        "lat": 30.464631,
+        "lng": -7.616476
+      },
+      {
+        "lat": 30.465491,
+        "lng": -7.414721
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 83.17,
+    "durationMinutes": 82,
+    "tags": [
+      "street",
+      "scenic",
+      "mountain"
+    ],
+    "roadCache": {
+      "distanceKm": 83.17,
+      "durationMinutes": 82,
+      "polyline": "qbjyDhgio@LiBNuBBi@b@mGT}CF}@XgEHoAFoAF_AVmE`@_GLuANm@Xs@`@w@\\e@f@k@bAm@fA_@pJwBfA_@`@W`@_@h@{@bJkTrC{GbDmI\\_Af@mAVaARaALeA@gACoBOiAm@_D{AkGMc@Kc@eGoWyFmVwBeJg@sB]sB_@sBYyAq@iEWyBQ{BYoEIaAAW@YHe@L]Zi@^m@BErDiGJSRWNI\\MXCt@?dC@ZBb@B|@JhAJ~Fl@^@PAVKNKRSJUPi@@C\\{@VWPKd@OXAp@@z@?x@?\\FJNHRBRCVEPQNe@RuA`@o@b@]b@Of@Mv@QjAEf@AZBTJPHDJBJ@LAPGTWxAsBROPEXCP@LBRHZL`CtAt@\\ZJd@HnALzC\\r@L^LVRbA|@jAhA\\`@H\\VdAb@|BZtANb@T`@XVVNZNl@FhEf@jBP^ATCVEh@UtCyA\\SVUTa@Te@Nw@^_BdAwCnDsJlBoFXu@Tg@RWTUVQXG\\GbCMv@O\\MXYT]Tk@Tu@Tc@FIRQXGXCXB^P`GzDvDfCZRRLJ@N?NILMHQ@Q?YEa@a@eD@]LULKLCJ?L@HDHHJTlBpGNh@Dd@PnEBf@?TCXEh@KdAEh@?h@@`@Ff@Fj@Jl@Nh@Tl@`@n@\\b@b@b@^TlNvGTFf@FX?b@C`@GZG`@QZU\\YlAgBf@q@XQZQXKd@If@C\\@xDJf@CRC\\GXI^U`@]^]V_@X{@Jo@Fm@Ck@Cc@y@cEEa@CY?_@@YBWBYFSJc@N_@d@u@VS^Y|@g@pYaOt@]n@a@FGTU`@g@\\i@Vi@Vw@P_AbBoKDg@B]Aa@Ac@E]Ic@Sy@Sg@a@cA]_AMg@Mg@I_@Mu@m@oFEg@Ag@B{@D{@HaARiAPq@Vm@^u@vJoOxHkLd@s@h@m@nVqZfK{L`e@qk@n@w@dAyA|@wBf@wAx@uD|@eEl@uCd@uB~FcXdHk\\F]VcAR}@rGwYnA}FvEyTFa@DW@]B[?c@Ao@Cg@E_@ESGYKYWm@Ug@o@eA{DwFUc@Yo@_@iAYeAYqBYeCGo@Ey@@mBN_EfBi]dCcg@lBi_@DaABy@@qA?uAEuAI}@K{@OeAc@}BqCeN}@eEuAuGu@cDaB}HuM}n@[wAESWmAk@cCs@sDwBmKcB}HI]q@iDg@gCyB}JOo@wBsKi@kCOu@uAoGoA}FeBkIcEeS{DqQUaBGk@IoAEcA?m@@cAD_AH_AViBVkBb@wCpHeh@n@mEb@}Cd@eDt@kFf@}CHe@vA}Kb@gDRuA\\qA^wA|AeEzDgK`CyGtE}M`BwEjBaFbMg^f@mAN_@LUX[j@m@r@e@hAo@j@]nBiAt@m@Za@b@m@Ti@H]RaAR{AHu@VcBJw@Jc@Pc@f@{@Ze@|@_AbAeAt@y@p@}@R_@N[Rg@Le@Fg@Di@JiAXkDRaCDe@Fc@Lk@Na@Tu@p@{BlBsGdB{F|AoFbAgDjA{DtAuEvAyEj@kBPm@~AmF~B{HhA}DfAmDdB{Ff@aBt@eCjA}Dz@oCZiAPs@Lq@NeAJsADeADyB@eFBuHBgE@uCDiGDcHCmAEw@Qo@Si@c@s@q@k@gAy@_BqAuBaB_Ay@WYS[q@iA]k@KWKYMi@Q{@Gg@Ku@KaAGa@GWGMGIQW[Wa@Yk@a@gCmB}@s@a@_@Ya@S_@Oi@Km@Eo@GqAGoAMuBA}@@eADcAB_AJgBFeAHaANw@Tu@Xo@t@sAlEcH~GwKz@uAXm@Pa@Tu@R{@J{@FeABwA?oF@}H@qM@gG@aI@yK?wH@_F?a@@uC@qD?qC?gA?W@wC@sD?eDByF?iA?qFBmF?cDAu@E_AIaAIu@Kq@UcAOq@Yy@So@a@}@a@w@y@_BmBmD_CsE_B_DgBeDoAcCeB_DaCuEyBaEo@qA[{@]_Ae@aBsAqEc@yAwBgH}AgFoAeE_A_DuAuESe@MWU]_@_@i@e@k@a@g@U_@Ok@[_@W_@a@WWS[Uo@Uy@M{@Ei@Ck@Bq@TyATuAt@mDvAgHVwAz@_E~@wE|BeLpAoG\\eBJu@JaAHkATuDVkFTwDTcE\\cHT_E^iHj@aKb@{I^iGZ}Fp@kMf@qJxA}W~Cmk@tCyh@Bq@\\iFT_Ex@kP@a@`@sGPcCZkGt@iNl@sKj@cLtBu`@z@eOXwCh@sEz@mGfAcJhDuW`Fo`@hA}ITqCLsBD_BVsJNeFj@}OtAmc@@wAA_@Em@Ow@Og@Qc@OWYa@kBoBe@s@m@oAu@wBy@{CI_@Gi@E{@CwAAkEBsF?k@CqAMgDK{AQgCMqAu@_G_@cDGu@EmACuDUoKS{MImJKeGe@o_@?{DUgHI}GMyGWcUIoDKgGAm@s@wm@W}Q]yUkA_y@IoG@qADaAZ}BFc@NqADg@DcAB_A?w@@sB?ECgDB{GAkHAo]?{N@kT?uAAqM?U@aAEyAIqAGsAI{@Iy@KiAGgAAkA?kBU_YGwPAkAEk@Ku@YeAYaASw@Ia@Ek@@e@Be@Nq@^mALc@B]CYKWMOMKQKSCa@B_@P[VIJs@l@e@PWFe@?]GUKUQUSWO[Mk@GyAOgBSmAKY?WB_@F[JKBYFI@K?MAIC_E_Ba@O_@I]Ao@AwBAwA?i@?i@Ci@Ga@Ig@Sg@_@k@m@EGS[]y@]gAQaAg@yCaHk^gGk\\iBwJu@gEo@eDyA}HCQcXewAkKkj@}Go^aHe^Mo@sKel@u@mDgBqJuDyR_AiFYqA_@wA[eAq@wBK_@}A{F_CcI{CiKuA}EuIkZUq@Ma@iA_EiBmGiFsQgE}NcGoSeDgLmByG_Ko]aGwSaAgD}BwHm@wBwA}EkEkOkCeJw@oC_DmKo@{B[iAYy@Wo@[o@Wi@gEwH}DcHuGsLkBgDoAyBi@aAuAgCq@qAaAaBIQOSQUY]uB{B_AcAqBwB_FoFgCsC}@aAyA_Ba@e@cBiBc@i@W[S]OWoF_K_EiHmIyOsIyOyFgK}A{CmAwBcAgBwCwFi@cAu@sAa@w@]k@sEoIgBgDaB{Cy@{AmDsGeCsE{@yAQ[k@kA}C{Fa@u@oBgDaA{Ae@k@g@e@k@c@w@k@qAy@u@e@o@a@aAk@eAs@mCaBm@a@cDsByBuAiCaBuCiBmBkAgAo@_C{AyDcCoAw@cAo@a@WkAs@e@[_NuIsGcE{DcCsB{AyCkCsEaEy@w@}@u@qJsI}BuBiD}C_AkA_J_OgKwPoGgKIMiDuFiEgHeBaDwEmJwCyGmDqHuH_PgLoVqK}TISiLoVIc@Wo@@A?C?C?CACAAACAAAAC?AAC?Uc@W[gBqDuBqEs@}AOa@{@iCqBaGgCqHa@oAcAuCOc@[}@m@eB[aA[}@GOWq@Y{@Qg@KWEK_@e@_@e@mA}@QKq@_@gC}Ai@Ws@U"
+    },
+    "details": {
+      "shortTitle": "Taliouine to Tazenakht",
+      "subtitle": "RN10 — Taliouine to Tazenakht",
+      "region": "Anti-Atlas, Morocco",
+      "highway": "RN10",
+      "state": "MA",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check mountain weather and fuel availability before leaving Taliouine.",
+      "waypoints": [
+        {
+          "lat": 30.531132,
+          "lng": -7.916854
+        },
+        {
+          "lat": 30.501726,
+          "lng": -7.876179
+        },
+        {
+          "lat": 30.471987,
+          "lng": -7.732833
+        },
+        {
+          "lat": 30.464631,
+          "lng": -7.616476
+        },
+        {
+          "lat": 30.465491,
+          "lng": -7.414721
+        },
+        {
+          "lat": 30.57648,
+          "lng": -7.205095
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/n10-taroudannt-ouarzazate",
+        "https://fr.wikipedia.org/wiki/Route_nationale_10_(Maroc)"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Taliouine",
+      "endName": "Tazenakht"
+    }
+  },
+  {
+    "state": "MA",
+    "highway": "RR116",
+    "title": "Igherm to Tata on RR116",
+    "description": "Descend through the Anti-Atlas on RR116 toward Tata. Follow the regional road through the Tagmout area.",
+    "accessNote": "Check local road conditions after rain. Allow extra time for bends and narrow sections.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/irherm-tata",
+      "https://www.marokko-erfahren.de/erleben/orte/igherm-antiatlas"
+    ],
+    "photos": [
+      {
+        "title": "Tata Morocco Main Square.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Tata_Morocco_Main_Square.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Tata_Morocco_Main_Square.jpg",
+        "attribution": "Peripatesy",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Main square in Tata — Peripatesy, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "start": {
+      "lat": 30.08679,
+      "lng": -8.460127
+    },
+    "end": {
+      "lat": 29.750561,
+      "lng": -7.973189
+    },
+    "via": [
+      {
+        "lat": 30.029449,
+        "lng": -8.366239
+      },
+      {
+        "lat": 30.035054,
+        "lng": -8.317859
+      },
+      {
+        "lat": 29.973074,
+        "lng": -8.252386
+      },
+      {
+        "lat": 29.876069,
+        "lng": -8.07421
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 86.46,
+    "durationMinutes": 95,
+    "tags": [
+      "street",
+      "scenic",
+      "mountain"
+    ],
+    "roadCache": {
+      "distanceKm": 86.46,
+      "durationMinutes": 95,
+      "polyline": "misvDxjsr@t@St@SVMNK`@WNYP_@HOFML[HIHGLEJCb@ET?t@AVA`@G\\Id@Mr@[~@e@l@_@FGDK@MAMEMIOGQCKAO?QBMDODOJQLUP]Zk@Vc@P[P_@Pc@Pa@NWN[LMFGLINGZIPEdASl@Qf@Or@WXKVERGTELAPC\\Cb@Af@CZ?j@@~AAjC?v@I^I\\Kd@KVIp@Q^Kh@UNIJGl@_@^Ul@_@TQVSXQPGLG\\Kb@Md@Gf@Kz@Mz@Qj@OdAYLEPCNCPCNCTCb@Cd@C\\?^?f@?dBDl@Dn@LNBN@\\D\\@JAJELENIh@a@h@a@bCgBn@c@TMRIVIv@KdAKl@QXGLCFADD@H?FEHIJMLIHSNIDG@K@O@KBEBCHAF@DBBH@FA`@Cp@I^IZGf@Kb@G^EfBSlAQTE\\GRGVKVIZO\\WXURQ\\_@LSDKFQDYFWJm@F]FQJYFMLKJIRIb@Q`@OVOTSHKJQHUBQ@[CYCOI_@Um@o@uAa@_Ak@gA_@o@]g@Wa@[_@[[MMQQUKWIi@SWMOMQOEEGKCMAK?SBe@BYJ}@PsAHw@Fe@Je@Pk@f@uATw@Pi@DS@KB[Bc@?eA?wAB}D@yB@cA?wBD}BBgB@qCBoB@uACe@E[Ik@Ko@SaASw@WsAMi@Mo@YqAOw@C[Gm@Cq@Cy@KqD?sBC}CEsDGwEAcF?cCAeBCaAGu@Mw@c@mC_AuEm@wBc@oAa@iAQu@I]C_@AYBc@VyCT_CN}AAYAUOYgB{B}@kAeAqA]g@OYMYc@kA_AgBa@{@Ys@Mg@Mo@Gi@Ig@Gg@Ay@Fo@RgA^{@jAkBr@uA^}@Vm@DWBg@@a@AUMi@Ke@Ia@G]Ei@@a@DWHWRWRUp@u@LUDW@[Ce@IwAEe@AS@YJWLMh@k@Za@NYLYDWB]B]DSFQ^_@v@y@n@g@b@c@d@e@p@u@ZWJOFO@UEs@Gy@Ci@A]?o@?_@F_@J[J[Fa@Ha@Lg@Vu@V}@Re@N]HWFUDS?YAUEUAUAQ@OBKJULYPo@J]HUNUJMLKRINGTE^Cf@CrA?f@Bb@@\\@RCJCNIJOFSDMHMHINGLCN?^AZAh@Cv@FtAJl@Dn@?ZC\\CZE`AQf@M`@GxAOn@I\\I`@KHAHADBRPFDF@BAFCf@k@FGTOHKTYVe@Ra@\\m@T]b@{@Vq@Ja@He@V_CVkC\\}C`@eEVeCJo@Ns@d@aBdAaEVo@`@oA\\sA`@eAR_@T_@RU\\Q`@Q^GXCVAPLLTNb@Vn@FTJb@FNDBFBHCFEDKBW?y@Dm@Lq@Jm@BWC[Eo@AU@SHMJITGt@KRKHERSRORMVAd@?XDTH\\R^b@t@`ATRPPVNRHVJLHHFHJDNDb@DRDRHRRZR\\RXPPLFHBT@VDPBHFJJDNBZ?L?R?V@LBFDBJ?HEHM^e@`A{@VUVY`@i@RQRIl@Kd@ERAJBHFDJF\\J~ADr@Hf@H^HZJTJRNPNJNH`@JvB`@t@Nv@Jr@Fv@Bd@CTEXK\\G^EXB`ANhANd@HTBZ@VEZOb@Qx@Yp@MZC^?`ABr@@vB?fA?\\CXCTETEfCcA|CuAx@]PITM`A{@bCqBvBoBb@_@TQTSj@i@zAwAzCeC`Ay@d@e@xFcF`BaBd@a@VW\\_@T]Pc@b@oAtAeDbAoCpCgHlA{CpB_Fp@gBp@cBt@iBNg@Ji@F]Bi@C_BGwBCgCIgBEaASkAa@_BWaAg@}AY_AoBiFaAcCa@aAQk@I_@Ow@Ik@g@mCS}@Su@Oe@O]Wi@k@{@q@_AEGa@o@cAaB_AuAQYMUKUKWMa@Su@Sq@UaAOs@Mi@IYISIMUQc@[eAw@i@m@_@g@cAwAi@{@o@eAo@u@_Au@w@m@i@W_AWu@WkA[oA]uA]qA_@wAa@k@Mo@KaAK_AKs@Ee@Ic@Cc@Es@EaAE_AESGYKMIIOGOCQ?i@@QAWAWGYGWCU?M@QDOHKj@e@|Ay@PMJMDMAOEWKc@So@K]GS?OBMJKNKZQ`AS^GPEJILKNWb@_Aj@aAVa@VUVOXOTGXETGZSPQj@q@^e@PUVs@j@_BPk@Vi@R[RSTUXQXMXCT?T?R?LEJIFMBUF]FWHOPWX]TQROVKr@WRMJGDCBE@G@IAWQq@Ge@AU?WDa@H_@F[BUAQKy@Ge@I[IIOKW?UB{@PWDi@FSBU@GCGECGAG@KBEFIPQ\\a@`@g@LSTe@Rg@Z_AJUHMTUpAoA`AcAV]NWHSFQ@OAMEMEIOG]Ge@EsAKiAMQCQEIGGICKAM@WLcBH_AB[?[A_@G[MYQ_@Sa@Wg@OYIOEOEOAOAO@MDODQHSZe@\\m@z@qARYX[\\_@LMTSZUJGHMDU?SEQCEEGMCG?O@SDYFg@FYDQBI?MEQGUKg@Yy@e@QKQMOOKOGOEWEe@EYIi@Ok@GWGKIGIGE?EAG?C@IBIB]Jc@H[Ha@FYD]Fa@JQBOAMEMGa@g@g@e@_@_@w@s@UQQEOAS@]FQFSHUBO?o@ASAMAICGEEIEK?SAUCWESGUAQCQCOCUG_@EOIMIGICOAWCM?IAICEECI?KBUHWFSXqALy@P{AFw@Hq@He@J]N[P[FQFW@QAMAMO[Se@iAqB]i@U_@UWSYEKAEAI?CBEFEDAD?LDNLPRFHJFHDD?DABEBE?ICMCOIMKS_@_@WYQUMWIUAOAOAMBMDIDCFCJ@b@F|@ThARrBd@n@PLDRJ`@Tb@XXPLLNRLPLRJPHTBR?TCVI\\KZQ^MR[b@CHCFCFAH?HBFB@F@DADAFGf@q@\\_@HMRONWDGDIBGBMBU@MBIBEBEDAH?B?BBDDBJ@RALCPETGZM\\ADEJAH@FBBBBD@FABCFGLWN[t@{A`@q@LWPYTa@DMDK@M@MCUAQAK?KBKBEDAHADBB@BHBHFV@V@R@V?L?JDFBBFBHAHAJKLQJ]DS@Q@K?OCOCOEM]q@c@y@OUKUCK?K?ODaADsAFkA@k@?IAQAQCS?I@GBGBABAB@DBFLFRNZP`@JXFLDDDFHDL@T@VAPCPIZOHGLQTa@Te@L[HOHGDCHCH?R@V@T@T?PCREPMJW@O?S@m@?s@?[@Q@M@OAMCMMWOUS_@MYESE]E]A_@?_@?M?KAKEQIWKc@Mi@Ga@G_@Ic@Ka@I]EQEMEGK@CDAL?ND\\Jb@Hb@FXFb@Dh@@r@Bp@?`@?^A\\AJADADABABC@C?ECCEAG@m@?[?UCYCSE[E[Cc@Kg@Mm@S{@[yAMc@GUCK?M?OBMDIBMBI@K@KCg@Cm@?Q@K?M?KDIBGFCFCb@A`@ALAFEBCDIBQ@_@Bq@Da@Dc@B[Bc@?a@@]@KDMFKPILCL?|BAr@Ez@GpAAr@@z@B`@@f@@Z?T?J?LBLFTHXRv@^r@b@JFNFHBJ@HCJGLGFKDMBQ?IAGAIIMMQ[e@U]QYOYKYQ[Q[OSOQKKGMAG@C@EFEJELA\\GXGXC^Cb@ARAZ@VAT@f@HXFd@Fp@Db@DVDP@LAPIJKNWHQFSDUD]@]?g@Ae@Ai@@_@Dg@Di@Fe@BOFYF[F]DSBIJKZ]LOV[RYR]Re@Tk@JURUPOVKHCTCTARCVCNAVG^Mf@S\\Q\\M\\IZETEXCr@Il@KRAPAV?p@@\\BVBt@Rz@\\`@PJDVDXB^@r@?XALCFCBEBI@MFeA@_@BSBMDGFINITK\\Qb@YROTOr@k@x@i@V[LSJ]@YBe@@[AQAOESGYEQA[?i@@q@Bw@Bq@?u@?g@A_@COCSGUM]IYGQCWAW?U@[Dy@@g@?m@?gADwC@eBBy@B[B[H_@\\_AVg@T_@Ra@Xq@b@sALe@Le@L[L[R_@NUj@o@l@m@z@{@bAkAVW\\a@NUTa@L[Re@Ve@Xc@d@e@`@_@XS^[NMLONWRe@FKHQNURW^a@^c@Z]ZWZ[n@i@zAqAPSNYZ_@z@gAj@k@dA}@`AaAh@k@b@a@ZY\\YZOVIZGfAU^E^E`@Cr@?n@?Z@`@D\\F`@Lb@RLHNJNPLZFRBXHh@Hj@F`@Tl@Td@TV^^NP^\\RNVHP@TDV?L?NAJELGZUTm@ZWXQTUPKLEPAT@\\LTPXLRHPDN?NENGd@Yj@Wn@a@t@e@t@k@XS\\Ud@a@rAaAtAgAp@e@TOZO`@IZCZAZBPHNHr@l@t@bAX\\NHHDLB^?rACzAC~@@`@A\\EXMZUf@Ul@g@VYLYFWD_@FQHGP?^@TGTOLQFSZ_A^eALi@Hg@L{@Jy@Jy@B[?_@Ea@OaAOkAMk@Oi@Se@o@sAa@s@o@aASWYQg@Oo@Mg@I]AUCQCMGMKSSKMEOEOASBYFSFSDQ@YCQCUCS?Q@IBIZi@h@mARg@NSRSf@g@VU^Wv@[d@Kf@ItBg@rAe@PIb@Yr@e@zA}@d@Yn@c@PQXe@|@uA|@cBf@}@HMLKNITGRK^Of@QXCL@JDNJJNLTNVP^\\fAb@rAVx@^p@b@^j@n@TZL\\Dj@@lA@zADdBF`A?x@@p@?ZDZFPNPNHvC`DFLDRFb@Jx@JrAJfAT~@d@xBV|@Xn@T`@\\V\\Lj@FpBH`AGt@Sd@Oh@ShAw@|@{@JUFQBWDw@Bw@@mDAu@By@B_@Lg@^_Ax@oBd@aAT[\\Gb@Ev@Q\\a@Zq@B[F}@Hc@HSNKPS^e@h@{@f@u@\\w@La@Nu@HgADeACq@Km@Kk@a@oBaAmEu@_Ec@aCe@{BUmAKqBA{B?cA?iC?iJ@{ABo@DQDMFKj@e@nBeA|Aw@ZOVGX?l@?h@@n@Fp@Hv@Lp@Rb@Td@^|@jAdArAv@z@RPVJZD^@VAVIRQLOJ[Fu@?cA@mBAwAGcAGg@UmAYuAe@iCSgAIs@Cy@?wA@oAP_CRuCVmDJcADUBOFMHQx@uAxAcC`@o@`@m@^}@J[JWDUDc@DgADyB?YB[@OFSDQFO`@y@x@yANYHUH[Ji@b@yBDUF]JYN]R_@v@sAFKFGHAF?H@FD~@f@RJLDL@J@NAJAHCZQv@k@^YpAoAp@y@V[LOHUL_@^y@FMDGDEHCFCTCREPETIHCHAHAF?HAFCDCP[JSDIFEDCHAJ@XF`@NbBr@ZLNFNDNBP@N?V?p@Eb@AN?RBL@L?FAFCFGZ[Va@FSFSJo@BS@MAMEOEOCOAQIeBIoAAQ@O@GFQR[DKBK@QFuAFgADe@DUPq@d@qAN[LONKRKNITKXQ^a@RYJOJYHS|@sBDKBI?M?GEMEEs@q@GKCKAM?M@On@wBL[FMHKFGj@[HGFKDOBMAOAY_@sCEc@C]?g@@uAFaG@qC@e@Da@F]l@}AtBeFx@yB\\}@Va@HIHGd@QpCm@lAUpA[VIfBs@?U?c@Cu@EyAAs@C}@BOBWJe@F[dAcEx@cEjBuI|DwQtCaNnC_MjAoFjAyF~ByKvBwJxAcHpBaJx@yDzCiNh@sCN_ALaAP{ALqBf@wJ^cIb@oIXgGPqCR}CNuANcAVmAZqA^wA~@yCfEqMlBaG`EcMvCcJlCoIvGuSx@_CXk@\\o@n@y@bAaAn@g@hAk@fDqAdIgCr@U`EoA`F_BxBeA~@g@v@s@t@gAf@_Aj@qAVcAPqANoCPsD?g@HsCn@cUd@cPHyBFy@Hw@Hi@n@eC`AgDvBeHjBeGvCuJ|@}CRk@Vs@Vq@b@{@p@}@hAiAjDkCbJsHpEqDx@o@l@g@\\[TUj@u@\\o@\\m@L]Ts@V}@ReANeAHoAD}AJwBFiBLwCHyBFeB@}BCi@Ge@Kg@Qe@S_@]g@c@a@aC}BkB_BgB}AiB_BeA_Aq@o@c@g@[_@S_@O_@I[Ig@Gc@I_AUgCQwBOcBGy@IeAM{AKuAACG_@Ia@Oa@_@w@a@u@{@kBgBqDKSs@{Ai@eAQYOSSO[Q[MUM[QMMKQIo@Ge@CSGMOQUSMQMSQk@E[?QFUJUN[HUF_@@a@Bq@By@?u@BkAB]Hq@TwA^gCN}@\\yBTcBLcAJk@F[N[t@cAlAaBjCgDnBcC\\c@FMDM@K@MAICMIMGIIEMCQAQ@Q?_@Bi@BqANiAJaBNm@B[@Q?OGIOCQ?OBUNc@VkAF[XgBRoAP{AHiALwADi@DUP]HKJSDIDO@Y?SEOQS[a@IQAI?M@KFKDEZMZKb@MZKREPA`@?TDT@H?FAFCFGLS^s@LSJULQJOLMJGRKPGZKj@Q\\K^EXAl@Ar@Ar@AlA@tAC`AAjAGTEZEd@Mb@OXKd@S^Ur@k@~@y@rAkAtAkAvAoAtAiAnAgAvAmAbByAtCgCv@o@xCgC~@w@f@c@b@Yp@YbAUjBc@dAQ`AOl@MnAUzA[z@SfAStAWhB[fCe@hCg@xA_@t@MnAUpB_@hAUbBWx@O`@If@Kb@M`@Mb@QZOb@Wp@e@`@[h@g@t@{@hAoA~@eAtBaCrCeDdBoBlCwClB{BzAcB`@c@V]tA_BjAoA~AkBh@k@p@q@l@o@b@g@b@g@d@i@\\a@Va@\\o@b@aA\\w@z@mBzAgD`BkDx@mB`BkDj@qAzAgDd@cAR]X_@\\a@h@i@v@{@fAmA`@a@NOLKHGJCJCPAT?PBZDn@LrB\\nB`@^H\\HFBHBHDFDFFHHJLNPJL^h@\\d@\\d@\\`@j@n@`@Z^R^Jr@H^Bf@@N@R@x@Bn@Bz@?d@AVEb@IXE`@I\\G\\KTERCR?J?PB`@LTF\\Ln@Vp@VTHRJRDPDNBN?ZAPCPEh@S^O^SLKHIHKFOFWF_@JsAHgAHaAFg@Jy@BSJYL_@PYPUTWROROd@QVGVGrBY~Ca@~@Mt@KdAOj@IvAOlAQ`AOlAQzAUjC[^Ef@In@K`@E~@K`@E~@Ov@M`AOt@Md@M`@MNGVMd@[DGTSLKX]LSPWN[Xi@Xq@b@aAnA_Dv@gBz@sBr@eBb@_ARg@Nc@F[Da@Be@DwALsCHwBFuBN}DF}ARkFJqCFyABWDWHa@Lc@Pe@Ts@Rq@No@Hk@Dk@@i@@_A@_@BUBIDORYRYfA{A^i@RWLMRINEpBQjBO^EVGVKVQd@a@f@c@~BsBjCeCdCuBtAoA`CwBpCeCz@u@d@a@XYVYT_@Pa@Ja@TwAHw@X{Br@wF`@cDToBV}BJq@Ha@L[FKHMNQb@c@XU^]zBqB~AwAvAsApBkBhB}Ar@q@n@m@hBcB`Ay@`@]VUb@[b@[ZO\\Mt@SpA[jCq@fBa@r@S\\MHETMXSnAgAfA}@d@a@PMLKFEHCJ?J@RHJ?H?JANGNEN?VFPFLBJ@FADCFINSFKNUXYPMJGLEHCJ?RBNFLBRJZPRFN@N?NERIZSJEJELCLAZBLDLJZ\\fBhBv@t@hAlAv@|@hBpBvBbCXXPTLRHNDHBNBV@\\AZAb@SvCG~A@p@Df@F\\FTJ\\JTHVLRPVXVj@^b@TdBz@t@`@XLPHHBLB^FPDRFRHd@VnAt@fAp@b@Vj@Zh@ZVNVRTPRRLNNTXf@h@fATb@Td@NRNRRRTLRJNJZHRDT@^@lAIdBSlBSbCS`BMj@EfCUxC]xBQhBOD?RCJCHANETINKLKTSHONWNc@Jo@Di@F_BPeEPmDH}AH_BH}AJuAXiDR{BX}C@i@@e@AwAEaBIaFKcGGkDAcA?]@QBSDUHYL[JORUh@e@l@c@hAu@r@c@RMVMPEPEVC\\?^@x@LTFf@NXJNBP@N?P?RAPEHGFGBK@Q?Y@c@AU@kBCuIBkC?{B?k@@a@Dc@Li@JYHUj@mAt@wA|AuCd@y@^k@\\a@j@o@NOTSPMVOVKf@Sl@UXIRIVMNILQFQHWJg@@Q?KAKCKGGUK}As@cDwAsDaBs@[[USSU[S_@K_@ESEUIgAG_ACm@Ae@?Q?c@@MBKBMBKFKDMHIJM\\Wp@a@n@a@jAs@dBaAfBkA~@g@NORMLQLQFS@S?MCQEUMWMQQO]Ug@]_@Qa@UKIMIMKOM_@e@Wc@M]k@_Bu@mB]cAI_@CQ?M?OBe@D[PgAJm@PeAf@kD\\_C^aCj@qDZsBHi@FSBKDIFIHKb@g@fAiAdCgClEuEdAeAPQLMLQJQLYLa@HUr@}CLm@hAyEfAuEn@kCHYJWJWLSNU`@i@`JmKnDiEnDeEJSDODWA[EWKg@Sc@S_@U_@}@w@uF{D}FgEkBkAYWUUIKMWK[Gc@?Y@YJWRYX[bDoCtD}CnHiGjAeA`DkCdC{BRUL[BQBO@QAUGw@aAoLAUGeAGiACe@?Y@WBKDQNe@Xy@lD_IfCyFf@mAzAmDbCwFRc@Rc@R]R_@V]r@{@z@eAb@o@h@w@`@m@r@_A`AqAzAwBPSRWRQXQj@Wj@Mr@Ip@CP?RB\\JZNj@\\f@Xf@TRF^F~@F~BDrCJ`EJdDR|AFt@Bb@?b@E\\E^Mb@Od@Up@]fBaA|Ay@vEeCdDeBnAq@VKXKb@Kd@K|A]vBc@vBc@tBe@jH{AtBe@`Cg@pAWdDs@dGqA`Ci@nCk@rCm@r@OzA[h@Mt@QvAa@nA]lBi@jBg@pCu@dEkAbEiArDcA~@WzAa@pDcA`D}@lCs@nCu@dCs@vBm@lB]rAWzAWdB[dB[zAWx@Or@MfASnAUx@O\\G`@EZAd@A|@@nAAh@A\\A^E`@M^KVMXOb@[RMfBiAl@_@b@Uv@a@t@SfA]VMrAgC|AiCRSZIj@Sn@Wh@Sb@Sp@]n@UVKZG\\IhB_@rAUfB[v@KRARAX?Z?bBFz@D\\@Z@b@@l@Dz@B^@V@VAXCRETIXOt@e@TMXO^Ul@[`@OVMXI\\Gf@Kx@Q`@Id@Kd@IrAYhKuBpAWjAWVGZEPCNARAT?l@?jBCpBAzA?vA?lBAjC?rCAnCA~E?~A?pA?v@?v@?jB?P?rF@lB?"
+    },
+    "details": {
+      "shortTitle": "Igherm to Tata on RR116",
+      "subtitle": "RR116 — Igherm to Tata",
+      "region": "Anti-Atlas, Morocco",
+      "highway": "RR116",
+      "state": "MA",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check local road conditions after rain. Allow extra time for bends and narrow sections.",
+      "waypoints": [
+        {
+          "lat": 30.08679,
+          "lng": -8.460127
+        },
+        {
+          "lat": 30.029449,
+          "lng": -8.366239
+        },
+        {
+          "lat": 30.035054,
+          "lng": -8.317859
+        },
+        {
+          "lat": 29.973074,
+          "lng": -8.252386
+        },
+        {
+          "lat": 29.876069,
+          "lng": -8.07421
+        },
+        {
+          "lat": 29.750561,
+          "lng": -7.973189
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/irherm-tata",
+        "https://www.marokko-erfahren.de/erleben/orte/igherm-antiatlas"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Igherm",
+      "endName": "Tata"
+    }
+  },
+  {
+    "state": "MA",
+    "highway": "RN13",
+    "title": "Middle Atlas via Timahdite",
+    "description": "Take the N13 from outside Azrou through Timahdite to Midelt. The route includes a short stretch mapped as both N13 and N29.",
+    "accessNote": "Check for snow and ice on the plateau before leaving Azrou.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/mid-atlas-to-the-southern-oasis",
+      "https://www.motorcyclebooking.com/motorcycle-tours/tour-details/91"
+    ],
+    "photos": [
+      {
+        "title": "Taddamoute, Morocco - panoramio (1).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Taddamoute%2C_Morocco_-_panoramio_%281%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Taddamoute%2C_Morocco_-_panoramio_(1).jpg",
+        "attribution": "Ben Bender",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Taddamoute near Midelt — Ben Bender, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "start": {
+      "lat": 33.425884,
+      "lng": -5.192926
+    },
+    "end": {
+      "lat": 32.688404,
+      "lng": -4.746552
+    },
+    "via": [
+      {
+        "lat": 33.316292,
+        "lng": -5.118469
+      },
+      {
+        "lat": 33.128468,
+        "lng": -5.034612
+      },
+      {
+        "lat": 32.983523,
+        "lng": -5.06717
+      },
+      {
+        "lat": 32.844605,
+        "lng": -4.951972
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 116.78,
+    "durationMinutes": 131,
+    "tags": [
+      "street",
+      "scenic",
+      "mountain"
+    ],
+    "roadCache": {
+      "distanceKm": 116.78,
+      "durationMinutes": 131,
+      "polyline": "wn_kExfu^G_@E[AIAKAEACACAGAGEICGCEGIIGGGKEIEYKSI[MQGOIMEMKMKKIKMKMKKKOKQGMIMGMISEGCEACACAAAAA??ACCCCECCCGEGCCCEAUMOIcAq@e@_@YSQOUMMGGEICECCACACAKCEAOEKEMGYOgAm@]S_@Ww@i@i@[_@UWQk@_@a@WKGIEGEOGMEMEMEMEGCGCGCKGIEOKMISMSMOKKGMKIGIEMGIEKEICOEu@YWIMGCACAECGEIGEGCCCCACCECEEIKSMUOWOMUSSMc@WWQWUGIGIEICICKCMAK?O?M?I@I?I@G@KFgAVcBj@_GVcCLeAJgAJm@Ha@Ry@\\kAb@kApBoFbAmCfA{C|@eC`@eAj@aBj@{AN[NUPM\\ONEZGd@Mj@Sj@WVIb@Md@I|AYpAYPGR?V@\\H`@J|@VRHRJ\\X\\`@l@|@r@hA~@zAt@rAZr@H\\FVDXBj@@j@?\\BRHXLTNVT`@RV`@`@PLj@Xr@Z`A^d@LN@`@Bp@Cb@A\\CRC\\GVGd@O~@[TIJEf@Af@Dp@Jd@?\\A^Kf@YhBiAl@Ol@Cv@Df@Hh@J\\FdVbFj@Lb@Lp@Xj@V|@l@rJnHh\\pTl@Zb@Nd@Ll@@j@Ef@OzFcCjAi@n@i@p@k@l@{@lO_SdAmAr@iA`@w@X}@VaAbAwF`@wBX}APw@\\eA`@s@b@k@h@q@lBwBnByBpAwAj@{@j@cA~A_DdC_FfAyBh@aAn@cAl@y@h@k@lAgA`A{@hBsAhA}@TOjAs@hAg@tCeAtCeAvGeCrEeBdFgBtBs@fBc@hBc@rA_@x@Un@MvA]lCm@dA]~@a@dAo@rIsFpj@{]zFuDzc@cYhDyBfC_B~@o@j@Y~@[h@Mn@Iz@E~@@rVj@`BCx@Ex@Wt@a@t@q@l@{@rFaJp@eAjFyIv@oAl@{@l@o@|A}@l@UVMnDcB|@c@pLqFj_@iQdPwHvEyBpFeClOgHn@[lFiCzCuAbAc@t@WjAYrB_@dLeBr@MtHuAfCg@`AYn@U`As@f@c@VStBmBrAkAnA{@dBeAtF_D`B_ARMJG~@g@j@_@~@u@p@u@jJaNvDyFdPyUlEoG`AeAfAaApAu@NInBcAnJqExBgAjAu@Z[h@i@t@w@|@iA|AuBxSsYbB_CrAsBbAiBvGwM`@}@b@}@\\w@dAmCr@gBZcAXkATgAvBmMTcATy@b@uAlAuCb@aAh@aAj@{@r@}@nB_Ch@s@n@mAfEeKHS|EsL~IgThEgJhDmH|@mBfJ{RbAuBnA{B~CuEf@o@v@m@bBmApAs@hA]jAU|Cg@hHqA`Fy@hDo@xGiApDm@nCc@fEk@jAOnEi@~B]~Fq@`NgAlPoAvE]zGa@fDQ~I_@fJ]~F[|Li@~CMv@EhBM|@Kx@SfAe@z@a@tCiBnAq@`Ac@tAYhAIzA?fADhGV`JVtGVfADvHXpEPnDLtEPvFRdDLh@BzADx@AZEhA]~@g@p@i@h@o@`@m@\\q@V_AXcAvBgMrAyHZiBHg@Ny@Py@Ry@Tw@Vw@`CyHlBkGDKRo@v@_Cd@y@R_@b@c@h@e@RMROLIh@[`AWNI|AYp@It@OhAOr@CFAnAEnCGpA?bAFz@N|@Z`Ad@t@f@p@p@X^l@j@n@h@p@d@z@\\r@JhAHlFEf@@pACnCE|LM`KAzBClFIp]Of@AxKK~CI|C?x@Dn@P^LtHdDl@Np@TvRxEpIvB~QlElB^bAJp@DhFTrCA|AK|C]|Hu@|BWj@Gd@KZIXMFEp@]xAs@lAk@v@Wv@[\\GVEXE~AM~CMzDUp@GnAEl@Ef@Af@AV?j@D\\FxATnBVd@F`@FXBX@Z?bAEhCO^CPCt@Ed@Gz@QlBe@zA_@|Bi@dCm@|Bi@lA[fAU`@IZE^Cd@@ZB\\DRBh@L\\JVLRJdAf@~@h@tAj@r@VZDb@Ff@DrA@pBAlD?`BCfA@\\@T@d@FVDVFVHXJ`@Nt@ZvBbA|BfApCnAbCjA`YpMpAj@v@\\f@TXJ`@Hn@Fj@@\\E\\C|Ek@rGaAfAOv@Kb@Eb@C^@R?J@NBPDTF`@LRFhE~AlA`@jCdArJvDbAZv@JfA?x@Gt@Sz@a@v@g@p@{@l@cA`@cATcAtAsOVuAZaA`A}Bv@aAvCgHdBsHPkE\\cEPgAX}@T]X_@n@s@t@g@~@]zFoAnDs@dBc@rGyAf@Kf@Q`@Qj@a@p@u@rA_Br@}@xDaFr@_AxAkBd@k@hB}Bx@aAdCcDnCgDJOnAcBh@}@R_@`@w@dBiDN]l@oA~B}EbBqDn@mAjCuFpFcLVg@Vg@p@uAz@uBz@gB~@aBrByCpAkBb@g@h@g@j@WZOd@Kn@IbCInAEbAMx@Sl@Uz@c@jBkAh@[\\UhDoBhI}E|BsAbEgCxA{@pAq@xAk@fAUdAIhDFbCNjCLxBNdCJbA@ZCh@KxAc@xBw@~@a@x@e@jA{@pA}@d@g@`@e@jAiBh@m@j@e@fAc@n@MDAl@KnFy@xKkBd@Sh@]zBcBxD}CvAy@dAc@jASrBS|@Gt@@t@Ft@P|IbC`AP~@D`AC`AIrB_@hEw@TGp@Ur@[`DmBb@S\\Mh@K\\Ed@Cb@C`@GlA]|Ao@`Ac@lScJ~@i@pA_An@g@h@k@j@q@l@{@n@{@`@c@\\QZM|@WbFcApB]hBS~G_@hHWhI[~EYnBEn@?r@Bb@FZHl@XjAz@tCbCpB`BZX\\Pl@Pr@Jh@DjAHdAHt@T|@b@pDjBhAt@~@j@~E`Fp@l@l@n@V`@^p@xBbFl@bAr@x@vAbAdAt@v@`A~B~CfDpEfE|Fz@z@`At@zAbAz@p@p@v@p@nAl@lAr@nAj@p@|AlAlD|BfCdBrHzDd@Vb@\\VTZf@jClGRd@T^TX^Zd@RbFhC\\PlAn@~GxE|@p@~@p@xJbHbNvJhFpDdCdB`BtA~AzAhCtCzBbCn@p@bAhAd@p@l@|@\\v@Xp@Rr@Jt@Lr@TjBHt@Ln@Nj@Zl@z@`Bj@~@v@nAnBlDxBxDjCzEp@vAp@|ApA`DtA~C|BjFRf@Xf@V^Z\\^ZZRh@ZzC|ApDjBbD|Ah@^f@^ZVhD`D|BtBtEjE`DvClAlAZZXZT^Pd@V|@b@nBXbAPn@Nd@Tl@Xl@`@`ATf@^t@^l@Zd@PVx@vA~AnB`DnDr@|@n@j@ZXZRZPXJ^Bb@@~BAl@A^Bh@Nr@Xj@TrA^f@Ld@Fv@HtELn@@j@?nCKv@AxB@fEFb@@b@Db@Hj@LhCrAZJ^Dd@@tC[ZIXKZSrA_A\\O^I^GhMeBVCX@Z@b@FhBd@f@Fd@Fb@BjBD~@Ah@AvEOhACv@At@@|@Bx@Dt@Fr@H|MlBhAJ|@JdADr@ApCAzBAl@Bh@Ff@NdFbBb@Jb@D`AJvBP^JNDNH\\\\|@fAZR\\NR@L?PGVMRS\\e@`@cAP[RQZEXEb@ApDDd@G^KXOdAk@XIVCXApCEPCb@Mb@_@\\i@fA{CZq@Zc@hBmBVU^Wb@Qh@KfB[d@Ef@Ej@@f@BpGr@|C^lLxA~@Cj@UVYX_@|@wB`@u@b@y@xAkCh@_A\\e@`@_@d@Ut@Sf@UPKPOLKPURUTWNSLIPKPAZ?L@R@Z?XCh@S`@Oh@QVMVY`BgDT[DEHELELCLAP?N@ZDh@FlAH|AFf@ALCLEPMNMJOHMNU`@o@nAgBn@eAZYfD}Ab@Y\\i@^{@~@}DNg@^s@hAcB`@g@f@YlAa@|@]pBaAX]HSFe@EoBB]F]LYRU`EmCROLOJMHQFSDQDSJQPOPGZAZBNFLDJDd@R|@^NFLBHBT@ZB|@BZBTBRDPFLHFDTR`@d@PPLJLFJBPBR?N?p@O~@YzA_@`@Kt@SfA[v@UtAe@fBm@v@WvAc@ZKVIZKn@Ov@O~@U|@SXG\\Gd@En@E|@E^EXCVERGd@MPITI^QdQgLf@]\\Q`@Q^M^I^Ih@E~AGrABb@?|@DlAPf@JbARjB^l@L^J~@ZVLx@d@tAx@|BpAVPfAn@|A|@z@d@hAp@VLhAp@t@`@vBnAzCfB~A|@lAr@tCbBzDzBpAt@j@\\`@Rd@P^Jf@LvH|AnFfAzBd@lCd@lARN@R@VAXEVIXMPQLMJQJSFQT}@t@oDNq@J]Nu@FQFQJUJUJOJMRMNIRGr@O^InAYf@Op@Uj@]~@y@l@e@r@c@~A}@bCsA`C}Av@e@`@Ut@a@d@QXIXG`@E~@El@E\\GVG`@SXM\\URQTUTUV_@JQLWJ[Nm@Ni@^gARu@^iAXo@NYPYPYX]f@e@f@c@HGf@g@d@a@\\]t@s@v@s@r@o@~@_AlAgAhAeA`A_ArBoBl@k@zAwA|AwA~AyAxAsAb@c@~@{@hAeAhBeB`YsWbPiO`LmKdB}AbU{SbB_BrDoD~FwFlBkBlAiAtDsDnGiGtDyDrAiAv@oA`@{@\\cA`iA{rFZ}A\\{AxOwt@l@eDNeA^mFFaIHaFH_BLmBB_@Bo@Dg@FoAtDqo@T{AVaAZ_Af@aAp@w@rBmBl@q@l@y@\\w@Vq@J]nB}G`@wAh@oBFUb@sAf@wANa@v@aBzFkK^o@xImOfCgELS\\_@v@{@`CgBnAq@dAa@nLaC`ASvK{BxB]fBCbCBfDJ`CPhQzBhAN`C^hFl@VDtANnALh@?fIx@hD`@dC`@lGxAtIpBzJ|BjEx@xFl@rCX~Bb@v@Vt@\\dAh@ZTXV`@^\\^XZVZj@p@z@nAr@x@f@f@^X`@X^Tb@TbAb@d@N^J|@Rb@JpB\\f@Lf@N\\JZJb@T\\P\\T^X^X`@XjA~@~ExDjEhD|J~HdAx@pLdJvIzG|BvA`Bd@hANfHR~AF`HTbCHxKZhADvHVfABX?`@?ZCb@EVCXI\\GnAc@jAq@|AaAZQh@]TSVOh@[b@Sr@SNCTGXC`@CJAVAJ?|@An@AbBEp@CJAbANB@@@F@DADCDEp@o@NIt@YbBu@x@_@pAs@z@g@LK|AoAvBiBbA{@TQ\\Y`FcEb@_@dCuB|AmA|BkB^[tC_ClB}AbZoVfI{GbJwHnAaAp@a@l@[n@WvBy@xAi@nKoDbEuAxDsAzFuBVMl@a@p@q@l@u@j@{@hAsBlDoHnBwDt@sAr@oAx@aAj@g@hAs@ZMbDu@rEcAxOiDtFmANErt@cPpk@wLb_@{HvCk@`Y}FtEcAvA]rAi@bBqApA}AdC}DvMoTtA}BdDiFPWR[l@_AjAkBzAaCvGaLfCcEf@k@`@c@f@a@\\U`@Ub@Sd@O`@Kf@Kf@I`@C^A^Af@@Z?Z?H?zB?d@AzAMDAv@Q~@YdBi@~HiChBk@VIj[_K`Bw@vAeApA_BlNqVpRo]zj@{aAzF{Jx@oA~@kAlAaApDqBnA}@`A}@z@iAxYeh@vTs_@fB{DT{@Nw@L}@d@iDd@mDR}@VgBDWBY\\aCJu@Dk@d@eDpBsNzAuK~E{\\xDaXh@wDRmALs@\\wARo@Tm@Ra@Ra@^k@p@y@zOoPxB}BlDuD~BcCfAcA`AeAZa@Ta@Rc@^aANi@H]Lm@Hk@Dk@Bo@DmIF}O@sADiGXi|@BqF?iC?eBGeBC{@AUoAuQIkAyCyc@Ms@Kc@Om@Oe@Se@]m@[g@iCsDoC{DaPqU}CuE[g@Uk@K]Om@}AuKW{A]gCOaAgCcQQmAIg@]aEBmE^_Zf@ySBkBHoERwKHwEFqD?YBwCPmIHiANu@VaAd@gAfCyEfDqGfC}EhAkB^}@Xy@RaALoAbIwr@@eAEiC?Q@K@M?MAM?O?O?UBEBE@GAG?ECGCCCGCGCKCIIi@AKAICKCIYcCIgBA{A@{@J_AN}@\\gA`@gAT]TYB?D?JCBEDCDKBK?OAKCEAE@O@OBMBKLc@HWTk@Rm@Rk@`BoE|@eCn@oAh@w@v@w@v@q@dAo@`A_@tA_@xAMnCUzBSd@OHEn@YrA{@nBoAdBeAtAuAHIZa@nOiR`EcFrA{A"
+    },
+    "details": {
+      "shortTitle": "Middle Atlas via Timahdite",
+      "subtitle": "RN13 — Azrou to Midelt",
+      "region": "Middle Atlas, Morocco",
+      "highway": "RN13",
+      "state": "MA",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check for snow and ice on the plateau before leaving Azrou.",
+      "waypoints": [
+        {
+          "lat": 33.425884,
+          "lng": -5.192926
+        },
+        {
+          "lat": 33.316292,
+          "lng": -5.118469
+        },
+        {
+          "lat": 33.128468,
+          "lng": -5.034612
+        },
+        {
+          "lat": 32.983523,
+          "lng": -5.06717
+        },
+        {
+          "lat": 32.844605,
+          "lng": -4.951972
+        },
+        {
+          "lat": 32.688404,
+          "lng": -4.746552
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/mid-atlas-to-the-southern-oasis",
+        "https://www.motorcyclebooking.com/motorcycle-tours/tour-details/91"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Azrou",
+      "endName": "Midelt"
+    }
+  },
+  {
+    "state": "MA",
+    "highway": "RN16",
+    "title": "Strait coast to Ksar es-Seghir",
+    "description": "Ride east along the N16 from the outskirts of Tangier. Finish at Ksar es-Seghir before the Tanger Med port approaches.",
+    "accessNote": "Expect local traffic and wind on the Strait. Stay on the coastal road.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/tangier-ceuta-el-hoceima",
+      "https://www.lameridionale.fr/sites/default/files/media/document/2025-02/2502_plans_acces_marseille_maroc.pdf#page=3"
+    ],
+    "photos": [
+      {
+        "title": "Morocco KsarelSeghir.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Morocco_KsarelSeghir.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Morocco_KsarelSeghir.jpg",
+        "attribution": "Boubloub",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Castle ruins at Ksar es-Seghir — Boubloub, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "start": {
+      "lat": 35.788649,
+      "lng": -5.754627
+    },
+    "end": {
+      "lat": 35.841768,
+      "lng": -5.560661
+    },
+    "via": [
+      {
+        "lat": 35.813471,
+        "lng": -5.732524
+      },
+      {
+        "lat": 35.829063,
+        "lng": -5.703273
+      },
+      {
+        "lat": 35.819677,
+        "lng": -5.640499
+      },
+      {
+        "lat": 35.826408,
+        "lng": -5.601024
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 28.24,
+    "durationMinutes": 35,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 28.24,
+      "durationMinutes": 35,
+      "polyline": "a~lyEl}bb@DEBI?QCMEIIGIAK?EBQEKAc@Au@a@i@[g@_@u@g@sAaAi@a@k@c@a@]e@e@m@m@_AaAc@c@QUOSOQk@q@]_A@KCIEGIEE@e@_@[o@[g@]m@e@w@i@}@e@y@Ua@U]S[s@eASYUWY][_@_@_@g@e@a@_@WSUQYQYQ]QMEUKy@]e@Q_@Oa@Uk@[i@YoC{AkBq@uAk@i@U_@Ye@c@[c@]_@g@]g@Wi@Qi@Ig@Ei@Bs@HsBP]?}@MICeAi@gAq@iAe@y@c@q@a@]Sq@Mi@ESAm@EYAsAK}@Iq@E[C_@I[KUGa@YQM[_@WWYe@a@aA[s@]aAWu@M[KQOSOOUQQGECKCME]QCAQGi@Qc@OYKa@Oi@Wk@W]S[QUQKECEECEAE@[Qg@IOIgAe@QKKIKIOQQ[Yg@Oa@c@iAYs@Mc@Kg@Ee@Ci@BiB@i@FwCDy@@m@?g@Ae@E[Ka@Q_@_AsAY[[[U_@W[KQGKMYGQEOG]AY@c@@YF_@B[Hw@@S@Q?YCa@A[Ee@EYGYIc@O_@KYQY[a@[Yg@[a@S[Iq@Kg@Ic@KSISMWUQUOYIUGYEg@?{@@_@?i@Ai@Eo@M{@McAGi@ASAQAg@As@@w@@s@H_ALu@NaARoAVaBZaAb@eAj@iAzA_Dx@aB`AwBd@gAHWHYD]B_@@a@Aa@Ce@Ge@Mc@O[S]EIOQYYWS_@SWMQKKIKKIOKQISI[AICICYAYB]BUFYFULUNQ\\Yt@e@d@]XWJMRSRYR_@Na@Nc@Le@H_@Je@Hm@De@B]@k@?e@Ca@C]Ou@Mq@w@{BMi@So@Wo@g@u@[YYK]Ca@?i@BmB`@gDp@c@Le@LUN_@\\MJIFi@l@c@b@WTWP[Ta@Pc@Da@Fm@C[E]K}Aq@kAm@qHqDqDeBaCu@yBg@yE}@sBe@yAg@o@]o@_@wAcAy@y@w@_A]]q@aAaAaBu@wBg@uB_@eBMu@Is@QoBKaC@e@?cA@mCBmF?U?c@?e@B{@@cA?WNoAR}AfAkDbAoDZcBX{CNcDR_Eh@oNFq@Au@Cy@Ga@Ms@Yy@Wo@{@kAsDyDq@mAa@iAQyAEqAJcBVsAb@mA`AsAlDqE|CgEN[JYT{ABg@As@G{@M{@[s@Wc@_A{@aCeBy@q@Wc@Ma@Ga@Eg@@q@Jw@`@aAfAaCt@qAhAwAp@i@NMzCyB`EsCvCoBd@YXW\\_@Xo@\\{AJq@@iAEy@Os@Uu@g@{@eBsBaB_CqAiB_@u@Um@Qw@C_@?e@@OB]@MRw@Xi@l@o@`Ay@v@q@p@y@v@kAn@cAp@}@r@s@~DuDn@w@RYPg@Fg@@W@cAGq@Qi@O]e@q@[Ya@UWGYCe@E}F[m@Km@Q_@Sq@i@WWU][k@Ui@Su@MeAEw@@_ABo@J{@Py@t@eCd@wAlAsDr@mBZe@RUb@a@d@_@nBgAbAu@\\_@^o@`@cATw@H_@b@sBtAiGl@yCVmAFOLc@^y@`@g@\\]t@m@z@k@d@a@h@i@PWR]Vk@No@Ne@Fi@DaABq@?y@AeC?sAE{BGeHBiH@[F_BXqB\\kAf@iB~AmD~A_D|@yAd@UVKr@Mv@AhABx@]`@_@LWPc@FgAMcA]i@[Wi@Oe@Gi@DiBRyDj@aBLg@A{@MaAWy@S_@Bk@PeBh@w@@s@Mo@_@qCeCqBaC_@}@Qq@O_ACq@@a@D[T}@t@}@rAqATWZ_@j@sAnA_FnAwFZ_Cj@qBv@{DFg@Fm@FoCCgD?gA@qBDi@L]Vo@r@u@fAeAzAyAr@k@JIlAq@|@e@vAg@nBs@\\M|Bg@dCo@tAs@rBsAtCkBtCiBzB_Bd@m@^u@J{@D{@Bu@Ls@Pi@BEZYbA_Az@o@^e@H[TiALiBFiBReDAsAGo@M_@U[W[q@S{@Be@T[Xm@t@k@dAaAdAy@^q@PgA@aBUgBYmG{@cEo@aCMqEDQ?{BSuBYkCa@K?{BGsBJ_ELcCB}BOcBI{AWsA_@qAk@iAc@cAe@{@a@QGuBgAcCuBaAkAs@}@Yo@Qk@O_ACaAAg@Fi@NcAn@_Bx@u@~@m@~@Iv@?tADdABz@Sp@k@Zk@Le@Jw@EkAOk@Si@m@mAeAyBAEIc@Gi@?u@Fo@|@qCZ_AL_@FWBKDc@@g@Cc@G[K]MUQSa@UqAQqAEmAGe@K[SSMSY]o@_@mA_@qAe@kAsAmBWc@{A_CWi@Sq@SaAUuAc@qDc@mDc@mDg@eEQ}AAe@Ak@@c@Fm@ZiBv@_EDUn@gFFa@Lc@bC{GJYFWBk@?_AMeAMc@]o@QSSU_@O_Dw@cAYu@[cCmBwDwCwHaJyHwJa@aAQ}@Cs@BaAvA_MRs@L_@Ta@PUp@u@l@o@Ze@Rg@FS`@iAFIBI@M?KCKEECEECe@qACOCMMg@Se@Yg@k@_Ac@e@m@[i@K{CMYEWIo@e@W_@Sa@M]Ie@Cg@F}D?i@Ec@YcAuAsDO]]_Ao@yAsAsCm@oAYm@g@k@_@Ui@Mq@?eBd@}Ah@mDpAc@Jm@FkADo@C}ASs@Sy@]}Ay@a@YOQU_@Si@Qs@kAuGAaAFk@HUNSRMXIzB[dBGdBWzAc@XIrAYnAUf@GJ?H?J@H@DBBBD@D@F@F@F@FBBBB@D?BCBA@E?C?CAEAAZgA"
+    },
+    "details": {
+      "shortTitle": "Strait coast to Ksar es-Seghir",
+      "subtitle": "RN16 — East Tangier to Ksar es-Seghir",
+      "region": "Strait of Gibraltar, Morocco",
+      "highway": "RN16",
+      "state": "MA",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Expect local traffic and wind on the Strait. Stay on the coastal road.",
+      "waypoints": [
+        {
+          "lat": 35.788649,
+          "lng": -5.754627
+        },
+        {
+          "lat": 35.813471,
+          "lng": -5.732524
+        },
+        {
+          "lat": 35.829063,
+          "lng": -5.703273
+        },
+        {
+          "lat": 35.819677,
+          "lng": -5.640499
+        },
+        {
+          "lat": 35.826408,
+          "lng": -5.601024
+        },
+        {
+          "lat": 35.841768,
+          "lng": -5.560661
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/tangier-ceuta-el-hoceima",
+        "https://www.lameridionale.fr/sites/default/files/media/document/2025-02/2502_plans_acces_marseille_maroc.pdf#page=3"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "East Tangier",
+      "endName": "Ksar es-Seghir"
+    }
+  }
+]

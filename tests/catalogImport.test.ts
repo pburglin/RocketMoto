@@ -106,6 +106,7 @@ test('CLI requires explicit owner and writes only a fresh SQL file', t => {
 const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'france-highways.json': { routes: 2, photos: 2, tags: 6 },
+  'morocco-highways.json': { routes: 4, photos: 4, tags: 12 },
   'nevada-highways.json': { routes: 5, photos: 10, tags: 15 },
   'nevadasr225.json': { routes: 1, photos: 2, tags: 3 },
   'scotland-highways.json': { routes: 4, photos: 4, tags: 12 },
@@ -121,7 +122,7 @@ for (const [name, expected] of Object.entries(expectedBatches)) {
   });
 }
 
-for (const [name, code] of [['france-highways.json', 'FR'], ['scotland-highways.json', 'GB']]) {
+for (const [name, code] of [['france-highways.json', 'FR'], ['scotland-highways.json', 'GB'], ['morocco-highways.json', 'MA']]) {
   test(`${code} reviewed routes require at least one photo each`, () => {
     for (const route of readBatch(name)) {
       assert.equal(route.state, code);

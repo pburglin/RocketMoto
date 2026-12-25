@@ -98,3 +98,18 @@ Compared each calculated path at 100 m intervals with matching ROAD_UID features
 | [A835, Gorstan to Braemore Junction](https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/highland-scotland/ride/a835-tore-ullapool-ledmore) | 28.57 km | 285 | 11 m | 377 |
 
 Moving the shaping points onto through roads removed two U-turns from the A87 and one from the A85. The A835 starts north of the [Loch Garve works](https://www.traffic.gov.scot/travel-news/projects-and-events/a835-loch-garve-major-works-replace-retaining-wall) and finishes before the A832 turn at Braemore. Comparing with 359 public paths, eleven earlier proposals and one another found only 250 m of proximity to North Coast 500 West at the junction. All four image subjects were reviewed visually. The batch includes individual author, file and license links.
+
+## Morocco · December 24, 2026
+
+[Moroccan batch](morocco-highways.json). Follow the same review procedure with new filenames. Four routes, four stages, four caches, four credited photographs and twelve tags. These calculated tracks have rider and road references but no field survey. Check current restrictions locally. This check used the road references returned for individual driving steps, without an independent government centerline comparison.
+
+| Segment and motorcycle reference | Routing result | GPX points | Photo distance |
+| --- | --- | ---: | ---: |
+| [Taliouine to Tazenakht](https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/n10-taroudannt-ouarzazate) | RN10, 83.17 km | 1,029 | 347 m |
+| [Igherm to Tata](https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/irherm-tata) | RR116, 86.46 km | 3,264 | 413 m |
+| [Middle Atlas via Timahdite](https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/mid-atlas-to-the-southern-oasis) | RN13, 116.78 km | 1,866 | 224 m |
+| [Tangier to Ksar es-Seghir](https://www.bestbikingroads.com/motorcycle-roads/morocco/moroccan-regions/ride/tangier-ceuta-el-hoceima) | RN16, 28.24 km | 862 | 42 m |
+
+The Igherm route follows the shorter [RR116 corridor via the Tagmout area](https://www.marokko-erfahren.de/erleben/orte/igherm-antiatlas). The N13 ride starts beyond the N8 approach outside Azrou and includes 3.19 km mapped as RN13 and RN29. The coastal ride ends before the port approaches. No overlap surfaced against the 359 public paths, fifteen earlier proposals and other rides in the batch.
+
+Distances measure the nearest track segment to each Commons geotag, rounded up to metres. They do not establish viewing direction or a legal stopping place. Inspect the subjects separately. The validator now flags a separation above 5 km for review and preserves missing positions as unknown. All four subjects were reviewed visually. Per-file attribution and license URLs are in the batch.

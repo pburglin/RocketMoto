@@ -20,7 +20,7 @@ import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeExtMetadata, parseCommonsUploadUrl } from './commons-credits.mjs';
 import { decodePolyline5 } from './catalog-corridors.mjs';
-import { PATH_AUDIT_EXCESSIVE_GAP_KM } from './catalog-reconcile.mjs';
+import { PATH_AUDIT_EXCESSIVE_GAP_KM, projectPointToSegment } from './catalog-reconcile.mjs';
 
 const DEFAULT_INPUT = '/tmp/rm24-catalog-research-queue.json';
 const DEFAULT_RECONCILE = '/tmp/rm24-catalog-reconcile-live.json';
@@ -30,6 +30,7 @@ const DUP_ENDPOINT_METERS = 100;
 const MAX_OSRM_SNAP_METERS = 250;
 const MAX_CACHE_ENDPOINT_METERS = 250;
 const MIN_PHOTO_WIDTH = 800;
+const PHOTO_REVIEW_METERS = 5000;
 const REQUEST_TIMEOUT_MS = 15_000;
 const COMMONS_DELAY_MS = 400;
 const OSRM_DELAY_MS = 1_100;
@@ -865,12 +866,49 @@ function extractCommonsTitle(rawRef) {
   return null;
 }
 
+function commonsGeotag(page, metadata) {
+  function decimal(value) {
+    if (typeof value === 'number') return value;
+    if (typeof value !== 'string' || !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value.trim())) return null;
+    return Number(value);
+  }
+  // Use complete coordinate pairs only. Some files have no GPS metadata.
+  const primary = page.coordinates?.[0];
+  for (const [latitude, longitude] of [
+    [metadata?.GPSLatitude?.value, metadata?.GPSLongitude?.value],
+    [primary?.lat, primary?.lon],
+  ]) {
+    const point = { lat: decimal(latitude), lng: decimal(longitude) };
+    if (isValidLatLng(point)) return point;
+  }
+  return null;
+}
+
+function checkPhotoDistances(checks, polyline, warnings) {
+  const path = polyline ? decodePolyline5(polyline) : [];
+  return checks.map(({ geotag, ...photo }) => {
+    if (!geotag || path.length < 2) return { ...photo, routeDistanceMeters: null };
+    let nearest = Infinity;
+    for (let i = 1; i < path.length; i++) {
+      const { distanceMeters } = projectPointToSegment(geotag, path[i - 1], path[i]);
+      nearest = Math.min(nearest, distanceMeters);
+    }
+    // Round up so the report and warning agree even just beyond the threshold.
+    const routeDistanceMeters = Math.ceil(nearest);
+    // A distant viewpoint may still show the road. Require human review only.
+    if (nearest > PHOTO_REVIEW_METERS) {
+      warnings.push(`commons_photo_over_5km:${photo.title}:${routeDistanceMeters}m`);
+    }
+    return { ...photo, routeDistanceMeters };
+  });
+}
+
 async function checkCommonsFile(fileTitle, fetchImpl) {
   const url = new URL('https://commons.wikimedia.org/w/api.php');
   url.searchParams.set('action', 'query');
   url.searchParams.set('format', 'json');
   url.searchParams.set('titles', fileTitle);
-  url.searchParams.set('prop', 'imageinfo');
+  url.searchParams.set('prop', 'imageinfo|coordinates');
   url.searchParams.set('iiprop', 'url|size|mime|extmetadata');
 
   const res = await fetchImpl(url, {
@@ -910,6 +948,7 @@ async function checkCommonsFile(fileTitle, fetchImpl) {
 
   return {
     title: page.title ?? fileTitle,
+    geotag: commonsGeotag(page, info.extmetadata),
     url: info.url ?? null,
     mime,
     width,
@@ -1105,6 +1144,8 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
         warnings.push('osrm_error');
       }
     }
+
+    if (commonsChecks.length) commonsChecks = checkPhotoDistances(commonsChecks, polyline, warnings);
 
     const status = resolveCandidateStatus({
       blockers,
