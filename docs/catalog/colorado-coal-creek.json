@@ -43,7 +43,8 @@
       "https://www.codot.gov/projects/archives/co-72-coal-creek-canyon",
       "https://www.cbsnews.com/colorado/news/colorado-highway-72-reopens-crews-repair-bridge-damage/",
       "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "photos": [
       {
@@ -124,7 +125,8 @@
         "https://www.codot.gov/projects/archives/co-72-coal-creek-canyon",
         "https://www.cbsnews.com/colorado/news/colorado-highway-72-reopens-crews-repair-bridge-damage/",
         "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "CO 93 junction west of Arvada",
@@ -624,7 +626,8 @@
         }
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "direction": "either"
     }
   }
 ]

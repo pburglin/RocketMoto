@@ -38,7 +38,8 @@
       "https://www.codot.gov/projects/archives/co67safetydouglasteller",
       "https://www.cotrip.org/",
       "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
+      "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "photos": [
       {
@@ -114,7 +115,8 @@
         "https://www.codot.gov/projects/archives/co67safetydouglasteller",
         "https://www.cotrip.org/",
         "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-        "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
+        "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Deckers",
@@ -276,7 +278,8 @@
       "surfaceBreakdown": {
         "paved": 100
       },
-      "surfaceSourceUrl": "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
+      "surfaceSourceUrl": "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei",
+      "direction": "either"
     }
   },
   {
@@ -319,7 +322,8 @@
       "https://www.motowhere.com/maps/route/Colorado-Springs-Loop",
       "https://www.recreation.gov/camping/poi/232066",
       "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
+      "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "photos": [
       {
@@ -396,7 +400,8 @@
         "https://www.motowhere.com/maps/route/Colorado-Springs-Loop",
         "https://www.recreation.gov/camping/poi/232066",
         "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-        "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
+        "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Rye approach",
@@ -486,7 +491,8 @@
       "surfaceBreakdown": {
         "paved": 100
       },
-      "surfaceSourceUrl": "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei"
+      "surfaceSourceUrl": "https://data.colorado.gov/Transportation/Highways-in-Colorado/phvc-rwei",
+      "direction": "either"
     }
   }
 ]

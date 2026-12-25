@@ -492,3 +492,24 @@ Query layer 20 in WGS84 with all fields and geometry. Use RouteId prefixes with 
 | Pinetop to Eagar through the White Mountains | 3657 | 10.9 | 4833, 4834, 4835, 4836, 4837 |
 
 Reverse details.waypoints at six decimals and request OSRM driving with overview=full, geometries=polyline and steps=true. Compare against the reversed stored line with the ordered alignment method in scripts/review-route-pins.mjs using all the original stops. Require snaps within 20 m, length within 2%, ordered offsets within 100 m and no U-turns. All eight qualified with offsets below 1 m. Leave SR 80, 289, 86, 92 and Flagstaff to Cameron unset after reverse divergence. Five other single-highway drafts passed the reverse screen but lacked unambiguous inventory coverage. The Copper Corridor loop and existing Cactus Forest one-way record were outside this check.
+
+### Western US direction review · December 25, 2026
+
+[2024 FHWA HPMS](https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) reported FACILITY_TYPE 2 throughout the following extracts. Use STATE_ID 8, 32 or 49 for Colorado, Nevada or Utah and RouteNumber equal to the numeric highway number. Intersect the track bounding box expanded by 0.001 degrees in WGS84, order by OBJECTID, require untruncated results and check the returned ROUTE_ID values. Measure every 20 m with auditSurface against the matching roadway. Apply the Arizona reverse routing checks above. Inventory maximums rounded up to 0.1 m, reverse maximums rounded up to whole meters.
+
+| Road | Inventory IDs | Samples | Inventory max (m) | Reverse max (m) |
+|---|---|---:|---:|---:|
+| CO-72 | 072A | 1501 | 7.9 | 1 |
+| CO-67 | 067D | 1858 | 15.4 | 15 |
+| CO-165 | 165A | 964 | 7.8 | 0 |
+| NV-278 | 56EU, 56EL | 7049 | 9.4 | 0 |
+| NV-305 | 64LA | 7054 | 16.1 | 0 |
+| NV-266 | 54ES | 3233 | 4.1 | 1 |
+| NV-376 | 85NY, 85LA | 8029 | 13.3 | 0 |
+| NV-140 | 21HU | 8841 | 7.1 | 0 |
+| NV-156 | 25CL | 1365 | 13.4 | 58 |
+| NV-158 | 27CL | 715 | 3.8 | 0 |
+| NV-159 | 28CL | 1279 | 10.8 | 28 |
+| UT-35 | 0035PM | 3381 | 9.7 | 0 |
+
+Hold CO 17 and UT 25 due to gaps over 1 km in the inventory comparison. NV 225 and UT 210 exceeded the 100 m reverse limit. County G16, County J41, South Grade Road and Rim Rock Drive matched in reverse but require separate road authority checks. No direction was inferred from reverse routing alone. Surface values were missing on parts of several highways. No new surface percentages were assigned.

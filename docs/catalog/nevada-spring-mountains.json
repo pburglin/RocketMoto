@@ -54,7 +54,8 @@
       "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
       "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
       "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "accessNote": "Check Nevada 511 before riding. Check mountain snow and traction restrictions. Winter parking controls apply. Plan fuel before entering the mountains. Endpoints mark the road segment. Choose legal stopping areas separately.",
     "distanceKm": 27.28,
@@ -104,7 +105,8 @@
         "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
         "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
         "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "US 95 junction",
@@ -556,7 +558,8 @@
         }
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "direction": "either"
     }
   },
   {
@@ -614,7 +617,8 @@
       "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
       "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
       "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "accessNote": "Check Nevada 511 before riding. Check mountain snow and traction restrictions. Winter parking controls apply. Plan fuel before entering the mountains. Endpoints mark the road segment. Choose legal stopping areas separately.",
     "distanceKm": 14.26,
@@ -664,7 +668,8 @@
         "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
         "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
         "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Kyle Canyon Road",
@@ -908,7 +913,8 @@
         }
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "direction": "either"
     }
   },
   {
@@ -966,7 +972,8 @@
       "https://ridermagazine.com/las-vegas-moto-vacation-beyond-the-neon-and-slot-machines/",
       "https://www.dot.nv.gov/home/showpublisheddocument/22559/638484374196330000",
       "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "accessNote": "Check Nevada 511 before riding. Watch for cyclists and turning traffic. The separate Red Rock Scenic Drive has its own entry requirements. Endpoints mark the road segment. Choose legal stopping areas separately.",
     "distanceKm": 25.56,
@@ -1016,7 +1023,8 @@
         "https://ridermagazine.com/las-vegas-moto-vacation-beyond-the-neon-and-slot-machines/",
         "https://www.dot.nv.gov/home/showpublisheddocument/22559/638484374196330000",
         "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "SR 160 junction",
@@ -1440,7 +1448,8 @@
         }
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "direction": "either"
     }
   }
 ]

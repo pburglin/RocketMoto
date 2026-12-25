@@ -36,7 +36,8 @@
     "sources": [
       "https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop",
       "https://udottraffic.utah.gov/seasonalroads",
-      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
+      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "photos": [
       {
@@ -110,7 +111,8 @@
       "sources": [
         "https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop",
         "https://udottraffic.utah.gov/seasonalroads",
-        "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
+        "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Francis",
@@ -118,7 +120,8 @@
       "surfaceBreakdown": {
         "paved": 100
       },
-      "surfaceSourceUrl": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
+      "surfaceSourceUrl": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0",
+      "direction": "either"
     }
   }
 ]
