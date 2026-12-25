@@ -460,3 +460,14 @@ Use findBends in scripts/catalog-bends.mjs with the decoded polyline5 track. Com
 | Coronado Trail US 191 | Agency measures near 170.7 and 171.0, then multiple switchbacks from 180.7 through 188.6 | 102723, 102764, 102955, 103008, 103176, 103932 |
 
 The first four entries use estimated trip distances. Each candidate matched its agency road within 5 m. Browser checks require a matching route ID, track digest and length within 10 m of the reviewed length. The staged sections use agency reference measures that remain fixed for either travel direction. Ruby Road excludes the gravel continuation to Arivaca. Ratings for that continuation cannot establish the difficulty of the paved lake approach.
+
+### Staged terrain review · December 25, 2026
+
+Rechecked the eight remaining US drafts using the zoom 13 procedure above. Use each roadCache polyline and distanceKm with sampleTrack, retaining the rounded distance of each sample. The 155 distinct tiles yielded two complete profiles within the unchanged 15% screen. Both matched the elevation arrays from build-terrain-fallback.mjs at every sample.
+
+| Draft | Samples | Estimated terrain peak (ft) |
+|---|---:|---:|
+| [Roosevelt Lake Bridge from US 60](arizona-sr188.json) | 193 | 3,923 |
+| [Deer Creek Road](nevada-spring-mountains.json) | 59 | 8,408 |
+
+This supersedes the earlier SR 188 hold. Terrain around the bridge can differ from deck height. The other six US holds remain in effect. Across 65 staged drafts, 50 now have elevation profiles, gain and peak estimates. Twelve more are needed for 95%. Live OSRM and Commons checks passed for all four rides and eight photos in the changed batches. No production records changed.

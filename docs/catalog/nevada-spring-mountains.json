@@ -613,7 +613,8 @@
     "sources": [
       "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
       "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
-      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     ],
     "accessNote": "Check Nevada 511 before riding. Check mountain snow and traction restrictions. Winter parking controls apply. Plan fuel before entering the mountains. Endpoints mark the road segment. Choose legal stopping areas separately.",
     "distanceKm": 14.26,
@@ -662,11 +663,252 @@
       "sources": [
         "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
         "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
-        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Kyle Canyon Road",
-      "endName": "Lee Canyon Road"
+      "endName": "Lee Canyon Road",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 6807
+        },
+        {
+          "distanceKm": 0.2459,
+          "elevationFt": 6782
+        },
+        {
+          "distanceKm": 0.4917,
+          "elevationFt": 6803
+        },
+        {
+          "distanceKm": 0.7376,
+          "elevationFt": 6850
+        },
+        {
+          "distanceKm": 0.9834,
+          "elevationFt": 6898
+        },
+        {
+          "distanceKm": 1.2293,
+          "elevationFt": 6943
+        },
+        {
+          "distanceKm": 1.4752,
+          "elevationFt": 7006
+        },
+        {
+          "distanceKm": 1.721,
+          "elevationFt": 7070
+        },
+        {
+          "distanceKm": 1.9669,
+          "elevationFt": 7099
+        },
+        {
+          "distanceKm": 2.2128,
+          "elevationFt": 7139
+        },
+        {
+          "distanceKm": 2.4586,
+          "elevationFt": 7199
+        },
+        {
+          "distanceKm": 2.7045,
+          "elevationFt": 7247
+        },
+        {
+          "distanceKm": 2.9503,
+          "elevationFt": 7308
+        },
+        {
+          "distanceKm": 3.1962,
+          "elevationFt": 7359
+        },
+        {
+          "distanceKm": 3.4421,
+          "elevationFt": 7417
+        },
+        {
+          "distanceKm": 3.6879,
+          "elevationFt": 7472
+        },
+        {
+          "distanceKm": 3.9338,
+          "elevationFt": 7529
+        },
+        {
+          "distanceKm": 4.1797,
+          "elevationFt": 7580
+        },
+        {
+          "distanceKm": 4.4255,
+          "elevationFt": 7632
+        },
+        {
+          "distanceKm": 4.6714,
+          "elevationFt": 7700
+        },
+        {
+          "distanceKm": 4.9172,
+          "elevationFt": 7751
+        },
+        {
+          "distanceKm": 5.1631,
+          "elevationFt": 7795
+        },
+        {
+          "distanceKm": 5.409,
+          "elevationFt": 7857
+        },
+        {
+          "distanceKm": 5.6548,
+          "elevationFt": 7904
+        },
+        {
+          "distanceKm": 5.9007,
+          "elevationFt": 7953
+        },
+        {
+          "distanceKm": 6.1466,
+          "elevationFt": 8030
+        },
+        {
+          "distanceKm": 6.3924,
+          "elevationFt": 8089
+        },
+        {
+          "distanceKm": 6.6383,
+          "elevationFt": 8137
+        },
+        {
+          "distanceKm": 6.8841,
+          "elevationFt": 8181
+        },
+        {
+          "distanceKm": 7.13,
+          "elevationFt": 8268
+        },
+        {
+          "distanceKm": 7.3759,
+          "elevationFt": 8338
+        },
+        {
+          "distanceKm": 7.6217,
+          "elevationFt": 8356
+        },
+        {
+          "distanceKm": 7.8676,
+          "elevationFt": 8408
+        },
+        {
+          "distanceKm": 8.1134,
+          "elevationFt": 8375
+        },
+        {
+          "distanceKm": 8.3593,
+          "elevationFt": 8377
+        },
+        {
+          "distanceKm": 8.6052,
+          "elevationFt": 8330
+        },
+        {
+          "distanceKm": 8.851,
+          "elevationFt": 8295
+        },
+        {
+          "distanceKm": 9.0969,
+          "elevationFt": 8279
+        },
+        {
+          "distanceKm": 9.3428,
+          "elevationFt": 8250
+        },
+        {
+          "distanceKm": 9.5886,
+          "elevationFt": 8240
+        },
+        {
+          "distanceKm": 9.8345,
+          "elevationFt": 8202
+        },
+        {
+          "distanceKm": 10.0803,
+          "elevationFt": 8219
+        },
+        {
+          "distanceKm": 10.3262,
+          "elevationFt": 8240
+        },
+        {
+          "distanceKm": 10.5721,
+          "elevationFt": 8281
+        },
+        {
+          "distanceKm": 10.8179,
+          "elevationFt": 8326
+        },
+        {
+          "distanceKm": 11.0638,
+          "elevationFt": 8291
+        },
+        {
+          "distanceKm": 11.3097,
+          "elevationFt": 8263
+        },
+        {
+          "distanceKm": 11.5555,
+          "elevationFt": 8223
+        },
+        {
+          "distanceKm": 11.8014,
+          "elevationFt": 8211
+        },
+        {
+          "distanceKm": 12.0472,
+          "elevationFt": 8165
+        },
+        {
+          "distanceKm": 12.2931,
+          "elevationFt": 8114
+        },
+        {
+          "distanceKm": 12.539,
+          "elevationFt": 8073
+        },
+        {
+          "distanceKm": 12.7848,
+          "elevationFt": 8025
+        },
+        {
+          "distanceKm": 13.0307,
+          "elevationFt": 7988
+        },
+        {
+          "distanceKm": 13.2766,
+          "elevationFt": 7949
+        },
+        {
+          "distanceKm": 13.5224,
+          "elevationFt": 7893
+        },
+        {
+          "distanceKm": 13.7683,
+          "elevationFt": 7859
+        },
+        {
+          "distanceKm": 14.0141,
+          "elevationFt": 7816
+        },
+        {
+          "distanceKm": 14.26,
+          "elevationFt": 7805
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     }
   },
   {
