@@ -166,3 +166,21 @@ Compared saved public polylines with agency lines in WGS84. Sample every 100 m a
 - Walker Lake Highway, `5b6ee717-b444-4fa3-8f52-ac7cc63f9fa0`. The [Nevada DOT route layer](https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1) identifies US95N as RouteID 12MI. Of 551 saved-track samples, 549 fall within 100 m and all within 250 m. The middle waypoint is about 2,280 m from the agency line and 2,281 m from the saved track. The nearest saved vertex lies on the agency line to metre precision. Review the intended stop before moving it. Retain the track.
 - New Castle–Buford, `f6ffc1a9-918d-4cfa-8b84-70430e39105e`. All 375 samples of four [Forest Service road sections](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0) named NEW CASTLE - BUFORD, ID 245.1, fall within 11 m of the saved line. In reverse, only 389 of 1,001 saved samples lie within 250 m of these sections. The middle waypoint misses the track by 1,389 m. Check county approaches and the intended stop separately. Limited federal coverage cannot establish a detour.
 - At 390 and 1,366 px, after geometry loaded, both local previews showed waypoint 2 warnings. Google Maps URLs retained the original middle coordinates. Downloads contained 309 and 1,899 points respectively. No external navigation or live edits.
+
+## Arizona forest track comparison · December 24, 2026
+
+Queried the [Forest Service motor vehicle use road layer](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer/1) directly with WGS84 geometry. The [basic road inventory](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0) corroborates the road numbers. These checks extend the earlier search-only review. Feature IDs refer to this snapshot. The selected map symbols indicate yearlong use by highway-legal vehicles. Motorcycle-specific fields were empty. Temporary closures, seasonal orders and unrepresented roads need separate checks.
+
+Use [compareAgencyPath](../scripts/compare-agency-path.mjs) with a decoded public cache and the corresponding Esri JSON features in longitude/latitude order. Sample every 100 m along each path, including both ends. Measure to the nearest segment, restarting at each independent part. Counts below measure proximity in both directions. A partial feature match cannot establish the whole ride.
+
+| Saved ride | Forest Service road and object IDs | Agency samples within 100 m of ride | Largest offset | Ride samples within 100 m of selected roads |
+| --- | --- | ---: | ---: | ---: |
+| [Rim Road](https://rocketmoto.us/routes/ddfd0d3c-a0c8-4198-ba24-a791d51122ff) | 00300, 23048060 | 409/409 | 18.5 m | 409/699 |
+| [Middlemarch](https://rocketmoto.us/routes/25163671-5f17-4f3f-a18a-27b59b37d491) | 345, 23055618, 23060277, 23060282 | 111/111 | 2.4 m | 111/334 |
+| [Rucker and Leslie](https://rocketmoto.us/routes/faefa0a0-4de3-4d1a-875a-3e5e5652add2) | 74 Tex Canyon, 23060124 | 221/221 | 3.6 m | 313/989 across all three roads |
+| Same ride | 74 E Rucker Canyon, 23061144 | 2/90 | 5,319.6 m | See above |
+| Same ride | 317 Price Canyon, 23050577 | 92/92 | 24.7 m | See above |
+
+- The Coconino Rim Road feature ends near 34.40259, −111.09274. Obtain the eastern road record before validating the remaining roughly 29 km. Middlemarch still needs evidence for its approaches and the breaks between forest sections.
+- The Rucker ride follows Tex Canyon and finishes on Price Canyon. The saved finish is within 1 m of FR 317, about 5 km from FR 74 E and 680.7 m from the requested endpoint. Confirm whether the author intended Price Canyon or a turn onto FR 74 E. Snapping the endpoint alone would leave the naming discrepancy unresolved. Retain the original and the mismatch warning.
+- Chrome at 390 and 1366 px rendered map paths from the public API in the local release build. Google Maps links retained 8, 6 and 4 ordered stops respectively. GPX exports matched all 1,440, 1,153 and 2,327 original coordinates in order. Only the Rucker route showed the saved track mismatch. External navigation was not started.
