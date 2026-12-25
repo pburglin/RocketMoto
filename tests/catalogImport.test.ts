@@ -171,6 +171,7 @@ const expectedBatches = {
   'arizona-echo-cliffs.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-us89.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-white-mountains.json': { routes: 2, photos: 4, tags: 6 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
   'california-j41.json': { routes: 1, photos: 2, tags: 3 },
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
@@ -510,4 +511,17 @@ test('US 89 continues toward Page while US 89A crosses Navajo Bridge and resumes
   assert.deepEqual(bridge.at(-1), { lat: 36.8178, lng: -111.63487 });
   assert.deepEqual(fredonia[0], { lat: 36.71576, lng: -112.21564 });
   assert.deepEqual(fredonia.at(-1), { lat: 36.94065, lng: -112.5238 });
+});
+
+test('Coronado Trail excludes the unresolved Clifton bend and preserves the detailed mountain track', () => {
+  const [trail, rim] = extractPayload(buildCatalogImport(readBatch('arizona-white-mountains.json'), owner).sql);
+  const north = decodePolyline5(trail.roadCache.polyline);
+  assert.equal(trail.details.difficulty, 'Technical');
+  assert.equal(north.length, 4714);
+  assert.deepEqual(north[0], { lat: 33.06891, lng: -109.34485 });
+  assert.ok(north.every(point => point.lat > 33.06));
+  assert.deepEqual(north.at(-1), { lat: 33.8594, lng: -109.16172 });
+  const east = decodePolyline5(rim.roadCache.polyline);
+  assert.deepEqual(east[0], { lat: 34.14766, lng: -109.9628 });
+  assert.deepEqual(east.at(-1), { lat: 34.11095, lng: -109.28353 });
 });

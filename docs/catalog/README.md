@@ -247,3 +247,14 @@ Reviewed Commons images of Fort Verde and clouds above SR 260, plus a sunset pan
 Compared with 359 public tracks and 41 preceding proposals. The US 89 name match near Cameron is a separate segment north of the earlier ride. The bridge ride has 0.31 km of buffered proximity to US 89 near the fork and 0.25 km to the existing Vermilion Cliffs ride at the other end. That existing ride covers the interval toward Jacob Lake. The road crossing follows ADOT geometry. The [National Park Service](https://www.nps.gov/places/navajo-bridge.htm) identifies the historic span as pedestrian access.
 
 Reviewed six landscape previews and attribution records. Historic Cameron bridge, Lees Ferry river scenery and the Fredonia aerial are context photos. The other views show US 89 scenery, the paired spans and the Jacob Lake junction. Use [AZ 511](https://www.az511.gov/) for current restrictions. The Fredonia track stays off the North Rim road.
+
+### White Mountains and Coronado Trail · December 24, 2026
+
+[Two eastern Arizona rides](arizona-white-mountains.json) were checked against the [ADOT road network](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6), 359 public tracks and 44 earlier proposals. No duplicate corridor or U-turn was found.
+
+- [Coronado Trail](https://motorcycleroads.com/motorcycle-roads/arizona/coronado-trail?s=32) starts in Morenci and ends at Alpine. OSRM returned 144.02 km, including 16.83 km labeled US 191 Temp and 2.01 km shared with US 180. All 1,443 track samples and 1,439 agency samples matched within 57 m using feature 5944, vertices 2950–10480 inclusive. See ADOT’s [route description](https://azdot.gov/adot-blog/coronado-trail-leads-arizonas-heavenly-high-country) and [mine realignment plan](https://azdot.gov/news/partnership-realign-us-191-near-morenci-mine). The mine image is a landscape view, not an access point. The second image shows the Alpine sign.
+- [Pinetop to Eagar](https://www.motorcycleroads.com/motorcycle-roads/united-states/pinetop-to-eagar-on-route-260) follows SR 260 for 73.19 km. All 733 samples each way matched within 11 m using feature 3332, vertices 10950–13260. The Woodland Reservoir and Springerville views illustrate the two ends of the ride. The route does not detour to the photo locations.
+
+**Hold the Clifton approach.** The longer 152.73 km calculation cut inside the bend around ADOT vertex 2826 (33.05060, −109.32467). Two agency samples exceeded 100 m separation, with a peak of 150 m. Verify the current bend independently before extending the route. Neither the OSRM temporary reference nor the historical realignment plan establishes current access. Check [AZ 511](https://www.az511.gov/) before departure.
+
+US 180 toward Petrified Forest remains research only. The initial source search yielded road histories and maps without a confirmed motorcycle itinerary through St Johns.

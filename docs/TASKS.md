@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### White Mountains · 21:29 Arizona
+
+RM-001, 003. [Morenci–Alpine and Pinetop–Eagar](catalog/README.md#white-mountains-and-coronado-trail--december-24-2026) passed local import twice and Chrome at 390 and 1366 px with four credits, 15 Maps stops and 5,331 GPX points. Hold the Clifton bend for independent evidence. Aggregate local query matched 46 titles to 46 routes, 46 stages, 46 caches, 74 photos and 138 tags. Fourteen Arizona proposals are staged. 486 tests, typecheck, build and offline release check passed. Production unchanged.
+
 ### Echo Cliffs and US 89A · 21:24 Arizona
 
 RM-001, 003. [Three northern Arizona proposals](catalog/README.md#echo-cliffs-and-us-89a--december-24-2026) passed road, duplicate and photo review. Two local imports left three routes, three stages, three caches, six photos and nine tags. Chrome at 390 and 1366 px verified six credits, 22 Maps stops and 1,367 GPX points. 483 tests, typecheck, build and offline release check passed. Now 44 staged proposals including 12 in Arizona. Production unchanged.

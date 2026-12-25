@@ -1,0 +1,266 @@
+[
+  {
+    "state": "AZ",
+    "title": "Coronado Trail from Morenci to Alpine",
+    "highway": "US-191",
+    "description": "Climb past the Morenci mine on US 191. Follow the Coronado Trail through tight mountain bends and into high forest before reaching Alpine.",
+    "accessNote": "Plan fuel before leaving Morenci. Expect slow hairpins, steep drop-offs and large vehicles around Morenci. Check AZ 511 for ice, fire closures or road work. Stay on the public highway.",
+    "surface": "paved",
+    "difficulty": "Technical",
+    "start": {
+      "lat": 33.068933,
+      "lng": -109.344888
+    },
+    "via": [
+      {
+        "lat": 33.086592,
+        "lng": -109.376762
+      },
+      {
+        "lat": 33.160892,
+        "lng": -109.37003
+      },
+      {
+        "lat": 33.367307,
+        "lng": -109.329698
+      },
+      {
+        "lat": 33.481401,
+        "lng": -109.374779
+      },
+      {
+        "lat": 33.586104,
+        "lng": -109.352419
+      },
+      {
+        "lat": 33.77047,
+        "lng": -109.189166
+      }
+    ],
+    "end": {
+      "lat": 33.859394,
+      "lng": -109.161739
+    },
+    "sources": [
+      "https://motorcycleroads.com/motorcycle-roads/arizona/coronado-trail?s=32",
+      "https://azdot.gov/adot-blog/coronado-trail-leads-arizonas-heavenly-high-country",
+      "https://azdot.gov/news/partnership-realign-us-191-near-morenci-mine",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Morenci Mine.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Morenci_Mine.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Morenci_Mine.jpg",
+        "attribution": "TJBlackwell",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Morenci copper mine — TJBlackwell, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "Alpine, AZ, 2012 - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Alpine%2C_AZ%2C_2012_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Alpine%2C_AZ%2C_2012_-_panoramio.jpg",
+        "attribution": "Chris English",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Welcome sign at Alpine — Chris English, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 144.02,
+    "durationMinutes": 212,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 144.02,
+      "durationMinutes": 212,
+      "polyline": "uwyhEhlkzSPNNRJVN\\Bt@CVALEHy@xASXw@jAo@fAeAzB]t@i@`Bc@dBaBvDo@zA[vA_@zBg@~FOrBOl@S|@{@fBw@fAs@bAeApAq@lAk@vAe@hBUhAKx@IdAg@jHYtEAZBPH\\FFJDJ@\\ALKZ]HYLg@P{APm@Tg@bAyAz@wAZSVIN?L?`@LVNPRVn@~@xBR\\RRLFPDTAH@H?DBDDBF@FAFCFEDIDWF[B[Fg@RSLSNMHCF]j@[j@[`@s@l@kA|@}AhAo@b@a@^YZ[f@Yr@Wt@u@fBw@fBc@lAi@rA]fASjAOvACpA@fAHnANbAR~@rAjFV`ATbANx@Lr@PrALlAb@nDXdCNvALrALdAP`AXjAZnAXlAH`@Fd@Dd@@Z?l@Cr@Ih@Op@Ur@Wn@_@p@e@f@{DjDiAlA[V]V]Ri@N]De@@c@Ec@Ik@Wi@a@_@e@SYk@qAeAeC]_AY_A_@sAi@eCSs@Yq@[e@Yc@_@[[Qa@S_@Ie@I_COeBMa@C]Ae@?a@@a@D]J[Le@Ta@R[Vq@v@eA|Ag@x@[`@a@`@k@\\i@Vm@Pw@Lk@Fi@Bk@?y@Kw@Ow@[u@e@SSUUc@s@g@mAeBsF_@gA[s@[k@]k@{AwBu@gAq@iAc@}@_CaGaAaBw@_AeAaAUWMKa@[UQ_@Qs@a@e@Q_@K[Os@Oa@I[GUE]G[Ge@GaB[u@KsAMcGg@gAIq@Co@AoA@eAAeBCk@A{BBu@?k@Am@C}AKcEWw@Cq@?g@@q@Fq@JaAReDt@wE`AoEz@wGpAgCd@{@Rc@Ne@Xa@Xe@d@a@j@Uf@Yv@o@zBUp@Uh@Y`@[^a@Tc@Pk@Hc@BkB@oH?_@@WDWJWTSZMb@Kd@Cd@@f@F`@L`@V^d@ZZHb@B`@E`@MzB{A\\UVITCN?RBRFTLRRNVJ\\D\\@\\CZG^M\\QTWR[NeDbA}DpA[JYDYAYEWIYUkAiASOYKUCUAWDWFSHUJOF]Je@NoBj@UDSBS?QAYIw@_@[Q[WWWW_@Wi@u@aBIOIOOMYOo@Y{DuB}AaAg@_@g@c@i@k@a@i@_@k@c@w@_@u@Ws@a@yAg@}BUsAOmAM_BIqBK{CCe@E_@K[M]QYUYUU]W_@Q[Ga@Ii@Ac@Bc@Jc@Rq@b@yFbE]X[\\_@b@g@t@qAjBc@d@_@\\aCpBs@h@[X]b@g@n@Wd@Qb@Qj@Y`Aa@hAiCpGYn@S\\]d@[\\WV]Vq@`@{EpC_@Ri@Re@NoAXc@LgAb@m@Ri@Jm@DaCF{CAm@@aAEc@?_@Cy@Cg@Go@Km@Mq@Mo@Os@Oy@Oc@ESAYB]Hw@Hu@Jq@Bm@@_A?a@@[@e@Ji@H[D[?WCSE[Ic@O_@KYMe@Sg@S_@O[KWIUC]Ai@Ag@Ay@AuA?e@?w@?[?YCYCYGYGc@Km@MWEWC_@?]?a@B_@Fg@Jy@RiD|@_AR}@Ru@N]D]@m@?q@Gs@GwAWw@Qi@Im@EkG@oC?u@Am@Ei@Ki@Qg@Ya@[c@e@]e@]o@Uk@Su@Mq@ScASy@M[U_@SWQQWS[Qm@Qk@K_AUwAs@_Ai@o@a@SYK]Wq@Qc@W_@e@c@e@Yw@Ou@KY?_@D]LYPMRQ\\Qd@KNQHWD]?s@Ii@Mi@Sc@[GCg@[UISCWAo@JYHUNu@n@MHIDQDG@Q@UCQIQIgAg@UC[?i@JS?MAGAOMGIGKe@cAQg@KYS]SS_@W]Ow@Oo@KSKs@i@e@a@[W{@e@WIGEs@Wg@Oc@IMAoALS@K?ICe@WSIm@GUCWGUGSKMKISEQ?A?W@ILWLMXGb@?\\HRJNNTNZNPFN?\\AXEx@M^GTCT?T@^Fd@Lf@HZBPANETIJCR@LBVFZ@`A?TANBJBJFLRJVPVVFb@FPBHBNFXVb@^x@v@H@L?HCHIBMAUGOSOk@WSKMK]e@KMMIIE[E[KOOGIM_@MSKK_@Om@Mg@IOEMI_@[]MUGY@QBc@LQDSBY?UC{@[WQIKUQKEk@SOKGKMYS]c@u@_@[UKo@Mi@G]ISKGKCI?WA_@AIEIKIUMaAIcAKo@As@H[HKJQTOVUVURa@L[@m@AKA[GK@O@IFMHMJc@NWFMJY^MNGRAL?PDLP\\HVNh@RjAPnANf@L^HPT`AD^AZITKPWPQFWFWBc@BIBSHSNU^MPOJIBc@Ra@V]Ls@PCBCBADCN?H@D@FJJHFJDPDP?L?VEr@K\\CR?PBXHRHXV^`@JZD^@TCTAPELEPINML[R}@t@i@h@Yb@ITE\\@R^rBFVBHBHHLJHJ@L@XEVKREJ?F?FFBF@F@JGLKHQDUFq@T{@j@k@`@WPSFIBIAGECOUo@]gAK]E[Co@CkAE}@IaAIMGKMCUAa@Bm@B_@B[DYHg@La@LOL}@h@GHIPIXCVEXGVEPKRUXOPOTOd@g@`BMXM`@OPWTi@^k@b@_@`@]b@Qj@ITQTQHYNSL[`@QVORYVsAp@u@b@e@`@KLGJKd@SrAQb@IJSTGJKTSh@M`@KVi@|@mAdBuAbBg@Xk@ROLMTALOr@GPMN}@^uAv@y@n@cE~Bc@RQH_Bt@kAb@QHMHIFQRuAbBWVUVWRQRMNeApAQTENIXAR@TLj@Lh@NVb@d@VZDJ@L?NENILQDU?YKa@Ug@QYW][Y_@[g@WSWK]A_@Bs@POAMMIQCi@EWIMOEUAu@Nc@Fs@F_APa@N[P]J_@D_@Ay@AS@MD]FSBI?KCIAOIcAc@kCcAOKMK{@qBSg@_A{@o@q@q@aAu@}@i@u@[k@g@u@e@m@g@o@q@q@i@c@e@]q@Ya@We@]YOYGUBMLUj@SR[N]?e@@eAIk@QYCIBEDAJ@JFTv@hAl@`AXt@d@`AN`@B\\CTKTQJ_@De@?e@M]Ui@a@k@c@q@s@q@m@cAq@q@[y@S{@Oi@Ag@Fm@L{@Tq@Fa@EWIMSWm@Yu@_@iACY@SAQEMKMOGg@Gg@c@e@q@YSSBMJAF?b@Dd@Jf@Df@AV?XWvDGlB?xACXGLOBSOU[o@_Ac@o@a@e@_@Wk@Se@O_@?[D_@F]@OKGUEu@Ag@EYWg@QWO_@Ge@Gy@Ek@KWMQOKYI[I]MSKQYYo@Oe@O}@GwBCeBI_@KQQK]Ig@ESGQKQOQKc@Qs@SaAUk@SSGQASBSJe@\\WP]RQH}@XMDy@VgBl@k@LWBW@YAUGWCU?WDSDSLQNQNSNm@NOBQ?SAQ@IBGDIJELAL@LDTDRPl@V~@HTFV@JALANCLSn@Sx@Kx@IXM\\]z@MTGBI@G?ICIGKKSWUi@Q]SI[Ea@Au@Yc@K}@Eg@HUPM^]jASt@A\\B`@H~@APGPINYZg@Zy@Z_@b@GVCZAx@Hz@Dd@Cb@ITOL_@RUDcCh@UNW^M^@XBh@R~@Hf@@`@AVERKPOJYFeBPa@Tk@VYRg@t@CRBZJ\\F\\BXAZMXS`@Oh@CT?^Hl@Hl@ZnAVtAHbACl@E`@SXa@b@u@f@aAl@_@@WKOWIY[oAUw@Q_@QIQC_A@k@CWQ]aAWaAc@wAU]MGK?MJq@lAm@v@i@l@]H]Eg@[}@u@YMMDIHERAP@tA?bAS|@Qb@Eb@BR`@h@l@zAP`ABx@Gh@Kb@Qf@]V]Du@PiAR}@n@_A`AYRWTo@^y@b@YJUFUBuCGe@EOCUGKGKGUU}@}AMYCQAM@MDSNYNWBI@I?GAGEGGCGCIAWCQEOIMMOQWy@a@kAkB{CKQGUCSAW@g@Di@Jk@^cBL_@NWb@c@HMDIBMCOEGIE[AkAGqASaC_@k@Me@a@{@s@_A{@eB_BoAoA{@}@mAcAs@m@W]GSWaBg@iCYgA]gAk@_Bu@}Bq@_CSgAGm@OqAOyCGe@EWQc@]i@wAwAe@[OEOAOBKJMRUp@YhAKnAG|@Cl@?`A@`BEXGPKNSJq@NiAPWFWLMLIHINCR?P@J?NAPCLGHE@I?ICEICMCSBc@@WL]^i@Zc@NMLI^Gh@I^IHIBM@WEOI_@Qu@Oc@GSAOBQFQFSHW?QBwAGo@CMKIKGQCe@Ja@Fe@@MGMGKQMc@Qk@GWS[MG[@_@HW?QIOOO[Qc@MQSIS@WHcBl@g@Ai@Ea@WkAi@mAi@mAq@q@]SMeAy@i@k@Ye@c@s@o@oAu@iAq@y@iAkAk@u@_@i@g@}@cBqDaAcBsAwBiCoDsAeBm@o@i@Y]Mc@Ec@D]FQHURaB~AmAvAS^KVOl@Ih@IZGJUTMH_@PYD]@a@Ac@E]G_@IsAi@wAc@{Am@gA_@mAWw@Oe@OSIc@UiAaAg@_@s@]w@Yg@W_@]_@k@s@_AQMMEKAY?SDMFOPILELKd@Ed@Ex@Aj@ATIVIN[v@ET?N?NBb@Hn@L`AFb@?TAZAPCJIPKHKFQDW?_@E_@Gs@OWQSQKQMYQ}@OgA]cCWsBE}@CqBAmBAiAI}@Oy@So@Sc@Ua@SUWSc@OWEe@Aa@?q@F{BT_BFe@Au@QkB[q@Sg@Wi@g@o@o@}@y@m@m@w@u@e@m@a@k@o@u@e@]m@WmBm@y@Ya@Wa@_@a@i@e@u@cA}AcBiCYg@a@y@_@w@cAmBY_@UQgFsDy@i@o@a@o@Ya@MuA]_@Is@Sc@Qg@Wo@g@Y]m@cAe@o@c@c@c@[[S_@M[I[Ce@Aa@@[Bi@NqAh@oAl@gAd@u@Tu@Ls@Hs@@]?c@EUCkAW_Bg@oC}@_A]i@Wu@a@q@g@}BmBkA_Au@g@e@U[Ki@Ie@EA?oA@m@Hg@L{E|AmA^sDjAiAVe@H{@Dg@Ao@Ck@Im@OWEu@_@}@k@u@k@w@m@{@e@i@Sq@Ok@Eq@As@Ba@Fa@Fa@L_@NgAp@SR[\\k@v@MTO\\Qf@IZWxAMdAMz@OfAUzASfAQl@[|@Yl@]t@o@~@e@f@i@h@y@j@iAl@e@PiAZu@Le@Fk@Bg@?G?iAEe@Gi@Ki@MCAi@Og@Si@Yg@[gA}@[[i@u@OS}@wAg@{@o@iA]q@_@o@}@mBi@sA]iAWaA}@yC_@uAu@cCy@_C]kAa@cAWs@e@gAUe@Ua@_@e@m@}@SWKO_@a@a@c@e@a@c@]{@a@qAi@mA]u@OKCk@E}ACu@@cGb@oEd@_BNeAJ]DE?{BVqGl@cBHcAAe@Cu@MeASaH{BaAQy@I}@CgACq@FoAPgCf@aDt@_C\\mPxBcDb@aD\\uA?u@EyAQ}]{GkCc@wk@yKqAWwCm@uCe@_Dq@cAOk@I{Fc@kAEw@CaCBuBF{AB_BAo@Eq@IsCIo@Bm@Bm@F{@Fg@@OAQCk@Ye@[iAiA]c@m@m@UOSISCmABc@Cg@M]Mg@_@iC_Ce@YWIUAaA?wADu@N]PSTMTIb@O~BGb@GPQLOBMAUMu@i@_Aw@i@m@W[S[Yo@We@c@g@k@[wAc@oBo@oA_@c@Kq@Kk@Ac@GYIg@U[WWYcAoAu@c@iAk@]Qc@Ma@Gg@@W?]L_A^[Fg@F_@?QAIAQCc@Yo@a@i@YWQ_@O{Bw@e@Wi@]a@a@g@k@i@{@g@}@Qi@Kc@S{@Gk@C[A_@CwB?{BK_EQaGKu@c@{BWuAMs@YwAk@iB[i@WYSMSEK?MBSNWP[FW?UCa@KWG[EWDUJU@W?YKe@[Ya@S_@K]Ss@I{@EkA?u@@aAA{AEUIKMEC?MBk@^]Pa@HY?YAY?UGm@Wm@]k@a@QQMUS]OWSSYUgAw@[]OWI[SgA_@oBQqAOkAGSKQKIKAE?E@EBCBEFEJc@xA]v@WZUN]PSFSBYBQAQCUGUK]W_Ay@MGIAI?E@E@IFOTWl@u@pBGZEX?d@Hn@L`@Pd@R\\bAbALLJRFh@Ed@GRIRKLm@Vk@Ba@Ac@KsA]kAa@i@Ue@_@k@c@k@_@]OUE_@C{@@m@Fo@Jm@VCBKFg@`@a@h@Wf@Uf@]`AMr@Kj@Gn@GlAIf@Ob@UZYXMFUP[LYFM@K?SEWGw@YiE_BkAs@e@W_AS[I]C[?c@HeAXaALSAm@GgAIaBGaBIOESMUS]UMGQEYAW@e@Hg@R}Af@e@Rc@Tc@X]^c@b@UTSH[FS@S?S@e@DmBH[?gAEQC_@KiAc@iBe@mBa@sCq@{@Ia@IMEKIO_@AOAW?YDa@Le@Jg@F[@YAWEUGSIOIKWOm@WwAa@a@Io@Ai@AaAFUFa@NQJUVYd@c@z@_AzBmAdC]v@ERCh@?tAEx@KXUVYL_@RUVKVEPE\\CT@rBCZIVSVeA|@}AlAk@ZoAf@u@\\YXMRIPCVAP@TDr@DT@NEPCJOP_@\\w@x@g@`@YL[BM?KAOEWMs@a@u@Y{Cq@e@Gu@FYBg@Rg@Xc@ZONqAtBOXGTKj@U`BUzAMjAK|AYfBCh@Af@@b@Fj@Fb@TrAFL\\Zl@Xv@b@NVBL@F?L?TI`AA^?TF`@Ll@J`@L\\TZr@x@n@n@j@h@n@v@\\j@`@dA^jAJf@BR?J?J?HGNSZg@f@aDrDm@`@_@Na@By@@QBQFWN_@XUJG@Q@GAQIMI{BiBu@g@UEKAO@_@N}C`AiB`@iC^]NOH_@d@Yb@S`@a@d@ULg@LQHIJCDCF@\\B\\Jl@B\\@`@CZCXK\\Sd@Yb@c@r@YVMHQFa@@}@Ag@Cw@Sa@IY?SBOHIFSVMTGRI^Ef@@~ABv@BPJVJLh@l@Xr@Tl@Vh@dAfBFP@L?JADEPEFINIFOHu@JU@c@RqAd@QNONYb@]h@KVABADELGd@Ed@Cb@CvAElBAl@EXQt@KVO\\OVUVSNURe@RwBz@uFbC_Ab@WROPKLELCHCVAP@RFRJ^Ld@H^Bb@?^?~@BZ@NFRJPLLLJRFXB\\?~ACb@@h@FRFRJRLVTPTTf@FRPp@BZBd@Aj@Gb@Mh@Od@_@j@mAlAmApA_@f@SX_@~@eArCoB~E[f@]Zo@VWBW@O?WEWGWMg@c@a@]OGKESCs@AE@c@PQNQPOTUh@Sp@Of@O^Wf@U\\MLq@j@wAp@{Bx@aE~A}Ah@a@FU@W?WEqASYEm@@g@@}@Pk@PSBg@?_@Ao@O[OOKm@i@_B}A]Y{@a@w@Ou@EcBBiBB{@Dk@Ag@GMC_@QYSsCwBg@Uq@OyAIc@@Y@a@Fe@P[TWRm@r@[d@Wp@Sr@Kr@Ah@A^@j@NlANr@FRTh@HLLPZZ\\\\h@\\|An@d@Rl@Vr@^VNRRN\\L^DVB`@B^?VEd@I\\IROVc@`@YRUHa@FWBs@Cm@Fu@BcCZ]@u@Cw@Ew@Eo@B{@Dk@Hu@RmA\\w@L_@Ba@EYK[Os@c@c@U{@Y_@Gs@Cs@A_C@y@@q@?g@EWGQIKGGGQQMQm@cAUc@o@eA]_@g@c@g@O_@Ce@@e@FMFKDUN_@b@a@f@e@\\[Lq@De@?g@Ga@@YDQFc@Xu@v@iAnAw@t@YP]H[BWEQEUQYm@o@kBQw@Ki@?w@@a@Ay@Ii@K_@M[U_@k@i@[e@MWG]Iw@Mo@M[k@k@wDcDcAy@cA}@iAaAo@k@[S[SaA]eAY_@Gk@?}@@aBHoAHaADo@As@CcBMcBWc@Oa@S_@c@OWI_@G_@Ag@?e@J}@n@oCh@yAf@gAbA_Bn@q@bA_AdAo@p@k@\\c@Zk@Po@V}A`@mBFk@Bq@NmICa@OWMMSIQEUAOBKDWTi@bAy@lB[n@OTOFm@Ps@BUFUJS\\Sh@Or@MTWP_@RaAV}Af@i@Lg@@]C]Qm@_@k@a@_@MGAIA]DQJOJGPEXAXBXHn@\\bBF`@B\\?TATGXM`@Il@Al@Al@Cb@GZOZWVYRYD_ADU@ODOHKJKLGTC|@@vA?^H^Np@J`@?\\CZG^GLe@Vk@Te@N[@]Cg@OcAc@WGQA_@FOHc@Za@h@]T]Rq@V}Cf@q@Li@XSRuAtBUPOHUHUD[?]Es@Q]K_@E[@a@H{@J[?a@E_@UMQMYOm@UkBa@eEUgBIg@IYWa@i@q@_@e@Sa@IYIYGm@CoA@{@F_B@aAE}@Oo@[oAWmAGc@Ac@@WHm@`@cCPw@@a@?wAC_AIm@Q}@s@kBoA_CeAgB[[[Sc@Qu@K[?]D]FOHa@R_@^QXi@hAoFrOo@|Ak@~@}@x@gAx@]\\OVM^Ij@Kr@Gj@EVITIPg@\\o@^[RYZUb@c@`Bm@`Ce@nAWp@e@tASp@U~AU~AMr@Qb@U^{B~BYn@CDGNKb@?x@BbBA~ACh@Gn@Mn@Qt@Wl@[h@g@j@u@h@cAf@i@Lm@F}@?w@G{Dm@iDi@sEk@qEo@q@ImB?o@@qAXc@Nq@ZgBbAs@Xg@HI?c@@{@Cm@Im@Sc@Sg@_@i@o@IMEEQ]Qc@Qg@Ia@C[[mCaCkUcAkJQgBKs@Qu@[_AeAqB_@q@Ma@Ou@Gi@Aq@Bs@Jy@T}@Xm@`AeBXs@VoAR_AFs@@a@@_AFwC@oFGsAM_B]aCc@sCGo@?m@Bm@JuA@q@Am@QeAk@oB]sAMo@OeAYeFKkDAyCCoB]_DE]gBkOCYUy@a@y@u@iA_@y@_@oAWwA]eAg@q@m@q@k@_@cAe@kA]}@g@_@WoAqAcBkBk@k@gAqAs@o@UUo@i@wB}AWSW[QYGQUo@q@}Be@kBw@{Dc@{A]q@s@}@S]Y{@U{@K{@IaAMu@{@eDOw@Ku@IWW_@s@u@[Yq@WkAg@gAe@c@[]Yk@e@m@o@s@kAUO}@_@wBq@w@_@gAe@kAq@}B}A}BeB}CoCu@eAo@gAeBsDqAwB_BqB{@y@aD}BgEgDq@_@y@_@c@Ks@CaBAsEPcERkBHcAD[Ae@I}Bm@mAc@[YkCoCyAwBe@w@ESIWIg@Is@Om@Yg@WY]Qw@Y{@OKEQOMWe@kAYw@_@q@g@q@k@[uAs@KGYKw@_@g@c@_@s@Mk@Ag@Bg@@IXeAd@iAn@eBh@yABIb@kAXi@\\_@^_@\\e@Zm@JWH[BS@KAe@EWOg@{AkCe@qAo@uBYkAMa@MYa@m@[[g@]eBu@c@Sa@_@W]Wm@GUAUD_@Ne@Ja@D]?WCMUc@SQMEe@AoAJ]?k@EeAUq@Uo@c@_@Q_@M[Eg@?gACe@IQGYMSGW?MBM@[N]TiB`C}@~@g@j@a@f@_@^a@T]Ls@NeAF}@B[E[MSCI@KBIHe@~@OHe@J_@Hg@?wBCSEWSOSEUCS@_@DYTq@Ja@Lm@@YCOGMGGGAaACIEMOWi@Um@Mq@AWEa@GUGM_@Ym@_@MOi@q@a@c@WQIAOAWBYFqAx@c@\\MTOj@oAnGo@lCMZa@r@mCpDk@p@k@b@a@Ra@Li@FqBF_@A_@Cq@Mi@QyAi@m@k@U]e@uAQWKKKAI?KFSPc@\\[J_@DiABs@Ca@I_@SGCSAMDMJc@\\m@^_@L_AXw@\\q@^yA`Ae@b@]d@Ub@a@fAq@bBKb@Gh@Ex@Ep@Ch@Gh@Ih@?HBRFXJp@?RAZGd@Ut@UZg@n@Uh@Sd@Yn@Wh@Sh@WdAe@fAOd@WZa@h@eBhA}@f@{@PmJjCw@\\YR}@~AU`@[^UTg@RuAN}BDmCDiADaA@gAKe@O_@Y[[}@}Aq@_AWUYMYGUEY@I@SDs@TC?a@JWHcAR_AHgA@_BI}@AY@MDKFONKPKPO\\CXBl@Jn@`@nADh@@`@?ZE\\GXg@dBYlAQX[^c@VqANu@DWBYHSNSRoAzAeAj@uBv@c@XMJORCJEP?T@TNv@Nh@DXBN?XIl@ILKPGFSJUFo@Dk@Cc@BSDSNU\\GNCVCT?x@Dh@?ZAVGTMVIJQNIDMDG@U@QCSGOIUSWU]SSIe@ESBMBKFKNQ\\G`@?tAA`AGh@Ib@Mh@Uh@a@l@g@l@_@l@kA|AOJGD[FUAOCUKMKKMU_@I]Ma@O]KUY_@YWWQWIQC[?ODWPKJITGVGt@ATG\\K`@ITURSDYDQ?SAQEQKMMMUWu@Qk@S]WWOKOCSAK@QDOFOHMLEJW~@I^[|@k@bAYb@o@bA[VQBSB[?UAWCg@@QDMHIJORIXQfAG`@MXW\\QPMDOBQ?OASGUQ}@w@y@a@YKOCQ?UDSDQFKJa@r@a@b@MHuBv@QTK^EV?^BRJ`@Vv@DT?\\Gf@CPEJGLGHoCrA]ZIJIXARAP@N@PDNFRHN`@t@Jb@DP@J?N?JMj@OZKNOJMHQDcATiA\\QJONk@z@e@h@WRa@XWTKLINIVS`A]n@g@d@g@d@INS`@e@zAGd@?RDVLXHNHJn@\\\\Td@\\JLZd@RXJJPJHBJ@P@XCLCnAi@TIb@ERAPBNFh@d@FNFPDR@T?LCPENGRIRKNaAz@o@h@Wd@]n@]x@WjAMx@AT@P@RDNNb@ZZZRx@b@RLHJHLDL@NAj@AVWdB[~AGx@?h@@NFVHPP\\X^zAxAd@RTDf@ANGJGhAcARQNGVGn@Kh@C`@DTDLFHHPTL^Pp@VfAHXLXTXVPPFNBTDX?dBGTAZFTPTVFLFRBL?P?d@I|@A^?X@VFf@Pl@Ph@Hn@@b@DdADp@D`@D^LhA@t@Ad@El@Mt@Sz@Ul@KLm@n@}@l@q@l@_@ZQT]`@m@dAgB|C[d@m@n@IJo@h@g@Xg@Ny@No@F{@?s@E{Cc@eAGgAB{@Lg@Li@Pw@`@cAn@o@Vm@N{@JsBBi@@w@Lw@Rw@^y@j@g@j@_@l@_@j@_@p@iBfDw@hAcAfA{ApA]\\]^Y`@q@fAaA`BaAjAe@^UNSLYFaAX_AJy@?}@Eu@Qm@Wq@a@m@g@a@g@e@q@]u@]oAk@sC_@}Ac@gAa@}@e@cAs@sAU]kAqBq@uAg@kAY_AWcAQmAGqACeA@uAJ{AVmCD}@B{@A}AGaAMeAO_A]qAYu@GOSa@_@q@c@o@_@_@cA_As@e@}@a@{@YcAS}@I_ACeAB_AJeAToCv@u@NgAJiADqAAY?_EGyBEu@EgASsAc@s@Qc@Wq@a@e@_@m@k@g@k@Y_@[e@s@sAUi@g@gA{BoFiAiCg@}@_@m@q@w@k@i@g@_@e@[o@[w@YgAWiASkAUgA[m@Sk@We@We@Wu@g@e@_@c@c@uAmA{AiAyAu@yAy@s@e@q@k@a@_@_@c@k@q@aBuBkCuCqAiAqB_BmCuBcAw@_CkB{BeBgEaDaA{@q@q@k@s@i@w@g@}@Yo@Wq@c@yAS}@UoAQeB[iFS_B[aBe@cB_@eAM[Sc@mAoBa@i@s@q@gA}@i@_@e@Yw@_@wAe@eAUeAIiF]yR{@kFYkBGcCEkCBmAHc@Ho@JkCh@}Bf@g@HoANmAL}@HaDRwCTcJp@eJn@gCPy@Dg@?o@Ci@AWCe@Ea@Gs@MyAa@ICu@YKEQIm@WoAg@]Ik@Mc@I_AEkCEk@A_@CYCq@MaAYMEe@Se@Yo@g@{@cAU[a@q@q@sAq@uAeBeD??cAoB[y@Yy@Ok@Ko@Ii@Gu@Co@CcACcAAcAEs@KwAEa@U}AQaAQu@[gA_@eAqBcFmBuEq@_Bo@yAa@w@w@oA_AsAuCwD{@mAk@}@g@{@e@cAe@cAy@_C]kACIQu@YuAWwAQuAQgBMyBc@eNGeBS}GAqBB_CFoBH{AXaCf@aDj@iCfAyDn@_BlDeHRe@JUNk@RaABMD_@Hs@B_A@{@Cs@IgAMw@]{Aa@wAWaAMo@Gm@Ky@Ey@C{BC{AEu@Gu@Ki@Mk@Oi@Wq@_@s@k@w@g@k@w@y@i@o@k@{@c@}@Wq@Uu@UgA_@kBOq@Uu@[u@c@w@}@mA}@y@}@s@{@}@g@m@]i@Yo@a@mAUaAOeAIgA_AuW_@yJQmEEiBI}AIq@M{@Sw@g@yAa@y@y@oAmAgBu@gAs@gAkAaBiA_BiA}AgAwAw@_A_A_A{@{@oAiAiAiA}@{@y@{@eAiAuAuAqAiAcAw@_Ao@{@e@eAo@s@[kAi@qBq@}Ac@{Aa@kBe@kAYwAa@cAa@k@Yq@m@}@_AyAkBsEwGaBsBg@s@k@e@o@]YQu@YiFiBqI}CcDuAuFmByDuAy@Yo@k@i@e@c@g@qAcBkAaB_@a@e@]uImFiCcBkAiAu@mAm@sAYgA[sAOaAKm@i@iEkBkO]}BCQg@sDSoAQgAm@gCaAoDGS_@_BmA}D}AeEKWaCmHe@yAa@mBQaAUsAOmASsBEk@Gw@W}C[aEUcCQwBQyBSeCe@gGOmB[sDMuAW}Bw@_F[}A]}A_@sAy@qCqAwDa@cAa@w@c@cAo@kA{@{A{@uAeA{AwAmBeDqDeBsBiBiBgBoBcCkCgAkAo@u@}@gAoBuCo@mAk@iAuAaDiAkC}@gBs@}@k@i@_@Y{@c@eA_@}QkEwCo@mBc@sBg@cB]sAe@uAm@q@a@yAcAw@s@e@e@UWY]cAyAm@aAgAaBcA_B_@c@_@_@gAaA}@g@cBu@cAWy@M_BKw@?_A?qA?eA@{@CeAKk@Mg@OeAc@i@[c@[w@o@{@q@[WYSkA_Au@m@{@k@gAo@iB}@mAe@iA]}A_@oB_@yAQwAKqBEsBAcD?yA?}@CmAGo@Go@KoAUyA]cAYaA_@{@]y@W_AS_@C_@?a@?a@Dk@HaAVm@Vs@d@e@b@e@h@k@v@y@fAyApBi@n@k@n@_Av@w@j@kAt@gAd@wA^uB`@aAPoATgARgATiAVqA\\g@P{@Zw@\\uA`AgAx@c@\\_@`@kArAq@|@k@|@gAlBc@z@c@v@qBpDm@z@s@p@w@n@o@XeA^c@Nc@HcAJw@By@As@Iu@K{@U_@Kc@KkBi@yAa@yAe@yAg@aAe@gAo@cAu@}AqAqAwAyAcBeAkAa@a@a@We@WcA]a@Ka@Eu@C]@_@D]B[Hq@X]Pu@f@YZm@v@]r@a@dAS`AWnB]pC]tCi@bE[hCMjAYzBYlA]|@g@t@g@d@q@b@cAb@o@Xo@^m@d@g@l@]p@Y`AW`BQ|@U~@_@~@c@t@]j@a@d@c@d@o@f@k@\\o@XsAb@g@J}EZeEVo@DwCTwAJm@@o@?k@Em@Ic@Ok@Ui@]k@g@c@k@c@q@g@oAeAsCu@uBc@gA_@s@_A{Ag@cAUu@QaAMiAGuAKiAOs@Oa@O[U[a@]a@Yw@YuAk@i@[i@]g@e@o@w@a@m@uB}Da@}@gE{H{AqCkAkBgAcBiB}By@}@kCsCm@{@]g@]o@_@aAY}@S{@OcAKcAE}@Cs@A}CG{AKaAQeAu@gDSqAKeACs@Cm@AcDE{BK}BQ}B[uBs@eDSqAIc@SkBUiA_@_Ac@o@IKs@s@s@[w@SoAKs@Iw@Su@SYCY?y@Fq@Bq@Dq@MSKUOa@i@c@{@Sa@c@k@_@[_Au@UWUa@g@cAc@o@c@]k@Y]O]S_@WQSS]i@kAa@o@c@a@w@a@uAi@g@a@a@q@Y{@[kA[}@a@m@c@i@g@[_@S[QsAw@}AyAeBkBw@_Ai@s@_@{@YaBIiBQaC]gBy@_B}@uA{@_Bk@aBa@oBa@gDg@}Bq@aB}@wA}AcBsBkCoCmDeAy@sCcB[UkAaAoAiAiAwAuAwBeAuBsDyHmA}CmAmDw@iDq@eE{AkKkBmMa@iCe@_Bm@qAmAaBeA{@sAu@cCw@cCg@{B_@gBSmBKcCGmDC{IA_HEu@AuIC}@A{@@o@Dq@Hq@Po@Tw@`@s@d@e@\\w@z@aA`As@h@w@`@y@X}@RuC^e@L_@NqCfAo@\\m@`@UTg@j@cAdAa@\\k@`@k@Zk@Tq@PODeAXk@Pk@V_Al@q@t@s@nAaAlBgBbEa@v@c@`@]N_@F_@B_@G_@M]Qa@c@We@Mq@CQA}@JuBBaBKiB_@{Bm@uB_AaBsBeCsAaBsAwA}AiAuAq@aBk@mB]cBOwB@qAEa@?aAKgB]aBo@cB{@sAgAw@u@aAy@eAe@eAYaAQoAI{GGqAMmAYoAi@mA{@wAqA_Ay@gAo@kA_@wBi@wBi@w@Wu@Yy@_@_@Oa@IgAQo@Gm@Co@?o@DiBVy@Dm@BuBA}ES_DOiAG{COiAIiAM}Dm@oAYcAYoAa@e@QoAc@wBgA{EoC}BiAuBy@_Ba@}AW{AOcBE{DCsA?yA?wAA_F@cBReBt@_BnAsAlBg@nA_CnIWx@}@tCwCvIO`@ELSl@{DxKqChIaEpLaDrIwArBmAfAWL"
+    },
+    "details": {
+      "shortTitle": "Coronado Trail from Morenci to Alpine",
+      "subtitle": "US-191 — Morenci to Alpine",
+      "region": "Greenlee and Apache counties, Arizona",
+      "highway": "US-191",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Technical",
+      "roadNotes": "Plan fuel before leaving Morenci. Expect slow hairpins, steep drop-offs and large vehicles around Morenci. Check AZ 511 for ice, fire closures or road work. Stay on the public highway.",
+      "waypoints": [
+        {
+          "lat": 33.068933,
+          "lng": -109.344888
+        },
+        {
+          "lat": 33.086592,
+          "lng": -109.376762
+        },
+        {
+          "lat": 33.160892,
+          "lng": -109.37003
+        },
+        {
+          "lat": 33.367307,
+          "lng": -109.329698
+        },
+        {
+          "lat": 33.481401,
+          "lng": -109.374779
+        },
+        {
+          "lat": 33.586104,
+          "lng": -109.352419
+        },
+        {
+          "lat": 33.77047,
+          "lng": -109.189166
+        },
+        {
+          "lat": 33.859394,
+          "lng": -109.161739
+        }
+      ],
+      "sources": [
+        "https://motorcycleroads.com/motorcycle-roads/arizona/coronado-trail?s=32",
+        "https://azdot.gov/adot-blog/coronado-trail-leads-arizonas-heavenly-high-country",
+        "https://azdot.gov/news/partnership-realign-us-191-near-morenci-mine",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Morenci",
+      "endName": "Alpine"
+    }
+  },
+  {
+    "state": "AZ",
+    "title": "Pinetop to Eagar through the White Mountains",
+    "highway": "AZ-260",
+    "description": "Ride east on SR 260 from Pinetop-Lakeside into the White Mountains. Follow the highway past the Sunrise turnoff and continue toward the open valley at Eagar.",
+    "accessNote": "Stay on SR 260 through White Mountain Apache lands. Check AZ 511 for snow and road restrictions. Watch for elk and avoid unplanned detours onto tribal roads.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 34.147673,
+      "lng": -109.962802
+    },
+    "via": [
+      {
+        "lat": 34.080277,
+        "lng": -109.904251
+      },
+      {
+        "lat": 34.079119,
+        "lng": -109.819618
+      },
+      {
+        "lat": 34.025365,
+        "lng": -109.651066
+      },
+      {
+        "lat": 34.050412,
+        "lng": -109.53574
+      },
+      {
+        "lat": 34.103952,
+        "lng": -109.361996
+      }
+    ],
+    "end": {
+      "lat": 34.110949,
+      "lng": -109.283527
+    },
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/united-states/pinetop-to-eagar-on-route-260",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Woodland Reservoir - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Woodland_Reservoir_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Woodland_Reservoir_-_panoramio.jpg",
+        "attribution": "CWanamaker",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Woodland Reservoir near Pinetop-Lakeside — CWanamaker, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "Vista of Springerville, Arizona (35244834136).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Vista_of_Springerville%2C_Arizona_%2835244834136%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Vista_of_Springerville%2C_Arizona_(35244834136).jpg",
+        "attribution": "Midnight Believer",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Round Valley and the dome near Eagar, viewed from Springerville — Midnight Believer, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 73.19,
+    "durationMinutes": 67,
+    "tags": [
+      "street",
+      "scenic",
+      "mountain"
+    ],
+    "roadCache": {
+      "distanceKm": 73.19,
+      "durationMinutes": 67,
+      "polyline": "{mloEnbd~SDoBHmALeAPaAp@sBp@_Bj@_Al@}@~CcDzCaDpCgC`@_@j@i@dCgCj@i@PQJKdCcC|AuAhBeBbBcB^[NM|AyANMz@o@XQJI`CyAtB}Af@WTMfEwB|A_At@e@^ULGnDwBx@g@HETOp@a@p@a@^SxBoAr@a@|@g@r@a@pC_Bj@[ZQj@[|BqAtA{@|@i@vCgBn@a@fAw@`As@FGd@e@|@_An@aAh@_AR_@t@gBfAkD^aCVkBDw@JgBB_M?o@?wB@uAAeD@w@?uA@aG?eA?y@@eB@yFLcBT{A~BkKjB{IBOnAeGv@uDlDwNfBaHdAcDTS|CyEtBmBhBoArAm@nBy@zBq@tQcGjWyItZcKpMmEnMcE|Co@tQkC~F{@~HgAnImAnC_@nDWbQQhGE|LM`ACdAIpCm@~Ak@~@]lHoCdCaAv@_@ZOXS\\UZ[t@y@T]Xk@DKNc@J_@F[NiAH_ADiAReG`@yMv@oTLgGr@kSl@wR@i@B}@KuC[_D{AcPgBiR_@cDe@gCi@mCyCcLmDqNa@cBOmAEmA@eAHkAPiAf@_Br@sAt@s@nAy@|BcAbBu@xA{@dA{@pBgCnEoGxB}CtB{BnBuBpDkDfAqA`AaBf@yAReAHw@HkAD{B?g@DgDBuDJqAL{@Ru@F[FYFi@@gA?eBEkFCkFCsFCuDAaDB_BHyBReC^eCXiBZuBlAwHLiAT{BHqBDaB@yBKgGA_@KqCsAig@]sDo@gDy@oCwB_Fo@cAu@gA_BkBy@}@w@_Ay@mAe@{@k@qAYo@U{@]{AQeAOsAMeBMgCQmB[kBa@uAk@aBq@eBaAmCcAkC_AsCWy@I_@]sAW_BOaBGuAG}BAiG?{D?oO?eGA_GA{E?oKA{T?qIFsENoCVmCVyCl@kG|ByVZgCXyAj@_Cx@kChAiChAsBh@{@xAwBhTyVtTaWnAwA~AiBf@o@pAwAv@cAxDmEbDsDhCuDdD_GvDuI~Ziv@pBcFnNo]dAoC`HsPN_@Vk@Nc@tB}Fv@oC`@eCPoBHeA@eDEyF_AwhAGuG@aDLmDRcEXkDnAsJ^aCdC_LpKic@jEuQv@oCjA}CjFiLxAyDdGeU~AeHz@yE^kEN_EAcEKmC[sDm@wD}A}H]mCU{BKaE?wFT{EdB}RdEqg@bEaf@f@iEb@{Cb@oC\\aBnAgFn@wBbDoJbC{GfIeU`DoIbAeCpBoDdA_B~A{BrB{BhBeBbD_CdGiEfHcFrF{DpBcBb@e@`AkAfAgBtAsCr@qBr@oCbAqEvAiHrAiE~@sBXi@tB}DtAiCl@}Af@}A`@qBXuBH{B@sBM_DcBiPiBqPo@sE{@cD{@aC_A}BkKqSeAeCy@cCm@}Bm@oDs@{F_AqJm@wDu@_D}AmEiHqReWqr@}Oqc@yAaFe@sC}@eGUsDo@aL_@gEc@cDo@uD{A{FeHqQuEcL{a@aeAeAsCmCaHgOu_@mDaJuEsL]cASo@Oq@GWEUOu@M_AGq@QqCC_C@wBd@mEfBcN^sDL_Da@su@EuGBcBDgAJ{AZiCl@{C|AeExB}DvDuE~@yAf@aA~AuDbAgEb@wDTcD@oGAgR?EKyESqFe@sG_AyIaAoHsGag@eZa`Cm@wEc@_C{@mCoA}BcBsBiA{@wAy@}B_AkCaA_Bs@}AaAgAcAcAqA_AgBk@{Ae@aBm@uCiEkSy@mCy@eBeAyAeAgA}@q@q@_@_@UmI{D}AaAiA{@_AgA}@uA}@iBoEaKaAyBw@_ByAaCwAeBiDkDaLgKqAiBy@oAw@}Aw@yBg@gBg@iDSiCGcCJsCTyDdBqHtByHRgAJcAHkADoA@oACyAEyAy@aIuFw^o@sDg@aBq@uBeB}D}DwH_Rw^sl@_kAuJoRcAyBo@iB[eAi@cCMi@m@_Bu@cB}@cB]u@]sAMu@K_AEs@Ag@?]BeDFeDGmCUqDg@}DwFke@oAsKiAuKsCw]y@{JgMo}AkBmU]eEeAmMqGex@sCo]cA_MaAiM{AuRSwDCc@W{GIiEIeGEgNWy]Aa@GaFYkEi@{Dk@gCwCsKyAsFeA}Dq@cCc@eCg@{C[gCm@cF{BoT[}COsAaAiJeAeKsAwMgAgLkDu[Y}EK{CGmI?aHAkE?iLAyF?eF?Y?mLB}AD_BH}AJcBZ_DR}BDyADeA?aBGaBIaBWgC[gDO{BI_CCsDGgS@wG@sD?{A?u@?c@@gFAoDAkFA{KBiH@kDA}H"
+    },
+    "details": {
+      "shortTitle": "Pinetop to Eagar through the White Mountains",
+      "subtitle": "AZ-260 — Pinetop-Lakeside to Eagar",
+      "region": "Navajo and Apache counties, Arizona",
+      "highway": "AZ-260",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Stay on SR 260 through White Mountain Apache lands. Check AZ 511 for snow and road restrictions. Watch for elk and avoid unplanned detours onto tribal roads.",
+      "waypoints": [
+        {
+          "lat": 34.147673,
+          "lng": -109.962802
+        },
+        {
+          "lat": 34.080277,
+          "lng": -109.904251
+        },
+        {
+          "lat": 34.079119,
+          "lng": -109.819618
+        },
+        {
+          "lat": 34.025365,
+          "lng": -109.651066
+        },
+        {
+          "lat": 34.050412,
+          "lng": -109.53574
+        },
+        {
+          "lat": 34.103952,
+          "lng": -109.361996
+        },
+        {
+          "lat": 34.110949,
+          "lng": -109.283527
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/united-states/pinetop-to-eagar-on-route-260",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Pinetop-Lakeside",
+      "endName": "Eagar"
+    }
+  }
+]
