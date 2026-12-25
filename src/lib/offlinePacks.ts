@@ -579,7 +579,7 @@ export function evaluateRideProgress(params: {
 
   const crossTrackMeters = Math.round(bestDistKm * 1000);
   // Only flag off-course when GPS fix is fresh enough to trust.
-  const isOffCourse = gpsStatus !== 'stale' && crossTrackMeters > offCourseThresholdMeters;
+  const isOffCourse = gpsStatus === 'ok' && crossTrackMeters > offCourseThresholdMeters;
   const bearingToTrackDeg = Math.round(bearingDegrees(position, bestNearest));
   const cardinalDirection = compassHeadingLabel(bearingToTrackDeg);
 

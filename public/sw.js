@@ -1,4 +1,5 @@
 // RocketMoto v2 production service worker.
+// Offline fallback revision 3: GPS loss and watch recovery.
 // Cleans up retired v1 caches, never unregisters itself, and uses a
 // network-first navigation strategy with a static offline fallback only.
 // No runtime HTML, API, Supabase, auth, OSM raster tile, photo, redirect, or rider data caching.

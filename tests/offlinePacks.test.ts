@@ -151,7 +151,7 @@ test('RM-301: Ride Mode detects on-course, off-course bearing, stale GPS and GPS
 
   // Weak accuracy warning
   const weak = evaluateRideProgress({
-    position: { lat: 34.05, lng: -112.8 },
+    position: { lat: 34.05, lng: -112.795 },
     accuracyMeters: 220,
     fixTimestampMs: now - 1000,
     nowMs: now,
@@ -159,6 +159,7 @@ test('RM-301: Ride Mode detects on-course, off-course bearing, stale GPS and GPS
     waypoints: track,
   });
   assert.equal(weak.gpsStatus, 'weak_accuracy');
+  assert.equal(weak.isOffCourse, false);
   assert.ok(weak.recoveryHint);
 
   // Lost GPS

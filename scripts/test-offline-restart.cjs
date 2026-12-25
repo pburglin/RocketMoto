@@ -1,0 +1,123 @@
+// RM-301. Run with Chrome and Playwright on NODE_PATH. Uses a disposable local demo.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { mkdtempSync, readFileSync, rmSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const { join } = require('node:path');
+
+async function launch(profile, width, offline) {
+  const ctx = await chromium.launchPersistentContext(profile, {
+    channel: 'chrome', viewport: { width, height: 844 }, offline,
+    args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],
+  });
+  ctx.setDefaultTimeout(7000);
+  await ctx.addInitScript(() => {
+    window.watches = [];
+    Object.defineProperty(navigator, 'geolocation', { value: {
+      getCurrentPosition() {},
+      watchPosition(ok, fail) { return window.watches.push({ ok, fail }) - 1; },
+      clearWatch(id) { window.watches[id].cleared = true; },
+    } });
+  });
+  return ctx;
+}
+
+async function checkGps(page, offline) {
+  const ui = offline ? page.locator('#ride-mode-panel') : page.locator('.rm-ride-overlay');
+  const banner = ui.locator(offline ? '#ride-status-title' : '.rm-ride-banner');
+  const cross = ui.locator(offline ? '#metric-cross-track' : '.rm-ride-stat-value').first();
+  const click = name => ui.getByRole('button', { name: new RegExp("^" + name + "$", "i") }).click();
+  const fix = (i, far = false, accuracy = 5, age = 0) => page.evaluate(([id, away, radius, delay]) => window.watches[id].ok({
+    coords: { latitude: away ? 34.5 : 33.9686, longitude: -112.7296, accuracy: radius },
+    timestamp: Date.now() - delay,
+  }), [i, far, accuracy, age]);
+  const expectBanner = async pattern => {
+    await banner.filter({ hasText: pattern }).waitFor();
+  };
+  assert.equal(await page.evaluate(() => window.watches.length), 0);
+  await click(offline ? 'Start GPS' : 'Start / Retry GPS');
+  const bearing = ui.locator(offline ? '#metric-bearing' : '.rm-ride-stat-value').nth(offline ? 0 : 1);
+  for (const [accuracy, age, warning] of [[5, 45000, /stale|30 seconds old/i], [240, 0, /accuracy/i]]) {
+    await fix(0, true, accuracy, age);
+    await expectBanner(warning);
+    assert.equal((await cross.innerText()).trim(), '—');
+    assert.equal((await bearing.innerText()).trim(), '—');
+  }
+  await fix(0);
+  await expectBanner(/on course/i);
+  await page.evaluate(() => window.watches[0].fail({ code: 2 }));
+  await expectBanner(/lost|unavailable|interrupted/i);
+  assert.equal((await cross.innerText()).trim(), '—');
+  if (offline) {
+    // Cross a real telemetry tick so a stale fix cannot replace the warning.
+    await page.waitForTimeout(5200);
+    assert.match(await banner.innerText(), /lost|unavailable|interrupted/i);
+    await click('Retry GPS');
+  } else {
+    await click('Start / Retry GPS');
+  }
+  assert.equal(await page.evaluate(() => window.watches[0].cleared), true);
+  await fix(0, true);
+  await expectBanner(/waiting/i);
+  await fix(1, true);
+  await expectBanner(/off.course/i);
+  await fix(1);
+  await expectBanner(/on course/i);
+  await click(offline ? 'Stop GPS' : 'Pause GPS');
+  await fix(1, true);
+  await expectBanner(/off \(opt-in\)|paused/i);
+  assert.equal((await cross.innerText()).trim(), '—');
+}
+
+(async () => {
+  const { build, preview } = await import('vite');
+  const temp = mkdtempSync(join(tmpdir(), 'rocketmoto-cold-'));
+  const outDir = join(temp, 'build');
+  let server, ctx;
+  try {
+    await build({
+      define: {
+        'import.meta.env.VITE_SUPABASE_URL': '""',
+        'import.meta.env.VITE_SUPABASE_ANON_KEY': '""',
+        'import.meta.env.VITE_LOCAL_DEMO': '"true"',
+      }, build: { outDir }, logLevel: 'error',
+    });
+    for (const width of [390, 1366]) {
+      const profile = join(temp, String(width));
+      server = await preview({ configFile: false, build: { outDir }, preview: { host: '127.0.0.1', port: 0 } });
+      const url = 'http://127.0.0.1:' + server.httpServer.address().port + '/routes/yarnell-hill';
+      ctx = await launch(profile, width, false);
+      const page = await ctx.newPage();
+      await page.goto(url);
+      await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+      await page.getByText('Offline & Ride Mode', { exact: true }).click();
+      await page.getByText('Download offline package', { exact: true }).click();
+      await page.getByText('Update offline package', { exact: true }).waitFor();
+      await page.getByText('Enter Ride Mode', { exact: true }).click();
+      await checkGps(page, false);
+      await ctx.close();
+      await new Promise(resolve => server.httpServer.close(resolve));
+      server = null;
+      ctx = await launch(profile, width, true);
+      const reopened = await ctx.newPage();
+      const response = await reopened.goto(url);
+      assert.ok(response.fromServiceWorker());
+      assert.equal(await reopened.evaluate(() => navigator.onLine), false);
+      await reopened.getByRole('button', { name: 'Open Ride Mode', exact: true }).click();
+      assert.match(await reopened.locator('#ride-route-title').innerText(), /Yarnell/i);
+      await checkGps(reopened, true);
+      const download = reopened.waitForEvent('download');
+      await reopened.locator('#ride-gpx-btn').click();
+      const xml = readFileSync(await (await download).path(), 'utf8');
+      assert.match(xml, /<trkpt lat="33\.96860*" lon="-112\.72960*"/);
+      assert.ok((xml.match(/<trkpt /g) || []).length >= 6);
+      await ctx.close();
+      ctx = null;
+      console.log('Offline restart and GPS recovery passed at', width);
+    }
+  } finally {
+    await ctx?.close();
+    server?.httpServer.close();
+    rmSync(temp, { recursive: true, force: true });
+  }
+})();

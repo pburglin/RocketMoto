@@ -513,6 +513,7 @@
           packs: [],
           activePack: null,
           watchId: null,
+          watchGeneration: 0,
           staleTimerId: null,
           gpsActive: false,
           gpsError: null,
@@ -665,10 +666,10 @@
             recoveryHint = 'GPS fix is over 30 seconds old — position may lag. Move to clearer sky view or tap Retry GPS.';
           } else if (accuracyMeters !== null && Number.isFinite(accuracyMeters) && accuracyMeters > GPS_WEAK_ACCURACY_METERS) {
             gpsStatus = 'weak_accuracy';
-            recoveryHint = 'GPS accuracy is wide (±' + Math.round(accuracyMeters) + ' m). Off-course cues may be noisy in canyons or tree cover.';
+            recoveryHint = 'GPS accuracy is wide (±' + Math.round(accuracyMeters) + ' m). Course cues are paused until accuracy improves.';
           }
 
-          if (trackPoints.length === 0) {
+          if (gpsStatus !== 'ok' || trackPoints.length === 0) {
             return {
               gpsStatus: gpsStatus,
               isOffCourse: false,
@@ -699,7 +700,7 @@
           }
 
           var crossTrackMeters = Math.round(bestDistKm * 1000);
-          var isOffCourse = gpsStatus !== 'stale' && crossTrackMeters > threshold;
+          var isOffCourse = crossTrackMeters > threshold;
           var bearingToTrackDeg = Math.round(bearingDegrees(position, bestNearest));
           var cardinalDirection = compassHeadingLabel(bearingToTrackDeg);
           var progressPercent = trackPoints.length > 1
@@ -1255,9 +1256,11 @@
           var pack = state.activePack;
           if (!pack) return;
 
-          if (!state.gpsActive) {
+          if (!state.gpsActive || state.gpsError || !state.lastFix) {
             if (state.gpsError) {
-              setBanner('lost', 'GPS signal unavailable', state.gpsError, 'alert');
+              setBanner('lost', state.gpsActive ? 'GPS signal lost' : 'GPS signal unavailable', state.gpsError, 'alert');
+            } else if (state.gpsActive) {
+              setBanner('lost', 'Waiting for GPS fix…', 'Stay stopped in a safe spot with a clear view of the sky, or tap Retry GPS.', 'status');
             } else {
               setBanner('', 'GPS is off (opt-in)', 'Tap Start GPS to compare your device position with the nearest saved track segment.', 'status');
             }
@@ -1272,28 +1275,6 @@
                 ariaLabel: 'Offline vector track for ' + pack.title,
               }));
             }
-            return;
-          }
-
-          if (state.gpsError && !state.lastFix) {
-            setBanner('lost', 'GPS signal lost', state.gpsError, 'alert');
-            resetMetrics();
-            clearChildren(rideMapContainer);
-            if (pack.trackPoints.length >= 2) {
-              rideMapContainer.appendChild(buildSvg(pack.trackPoints, {
-                large: true,
-                width: 480,
-                height: 220,
-                stops: pack.stops,
-                ariaLabel: 'Offline vector track for ' + pack.title,
-              }));
-            }
-            return;
-          }
-
-          if (!state.lastFix) {
-            setBanner('lost', 'Waiting for GPS fix…', 'Stay stopped in a safe spot with a clear view of the sky, or tap Retry GPS.', 'status');
-            resetMetrics();
             return;
           }
 
@@ -1317,7 +1298,7 @@
           metricBearing.textContent = (est.cardinalDirection && est.bearingToTrackDeg !== null)
             ? est.cardinalDirection + ' (' + est.bearingToTrackDeg + '°)'
             : '—';
-          metricProgress.textContent = est.progressPercent + '%';
+          metricProgress.textContent = est.gpsStatus === 'ok' ? est.progressPercent + '%' : '—';
           metricNextWp.textContent = est.distanceToNextWaypointKm !== null
             ? est.distanceToNextWaypointKm.toFixed(1) + ' km'
             : '—';
@@ -1357,7 +1338,7 @@
               width: 480,
               height: 220,
               stops: pack.stops,
-              position: { lat: state.lastFix.lat, lng: state.lastFix.lng },
+              position: est.gpsStatus === 'ok' ? state.lastFix : null,
               nearest: est.nearestTrackPoint,
               isOffCourse: est.isOffCourse,
               ariaLabel: 'Offline Ride Mode schematic map for ' + pack.title,
@@ -1410,6 +1391,9 @@
         }
 
         function stopGpsWatch(keepError) {
+          // clearWatch cannot cancel callbacks already queued by the browser.
+          state.watchGeneration++;
+          state.lastFix = null;
           if (state.watchId !== null && navigator && navigator.geolocation && typeof navigator.geolocation.clearWatch === 'function') {
             try {
               navigator.geolocation.clearWatch(state.watchId);
@@ -1445,8 +1429,10 @@
           gpsToggleBtn.setAttribute('aria-pressed', 'true');
           gpsToggleBtn.textContent = 'Stop GPS';
 
+          var generation = state.watchGeneration;
+          var failedAt = null;
           state.staleTimerId = setInterval(function () {
-            if (state.gpsActive && state.activePack) {
+            if (generation === state.watchGeneration && state.lastFix) {
               updateRideTelemetry();
             }
           }, 5000);
@@ -1454,17 +1440,32 @@
           try {
             state.watchId = navigator.geolocation.watchPosition(
               function (pos) {
-                if (!pos || !pos.coords) return;
-                state.gpsError = null;
-                state.lastFix = {
+                if (generation !== state.watchGeneration) return;
+                var now = Date.now();
+                var fix = pos && pos.coords && {
                   lat: pos.coords.latitude,
                   lng: pos.coords.longitude,
-                  accuracy: typeof pos.coords.accuracy === 'number' ? pos.coords.accuracy : null,
-                  timestamp: typeof pos.timestamp === 'number' && Number.isFinite(pos.timestamp) ? pos.timestamp : Date.now(),
+                  accuracy: pos.coords.accuracy,
+                  timestamp: pos.timestamp,
                 };
+                if (!isValidCoord(fix) || !Number.isFinite(fix.accuracy) || fix.accuracy < 0 ||
+                    !Number.isFinite(fix.timestamp) || fix.timestamp <= 0 || fix.timestamp > now) {
+                  failedAt = now;
+                  state.lastFix = null;
+                  state.gpsError = state.gpsError || 'Invalid GPS reading. Stay stopped in a safe spot or tap Retry GPS.';
+                  updateRideTelemetry();
+                  return;
+                }
+                if (failedAt !== null && (fix.timestamp < failedAt || now - fix.timestamp > GPS_STALE_MS)) return;
+                if (state.lastFix && fix.timestamp < state.lastFix.timestamp) return;
+                state.gpsError = null;
+                state.lastFix = fix;
                 updateRideTelemetry();
               },
               function (err) {
+                if (generation !== state.watchGeneration) return;
+                failedAt = Date.now();
+                state.lastFix = null;
                 var code = err && typeof err.code === 'number' ? err.code : 0;
                 if (code === 1) {
                   state.gpsError = 'Location permission denied. Enable Location access for this site in device settings, or follow your downloaded GPX/landmarks.';
@@ -1473,13 +1474,9 @@
                 } else {
                   state.gpsError = 'GPS position unavailable. Stay stopped in a safe spot or tap Retry GPS.';
                 }
-                if (!state.lastFix) {
-                  updateRideTelemetry();
-                } else {
-                  setBanner('lost', 'GPS signal interrupted', state.gpsError, 'alert');
-                }
+                updateRideTelemetry();
               },
-              { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+              { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
             );
           } catch (e) {
             state.gpsError = 'Unable to start GPS tracking in this browser context.';
@@ -1492,7 +1489,6 @@
         function openRideMode(pack) {
           if (state.activePack && state.activePack.routeId !== pack.routeId) {
             stopGpsWatch(false);
-            state.lastFix = null;
           }
           state.activePack = pack;
           rideDeleteConfirm.hidden = true;
@@ -1534,14 +1530,15 @@
           if (typeof ridePanel.scrollIntoView === 'function') {
             ridePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-          announce('Opened offline Ride Mode for ' + pack.title + '. GPS is off until you start it.');
+          announce('Opened offline Ride Mode for ' + pack.title + (state.gpsActive ? '. GPS is active.' : '. GPS is off until you start it.'));
         }
 
         function closeRideMode() {
           stopGpsWatch(false);
           stopWakeLock();
           state.activePack = null;
-          state.lastFix = null;
+          resetMetrics();
+          clearChildren(rideMapContainer);
           rideDeleteConfirm.hidden = true;
           ridePanel.hidden = true;
           refreshPacks();
@@ -1733,10 +1730,7 @@
           });
         }
         if (gpsRetryBtn) {
-          gpsRetryBtn.addEventListener('click', function () {
-            state.lastFix = null;
-            startGpsWatch();
-          });
+          gpsRetryBtn.addEventListener('click', startGpsWatch);
         }
         if (wakelockBtn) {
           wakelockBtn.addEventListener('click', toggleWakeLock);

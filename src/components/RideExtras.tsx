@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Bike,
@@ -437,7 +437,9 @@ export function RideExtras({
   const [storageSummary, setStorageSummary] = useState<OfflineStorageSummary>(() => getOfflineStorageSummary());
   const [browserEstimate, setBrowserEstimate] = useState<{ usageBytes: number; quotaBytes: number } | null>(null);
   const [offlineError, setOfflineError] = useState<string | null>(null);
-  const [rideModeOpen, setRideModeOpen] = useState<boolean>(false);
+  const rideKey = JSON.stringify([planScopeId, routeKey]);
+  const [openRideKey, setOpenRideKey] = useState<string | null>(null);
+  const rideModeOpen = openRideKey === rideKey;
   const [gpsActive, setGpsActive] = useState<boolean>(false);
   const [gpsPos, setGpsPos] = useState<LatLng | null>(null);
   const [gpsAccuracy, setGpsAccuracy] = useState<number | null>(null);
@@ -446,7 +448,7 @@ export function RideExtras({
   const [audioCues, setAudioCues] = useState<boolean>(false);
   const [wakeLockActive, setWakeLockActive] = useState<boolean>(false);
   const [nowTick, setNowTick] = useState<number>(() => Date.now());
-  const watchIdRef = useRef<number | null>(null);
+  const watchRef = useRef<{ geo: Geolocation; id: number | null } | null>(null);
   const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
   const lastAlertMsRef = useRef<number>(0);
 
@@ -475,10 +477,6 @@ export function RideExtras({
     setWeatherLoading(false);
     setCachedGeometry(null);
     setOfflineError(null);
-    setGpsPos(null);
-    setGpsAccuracy(null);
-    setGpsTimestamp(null);
-    setGpsError(null);
     // Avoid duplicate loadRouteRoadCache when RouteDetails already passes calculatedRoad.
     if (hasExternalRoadProp) {
       return undefined;
@@ -806,11 +804,21 @@ export function RideExtras({
   );
 
   const stopGpsWatch = useCallback(() => {
-    if (watchIdRef.current !== null && typeof navigator !== 'undefined' && navigator.geolocation) {
-      navigator.geolocation.clearWatch(watchIdRef.current);
-      watchIdRef.current = null;
-    }
+    const watch = watchRef.current;
+    watchRef.current = null;
+    lastAlertMsRef.current = 0;
     setGpsActive(false);
+    setGpsPos(null);
+    setGpsAccuracy(null);
+    setGpsTimestamp(null);
+    setGpsError(null);
+    if (watch && watch.id !== null) {
+      try {
+        watch.geo.clearWatch(watch.id);
+      } catch {
+        // Detached callbacks are ignored even if the provider fails to stop.
+      }
+    }
   }, []);
 
   const releaseWakeLock = useCallback(async () => {
@@ -826,30 +834,54 @@ export function RideExtras({
   }, []);
 
   const startGpsWatch = useCallback(() => {
-    setGpsError(null);
-    if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      setGpsError('Geolocation is not supported on this device/browser.');
-      setGpsActive(false);
-      return;
-    }
     stopGpsWatch();
-    setGpsActive(true);
-    watchIdRef.current = navigator.geolocation.watchPosition(
-      (pos) => {
-        setGpsPos({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-        setGpsAccuracy(Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : null);
-        setGpsTimestamp(Date.now());
-        setGpsError(null);
-      },
-      (err) => {
-        setGpsError(
-          err.code === 1
-            ? 'Location permission denied. Enable location access in browser settings or use the downloaded GPX.'
-            : 'GPS signal unavailable. Move to clearer sky view and tap Retry GPS.',
-        );
-      },
-      { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 },
-    );
+    const fail = (code?: number) => {
+      stopGpsWatch();
+      setGpsError(
+        code === 1
+          ? 'Location permission denied. Enable location access in browser settings or use the downloaded GPX.'
+          : 'GPS signal unavailable. Move to clearer sky view and tap Retry GPS.',
+      );
+    };
+    try {
+      const geo = typeof navigator !== 'undefined' && navigator.geolocation;
+      if (!geo) {
+        setGpsError('Geolocation is not supported on this device/browser.');
+        return;
+      }
+      const watch = { geo, id: null as number | null };
+      watchRef.current = watch;
+      setGpsActive(true);
+      let lastTimestamp = 0;
+      const id = geo.watchPosition(
+        ({ coords, timestamp }) => {
+          if (watchRef.current !== watch) return;
+          const now = Date.now();
+          if (!coords || !Number.isFinite(coords.latitude) || Math.abs(coords.latitude) > 90
+            || !Number.isFinite(coords.longitude) || Math.abs(coords.longitude) > 180
+            || !Number.isFinite(coords.accuracy) || coords.accuracy < 0
+            || !Number.isFinite(timestamp) || timestamp <= 0 || timestamp > now) {
+            fail();
+            return;
+          }
+          if (timestamp < lastTimestamp) return;
+          lastTimestamp = timestamp;
+          setGpsPos({ lat: coords.latitude, lng: coords.longitude });
+          setGpsAccuracy(coords.accuracy);
+          setGpsTimestamp(timestamp);
+          setNowTick(now);
+        },
+        (err) => {
+          if (watchRef.current === watch) fail(err.code);
+        },
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 },
+      );
+      // An immediate error can detach the watch before registration returns.
+      if (watchRef.current === watch) watch.id = id;
+      else geo.clearWatch(id);
+    } catch {
+      fail();
+    }
   }, [stopGpsWatch]);
 
   const toggleWakeLock = async () => {
@@ -872,10 +904,9 @@ export function RideExtras({
     }
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!rideModeOpen) {
-      stopGpsWatch();
-      void releaseWakeLock();
+      setOpenRideKey(null);
       return;
     }
     const timer = window.setInterval(() => setNowTick(Date.now()), 5000);
@@ -905,8 +936,11 @@ export function RideExtras({
     [gpsPos, gpsAccuracy, gpsTimestamp, nowTick, rideTrack, rideWaypoints],
   );
 
+  const showTelemetry = rideModeOpen && gpsActive && rideProgress.gpsStatus === 'ok';
+  const offCourse = showTelemetry && rideProgress.isOffCourse;
+
   useEffect(() => {
-    if (!rideModeOpen || !audioCues || !rideProgress.isOffCourse) return;
+    if (!audioCues || !offCourse) return;
     const now = Date.now();
     if (now - lastAlertMsRef.current < 15_000) return;
     lastAlertMsRef.current = now;
@@ -918,7 +952,7 @@ export function RideExtras({
         // Ignore vibrate failures.
       }
     }
-  }, [rideModeOpen, audioCues, rideProgress.isOffCourse]);
+  }, [audioCues, offCourse]);
 
   return (
     <section className="panel re-root" aria-label="Ride planning, stops, weather, and offline tools">
@@ -1474,7 +1508,7 @@ export function RideExtras({
             <button
               type="button"
               className="btn btn-secondary btn-sm"
-              onClick={() => setRideModeOpen(true)}
+              onClick={() => setOpenRideKey(rideKey)}
             >
               <Navigation size={14} aria-hidden="true" />
               Enter Ride Mode
@@ -1609,7 +1643,7 @@ export function RideExtras({
                 {currentSavedPack ? `Offline pack saved ${new Date(currentSavedPack.downloadedAt).toLocaleDateString()}` : 'Live track (download offline pack before losing signal)'}
               </div>
             </div>
-            <button type="button" className="rm-ride-btn danger" onClick={() => setRideModeOpen(false)}>
+            <button type="button" className="rm-ride-btn danger" onClick={() => setOpenRideKey(null)}>
               <X size={18} aria-hidden="true" />
               Exit Ride Mode
             </button>
@@ -1617,7 +1651,7 @@ export function RideExtras({
 
           <div
             className={`rm-ride-banner ${
-              rideProgress.isOffCourse
+              offCourse
                 ? 'offcourse'
                 : rideProgress.gpsStatus === 'lost' || rideProgress.gpsStatus === 'stale' || rideProgress.gpsStatus === 'weak_accuracy' || gpsError
                   ? 'lost'
@@ -1631,7 +1665,7 @@ export function RideExtras({
                 <AlertTriangle size={18} aria-hidden="true" style={{ marginRight: 8, verticalAlign: 'middle' }} />
                 {gpsError}
               </>
-            ) : rideProgress.isOffCourse ? (
+            ) : offCourse ? (
               <>
                 <AlertTriangle size={18} aria-hidden="true" style={{ marginRight: 8, verticalAlign: 'middle' }} />
                 OFF COURSE · {rideProgress.crossTrackMeters} m from track · Head {rideProgress.cardinalDirection} ({rideProgress.bearingToTrackDeg}°)
@@ -1649,25 +1683,25 @@ export function RideExtras({
             <div className="rm-ride-stat">
               <div className="rm-ride-stat-label">Off-track</div>
               <div className="rm-ride-stat-value">
-                {rideProgress.crossTrackMeters !== null ? `${rideProgress.crossTrackMeters} m` : '—'}
+                {showTelemetry && rideProgress.crossTrackMeters !== null ? `${rideProgress.crossTrackMeters} m` : '—'}
               </div>
             </div>
             <div className="rm-ride-stat">
               <div className="rm-ride-stat-label">Return bearing</div>
               <div className="rm-ride-stat-value">
-                {rideProgress.cardinalDirection ? `${rideProgress.cardinalDirection} ${rideProgress.bearingToTrackDeg}°` : '—'}
+                {showTelemetry && rideProgress.cardinalDirection ? `${rideProgress.cardinalDirection} ${rideProgress.bearingToTrackDeg}°` : '—'}
               </div>
             </div>
             <div className="rm-ride-stat">
               <div className="rm-ride-stat-label">Next waypoint</div>
               <div className="rm-ride-stat-value">
-                {rideProgress.distanceToNextWaypointKm !== null ? formatDistance(rideProgress.distanceToNextWaypointKm, distanceUnit, 1) : '—'}
+                {showTelemetry && rideProgress.distanceToNextWaypointKm !== null ? formatDistance(rideProgress.distanceToNextWaypointKm, distanceUnit, 1) : '—'}
               </div>
             </div>
             <div className="rm-ride-stat">
               <div className="rm-ride-stat-label">GPS health</div>
               <div className="rm-ride-stat-value">
-                {gpsAccuracy !== null ? `±${Math.round(gpsAccuracy)}m` : rideProgress.gpsStatus.toUpperCase()}
+                {showTelemetry && gpsAccuracy !== null ? `±${Math.round(gpsAccuracy)}m` : rideProgress.gpsStatus.toUpperCase()}
               </div>
             </div>
           </div>
@@ -1678,8 +1712,8 @@ export function RideExtras({
               trackPoints={rideTrack}
               waypoints={rideWaypoints}
               stops={rideStops}
-              userPos={gpsPos}
-              nearestPoint={rideProgress.isOffCourse ? rideProgress.nearestTrackPoint : null}
+              userPos={showTelemetry ? gpsPos : null}
+              nearestPoint={offCourse ? rideProgress.nearestTrackPoint : null}
             />
           </div>
 

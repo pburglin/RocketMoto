@@ -207,6 +207,7 @@ function createOfflineHarness(initialStorage: Record<string, string>, initialNow
     removedKeys,
     swMessages,
     getWatchCount: () => watchCount,
+    captureWatch: () => ({ success: onSuccess!, error: onError!, timer: intervalFn! }),
     getClearedWatches: () => clearedWatches,
     setNowMs: (v: number) => { nowMs = v; },
     emitFix: (lat: number, lng: number, accuracy: number, timestamp: number) => {
@@ -580,4 +581,134 @@ test('RM-003/301: a mismatch supersedes verified badges in the offline list and 
   const badges = h.elementsById.get('ride-route-badges')!.allText();
   assert.ok(badges.includes(trackWarning));
   assert.doesNotMatch(badges, /Verified track/);
+});
+
+function gpsHarness(now: number) {
+  const second = { ...SAMPLE_PACK, routeId: 'second', title: 'Second route' };
+  const h = createOfflineHarness({
+    'rocketmoto-offline-packs-index-v1': JSON.stringify([SAMPLE_PACK, second].map(({ routeId }) => ({ routeId }))),
+    'rocketmoto-offline-pack-v1:yarnell-hill': JSON.stringify(SAMPLE_PACK),
+    'rocketmoto-offline-pack-v1:second': JSON.stringify(second),
+  }, now);
+  const el = (id: string) => h.elementsById.get(id)!;
+  const open = () => el('offline-packs-container').findButtons('Open Ride Mode')[0].click();
+  const map = () => el('ride-map-container').firstChild;
+  const hasRider = () => map()?.children.some(node => node.tagName === 'circle' && node.getAttribute('r') === '7');
+  const assertCleared = () => {
+    for (const metric of ['cross-track', 'bearing', 'progress', 'next-wp', 'accuracy', 'fix-age']) {
+      assert.equal(el('metric-' + metric).textContent, '—', metric);
+    }
+    assert.ok(!hasRider());
+    assert.ok(!map()?.children.some(node => node.getAttribute('stroke-dasharray') === '5,4'));
+  };
+  open();
+  assert.equal(h.getWatchCount(), 0);
+  el('gps-toggle-btn').click();
+  return { ...h, el, open, hasRider, assertCleared };
+}
+
+test('RM-301: loss after a good fix clears position and persists through timers until a fresh fix', () => {
+  const now = Date.parse('2026-12-24T17:00:00Z');
+  const h = gpsHarness(now);
+  h.emitFix(34.05, -112.795, 8, now - 1000);
+  assert.equal(h.hasRider(), true);
+  assert.match(h.el('ride-status-title').textContent, /OFF COURSE/);
+  h.emitGpsError(3);
+  const assertLost = () => {
+    h.assertCleared();
+    assert.equal(h.el('ride-status-banner').getAttribute('role'), 'alert');
+    assert.match(h.el('ride-status-title').textContent, /GPS signal lost/);
+    assert.match(h.el('ride-status-detail').textContent, /timed out/);
+  };
+  assertLost();
+  h.setNowMs(now + 5000);
+  h.tickStaleTimer();
+  assertLost();
+  h.emitFix(34.05, -112.8, 8, now - 1000);
+  h.emitFix(NaN, -112.8, 8, now + 5000);
+  assertLost();
+  h.setNowMs(now + 45000);
+  h.tickStaleTimer();
+  h.emitFix(34.05, -112.8, 8, now + 5000);
+  assertLost();
+  h.emitFix(34.05, -112.8, 8, now + 45000);
+  assert.equal(h.hasRider(), true);
+  assert.match(h.el('ride-status-title').textContent, /On course/);
+  assert.equal(h.el('ride-status-banner').getAttribute('role'), 'status');
+  assert.equal(h.getWatchCount(), 1);
+});
+
+test('RM-301: retry, stop, close and route changes invalidate old GPS callbacks', () => {
+  const now = Date.parse('2026-12-24T17:00:00Z');
+  for (const action of ['retry', 'stop', 'close', 'switch']) {
+    const h = gpsHarness(now);
+    const old = h.captureWatch();
+    h.emitFix(34.05, -112.8, 8, now);
+    assert.equal(h.hasRider(), true);
+    if (action === 'retry') h.el('gps-retry-btn').click();
+    if (action === 'stop') h.el('gps-toggle-btn').click();
+    if (action === 'close') h.el('ride-close-btn').click();
+    if (action === 'switch') h.open();
+    h.assertCleared();
+    assert.equal(h.getClearedWatches(), 1);
+    if (action !== 'retry') {
+      if (action === 'close') h.open();
+      assert.equal(h.getWatchCount(), 1);
+      assert.equal(h.el('gps-toggle-btn').getAttribute('aria-pressed'), 'false');
+      assert.match(h.el('ride-status-title').textContent, /GPS is off/);
+      h.el('gps-toggle-btn').click();
+    }
+    assert.equal(h.getWatchCount(), 2);
+    assert.match(h.el('ride-status-title').textContent, /Waiting for GPS/);
+    old.success({ coords: { latitude: 34.05, longitude: -112.795, accuracy: 8 }, timestamp: now });
+    old.error({ code: 1 });
+    old.timer();
+    h.assertCleared();
+    assert.match(h.el('ride-status-title').textContent, /Waiting for GPS/);
+    h.emitFix(34.05, -112.8, 8, now);
+    old.error({ code: 3 });
+    assert.match(h.el('ride-status-title').textContent, /On course/);
+  }
+});
+
+test('RM-301: weak and stale off-track fixes show only accuracy, age and a warning', () => {
+  const now = Date.parse('2026-12-24T17:00:00Z');
+  const h = gpsHarness(now);
+  const checkWarning = (title: RegExp, accuracy: string, age: string) => {
+    assert.match(h.el('ride-status-title').textContent, title);
+    assert.doesNotMatch(h.el('ride-status-title').textContent, /OFF COURSE/);
+    assert.equal(h.el('metric-accuracy').textContent, accuracy);
+    assert.equal(h.el('metric-fix-age').textContent, age);
+    for (const name of ['cross-track', 'bearing', 'progress', 'next-wp']) {
+      assert.equal(h.el('metric-' + name).textContent, '—');
+    }
+    assert.equal(h.hasRider(), false);
+    assert.ok(!h.el('ride-map-container').firstChild!.children.some(node => node.tagName === 'line'));
+  };
+  h.emitFix(34.05, -112.795, 8, now - 2000);
+  assert.match(h.el('ride-status-title').textContent, /OFF COURSE/);
+  h.emitFix(34.05, -112.795, 151, now - 1000);
+  checkWarning(/Weak GPS accuracy/, '±151 m', '1s');
+  h.emitFix(34.05, -112.795, 8, now);
+  assert.match(h.el('ride-status-title').textContent, /OFF COURSE/);
+  h.setNowMs(now + 35000);
+  h.tickStaleTimer();
+  checkWarning(/stale/, '±8 m', '35s');
+  h.emitFix(34.05, -112.795, 8, now + 35000);
+  assert.match(h.el('ride-status-title').textContent, /OFF COURSE/);
+  assert.equal(h.hasRider(), true);
+});
+
+test('RM-301: invalid fix accuracy or timestamp clears prior navigation cues', () => {
+  const now = Date.parse('2026-12-24T17:00:00Z');
+  const h = gpsHarness(now);
+  for (const [accuracy, timestamp] of [[-1, now], [NaN, now], [Infinity, now], [8, 0], [8, NaN], [8, now + 1]]) {
+    h.emitFix(34.05, -112.795, 8, now);
+    assert.equal(h.hasRider(), true);
+    h.emitFix(34.05, -112.795, accuracy, timestamp);
+    h.tickStaleTimer();
+    h.assertCleared();
+    assert.match(h.el('ride-status-detail').textContent, /Invalid GPS reading/);
+    assert.equal(h.el('ride-status-banner').getAttribute('role'), 'alert');
+  }
 });
