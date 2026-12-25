@@ -316,3 +316,7 @@ Parallel review of [short retraces](catalog/research/retraces-435.md) left five 
 ### SR 361 · December 25, 2026
 
 The complete index contains 437 unique public IDs, no duplicates. The earlier 415-route sweep plus 22 individual checks cover all IDs through Explore and direct links. Repeat after final import. The 95% threshold is 416. Distance and duration each cover 437, surface 312, difficulty 302, elevation gain, peak and profile 258 each, direction 40, surface breakdown 39 and technical sections 21.
+
+### SR 228 and SR 290 · December 25, 2026
+
+The 415-route sweep and 24 individual additions cover all 439 unique public IDs through Explore and direct links. No duplicate IDs. Repeat the full sweep after the last import. The 95% threshold is 418 rides per field. Distance and duration each cover 439, surface 312, difficulty 302, elevation gain, peak and profile 260 each, direction 42, surface breakdown 39 and technical sections 21.
