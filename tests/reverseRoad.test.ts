@@ -152,6 +152,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: netherlandsOesterdam },
     { default: netherlandsLauwersmeer },
     { default: netherlandsMaasduinen },
+    { default: netherlandsAchterhoek },
     { default: netherlandsHighways },
     { default: netherlandsVeluweIjssel },
     { default: franceHighways },
@@ -172,6 +173,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     import('../docs/catalog/netherlands-oesterdam.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-lauwersmeer.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-maasduinen.json', { with: { type: 'json' } }),
+    import('../docs/catalog/netherlands-achterhoek.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-highways.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-veluwe-ijssel.json', { with: { type: 'json' } }),
     import('../docs/catalog/france-highways.json', { with: { type: 'json' } }),
@@ -194,6 +196,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     ...netherlandsOesterdam,
     ...netherlandsLauwersmeer,
     ...netherlandsMaasduinen,
+    ...netherlandsAchterhoek,
     ...netherlandsHighways,
     ...netherlandsVeluweIjssel,
     ...franceHighways,
@@ -296,10 +299,10 @@ test('Ayvalık to Cunda and Kuşadası to Güzelçamlı reverse routes preserve 
   }
 });
 
-test('N271 Arcen to the Well approach reverse route preserves endpoint continuity', async () => {
-  const { default: drafts } = await import('../docs/catalog/netherlands-maasduinen.json', { with: { type: 'json' } });
-  const title = 'Arcen to the Well approach via Wellerlooi';
-  const draft = drafts.find(d => d.title === title);
+async function assertReverseEndpointContinuity(
+  draft: { title: string; details: { waypoints: LatLng[] }; roadCache: { polyline: string; distanceKm: number; durationMinutes: number } } | undefined,
+  title: string,
+) {
   assert.ok(draft, title);
   const waypoints = draft.details.waypoints;
   const geometry = decodePolyline5(draft.roadCache.polyline);
@@ -322,4 +325,16 @@ test('N271 Arcen to the Well approach reverse route preserves endpoint continuit
     `${title} reverse end track`,
   );
   assert.equal(assessTrackAlignment(reverse.waypoints, reverse.road.geometry).aligned, true, title);
+}
+
+test('N271 Arcen to the Well approach reverse route preserves endpoint continuity', async () => {
+  const { default: drafts } = await import('../docs/catalog/netherlands-maasduinen.json', { with: { type: 'json' } });
+  const title = 'Arcen to the Well approach via Wellerlooi';
+  await assertReverseEndpointContinuity(drafts.find(d => d.title === title), title);
+});
+
+test('N314 Hummelo to Baak via Toldijk reverse route preserves endpoint continuity', async () => {
+  const { default: drafts } = await import('../docs/catalog/netherlands-achterhoek.json', { with: { type: 'json' } });
+  const title = 'Hummelo to Baak via Toldijk';
+  await assertReverseEndpointContinuity(drafts.find(d => d.title === title), title);
 });

@@ -1785,5 +1785,58 @@
       "distanceKm": 10.14,
       "durationMinutes": 10
     }
+  },
+  {
+    "title": "Hummelo to Baak via Toldijk",
+    "waypoints": [
+      {
+        "lat": 52.002502,
+        "lng": 6.227269
+      },
+      {
+        "lat": 52.031382,
+        "lng": 6.213782
+      },
+      {
+        "lat": 52.048864,
+        "lng": 6.220912
+      },
+      {
+        "lat": 52.07003,
+        "lng": 6.224271
+      },
+      {
+        "lat": 52.073445,
+        "lng": 6.224616
+      }
+    ],
+    "hash": "21420c34615ac3e2c3de60373b39080787cdf58b8ff2ba48dcb6836f1ad0bcc7",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 52.073445,
+          "lng": 6.224616
+        },
+        {
+          "lat": 52.07003,
+          "lng": 6.224271
+        },
+        {
+          "lat": 52.048864,
+          "lng": 6.220912
+        },
+        {
+          "lat": 52.031382,
+          "lng": 6.213782
+        },
+        {
+          "lat": 52.002502,
+          "lng": 6.227269
+        }
+      ],
+      "polyline": "ary|H{v~d@x@DnAFZB~Ll@dADbABzH^bVbAbFV~Mj@d@FvShC~Df@ZNb@FZBj@AfGt@pC^L@F@?B?B?B?B?@@B@@@B@@@?B?B?BADADE@C@A@C?CFBJ@pAPzKtA`KpAF@|Ft@jIhAtF|@dAP^HdBf@jEdBhQrGhG|B`Bl@dFlB|LrEjAd@pLrEf@Pd@LFBXF\\@X?VCTGXMDCTOx@k@t@i@hBoAb@Y`Au@`@[hCmBfCoB\\W|WcSrFeE`BoApRyNtSwOjDkCpA_AzByAVMhC{AdD_BhAe@h@Ux@[v@Wj@O`@K\\GZEd@Gr@G^An@AVA`@@b@Bb@Bb@Dn@F`@Fz@NpDl@rARx@Nb@HRFLBND\\Lb@R^Rb@Vl@d@`A|@^^VTLJRPPJ`@Tv@ZVF\\HN@J@Z@LAHA",
+      "distanceKm": 8.26,
+      "durationMinutes": 9
+    }
   }
 ]

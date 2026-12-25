@@ -77,6 +77,8 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.motorcamping.eu/motorroutes/nederland',
   // Noord-Limburg tourism page recommending motorcycling Arcen to Well via Wellerlooi.
   'https://www.visitnoordlimburg.nl/nl/noord-limburg-op-de-motor-mooie-routes-en-verrassende-tussenstops',
+  // Achterhoek regional motorcycle context for Hummelo. Route geometry requires separate verification.
+  'https://motorrijders.nl/stories/pitstop/landgezant-3-achterhoek/',
   // Utah Little Cottonwood Canyon motorcycle guide.
   'https://www.canyonchasers.net/maps/?id=36',
   // Utah Cedar Breaks motorcycle guide.

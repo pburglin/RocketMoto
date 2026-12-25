@@ -1,0 +1,252 @@
+[
+  {
+    "state": "NL",
+    "highway": "N314",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "title": "Hummelo to Baak via Toldijk",
+    "start": {
+      "lat": 52.002502,
+      "lng": 6.227269
+    },
+    "via": [
+      {
+        "lat": 52.031382,
+        "lng": 6.213782
+      },
+      {
+        "lat": 52.048864,
+        "lng": 6.220912
+      },
+      {
+        "lat": 52.07003,
+        "lng": 6.224271
+      }
+    ],
+    "end": {
+      "lat": 52.073445,
+      "lng": 6.224616
+    },
+    "description": "Ride north on Torenallee from the edge of Hummelo. Follow the N314 through Toldijk and across the fields toward Baak.",
+    "accessNote": "Use the second exit at the Toldijk roundabout in either direction. Watch for crossing cyclists and changes in speed limits at village entrances. This ride excludes Hummeloseweg and the N317.",
+    "sources": [
+      "https://motorrijders.nl/stories/pitstop/landgezant-3-achterhoek/",
+      "https://www.openstreetmap.org/#map=13/52.038/6.219",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=6.209,52.001,6.229,52.075",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+      "https://www.gelderland.nl/wegwerkzaamheden/n314-zutphen-hummelo",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Monument -22823 (014).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Monument_-22823_%28014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Monument_-22823_(014).jpg",
+        "attribution": "Mees Dekker",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Farmland near the N314, off route — Mees Dekker, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 8.26,
+    "durationMinutes": 9,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "polyline": "svk|Hmg_e@I@M@[AKAOA]IWGw@[a@UQKSQMKWU_@_@aA}@m@e@c@W_@Sc@S]MOEMCSGc@Iy@OsASqDm@{@Oa@Go@Gc@Ec@Cc@Ca@AW@o@@_@@s@Fe@F[D]Fa@Jk@Nw@Vy@Zi@TiAd@eD~AiCzAWL{BxAqA~@kDjCuSvOqRxNaBnAsFdE}WbS]VgCnBiClBa@ZaAt@c@XiBnAu@h@y@j@UNEBYLUFWBY?]AYGGCe@Mg@QqLsEkAe@}LsEeFmBaBm@iG}BiQsGkEeBeBg@_@IeAQuF}@kIiA}Fu@GAaKqA{KuAqAQKAGC@C?C?C?CAEAAAAAAAAC?C?A?C@EBEDCDADGAMAqC_@gGu@a@MSGWGc@CUF_Eg@wSiCe@G_Nk@cFWcVcA{H_@cACeAE_Mm@[CoAGy@E",
+      "distanceKm": 8.26,
+      "durationMinutes": 9
+    },
+    "details": {
+      "state": "NL",
+      "highway": "N314",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "shortTitle": "Hummelo to Baak via Toldijk",
+      "subtitle": "N314 through the Achterhoek",
+      "region": "Gelderland, Netherlands",
+      "roadNotes": "Use the second exit at the Toldijk roundabout in either direction. Watch for crossing cyclists and changes in speed limits at village entrances. This ride excludes Hummeloseweg and the N317.",
+      "waypoints": [
+        {
+          "lat": 52.002502,
+          "lng": 6.227269
+        },
+        {
+          "lat": 52.031382,
+          "lng": 6.213782
+        },
+        {
+          "lat": 52.048864,
+          "lng": 6.220912
+        },
+        {
+          "lat": 52.07003,
+          "lng": 6.224271
+        },
+        {
+          "lat": 52.073445,
+          "lng": 6.224616
+        }
+      ],
+      "sources": [
+        "https://motorrijders.nl/stories/pitstop/landgezant-3-achterhoek/",
+        "https://www.openstreetmap.org/#map=13/52.038/6.219",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=6.209,52.001,6.229,52.075",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+        "https://www.gelderland.nl/wegwerkzaamheden/n314-zutphen-hummelo",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Torenallee outside Hummelo",
+      "endName": "Zutphen-Emmerikseweg at Baak",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 39
+        },
+        {
+          "distanceKm": 0.242941,
+          "elevationFt": 31
+        },
+        {
+          "distanceKm": 0.485882,
+          "elevationFt": 35
+        },
+        {
+          "distanceKm": 0.728824,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 0.971765,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 1.214706,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 1.457647,
+          "elevationFt": 55
+        },
+        {
+          "distanceKm": 1.700588,
+          "elevationFt": 45
+        },
+        {
+          "distanceKm": 1.943529,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 2.186471,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 2.429412,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 2.672353,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 2.915294,
+          "elevationFt": 40
+        },
+        {
+          "distanceKm": 3.158235,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 3.401176,
+          "elevationFt": 28
+        },
+        {
+          "distanceKm": 3.644118,
+          "elevationFt": 28
+        },
+        {
+          "distanceKm": 3.887059,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 4.13,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 4.372941,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 4.615882,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 4.858824,
+          "elevationFt": 28
+        },
+        {
+          "distanceKm": 5.101765,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 5.344706,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 5.587647,
+          "elevationFt": 28
+        },
+        {
+          "distanceKm": 5.830588,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 6.073529,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 6.316471,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 6.559412,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 6.802353,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 7.045294,
+          "elevationFt": 31
+        },
+        {
+          "distanceKm": 7.288235,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 7.531176,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 7.774118,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 8.017059,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 8.26,
+          "elevationFt": 33
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  }
+]

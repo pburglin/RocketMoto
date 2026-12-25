@@ -1183,6 +1183,34 @@ test('Visit Noord-Limburg motorcycle source qualifies only at the exact reviewed
   }
 });
 
+test('Motorrijders.nl Hummelo regional source qualifies only at the exact reviewed URL', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const url = 'https://motorrijders.nl/stories/pitstop/landgezant-3-achterhoek/';
+  const route = makeCandidate({ state: 'NL', sources: [url], photos: ['File:Achterhoek.jpg'] });
+  const result = evaluateCandidateOffline(route, existing);
+  assert.equal(result.hasRiderSource, true, url);
+  assert.equal(result.status, 'ready', url);
+  for (const lookalike of [
+    'https://motorrijders.nl/',
+    url.slice(0, -1),
+    url + 'extra',
+    url + '?ref=1',
+    url + '#hummelo',
+    url + ' ',
+    ' ' + url,
+    url.toUpperCase(),
+    url.replace('https:', 'http:'),
+    url.replace('motorrijders.nl', 'www.motorrijders.nl'),
+    url.replace('motorrijders.nl', 'motorrijders.nl.example'),
+    url.replace('motorrijders.nl', 'motorrijders.nl:443'),
+    url.replace('https://', 'https://user@'),
+    url.replace('/stories/pitstop/', '/stories/other/'),
+    url.replace('landgezant-3-achterhoek', 'landgezant-4-achterhoek'),
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+});
+
 test('CanyonChasers motorcycle guides qualify only at the exact reviewed URLs', () => {
   const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
   const urls = [

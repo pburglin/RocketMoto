@@ -27,6 +27,7 @@ import arizonaUs93 from '../docs/catalog/arizona-us93.json' with { type: 'json' 
 import netherlandsOesterdam from '../docs/catalog/netherlands-oesterdam.json' with { type: 'json' };
 import netherlandsLauwersmeer from '../docs/catalog/netherlands-lauwersmeer.json' with { type: 'json' };
 import netherlandsMaasduinen from '../docs/catalog/netherlands-maasduinen.json' with { type: 'json' };
+import netherlandsAchterhoek from '../docs/catalog/netherlands-achterhoek.json' with { type: 'json' };
 import netherlandsHighways from '../docs/catalog/netherlands-highways.json' with { type: 'json' };
 import netherlandsVeluweIjssel from '../docs/catalog/netherlands-veluwe-ijssel.json' with { type: 'json' };
 import franceHighways from '../docs/catalog/france-highways.json' with { type: 'json' };
@@ -452,6 +453,7 @@ const catalogDrafts = [
   ...netherlandsOesterdam,
   ...netherlandsLauwersmeer,
   ...netherlandsMaasduinen,
+  ...netherlandsAchterhoek,
   ...netherlandsHighways,
   ...netherlandsVeluweIjssel,
   ...franceHighways,
@@ -480,6 +482,7 @@ const REQUIRED_REVERSE_TITLES = [
   netherlandsOesterdam[0].title,
   netherlandsLauwersmeer[0].title,
   netherlandsMaasduinen[0].title,
+  netherlandsAchterhoek[0].title,
   netherlandsHighways[0].title,
   netherlandsHighways[1].title,
   netherlandsHighways[2].title,

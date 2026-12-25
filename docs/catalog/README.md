@@ -775,3 +775,11 @@ Apply the Overijssel sign screen to the outbound and routed return GPX. The scre
 The original Velden–Gennep probe entered central Arcen, passed two NDW work zones (600836 and 629410) and came within 25 m of a C12 restriction at Gening. Exclude those sections. Moving the start north of the splitter island also removed a fourth-exit return loop. Both final OSRM tracks use N271 throughout, with the second exit at Rooland. Forward and return lengths are 10,130.5 and 10,135.3 m. All five pins snapped exactly each way.
 
 At 5 m spacing, all 2,060 forward and 2,063 return samples were within 3.6 m of registered N271 road segments. No placed C1/C2/C7b/C11/C12 sign within 25 m or current or planned NDW works hit within 90 m through December 27 in the checked feeds. Recheck posted restrictions and [Wellerlooi works](https://www.limburg.nl/onderwerpen/verkeer-vervoer/provinciale-wegen/n271-wellerlooi-werkzaamheden/) before riding. No overlap flag against 428 public tracks at 350 m. Henk Monster’s landscape photo shows Hamert from across the Maas, about 108 m off track.
+
+### Achterhoek access review · December 25, 2026
+
+Keep the Doesburg link on hold. The proposed pin near the N317 junction produced two return U-turns. The sign feed also places C1 signs on Hummeloseweg and multiple C12 signs close to the N317. Their scope needs separate verification.
+
+[Hummelo to Baak](netherlands-achterhoek.json) uses only N314. [Motorrijders](https://motorrijders.nl/stories/pitstop/landgezant-3-achterhoek/) describes riding through Hummelo. [Gelderland](https://www.gelderland.nl/wegwerkzaamheden/n314-zutphen-hummelo) reports reopening after maintenance. Check current signs before riding.
+
+Moving the start beyond the divided approach removed a fourth-exit return loop. Each direction now uses exit two at the Normaalrotonde in Toldijk. All five pins snapped exactly. Independent OSRM lengths were 8,259.6 m and 8,259.7 m. At 5 m intervals the maximum offsets from national N314 segments were 7.2 m and 5.0 m. Neither direction matched a placed C1/C2/C7b/C11/C12 sign within 25 m or current or planned NDW works within 90 m through December 27 in the downloaded feeds. No overlap flag against 429 public tracks at 350 m. Mees Dekker’s landscape image shows farmland near the route, not the road itself.
