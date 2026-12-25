@@ -167,6 +167,7 @@ const expectedBatches = {
   'france-highways.json': { routes: 2, photos: 2, tags: 6 },
   'indonesia-highways.json': { routes: 3, photos: 3, tags: 9 },
   'morocco-highways.json': { routes: 4, photos: 4, tags: 12 },
+  'netherlands-highways.json': { routes: 3, photos: 3, tags: 9 },
   'nevada-highways.json': { routes: 5, photos: 10, tags: 15 },
   'nevadasr225.json': { routes: 1, photos: 2, tags: 3 },
   'scotland-highways.json': { routes: 4, photos: 4, tags: 12 },
@@ -187,6 +188,7 @@ for (const [name, code] of [
   ['france-highways.json', 'FR'],
   ['indonesia-highways.json', 'ID'],
   ['morocco-highways.json', 'MA'],
+  ['netherlands-highways.json', 'NL'],
   ['scotland-highways.json', 'GB'],
   ['turkey-highways.json', 'TR'],
 ]) {

@@ -55,6 +55,9 @@ const EXACT_RIDER_SOURCES = new Set([
   // Turkish destination reports provide rider context only. Verify the route geometry separately.
   'https://www.youtube.com/watch?v=6UsEPorCp3s',
   'https://www.youtube.com/watch?v=Y5DZ36WzeOA',
+  // Dutch regional destination references. Route geometry requires separate verification.
+  'https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/',
+  'https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

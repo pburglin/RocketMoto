@@ -1,0 +1,288 @@
+[
+  {
+    "state": "NL",
+    "title": "Rhenen to the Zeist approach",
+    "highway": "N225",
+    "start": {
+      "lat": 51.959798,
+      "lng": 5.560006
+    },
+    "via": [
+      {
+        "lat": 52.001851,
+        "lng": 5.449241
+      },
+      {
+        "lat": 52.035386,
+        "lng": 5.334085
+      },
+      {
+        "lat": 52.05444,
+        "lng": 5.278262
+      }
+    ],
+    "end": {
+      "lat": 52.06683,
+      "lng": 5.259364
+    },
+    "description": "Follow the N225 west from Rhenen through Leersum and Doorn to the Zeist approach at Driebergen-Rijsenburg.",
+    "accessNote": "Stay on the N225 through the villages. The route ends before central Zeist.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/",
+      "https://www.openstreetmap.org/#map=11/52.013/5.407"
+    ],
+    "photos": [
+      {
+        "title": "WMNL Huis Doorn 10.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/WMNL_Huis_Doorn_10.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:WMNL_Huis_Doorn_10.JPG",
+        "attribution": "Ziko van Dijk",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Huis Doorn grounds — Ziko van Dijk, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 24.85,
+    "durationMinutes": 37,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "distanceKm": 24.85,
+      "durationMinutes": 37,
+      "polyline": "wkc|Ha}|`@ETKb@IL]^s@z@o@`Ai@~@i@dAQ`@]t@_@bAk@bB]bAEJO^eA~C_@fAe@vAy@bCW|@[dAWr@c@tASp@GPKd@Kn@QdBQzAE^Kb@GXM\\M\\Uj@Wn@e@`A]p@[l@]l@y@fB[p@IPeAvBw@`Be@hAYx@[z@yBbHi@dBkD`LY`AUv@Mj@Y~AG^Mb@Yr@IEIAKDGHCLAL?LDNFJHDEfACb@EVSxAYpBSxAQxAIp@q@xEm@dEQdAWxAOp@Sv@Yx@]t@s@|AYp@Q`@KZSn@U|@]~@IRYl@Sf@Wd@Wb@_AnA_A`AMJoBfCkAfA{AvAiB~A{BnBaA|@u@f@MHKHMJGEECGAIBGHCFAJAJ?HSVo@x@OX_@f@_@j@_AfBk@nAc@dA[r@c@rAOn@mAvF}@fE]|AMZIXABKXCLCNGn@Kp@k@pCc@pBs@rDmA`HkAvG}AdJgAfGUnA]dDQvAQ~BEb@OfBObBCd@Ch@APAVAJI?GBEJCJAJ@JBHBFDBAJGj@E\\Gt@OxAMlAKv@i@rEYpBUvAUjA[nA_@vAWfAKd@Kn@EVEx@Gv@Ef@IdACf@KhCGjAGf@[vBy@xFEZAFy@vFOfAeAbHEZU~A[pBOhAIf@q@nEc@~BW~Aq@tDQp@Y|@_A|CSv@Qz@_@fCKp@Qx@M^S\\OVORGLIT_@h@oE`FgAjAeBpBQRk@l@qAxASFCDYXIJKTOLcApA_AbAuLzMmBtBMPsGjHaApA{AnC}@fBKTOXKHEFQZECE?E?EBCBEHCH?J?J@JMZEHIZEHcBrDQXMZQd@GTK`@Ib@EXAXUlBUxBCXIx@CNENGVCHAF?BAJAX?JEd@E`@CVCTCRAn@CRK|@Ip@CRGNCP?JGn@?TIt@MhASnBI\\AHE`@Ef@@d@c@zHMnCCf@AVEZI\\CTCV?JE@EBEDAFAF?H?H@HBFDF?J?X?LBh@G`AI`BAN]lGOxCCPERAH?HEd@ARC^AN?d@QvBGTAHC^Gr@@XC\\UjCYpDMxAKzAGPGd@@PCVE^GbAC\\AV?VEb@?X?\\GFCHCJ?L@LBJGXETCZEREPGVSfASv@Wt@a@`AcAnBg@~@{BfEgBlD}AxCGLsAfCmBlDa@t@aB|CSLYRIJELITMd@ATQ\\]p@i@bAQLINCTaAhBMFGNANWd@[l@aAlBcAjBc@x@MJGJGHMb@Q`@MVSj@KXK\\Ib@UfAIb@YpA_@dB_AvCAFo@pBs@xBCDGTAACCC?CAA@C?C@ABCBABABAD?DAD?D@D?D@D@BBBIRAFKVSj@_@~@u@tBAB[lAGb@EZE\\y@nGo@tEe@vDQx@Mv@Kl@Op@Kd@i@zBi@bCOh@s@vCOl@I\\}AdHENy@tDKf@Qt@iCbLKf@AH]~AWpAYpAI\\Or@Mh@GXMb@ELCFIREEGCE?GBEDEFCJAJ@J@JBJIPyAjDy@jBgBhEmAbDCFIRaDzK{ClLgAdEAFmExQqCxMMl@yBhLq@pD]dBCNiBbJoC~MENqAdG_AfDADyB~HeBfGk@nBK^aCfI}AnFyBfHOf@oA~Di@jBSv@eCpKkAtF[dBKn@EZe@vDo@nEoAnJYnBgA|Hg@pDc@|CQnAi@lCKh@ETe@jBa@tAk@bCm@bCq@tC_@zB_@tDQjCMfCA^GtBStFKrD?Z@rH?FBhE@fB?@JrGAN?RDnB?DD`@FlBDbAFh@D`@@FFn@ZrBRlAFb@FRD`@`@pC@H@LDf@Hr@BZ@N@R?\\AfE?V?PA^AHALAJCTKr@CJ?Fe@fDWbBE\\CPQxAGh@Gf@Kx@OlAE\\k@rEw@rGGh@Eb@_@tCAHIt@WbCCVOtCWvHGvBEn@Ep@Ch@Gx@QxCGh@OrBARCR?PARAZ?zAAtAAhF?p@Ah@?`C?^?lA?pA?~@?d@?`@?l@AbA?hACbAC~@Ch@KdBAJUzDANOhBEp@S~B_@dDKr@i@bEOlAe@vCQfA_@pBId@}@bFg@zC}@`GYrBc@nCOz@Qn@Md@Sj@IV]t@eAtBeBfDKPq@tAGLMVUh@IVa@hA_@fAg@zA}@hCIVGRg@pAM^]bAmAfDm@hBCDqApDM\\O^m@~AQb@Uj@OZS`@Wf@Yd@c@n@SVeCtCqA~Ae@|@e@dAc@dAw@pBCFyBdGwB~FADCFIVIRQ\\CJCHMd@CJ[`Aa@dAEJKZECGAEBCDCFAF?F@FBF?@KVCJu@hBUj@]h@CFENGLW~@uBhFQ`@IR]`AITIVGRGVKb@Gd@Ix@O~BElAATARAn@ItAANAHARAPE\\AJCLE\\CLCNEPId@Qt@YjAKb@Kb@CLENmAbF[nA[nAADGTEPELK^I^K\\CFAHCHEJQh@]~@KVAFA?CFINGHEHGLEJKXU^MVGNYr@e@rAGPQf@M\\Q^cAzAU^i@z@g@v@SZGLSZSXGJi@|@m@bAMRGHu@nAINU^U`@MTMRy@~Au@tAa@x@QZcAnBiA~BQ`@INIRCF[l@]x@MZCFS`@aAzB}AhDCDADSd@S^ADEFoAfCCDMXINQREDk@tA]v@MRq@nAKRIPOXa@v@A@IP_@r@ADkAdCIRw@lBs@vAu@vAU^Y^OTWZe@l@W\\SXUZUZi@v@IJINKPILg@r@i@t@cArAsAlBIJY^y@dAqCtDQRk@p@q@t@Y\\"
+    },
+    "details": {
+      "shortTitle": "Rhenen to the Zeist approach",
+      "subtitle": "N225 — Rhenen to Driebergen-Rijsenburg",
+      "region": "Utrecht, Netherlands",
+      "highway": "N225",
+      "state": "NL",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Stay on the N225 through the villages. The route ends before central Zeist.",
+      "waypoints": [
+        {
+          "lat": 51.959798,
+          "lng": 5.560006
+        },
+        {
+          "lat": 52.001851,
+          "lng": 5.449241
+        },
+        {
+          "lat": 52.035386,
+          "lng": 5.334085
+        },
+        {
+          "lat": 52.05444,
+          "lng": 5.278262
+        },
+        {
+          "lat": 52.06683,
+          "lng": 5.259364
+        }
+      ],
+      "sources": [
+        "https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/",
+        "https://www.openstreetmap.org/#map=11/52.013/5.407"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Rhenen",
+      "endName": "Driebergen-Rijsenburg"
+    }
+  },
+  {
+    "state": "NL",
+    "title": "Oldenzaal outskirts to Ootmarsum",
+    "highway": "N736",
+    "start": {
+      "lat": 52.33274,
+      "lng": 6.93385
+    },
+    "via": [
+      {
+        "lat": 52.357216,
+        "lng": 6.925266
+      },
+      {
+        "lat": 52.373975,
+        "lng": 6.90526
+      }
+    ],
+    "end": {
+      "lat": 52.408548,
+      "lng": 6.8913
+    },
+    "description": "Take the N736 through the countryside north of Oldenzaal, then follow the local approach to the edge of Ootmarsum.",
+    "accessNote": "Watch for cyclists at the junctions. The ride ends before the historic centre. Continue on foot.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/",
+      "https://www.openstreetmap.org/#map=12/52.369/6.921"
+    ],
+    "photos": [
+      {
+        "title": "Oude Stadhuis Ootmarsum.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Oude_Stadhuis_Ootmarsum.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Oude_Stadhuis_Ootmarsum.JPG",
+        "attribution": "Tubantia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Old town hall in Ootmarsum, off route — Tubantia, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 9.53,
+    "durationMinutes": 10,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "distanceKm": 9.53,
+      "durationMinutes": 10,
+      "polyline": "sfl~Hqgii@mH\\{@NiFbBE@kAXqARqALaA@g@C_@Cm@ICAsCe@c@IuCg@EAwBe@wIkBw@Gm@AoABgALkAX}Ad@WJgBl@mMjEuAf@WHOFaAf@y@d@g@`@mCdCqBlBwDrDQHWPOLUTWT]Ze@d@MLURq@b@{@b@g@PWH_ATc@JaAVcEfAcAf@s@\\s@b@_@ZqIjHEKGEGAIBEHCLALBLw@l@iHdGsBbBy@t@m@x@e@~@Qd@Sl@UbAS~AKtAOjCGlAMjAWrAY~@Wr@c@x@o@x@mE~EoE`FcAhAoCzC]b@[n@Yp@_@x@[j@QXUZ]ZUTgAt@uBpAKHiDzBqJrGuDhCm@d@s@p@aBjBy@`AcF~FoC~C_@f@_A|Ak@jAiEdK}BrFo@zA[n@]h@e@l@[V[Vc@Va@N_@Lc@F_@Dq@AkD[E?s@I_@EyXkC_Ho@wEe@cDSa@CmCSg@Em@Kc@Kg@MwGcCeFkBiC_A]Kc@Gc@?_@D{Cn@wKdCiFjA_Dr@i@FQCy@AAECGCCCCEAC?E@EDCDADAHAFYPUNOPiA\\WH}@ZgBz@SLq@b@SFK@I@KBQLMHMLMRMTc@Zu@r@YXg@l@w@~@m@t@{@t@QLIFa@Z]\\]^g@n@SXa@l@QFOHSPGFKJGDINKNMRQL}@l@IFOJKFUPQLe@ZMH?@MHIH[Nc@JMD??E@E@C@G@[HE@MDEBGBk@Xg@TMDGFGJMb@Qj@Mb@GNQf@ABEJIPEJILMVKP]n@CBS`@A@KXCJEPETGXKl@Ol@CDQ^CFW\\_@VUJMF"
+    },
+    "details": {
+      "shortTitle": "Oldenzaal outskirts to Ootmarsum",
+      "subtitle": "N736 — North of Oldenzaal to Ootmarsum",
+      "region": "Overijssel, Netherlands",
+      "highway": "N736",
+      "state": "NL",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Watch for cyclists at the junctions. The ride ends before the historic centre. Continue on foot.",
+      "waypoints": [
+        {
+          "lat": 52.33274,
+          "lng": 6.93385
+        },
+        {
+          "lat": 52.357216,
+          "lng": 6.925266
+        },
+        {
+          "lat": 52.373975,
+          "lng": 6.90526
+        },
+        {
+          "lat": 52.408548,
+          "lng": 6.8913
+        }
+      ],
+      "sources": [
+        "https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/",
+        "https://www.openstreetmap.org/#map=12/52.369/6.921"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "North of Oldenzaal",
+      "endName": "Ootmarsum"
+    }
+  },
+  {
+    "state": "NL",
+    "title": "Franeker to Harlingen harbour",
+    "highway": "Harlingerweg and N390",
+    "start": {
+      "lat": 53.18438,
+      "lng": 5.529561
+    },
+    "via": [
+      {
+        "lat": 53.183911,
+        "lng": 5.506978
+      },
+      {
+        "lat": 53.184365,
+        "lng": 5.454253
+      },
+      {
+        "lat": 53.184951,
+        "lng": 5.439281
+      }
+    ],
+    "end": {
+      "lat": 53.174793,
+      "lng": 5.414106
+    },
+    "description": "Ride west along Harlingerweg and Rijksweg before following the N390 toward Harlingen and finishing at Zuiderhaven.",
+    "accessNote": "Check harbour signs and keep quayside access clear. This ride does not include a ferry crossing.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/",
+      "https://www.openstreetmap.org/#map=12/53.183/5.479"
+    ],
+    "photos": [
+      {
+        "title": "Zuiderhaven (3979482679).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Zuiderhaven_%283979482679%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Zuiderhaven_(3979482679).jpg",
+        "attribution": "larsjuh",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Zuiderhaven in Harlingen — larsjuh, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 8.46,
+    "durationMinutes": 11,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 8.46,
+      "durationMinutes": 11,
+      "polyline": "kqrcIw~v`@@J@R?d@Br@BV?f@BxI@j@@lCBdC?NB`E@dBJdNB`H?P?PBrF?pA?d@Bh@?|@@H@vDF|I@~CDxFFfOH~N@tAL`RFhM@bADjG?HDpH?j@?j@?x@?^C`@A^El@CVE^E^EZCTCJCTIb@Ob@AJELCd@I`@I^EZEb@CVAHAFC`@En@AHALANKzAAH?HIfAC`A?VAZ@^?X@`@BfAFfC?BJpDXbM?NLtE?RZ|MP~GHpDXtLjA|g@XpLBzALnEBrAZhMBvABr@FdCFxCFlBBjA@n@BtBE^Ah@Cf@AFG@EBEDEFCHCHALAL@H?H@HBFBFBFDB?FEh@QdBMrAStBGt@c@`Ea@vDc@`EKh@M~@OvAWzBEVCDI@KFILCLCLARBRDPFL@DKhACf@sCjUKt@Gr@Eh@C^Ch@An@Al@?`@@h@@h@FnATzBb@rDLbALjAN`BLpADj@HjAFfABr@BbA?`A?|@Ad@At@GnAIbAW`DI`@G^CTE@EBCDCFCJ?J?H@HBHBDDDEr@A~@OzBIvAEnAAlA?lAB`A?h@Fz@LdBBZJfANhBNxAH\\RnCZnDHv@Jt@Nt@j@pCXrAl@nCx@bDd@jBzAjF`A`DpCpI^tATtA^jDl@xGb@tBXv@\\n@LPNPTVTNJHLFJDB@BDDDBBDD@F@DBBBDD@D?BCDCBGFCHCDCD?BARARCJAJEDCRIz@]LEHCB?FAD?F@D@FB??DBFDDDBBDFFJBFBJDNBPDf@Dh@Ft@Db@D\\F`@DVHXFTJXN`@LXP\\NTd@t@JPFLHPDDP^HLFJHPDFFLHPBHFPLb@DN?@HXH^BH@FBHBH@HH^DPL\\DLDPHLFJLLD@DBHBF@J@TANA@?P?X?R?f@?D@D@DBBFPOJGBAPC"
+    },
+    "details": {
+      "shortTitle": "Franeker to Harlingen harbour",
+      "subtitle": "Harlingerweg and N390 — West Franeker to Zuiderhaven",
+      "region": "Friesland, Netherlands",
+      "highway": "Harlingerweg and N390",
+      "state": "NL",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check harbour signs and keep quayside access clear. This ride does not include a ferry crossing.",
+      "waypoints": [
+        {
+          "lat": 53.18438,
+          "lng": 5.529561
+        },
+        {
+          "lat": 53.183911,
+          "lng": 5.506978
+        },
+        {
+          "lat": 53.184365,
+          "lng": 5.454253
+        },
+        {
+          "lat": 53.184951,
+          "lng": 5.439281
+        },
+        {
+          "lat": 53.174793,
+          "lng": 5.414106
+        }
+      ],
+      "sources": [
+        "https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/",
+        "https://www.openstreetmap.org/#map=12/53.183/5.479"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "West Franeker",
+      "endName": "Zuiderhaven"
+    }
+  }
+]

@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Netherlands rehearsal · 19:53 Arizona
+
+- RM-002, 003. [Three Dutch proposals](catalog/README.md#netherlands--december-24-2026) passed live routing, photo and duplicate checks. Isolated import added three routes, stages, caches and photos plus nine tags. Repeat added zero. Chrome at 390 and 1366 px preserved 14 Maps stops and 1,550 GPX points. 384 tests, typecheck and build passed. Confirm access before release. The live count remains 14, with eight additional proposals needed beyond these three.
+
 ### Netherlands audit · 19:50 Arizona
 
 - RM-002, 003. [Eleven Dutch drafts](historical-review.md#netherlands-road-audit--december-24-2026) include seven motorway alignments, three U-turns and two excessive snaps. The validator now flags Dutch A-road references for review. Three revised paths passed geometry and corridor checks. Obtain rider reports, access evidence and photos before import. 381 tests, typecheck and build passed.

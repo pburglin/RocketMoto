@@ -846,3 +846,19 @@ test('Dutch OSRM motorway review requires a complete A-road reference token in N
     assert.equal((await check('NL', ref)).status, 'ready', ref);
   }
 });
+
+test('Dutch regional motorcycle sources qualify only at the two reviewed article URLs', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  for (const url of [
+    'https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/',
+    'https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/',
+  ]) {
+    const route = makeCandidate({ state: 'NL', sources: [url] });
+    assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true);
+    for (const other of [
+      new URL('/', url).href, new URL('../other/', url).href, url.slice(0, -1),
+      url + '?page=1', url + '#twente', url.replace('https:', 'http:'),
+      url.replace('.nl/', '.nl.example/'), url.replace('https://', 'https://user@'),
+    ]) assert.equal(hasRiderSource([other]), false, other);
+  }
+});

@@ -133,3 +133,15 @@ Reviewed three Commons photos and compared the routes against 359 public tracks,
 [Two proposed rides](turkey-highways.json) replace the [research waypoints](../historical-review.md#turkey-corrections--december-24-2026) with complete import candidates. The [Safranbolu and Kastamonu ride description](https://www.youtube.com/watch?v=6UsEPorCp3s) names both towns. The [old Çeşme road ride description](https://www.youtube.com/watch?v=Y5DZ36WzeOA) describes using the old road toward Alaçatı. Only the indexed descriptions were reviewed. Neither verifies the complete alignment or current motorcycle access.
 
 D030 covers 101.51 km with four stops. The old-town photo is 3,082 m from the track and labelled off-route. D300 covers 43.10 km with six stops. The harbour image is 101 m from the path. Both Commons images were visually inspected and carry CC BY 3.0 attribution. Confirm current restrictions before publication.
+
+## Netherlands · December 24, 2026
+
+[Three proposals](netherlands-highways.json) follow the [Dutch road audit](../historical-review.md#netherlands-road-audit--december-24-2026). [Suzuki’s riding guide](https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/) identifies Driebergen and the Frisian cities of Franeker and Harlingen. [MotoPlus](https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/) covers the Oldenzaal and Ootmarsum area. These are regional references. OSRM calculated the actual routes. Check signed motorcycle access before publishing.
+
+| Route | Distance | GPX points | Photo location relative to track |
+| --- | ---: | ---: | --- |
+| N225 toward Driebergen-Rijsenburg | 24.85 km | 932 | Huis Doorn grounds, 343 m |
+| N736 toward Ootmarsum | 9.53 km | 270 | Old town hall, 187 m |
+| Franeker to Zuiderhaven | 8.46 km | 348 | Harbour, 52 m |
+
+The N736 proposal ends on the approach to the centre, omitting Molenstraat, Molendwarsstraat and Kapelstraat. No corridor matches against the other proposals or 359 public tracks. All three landscape photographs were inspected visually.
