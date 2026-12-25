@@ -1033,3 +1033,38 @@ test('Turkish coastal motorcycle sources qualify only at the four exact reviewed
     }
   }
 });
+
+test('Dutch Veluwe and national rider context sources qualify only at the three exact reviewed URLs', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const urls = [
+    'https://app-ms-portal-prd.azurewebsites.net/nl-nl/blog/routes/motorrijden-op-de-veluwe/',
+    'https://stradamotoren.nl/blog/dwars-over-de-veluwe-motorroute/',
+    'https://www.motorcamping.eu/motorroutes/nederland',
+  ];
+  for (const url of urls) {
+    const route = makeCandidate({ state: 'NL', sources: [url], photos: ['File:Veluwe.jpg'] });
+    assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true, url);
+    assert.equal(evaluateCandidateOffline(route, existing).status, 'ready', url);
+    const toggledSlash = url.endsWith('/') ? url.slice(0, -1) : url + '/';
+    const parsed = new URL(url);
+    const spoofedHost = url.replace(parsed.hostname, parsed.hostname + '.example');
+    const otherPort = url.replace(parsed.origin, `${parsed.protocol}//${parsed.hostname}:443`);
+    for (const lookalike of [
+      parsed.origin + '/',
+      toggledSlash,
+      url + '?ref=1',
+      url + '#veluwe',
+      url + '/extra',
+      url + ' ',
+      ' ' + url,
+      url.toUpperCase(),
+      url.replace('https:', 'http:'),
+      spoofedHost,
+      otherPort,
+      url.replace('https://', 'https://user@'),
+      url.replace(parsed.pathname, '/other/path'),
+    ]) {
+      assert.equal(hasRiderSource([lookalike]), false, lookalike);
+    }
+  }
+});

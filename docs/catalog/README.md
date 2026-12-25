@@ -280,3 +280,12 @@ US 180 toward Petrified Forest remains research only. The initial source search 
 [Tornanty](https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride) describes the two Cilician legs as a longer ride. The first ends west of central Anamur and the second starts east of it. Steps without D400 references use coastal street or Antalya–Mersin road names. [MotoRider](https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/) describes the western Black Sea ride. [KGM region 15](https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollarYeni.aspx?Bolge=15) listed controlled passage on section 010-11 from October 19. [Turkey Roads](https://turkeyroads.com/routes/black-sea/sinop-gerze-samsun/) identifies the Gerze corridor. [Dayı Motor](https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi) describes motorcycle use on the Köyceğiz–Dalaman–Göcek–Fethiye stretch, and [Muğla Gazetesi](https://www.muglagazetesi.com.tr/fethiye-haberleri/fethiye-dalaman-hattini-kullananlar-dikkat-gocek-tunelinde-yeni-213803h) reports a motorcycle toll class. Check current rates before riding.
 
 The final paths use sampled highway points in place of initial town-centre detours. No U-turn or motorway flags were returned. Comparison with 359 public and 46 staged paths and among the five proposals found no buffered overlap. The five Commons previews were inspected individually. The photo locations are context, not riding stops.
+
+### Veluwe and IJssel · December 24, 2026
+
+[Two Dutch proposals](netherlands-veluwe-ijssel.json) use calculated tracks. Neither matched the 359 public or 51 previously staged corridors. The rider references in the JSON establish regional context only.
+
+- Veluwe, 52.76 km. Removed a turnaround south of Otterlo. The N304 and N310 are connected by roads including the N302. Check [Gelderland works](https://www.gelderland.nl/wegwerkzaamheden/n310) near Uddel before publication.
+- IJssel valley, 25.83 km. All calculated distance follows N337. The [provincial filing](https://zoek.officielebekendmakingen.nl/prb-2026-4691.html) concerns diversion signs for dike work. Confirm current restrictions separately.
+
+Both tracks had zero reported U-turns. The Harskamp mill and Olst church photos were taken roughly 450 and 425 metres from the respective tracks. Neither is a route stop.

@@ -66,6 +66,9 @@ const EXACT_RIDER_SOURCES = new Set([
   // Dutch regional destination references. Route geometry requires separate verification.
   'https://admin.prd.suzuki.nl/motoren/nieuws/de-mooiste-motorroutes-van-nederland/',
   'https://www.motoplus.nl/artikel/motoplus-weekendtour-twente/',
+  'https://app-ms-portal-prd.azurewebsites.net/nl-nl/blog/routes/motorrijden-op-de-veluwe/',
+  'https://stradamotoren.nl/blog/dwars-over-de-veluwe-motorroute/',
+  'https://www.motorcamping.eu/motorroutes/nederland',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

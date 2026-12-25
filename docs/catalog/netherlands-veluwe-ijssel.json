@@ -1,0 +1,248 @@
+[
+  {
+    "state": "NL",
+    "title": "Veluwe via Otterlo and Elspeet",
+    "highway": "N304 / N310",
+    "description": "Follow the wooded approach to Hoenderloo and Otterlo. Turn north through Harskamp and continue past Garderen toward Elspeet.",
+    "accessNote": "Watch for wildlife near the forest edges. Check N310 works around Uddel before departure.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 52.187341,
+      "lng": 5.919641
+    },
+    "via": [
+      {
+        "lat": 52.138124,
+        "lng": 5.885918
+      },
+      {
+        "lat": 52.125433,
+        "lng": 5.865214
+      },
+      {
+        "lat": 52.118474,
+        "lng": 5.763489
+      },
+      {
+        "lat": 52.199538,
+        "lng": 5.701231
+      },
+      {
+        "lat": 52.245951,
+        "lng": 5.751929
+      },
+      {
+        "lat": 52.310309,
+        "lng": 5.788079
+      }
+    ],
+    "end": {
+      "lat": 52.36498,
+      "lng": 5.7846
+    },
+    "sources": [
+      "https://app-ms-portal-prd.azurewebsites.net/nl-nl/blog/routes/motorrijden-op-de-veluwe/",
+      "https://stradamotoren.nl/blog/dwars-over-de-veluwe-motorroute/",
+      "https://www.gelderland.nl/wegwerkzaamheden/n310"
+    ],
+    "photos": [
+      {
+        "title": "Harskamp - molen De Lana Mariana.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Harskamp_-_molen_De_Lana_Mariana.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Harskamp_-_molen_De_Lana_Mariana.jpg",
+        "attribution": "Quistnix at nl.wikipedia",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "order": 0,
+        "caption": "De Lana Mariana windmill in Harskamp, off the route — Quistnix at nl.wikipedia, Wikimedia Commons • CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    ],
+    "distanceKm": 52.76,
+    "durationMinutes": 55,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "distanceKm": 52.76,
+      "durationMinutes": 55,
+      "polyline": "{yo}Hwdcc@z@bBx@xAXb@r@fAl@v@l@t@FHRTLNVV`A~@bA|@bAr@j@\\z@h@jB|@^NPH`DfARFjA`@dDhA^LRFdEtA|G~BdE`BbCdA\\PNFTLpE|BzG~DdC~AfChBd@\\pDrCjAbAp@j@`@^b@`@xArAxAvAbBdB`GrG|AvB|AxBdEtFh@t@hCpDfCfDtG`JdEtFdExFnCvDpCtDlAxAbA`A|BxBpDjDxDtDpGfGpGfGLL~EvEfDfDxAzAzArAjA`AvAv@n@TD@l@Ht@Ah@Ch@GxBq@lCaArDqAdASd@IdAEjABzK`@bPj@L?|GX~BJZ@^Hv@L|@`@j@\\n@f@bBlB~AhBrEdF~BnCdBlBFHRVRRRTHHx@~@p@p@x@p@z@j@~@d@d@Nh@Pl@LbALv@Fv@Fx@FhALrAHx@LfARnAd@|@d@d@Vd@`@f@`@\\\\rBxBtBtBpApAj@l@XVj@r@TXVb@Xf@Zv@ZbADPFRXzATnBFnAHzB?~BExBMhCO~AOtAU|AOz@Oz@c@~B[xAc@vBCNUpAWlBU|BIbAKjAQlDw@pQQfEQfEYhHWfHs@vQ_@dKSlEQbFKvBArAAtCB`H@f@@d@B^Bb@RzBPlBp@|FFl@~@dIx@pHx@bHfArJx@pHd@vD`AhIx@lG\\bCb@nCt@bFdAbHfAjHj@hE^hCTrBJbB^xEDt@r@|KLdBVzDR~CHjBH`CBz@@bA@xB?zAAbHCfIAdG?x@AdF?dE?|KBfI@bI@hBBpDBtD@lAB~@BdABl@Dl@Fv@Ft@Jt@Px@Lf@Pf@^dAdA~Bl@tApBpE`BrDnCdGf@fAbBtDvDrIjBfEvBrE|BpE`CvEvBhEbEjInBxDz@fBr@nAR`@Vb@RV\\b@XXZV^T|Ax@|Az@xBfAbCpAB@@^BdI?zABbH@jI@tEA\\A~J?XeANUDs@NcAZKFiC`AcA\\cATyEhAwCr@oCp@SDoBb@eAXu@Xc@XgDzBeAr@iCjBaC~AwA~@{BxA{D|ByAz@i@\\_@Xg@b@k@f@GFiAdAeBbB_A~@_@\\GDsA`AKHqAbAyBxAGBWRw@j@u@n@oBhBy@z@_GdGCBkBrB]kBc@oCq@uDGe@ScCe@cFk@aHe@kGKe@GEkBeAsAiCeAaCOIY?g@Je@FgAG{@@eBHWFWRuApBe@h@c@ZsJtD}@r@g@b@UXK^S`AOZ}@dA[^EPE\\A`@DP@FAHGRk@v@{@hAKTeAtFkAfFKt@ErAGzA?R?dATxLAVCLEFGDuAVKHERm@`GWdC_@tDi@zCQjAq@hFSjBBD@BDH@DyE~EgCfCyAtAkItHqA`BeD~EyBfD}@|Aq@hAqAzBcJvOmBjDaAxBkAtCIPkApCyBhFoInRuQ~a@s@bBaThf@[h@s@vAOTCBKCKDEDEJAJ?J?JBJIb@c@xA]`AOd@iJjScBtDmA|Bq@fAkBxBu@|@y@r@u@t@w@n@mAdA_Al@aAl@eBt@{B|@iBf@{@PcAN{@H}@LiD?wPM{q@WyZQkAJ_AH{AR_EfAmBz@sBhAyHdF{DzB{@l@{AdAeAp@MHSLiBjAcC~AqBnAu@`@s@Zw@ZwAf@ODm@NqAV{@Na@De@Bm@@u@?u@A]AUCc@EYEC?g@Ie@KkAYSEMEEAECAGAGCIEGECCAG?E@EBCDCFYE{@Ki@QmBs@wAm@kB{@eBaAyQiMyBwAy@i@}@g@cCiA}Am@}Ag@eCm@sAW{ASwE_@cACo@Iw@EqGYsFSQ?QBSDODc@RMHGDQHEIGEG?E?CBEFEHAJ?JOJIBOHG@E@O@Q@GCKESK_BwAoBcBy@k@mAi@gAWcAK}G[}BKOAM?uAEcBGk@Ak@CqL]iEKcBMqAM_Hs@{@Oc@Mc@OQIYOq@c@gA{@iDwCgA_Am@g@_@YkA}@KSKKWGKCUIOEgB_@_Ae@g@_@mAw@cBiAc@WSKOKYK[MWMc@Q[M}Am@[YNi@Li@ZoAFg@@QEi@GSGWGQq@_CQo@m@uAUe@Q_@]u@Sc@MY{@iBo@qAm@sAm@mA[q@Ww@Og@Sw@Ms@Ko@Ku@Ee@G{@Cw@IyFCq@Gs@Ko@M_@Uc@U[OKUIa@Ik@ESEQGOMQQQUMUSi@Oe@[gAYaAOi@Qk@Mc@W}@]iAe@_Bq@{BU}@W}@S}@I_@Ke@g@_Cc@aCe@oCAG}AwIo@qDqAiH_AkFaAqFq@sDk@aDES[aB]aBm@wCa@oBg@aCi@aCi@_Ci@_CYkAYgAg@gBw@sCi@cBa@uA_A}C[gAYiAK]YkAQw@COEQCYE[E_@?EM{A?UAGAEEKMW?E@C?E?E?EAE?CAEACCECCCACAC?C?C@C@CBA@ADABABAB?B?D?D?D?D@D@FAJCNc@rBi@nBSh@Qf@Qb@]x@Sb@Q^U^_@n@ORa@h@QRQTg@f@_@Z_@Xe@Xc@VwAh@YLyCt@yDt@gJpBIBgNzCaDr@s@NS@OB_@Ho@LC@[D?CACCCACAACAAAC?CAC@C@C@A@CBABABADAB?D?BADC@MDs@R}@^a@RoBz@{@h@gBpAy@n@kAhAwL~L{DxDiUhUIHIHaYdY_HpHgBhC_CrDcB~CS`@MHGNGHEHGCE?GBMQKQKKKWQm@kBqHKWSUwMeDyEkAaVgG}@WgB]Q?c@Bc@FOBMCEECCAICMCYGs@EWKeAi@sF]uDSuBCKIWGKUc@c@m@o@q@EIIOEKCKCMAY?U?}@?kAA[AWI{@M_B]{Dm@yGeB_S_@wDC[q@qHg@uF]qD{@wJAKg@}FgAwL{@gJw@eJcBgRs@yHCUo@gHg@cGs@eIQgBa@aEy@}H}@_J[uCSoBIw@E]AgA?u@m@A_AIEAGMEEEAKAkBK}@CM?OBWJmAh@sAp@UFYDQ?QASEs@WqAg@cBq@s@WuCiAEAsAg@F{ABg@Ba@hBqRBYd@}ERwBLy@Lq@Jk@Dc@?UEa@E_@?S@UZyDBc@?[GYGOQHYHSDSDY?eE[o@Em@CQA[@{@Ea@CuBMgEUaBIo@E_@Cs@CyAIe@Gg@I[GEA]IgAWiBe@y@SUG_B_@uFwAoD}@mA[_Bc@oD_AoD_AuCu@CAcEgAoD_AoD_AmDaAoDaAYGGCkCs@aCq@OEmEkAk@Kk@IyAKsDOeCKk@CiAEw@Cq@?i@@wGXyEP_BFiCLeADS?oBJg@@U@yCLsAFwAFoCLkCNoI\\e@@_Nl@eADyI`@sFVG?oERmFTiCL_FX[?q@DwAF_BFm@@qDP{AHwAFeERwAFaCL{CLqETcCLuALeB`@mCj@eB`@uCp@wFtA}Ct@s@LaC`@gEh@QDaBRyCXgF\\sBNoAJuCRm@@o@Gu@MWEOCMAYGQCK@Q?O?I?C@AGAECEEECCE?CAE@EBCBCDAFAFALE@QByAVUDC@AGCGAEECCCCAE?E?C@CBCDABCDAF?DCDGDSDOD[HYFSF_@J[JEBA?CBEBGDUPq@Vw@Za@NODSHy@Z"
+    },
+    "details": {
+      "shortTitle": "Veluwe via Otterlo and Elspeet",
+      "subtitle": "N304 / N310 — Apeldoorn outskirts to North of Elspeet",
+      "region": "Gelderland, Netherlands",
+      "highway": "N304 / N310",
+      "state": "NL",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Watch for wildlife near the forest edges. Check N310 works around Uddel before departure.",
+      "waypoints": [
+        {
+          "lat": 52.187341,
+          "lng": 5.919641
+        },
+        {
+          "lat": 52.138124,
+          "lng": 5.885918
+        },
+        {
+          "lat": 52.125433,
+          "lng": 5.865214
+        },
+        {
+          "lat": 52.118474,
+          "lng": 5.763489
+        },
+        {
+          "lat": 52.199538,
+          "lng": 5.701231
+        },
+        {
+          "lat": 52.245951,
+          "lng": 5.751929
+        },
+        {
+          "lat": 52.310309,
+          "lng": 5.788079
+        },
+        {
+          "lat": 52.36498,
+          "lng": 5.7846
+        }
+      ],
+      "sources": [
+        "https://app-ms-portal-prd.azurewebsites.net/nl-nl/blog/routes/motorrijden-op-de-veluwe/",
+        "https://stradamotoren.nl/blog/dwars-over-de-veluwe-motorroute/",
+        "https://www.gelderland.nl/wegwerkzaamheden/n310"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Apeldoorn outskirts",
+      "endName": "North of Elspeet"
+    }
+  },
+  {
+    "state": "NL",
+    "title": "IJssel valley via Olst and Wijhe",
+    "highway": "N337",
+    "description": "Follow the N337 north along the east side of the IJssel valley, passing Olst and Wijhe. The river runs behind the dike for parts of the ride.",
+    "accessNote": "Stay on the signed road and check local diversions near the dike. Watch for cyclists at crossings.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 52.273768,
+      "lng": 6.138033
+    },
+    "via": [
+      {
+        "lat": 52.315206,
+        "lng": 6.104958
+      },
+      {
+        "lat": 52.336359,
+        "lng": 6.103536
+      },
+      {
+        "lat": 52.35774,
+        "lng": 6.109099
+      },
+      {
+        "lat": 52.379661,
+        "lng": 6.125128
+      },
+      {
+        "lat": 52.416588,
+        "lng": 6.142878
+      },
+      {
+        "lat": 52.458734,
+        "lng": 6.131812
+      }
+    ],
+    "end": {
+      "lat": 52.486442,
+      "lng": 6.126992
+    },
+    "sources": [
+      "https://www.motorcamping.eu/motorroutes/nederland",
+      "https://zoek.officielebekendmakingen.nl/prb-2026-4691.html"
+    ],
+    "photos": [
+      {
+        "title": "Protestant church of Olst in the center of the village - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Protestant_church_of_Olst_in_the_center_of_the_village_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Protestant_church_of_Olst_in_the_center_of_the_village_-_panoramio.jpg",
+        "attribution": "Henk Monster",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Church in central Olst, off the N337 — Henk Monster, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 25.83,
+    "durationMinutes": 26,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "distanceKm": 25.83,
+      "durationMinutes": 26,
+      "polyline": "av`~Huymd@CBADAFAF?D?F?F@FGLADIPM`@q@jAa@v@k@bAaAdBuDtGEHwAbCgCrE_AzAYd@c@l@Y^[ZQNUPSXi@r@KNe@b@SPa@\\_@\\mHjGoF~EyCxC_DnCyAjAuCpBsC~B{@p@oAhAcTrQIHiBzAeC`CKJ}UrU_EhEwMnMe@b@URaAz@aAj@{@b@eA`@eAXgAN{DTm@DiFT{DHc@@{@NoLbDoCp@wA`@qAr@uAbAuEpD]Lc@PgAZwLdC_BZg@Ng@T[TYVUTsFbH[VYTe@ViAX}A`@q@Xy@n@eClCaCbCgGpGy@|@k@l@i@d@[RYNEBq@T[H]BK?O?G?o@Ca@IsH}B_@GcABaBd@cEtAgDbAa@Dc@?[C_AOc@I]Ci@Ea@Ec@IYOYGCQEMIIA?GAGBC@ILEP@H]NSPo@R[F]Fe@?g@Ce@I_@OwVeIk@ScMyDyAc@OEMCOAIAEAICIEMKEEGCu@_@]Q[Qs@g@i@e@IIcAiA}@uAKOA?eBmCc@g@w@u@aAu@OIgBmAuByA{@i@sA}@UKiAg@o@W_@K{@KK?aCGeCIuAIy@@e@Cm@BsABo@@c@?aGMkGKcCGaA@_ABuBJm@Je@Lc@Nc@VgBvAq@j@w@f@]RWJeAZy@Fs@Ak@Gk@Ks@UmDyAg@Ss@WYSqAc@OG]M}Ac@cAYEA{Bu@{Bu@{Bw@yBy@m@a@o@g@WWKUOQYSyB{CO[c@k@YYYU_@QSIYI]GQ?oBc@uF{A}Am@mAi@MGkAo@yAs@}O_FqA]i@Og@Gs@IQA{AB[?A?kAHq@Dk@@c@@_@Aw@Ga@Ik@Mc@Mm@Uw@_@cAi@w@g@k@a@e@a@a@e@SWS[Wc@Ue@m@cBaFwPYw@Oa@Sm@KWQc@_@}@IQGO[s@kAeC_@q@]k@e@k@Y[]Ya@Ya@Ue@UsCcAm@WQISMa@[[[Y[cBaCBI@MAKAKEIIGIAIDGJgA{@USiAm@}BkAwC}@aNiDs@QEA?MAOEKEGICG?GBGFCJCL[GwAOcAIqAEoJMw@AUAOASCe@GYGWIOEOG]MUMMGYSYQSOQQYWm@q@UW{EqFkD_EkAqA_UiWYYYYw@o@y@i@{As@eNuCaE{@c@Iy@Q{H_BeBe@cAOwRmFsCu@eH{BmF}A{@Ug@OWGWGe@M_@Ge@KYCUEOAMCYAYCOAGASAqBCuBA_E@gCQe@Ik@Oc@Mc@Sc@U]S[S_@[w@{@GGUWe@o@g@w@qAwBm@cA[g@W_@Y]WUWSWOWMOIQGg@Og@Ek@A_@DwAPoATuARi@H{Ez@gKrByK|B_Dh@}Cn@qWxGoDhCeGpEmCtBgAx@gAx@{TxNwA~@wAl@iL|EcAb@gAT_ATy@PiHbCkErBc@Na@L_@Ps@Xk@XOJOHWPg@Xa@Z_@d@mAfAmB|AsAbA}@j@eAj@}@ZwD~@wDt@qAPm@Di@?kAGy@Qy@MiG{BkCs@gEq@c@GWC[Es@AO?a@Aq@B}AFcG`@{@@mACoCKwBGyCBuZX_BGm@Ik@Qa@Mg@WWQUOk@e@wA_BqRmTs@o@u@c@_Bi@kAOoAEsANaSpCuCd@y@Vo@Hc@N[POJ[V]b@[Vi@l@e@b@_BbC_OjX_JnPGIIEI@IDGJEN?P"
+    },
+    "details": {
+      "shortTitle": "IJssel valley via Olst and Wijhe",
+      "subtitle": "N337 — North of Deventer to Zwolle approach",
+      "region": "Overijssel, Netherlands",
+      "highway": "N337",
+      "state": "NL",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Stay on the signed road and check local diversions near the dike. Watch for cyclists at crossings.",
+      "waypoints": [
+        {
+          "lat": 52.273768,
+          "lng": 6.138033
+        },
+        {
+          "lat": 52.315206,
+          "lng": 6.104958
+        },
+        {
+          "lat": 52.336359,
+          "lng": 6.103536
+        },
+        {
+          "lat": 52.35774,
+          "lng": 6.109099
+        },
+        {
+          "lat": 52.379661,
+          "lng": 6.125128
+        },
+        {
+          "lat": 52.416588,
+          "lng": 6.142878
+        },
+        {
+          "lat": 52.458734,
+          "lng": 6.131812
+        },
+        {
+          "lat": 52.486442,
+          "lng": 6.126992
+        }
+      ],
+      "sources": [
+        "https://www.motorcamping.eu/motorroutes/nederland",
+        "https://zoek.officielebekendmakingen.nl/prb-2026-4691.html"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "North of Deventer",
+      "endName": "Zwolle approach"
+    }
+  }
+]
