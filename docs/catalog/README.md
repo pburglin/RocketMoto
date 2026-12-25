@@ -616,3 +616,16 @@ Camp Verde to the Mogollon Rim (190 samples, peak 7090 ft), Rim Rock Drive (147,
 ### Cactus Forest Drive technical notes · December 25, 2026
 
 The [National Park Service guide](https://www.nps.gov/sagu/planyourvisit/gettingaround.htm) identifies a steep descent after the entrance station, tight bends, steep hills and a narrow road shared with cyclists. The [draft](arizona-cactus-forest.json) uses these features as landmarks without assigning a grade or speed. The existing one-way and dated closure notes remain in place.
+
+### US 93 southbound · December 25, 2026
+
+[Black Canyon to the Kingman approach](arizona-us93.json) covers the US 93 corridor described in [Motorcycle Mojo](https://motorcyclemojo.com/2010/03/riding-arizona/). That historical report includes a dam crossing outside this draft. The track stays in Arizona, north of SR 68 and south of Hoover Dam. Check [AZ 511](https://www.az511.gov/) before riding. No difficulty rating or current access claim.
+
+Use the [ADOT network](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6) in WGS84. Southbound pins use feature 5926, zero-based indices 500, 760, 900, 1000, 1100, 1200 and 1350. Northbound uses 5927 at 1364, 1197, 1100, 1002, 918, 789 and 487. Round to six decimals. Reversing the southbound pins literally caused two U-turns over 132.54 km. The separate northbound pins reduced the maximum ordered offset to 61 m rounded up. Repeat the OSRM procedure above. Splitting at pin 5 reproduced both complete lines. Neither revised track reported a U-turn. All nonzero steps used US 93.
+
+| Direction | km | GPX points | 20 m samples | ADOT maximum offset |
+|---|---:|---:|---:|---:|
+| South | 89.35 | 287 | 4474 | 6.0 m |
+| North | 89.34 | 282 | 4473 | 5.2 m |
+
+All southbound samples matched AC on [ADOT layer 54](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54) with trimmed RouteId U 093. Direct USGS 3DEP supplied 359 terrain samples. The 350 m corridor comparison against 359 public and 65 staged tracks returned no flags. Reviewed Ken Lund’s river view and southbound highway photos, Commons page IDs 70179426 and 70178391. Geotags fell within 3 and 14 m respectively. Both are CC BY-SA 2.0. Photo locations are not designated stops.

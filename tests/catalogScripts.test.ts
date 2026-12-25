@@ -1301,3 +1301,11 @@ test('OSRM reviews extreme detours against the ordered waypoint chain while pres
   assert.equal(shortDetour.status, 'needs_review');
   assert.equal(shortDetour.warnings.some((w: string) => w.startsWith('osrm_issue:extreme_detour_review:')), true);
 });
+
+test('RM-001 accepts only the reviewed Motorcycle Mojo Arizona itinerary', () => {
+  const article = 'https://motorcyclemojo.com/2010/03/riding-arizona/';
+  assert.ok(hasRiderSource([article]));
+  for (const other of ['https://motorcyclemojo.com/', article + 'other', article.replace('2010', '2011')]) {
+    assert.equal(hasRiderSource([other]), false);
+  }
+});

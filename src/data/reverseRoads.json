@@ -649,5 +649,74 @@
       "distanceKm": 12.5,
       "durationMinutes": 15
     }
+  },
+  {
+    "title": "Black Canyon to the Kingman approach on US 93",
+    "waypoints": [
+      {
+        "lat": 35.931826,
+        "lng": -114.636017
+      },
+      {
+        "lat": 35.841811,
+        "lng": -114.572237
+      },
+      {
+        "lat": 35.68994,
+        "lng": -114.469944
+      },
+      {
+        "lat": 35.638546,
+        "lng": -114.432987
+      },
+      {
+        "lat": 35.53846,
+        "lng": -114.358781
+      },
+      {
+        "lat": 35.403574,
+        "lng": -114.26444
+      },
+      {
+        "lat": 35.240764,
+        "lng": -114.146296
+      }
+    ],
+    "hash": "466451e762be9c587ee7f5b0de2bb7517c1491337a791279017f2a5fa548e5fb",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 35.240928,
+          "lng": -114.145931
+        },
+        {
+          "lat": 35.405284,
+          "lng": -114.265214
+        },
+        {
+          "lat": 35.538261,
+          "lng": -114.358174
+        },
+        {
+          "lat": 35.637671,
+          "lng": -114.431846
+        },
+        {
+          "lat": 35.690155,
+          "lng": -114.469584
+        },
+        {
+          "lat": 35.842439,
+          "lng": -114.572348
+        },
+        {
+          "lat": 35.931842,
+          "lng": -114.635585
+        }
+      ],
+      "polyline": "w~avEdcuwTCBoErDkBpA_Ar@aDrBm\\hTuAx@qH~EGB{@j@mD|BupD``CcDxBcAn@ss@de@eAp@if@p[c@Xyh@h]oAx@s\\rT{FpD_k@x^{A`A_[rSkAt@sEvCuq@vc@_BbAmV~O_Al@sExCegBfjAm@`@s\\jTuLzHeQdL_An@ojApu@w@f@i_Apm@}v@jg@kDxBaEpCgr@bd@k`@dWkJdG}AbAkGbEu@f@kOxJ_Al@}KlHqGbEw^zUa@Vma@`XKHsKbHu[lSuBpAk^rTe^pTkk@t]ki@j\\mLfHywBlrAkUlNaHhEKFcDrBoKnGgUlNgKlGoOjJUNo@b@_FvCcDpBcqAxw@oCbBgDrBcEdC_sA`y@}DbCaCzAgDrB}DbCcKjGkC~AyA~@{N|IoBlAcNlIsYlQwy@vg@yD~ByMfIoAv@g_@jUkGxDiGvDad@rX}OvJkIfFwg@`[cUjNwA|@}LtH{BtAaGpDcF|CaCvA_[lRqXpP{G|E_GtGqI~MsCrEs@lAu@hAw@fAuAbBaDbD_FlDyf@r\\_sAp}@}YbSeEpCsZlSiHbF}KnHukAdx@aMpIiF~DoHfI}BxDYd@_EhHqC~DyBjC_FzEgDbCqCjBgIfFyA`A_IdFyWzPMHwNdJaErBuHvDwHvCoFfB{@VoDx@mBj@oGlAsBZuCb@yEl@cBXsDl@qFzA}ChAeb@`RuAl@kElBe\\vN{B`A_MpFsO~GkJbEuM|F_DtAc@Reb@zQ{Ar@oB|@}VxKe_B|r@q_A|a@_EhBey@`^cBt@kAh@m\\dOwcAdd@sI`EuQhKeDzBqBxAyCvBaF~DeCrBmEtDgOnMs[pXoKdJsFxEy_@f\\aBvA_ZdWcXfU{YdWuM`LmBbBeGhF{m@|h@cQdOyChC_SvPc@^kB|A_I`HoV`TeBxAu@p@_@\\wC~CeCrDuBdEcBtEoA~EcDnNgH~ZiD`O{AlEkB|DoFdJ}@pAcAjAiA`AoAv@qAn@}UdKmAn@gAx@aAbA{@lAs@rAkFvK{DhGsElF}E`E}@n@yFvDql@z`@sh@~]{@h@_DtBkGhE_IdF}CxBQLaIfFoRrM}BzA}E`DkL|HqErCwA~@iB~@cCbAcC|@mCv@sEbAkC^qWxC_VbCqEh@al@fGcG`AgDh@qB^sH`BwTxFyr@xQqFjB_G~B}@`@",
+      "distanceKm": 89.34,
+      "durationMinutes": 64
+    }
   }
 ]
