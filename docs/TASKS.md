@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Saguaro East · 22:21 Arizona
+
+RM-001, 003. [Cactus Forest Drive](catalog/README.md#saguaro-east--december-24-2026) passed two local imports and mobile and desktop checks. Recheck the December 27 closure before publishing. Local totals reached 56 proposals, 87 photos and 168 tags. 511 tests, typecheck, build and offline release check passed. Bagdad still needs two licensed ground photos. A wider 8 km Commons search at three points returned only space imagery.
+
 ### Cedar Breaks · 22:18 Arizona
 
 RM-001, 003. [Cedar Breaks audit](catalog/README.md#cedar-breaks--december-24-2026) restored the missing southern approach. All 987 samples matched within 7 m, and two photo licenses were verified. Winter closure blocks publication. Confirm reopening before rerunning the import checks. 507 tests, typecheck, build and offline release check passed.

@@ -1138,3 +1138,25 @@ test('bestbikingroads.de Huntington Canyon source qualifies only at the exact re
     assert.equal(hasRiderSource([lookalike]), false, lookalike);
   }
 });
+
+test('Law Tigers Saguaro National Park source qualifies only at the exact reviewed URL', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const url = 'https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/';
+  const route = makeCandidate({ state: 'AZ', sources: [url] });
+  assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true, url);
+  assert.equal(evaluateCandidateOffline(route, existing).status, 'ready', url);
+  for (const lookalike of [
+    url.slice(0, -1),
+    url + 'extra',
+    url + '?ref=1',
+    url + '#top',
+    url.replace('https:', 'http:'),
+    url.replace('lawtigers.com', 'www.lawtigers.com'),
+    url.replace('lawtigers.com', 'lawtigers.com.example'),
+    url.replace('lawtigers.com', 'lawtigers.com:443'),
+    url.replace('https://', 'https://user@'),
+    'https://lawtigers.com/',
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+});

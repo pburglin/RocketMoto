@@ -77,6 +77,8 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/',
   // Utah Huntington Canyon (UT-31) motorcycle ride page on the German domain.
   'https://bestbikingroads.de/motorcycle-roads/united-states/utah/ride/ut31-huntington-canyon-fairview-huntington',
+  // Arizona Tucson Saguaro National Park motorcycle tour.
+  'https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

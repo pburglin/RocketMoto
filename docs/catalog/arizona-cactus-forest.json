@@ -1,0 +1,136 @@
+[
+  {
+    "state": "AZ",
+    "highway": "Cactus Forest Drive",
+    "title": "Cactus Forest Loop in Saguaro East",
+    "start": {
+      "lat": 32.180043,
+      "lng": -110.736932
+    },
+    "via": [
+      {
+        "lat": 32.186519,
+        "lng": -110.731422
+      },
+      {
+        "lat": 32.196297,
+        "lng": -110.735203
+      },
+      {
+        "lat": 32.201299,
+        "lng": -110.722929
+      },
+      {
+        "lat": 32.188397,
+        "lng": -110.709238
+      },
+      {
+        "lat": 32.174098,
+        "lng": -110.717091
+      },
+      {
+        "lat": 32.17258,
+        "lng": -110.729416
+      }
+    ],
+    "end": {
+      "lat": 32.180043,
+      "lng": -110.736932
+    },
+    "description": "Ride clockwise from the visitor center junction through stands of saguaros in the Rincon Mountain District. Follow the one-way signs through the north and east bends, then return on the two-way stretch.",
+    "accessNote": "Park entrance fees apply. Check posted vehicle hours and closures before entry. The one-way section closes December 27, 2026 from 4:30 to 10 pm for the Holiday Caravan. Watch for cyclists and use paved pullouts.",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "sources": [
+      "https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/",
+      "https://www.nps.gov/sagu/planyourvisit/gettingaround.htm",
+      "https://www.nps.gov/sagu/planyourvisit/conditions.htm"
+    ],
+    "photos": [
+      {
+        "title": "USA - Arizona - Saguaro National Park - 52994677039.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/USA_-_Arizona_-_Saguaro_National_Park_-_52994677039.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:USA_-_Arizona_-_Saguaro_National_Park_-_52994677039.jpg",
+        "attribution": "Alexander Hatley",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Saguaro on a rocky slope in the Rincon Mountain District — Alexander Hatley, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "USA - Arizona - Saguaro National Park - 52991412606.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/USA_-_Arizona_-_Saguaro_National_Park_-_52991412606.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:USA_-_Arizona_-_Saguaro_National_Park_-_52991412606.jpg",
+        "attribution": "Alexander Hatley",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Prickly pear blossom near Cactus Forest Drive — Alexander Hatley, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 13.22,
+    "durationMinutes": 34,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 13.22,
+      "durationMinutes": 34,
+      "polyline": "gdlcExh{bT@EL_@BS@Q?_@?AA[CUEc@@KIU??KSGGMYOSIKWWSOYOSOSOSQMQGOQi@Sw@CQC]EYKQOOOISCU?i@AM?ICQGGIEK?OD[@]@MAMCMCIEIGIECEAI?GBIHIHUVGDIBG@GAMKW_@OYIMCEKIMG[OWKUQUUKGKCIAI?U@M?IAYGUGWEa@Aa@?o@CUCSI]OMGMCm@CGAw@OKAKA[IKGKGOOKGIESEUAI@KBqAb@YJI@I?KCIEKGIIQQIEICI?CAM@[?[EUCG?G?WFa@Jw@F]@U@E?W@I?GCQMIIGIEICMCK?MCMCIEIGEMGIAIA[C[E[IKEKGIKEIOWGIAAECMEI?I@[HYRMTKb@KVK\\GXG^KXOZQXQTYN]H]Bq@DYBQDUPQJKFQLMNQVOROHMDg@Fe@Dy@CSBSFOJGLQ|@o@pC_@dBQz@GRITYV_@Vk@^WHO?a@GQ?Q@aAFaABo@FKAuA]_@OSOIK[q@EOCMAWCIKMQQuBgBGIK_@GKs@e@QIeAOICm@Sk@Oi@Sg@WgA[UMOQ[u@KUMQIKa@[i@]_Aw@UWMSCOCWEUEKyAy@IGIKMWI_@CU@[BIBQDM?UE_@I_@G]?Y@YAu@Ck@CUESQ]GCGUG]?OAKDg@He@@Y?]Cu@ESK[COBSJe@FWDODIPMBCXWRIf@_@XU^URKXIn@FN?JGNSHw@d@oAdAaB\\cAJYLQRQTQXONGhAU^IZK`@WZWNIJGLIHKNYJ[DQHg@H_ABwA@yAE_BKuAMuAa@aC}@eDy@gDs@aCu@}BkAqCcAuBiAaCy@uBYw@Y}@k@yB_@cB_@cBOo@SaAG]CQ@_@BWDOJ]LSFIDGHGr@c@`Ak@`@YZYh@i@l@k@HGPKVMpA[~@IdAG~BI`@CZGh@OVOTKZWZW`@_@RQVM`@GZETKJKHI\\o@PWHIJIHEPGb@ETA\\B`@B^Df@Nd@RtAj@XN^H`BP`BPbATd@Jf@Dr@Hr@FjA@b@Db@Ht@VrAx@lBzAt@r@rA~AZRTLPDbAPzDh@xAVj@Fh@D^ANCRGVK\\StA{AXURMb@M`AKhAI`@Ev@O^IZElACh@Cj@@`@BPDNFLLHJFNDTAXMb@g@~@ER?N@RDXNhAFdD@NHZn@~BXlALb@HPJNv@n@HJNT`ApBxBtD^f@`@ZPHPDVBHAH?`@MPILMPSJKTMXI`@El@AJ@LFPPTVf@^n@Ll@NRHXTTZj@f@v@h@HH\\b@Zb@X^NPFFPJPBbAJJDFFJLLRb@nAHNFHRL\\FZAPIXQTGRCP?TBNFJHRNFDLDNBN?`@GXM\\URYJIHEJAL@LDHJHRB`@DZBNDPJNXTx@z@`@b@JNFZFVHLLL~@j@JLJLJTHX`@`BFXJx@NnBD\\F`@Nh@HVXb@Z`@PNRLRHNHLDVHh@FX@VA`@EN@H@LDDDNRl@lAP^FLNLJBh@F~@?TCn@UFANAb@@r@Rv@Zh@XVTRRXd@L\\J\\JlADbADfAANGRQf@UTWRaDjBg@X]XSRQVOVKVI^?`@FnB@\\Gb@KZSX]Zq@l@YT[P]Lc@FQBS?yAQ_@AW?[DUH}Ad@qAd@c@NODQ@SAQCg@MUCU@U@U?SA]I]CU@qA^UBMA_@GMCO?Q@QFe@Vi@Tq@^WN[LYHYDs@FQFYR_@XUF[BYJQPIPG\\@ZJ`BAXK\\SVg@t@INGTKf@m@lBSx@Wt@QXk@t@Wb@Wd@QRUPMJCDOPIZ[dAMRIHKFK@K?k@CM?MFMJLX?LFLJZFDDb@BT@Z?@?^APCRM^AD"
+    },
+    "details": {
+      "shortTitle": "Cactus Forest Loop in Saguaro East",
+      "subtitle": "Cactus Forest Drive — Clockwise from the visitor center junction",
+      "region": "Tucson, Arizona",
+      "highway": "Cactus Forest Drive",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "roadNotes": "Park entrance fees apply. Check posted vehicle hours and closures before entry. The one-way section closes December 27, 2026 from 4:30 to 10 pm for the Holiday Caravan. Watch for cyclists and use paved pullouts.",
+      "waypoints": [
+        {
+          "lat": 32.180043,
+          "lng": -110.736932
+        },
+        {
+          "lat": 32.186519,
+          "lng": -110.731422
+        },
+        {
+          "lat": 32.196297,
+          "lng": -110.735203
+        },
+        {
+          "lat": 32.201299,
+          "lng": -110.722929
+        },
+        {
+          "lat": 32.188397,
+          "lng": -110.709238
+        },
+        {
+          "lat": 32.174098,
+          "lng": -110.717091
+        },
+        {
+          "lat": 32.17258,
+          "lng": -110.729416
+        },
+        {
+          "lat": 32.180043,
+          "lng": -110.736932
+        }
+      ],
+      "sources": [
+        "https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/",
+        "https://www.nps.gov/sagu/planyourvisit/gettingaround.htm",
+        "https://www.nps.gov/sagu/planyourvisit/conditions.htm"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Rincon Mountain Visitor Center junction",
+      "endName": "Rincon Mountain Visitor Center junction"
+    }
+  }
+]

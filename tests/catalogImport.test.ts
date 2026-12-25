@@ -165,6 +165,7 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 });
 
 const expectedBatches = {
+  'arizona-cactus-forest.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
@@ -534,6 +535,26 @@ test('Coronado Trail excludes the unresolved Clifton bend and preserves the deta
   const east = decodePolyline5(rim.roadCache.polyline);
   assert.deepEqual(east[0], { lat: 34.14766, lng: -109.9628 });
   assert.deepEqual(east.at(-1), { lat: 34.11095, lng: -109.28353 });
+});
+
+test('Cactus Forest Loop forms an eight-waypoint closed loop with distinct stops, three sources and closure warning', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-cactus-forest.json'), owner).sql);
+  assert.equal(ride.details.state, 'AZ');
+  assert.equal(ride.details.highway, 'Cactus Forest Drive');
+  const stops = ride.details.waypoints;
+  assert.equal(stops.length, 8);
+  assert.deepEqual(stops[0], stops.at(-1));
+  const intermediate = stops.slice(1, -1);
+  const keys = new Set(intermediate.map((point: { lat: number; lng: number }) => `${point.lat},${point.lng}`));
+  assert.equal(keys.size, 6);
+  assert.ok(!keys.has(`${stops[0].lat},${stops[0].lng}`));
+  assert.deepEqual(ride.details.sources, [
+    'https://lawtigers.com/a-motorcycle-tour-of-tucsons-saguaro-national-park/',
+    'https://www.nps.gov/sagu/planyourvisit/gettingaround.htm',
+    'https://www.nps.gov/sagu/planyourvisit/conditions.htm',
+  ]);
+  assert.match(ride.details.roadNotes, /closes December 27, 2026 from 4:30 to 10 pm/i);
+  assert.match(ride.details.roadNotes, /Holiday Caravan/i);
 });
 
 test('publicationHold blocks SQL generation independently of a matching ready report', () => {
