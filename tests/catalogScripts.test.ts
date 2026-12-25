@@ -16,6 +16,7 @@ import {
   buildExistingIndex,
   evaluateCandidateOffline,
   extractLiveIndexFromData,
+  normalizeCandidateList,
   parseBaselineCsvRows,
   parseSqlDraftRows,
 } from '../scripts/catalog-validate-candidates.mjs';
@@ -486,4 +487,43 @@ test('RM-107 flat elevation profile satisfies elevationProfile and peakElevation
   assert.equal(flat.fields.peakElevation, true);
   assert.equal(flat.fields.elevationGain, false);
   assert.equal(flat.fields.direction, false);
+});
+
+test('CN motorcycle access checks distinguish the restricted Hangzhou draft from uncertain Hunan routing', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const check = (title: string, state = 'CN') => evaluateCandidateOffline(makeCandidate({ title, state }), existing);
+  const hangzhou = 'West Lake & Longjing Tea Hills (Hangzhou)';
+  const hunan = 'Wulingyuan to Fenghuang Ancient Town';
+  assert.equal(check(hangzhou).status, 'rejected');
+  assert.deepEqual(check(hangzhou).blockers, ['banned_access:cn_hangzhou_west_lake_longjing']);
+  assert.equal(check(hunan).status, 'needs_review');
+  assert.deepEqual(check(hunan).warnings, ['motorcycle_access_review:cn_hunan_expressways']);
+  assert.equal(check('Fenghuang–Wulingyuan').status, 'needs_review');
+  for (const title of ['West Lake', 'Longjing Tea Hills', 'Hangzhou Foothills', 'Fenghuang', 'Wulingyuan']) {
+    assert.equal(check(title).status, 'ready');
+  }
+  assert.equal(check(hangzhou, 'AZ').status, 'ready');
+  assert.equal(check(hunan, 'GB').status, 'ready');
+});
+
+test('CLI normalization retains cache geometry and flags either endpoint beyond 250 m', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const start = { lat: 38.5, lng: -120.2 };
+  const end = { lat: 43.252, lng: -126.453 };
+  const roadCache = { polyline: '_p~iF~ps|U_ulLnnqC_mqNvxq`@' };
+  const check = (changes: object) => {
+    const [candidate] = normalizeCandidateList({
+      verifiedCandidatesNeedingScriptAssetAndOsrmCheck: {
+        CN: [makeCandidate({ state: undefined, start, end, roadCache, ...changes })],
+      },
+    });
+    return evaluateCandidateOffline(candidate, existing);
+  };
+  assert.equal(check({ start: { ...start, lat: 38.50224 } }).status, 'ready');
+  const shifted = check({ start: { ...start, lat: 38.50226 }, end: { ...end, lat: 43.255 } });
+  assert.equal(shifted.status, 'needs_review');
+  assert.deepEqual(shifted.warnings, ['road_cache_start_offset_m:251', 'road_cache_end_offset_m:334']);
+  const waypointOnly = check({ start: null, end: null, waypoints: [start, { ...end, lat: 43.255 }] });
+  assert.deepEqual(waypointOnly.warnings, ['road_cache_end_offset_m:334']);
+  assert.deepEqual(check({ roadCache: { polyline: 'bad' } }).warnings, ['invalid_road_cache_polyline']);
 });

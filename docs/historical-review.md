@@ -93,3 +93,12 @@ All 17 match forward at 0 m with identical reported length. **Alias** means supp
 | 131 | MA · Rabat to Casablanca Coastal Highway (N1) · N1 | Volubilis & Moulay Idriss (95a0862a) | 149.36 | Lead |
 | 137 | TR · Izmir to Cesme Peninsula (D300) · D300 | Edremit to Assos (Behramkale) (7119b3b3) | 143.36 | Lead |
 | 140 | CN · West Lake & Longjing Tea Hills (Hangzhou) · Longjing Rd | Qiandao Lake Scenic (Thousand Island Lake) (83be07f0) | 165.02 | Offset · Cached start differs by 330 m (rounded). |
+
+## Endpoint and access decisions · 2026-12-24
+
+Rechecked the original draft polyline endpoints against declared start and finish by haversine distance. Neither draft qualifies for import.
+
+- **109, Wulingyuan to Fenghuang.** Start 23 m away, finish 270 m away. Hold for a verified public-road arrival outside any restricted streets and a segment-by-segment road check. [Hunan's published guidance](https://www.hunan.gov.cn/hnszf/hdjl/wxszsjh/xjgs/202505/t20250529_1110094103.html) describes motorcycle prohibitions on expressways. The G209 subtitle alone cannot establish which roads the saved path takes. No claim that the draft actually enters an expressway.
+- **140, Hangzhou.** Start 328 m away, finish 195 m away. Reject this itinerary. [Hangzhou's municipal notice](https://zfgb.hangzhou.gov.cn/10/105220253/t121220253054/519491.shtml) describes urban motorcycle restrictions with limited exceptions. The draft provides no basis for general visitor access. Moving a waypoint would leave the access issue unresolved.
+
+Three previously matched Indonesian drafts also failed the 250 m screen. Live public tracks independently reproduced the finish offsets for Lombok Mandalika (114, 333 m), Borobudur (144, 261 m) and Soreang to Kawah Putih (146, 325 m). Preserve all three pending verification of the intended parking or access point.

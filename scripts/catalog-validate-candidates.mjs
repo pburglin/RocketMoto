@@ -18,6 +18,7 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decodePolyline5 } from './catalog-corridors.mjs';
 
 const DEFAULT_INPUT = '/tmp/rm24-catalog-research-queue.json';
 const DEFAULT_RECONCILE = '/tmp/rm24-catalog-reconcile-live.json';
@@ -25,6 +26,7 @@ const DEFAULT_BASELINE = '/tmp/rm151.csv';
 const DEFAULT_OUT = '/tmp/rm24-candidates-validated.json';
 const DUP_ENDPOINT_METERS = 100;
 const MAX_OSRM_SNAP_METERS = 500;
+const MAX_CACHE_ENDPOINT_METERS = 250;
 const MIN_PHOTO_WIDTH = 800;
 const REQUEST_TIMEOUT_MS = 15_000;
 const COMMONS_DELAY_MS = 400;
@@ -636,6 +638,17 @@ function evaluateCandidateOffline(candidate, existing) {
     if (pat.re.test(candidate.title)) blockers.push(`banned_access:${pat.label}`);
   }
 
+  if (candidate.state === 'CN') {
+    const title = normTitle(candidate.title);
+    if (/\bhangzhou\b/.test(title) && /\bwest lake\b/.test(title) && /\blongjing\b/.test(title)) {
+      blockers.push('banned_access:cn_hangzhou_west_lake_longjing');
+    }
+    // The draft may use ordinary roads. Confirm the track avoids restricted expressways.
+    if (/\bwulingyuan\b/.test(title) && /\bfenghuang\b/.test(title)) {
+      warnings.push('motorcycle_access_review:cn_hunan_expressways');
+    }
+  }
+
   if (!existing.hasCompleteLiveIndex) {
     warnings.push(existing.production.count === 0 ? 'live_index_missing' : 'live_index_incomplete');
   }
@@ -708,6 +721,26 @@ function evaluateCandidateOffline(candidate, existing) {
     warnings.push('missing_verified_waypoints');
   }
 
+  const encoded = candidate.roadCache?.polyline;
+  if (encoded != null) {
+    const path = decodePolyline5(encoded);
+    if (path.length < 2) {
+      warnings.push('invalid_road_cache_polyline');
+    } else {
+      const endpoints = [
+        ['start', candidate.start ?? waypoints[0], path[0]],
+        ['end', candidate.end ?? waypoints.at(-1), path.at(-1)],
+      ];
+      for (const [side, declared, cached] of endpoints) {
+        if (!isValidLatLng(declared)) continue;
+        const meters = haversineMeters(declared, cached);
+        if (meters > MAX_CACHE_ENDPOINT_METERS) {
+          warnings.push(`road_cache_${side}_offset_m:${Math.round(meters)}`);
+        }
+      }
+    }
+  }
+
   const hasHistoricalSqlDraftHit =
     historicalSqlMatches.exact.length > 0 ||
     historicalSqlMatches.core.length > 0 ||
@@ -768,6 +801,7 @@ function normalizeCandidateList(raw, defaultState = null) {
       state: (item.state ?? defaultState ?? '').toUpperCase() || null,
       title: item.title ?? '',
       highway: item.highway ?? null,
+      roadCache: item.roadCache?.polyline == null ? null : { polyline: item.roadCache.polyline },
       surface: item.surface ?? null,
       difficulty: item.difficulty ?? null,
       description: item.description ?? '',

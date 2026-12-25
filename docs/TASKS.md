@@ -8,6 +8,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Catalog review · 18:52 Arizona
+
+- RM-001–003. [Endpoint and access decisions](historical-review.md#endpoint-and-access-decisions--2026-12-24) reject West Lake and hold Wulingyuan–Fenghuang. Candidate checks now flag cached endpoints beyond 250 m. Reproduced three other finish offsets on public Indonesian routes. No import or track edit.
+- RM-001–002. Public route_photos has 601 rows. Two lack a URL and may use legacy blobs. Of 475 Wikimedia URLs, 474 now resolve to credits including the [Big Cottonwood thumbnail](https://commons.wikimedia.org/wiki/File:Big_Cottonwood_Canyon_9-26-21.jpg). One remains excluded for privacy. The remaining 124 URLs use other hosts and need rights review.
+- Production Explore still returned 404. GitHub main remains ac95b33 and Supabase project access remains unavailable through the CLI.
+
 ### Release review · 18:46 Arizona
 
 - RM-003, 101, 107, 301–302. [Agency comparisons](road-evidence.md#walker-lake-and-new-castlebuford--2026-12-24) support retaining both tracks pending stop verification. Flag missed and out-of-order waypoints across route detail, offline packs and personal trip exports. A premature GPX click returned three straight points on Walker Lake. After fixing the race, a 1.5 s cache delay at 390 and 1366 px withheld the action until both sources settled. Downloads had 309 and 1,899 points and Maps links kept both original stops. Local offline recovery and deletion passed with simulated GPS. Physical devices still pending.
@@ -77,7 +83,7 @@ Antigravity Helium resumed implementation. Claude Sonnet also passed a connectiv
 
 ## P0 · Finish existing work first
 
-- [ ] **RM-001 · Domestic routes.** The 151-ID baseline yields 28/100 Arizona and 49/100 combined California, Utah, Nevada and Colorado additions. Prior 40/64 counts remain unsubstantiated. See [historical review](historical-review.md). Exclude the 17 identical paths. Resolve ten corridor and two endpoint checks among 45 unmatched drafts before importing. Research remaining real motorcycle routes, verify intended roads, endpoints, metadata and two relevant licensed photos each. Reject duplicates and unsupported candidates. Confirm insert counts and test each new link.
+- [ ] **RM-001 · Domestic routes.** The 151-ID baseline yields 28/100 Arizona and 49/100 combined California, Utah, Nevada and Colorado additions. Prior 40/64 counts remain unsubstantiated. See [historical review](historical-review.md). Exclude the 17 identical paths. Of 45 unmatched drafts, reject Hangzhou and hold Wulingyuan. Review ten corridor cases and 33 leads before importing. Research remaining real motorcycle routes, verify intended roads, endpoints, metadata and two relevant licensed photos each. Reject duplicates and unsupported candidates. Confirm insert counts and test each new link.
 - [ ] **RM-002 · International routes.** Reach 25 each from the last counts of France 23, UK 21, Netherlands 14, Morocco 21, Turkey 18, China 12 and Indonesia 22. Apply RM-001 checks with one licensed photo minimum. Verify motorcycle access and correct detours before publication.
 - [ ] **RM-003 · Geometry audit.** Compare stored paths with named roads and credible tracks, starting with dirt roads and loops. Check map, GPX and Google Maps handoff, including Old Rim Road. Preserve originals, document unresolved discrepancies and retest repairs. Repeat the full link sweep after final imports.
 
