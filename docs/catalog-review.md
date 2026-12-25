@@ -254,3 +254,11 @@ Compare liveSummary.rm107Coverage (stored data) with liveSummary.rm107ReviewedCo
 | Technical sections | 9 | 11 |
 
 Presence does not prove accuracy. The Angeles Crest and Trail Ridge distance discrepancies persist. Preserve closure and distance warnings until track review resolves them.
+
+## December 25, 2026 · 416-route sweep
+
+The guest Chrome sweep enumerated 415 unique Explore cards before US 60 was added. All 415 opened through Explore and direct navigation with matching IDs and rendered map paths. No page, console or network errors recorded. Repeated public responses were cached. The harness blocked mutations and skipped third-party tiles, fonts and large images. These results do not verify external photo availability, road access or route accuracy.
+
+[US 60](https://rocketmoto.us/routes/1297adcb-b18c-417e-99be-2fbc2b195d17) passed separately at 390 and 1366 px after publication. Search by full title, open the card, verify both photo licenses and the Leaflet track, compare every downloaded GPX point with the stored forward polyline, reopen the direct URL and repeat the comparison after reversing. All checks passed. The union of passing IDs for each navigation method exactly matched the new 416-ID public index. The 57 additions since 359 have 99 photos and a single verified owner.
+
+The reviewed coverage report shows distance and ride time on 416, surface on 292, difficulty on 282, elevation profile, peak and gain on 242 each, direction on 31, surface percentages on 34 and technical sections on 11. The 95% minimum is 396 per field. There are still 80 flagged geometry reviews. Count the Poudre warning and separate preview as a precaution, not a correction to the original rider record.
