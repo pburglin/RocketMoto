@@ -5,6 +5,7 @@
 Work top to bottom within each priority. Keep IDs stable when reordering. Update this file at handoff, review, release or blockage. Unchecked means queued unless marked in progress, in review or blocked. Record the next action and evidence beside each active ID. Check off only after verification. Keep a dated completion history.
 
 ## Delivery review · 2026-12-25
+- RM-301/003. Main 8a1612d and Netlify 6b2eb5e4badec4d8b0eaff22 ready. Production offline HTML and service worker matched this checkout. Corrected the stale physical test status below.
 - RM-002/003. [Oesterdam](catalog/research/oesterdam.md) junction correction removed the reverse U-turn. Both directions within 3.78 m of NWB. Dutch sign audit found two G12A signs near the roundabout requiring path confirmation. Keep held. Typecheck, 848 tests and build passed. No catalog writes.
 - RM-001/003. Main 5cffc8b and Netlify 6b2eb41839df240e48dd8b6f verified. Four deployed credits matched. Both draft fixtures passed Chrome at 390 and 1366 px for Maps links, persisted reversal and offline GPX. Shared Wickenburg approach reviewed, first 60 km distinct. No production imports.
 - RM-001/003/107. [Wikieup and Joshua Forest](catalog/README.md#wikieup-and-joshua-forest--december-25-2026) staged. Reviewed four photos and both directions. Review the shared Wickenburg approach before publication. Live OSRM and Commons, 36 batches, rollback-only Supabase repeat import, 844 tests, typecheck, build and Chrome at both widths passed, including 28 trip tracks and 26 connectors. Now 68 drafts, 111 photos, 204 tags.
@@ -563,7 +564,7 @@ Antigravity Helium resumed implementation. Claude Sonnet also passed a connectiv
 ## P3 · Riding, trips and community
 
 - [ ] **RM-301 · Offline downloads and Ride Mode.** Package licensed maps, tracks, stops, GPX and dated conditions. Provide storage controls, high contrast, large controls and off-course cues. Verify airplane-mode reopening, GPS loss and safe recovery on supported devices. Document platform limits.
-  Browser testing only per user instruction. Leave physical airplane-mode and GPS verification open. Do not interact with the phone.
+  Owner verified the saved SR 89 ride and track reopened in regular iPhone 17 Pro Safari with Airplane Mode on and Wi-Fi off. GPS loss and recovery passed simulation only. Next verify physical GPS recovery and a cold start while stationary. Keep automation and regular Safari storage separate.
 - [x] **RM-302 · My List trip planner.** Create named multi-day itineraries with ordered rides, legal reversals, connectors, lodging, meetups, fuel gaps and daily totals. Export GPX and revocable trip links or QR codes. Test recipient access and exclude private notes by default.
 - [x] **RM-303 · Riding Passport.** Show personal history, mileage, regions, map and achievements. Prompt for optional accuracy, difficulty, conditions and photos after completion. Verify undo, moderation and privacy. Retire synthetic rankings as genuine participation grows.
 
