@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Turkish road corrections · 19:45 Arizona
+
+- RM-002, 003. [Drafts 103 and 137](historical-review.md#turkey-corrections--december-24-2026) now have replacement D030 and D300 waypoints without the unnamed detour or O-32 motorway. No corridor matches. The validator flags Turkish motorway references even when intersection classes are absent. Both proposals need rider evidence, access checks and photos. 378 tests, typecheck and build passed.
+
 ### Catalog release checks · 19:43 Arizona
 
 - RM-001, 002, 003. [SQL generation](catalog/README.md#import-and-recovery) now requires a matching validation report. Refreshed all seven batches against 359 public IDs. All 22 paths and estimates matched. All 31 Commons authors and licenses matched. Generated test SQL with a synthetic owner, never executed it. 377 tests, typecheck and build passed. Confirm road access, backup and authorized catalog owner before production import.

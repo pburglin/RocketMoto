@@ -102,3 +102,12 @@ Rechecked the original draft polyline endpoints against declared start and finis
 - **140, Hangzhou.** Start 328 m away, finish 195 m away. Reject this itinerary. [Hangzhou's municipal notice](https://zfgb.hangzhou.gov.cn/10/105220253/t121220253054/519491.shtml) describes urban motorcycle restrictions with limited exceptions. The draft provides no basis for general visitor access. Moving a waypoint would leave the access issue unresolved.
 
 Three previously matched Indonesian drafts also failed the 250 m screen. Live public tracks independently reproduced the finish offsets for Lombok Mandalika (114, 333 m), Borobudur (144, 261 m) and Soreang to Kawah Putih (146, 325 m). Preserve all three pending verification of the intended parking or access point.
+
+## Turkey corrections · December 24, 2026
+
+[Replacement waypoints for drafts 103 and 137](catalog/research/turkey.json) are research inputs only. Both original cached paths reproduced exactly with OSRM driving. Neither is suitable for import.
+
+- 103. The middle stop snapped 341.5 m away and sent the route onto unnamed roads. The replacement starts on D030 outside Safranbolu and finishes at the Kastamonu approach. All 101.51 km follow D030. The original photo shows coffee.
+- 137. The original starts near Urla and spends 37.56 of 53.56 km on O-32 despite the D300 label. OSRM supplied no motorway intersection class on that step. Route via six points on D300 instead. The 43.10 km replacement avoids O-32 and starts west of Urla.
+
+Fresh OSRM checks found no U-turns and zero reported snap distance at all ten points. Comparing against 359 public tracks, 22 proposed additions and each other found no corridor matches. Driving estimates use OpenStreetMap data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Verify motorcycle access, rider references and relevant licensed photographs before moving either proposal into the import set.

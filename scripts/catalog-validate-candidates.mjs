@@ -971,7 +971,7 @@ async function checkCommonsFile(fileTitle, fetchImpl) {
   };
 }
 
-async function checkOsrmRoute(waypoints, fetchImpl) {
+async function checkOsrmRoute(waypoints, state, fetchImpl) {
   const coords = waypoints.map((p) => `${p.lng.toFixed(6)},${p.lat.toFixed(6)}`).join(';');
   const url = new URL(`https://router.project-osrm.org/route/v1/driving/${coords}`);
   url.searchParams.set('overview', 'full');
@@ -1050,6 +1050,11 @@ async function checkOsrmRoute(waypoints, fetchImpl) {
       if (step.maneuver.modifier === 'uturn' || step.maneuver.type === 'uturn') uTurns++;
       // The driving profile cannot establish whether motorcycles may use these segments.
       if (step.mode === 'ferry') accessReview.add('ferry');
+      // Turkish motorway steps can omit classes even on a signed route such as O-32; E881.
+      if (state === 'TR' && (
+        /(?:^|;)\s*O-\d+\s*(?:;|$)/i.test(step.ref ?? '') ||
+        /(?:^|[^\p{L}\p{N}_])otoyolu(?:$|[^\p{L}\p{N}_])/iu.test(step.name ?? '')
+      )) accessReview.add('motorway');
       if (Array.isArray(step.intersections)) {
         for (const intersection of step.intersections) {
           if (!Array.isArray(intersection?.classes)) continue;
@@ -1153,7 +1158,7 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
       if (osrmRequests > 0) await sleep(OSRM_DELAY_MS);
       osrmRequests += 1;
       try {
-        ({ polyline = null, ...osrmCheck } = await checkOsrmRoute(waypoints, fetchImpl));
+        ({ polyline = null, ...osrmCheck } = await checkOsrmRoute(waypoints, c.state, fetchImpl));
         if (!osrmCheck.ok) {
           for (const issue of osrmCheck.issues ?? [osrmCheck.reason]) {
             // Access signals and U-turns need manual review even when geometry is valid.

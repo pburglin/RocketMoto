@@ -546,8 +546,9 @@ const osrmRoute = {
   legs: [{ steps: [{ distance: 8896, maneuver: { type: 'depart' } }] }],
 };
 
-async function simulateOsrm(response: object) {
+async function simulateOsrm(response: object, state = 'AZ') {
   const candidate = makeCandidate({
+    state,
     start: { lat: 38.5, lng: -120.2 },
     end: { lat: 38.58, lng: -120.2 },
   });
@@ -800,4 +801,28 @@ test('missing OSRM mode or classes and unrelated classes create no access warnin
   assert.equal(result.status, 'ready');
   assert.deepEqual(result.warnings, []);
   assert.deepEqual(result.osrmCheck.issues, []);
+});
+
+test('Turkish OSRM motorway references and names require review even when intersection classes are absent', async () => {
+  const check = (state: string, ...metadata: object[]) => {
+    const steps = metadata.map(fields => ({ maneuver: { type: 'continue' }, ...fields }));
+    return simulateOsrm({ routes: [{ ...osrmRoute, legs: [{ steps }] }] }, state);
+  };
+  for (const step of [
+    { ref: 'O-32; E881' }, { ref: 'E881; O-32 ; D300' }, { ref: 'O-5' },
+    { name: 'İzmir–Çeşme Otoyolu' }, { ref: 'E881', name: 'İZMİR OTOYOLU (Batı)' },
+  ]) {
+    const result = await check('TR', step);
+    assert.equal(result.status, 'needs_review');
+    assert.deepEqual(result.warnings, ['osrm_issue:motorcycle_access_review:motorway']);
+    assert.deepEqual(result.blockers, []);
+    assert.equal((await check('FR', step)).status, 'ready');
+  }
+  const repeated = await check('TR', { ref: 'O-32; E881' },
+    { name: 'Çeşme Otoyolu', intersections: [{ classes: ['motorway'] }] });
+  assert.deepEqual(repeated.osrmCheck.issues, ['motorcycle_access_review:motorway']);
+  assert.deepEqual(repeated.warnings, ['osrm_issue:motorcycle_access_review:motorway']);
+  const ordinary = await check('TR', { ref: 'D300; E881' }, { ref: 'CO-32; O-32A' },
+    { name: 'Otoyoluna' }, { name: 'ÖOtoyolu' });
+  assert.equal(ordinary.status, 'ready');
 });
