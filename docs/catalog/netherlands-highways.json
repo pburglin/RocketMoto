@@ -22,7 +22,7 @@
       "lng": 5.259364
     },
     "description": "Follow the N225 west from Rhenen through Leersum and Doorn to the Zeist approach at Driebergen-Rijsenburg.",
-    "accessNote": "Stay on the N225 through the villages. The route ends before central Zeist.",
+    "accessNote": "Stay on the N225 through the villages. Plan a daylight ride and avoid signed side roads around Elst and Amerongen. From March 1 to November 1, signed streets in old Amerongen restrict motorcycle entry on weekends and public holidays. Follow posted diversions. The ride ends before central Zeist.",
     "surface": "paved",
     "difficulty": "Moderate",
     "sources": [
@@ -30,7 +30,8 @@
       "https://www.openstreetmap.org/#map=11/52.013/5.407",
       "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.258260,51.958590,5.561320,52.067830",
-      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+      "https://zoek.officielebekendmakingen.nl/gmb-2025-561073.html"
     ],
     "photos": [
       {
@@ -64,7 +65,7 @@
       "state": "NL",
       "surface": "paved",
       "difficulty": "Moderate",
-      "roadNotes": "Stay on the N225 through the villages. The route ends before central Zeist.",
+      "roadNotes": "Stay on the N225 through the villages. Plan a daylight ride and avoid signed side roads around Elst and Amerongen. From March 1 to November 1, signed streets in old Amerongen restrict motorcycle entry on weekends and public holidays. Follow posted diversions. The ride ends before central Zeist.",
       "waypoints": [
         {
           "lat": 51.96181,
@@ -88,7 +89,8 @@
         "https://www.openstreetmap.org/#map=11/52.013/5.407",
         "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
         "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.258260,51.958590,5.561320,52.067830",
-        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/"
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+        "https://zoek.officielebekendmakingen.nl/gmb-2025-561073.html"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Rhenen",
