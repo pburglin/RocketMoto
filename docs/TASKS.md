@@ -8,6 +8,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Nevada import rehearsal · 18:58 Arizona
+
+- RM-001, 003. [Mountain City Highway](catalog/README.md) now runs from the northbound SR 225 carriageway in Elko to Owyhee. Both licensed photos passed metadata and visual checks. No overlap found against 359 public paths. All 1,550 road samples were within 17 m of NDOT route 43EL. Eight other proposals triggered U-turn review in a fresh 39-route pass.
+- Isolated PostGIS import grew the catalog from 10,001 to 10,002 routes. Confirmed one stage, one cache, two photos and three tags. Repeating and testing a reversed endpoint pair under another title each inserted zero. At 390 and 1366 px Chrome rendered both credits and downloaded all 2,443 points in order. Tests passed 343/343, plus typecheck, build and whitespace checks.
+- Production unchanged. Revalidate before import with the authorized catalog owner. No live count increase until the new ID and public journeys are verified. GitHub main remains ac95b33. Supabase CLI project access unavailable.
+
 ### Catalog review · 18:52 Arizona
 
 - 336 tests passed with typecheck, build and whitespace checks. At 390 px, the Big Cottonwood preview showed one author and license per photo in gallery and lightbox. Blocking the credit index preserved the full original captions and license URLs.

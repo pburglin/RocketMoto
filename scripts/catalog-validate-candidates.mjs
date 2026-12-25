@@ -18,6 +18,7 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCommonsUploadUrl } from './commons-credits.mjs';
 import { decodePolyline5 } from './catalog-corridors.mjs';
 
 const DEFAULT_INPUT = '/tmp/rm24-catalog-research-queue.json';
@@ -25,7 +26,7 @@ const DEFAULT_RECONCILE = '/tmp/rm24-catalog-reconcile-live.json';
 const DEFAULT_BASELINE = '/tmp/rm151.csv';
 const DEFAULT_OUT = '/tmp/rm24-candidates-validated.json';
 const DUP_ENDPOINT_METERS = 100;
-const MAX_OSRM_SNAP_METERS = 500;
+const MAX_OSRM_SNAP_METERS = 250;
 const MAX_CACHE_ENDPOINT_METERS = 250;
 const MIN_PHOTO_WIDTH = 800;
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -835,6 +836,8 @@ function extractCommonsTitle(rawRef) {
   const s = String(rawRef ?? '').trim();
   if (!s) return null;
   if (/^File:/i.test(s)) return s;
+  const upload = parseCommonsUploadUrl(s);
+  if (upload.ok) return upload.title;
   try {
     const u = new URL(s);
     if (u.hostname.toLowerCase() === 'commons.wikimedia.org' && u.pathname.startsWith('/wiki/')) {
@@ -851,7 +854,7 @@ function stripHtml(value) {
   return String(value ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 }
 
-async function checkCommonsFile(fileTitle) {
+async function checkCommonsFile(fileTitle, fetchImpl) {
   const url = new URL('https://commons.wikimedia.org/w/api.php');
   url.searchParams.set('action', 'query');
   url.searchParams.set('format', 'json');
@@ -859,7 +862,7 @@ async function checkCommonsFile(fileTitle) {
   url.searchParams.set('prop', 'imageinfo');
   url.searchParams.set('iiprop', 'url|size|mime|extmetadata');
 
-  const res = await fetch(url, {
+  const res = await fetchImpl(url, {
     method: 'GET',
     headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
     redirect: 'error',
@@ -910,14 +913,14 @@ async function checkCommonsFile(fileTitle) {
   };
 }
 
-async function checkOsrmRoute(waypoints) {
+async function checkOsrmRoute(waypoints, fetchImpl) {
   const coords = waypoints.map((p) => `${p.lng.toFixed(6)},${p.lat.toFixed(6)}`).join(';');
   const url = new URL(`https://router.project-osrm.org/route/v1/driving/${coords}`);
   url.searchParams.set('overview', 'full');
   url.searchParams.set('geometries', 'polyline');
   url.searchParams.set('steps', 'true');
 
-  const res = await fetch(url, {
+  const res = await fetchImpl(url, {
     method: 'GET',
     headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
     redirect: 'error',
@@ -927,22 +930,57 @@ async function checkOsrmRoute(waypoints) {
     return { ok: false, reason: `http_${res.status}` };
   }
   const data = await res.json();
-  if (data?.code !== 'Ok' || !Array.isArray(data.routes) || !data.routes[0]) {
+  if (data?.code !== 'Ok') {
     return { ok: false, reason: `osrm_${data?.code ?? 'no_route'}` };
   }
+  if (!Array.isArray(data.routes) || !data.routes[0]) return { ok: false, issues: ['missing_route'] };
   const route = data.routes[0];
-  const snapDistances = Array.isArray(data.waypoints)
-    ? data.waypoints.map((w) => Number(w.distance ?? 0))
-    : [];
-  const maxSnapMeters = snapDistances.length > 0 ? Math.max(...snapDistances) : 0;
+  const path = decodePolyline5(route.geometry);
+  const issues = [];
+  if (path.length < 2 || !path.some(p => p.lat !== path[0].lat || p.lng !== path[0].lng)) {
+    return { ok: false, issues: ['invalid_geometry'] };
+  }
 
+  if (!Array.isArray(data.waypoints) || data.waypoints.length !== waypoints.length) {
+    return { ok: false, issues: ['invalid_snap_count'], polyline: route.geometry };
+  }
+  let maxSnapMeters = 0;
+  let vertex = 0;
+  for (const [i, snap] of data.waypoints.entries()) {
+    const location = snap?.location;
+    const point = { lat: location?.[1], lng: location?.[0] };
+    if (!Array.isArray(location) || location.length !== 2 || !isValidLatLng(point) ||
+        !Number.isFinite(snap.distance) || snap.distance < 0) {
+      return { ok: false, issues: [`invalid_snap:${i}`], polyline: route.geometry };
+    }
+    maxSnapMeters = Math.max(maxSnapMeters, snap.distance, haversineMeters(waypoints[i], point));
+
+    // Full OSRM geometry includes the snapped leg boundaries. Allow polyline5 rounding.
+    if (i === waypoints.length - 1) vertex = path.length - 1;
+    else if (i > 0) {
+      while (vertex < path.length && haversineMeters(path[vertex], point) > 2) vertex++;
+    }
+    if (!path[vertex] || haversineMeters(path[vertex], point) > 2) {
+      issues.push(`geometry_snap_mismatch:${i}`);
+    }
+  }
+
+  let uTurns = 0;
+  if (!Array.isArray(route.legs) || route.legs.length !== waypoints.length - 1 ||
+      route.legs.some(leg => !Array.isArray(leg?.steps) || !leg.steps.length)) {
+    return { ok: false, issues: ['missing_route_steps'], polyline: route.geometry };
+  }
   const refDist = new Map();
   let totalStepMeters = 0;
   let pavedHwyMeters = 0;
   const hwyRefRe = /^(I[\s-]\d+|US[\s-]\d+|AZ[\s-]\d+|CA[\s-]\d+|UT[\s-]\d+|NV[\s-]\d+|CO[\s-]\d+|NM[\s-]\d+)/i;
 
-  for (const leg of route.legs ?? []) {
-    for (const step of leg.steps ?? []) {
+  for (const leg of route.legs) {
+    for (const step of leg.steps) {
+      if (!step?.maneuver || typeof step.maneuver.type !== 'string') {
+        return { ok: false, issues: ['invalid_route_step'], polyline: route.geometry };
+      }
+      if (step.maneuver.modifier === 'uturn' || step.maneuver.type === 'uturn') uTurns++;
       const dist = Number(step.distance ?? 0);
       totalStepMeters += dist;
       const ref = String(step.ref ?? step.name ?? '').trim();
@@ -958,16 +996,18 @@ async function checkOsrmRoute(waypoints) {
     .slice(0, 5)
     .map(([ref, m]) => ({ ref, km: Number((m / 1000).toFixed(2)) }));
 
-  const issues = [];
+  if (uTurns) issues.push(`uturns:${uTurns}`);
   if (maxSnapMeters > MAX_OSRM_SNAP_METERS) {
-    issues.push(`snap_exceeds_${MAX_OSRM_SNAP_METERS}m:${Math.round(maxSnapMeters)}m`);
+    issues.push(`snap_exceeds_${MAX_OSRM_SNAP_METERS}m:${Math.ceil(maxSnapMeters)}m`);
   }
 
   return {
     ok: issues.length === 0,
     distanceKm: Number((Number(route.distance ?? 0) / 1000).toFixed(2)),
     durationMinutes: Math.round(Number(route.duration ?? 0) / 60),
-    maxSnapMeters: Math.round(maxSnapMeters),
+    polyline: route.geometry,
+    uTurns,
+    maxSnapMeters: Math.ceil(maxSnapMeters),
     pavedHwyShare: totalStepMeters > 0 ? Number((pavedHwyMeters / totalStepMeters).toFixed(3)) : 0,
     topRefs,
     issues,
@@ -992,6 +1032,11 @@ async function main() {
         : SQL_BATCH_PATHS,
   });
 
+  const { results, commonsRequests, osrmRequests } = await validateCandidates(candidates, existing, args);
+  writeReport(args, existing, results, commonsRequests, osrmRequests);
+}
+
+async function validateCandidates(candidates, existing, args, fetchImpl = fetch) {
   const results = [];
   let commonsRequests = 0;
   let osrmRequests = 0;
@@ -1010,7 +1055,7 @@ async function main() {
         if (commonsRequests > 0) await sleep(COMMONS_DELAY_MS);
         commonsRequests += 1;
         try {
-          const check = await checkCommonsFile(title);
+          const check = await checkCommonsFile(title, fetchImpl);
           commonsChecks.push(check);
           if (!check.ok) warnings.push(`commons_issue:${title}:${(check.issues ?? [check.reason]).join(',')}`);
         } catch (err) {
@@ -1019,19 +1064,24 @@ async function main() {
         }
       }
       const verifiedPhotoCount = commonsChecks.filter((x) => x.ok).length;
-      if (titles.length > 0 && verifiedPhotoCount < minPhotos) {
+      if (verifiedPhotoCount < minPhotos) {
         warnings.push(`commons_verified_below_min:${verifiedPhotoCount}/${minPhotos}`);
       }
     }
 
     let osrmCheck = null;
+    let polyline = null;
     if (args.liveOsrm && waypoints.length >= 2) {
       if (osrmRequests > 0) await sleep(OSRM_DELAY_MS);
       osrmRequests += 1;
       try {
-        osrmCheck = await checkOsrmRoute(waypoints);
+        ({ polyline = null, ...osrmCheck } = await checkOsrmRoute(waypoints, fetchImpl));
         if (!osrmCheck.ok) {
-          warnings.push(`osrm_issue:${(osrmCheck.issues ?? [osrmCheck.reason]).join(',')}`);
+          for (const issue of osrmCheck.issues ?? [osrmCheck.reason]) {
+            // A U-turn needs review. Invalid geometry and unusable snaps reject the route.
+            const target = issue.startsWith('uturns:') || !osrmCheck.issues ? warnings : blockers;
+            target.push(`osrm_issue:${issue}`);
+          }
         }
       } catch (err) {
         osrmCheck = { ok: false, reason: err.message };
@@ -1051,10 +1101,15 @@ async function main() {
       blockers,
       warnings,
       ...(args.liveCommons ? { commonsChecks } : {}),
-      ...(args.liveOsrm ? { osrmCheck } : {}),
+      // The corridor validator accepts the report's results array directly.
+      ...(args.liveOsrm ? { osrmCheck, polyline } : {}),
     });
   }
 
+  return { results, commonsRequests, osrmRequests };
+}
+
+function writeReport(args, existing, results, commonsRequests, osrmRequests) {
   const counts = {};
   const uniqueProductionIdsMatched = new Set();
   const matchSummary = {
@@ -1136,6 +1191,7 @@ export {
   normalizeCandidateList,
   parseBaselineCsvRows,
   parseSqlDraftRows,
+  validateCandidates,
 };
 
 if (isDirectExecution(import.meta.url)) {

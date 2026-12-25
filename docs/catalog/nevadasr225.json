@@ -1,0 +1,113 @@
+[
+  {
+    "state": "NV",
+    "title": "Mountain City Highway — Elko to Owyhee",
+    "highway": "NV-225",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "description": "Ride north on SR 225 from Elko past Wild Horse Reservoir and through Mountain City. Finish in Owyhee before the Idaho state line.",
+    "start": {
+      "lat": 40.82755,
+      "lng": -115.77648
+    },
+    "end": {
+      "lat": 41.94692,
+      "lng": -116.09799
+    },
+    "via": [
+      {
+        "lat": 41.25041,
+        "lng": -115.79673
+      },
+      {
+        "lat": 41.66718,
+        "lng": -115.78601
+      },
+      {
+        "lat": 41.83899,
+        "lng": -115.96522
+      }
+    ],
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/united-states/nevada/ride/nv-225-elko-owyhee",
+      "https://www.dot.nv.gov/Home/Components/News/News/7584/16?cftype=News",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+    ],
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Mountain_City_Highway_(225)_Double_Rainbow.JPG",
+        "title": "Mountain City Highway (225) Double Rainbow.JPG",
+        "attribution": "Jrmichae",
+        "license": "CC BY-SA 4.0",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Mountain_City_Highway_(225)_Double_Rainbow.JPG",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Rainbow over Mountain City Highway — Jrmichae, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/2013-06-16_12_46_26_View_southeast_across_Wild_Horse_Reservoir_in_Nevada.jpg",
+        "title": "2013-06-16 12 46 26 View southeast across Wild Horse Reservoir in Nevada.jpg",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2013-06-16_12_46_26_View_southeast_across_Wild_Horse_Reservoir_in_Nevada.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Wild Horse Reservoir — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "accessNote": "Check Nevada 511 for snow, closures and road work before departure. Verify fuel availability before leaving Elko.",
+    "note": "Calculated route on OpenStreetMap data. NDOT route 43EL. Travel north to Owyhee only. Recheck current access before import.",
+    "distanceKm": 154.87,
+    "durationMinutes": 144,
+    "tags": [
+      "scenic",
+      "street",
+      "mountain"
+    ],
+    "details": {
+      "shortTitle": "Mountain City Highway",
+      "subtitle": "SR 225 — Elko to Owyhee",
+      "region": "Elko County, NV",
+      "highway": "NV-225",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 for snow, closures and road work before departure. Verify fuel availability before leaving Elko.",
+      "waypoints": [
+        {
+          "lat": 40.82755,
+          "lng": -115.77648
+        },
+        {
+          "lat": 41.25041,
+          "lng": -115.79673
+        },
+        {
+          "lat": 41.66718,
+          "lng": -115.78601
+        },
+        {
+          "lat": 41.83899,
+          "lng": -115.96522
+        },
+        {
+          "lat": 41.94692,
+          "lng": -116.09799
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/united-states/nevada/ride/nv-225-elko-owyhee",
+        "https://www.dot.nv.gov/Home/Components/News/News/7584/16?cftype=News",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 225 north of Idaho Street, Elko",
+      "endName": "Owyhee, Nevada"
+    },
+    "roadCache": {
+      "distanceKm": 154.87,
+      "durationMinutes": 144,
+      "polyline": "ecexF~qsaUi@hAEH{BfF{C`HS^iBbEs@~AaDfHQ`@g@fAKVGNCDq@vAm@lAy@xAy@tAw@dAOTeAvAwAdBy@t@]\\qG`GSPe@b@gCzBIH]ZsAdAIHyApAIJORSRa@f@MNk@x@UZu@pAMZa@hA[z@e@fBYnA_@rBCTGd@E^CZEp@Ex@Cl@?ZAv@?jC@lEFlF?tB@~C?FH`@?\\?D?xI?bC?`DBfB@lAC|ACzAKjCQvCQ`CGn@CRGt@u@zFStAiA|FkEhTEPo@jCaC|Ki@|Bu@dDsAnGyApGmArFcFzUoC~MkC`LyFtW]xAq@jBa@x@s@tAQZkCtD}CpEmBdEYv@s@pB{ExO_DrKmIpXsA|E}C`K[lA}@nCSh@}@lBWd@m@`Am@x@s@x@q@r@iA|@aFrDu@n@oApAg@r@c@p@m@fAYt@_@dA]lAc@pBOfAIt@KlAa@fJCXIn@Q~@YbAK\\e@fA_@n@e@n@e@b@]Zi@\\iEtBk@Zk@`@UTg@l@aBhCeCjE_AjBOZUv@Ov@E^G|@?z@F|CAlAGdAKn@On@Ql@MVe@z@Y`@qAtAk@h@_AbASXWb@Wn@Ut@Kj@If@El@GhB@vCHxG@`BBjA@vCCfAKv@K^Ux@Yr@QXq@x@gC~Bw@r@yC`Do@l@qA|@_A^oAZ_BRqA?cDEyKE{@BgAP[Hm@Ta@RwBrAqBnAeAl@i@VaA^aB^}@H_@@g@?sDGsCCi@Bu@Lq@Ve@Va@XgBlBc@Zq@\\i@Nc@Fs@@gAC_BSmE[{AKc@A}A?qADiADu@HaBJs@?[A}@MYGu@Uu@[YQWSs@m@GIc@k@Wa@k@iA[}@cCeJu@iCOc@_@w@_@m@s@{@[[WUe@[WOyCqAiBs@_CaAg@UiCeAoCeAq@_@iR{HwCiAs@[s@]gAe@iA]iASoAMaAEgB@mBR{AX]L[L_@Lc@R}@f@uFzD}@d@sAd@eATiAPwAFwFMiEE{CGmABeAHi@Lm@R}A~@{@p@gAnA[Z}@r@{@f@iA\\q@JgAF]?g@Aa@E}AUwAGc@?m@B_@D_@Fk@NaA`@e@Tg@Zc@\\o@p@kD|DaA~@}@p@e@X]PqAl@cA`@w@Xg@Je@JuCXu@DeBByACuBQyC_@iASoBe@mC}@w@]sAq@}HmE{CgBiGiDi@[cCmA{CeBmAq@{HqEkAg@mAa@oAWaC[wAImEIOAaGQ}EUgE]iAO_Eo@_Fs@iGw@}NuBiDm@KAaEm@gG_AyEs@yDi@oFw@si@yHmFu@yXkEkC_@{J{AmEm@_BO_CO}AGaC?yBDcCLiAHC?a^tD_DT{CNaDJoBBmB@qBA_DGuDQgN}@kSoAG?c\\}BoN_Aa@CMAqV_BiGa@_EWaH_@uZwBeNy@oV_BcG_@we@}CgoD_VoDSyGe@eOcAQ?y@CcAAiGIyB?cBBqLZoOZe[t@y]~@cDFsHTG?cFLyHRaEJwCJeCNaCRiCXmEj@yFx@wATwBZ_r@|J_BNaBF}@@O?E?_@?_@AE?eAEs@GiBMo@E_AK]EcOyAiGk@yEi@kBa@yCq@y@UmGuBkE_BiBk@gY{JmG}B}@[_LuDg@SIEiC_AYIiJ_DiG{BsRyGkAc@gW}IiY{JECsDoAkVoI}`@mNUIME_XkJgC}@yDqAeC}@uMsEyB{@{B}@{BaA}BiAwC}AqDuBkBgAgAu@gCwA{IgFkMsHGC_NcIuIgFsOgJuCaB}CiBiMsHqA{@AAmCyAaDiBCAqj@k\\cDqB{BmAmHmEs@c@kBgAuUcNaCqAeKoG{D{BIG{A_A{DwBsV}N}BqAyIkFuJaGcDoBiFoCiBiAoBgA}DyBaAq@eKgGqCkAq@UcBi@iBi@uBc@mNuBiEk@gDg@i@I}LiBmReCsGaAa@GcG{@oG_AsFy@{B]yB]oGaAeh@qHoGy@{RsCwOaCaFs@}Ce@yFy@k@IaOsBqJsAqD_@mCSE?yDOgAGiFScg@yAkW}@G?}Og@iCIqDKcEIk@AeJYg@CyHUkBMgFc@kC]qDg@sDq@mFkAiJaCmDy@mA[{@SqMeDkEaAaGyAuEeAkFsA}EkAwD{@mDaAoFsAyFoA{DcAaIkBCA}Cw@qLyC[IeOqDaHeBw@W}CgAo@WwCwAmFsCaHwDkIwEwDyBAA_FcCeIoE{DuB_Bw@]K}@[yA]iBWu@GcCM{BAm@@y@D}Hx@{PpB}Hz@gDd@yBd@aBb@G@gBj@wE~AaKxC{DlAmEvAeD`A{J|C_ElAcVpH}DtA{FdBgHvBuJzCaK|CaVnHcCx@y@VsIlCkEjAkCh@UDOBsD`@aE^{DZiPfA_ETwIn@}DX}DP}F^_QlAsJn@qJr@yKp@G@oCRqCXaEd@iDh@uDt@aAVaG|A{CfA}HzCk@TmErBgCbAuB|@{CnAgGfCeG|BmJvDcBl@wCz@aEfAyBb@kEp@sC`@uBToDV}CPsCR}Lr@}H^gCP_UjAoDPoTjAyCRqDNuA@iBCwBMw@G{@MyCg@eB[_@IcDi@AAyFeAuKqB}@S}Be@gFaAuDq@oDk@{BYs@IgAEkH?wBH}BPwC\\gC\\G@iGz@kBTu@FmCN{EJwB@iHLsBJuCZiBXs@LmGxAq@TcItBcCj@E@wHpBsDx@gANk@FeCL}A@w@AoBMgBQ}AY{@SyF_BiD}@uA[eDe@mAKaBMmBGiACcA?{AByFTmUxAiGf@}C^_Dr@cAXMDwC~@iAd@w@^{MnHwAx@uBjAoC|AyKjGoBfAeCtAyAx@{@d@yBnA}BpAeDjBsDrBeDjBiCxAq@^{@b@}At@oAh@}CnAyAj@sBx@_DnAqDxAaC~@eBr@{ClA{Ar@u@`@q@b@g@^}@t@e@b@gAlAmA|A_AzA_@t@m@fAmC~Eg@z@c@n@k@t@aAjAy@x@q@j@s@j@kBpA[TQLgAv@k@^kAx@uCvBkJzGgD|BcEvCkE~Cw@j@oE`Dm@`@}@j@m@^_Ad@_@Ps@Xy@Xq@Rw@Rg@Jo@Li@Hq@Hq@Fq@Dw@BqABk@BcCFkCFaAB}BF_BDyAFw@BmABW@cCDiCHkABmBDq@BaCDsABaCF_DHgCFu@B}BHwABqDHqBDgBF}ADiABaCFW@sDHyDL}CFaN\\mADmFLyDJ{DHwFNmBDuCHu@@sBFiABsBDgABuAFaABe@?kA@w@@m@Ai@Ci@Ci@Ec@G{@Mo@Mw@Qs@Qw@Wg@QYK[Oa@Q[OuBgA}QyJiAm@iB_AYQ_LaGg@YmAq@{IuEo@[mAi@SGkAe@aA[m@Qq@Sq@QeB]c@I}B]iAMa@Cu@GyLk@wFYqAGuESiAGkDQqCMwIa@q@EqDQkAIcAIiAIs@GoBUqC[oBUc@EaCYeKkAyAQ{Ei@_D]{BWmAMeAMyAQyAQyAOgAOsC[oAOqC[oC[qBUq@GwBYy@KqASq@Kk@Km@Og@Mk@Oo@Sw@Y_Aa@WKg@Ua@So@]c@UYQUOa@Yq@c@i@a@e@a@c@_@wAoAiE{DyDoD}EoEgB{Ai@a@MIa@Yg@[YSa@U_Ag@_@Qg@Wa@Qa@QkAc@cCs@y@ScAWcAYcAYaFmAmGaB_QmEkCs@gEiAwFyAeHeBuA_@s@Qs@Q_Ba@{@UQEmBg@}@UoA]wA]s@SmD}@oVkGs@SeBg@eD{@mEiAuBm@cKiCSESGmEgAaFqA_FmAmDaAEA}FwA}GgB_KmCUGWGoJcCcBe@GAOEeIwBeC{@m@WgD}Aw@[]SyBwAwAcAq@k@[WuAoA_BgBcBmBw@aAc@m@CGMQwDmFk@w@oBeCu@y@_B}AqAgAeAw@s@e@a@Yw@e@kCsAsAi@qBq@_AUOCeAUiB[uDc@uFo@wFs@}Dc@eC[iBScJgA{Ba@cAWy@UyAm@sBeA}@i@eD_CsA}@cAy@_BgAy@k@iAw@c@Yu@g@gAi@wAg@aAWgASu@GMCsBEiABK@kAJc@FcAR_AXMDa@TkD~AeBp@mA^_AV]Fk@JaAFiBLkMZsGNqBFa@@eIPaIPmFLwBFoBDyBFuAJ_BDyAF[Dk@F_@Fg@Hi@NUHSFc@Pa@NYNYLQJOJ_@Ta@X_@Z]Xc@b@WVWVU\\ST]f@cBzBgCzDsAtBaJ~MgBnCsApBuK`PkCxDs@`Ak@v@{AhBQPoCxCgCdCgD|CcBdB[\\aAlAu@jA_@l@Wh@a@|@e@tAg@fBKZS`AKb@Qz@e@xDO`Bk@|EoC~Vk@rF_@~Cu@jH]zEK|BG~BAb@EbC?pC@dCBhB@RFrB@TNvCb@|FjAjL`@zElAnMVfCLxAD|@@dAAhBAh@MrCOhCAb@?nA@b@FhARfC^bDJl@Nn@n@zBPj@FVFZDZ@\\A`AKx@I`@Sj@Yf@Y^wC`D]b@GJMTO\\ITMj@Kr@S~EGtB@p@BnADrAAh@Ih@Md@Uf@Y\\WPWJe@H]AUE[OWSkAkAYSq@Ya@Gu@C[@[Hk@Ro@\\WHQDQBY?WCWG[MUQSWeAwBcBuDs@wA]a@SSUOWMu@Qg@EW?UBUF[L_@Ni@\\qCnBONOPKRKTGTGTEXATAV?V@TBTDTH\\n@pBFVHh@@j@Cj@Gb@GVOZKPSTQLSJUHe@FeAF]DUFSJMJMLKLSb@Mf@In@?V?X@V@J@JDVFVhDzJ^pAPt@Hr@Fd@B^Bl@?b@A|@Iz@Mz@K`@Yz@_@r@c@r@sAjB]h@Wf@Uh@M^UdAKt@I`ACh@A~@Bt@Bd@Fv@RhADJHXRl@l@lAh@p@PRbCfBZVTXPZP\\HTNd@PbABb@Bl@?b@Cf@C\\G^Mh@Md@MXi@bAUn@Uv@e@hC]vASn@Yf@k@|@YZ_DxC[`@{@vAe@bA_AbCi@~Aw@tBWh@i@~@o@v@m@d@UNYLyHhD_@TMFo@b@i@h@W\\Yj@Wz@K`@Kb@KbAE^EbAG`COdAI`@IV]t@W^QRURYPs@Xa@Fq@?m@Kq@]QM[Y]c@gCeEWYUMWI_@C[@[FSHQLY\\MRQd@Ij@CZCf@F~I?lAAVC^G^I\\K\\MXWb@YXSN_@Ne@Je@FeABWDa@Ja@T[ZU^M^Oz@I~@M~@Qt@KXWl@{CfFw@lAi@r@k@l@e@^_@To@T[Hq@JWBu@A]Cs@Mu@Uc@Ss@g@a@e@{AsB_A_B[e@}@aAc@e@s@g@aAo@_@Q]IWCO?_@FMD_@VMJU^Qd@ERE\\C`@@Z@ZDZVvBBd@@ZCh@E^i@hCIf@I~@IvAIj@Kb@GNMPc@d@MHo@Vs@HyAF}@D}@Fm@Jm@TWN_@X]\\WVe@v@Sd@Wv@Qn@Ij@E`@Cn@CrA?~CAbAEtAK|@Ox@Of@O`@Sf@o@fAu@z@UT{@r@_BjAaBpAsAz@eDlBy@l@UTe@f@q@`AU^e@jA_@hAa@`B]nAa@hBEZC\\Aj@Bb@BXFZFXPf@LTLTNPPNPLZLnEnAnAd@TPRXL\\Jf@BN?b@E`@CPM\\SVSR]T}FzB[Ps@j@[Zs@v@_BtByBvCi@x@Q`@Mj@ETCV?V@l@Hd@J`@L^LV|AxCh@fANd@DVBT@h@A\\G\\KXOTSPWLgA`@}Ab@iAd@aAf@YReA`A]d@{@rAqBnDa@h@wA`BY`@Qf@ETE`@An@?`BC\\ALYtCYdCYpB]nBwB|Jm@`CUn@]v@s@rA{A~B_@b@e@`@WNg@NSD}CRyBJaFX{@HUFOD]T[\\Q^ENIb@UjCInB?h@V`D@\\C`@G\\M\\MPQPUJUB[AWG]QUUsAeB_@][WYMUIi@Km@EcEMuBAmBHoDPaA@a@Ca@Ga@O_@WY[OUo@oAIMAEUUYO[IQAYBYHUNuDbEc@h@QZMZEVGz@IvBYnGK|AKdAUlAOf@Up@O^KVKNe@x@[Vi@h@s@f@]R_A`@eBn@eBf@yAV_AHe@?_AAeI]qI_@sEMiB?i@BsANcAPaAX}@\\gE|B}HnDyHnDm@XwD~AsAj@sFnCgBbAcAj@kEnCmIjF]Xm@l@q@~@c@v@_@|@[~@i@bCcC~LYrASn@M`@]z@_@p@i@v@a@b@UT_@Xm@^o@Xm@PgANg@Di@?cBGgGOmCIq@?mAFc@Fs@PcAb@e@ZUPwCfCoAjAsAjAw@h@e@`@a@XcAh@g@R_@J}@N]Bc@@eACa@GC?aAWeCy@iBo@m@Og@I_@Cm@?k@Jo@T[NYTe@f@W\\Yf@M\\M\\Qz@Iz@GnAM`DEt@El@Kz@SvAYtASt@Y~@_@dA[r@k@dASXMR]d@i@n@_@^y@r@iAp@aA`@eBj@C@UFw@JaDb@qEf@qC\\yEj@gAPe@LgBl@kB`AoEhC}BxAEBk@f@k@j@y@lAyCxEs@dAc@h@g@j@gBzA_EhDeEfD_BjAgEjCsDpB{At@iA`@[H{@Hg@?E?YAk@Kq@Oe@Os@g@a@_@_@c@[g@_CwESa@U]_@e@{@_A[]cBqAcCoB}@_AEE_@c@m@u@a@k@{@_BEIwA_DWi@wDsIo@yAe@_Aa@m@a@i@a@_@e@[o@]iAc@u@SgAO_ACg@@y@D_@F}Bv@MDmE|AkC~@sHnCq@XsAd@{@XsA`@_ATcBf@e@JmANq@F_AF}EFq@?_AD}APc@Hg@JaBZeA^q@\\sAz@aBnAgG`FkCzB_ClBmFlEw@x@o@t@UXk@~@{@jBoApCGLwArCc@h@e@p@g@`@c@Zg@VaA\\oEjAwEhAoEfAmEfAWFeCn@a@J_@Jq@PkBj@y@XiBt@{DrAqA\\w@ZsJjDYJwAj@YL]P_@VaAx@q@t@g@r@_@r@OZSd@a@tAW`Au@bEERm@dDs@vD]vAk@~A]t@e@|@kAfBeAjA[Xg@b@oAt@_Bv@aKnFoNjHuBjA]Pw@j@y@x@m@z@eAdByGpK_BtBwEjFeCpCyCjDs@bA[d@KNMVMVUp@I^E^E`@CfA?pBBz@Jt@J`@\\|@Xf@\\\\B@`@XVJVFTBx@C~@K~E{@`@CZA^@ZD^L^RXTZZPTXh@L`@Nv@Hh@B`@?t@Ct@MdAMf@iAvD}ChKoB~GU~@Kj@_AdGa@jBm@bCiAnDkAlDwExN_@tAShAEPUhBMtBApA@vABrAHbARdBJl@lBbKD`@@V@TAVCVCTI\\Q`@KRMPMLOLQHOFSDs@Fe@@o@Bq@Ha@H]Jo@Xw@d@a@^o@r@g@t@_@t@c@hAMh@Mh@Mv@g@xDMn@Uv@_C~F_AxB_A`Co@dB{@pCSl@MVOROPMJ_@Pa@FQ?_@Ea@O]WMOYm@K]k@cCMYMWWYc@WQEa@EQ?c@FiGhBYLw@b@m@h@[`@S\\]l@ABmB`FgDlIs@pBk@fBiAxDi@vBeCrLIZQx@c@vByChNm@zCeBdIe@bCa@dBa@tBkB`JUt@c@jAO^m@dAk@x@ST{@v@MHcAj@SH}DlA}@\\k@Vo@^{@n@}@|@u@z@kBpCq@~@i@p@IFs@p@y@f@w@Zk@LuJjBk@Nk@To@\\]Xc@`@g@j@o@fAQ^c@nAS`Au@xFQ|AMzAMjBCv@C~A@tALzF@pA?t@Cb@MlAUdAQl@q@fBiBhF}GrQi@zAkA~Ce@bAa@j@gApAaG`GuBrBeAv@sAx@IFqAt@qChBuGbEyCdBaAd@e@Li@FwABwAMcAAeABWBmARa@Jq@Ti@XcAl@cAh@e@Nm@Ls@Bo@Ca@GWIg@Ue@]e@e@i@w@}BsEcCgFw@{Ak@aAs@mAsAeBm@o@kBcBc@[}@m@i@YcBu@wC}@uAg@{EyA}Aa@s@O_AMoACqA@aAH_@F_@HeAXs@Ty@`@aAn@{@r@e@d@e@h@{@jA[h@[l@Q\\qCfHGNgBxEaDzHgAjCeDhGmArBW`@o@v@qApAgAv@k@XmHxCgAj@YT[Xi@n@W`@a@v@Qb@[`AQr@Mj@mBjK_@~AYxAYzAYvAe@hDYzCMpCG`BCxBQ|X@hBHvAPdBbBtJVnBD`@HzANpEFv@Hn@RpAZnAPh@Tx@RjADt@?^A^C^G^I\\Qh@Wf@SXSTWPQJ_@N[H]Bg@?qCO_Mg@{AEwABwAFuBZg@J_JdCgFvAkBl@}HxBsCv@oOrBmC`@]DM@oATqBX_B\\k@J{Bd@oCp@qA\\aB^qAZmBh@}Ab@E@iBb@y@R"
+    }
+  }
+]

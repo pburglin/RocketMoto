@@ -19,7 +19,9 @@ import {
   normalizeCandidateList,
   parseBaselineCsvRows,
   parseSqlDraftRows,
+  validateCandidates,
 } from '../scripts/catalog-validate-candidates.mjs';
+import { normalizeCandidatesInput } from '../scripts/catalog-corridors.mjs';
 import {
   BRIEFING_COVERAGE_TARGET_PERCENT,
   buildRideBriefing,
@@ -526,4 +528,75 @@ test('CLI normalization retains cache geometry and flags either endpoint beyond 
   const waypointOnly = check({ start: null, end: null, waypoints: [start, { ...end, lat: 43.255 }] });
   assert.deepEqual(waypointOnly.warnings, ['road_cache_end_offset_m:334']);
   assert.deepEqual(check({ roadCache: { polyline: 'bad' } }).warnings, ['invalid_road_cache_polyline']);
+});
+
+const osrmGeometry = '_p~iF~ps|U_ulLnnqC_mqNvxq`@';
+const osrmSnaps = [
+  { location: [-120.2, 38.5], distance: 0 },
+  { location: [-126.453, 43.252], distance: 0 },
+];
+const osrmRoute = {
+  geometry: osrmGeometry,
+  distance: 789000,
+  duration: 34500,
+  legs: [{ steps: [{ distance: 789000, maneuver: { type: 'depart' } }] }],
+};
+
+async function simulateOsrm(response: object) {
+  const candidate = makeCandidate({
+    start: { lat: 38.5, lng: -120.2 },
+    end: { lat: 43.252, lng: -126.453 },
+  });
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const { results } = await validateCandidates([candidate], existing, { liveOsrm: true }, async (url: URL) => {
+    assert.equal(url.searchParams.get('overview'), 'full');
+    assert.equal(url.searchParams.get('steps'), 'true');
+    return Response.json({ code: 'Ok', routes: [osrmRoute], waypoints: osrmSnaps, ...response });
+  });
+  return results[0];
+}
+
+test('live OSRM requires full nondegenerate geometry and valid ordered snaps within 250 m', async () => {
+  for (const geometry of [undefined, '', 'bad', '????', '_p~iF~ps|U', '_p~iF~ps|U_ulLnnqC']) {
+    const result = await simulateOsrm({ routes: [{ ...osrmRoute, geometry }] });
+    assert.equal(result.status, 'rejected', geometry);
+    assert.equal(result.osrmCheck.ok, false);
+  }
+  for (const waypoints of [
+    undefined, [], [osrmSnaps[0]], [...osrmSnaps, osrmSnaps[1]], [null, osrmSnaps[1]],
+    ...[undefined, null, '0', -1, 250.01].map(distance => [{ ...osrmSnaps[0], distance }, osrmSnaps[1]]),
+    ...[undefined, [0], [181, 38.5], [-120.2, 38.51], [-120.2, 38.501]].map(location =>
+      [{ distance: 0, location }, osrmSnaps[1]]),
+  ]) {
+    const result = await simulateOsrm({ waypoints });
+    assert.equal(result.status, 'rejected', JSON.stringify(waypoints));
+    assert.equal(result.osrmCheck.ok, false);
+  }
+  const valid = await simulateOsrm({ waypoints: [{ ...osrmSnaps[0], distance: 250 }, osrmSnaps[1]] });
+  assert.equal(valid.status, 'ready');
+  assert.equal(valid.polyline, osrmGeometry);
+  const [profile] = normalizeCandidatesInput(JSON.parse(JSON.stringify([valid])));
+  assert.equal(profile.hasFullGeometry, true);
+  assert.equal(profile.points.length, 3);
+});
+
+test('live OSRM flags U-turns for review and refuses missing steps', async () => {
+  const legs = [{ steps: [{ maneuver: { type: 'continue', modifier: 'uturn' }, distance: 400 }] }];
+  const result = await simulateOsrm({ routes: [{ ...osrmRoute, legs }] });
+  assert.equal(result.status, 'needs_review');
+  assert.deepEqual(result.warnings, ['osrm_issue:uturns:1']);
+  assert.equal(result.osrmCheck.uTurns, 1);
+  assert.equal(result.polyline, osrmGeometry);
+  assert.equal((await simulateOsrm({ routes: [{ ...osrmRoute, legs: [] }] })).status, 'rejected');
+});
+
+test('live Commons requires verified photos even when all supplied URLs are unrecognized', async () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const candidate = makeCandidate({ photos: ['https://example.org/a.jpg', 'https://example.org/b.jpg'] });
+  const { results, commonsRequests } = await validateCandidates([candidate], existing, { liveCommons: true }, async () => {
+    throw new Error('Unexpected request');
+  });
+  assert.equal(commonsRequests, 0);
+  assert.equal(results[0].status, 'needs_review');
+  assert.deepEqual(results[0].warnings, ['commons_verified_below_min:0/2']);
 });
