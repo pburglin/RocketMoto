@@ -166,6 +166,7 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 
 const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
+  'california-highways.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-highways.json': { routes: 1, photos: 2, tags: 3 },
   'france-highways.json': { routes: 2, photos: 2, tags: 6 },
   'indonesia-highways.json': { routes: 3, photos: 3, tags: 9 },
@@ -204,6 +205,21 @@ for (const [name, code] of [
     }
   });
 }
+
+test('California G16 uses the corrected Carmel Valley endpoints and avoids the historical side detour', () => {
+  const [route] = readBatch('california-highways.json');
+  const [imported] = extractPayload(buildCatalogImport([route], owner).sql);
+  assert.equal(imported.details.state, 'CA');
+  assert.equal(imported.details.highway, 'County G16');
+  assert.deepEqual(imported.start, { lat: 36.479953, lng: -121.732753 });
+  assert.deepEqual(imported.end, { lat: 36.317806, lng: -121.240869 });
+  const detour = { lat: 36.40982, lng: -121.57695 };
+  const path = decodePolyline5(imported.roadCache.polyline);
+  assert.ok(path.length >= 2);
+  for (let i = 1; i < path.length; i++) {
+    assert.ok(projectPointToSegment(detour, path[i - 1], path[i]).distanceMeters > 250);
+  }
+});
 
 test('Rim Rock Drive uses the corrected endpoints and avoids the historic Water Tank Service Road stop', () => {
   const [route] = readBatch('colorado-highways.json');

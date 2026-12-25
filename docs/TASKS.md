@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Carmel Valley rehearsal · 20:06 Arizona
+
+- RM-001, 003. [G16](catalog/README.md#california--december-24-2026) passed routing, photo and local import checks. One route, stage and cache plus two photos and three tags inserted. Repeat added zero. Chrome at 390 and 1366 px verified both credits, all six Maps stops and 2,063 GPX points. 393 tests, typecheck and build passed. 30 proposals staged, live counts unchanged.
+
 ### California audit · 20:04 Arizona
 
 - RM-001, 003. [Six California alternatives](historical-review.md#california-road-audit--december-24-2026) passed geometry and corridor checks only. Hold for access, rider sources and photos. The validator detected the unmarked Carmel Valley reversal on replay. 391 tests, typecheck and build passed.

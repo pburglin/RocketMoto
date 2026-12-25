@@ -1,0 +1,120 @@
+[
+  {
+    "state": "CA",
+    "highway": "County G16",
+    "title": "Carmel Valley Village to Greenfield",
+    "start": {
+      "lat": 36.479953,
+      "lng": -121.732753
+    },
+    "via": [
+      {
+        "lat": 36.44457,
+        "lng": -121.67851
+      },
+      {
+        "lat": 36.37858,
+        "lng": -121.56389
+      },
+      {
+        "lat": 36.34181,
+        "lng": -121.50746
+      },
+      {
+        "lat": 36.27123,
+        "lng": -121.4038
+      }
+    ],
+    "end": {
+      "lat": 36.317806,
+      "lng": -121.240869
+    },
+    "description": "Follow G16 southeast from Carmel Valley Village. Stay on East Carmel Valley Road through the hills, then take Arroyo Seco Road and Elm Avenue into Greenfield.",
+    "accessNote": "Expect narrow bends and uneven pavement. Check Monterey County road closures before departure. The ride ends at El Camino Real, west of US 101.",
+    "surface": "paved",
+    "difficulty": "Technical",
+    "sources": [
+      "https://motorcycleroads.com/motorcycle-roads/california/carmel-valley-road-south-of-monterey",
+      "https://cahighways.org/CR-G16.html",
+      "https://www.countyofmonterey.gov/Home/Components/News/News/12197/14263?widgetId=11989"
+    ],
+    "photos": [
+      {
+        "title": "Carmel Valley Village sign.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Carmel_Valley_Village_sign.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Carmel_Valley_Village_sign.jpg",
+        "attribution": "Greghenderson2006",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Carmel Valley Village welcome sign — Greghenderson2006, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Carmel Valley Airfield looking north.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Carmel_Valley_Airfield_looking_north.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Carmel_Valley_Airfield_looking_north.jpg",
+        "attribution": "Greghenderson2006",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Looking north across Carmel Valley Airfield — Greghenderson2006, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 65.85,
+    "durationMinutes": 77,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 65.85,
+      "durationMinutes": 77,
+      "polyline": "u~s}Et|~eVDUDMFUJYL[N[Pa@Tc@LWJWHOLYLWFKDIHQFMBGVq@FOVm@Pe@L[BIRc@Xq@FQJUJ]@EFSH_@@OBQBY@GBODWDSDQDMHQJY?Ap@}AXs@fAqCv@qBz@}BTs@Ru@H_@Fg@B[@a@?s@EcBAqBGwK?m@@s@Dm@Fa@H]L_@NYLQTYROLIRKfB}@XOBAVMv@]n@Yf@YXMRMj@[t@a@^O^Qx@Ub@MXKZMNKRMLMPSNSLSFOJWJWHOHMv@q@HIHKDIHMHQHSLc@v@_CNe@L[N[LUJOLONMd@]LKFIFKDKDUFYFMHKJIPGLCNAR?b@HXFRBZ?ZCfAMp@Ch@El@Gb@CT?V?RDTFj@Xb@Xj@`@\\RRJ^HVD^?b@Ef@Ir@Q~@Sd@QZQTQRURYVq@Zy@pAcDb@cAh@oAFMHGFCHAJ@TDTFTBH?JCJCJGLIRUNWLSFMDQBWJqABa@FYHUHMLMROHGHCJAL?JBLFXRRNHBF?F?DAFCBEDC`@k@t@iAlBoCHODQBSAw@@WHWT_@l@u@\\]NKRGV?RBTJLHx@|AFLDDFBF@F?FABCBGFST_ANo@JUJQTULMvAw@TIRG\\CxAKXGNCDCFGDIDQ@SHoABWDUFQLWb@g@v@aA`@s@X}@^oADWB_@?OAMWcAE[E]Ac@C_@EMESIOgAgBIQCUCY?WDSDWHYJOFKb@g@`@k@JOHSDQP_AZuBHc@No@Rs@b@wAPk@To@`@cAXu@HURg@^uABE\\oAPk@Nk@Na@Tg@Xk@Vi@b@kA^w@T_@RY^]bAcAd@m@PYL]N]FKFIn@s@HQFQBSF}@Da@F]J[JWPUfAw@VUNMDOBSCQMQOUMUEW@k@HYLSRIXE`AAb@AZKRQPYBGF_@Bc@Ac@Eg@Kk@Ow@Wq@M]E]?]H_@JQLUR]FUFi@FiADs@Hk@F[HWNWROJELAx@?N@R?PG\\O`@[PSPUVi@Ja@DQFa@RcCD_@Ha@L_@P_@RY^k@N[L]Nc@JUJMXQbAo@XQJOJSFUDW@_@BcA@a@DYHWP_@H[F_@Am@KqAIk@Is@EQEOIOGKQWS[_@{@Ka@Ic@Eg@?o@EkA?s@@s@Bm@Dm@Do@Fe@F_@Hc@H]XiAf@gBFSDUFYBYBY?U?SEu@Iw@Cc@A[?]?k@@i@@y@DeABYF[F_@J_@Nm@Vw@f@}Ad@}AJ_@Ji@He@Fg@B]@[?c@C_@Ec@Gg@O_AGg@Ec@Cc@Aa@@_@?e@@m@B}@D{AF{ABo@@c@?[Ag@?g@@c@B_@@]D_@D]F_@Ju@Hk@Fi@Dq@LiBBi@@Y?_@Ae@?g@?k@@Y@Y@WLuBFq@B[F[F]HYFWJWJSJUJSFQFQBQDSB[D]DWFUFSFQJQJMNS^a@LSJOFQDQBS?U?S?SC]Ec@Go@Cc@Ek@GcB?i@@m@JsACSEOGGIEQCc@CSEMIQMKOIQI[E[Ec@_@sI?]B_@@K?GBQDYJ]Pk@zBaHhBiF\\mAJ_AG}@_@yB@w@Xm@lAcARo@Cu@g@qB?y@To@t@e@f@Y|@gAj@_DJ}DTkAJa@\\W|@qA\\_AHgAFyGXo@rAq@dAwA|DiJdBgGh@iAp@_AFG`@a@j@c@hKaEt@_@f@e@`BaErDoD`AwApAsG`AgDf@qAhBoC|CkC~BkBlA}@h@a@d@Kt@OdCQlA[z@c@bC{BzAiBBErBkEtBaC|CgElAuBnBcCrCkGp@eB@C\\{BJY~BqGpFwLrAcGnBeCf@uBj@sAzDeD`BsA|BsDtAqCn@kBPaA?mAKi@Gg@e@mB_@{@Eq@LcLLeBR{@LuAHk@NmBf@sBFUjA{BzCyDz@k@r@Uv@W~@E`MA~AE|AYxAm@zBe@`Bc@v@i@j@w@lBoBr@e@pA}BXgAXqB@uBHmAXiAf@_Ad@e@p@[v@GhBI~@QhA]l@c@j@k@fAiB^mALm@L{@NwDBeADqANoArAmGJyAEsBAo@Bm@Dc@Lo@Lg@z@}Bv@aCdAwCZuBn@kADGp@aAp@cAd@O\\B\\PX?l@Fv@`@h@DbAa@p@]x@_@dBgAbE_BLEFCFEFKBGFO@M?KAICICIi@iAEQAK?I?OHe@BSBQ?SAQGc@Ia@?W@MDILO~AgBhA{An@i@j@g@JOFQDW@U?wAFuANmBLcA^sAd@cAdAwAt@s@bAk@v@c@z@SlCj@`CGn@HvF`Bh@b@bBfDbBpAjBhChCxC~@hAhBl@xEdFfAh@|BxAhB|@|@|@ZLjHfBz@?z@Yt@s@BEJOFKj@{@zBcEh@gCLaBH_@`AsDA}Dx@eFNgBBeHA_CG}GBMR{APg@PONKfCc@p@_@d@i@x@wARWrBq@tAy@bA]zAOXAbCKh@Qz@i@zAaArEwAVAvBUd@I~@@jATZJNDREPQVk@j@_A`Ae@jAQf@Cf@DNHLDP?^K^O`@u@fA}BHG`D_CzBuAt@iA^aAj@wAh@m@|A}@v@[HKFQD[@[Ci@Cs@BWDSFKHKRIjB?l@Mz@q@f@s@f@cAb@y@b@m@t@e@xA_@j@Gf@ONGJQ`@eAX[VUf@It@OXMLKv@q@|C}BVs@LeALi@V[\\WT]ZaBR_@NYZUxAk@pAO\\Eb@CvBi@xB_Bt@eAz@q@vAcBzBcA\\W\\i@Hq@?{AScD?S@_@Dk@?MJSRa@X[ZUrBcAnBk@^ARHJFfAnANJP@h@Iz@[dBcAZGf@GtGMlDd@t@LDAx@EFAbAWt@c@PK~@iAxAqCNo@@EBk@Fa@JWN[TURMn@OpFOt@KnB[p@WvCkBN_@JId@e@dA}BbAcAxEeCxBs@dCsBd@o@^{@Ha@Pg@Bc@?O?M@sA@s@`@oEEw@Fq@^uAHiBUuARsB?oF@c@Li@J_@zBcFL_@?S?WGSQa@Sm@OYSU]Mm@Oo@GQGGI?WBc@?k@Gk@GMMQQQUMYEYA[BUFMHKJq@dAOHQDUAe@IQ@QFGJQr@KNSJy@JKCIEEKQ_AISKIMGQ?OBMF_Az@w@b@KBKAECEEg@iBMOWQ[M]?}ADoBLOAIAGECI?G?I^iBRe@pBgDXWVONINONUJ_@R_AL[NYVWhAa@FGJKDODY@[?{BFcBDiBDa@H_@\\w@H[RyAF_@FQHOt@y@FKDQBG?IAKAMAIEIGGICICGAw@EaAKSAI@IDc@X_@TA@G@C?C?CACACCCCACAAAE?C?E?E@GPo@Hk@FaABo@BQ@M@GDGBCDCl@]FEFIHSF]HmAB[DYvByFH[DUFa@Hs@HeABQDMBKFMJQPYLQDIBI@I?I?KAKCQCMEMEIGGGGKAMASAS@M?QA_@CQAOEwDq@OEOIOKm@m@KIMEMCUCc@E[GMEOIQKgAy@IKIOGMEQCO_@mDCUAQ?OAM@I@KBIFGFEbAa@PGZOf@YVQPKPS^k@PWJOLMPORKVMFEFGHKf@uADGDKJMj@s@JKJGFEJCLCJAJ?NBJ@F?FAFCDEDEFGHQHUFQFSBQ@S@S?W?SCSCSEQEMCK?IAG@I@IBKBKDIBGBI@K@M@[H_A]_JDSN_A`@w@X]`@g@VYtBiClA}@x@_@vBi@`AMPCnDA`CSlAI`C[pCi@nD{@rBy@bFsBrAcBhDcCl@m@zAgD`G}KtCmGzEaIn@y@VWFGxAsAp@Sn@HhC~AzCjBzAp@~@LdDQPBHCj@Ij@c@|@uALWpAcBtAqA`Ae@~DaAt@UBAfHiIDA^a@`EeEVUvE{EzCaDfAeApAmAFG`DaDf@[`@U\\OZIrAYpAU`B_@rAi@|@o@RSTYX[h@w@T]b@q@fJkOv@uA`CyD|DkAjBc@lBe@dBWdFaA\\GzDo@XGPEx@]VOr@k@f@}@x@mBv@kAt@gApAmAtCu@hCsBxAaAb@OzAyAl@W|EwAx@_@r@g@`@UpDiCxIaHjDgBrA}BbFwFhEeGvGqMl@}B^yAFKdAgBl@]\\UnC[lD_ApGkGtA}@nDeAl@_@^o@b@cCXw@dDqF~@}@x@_@fBYhBRt@EvEs@~Aq@xAaAZo@RqABOF]b@mA^g@bAg@XYPe@BwA@UBSHULOj@a@NSLUFOBODe@?KNqCN}@Rc@Pg@Ra@LOHOFOFYHWFSJQLMROj@Yf@Q^MVGVCVCd@EVCNETKPIXUXYX[X]`AeBdAkB|@uB\\_ABITo@Lc@Da@Fg@Ba@BmAAe@C[E]Km@AEOs@Mk@So@e@_BESEUAS?WBgC@eCB_@FYJ[JWNUNKNILCNCL?L@J@LDPFVHPBP@X?ZEd@KVITKXQNSJQ??H[DWD[?U?YEe@?Q?QBOBODOHKFIHGJEJENCLCtAKj@E\\CRCRCLELGNKNMRUrA_BxFaHV_@\\k@f@mA|AeHDQ`@qA`DoFtBmDX_@HIJILGLGLC~Ba@jAo@dIqGdAuAz@gBn@qBz@gDR}ALqAC_CCo@C_@Ec@Ic@EUUw@Y{@O_@O][k@_@c@_@_@_@Yy@c@m@Y_@SWS]][_@[_@W[QYMUO]a@}@{@qBc@}@a@w@g@w@m@w@a@e@k@m@_BoAoAw@sC{AEEMIQQMSS]Se@]eAg@sAQe@Sa@[k@q@mAUg@Oe@Uu@]oAUeAQk@Qg@Ug@_@w@u@}AaGwLsAuC{@aBa@w@]o@[e@[a@[[_@WyEwC{BwAWQUSWWQUMQIMMQQ]Q_@M_@Kc@Kk@Im@Ge@AYAU?_@?q@?gCBiJ?o@?w@?Y@gE@sF?k@?I@SDg@Ho@lAaINeAH_AHgAHuBDiBBs@Be@De@Js@bAsHLu@r@eFLcAJ{@Fq@Fo@Bi@Bq@BeABaBFeDFuBFeAFu@LcA\\eCj@eDLs@Le@Pe@Pe@Rc@zA_CxB}CRc@Pe@Lg@Fg@Ba@@i@Cm@QgCKkACk@A]?W@_@@_@LeDB}@@a@?Q?O?c@AgBIcF?m@@o@Dk@Fi@Fg@Ha@H_@J]L_@\\}@lAqCpA{CPg@Ja@Je@Hi@Dk@@i@@iABmC@m@B[@WDWD_@XkBR{AFi@Dc@Bi@@g@?m@BqEAaA?u@EeAGuAQcCGy@Ig@Ii@Ok@Sk@O]S[Y_@eBwBk@m@SYSUMUOWO]Si@c@oAo@aBK]I[G]Ge@E]Ka@Mk@Su@Ui@Sc@a@y@kBcDQ[KYM_@I]Ga@Gq@K}@Ia@K]M[OWU_@_@c@SWMWMWM[Ka@I]Ma@eD_JK]Ga@E]C_@?c@?c@FiB^wLFqBDq@Do@PsCd@_IH_ADYD[H_@H[La@Xy@d@qAVs@Lc@F[lB}JHc@BYB[@]?_@Aa@A_@Eg@Eg@Ki@I_@Ma@Qe@Sa@Ua@W_@[]a@_@[S_@Se@Qa@Mc@Iu@GcHs@qGm@_Gi@}@Ko@G]GWEWIUKWK[SYS[Y[_@Y_@S]Q_@Qe@Ma@K]Ga@Ge@SeBc@yEKkAGc@Ga@Ie@Mg@Oe@Uo@Ui@]m@c@o@_AsAWu@Uk@Ui@c@y@M[M[IYK[S{@YeAG]G[Ec@Ee@Cm@A]?Y?_@@a@Dm@BMBIJApCe@BABCBE@GBc@@e@BU@QDODQL]d@wAVw@H[DWBY\\{FLcBDk@?g@Gs@_@qDEw@AiA@y@Bc@f@iH\\sFDcA@cAAcAEcAa@sFu@iJgDuPCw@Dg@]{KAoACWEo@YiAUi@Wg@c@o@c@c@YSWQc@Us@S_AMsCI_AGi@EeAQcAWaAc@o@a@g@g@g@o@}@yAWc@_@w@Se@[}@]sAS_A[sBEYKa@Uy@Oe@[s@oN}ZQ_@iFgL_CwE}C{GwCmGsAyCoDwHs@_BcA{BmBaEaD}GaCiF}C{GcHgO}G_OMWiG}MuCeGc@}@iDuHuJ_ToJqSwFuLoEoJyFiMo@wAoAcCCEiAcCmBaEw@iBiAqCOYkBcE{@gBs@{A[s@a@{@[q@_@w@]s@g@gAIQ_AuB{@iBe@eAa@}@Ug@{@iBy@iBu@aBSc@ACc@aAQ_@Q_@Sa@"
+    },
+    "details": {
+      "shortTitle": "Carmel Valley Village to Greenfield",
+      "subtitle": "County G16 — Carmel Valley Village to Elm Avenue at El Camino Real, Greenfield",
+      "region": "Monterey County, California",
+      "highway": "County G16",
+      "state": "CA",
+      "surface": "paved",
+      "difficulty": "Technical",
+      "roadNotes": "Expect narrow bends and uneven pavement. Check Monterey County road closures before departure. The ride ends at El Camino Real, west of US 101.",
+      "waypoints": [
+        {
+          "lat": 36.479953,
+          "lng": -121.732753
+        },
+        {
+          "lat": 36.44457,
+          "lng": -121.67851
+        },
+        {
+          "lat": 36.37858,
+          "lng": -121.56389
+        },
+        {
+          "lat": 36.34181,
+          "lng": -121.50746
+        },
+        {
+          "lat": 36.27123,
+          "lng": -121.4038
+        },
+        {
+          "lat": 36.317806,
+          "lng": -121.240869
+        }
+      ],
+      "sources": [
+        "https://motorcycleroads.com/motorcycle-roads/california/carmel-valley-road-south-of-monterey",
+        "https://cahighways.org/CR-G16.html",
+        "https://www.countyofmonterey.gov/Home/Components/News/News/12197/14263?widgetId=11989"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Carmel Valley Village",
+      "endName": "Elm Avenue at El Camino Real, Greenfield"
+    }
+  }
+]

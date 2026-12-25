@@ -152,7 +152,7 @@ Hold for two relevant licensed ground photographs. Geotag searches near the corr
 
 ## California road audit · December 24, 2026
 
-[Six new stop sequences](catalog/research/california.json) derived from the named steps of the California research drafts. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Each has six stops with at most 1 m of reported snap and no marked U-turns. No corridor hits against 359 public and 29 staged paths or one another. The validator rejects all six for missing rider references. Verify access and obtain two licensed photos per ride before staging.
+[Six new stop sequences](catalog/research/california.json) derived from the named steps of the California research drafts. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Each has six stops with at most 1 m of reported snap and no marked U-turns. No corridor hits against 359 public and 29 staged paths or one another. The initial validator run rejected all six for missing rider references. [G16 has since passed in a separate batch](catalog/README.md#california--december-24-2026). Verify access and obtain two licensed photos per ride before staging.
 
 | Historical lead | Revised km | Findings |
 | --- | ---: | --- |
