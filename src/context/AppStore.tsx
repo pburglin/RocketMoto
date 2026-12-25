@@ -340,6 +340,7 @@ function Store({
       if (state.activeUserId === userId) return;
       gpsRequests.cancel();
       // Returning to guest mode must not trigger a fresh browser permission prompt.
+      if (userId === null) hadSignedInSession.current = true;
       autoGpsAttemptedRef.current = userId === null;
       setGpsLocation(null);
       setToast(null);
@@ -351,7 +352,7 @@ function Store({
         notify('Viewing as guest');
       }
     },
-    [gpsRequests, notify, state.activeUserId, state.users],
+    [gpsRequests, hadSignedInSession, notify, state.activeUserId, state.users],
   );
 
   const updateProfile = useCallback(
@@ -405,6 +406,7 @@ function Store({
         autoGpsAttemptedRef.current = false;
       }
       if (!activeUser) {
+        if (enabled) hadSignedInSession.current = false;
         setGuestUseCurrentLocation(enabled);
         notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);
         return true;
@@ -416,7 +418,7 @@ function Store({
       notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);
       return true;
     },
-    [activeUser, gpsRequests, notify],
+    [activeUser, gpsRequests, hadSignedInSession, notify],
   );
 
   const setAutoRoadRouting = useCallback(
@@ -459,6 +461,11 @@ function Store({
   const requestGpsLocation = useCallback(
     async (options?: { auto?: boolean }): Promise<{ ok: boolean; message: string }> => {
       const isAuto = Boolean(options?.auto);
+      // Restored Explore preferences can request GPS on any visit, independently of Home.
+      // After sign-out, only explicit guest opt-in can resume automatic requests.
+      if (isAuto && (!useCurrentLocation || (state.activeUserId === null && hadSignedInSession.current))) {
+        return { ok: false, message: '' };
+      }
       if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
         return {
           ok: false,
@@ -475,7 +482,7 @@ function Store({
         }
       });
     },
-    [gpsRequests, notify],
+    [gpsRequests, hadSignedInSession, notify, state.activeUserId, useCurrentLocation],
   );
 
   const tryAutoGpsOnHome = useCallback(() => {
@@ -1823,6 +1830,7 @@ function Store({
         setGpsLocation(null);
       } else autoGpsAttemptedRef.current = false;
       if (!userId) {
+        if (enabled) hadSignedInSession.current = false;
         setGuestUseCurrentLocation(enabled);
         notify(`Current location ${enabled ? 'enabled' : 'disabled'}`);
         return true;

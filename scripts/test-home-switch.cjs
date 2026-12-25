@@ -15,7 +15,7 @@ async function checkSwitch(browser, width, origin) {
       value: { getCurrentPosition: (yes, no) => window.callbacks.push({ yes, no }) },
     });
   });
-  const response = Promise.withResolvers();
+  let response = Promise.withResolvers();
   const address = 'Synthetic late address';
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
@@ -81,8 +81,40 @@ async function checkSwitch(browser, width, origin) {
   await page.getByText(/Location permission denied/).first().waitFor();
   await manual();
   assert.equal(await page.getByText(/Location permission denied/).count(), 0);
+  await page.goto(origin + '/search');
+  await button('Switch demo rider').click();
+  await page.getByRole('menuitem', { name: 'Browse as guest' }).click();
+  const near = page.locator('.explore-origin-row').getByRole('button', { name: 'Near me' });
+  const countGps = () => page.evaluate(() => window.callbacks.length);
+  await near.click();
+  await deliver((await countGps()) - 1);
+  await switchTo(0);
+  const query = page.getByPlaceholder('Route name, region, keyword...');
+  await query.fill('private rider query');
+  await page.waitForLoadState('networkidle');
+  const before = await countGps();
+  await button('Switch demo rider').click();
+  await page.getByRole('menuitem', { name: 'Browse as guest' }).click();
+  await page.waitForLoadState('networkidle');
+  assert.equal(await query.inputValue(), '');
+  assert.equal(await countGps(), before, 'guest Near me must not replay on sign-out');
+  await near.click();
+  assert.equal(await countGps(), before + 1);
+  await deliver(before);
+
+  response = Promise.withResolvers();
+  const field = page.getByLabel('Set origin city, ZIP, or coordinates');
+  await field.fill(address);
+  const lookup = page.waitForRequest(r => new URL(r.url()).searchParams.get('q') === address);
+  await button('Apply origin').click();
+  await lookup;
+  await field.fill('Preserve this edit');
+  response.resolve();
+  await page.waitForLoadState('networkidle');
+  assert.equal(await field.inputValue(), 'Preserve this edit');
+  assert.doesNotMatch(await page.locator('body').innerText(), /STALE/);
   await page.close();
-  console.log('Home location and rider switch checks passed at', width);
+  console.log('Home and Explore location and rider switch checks passed at', width);
 }
 
 (async () => {

@@ -1052,7 +1052,11 @@ function SearchResultsInner({
               type="text"
               className="input"
               value={locationInput}
-              onChange={(e) => setLocationInput(e.target.value)}
+              onChange={(e) => {
+                originLookupTokenRef.current += 1;
+                setLocationInput(e.target.value);
+                setLocationMsg(null);
+              }}
               placeholder="Set origin: city, ZIP, or lat,lng"
               aria-label="Set origin city, ZIP, or coordinates"
             />
