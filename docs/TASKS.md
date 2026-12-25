@@ -5,6 +5,7 @@
 Work top to bottom within each priority. Keep IDs stable when reordering. Update this file at handoff, review, release or blockage. Unchecked means queued unless marked in progress, in review or blocked. Record the next action and evidence beside each active ID. Check off only after verification. Keep a dated completion history.
 
 ## Delivery review · 2026-12-25
+- RM-001/003/107/301. GitHub main a42b454 and Netlify 6b2eaab7bbd055fa5ee34193 verified. Live Chrome passed NV 225 and UT 210 fixtures at both widths including offline GPX. FHWA two-way checks bring staged direction to 24/65. Both live OSRM and Commons reports refreshed, 34/34 batches and 834 tests passed. Draft ownership and publication remain open.
 - RM-001/003/301. [NV 225 and UT 210](catalog/README.md#nevada-and-utah-return-endpoints--december-25-2026) corrected return endpoints passed local Chrome at 390 and 1366 px, 22 tracks and 20 connectors per width, typecheck, build and 834 tests.
 - RM-001/003/301. GitHub main 4e48189 and Netlify 6b2eaa25b9d7086052cb88fb verified. Offline files matched. All nine staged fixtures passed deployed Chrome checks at 390 and 1366 px.
 - RM-001/003/301. [Arizona reverse tracks](catalog/README.md#separate-arizona-reverse-tracks--december-25-2026) remove five reported U-turns across SR 86, SR 92 and US 89. SR 80 and Ruby Road remain held. All nine drafts passed local Chrome at 390 and 1366 px, 18 trip tracks and 16 connectors per width, 834 tests, typecheck and build. No publication or direction metadata changes.

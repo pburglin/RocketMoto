@@ -66,6 +66,7 @@
       "mountain"
     ],
     "details": {
+      "direction": "either",
       "shortTitle": "Mountain City Highway",
       "subtitle": "SR 225 — Elko to Owyhee",
       "region": "Elko County, NV",
