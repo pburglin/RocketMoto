@@ -207,8 +207,15 @@ test('conditions migration 20261224000300 exists with RLS/triggers and rollback 
   assert.match(rollbackSql, /drop table if exists public\.route_conditions/i);
   assert.match(rollbackSql, /drop function if exists public\.list_pending_route_conditions\(integer\)/i);
 
-  // Reviewer notes and reviewer IDs must NOT be readable via public/anon/authenticated SELECT
-  assert.match(sql, /revoke select on public\.route_conditions from public, anon, authenticated/i);
+  // Reviewer notes and reviewer IDs must NOT be readable via public/anon/authenticated SELECT,
+  // and default table privileges (including UPDATE/DELETE) are revoked with no later UPDATE/DELETE grants.
+  const revokeMatch = sql.match(/revoke all on table public\.route_conditions from public, anon, authenticated\s*;/i);
+  assert.ok(revokeMatch, 'Expected REVOKE ALL ON TABLE public.route_conditions FROM public, anon, authenticated');
+  const afterRevoke = sql.slice(revokeMatch.index + revokeMatch[0].length);
+  assert.doesNotMatch(
+    afterRevoke,
+    /grant\s+[^;]*\b(?:update|delete)\b[^;]*\bon\s+(?:table\s+)?public\.route_conditions\b/i,
+  );
   const grantMatch = sql.match(/grant select\s*\(([\s\S]*?)\)\s*on public\.route_conditions to anon, authenticated/i);
   assert.ok(grantMatch, 'Expected column-level SELECT grant on public.route_conditions');
   assert.doesNotMatch(grantMatch[1], /\bmoderation_note\b/i);

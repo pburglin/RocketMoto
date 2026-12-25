@@ -1,0 +1,281 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  DUP_ENDPOINT_METERS,
+  classifyEndpointMatch,
+  isEndpointDup,
+  reconcileEntriesAgainstCatalog,
+} from '../scripts/catalog-reconcile.mjs';
+
+const A = { lat: 34.1000, lng: -112.1000 };
+const B = { lat: 34.2500, lng: -111.9500 };
+const C = { lat: 35.4000, lng: -111.6000 };
+const D = { lat: 35.5500, lng: -111.4000 };
+// ~22 m north of A / B (well within 100 m DUP_ENDPOINT_METERS)
+const A_NEAR = { lat: 34.1002, lng: -112.1000 };
+const B_NEAR = { lat: 34.2502, lng: -111.9500 };
+// ~500 m north of A (outside 100 m)
+const A_FAR = { lat: 34.1045, lng: -112.1000 };
+
+test('classifyEndpointMatch distinguishes forward, reverse, both (loop), and non-match', () => {
+  const fwd = classifyEndpointMatch(A, B, A_NEAR, B_NEAR, DUP_ENDPOINT_METERS);
+  assert.ok(fwd);
+  assert.equal(fwd.direction, 'forward');
+  assert.ok(fwd.matchedMaxMeters <= DUP_ENDPOINT_METERS);
+
+  const rev = classifyEndpointMatch(A, B, B_NEAR, A_NEAR, DUP_ENDPOINT_METERS);
+  assert.ok(rev);
+  assert.equal(rev.direction, 'reverse');
+  assert.ok(rev.matchedMaxMeters <= DUP_ENDPOINT_METERS);
+
+  const loop = classifyEndpointMatch(A, A_NEAR, A_NEAR, A, DUP_ENDPOINT_METERS);
+  assert.ok(loop);
+  assert.equal(loop.direction, 'both');
+
+  assert.equal(classifyEndpointMatch(A, B, A_FAR, B_NEAR, DUP_ENDPOINT_METERS), null);
+  assert.equal(classifyEndpointMatch(null, B, A, B, DUP_ENDPOINT_METERS), null);
+  assert.equal(classifyEndpointMatch({ lat: NaN, lng: -112 }, B, A, B, DUP_ENDPOINT_METERS), null);
+  assert.equal(isEndpointDup(A, B, B_NEAR, A_NEAR), true);
+  assert.equal(isEndpointDup(A, B, C, D), false);
+});
+
+test('reconcileEntriesAgainstCatalog emits row-level results for forward, reverse, loop, and unmatched without false clearance', () => {
+  const entries = [
+    {
+      source: 'batch_a.sql',
+      title: 'Synthetic Ridge Run',
+      state: 'AZ',
+      start: A,
+      end: B,
+      distanceKm: 22,
+      hasRiderSource: true,
+    },
+    {
+      source: 'batch_a.sql',
+      title: 'Historical Renamed Westbound',
+      state: 'AZ',
+      start: B_NEAR,
+      end: A_NEAR,
+      distanceKm: 22,
+      hasRiderSource: false,
+    },
+    {
+      source: 'batch_b.sql',
+      title: 'Synthetic Loop Track',
+      state: 'UT',
+      start: C,
+      end: C,
+      distanceKm: 30,
+      hasRiderSource: true,
+    },
+    {
+      source: 'batch_b.sql',
+      title: 'Historical Unmatched With Ends',
+      state: 'CO',
+      start: C,
+      end: D,
+      distanceKm: 40,
+      hasRiderSource: true,
+    },
+    {
+      source: 'batch_b.sql',
+      title: 'Historical Unmatched No Ends',
+      state: 'NV',
+      start: null,
+      end: null,
+      distanceKm: 18,
+      hasRiderSource: false,
+    },
+  ];
+
+  const catalog = [
+    { id: 'live-1', title: 'Synthetic Ridge Run', state: 'AZ', start: A_NEAR, end: B_NEAR, distanceKm: 22 },
+    { id: 'live-2', title: 'Live Loop Name', state: 'UT', start: C, end: C, distanceKm: 30 },
+  ];
+
+  const result = reconcileEntriesAgainstCatalog(entries, catalog);
+
+  assert.equal(result.totalEntries, 5);
+  assert.equal(result.matchedByTitleCount, 1);
+  assert.equal(result.matchedByEndpointOnlyCount, 2);
+  assert.equal(result.matchedReverseEndpointCount, 1);
+  assert.equal(result.ambiguousCount, 0);
+  assert.equal(result.unmatchedCount, 2);
+  assert.equal(result.missingCount, 2);
+  assert.equal(result.clearedCount, 0);
+  assert.equal(result.rows.length, 5);
+
+  // Every row must refuse false import clearance.
+  for (const row of result.rows) {
+    assert.equal(row.clearedForImport, false);
+  }
+
+  // Row 0: clean exact title + forward endpoint match.
+  assert.equal(result.rows[0].status, 'matched');
+  assert.equal(result.rows[0].matchType, 'title_exact');
+  assert.equal(result.rows[0].direction, 'forward');
+  assert.equal(result.rows[0].liveId, 'live-1');
+  assert.equal(result.rows[0].needsReview, false);
+
+  // Row 1: reverse endpoint-only match (title differs).
+  assert.equal(result.rows[1].status, 'matched');
+  assert.equal(result.rows[1].matchType, 'endpoint_reverse');
+  assert.equal(result.rows[1].direction, 'reverse');
+  assert.equal(result.rows[1].liveId, 'live-1');
+  assert.equal(result.rows[1].needsReview, true);
+  assert.ok(result.rows[1].reviewReasons.includes('reverse_endpoint_match'));
+  assert.ok(result.rows[1].reviewReasons.includes('endpoint_match_title_differs'));
+
+  // Row 2: loop endpoint match ('both').
+  assert.equal(result.rows[2].status, 'matched');
+  assert.equal(result.rows[2].matchType, 'endpoint_both');
+  assert.equal(result.rows[2].direction, 'both');
+  assert.equal(result.rows[2].liveId, 'live-2');
+  assert.equal(result.rows[2].needsReview, true);
+  assert.ok(result.rows[2].reviewReasons.includes('loop_endpoint_match'));
+
+  // Row 3: unmatched with valid endpoints.
+  assert.equal(result.rows[3].status, 'unmatched');
+  assert.equal(result.rows[3].matchType, 'unmatched');
+  assert.equal(result.rows[3].needsReview, true);
+  assert.ok(result.rows[3].reviewReasons.includes('no_catalog_match_requires_corridor_review'));
+  assert.equal(result.rows[3].reviewReasons.includes('missing_endpoints'), false);
+
+  // Row 4: unmatched with missing endpoints.
+  assert.equal(result.rows[4].status, 'unmatched');
+  assert.equal(result.rows[4].needsReview, true);
+  assert.ok(result.rows[4].reviewReasons.includes('missing_endpoints'));
+
+  assert.equal(result.byFile['batch_a.sql'].matchedReverseEndpoint, 1);
+  assert.equal(result.summary.matchedCount + result.summary.ambiguousCount + result.summary.unmatchedCount, 5);
+});
+
+test('reconcileEntriesAgainstCatalog flags ambiguous title, ambiguous endpoint, and title-endpoint conflict', () => {
+  const entries = [
+    {
+      source: 'hist.sql',
+      title: 'Shared Canyon Pass',
+      state: 'CO',
+      start: C,
+      end: D,
+      distanceKm: 25,
+    },
+    {
+      source: 'hist.sql',
+      title: 'Unlisted Alias Track',
+      state: 'AZ',
+      start: A,
+      end: B,
+      distanceKm: 22,
+    },
+    {
+      source: 'hist.sql',
+      title: 'Conflicting Title Route',
+      state: 'AZ',
+      start: A,
+      end: B,
+      distanceKm: 22,
+    },
+  ];
+
+  const catalog = [
+    { id: 'title-dup-1', title: 'Shared Canyon Pass', state: 'CO', start: C, end: D, distanceKm: 25 },
+    { id: 'title-dup-2', title: '  shared   canyon pass ', state: 'UT', start: A_FAR, end: D, distanceKm: 26 },
+    { id: 'ep-fwd', title: 'Live Forward Name', state: 'AZ', start: A_NEAR, end: B_NEAR, distanceKm: 22 },
+    { id: 'ep-rev', title: 'Live Reverse Name', state: 'AZ', start: B_NEAR, end: A_NEAR, distanceKm: 22 },
+    { id: 'conflict-title', title: 'Conflicting Title Route', state: 'AZ', start: C, end: D, distanceKm: 22 },
+  ];
+
+  const result = reconcileEntriesAgainstCatalog(entries, catalog);
+
+  assert.equal(result.ambiguousCount, 3);
+  assert.equal(result.matchedByTitleCount, 0);
+  assert.equal(result.matchedByEndpointOnlyCount, 0);
+  assert.equal(result.missingCount, 0);
+  assert.equal(result.clearedCount, 0);
+  assert.equal(result.matchedCatalogIds.size, 0);
+
+  // Ambiguous title match preserves all candidate IDs without claiming only the first.
+  const r0 = result.rows[0];
+  assert.equal(r0.status, 'ambiguous');
+  assert.equal(r0.matchType, 'title_ambiguous');
+  assert.equal(r0.liveId, null);
+  assert.deepEqual(r0.candidateLiveIds.sort(), ['conflict-title', 'title-dup-1', 'title-dup-2']);
+  assert.ok(r0.reviewReasons.includes('multiple_title_matches'));
+  assert.equal(r0.clearedForImport, false);
+
+  // Ambiguous endpoint match preserves forward and reverse directions per candidate.
+  const r1 = result.rows[1];
+  assert.equal(r1.status, 'ambiguous');
+  assert.equal(r1.matchType, 'endpoint_ambiguous');
+  assert.equal(r1.liveId, null);
+  assert.ok(r1.candidateLiveIds.includes('ep-fwd'));
+  assert.ok(r1.candidateLiveIds.includes('ep-rev'));
+  assert.ok(r1.reviewReasons.includes('multiple_endpoint_matches'));
+  assert.ok(r1.reviewReasons.includes('reverse_endpoint_candidate'));
+  assert.equal(r1.candidates.find((c) => c.id === 'ep-fwd')?.direction, 'forward');
+  assert.equal(r1.candidates.find((c) => c.id === 'ep-rev')?.direction, 'reverse');
+
+  // Title-vs-endpoint conflict is ambiguous instead of silently trusting title.
+  const r2 = result.rows[2];
+  assert.equal(r2.status, 'ambiguous');
+  assert.equal(r2.matchType, 'title_endpoint_conflict');
+  assert.equal(r2.liveId, null);
+  assert.ok(r2.candidateLiveIds.includes('conflict-title'));
+  assert.ok(r2.candidateLiveIds.includes('ep-fwd'));
+  assert.ok(r2.candidateLiveIds.includes('ep-rev'));
+  assert.ok(r2.reviewReasons.includes('title_and_endpoint_conflict'));
+
+  // All involved catalog IDs are tracked as ambiguous.
+  for (const id of ['title-dup-1', 'title-dup-2', 'ep-fwd', 'ep-rev', 'conflict-title']) {
+    assert.equal(result.ambiguousCatalogIds.has(id), true);
+  }
+  assert.equal(result.byFile['hist.sql'].ambiguous, 3);
+});
+
+test('reconcileEntriesAgainstCatalog flags reverse same-title, state mismatch, distance mismatch, and empty titles', () => {
+  const entries = [
+    {
+      source: 'edge.sql',
+      title: 'Reversed Same Title',
+      state: 'CO',
+      start: A,
+      end: B,
+      distanceKm: 20,
+    },
+    {
+      source: 'edge.sql',
+      title: '   ',
+      state: 'AZ',
+      start: null,
+      end: null,
+      distanceKm: 10,
+    },
+  ];
+
+  const catalog = [
+    { id: 'rev-same', title: 'Reversed Same Title', state: 'UT', start: B_NEAR, end: A_NEAR, distanceKm: 30 },
+    { id: 'blank-title', title: '', state: 'AZ', start: null, end: null, distanceKm: 10 },
+  ];
+
+  const result = reconcileEntriesAgainstCatalog(entries, catalog);
+
+  assert.equal(result.matchedByTitleCount, 1);
+  assert.equal(result.matchedReverseEndpointCount, 1);
+  assert.equal(result.unmatchedCount, 1);
+  assert.equal(result.clearedCount, 0);
+
+  const r0 = result.rows[0];
+  assert.equal(r0.status, 'matched');
+  assert.equal(r0.direction, 'reverse');
+  assert.equal(r0.needsReview, true);
+  assert.equal(r0.clearedForImport, false);
+  assert.ok(r0.reviewReasons.includes('reverse_endpoint_match'));
+  assert.ok(r0.reviewReasons.includes('state_mismatch'));
+  assert.ok(r0.reviewReasons.includes('distance_mismatch'));
+
+  const r1 = result.rows[1];
+  assert.equal(r1.status, 'unmatched');
+  assert.equal(r1.liveId, null);
+  assert.ok(r1.reviewReasons.includes('missing_endpoints'));
+});

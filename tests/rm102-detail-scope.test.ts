@@ -423,5 +423,11 @@ test('Account, AppStore, and SearchResults wire scoped cold and transition detai
   assert.match(store, /onScopedRoute/);
 
   const search = readFileSync('src/pages/SearchResults.tsx', 'utf8');
-  assert.match(search, /if \(selectedRouteIdRef\.current\)/);
+  assert.match(
+    search,
+    /const routeId =\s*overrides && 'selectedRouteId' in overrides\s*\?\s*overrides\.selectedRouteId\s*:\s*selectedRouteIdRef\.current;/,
+  );
+  assert.match(search, /if \(routeId\)\s*\{\s*snapshot\.selectedRouteId = routeId;\s*\}/);
+  assert.match(search, /onClickCapture=\{\(e\) => handleCardClickCapture\(route\.id, e\)\}/);
+  assert.match(search, /persistCurrentScroll\(\{\s*selectedRouteId: routeId,\s*selectedLinkIndex:/);
 });

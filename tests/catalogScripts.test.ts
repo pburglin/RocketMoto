@@ -379,8 +379,10 @@ test('reconciler duplicate group and SQL reconciliation surface duplicate produc
     [{ source: 'pkg.sql', title: 'Same Title', state: 'AZ', start: SYNTH_START, end: SYNTH_END }],
     catalog.slice(0, 2),
   );
-  assert.equal(rec.matchedByTitleCount, 1);
-  assert.deepEqual(rec.matchedByTitle[0].allLiveIds, ['id-1', 'id-2']);
+  assert.equal(rec.matchedByTitleCount, 0);
+  assert.equal(rec.ambiguousCount, 1);
+  assert.deepEqual(rec.rows[0].candidateLiveIds, ['id-1', 'id-2']);
+  assert.equal(rec.rows[0].clearedForImport, false);
 });
 
 test('RM-107 coverage summary matches src/lib/rideBriefing.ts contract and target', () => {

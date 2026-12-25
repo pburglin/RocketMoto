@@ -1,0 +1,160 @@
+# RM-003 Official Road Evidence
+
+Verification date: `2026-12-24`
+Scope: RocketMoto-v2 (`RM-003 · Geometry audit`) for **FR 300 Mogollon Rim**, **Middlemarch Road**, **Swift Trail**, and **Moki Dugway**.
+
+> **No tracks copied.** This document records named roads, junctions, surface extents, vehicle/motorcycle rules, seasonal/detour risks, source limits, and ordered path-audit checks.
+
+## Web access limits and verification methodology
+
+- **Tool limitation:** Only built-in `search_web` was available in this session. Direct HTTP page fetching is unavailable, and shell/`curl` commands were disallowed. `search_web` returns synthesized summaries and `vertexaisearch.cloud.google.com/grounding-api-redirect/...` links rather than raw HTML or PDFs.
+- **What could not be verified directly:**
+  - Full raw HTML text, PDF contents, or official **Motor Vehicle Use Maps (MVUMs)** for Coconino NF, Apache-Sitgreaves NF, and Coronado NF.
+  - Live, day-of-ride road status, emergency closures, fire restrictions, or construction detours.
+  - Exact sub-milepost paved/gravel transitions where only summary ranges or secondary sources appeared in search snippets.
+  - Stored RocketMoto-v2 route geometry (no tracks were read or copied).
+- **Direct canonical URLs returned verbatim in search output** are listed below as *Confirmed URL*. Where `search_web` only returned a redirect link without exposing the raw target URL verbatim, the agency domain is noted as *Redirect-only (target URL not exposed by tool)*.
+
+---
+
+## 1. FR 300 · Mogollon Rim (Rim Road / Old Rim Road, AZ)
+
+- **Managing agencies:** USDA Forest Service — Coconino National Forest (Mogollon Rim Ranger District, 928-477-2255) and Apache-Sitgreaves National Forests (Black Mesa Ranger District, 928-535-7300).
+- **Named road:** Forest Road 300 (`FR 300`), also referred to as **Rim Road** or **Old Rim Road**.
+- **Repository context (`docs/TASKS.md`):** Live FR 300 path is recorded as `69.771 km` (~`43.35 mi`) and marked verified. Do **not** restore the obsolete `130.63 km` draft.
+- **Approximate corridor length (web sources):** ~`40–42 mi` along the edge of the Mogollon Rim (secondary sources; aligns closely with `69.771 km` including approaches, pending raw track inspection).
+- **Key junctions (from search summaries):**
+  - **Western terminus:** Near **SR 87** north of Pine/Strawberry (near Clints Well / Mogollon Rim Ranger District).
+  - **Eastern terminus:** **SR 260**, directly across from the Rim Visitor Information Station (~`25–26 mi` west of Heber / ~`30 mi` east of Payson).
+  - **Intermediate intersections / landmarks:** FR 105 (Woods Canyon Lake turnoff), FR 141, FR 147, General Crook Trail (Trail 140), Bear Canyon Lake access, Mogollon Campground, Woods Canyon Vista.
+- **Paved vs. dirt extent:**
+  - Primarily **graded dirt / gravel forest road** across the rim.
+  - Initial section north from SR 260 toward the Woods Canyon Lake turnoff is cited as **paved** for the first ~`3.3 mi` (cited in a secondary hiking guide excerpt; official USFS confirmation of the exact paved-to-gravel milepost was not directly fetched).
+- **Motorcycle restrictions & vehicle rules:**
+  - Coconino / Apache-Sitgreaves forest roads enforce **MVUM** rules requiring **highway-legal vehicles** unless specific trails/roads are designated otherwise.
+  - No blanket motorcycle prohibition appeared in search summaries.
+  - Heavy **logging / timber truck traffic** operates along FR 300 for watershed/timber projects.
+- **Seasonal closures & detour risks:**
+  - High elevation (~`7,000–7,500 ft`): subject to **seasonal winter snow/ice closures** and **wet-weather administrative closures** (secondary sources cite typical dry window mid-May through October; verify live dates before travel).
+  - **Detour risk:** Closed winter/wet gates or "avoid unpaved" routing can snap the path onto paved **SR 260** / **SR 87** or divert onto parallel timber/spur roads (FR 141, FR 147, FR 105, or historic General Crook Trail alignments) instead of FR 300.
+- **Canonical official URLs:**
+  - *Confirmed URL:* `https://www.fs.usda.gov/alerts/asnf/alerts-notices` (Apache-Sitgreaves NF Alerts & Notices)
+  - *Confirmed URL:* `https://www.fs.usda.gov/recmain/coconino/recreation` (Coconino NF Current Conditions & Road Status)
+  - *Redirect-only (target URL not exposed by tool):* Additional `fs.usda.gov` FR 300 / Woods Canyon / Rim Visitor Information pages returned via `vertexaisearch.cloud.google.com` redirects.
+- **Evidence limits:** Official Coconino/Apache-Sitgreaves MVUM PDFs were not opened; exact paved mileage near SR 260 and SR 87, plus exact forest-boundary milepost, remain to be confirmed from primary maps/pages.
+
+---
+
+## 2. Middlemarch Road (FR 345, Dragoon Mountains, AZ)
+
+- **Managing agencies:** USDA Forest Service — Coronado National Forest (Douglas Ranger District) on National Forest segments; Cochise County on county approaches.
+- **Named road:** **Middlemarch Road**, designated **Forest Road 345 (`FR 345`)** in Coronado National Forest documentation.
+- **Key junctions (from search summaries):**
+  - **Western side:** **US 80** just north of **Tombstone**, heading east toward Middlemarch Pass.
+  - **Middle section:** Climbs over **Middlemarch Pass** through the Dragoon Mountains (between Cochise and Black Diamond Peaks).
+  - **Eastern side:** Descends into Sulphur Springs Valley toward **Pearce** / Pearce Road, connecting to **US 191**.
+- **Paved vs. dirt extent:**
+  - **Unpaved dirt and gravel** through the Dragoon Mountains / Middlemarch Pass section.
+  - Secondary sources describe flatter, wider graded dirt on the western approach near Tombstone, transitioning to narrower, rougher rock, ruts, wash crossings, and steep grades (up to ~`15%`) near the pass.
+  - Exact paved-to-dirt transition mileage on the Tombstone and Pearce/Sunsites approaches could **not** be confirmed from direct Cochise County or USFS HTML fetch.
+- **Motorcycle restrictions & vehicle rules:**
+  - No blanket motorcycle prohibition appeared in Coronado National Forest search summaries.
+  - Standard Arizona/USFS rules apply (applicable state registration/OHV compliance and a **USFS-approved spark arrester** cited in secondary OHV material — verify directly against the current Coronado NF MVUM).
+- **Seasonal closures & detour risks:**
+  - No fixed annual winter closure dates surfaced in official excerpts.
+  - Monsoon rains / wet weather can create washouts, slick clay/mud, and rock hazards.
+  - **Detour risk:** Routing engines may detour around the Dragoon Mountains via paved **US 80 / AZ-82 / US 191** or confuse motorized **Middlemarch Road (FR 345)** with non-motorized **Middlemarch Canyon Trail #277** (hiking trail recarea).
+- **Canonical official URLs:**
+  - *Confirmed URL:* `https://www.fs.usda.gov/recarea/coronado/recarea/?recareaid=80504` (Dragoon Mountains Recreation Area)
+  - *Confirmed URL:* `https://www.fs.usda.gov/recarea/coronado/recarea/?recareaid=23234` (Middlemarch Canyon Trail #277 — note: trail, not FR 345 road)
+  - *Redirect-only (target URL not exposed by tool):* Additional `fs.usda.gov` FR 345 scenic-drive pages returned via `vertexaisearch.cloud.google.com` redirects.
+- **Evidence limits:** Direct Coronado NF FR 345 road-status/MVUM page and Cochise County road-surface inventory were not directly fetched; exact length, county-to-forest boundary, and paved apron lengths remain unverified from primary documents.
+
+---
+
+## 3. Swift Trail (SR 366 / Swift Trail Parkway, Mount Graham, AZ)
+
+- **Managing agencies:** Arizona Department of Transportation (`ADOT`) and USDA Forest Service — Coronado National Forest.
+- **Named road:** **Swift Trail Parkway / Arizona State Route 366 (`SR 366`)**, Pinaleño Mountains (Mount Graham).
+- **Approximate corridor length:** ~`35 mi` climbing >`7,000 ft`.
+- **Key junctions (from search summaries):**
+  - **Lower / eastern terminus:** Junction with **US 191** south of Safford (ADOT milepost log starts near `MP 116`, ~`2.3 mi` past the US 191 junction).
+  - **Paved-to-dirt transition / winter gate:** Near the **Shannon Campground** turnoff (~`21–22 mi` from US 191; secondary source cites ~`MP 137`; ADOT chip-seal maintenance references `MP 118–140`).
+  - **Upper unpaved continuation:** Continues toward **Columbine** and **Riggs Flat Lake**.
+- **Paved vs. dirt extent:**
+  - **First `22 miles` paved**; **last `13 miles` unpaved (dirt)** (Coronado NF summary).
+- **Motorcycle restrictions & vehicle rules:**
+  - No motorcycle prohibition appeared in USFS or ADOT search summaries.
+  - **Vehicle length advisory/restriction:** Vehicles and trailers **longer than `22 feet`** are not recommended (narrow road, steep drop-offs, tight switchbacks).
+  - High-clearance vehicles recommended for the unpaved upper portion.
+- **Seasonal closures & detour risks:**
+  - **Seasonal winter closure:** Upper section (beyond the Shannon Campground / end-of-pavement gate) closes annually from **November 15 to April 15** (weather permitting; early or late snow may extend closure).
+  - **Detour risk:** SR 366 is a **dead-end mountain spur** with no paved through-road across the Pinaleños. Route builders or Google Maps handoffs must not invent a loop continuation or route past the closed winter gate.
+- **Canonical official URLs:**
+  - *Confirmed URL:* `https://www.fs.usda.gov/recarea/coronado/recarea/?recareaid=23242` (Swift Trail Parkway / State Highway 366 Scenic Drive)
+  - *Confirmed URL:* `https://www.fs.usda.gov/recarea/coronado/recarea/?recareaid=23238` (Pinaleño Mountains Recreation Area)
+  - *Redirect-only (target URL not exposed by tool):* `azdot.gov` SR 366 milepost/closure/chip-seal pages returned via `vertexaisearch.cloud.google.com` redirects.
+- **Evidence limits:** Direct `azdot.gov` highway log and live ADOT closure page (AZ511) were not directly fetched; exact milepost where pavement ends (`MP 137` vs `MP 140`) should be confirmed directly against ADOT highway logs.
+
+---
+
+## 4. Moki Dugway (SR-261 / UT-261, San Juan County, UT)
+
+- **Managing agencies:** Utah Department of Transportation (`UDOT`) for `SR-261`; Bureau of Land Management (`BLM`, Monticello Field Office) for surrounding Bears Ears National Monument / Cedar Mesa / Valley of the Gods lands.
+- **Named road:** **Utah State Route 261 (`SR-261` / `UT-261`)**, part of the *Trail of the Ancients* National Scenic Byway; **Moki Dugway** is the steep ~`3-mile` unpaved switchback section.
+- **Approximate corridor length:** `SR-261` total ~`32.6–32.69 mi` (Wikipedia/secondary highway log); **Moki Dugway** ~`3 mi` climbing ~`1,200 ft` up Cedar Mesa.
+- **Key junctions (from search summaries):**
+  - **Southern terminus:** **US-163** (~`3 mi` north of Mexican Hat, `MP 0.000`).
+  - **Base of Dugway (nearby spur):** **Valley of the Gods** (`17-mile` BLM gravel loop road).
+  - **Moki Dugway section:** Approx. **RP/MP 7 to RP/MP 10** (UDOT secondary highway restriction range).
+  - **Top of Dugway (nearby spur):** **Muley Point** (short side road past top of switchbacks).
+  - **Northern terminus:** **SR-95** (just east of Natural Bridges National Monument, ~`MP 32.69`).
+- **Paved vs. dirt extent:**
+  - Most of `SR-261` is **paved**.
+  - The **~`3-mile` Moki Dugway** section (approx. **RP 7–10**) is **unpaved gravel switchbacks** (grade cited as `10%` in one secondary source and `11%` in another; verify exact posted grade from UDOT).
+- **Motorcycle restrictions & vehicle rules:**
+  - **UDOT explicit restriction (`SR-261`, RP 7–RP 10):** *"Oversize/Overweight vehicles or loads prohibited."*
+  - No blanket motorcycle prohibition appeared in UDOT search summaries.
+  - Local/BLM/secondary guidance advises vehicles over **`28 ft` length or `10,000 lb`** (large RVs, buses, trailers) avoid the switchbacks.
+  - Surrounding Bears Ears / Cedar Mesa / Valley of the Gods lands follow BLM *Visit with Respect* rules (stay on designated routes; permits/fire restrictions vary by zone).
+- **Seasonal closures & detour risks:**
+  - No fixed annual winter closure dates surfaced in UDOT search summaries; wet weather, snow, or ice can render the unpaved switchbacks hazardous or impassable.
+  - **Detour risk:** Routing engines with "avoid unpaved" enabled may detour around Cedar Mesa via **US-163 / US-191 / SR-95**, or divert riders onto the **Valley of the Gods** `17-mile` gravel loop instead of staying on `SR-261`.
+- **Canonical official URLs:**
+  - *Redirect-only (target URL not exposed by tool):* `utah.gov` / `udot.utah.gov` Secondary Highway Restrictions listing `SR-261 (RP 7 - RP 10) Moki Dugway` and `blm.gov` Bears Ears / Valley of the Gods pages returned via `vertexaisearch.cloud.google.com` redirects.
+- **Evidence limits:** Direct UDOT highway log PDF, live UDOT Traffic status, and BLM Bears Ears travel-management maps were not directly fetched; exact grade (`10%` vs `11%`) and exact sub-milepost pavement transitions remain to be confirmed from primary UDOT files.
+
+---
+
+## Actionable ordered path checks (for RM-003 geometry audit)
+
+Execute these checks in order against RocketMoto-v2's stored path, map view, GPX export, and Google Maps handoff — **preserving original tracks** and recording any discrepancy:
+
+1. **FR 300 (Mogollon Rim / Old Rim Road)**
+   1. Confirm stored track length stays aligned with the verified `69.771 km` (~`43.35 mi`) corridor and does **not** revert to the obsolete `130.63 km` draft.
+   2. Verify western anchor snaps to **FR 300** near **SR 87** (north of Pine/Strawberry), not a distant highway loop.
+   3. Verify eastern anchor meets **SR 260** opposite the Rim Visitor Information Station (near Woods Canyon Lake / FR 105 area).
+   4. Check intermediate geometry stays on **FR 300** rather than detouring onto General Crook Trail (Trail 140), FR 141, FR 147, or SR 260 pavement.
+   5. Confirm map, GPX export, and Google Maps handoff surface the mixed-surface/seasonal-closure/logging-truck caution and do not label the full corridor paved.
+   6. Open the Coconino and Apache-Sitgreaves MVUM PDFs directly (outside this tool-limited session) to confirm exact paved mileage near SR 260 and any highway-legal/OHV restrictions.
+
+2. **Middlemarch Road (FR 345)**
+   1. Verify western anchor leaves **US 80** just north of **Tombstone** onto **Middlemarch Road**.
+   2. Verify pass traversal crosses **Middlemarch Pass** on **FR 345** (between Cochise and Black Diamond Peaks) and does **not** snap to non-motorized **Middlemarch Canyon Trail #277**.
+   3. Verify eastern anchor connects toward **Pearce / Pearce Road** and **US 191**.
+   4. Check Google Maps handoff does **not** detour around the Dragoon Mountains via paved **US 80 / AZ-82 / US 191**.
+   5. Confirm surface metadata reflects unpaved dirt/gravel (not paved) and carries wet-weather/washout and spark-arrester notes pending direct MVUM check.
+
+3. **Swift Trail (SR 366)**
+   1. Verify base anchor starts at **US 191** south of Safford (ADOT ~`MP 116`).
+   2. Verify geometry follows **SR 366** through the paved lower `22 mi` past the **Shannon Campground** turnoff / winter gate (~`MP 137–140` — confirm exact milepost from ADOT).
+   3. Verify upper `13 mi` unpaved geometry goes toward **Columbine / Riggs Flat Lake** and terminates cleanly as a **dead-end out-and-back** (no fabricated through-road).
+   4. Confirm route metadata displays the **Nov 15 – Apr 15** seasonal winter closure on the upper unpaved section and the `22 ft` length advisory.
+   5. Test GPX export and Google Maps handoff to ensure neither attempts to route past the winter gate when closed or loop off the mountain via non-existent roads.
+
+4. **Moki Dugway (SR-261 / UT-261)**
+   1. Verify southern anchor connects to **US-163** (~`3 mi` north of Mexican Hat, `MP 0.000`).
+   2. Verify geometry stays on **SR-261** through **RP/MP 7–10** (Moki Dugway switchbacks) and does **not** detour onto the **Valley of the Gods** `17-mile` gravel loop (unless explicitly modeled as a separate optional spur) or reroute via **US-163 / US-191 / SR-95**.
+   3. Verify northern anchor reaches **SR-95** (east of Natural Bridges National Monument, ~`MP 32.69`).
+   4. Confirm surface metadata accurately distinguishes the paved approach/top segments from the **~`3-mile` unpaved gravel switchbacks** and surfaces the UDOT oversize/overweight prohibition plus BLM *Visit with Respect* note.
+   5. Fetch the UDOT highway log PDF directly (outside this tool-limited session) to lock the exact grade (`10%` vs `11%`) and sub-milepost paved/gravel transitions.

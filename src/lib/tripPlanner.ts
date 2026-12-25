@@ -1,4 +1,6 @@
 import { haversineKm } from './geo.ts';
+import { parseRoadCacheRow } from './polyline.ts';
+import { isUnverifiedTrailEstimate } from './trailFidelity.ts';
 import type { LatLng, RouteItem } from '../types.ts';
 
 export type TripStopKind = 'lodging' | 'meetup' | 'fuel' | 'note';
@@ -333,6 +335,75 @@ export function getEffectiveRidePoints(
 ): LatLng[] {
   const base = route.waypoints.length > 0 ? route.waypoints : [route.startPoint, route.endPoint];
   return reversed ? [...base].reverse() : [...base];
+}
+
+const MAX_TRACK_ENDPOINT_DRIFT_KM = 0.5;
+const SPARSE_TRACK_ESTIMATE_NOTE =
+  'Estimated sparse waypoint track: cached road geometry is missing or stale. Do not rely on this track for turn-by-turn navigation.';
+const UNVERIFIED_TRAIL_NOTE =
+  'Unverified trail path: trail geometry has not been field-verified. Confirm legal access and trail conditions before riding.';
+const SHARED_SPARSE_TRACK_ESTIMATE_NOTE =
+  'Estimated sparse waypoint track: shared trip snapshots omit full road geometry. Do not rely on this track for turn-by-turn navigation.';
+
+function isValidCoord(pt: LatLng | null | undefined): pt is LatLng {
+  return Boolean(
+    pt &&
+      typeof pt.lat === 'number' &&
+      typeof pt.lng === 'number' &&
+      Number.isFinite(pt.lat) &&
+      Number.isFinite(pt.lng) &&
+      Math.abs(pt.lat) <= 90 &&
+      Math.abs(pt.lng) <= 180,
+  );
+}
+
+function isValidTrackGeometry(
+  geometry: LatLng[],
+  expectedStart: LatLng | undefined,
+  expectedEnd: LatLng | undefined,
+): boolean {
+  if (geometry.length < 2) return false;
+  if (!isValidCoord(expectedStart) || !isValidCoord(expectedEnd)) return false;
+  if (!geometry.every((pt) => isValidCoord(pt))) return false;
+  if (haversineKm(geometry[0], expectedStart) > MAX_TRACK_ENDPOINT_DRIFT_KM) return false;
+  if (haversineKm(geometry[geometry.length - 1], expectedEnd) > MAX_TRACK_ENDPOINT_DRIFT_KM) {
+    return false;
+  }
+  return true;
+}
+
+function getEffectiveTripTrack(
+  route: Pick<
+    RouteItem,
+    'waypoints' | 'startPoint' | 'endPoint' | 'roadCache' | 'surface' | 'tags' | 'difficulty' | 'trailVerified'
+  >,
+  reversed: boolean,
+): { points: LatLng[]; isEstimate: boolean; isUnverifiedTrail: boolean } {
+  const cached = route.roadCache
+    ? parseRoadCacheRow(
+        {
+          waypoints: route.roadCache.waypoints,
+          polyline: route.roadCache.polyline,
+          distance_km: route.roadCache.distanceKm,
+          duration_minutes: route.roadCache.durationMinutes,
+        },
+        route.waypoints,
+      )
+    : null;
+  const expectedStart = route.waypoints[0] ?? route.startPoint;
+  const expectedEnd = route.waypoints[route.waypoints.length - 1] ?? route.endPoint;
+  if (cached && isValidTrackGeometry(cached.geometry, expectedStart, expectedEnd)) {
+    return {
+      points: reversed ? [...cached.geometry].reverse() : [...cached.geometry],
+      isEstimate: false,
+      isUnverifiedTrail: isUnverifiedTrailEstimate(route, cached.geometry),
+    };
+  }
+  return {
+    points: getEffectiveRidePoints(route, reversed),
+    isEstimate: true,
+    isUnverifiedTrail: isUnverifiedTrailEstimate(route, null),
+  };
 }
 
 export function computeConnectorEstimate(
@@ -993,11 +1064,14 @@ export function buildTripGpxXml(
       const entry = day.rides[i];
       const route = routesById.get(entry.routeId);
       if (!route) continue;
-      const pts = getEffectiveRidePoints(route, entry.reversed);
+      const track = getEffectiveTripTrack(route, entry.reversed);
+      const pts = track.points;
       if (pts.length === 0) continue;
 
-      const trackTitle = `Day ${day.dayNumber}: ${route.title}${entry.reversed ? ' (Reversed)' : ''}`;
+      const trackTitle = `Day ${day.dayNumber}: ${route.title}${entry.reversed ? ' (Reversed)' : ''}${track.isEstimate ? ' (Waypoint estimate)' : ''}`;
       const trkDescParts = [
+        track.isEstimate ? SPARSE_TRACK_ESTIMATE_NOTE : '',
+        track.isUnverifiedTrail ? UNVERIFIED_TRAIL_NOTE : '',
         entry.reversed ? entry.legalReversalWarning || getLegalReversalGuidance(route) : '',
         includePrivateNotes && entry.privateNote.trim() ? entry.privateNote.trim() : '',
       ].filter(Boolean);
@@ -1018,7 +1092,7 @@ export function buildTripGpxXml(
         const nextEntry = day.rides[i + 1];
         const nextRoute = routesById.get(nextEntry.routeId);
         if (nextRoute) {
-          const nextPts = getEffectiveRidePoints(nextRoute, nextEntry.reversed);
+          const nextPts = getEffectiveTripTrack(nextRoute, nextEntry.reversed).points;
           const fromEnd = pts[pts.length - 1];
           const toStart = nextPts[0];
           const conn = resolveConnectorForPair(day, entry, nextEntry, routesById);
@@ -1077,9 +1151,10 @@ export function buildGpxFromSharedSnapshot(snapshot: SharedTripSnapshot): string
     for (let i = 0; i < day.rides.length; i += 1) {
       const ride = day.rides[i];
       if (ride.waypoints.length === 0) continue;
-      const trackTitle = `Day ${day.dayNumber}: ${ride.title}${ride.reversed ? ' (Reversed)' : ''}`;
+      const trackTitle = `Day ${day.dayNumber}: ${ride.title}${ride.reversed ? ' (Reversed)' : ''} (Waypoint estimate)`;
       lines.push('  <trk>');
       lines.push(`    <name>${escapeXml(trackTitle)}</name>`);
+      lines.push(`    <desc>${escapeXml(SHARED_SPARSE_TRACK_ESTIMATE_NOTE)}</desc>`);
       lines.push('    <trkseg>');
       for (const pt of ride.waypoints) {
         lines.push(`      <trkpt lat="${pt.lat.toFixed(6)}" lon="${pt.lng.toFixed(6)}" />`);

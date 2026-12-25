@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { encodePolyline5 } from '../src/lib/polyline.ts';
 import {
   buildPlannedLoopGpx,
   buildReadyPlannedLoopGpx,
@@ -13,7 +14,51 @@ import {
   saveRidePlan,
   type StorageLike,
 } from '../src/lib/ridePlanner.ts';
-import type { RouteItem } from '../src/types.ts';
+import type { LatLng, RouteItem } from '../src/types.ts';
+
+function makeRoadCache(
+  waypoints: LatLng[],
+  geometry: LatLng[],
+  distanceKm: number,
+  durationMinutes: number,
+): NonNullable<RouteItem['roadCache']> {
+  return {
+    waypoints: waypoints.map((p) => ({ lat: p.lat, lng: p.lng })),
+    polyline: encodePolyline5(geometry),
+    distanceKm,
+    durationMinutes,
+  };
+}
+
+function makeMockOsrmResponse(url: string, distanceMeters: number, durationSeconds: number): Response {
+  const coordMatch = url.match(/driving\/([^?]+)/);
+  assert.ok(coordMatch, `Expected OSRM coordinates in URL: ${url}`);
+  const [fromStr, toStr] = coordMatch[1].split(';');
+  const [fromLng, fromLat] = fromStr.split(',').map(Number);
+  const [toLng, toLat] = toStr.split(',').map(Number);
+  const midLng = Number(((fromLng + toLng) / 2).toFixed(5));
+  const midLat = Number(((fromLat + toLat) / 2).toFixed(5));
+  return new Response(
+    JSON.stringify({
+      code: 'Ok',
+      routes: [
+        {
+          distance: distanceMeters,
+          duration: durationSeconds,
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [fromLng, fromLat],
+              [midLng, midLat],
+              [toLng, toLat],
+            ],
+          },
+        },
+      ],
+    }),
+    { status: 200, headers: { 'Content-Type': 'application/json' } },
+  );
+}
 
 function makeMemoryStorage(): StorageLike {
   const map = new Map<string, string>();
@@ -63,16 +108,28 @@ const CATALOG: RouteItem[] = [
     durationMinutes: 65,
     startPoint: { lat: 33.8548, lng: -112.2735 },
     endPoint: { lat: 33.861, lng: -112.268 },
+    waypoints: [
+      { lat: 33.8548, lng: -112.2735 },
+      { lat: 33.912, lng: -112.295 },
+      { lat: 33.861, lng: -112.268 },
+    ],
     tags: ['scenic', 'water', 'curves'],
-    roadCache: {
-      waypoints: [
+    roadCache: makeRoadCache(
+      [
         { lat: 33.8548, lng: -112.2735 },
+        { lat: 33.912, lng: -112.295 },
         { lat: 33.861, lng: -112.268 },
       ],
-      polyline: '_p~iF~ps|U_ulLnnqC',
-      distanceKm: 58,
-      durationMinutes: 65,
-    },
+      [
+        { lat: 33.8548, lng: -112.2735 },
+        { lat: 33.884, lng: -112.289 },
+        { lat: 33.912, lng: -112.295 },
+        { lat: 33.889, lng: -112.274 },
+        { lat: 33.861, lng: -112.268 },
+      ],
+      58,
+      65,
+    ),
   }),
   makeRoute({
     id: 'yarnell-hill',
@@ -84,16 +141,30 @@ const CATALOG: RouteItem[] = [
     durationMinutes: 48,
     startPoint: { lat: 33.9686, lng: -112.7296 },
     endPoint: { lat: 34.2742, lng: -112.7105 },
+    waypoints: [
+      { lat: 33.9686, lng: -112.7296 },
+      { lat: 34.1625, lng: -112.8513 },
+      { lat: 34.2226, lng: -112.7478 },
+      { lat: 34.2742, lng: -112.7105 },
+    ],
     tags: ['curves', 'mountain', 'scenic'],
-    roadCache: {
-      waypoints: [
+    roadCache: makeRoadCache(
+      [
         { lat: 33.9686, lng: -112.7296 },
+        { lat: 34.1625, lng: -112.8513 },
+        { lat: 34.2226, lng: -112.7478 },
         { lat: 34.2742, lng: -112.7105 },
       ],
-      polyline: '_p~iF~ps|U_ulLnnqC',
-      distanceKm: 44.2,
-      durationMinutes: 48,
-    },
+      [
+        { lat: 33.9686, lng: -112.7296 },
+        { lat: 34.07, lng: -112.79 },
+        { lat: 34.1625, lng: -112.8513 },
+        { lat: 34.2226, lng: -112.7478 },
+        { lat: 34.2742, lng: -112.7105 },
+      ],
+      44.2,
+      48,
+    ),
   }),
   makeRoute({
     id: 'bartlett-lake',
@@ -117,17 +188,29 @@ const CATALOG: RouteItem[] = [
     durationMinutes: 95,
     startPoint: { lat: 33.892, lng: -112.398 },
     endPoint: { lat: 33.982, lng: -112.362 },
+    waypoints: [
+      { lat: 33.892, lng: -112.398 },
+      { lat: 33.94, lng: -112.385 },
+      { lat: 33.982, lng: -112.362 },
+    ],
     tags: ['dirt', 'desert', 'scenic'],
     trailVerified: true,
-    roadCache: {
-      waypoints: [
+    roadCache: makeRoadCache(
+      [
         { lat: 33.892, lng: -112.398 },
+        { lat: 33.94, lng: -112.385 },
         { lat: 33.982, lng: -112.362 },
       ],
-      polyline: '_p~iF~ps|U_ulLnnqC',
-      distanceKm: 62,
-      durationMinutes: 95,
-    },
+      [
+        { lat: 33.892, lng: -112.398 },
+        { lat: 33.918, lng: -112.392 },
+        { lat: 33.94, lng: -112.385 },
+        { lat: 33.961, lng: -112.371 },
+        { lat: 33.982, lng: -112.362 },
+      ],
+      62,
+      95,
+    ),
   }),
   makeRoute({
     id: 'unverified-fr300',
@@ -139,17 +222,25 @@ const CATALOG: RouteItem[] = [
     durationMinutes: 120,
     startPoint: { lat: 34.4, lng: -111.1 },
     endPoint: { lat: 34.3, lng: -110.7 },
+    waypoints: [
+      { lat: 34.4, lng: -111.1 },
+      { lat: 34.3, lng: -110.7 },
+    ],
     tags: ['dirt', 'forest'],
     trailVerified: false,
-    roadCache: {
-      waypoints: [
+    roadCache: makeRoadCache(
+      [
         { lat: 34.4, lng: -111.1 },
         { lat: 34.3, lng: -110.7 },
       ],
-      polyline: '_p~iF~ps|U_ulLnnqC',
-      distanceKm: 70,
-      durationMinutes: 120,
-    },
+      [
+        { lat: 34.4, lng: -111.1 },
+        { lat: 34.35, lng: -110.9 },
+        { lat: 34.3, lng: -110.7 },
+      ],
+      70,
+      120,
+    ),
   }),
   makeRoute({
     id: 'far-tucson-skyline',
@@ -411,15 +502,23 @@ test('RM-202: planMyRideWithRouting routes real connectors, updates budget, and 
     durationMinutes: 60,
     startPoint: { lat: 33.85, lng: -112.28 },
     endPoint: { lat: 33.86, lng: -112.27 },
-    roadCache: {
-      waypoints: [
+    waypoints: [
+      { lat: 33.85, lng: -112.28 },
+      { lat: 33.86, lng: -112.27 },
+    ],
+    roadCache: makeRoadCache(
+      [
         { lat: 33.85, lng: -112.28 },
         { lat: 33.86, lng: -112.27 },
       ],
-      polyline: '_p~iF~ps|U_ulLnnqC',
-      distanceKm: 40,
-      durationMinutes: 60,
-    },
+      [
+        { lat: 33.85, lng: -112.28 },
+        { lat: 33.855, lng: -112.275 },
+        { lat: 33.86, lng: -112.27 },
+      ],
+      40,
+      60,
+    ),
   });
 
   const savedPaved = CATALOG.find((r) => r.id === 'lake-pleasant-loop')!;
@@ -429,26 +528,7 @@ test('RM-202: planMyRideWithRouting routes real connectors, updates budget, and 
   const mockOsrmFetch = async (url: string) => {
     callCount += 1;
     assert.ok(url.includes('router.project-osrm.org/route/v1/driving/'));
-    return new Response(
-      JSON.stringify({
-        code: 'Ok',
-        routes: [
-          {
-            distance: 42_000, // 42 km each way
-            duration: 2_100, // 35 min each way
-            geometry: {
-              type: 'LineString',
-              coordinates: [
-                [-112.2374, 33.5806],
-                [-112.255, 33.715],
-                [-112.2735, 33.8548],
-              ],
-            },
-          },
-        ],
-      }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } },
-    );
+    return makeMockOsrmResponse(url, 42_000, 2_100);
   };
 
   const result = await planMyRideWithRouting(
@@ -471,6 +551,8 @@ test('RM-202: planMyRideWithRouting routes real connectors, updates budget, and 
   assert.equal(result.plans.length, 3);
 
   const savedPlan = result.plans.find((p) => p.routeId === 'lake-pleasant-loop')!;
+  assert.equal(savedPlan.pathStatus, 'saved_road');
+  assert.equal(savedPlan.reusesVerifiedPath, false);
   assert.equal(savedPlan.connectorsVerified, true);
   assert.equal(savedPlan.connectorProvider, 'OSRM');
   assert.equal(savedPlan.outboundKm, 42);
@@ -485,7 +567,8 @@ test('RM-202: planMyRideWithRouting routes real connectors, updates budget, and 
   const readyGpx = buildReadyPlannedLoopGpx(savedPlan);
   assert.equal(readyGpx.ok, true);
   if (readyGpx.ok) {
-    assert.ok(readyGpx.gpxXml.includes('lat="33.715000" lon="-112.255000"'));
+    assert.ok(readyGpx.gpxXml.includes('lat="33.71770" lon="-112.25545"') || readyGpx.gpxXml.includes('lat="33.717700" lon="-112.255450"'));
+    assert.ok(readyGpx.gpxXml.includes('lat="33.580600" lon="-112.237400"'));
     assert.ok(readyGpx.gpxXml.includes('routed via OSRM'));
     assert.equal(readyGpx.gpxXml.includes('[Estimated trail corridor — unverified path]'), false);
   }
@@ -494,6 +577,7 @@ test('RM-202: planMyRideWithRouting routes real connectors, updates budget, and 
   const trailPlan = result.plans.find((p) => p.routeId === 'unverified-local-trail')!;
   assert.equal(trailPlan.connectorsVerified, true);
   assert.equal(trailPlan.pathStatus, 'approximate_corridor');
+  assert.equal(trailPlan.reusesVerifiedPath, false);
   assert.equal(trailPlan.gpxReady, false);
   assert.equal(buildReadyPlannedLoopGpx(trailPlan).ok, false);
   assert.equal(checkPlannedLoopGpxReadiness(trailPlan).ready, false);
@@ -506,26 +590,7 @@ test('RM-202: planMyRideWithRouting routes real connectors, updates budget, and 
 
 test('RM-202: planMyRideWithRouting rejects loops pushed over budget by real road routing', async () => {
   const savedPaved = CATALOG.find((r) => r.id === 'lake-pleasant-loop')!;
-  const detourFetch = async () =>
-    new Response(
-      JSON.stringify({
-        code: 'Ok',
-        routes: [
-          {
-            distance: 95_000,
-            duration: 5_400, // 90 min each way
-            geometry: {
-              type: 'LineString',
-              coordinates: [
-                [-112.2374, 33.5806],
-                [-112.2735, 33.8548],
-              ],
-            },
-          },
-        ],
-      }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } },
-    );
+  const detourFetch = async (url: string) => makeMockOsrmResponse(url, 95_000, 5_400);
 
   const result = await planMyRideWithRouting(
     {
@@ -569,28 +634,10 @@ test('RM-202: planMyRideWithRouting stays honest when OSRM is unavailable, parti
   assert.equal(buildReadyPlannedLoopGpx(offlineRes.plans[0]).ok, false);
 
   let idx = 0;
-  const partialFetch = async () => {
+  const partialFetch = async (url: string) => {
     idx += 1;
     if (idx === 1) {
-      return new Response(
-        JSON.stringify({
-          code: 'Ok',
-          routes: [
-            {
-              distance: 36_000,
-              duration: 1_800,
-              geometry: {
-                type: 'LineString',
-                coordinates: [
-                  [-112.2374, 33.5806],
-                  [-112.2735, 33.8548],
-                ],
-              },
-            },
-          ],
-        }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } },
-      );
+      return makeMockOsrmResponse(url, 36_000, 1_800);
     }
     return new Response('err', { status: 500 });
   };
@@ -631,4 +678,300 @@ test('RM-202: planMyRideWithRouting stays honest when OSRM is unavailable, parti
   );
   assert.equal(abortedRes.aborted, true);
   assert.equal(abortedRes.plans.length, 0);
+});
+
+test('RM-101/202: saved calculated road is usable but never marked reusesVerifiedPath', () => {
+  const baseRoute = CATALOG.find((r) => r.id === 'lake-pleasant-loop')!;
+  const savedPaved: RouteItem = {
+    ...baseRoute,
+    id: 'saved-paved-fixture',
+    title: 'Saved Paved Fixture',
+    surface: 'paved',
+    difficulty: 'Moderate',
+    trailVerified: false,
+  };
+  const verifiedTrail: RouteItem = {
+    ...baseRoute,
+    id: 'verified-trail-fixture',
+    title: 'Verified Trail Fixture',
+    surface: 'gravel',
+    difficulty: 'Moderate',
+    trailVerified: true,
+  };
+  const approxPaved: RouteItem = {
+    ...baseRoute,
+    id: 'approx-paved-fixture',
+    title: 'Approximate Paved Fixture',
+    surface: 'paved',
+    difficulty: 'Moderate',
+    trailVerified: false,
+    roadCache: undefined,
+  };
+
+  const res = planMyRide({
+    origin: PEORIA_ORIGIN,
+    originLabel: 'Peoria, AZ',
+    timeBudgetMinutes: 240,
+    activeBike: { name: 'ADV 700', rangeKm: 320, terrain: ['paved', 'mixed', 'gravel'], skill: 'Advanced' },
+    terrainPreference: 'any',
+    roadPreference: 'any',
+    existingRoutes: [savedPaved, verifiedTrail, approxPaved],
+    maxResults: 3,
+  });
+
+  const savedPlan = res.plans.find((p) => p.routeId === 'saved-paved-fixture')!;
+  const trailPlan = res.plans.find((p) => p.routeId === 'verified-trail-fixture')!;
+  const approxPlan = res.plans.find((p) => p.routeId === 'approx-paved-fixture')!;
+
+  assert.equal(savedPlan.pathStatus, 'saved_road');
+  assert.equal(savedPlan.reusesVerifiedPath, false);
+  assert.ok(savedPlan.compatibilityNotes.some((n) => n.toLowerCase().includes('not trail-verified')));
+  assert.ok(savedPlan.score > approxPlan.score);
+
+  assert.equal(trailPlan.pathStatus, 'verified_track');
+  assert.equal(trailPlan.reusesVerifiedPath, true);
+  assert.ok(trailPlan.score > savedPlan.score);
+  assert.equal(trailPlan.score - savedPlan.score, 11);
+  assert.equal(savedPlan.score - approxPlan.score, 24);
+  assert.deepEqual(
+    res.plans.map((p) => p.routeId),
+    ['verified-trail-fixture', 'saved-paved-fixture', 'approx-paved-fixture'],
+  );
+
+  assert.equal(approxPlan.pathStatus, 'approximate_corridor');
+  assert.equal(approxPlan.reusesVerifiedPath, false);
+});
+
+test('RM-101/202: stale road caches and mismatched track endpoints are rejected', () => {
+  const base = CATALOG.find((r) => r.id === 'lake-pleasant-loop')!;
+  assert.equal(resolvePathStatus(base), 'saved_road');
+
+  // Moved waypoint beyond 1e-5 tolerance -> stale cache rejected
+  const movedWaypoint = {
+    ...base,
+    waypoints: [
+      { lat: base.waypoints[0].lat + 0.002, lng: base.waypoints[0].lng },
+      base.waypoints[1],
+      base.waypoints[2],
+    ],
+  };
+  assert.equal(resolvePathStatus(movedWaypoint), 'approximate_corridor');
+
+  // Extra shaping waypoint added -> stale cache rejected
+  const addedWaypoint = {
+    ...base,
+    waypoints: [
+      base.waypoints[0],
+      { lat: 33.89, lng: -112.28 },
+      base.waypoints[1],
+      base.waypoints[2],
+    ],
+  };
+  assert.equal(resolvePathStatus(addedWaypoint), 'approximate_corridor');
+
+  // Reordered waypoints -> stale cache rejected
+  const reorderedWaypoints = {
+    ...base,
+    waypoints: [...base.waypoints].reverse(),
+  };
+  assert.equal(resolvePathStatus(reorderedWaypoints), 'approximate_corridor');
+
+  // Negative/NaN cache metrics -> rejected by parseRoadCacheRow
+  const badMetrics = {
+    ...base,
+    roadCache: { ...base.roadCache!, distanceKm: -1 },
+  };
+  assert.equal(resolvePathStatus(badMetrics), 'approximate_corridor');
+
+  // Matching waypoints signature, but decoded polyline belongs to California -> rejected
+  const mismatchedPolyline = {
+    ...base,
+    roadCache: {
+      ...base.roadCache!,
+      polyline: '_p~iF~ps|U_ulLnnqC',
+    },
+  };
+  assert.equal(resolvePathStatus(mismatchedPolyline), 'approximate_corridor');
+
+  // Verified trail with stale cache must downgrade to approximate_corridor
+  const verifiedTrail = CATALOG.find((r) => r.id === 'castle-hot-springs')!;
+  assert.equal(resolvePathStatus(verifiedTrail), 'verified_track');
+  assert.equal(
+    resolvePathStatus({
+      ...verifiedTrail,
+      waypoints: [...verifiedTrail.waypoints].reverse(),
+    }),
+    'approximate_corridor',
+  );
+});
+
+test('RM-101/202: GPX readiness rejects discontinuous legs, trail bypasses, and false not_needed loops', async () => {
+  const savedPaved = CATALOG.find((r) => r.id === 'lake-pleasant-loop')!;
+  const routedRes = await planMyRideWithRouting(
+    {
+      origin: PEORIA_ORIGIN,
+      originLabel: 'Peoria, AZ',
+      timeBudgetMinutes: 240,
+      activeBike: null,
+      terrainPreference: 'paved',
+      roadPreference: 'any',
+      existingRoutes: [savedPaved],
+    },
+    { fetchImpl: (async (url: string) => makeMockOsrmResponse(url, 42_000, 2_100)) as typeof fetch },
+  );
+  const validPlan = routedRes.plans[0];
+  assert.equal(validPlan.gpxReady, true);
+  assert.equal(buildReadyPlannedLoopGpx(validPlan).ok, true);
+
+  // Outbound leg starts far from origin
+  const badOutStart = {
+    ...validPlan,
+    outboundGeometry: [{ lat: 33.4, lng: -112.0 }, validPlan.startPoint],
+  };
+  assert.equal(checkPlannedLoopGpxReadiness(badOutStart).ready, false);
+  assert.equal(buildReadyPlannedLoopGpx(badOutStart).ok, false);
+
+  // Outbound leg ends far from route start
+  const badOutEnd = {
+    ...validPlan,
+    outboundGeometry: [PEORIA_ORIGIN, { lat: 33.99, lng: -112.5 }],
+  };
+  assert.equal(checkPlannedLoopGpxReadiness(badOutEnd).ready, false);
+
+  // Return leg starts far from route end (e.g., outbound reused for return)
+  const reusedOutboundForReturn = {
+    ...validPlan,
+    returnGeometry: [...validPlan.outboundGeometry],
+  };
+  assert.equal(checkPlannedLoopGpxReadiness(reusedOutboundForReturn).ready, false);
+
+  // Return leg does not return to origin
+  const badRetEnd = {
+    ...validPlan,
+    returnGeometry: [validPlan.endPoint, { lat: 33.4, lng: -112.0 }],
+  };
+  assert.equal(checkPlannedLoopGpxReadiness(badRetEnd).ready, false);
+
+  // Route track does not match start/end points
+  const disconnectedTrack = {
+    ...validPlan,
+    routeTrack: [
+      { lat: 34.0, lng: -112.5 },
+      { lat: 34.1, lng: -112.6 },
+    ],
+  };
+  assert.equal(checkPlannedLoopGpxReadiness(disconnectedTrack).ready, false);
+
+  // False not_needed connector when origin is distant from route start/end
+  const bypassedConnectors = {
+    ...validPlan,
+    outboundConnectorStatus: 'not_needed' as const,
+    returnConnectorStatus: 'not_needed' as const,
+  };
+  assert.equal(checkPlannedLoopGpxReadiness(bypassedConnectors).ready, false);
+
+  // Trail route attempting to bypass verification via saved_road status
+  const trailBypass = {
+    ...validPlan,
+    surface: 'gravel' as const,
+    difficulty: 'Backcountry' as const,
+    tags: ['dirt' as const],
+    pathStatus: 'saved_road' as const,
+  };
+  assert.equal(checkPlannedLoopGpxReadiness(trailBypass).ready, false);
+
+  // Missing loop endpoints rejected
+  const { origin: _origin, ...missingOrigin } = validPlan;
+  void _origin;
+  assert.equal(checkPlannedLoopGpxReadiness(missingOrigin).ready, false);
+
+  // planMyRideWithRouting rejects ready GPX when OSRM returns a discontinuous return leg
+  const discontinuousFetch = async () =>
+    new Response(
+      JSON.stringify({
+        code: 'Ok',
+        routes: [
+          {
+            distance: 42_000,
+            duration: 2_100,
+            geometry: {
+              type: 'LineString',
+              coordinates: [
+                [PEORIA_ORIGIN.lng, PEORIA_ORIGIN.lat],
+                [-112.25545, 33.7177],
+                [savedPaved.startPoint.lng, savedPaved.startPoint.lat],
+              ],
+            },
+          },
+        ],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    );
+  const discRes = await planMyRideWithRouting(
+    {
+      origin: PEORIA_ORIGIN,
+      originLabel: 'Peoria, AZ',
+      timeBudgetMinutes: 240,
+      activeBike: null,
+      terrainPreference: 'paved',
+      roadPreference: 'any',
+      existingRoutes: [savedPaved],
+    },
+    { fetchImpl: discontinuousFetch as typeof fetch },
+  );
+  assert.equal(discRes.plans.length, 1);
+  assert.equal(discRes.plans[0].gpxReady, false);
+  assert.equal(buildReadyPlannedLoopGpx(discRes.plans[0]).ok, false);
+
+  // Closed verified trail loop starting/ending at origin needs no connectors and is GPX-ready
+  const loopOrigin = { lat: 33.892, lng: -112.398 };
+  const closedTrail = makeRoute({
+    id: 'closed-verified-trail',
+    title: 'Closed Verified Trail Loop',
+    surface: 'gravel',
+    difficulty: 'Backcountry',
+    tags: ['dirt'],
+    trailVerified: true,
+    distanceKm: 30,
+    durationMinutes: 60,
+    startPoint: loopOrigin,
+    endPoint: { lat: 33.8921, lng: -112.3981 },
+    waypoints: [
+      loopOrigin,
+      { lat: 33.94, lng: -112.38 },
+      { lat: 33.8921, lng: -112.3981 },
+    ],
+    roadCache: makeRoadCache(
+      [
+        loopOrigin,
+        { lat: 33.94, lng: -112.38 },
+        { lat: 33.8921, lng: -112.3981 },
+      ],
+      [
+        loopOrigin,
+        { lat: 33.92, lng: -112.39 },
+        { lat: 33.94, lng: -112.38 },
+        { lat: 33.91, lng: -112.388 },
+        { lat: 33.8921, lng: -112.3981 },
+      ],
+      30,
+      60,
+    ),
+  });
+  const closedRes = planMyRide({
+    origin: loopOrigin,
+    originLabel: 'Trailhead',
+    timeBudgetMinutes: 120,
+    activeBike: null,
+    terrainPreference: 'gravel',
+    roadPreference: 'any',
+    existingRoutes: [closedTrail],
+  });
+  assert.equal(closedRes.plans.length, 1);
+  assert.equal(closedRes.plans[0].pathStatus, 'verified_track');
+  assert.equal(closedRes.plans[0].reusesVerifiedPath, true);
+  assert.equal(closedRes.plans[0].outboundConnectorStatus, 'not_needed');
+  assert.equal(closedRes.plans[0].returnConnectorStatus, 'not_needed');
+  assert.equal(closedRes.plans[0].gpxReady, true);
+  assert.equal(buildReadyPlannedLoopGpx(closedRes.plans[0]).ok, true);
 });

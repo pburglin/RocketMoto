@@ -24,6 +24,10 @@ const STAGE_ALIGN_TOL = 1e-6; // matches src/lib/legacy.ts
 const DISTANCE_MISMATCH_RATIO = 0.15;
 const DETOUR_RATIO_FLAG = 2.2;
 const FR300_MAX_PLAUSIBLE_KM = 85;
+const PATH_AUDIT_MISS_METERS = 250;
+const PATH_AUDIT_EXCESSIVE_GAP_KM = 5;
+const PATH_AUDIT_LOOP_END_TOLERANCE_METERS = 500;
+const PATH_AUDIT_ORDER_TOLERANCE_METERS = 50;
 const MAX_POLYLINE_LENGTH = 500_000;
 const MAX_POLYLINE_POINTS = 100_000;
 const MAX_VARINT_SHIFT = 35;
@@ -272,11 +276,40 @@ function parseDurationMinutes(interval) {
   return days * 1440 + (time ? Math.round(+time[1] * 60 + +time[2] + +time[3] / 60) : 0);
 }
 
+function classifyEndpointMatch(aStart, aEnd, bStart, bEnd, maxMeters = DUP_ENDPOINT_METERS) {
+  if (
+    !isValidLatLng(aStart) ||
+    !isValidLatLng(aEnd) ||
+    !isValidLatLng(bStart) ||
+    !isValidLatLng(bEnd)
+  ) {
+    return null;
+  }
+  const fwdStartM = haversineMeters(aStart, bStart);
+  const fwdEndM = haversineMeters(aEnd, bEnd);
+  const revStartM = haversineMeters(aStart, bEnd);
+  const revEndM = haversineMeters(aEnd, bStart);
+  const fwd = fwdStartM <= maxMeters && fwdEndM <= maxMeters;
+  const rev = revStartM <= maxMeters && revEndM <= maxMeters;
+  if (!fwd && !rev) return null;
+
+  const direction = fwd && rev ? 'both' : fwd ? 'forward' : 'reverse';
+  return {
+    direction,
+    forwardMaxMeters: Math.round(Math.max(fwdStartM, fwdEndM)),
+    reverseMaxMeters: Math.round(Math.max(revStartM, revEndM)),
+    matchedMaxMeters: Math.round(
+      direction === 'both'
+        ? Math.min(Math.max(fwdStartM, fwdEndM), Math.max(revStartM, revEndM))
+        : direction === 'forward'
+          ? Math.max(fwdStartM, fwdEndM)
+          : Math.max(revStartM, revEndM),
+    ),
+  };
+}
+
 function isEndpointDup(aStart, aEnd, bStart, bEnd, maxMeters = DUP_ENDPOINT_METERS) {
-  if (!aStart || !aEnd || !bStart || !bEnd) return false;
-  const fwd = haversineMeters(aStart, bStart) <= maxMeters && haversineMeters(aEnd, bEnd) <= maxMeters;
-  const rev = haversineMeters(aStart, bEnd) <= maxMeters && haversineMeters(aEnd, bStart) <= maxMeters;
-  return fwd || rev;
+  return classifyEndpointMatch(aStart, aEnd, bStart, bEnd, maxMeters) !== null;
 }
 
 function waypointsMatchExact(a, b, tol = WAYPOINT_TOL) {
@@ -605,6 +638,368 @@ function analyzeRouteGeometry(route) {
     isLoop,
     detourRatio: detourRatio !== null ? Number(detourRatio.toFixed(2)) : null,
     flags,
+  };
+}
+
+function normalizeDeltaLng(deltaDeg) {
+  let d = deltaDeg;
+  while (d > 180) d -= 360;
+  while (d < -180) d += 360;
+  return d;
+}
+
+/**
+ * Projects a lat/lng point onto segment [segStart, segEnd] using a local
+ * tangent-plane approximation, then reports true geodesic haversine distance.
+ */
+function projectPointToSegment(point, segStart, segEnd) {
+  const latRad = (point.lat * Math.PI) / 180;
+  const metersPerDegLat = 111320;
+  const metersPerDegLng = Math.max(1e-6, Math.cos(latRad) * 111320);
+
+  const ax = normalizeDeltaLng(segStart.lng - point.lng) * metersPerDegLng;
+  const ay = (segStart.lat - point.lat) * metersPerDegLat;
+  const bx = normalizeDeltaLng(segEnd.lng - point.lng) * metersPerDegLng;
+  const by = (segEnd.lat - point.lat) * metersPerDegLat;
+
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+
+  let t = 0;
+  if (lenSq > 0) {
+    t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / lenSq));
+  }
+
+  const projLat = segStart.lat + t * (segEnd.lat - segStart.lat);
+  const rawProjLng = segStart.lng + t * normalizeDeltaLng(segEnd.lng - segStart.lng);
+  const projLng = rawProjLng > 180 ? rawProjLng - 360 : rawProjLng < -180 ? rawProjLng + 360 : rawProjLng;
+  const distanceMeters = haversineMeters(point, { lat: projLat, lng: projLng });
+
+  return {
+    distanceMeters,
+    t,
+  };
+}
+
+function buildCumulativeTrackMeters(points) {
+  const cum = [0];
+  let maxGapMeters = 0;
+  const gaps = [];
+  for (let i = 1; i < points.length; i += 1) {
+    const segM = haversineMeters(points[i - 1], points[i]);
+    gaps.push(segM);
+    if (segM > maxGapMeters) maxGapMeters = segM;
+    cum.push(cum[i - 1] + segM);
+  }
+  return { cum, totalMeters: cum[cum.length - 1] ?? 0, maxGapMeters, gaps };
+}
+
+function projectWaypointToTrack(wp, points, cum) {
+  let bestDist = Infinity;
+  let bestPos = 0;
+  for (let i = 1; i < points.length; i += 1) {
+    const proj = projectPointToSegment(wp, points[i - 1], points[i]);
+    if (proj.distanceMeters < bestDist) {
+      bestDist = proj.distanceMeters;
+      const segLen = cum[i] - cum[i - 1];
+      bestPos = cum[i - 1] + proj.t * segLen;
+    }
+  }
+  return { distanceMeters: bestDist, positionMeters: bestPos };
+}
+
+function evaluateWaypointOrder(waypoints, points, options) {
+  const {
+    missMeters,
+    loopEndToleranceMeters,
+    orderToleranceMeters,
+  } = options;
+  const { cum, totalMeters } = buildCumulativeTrackMeters(points);
+  const isLoopEnds =
+    points.length >= 2 &&
+    totalMeters >= 100 &&
+    haversineMeters(points[0], points[points.length - 1]) <= loopEndToleranceMeters;
+
+  const positions = [];
+  let maxErrorMeters = 0;
+  let missedWaypointCount = 0;
+
+  for (let i = 0; i < waypoints.length; i += 1) {
+    const wp = waypoints[i];
+    const best = projectWaypointToTrack(wp, points, cum);
+    let pos = best.positionMeters;
+
+    if (isLoopEnds && totalMeters > 0) {
+      if (i === 0 && pos >= totalMeters - loopEndToleranceMeters) {
+        const startDist = haversineMeters(wp, points[0]);
+        if (startDist <= Math.max(missMeters, best.distanceMeters + 10)) {
+          pos = 0;
+        }
+      } else if (i === waypoints.length - 1 && pos <= loopEndToleranceMeters) {
+        const endDist = haversineMeters(wp, points[points.length - 1]);
+        if (endDist <= Math.max(missMeters, best.distanceMeters + 10)) {
+          pos = totalMeters;
+        }
+      }
+    }
+
+    positions.push(pos);
+    if (best.distanceMeters > maxErrorMeters) {
+      maxErrorMeters = best.distanceMeters;
+    }
+    if (best.distanceMeters > missMeters) {
+      missedWaypointCount += 1;
+    }
+  }
+
+  let outOfOrderCount = 0;
+  for (let i = 1; i < positions.length; i += 1) {
+    if (positions[i] + orderToleranceMeters < positions[i - 1]) {
+      outOfOrderCount += 1;
+    }
+  }
+
+  return {
+    isLoopEnds,
+    maxErrorMeters,
+    missedWaypointCount,
+    outOfOrderCount,
+  };
+}
+
+/**
+ * RM-003 path audit: compares every shaping waypoint in order against the
+ * decoded public track using nearest segment projection. Handles loop ends and
+ * reversed tracks, reports max error, out-of-order count, missing/invalid path,
+ * and excessive gaps. Never infers verification and never emits raw coordinates.
+ */
+function auditDecodedPath(route, options = {}) {
+  const safeRoute = route && typeof route === 'object' ? route : {};
+  const missMeters =
+    Number.isFinite(options.missMeters) && options.missMeters > 0
+      ? options.missMeters
+      : PATH_AUDIT_MISS_METERS;
+  const excessiveGapMeters =
+    Number.isFinite(options.excessiveGapMeters) && options.excessiveGapMeters > 0
+      ? options.excessiveGapMeters
+      : PATH_AUDIT_EXCESSIVE_GAP_KM * 1000;
+  const loopEndToleranceMeters =
+    Number.isFinite(options.loopEndToleranceMeters) && options.loopEndToleranceMeters > 0
+      ? options.loopEndToleranceMeters
+      : PATH_AUDIT_LOOP_END_TOLERANCE_METERS;
+  const orderToleranceMeters =
+    Number.isFinite(options.orderToleranceMeters) && options.orderToleranceMeters >= 0
+      ? options.orderToleranceMeters
+      : PATH_AUDIT_ORDER_TOLERANCE_METERS;
+
+  const rawWaypoints = Array.isArray(safeRoute.effectiveWaypoints)
+    ? safeRoute.effectiveWaypoints
+    : Array.isArray(safeRoute.waypoints)
+      ? safeRoute.waypoints
+      : [];
+  const validWaypoints = [];
+  let invalidWaypointCount = 0;
+  for (const wp of rawWaypoints) {
+    if (isValidLatLng(wp)) validWaypoints.push({ lat: wp.lat, lng: wp.lng });
+    else invalidWaypointCount += 1;
+  }
+
+  const hasRawPath =
+    (Array.isArray(safeRoute.decodedGeometry) && safeRoute.decodedGeometry.length > 0) ||
+    (typeof safeRoute.polyline === 'string' && safeRoute.polyline.length > 0) ||
+    safeRoute.hasCache === true;
+
+  let rawPoints = null;
+  if (Array.isArray(safeRoute.decodedGeometry)) {
+    rawPoints = safeRoute.decodedGeometry;
+  } else if (typeof safeRoute.polyline === 'string' && safeRoute.polyline.length > 0) {
+    rawPoints = decodePolyline5(safeRoute.polyline);
+  } else {
+    rawPoints = [];
+  }
+
+  const flags = [];
+  if (invalidWaypointCount > 0) flags.push('invalid_waypoint');
+
+  const pathValid =
+    Array.isArray(rawPoints) && rawPoints.length >= 2 && rawPoints.every(isValidLatLng);
+  const trailVerified = safeRoute.trailVerified === true;
+
+  if (!pathValid) {
+    const isMissing = !hasRawPath;
+    flags.push(isMissing ? 'missing_decoded_path' : 'invalid_decoded_path');
+    if (validWaypoints.length < 2) flags.push('insufficient_waypoints');
+    return {
+      hasPath: false,
+      status: isMissing ? 'missing_path' : 'invalid_path',
+      matchedDirection: null,
+      isLoop: false,
+      waypointCount: validWaypoints.length,
+      invalidWaypointCount,
+      decodedPoints: Array.isArray(rawPoints) ? rawPoints.length : 0,
+      maxErrorMeters: null,
+      missedWaypointCount: 0,
+      outOfOrderCount: 0,
+      maxGapMeters: null,
+      excessiveGapCount: 0,
+      trailVerified,
+      inferredVerification: false,
+      needsReview: true,
+      flags,
+    };
+  }
+
+  const points = rawPoints.map((p) => ({ lat: p.lat, lng: p.lng }));
+  const { maxGapMeters, gaps } = buildCumulativeTrackMeters(points);
+  const excessiveGapCount = gaps.filter((g) => g > excessiveGapMeters).length;
+  if (excessiveGapCount > 0) flags.push('excessive_path_gap');
+
+  if (validWaypoints.length < 2) {
+    flags.push('insufficient_waypoints');
+    const isLoop =
+      points.length >= 3 &&
+      haversineMeters(points[0], points[points.length - 1]) <= loopEndToleranceMeters;
+    return {
+      hasPath: true,
+      status: 'flagged',
+      matchedDirection: null,
+      isLoop,
+      waypointCount: validWaypoints.length,
+      invalidWaypointCount,
+      decodedPoints: points.length,
+      maxErrorMeters: null,
+      missedWaypointCount: 0,
+      outOfOrderCount: 0,
+      maxGapMeters: Number(maxGapMeters.toFixed(1)),
+      excessiveGapCount,
+      trailVerified,
+      inferredVerification: false,
+      needsReview: true,
+      flags,
+    };
+  }
+
+  const evalOpts = { missMeters, loopEndToleranceMeters, orderToleranceMeters };
+  const fwd = evaluateWaypointOrder(validWaypoints, points, evalOpts);
+  const revPoints = points.slice().reverse();
+  const rev = evaluateWaypointOrder(validWaypoints, revPoints, evalOpts);
+
+  let chosen = fwd;
+  let matchedDirection = 'forward';
+  if (
+    rev.outOfOrderCount < fwd.outOfOrderCount ||
+    (rev.outOfOrderCount === fwd.outOfOrderCount && rev.maxErrorMeters + 1 < fwd.maxErrorMeters)
+  ) {
+    chosen = rev;
+    matchedDirection = 'reverse';
+  }
+
+  if (chosen.missedWaypointCount > 0) flags.push('waypoint_miss_gt_250m');
+  if (chosen.outOfOrderCount > 0) flags.push('waypoint_out_of_order');
+
+  const needsReview = flags.length > 0;
+  return {
+    hasPath: true,
+    status: needsReview ? 'flagged' : 'ok',
+    matchedDirection,
+    isLoop: chosen.isLoopEnds,
+    waypointCount: validWaypoints.length,
+    invalidWaypointCount,
+    decodedPoints: points.length,
+    maxErrorMeters: Number(chosen.maxErrorMeters.toFixed(1)),
+    missedWaypointCount: chosen.missedWaypointCount,
+    outOfOrderCount: chosen.outOfOrderCount,
+    maxGapMeters: Number(maxGapMeters.toFixed(1)),
+    excessiveGapCount,
+    trailVerified,
+    inferredVerification: false,
+    needsReview,
+    flags,
+  };
+}
+
+/**
+ * Aggregates compact per-route RM-003 path audit metrics for liveSummary
+ * without emitting raw tracks, polylines, or coordinate arrays.
+ */
+function summarizePathAudit(routes, options = {}) {
+  const list = Array.isArray(routes) ? routes : [];
+  const missMeters =
+    Number.isFinite(options.missMeters) && options.missMeters > 0
+      ? options.missMeters
+      : PATH_AUDIT_MISS_METERS;
+  const excessiveGapMeters =
+    Number.isFinite(options.excessiveGapMeters) && options.excessiveGapMeters > 0
+      ? options.excessiveGapMeters
+      : PATH_AUDIT_EXCESSIVE_GAP_KM * 1000;
+
+  let auditedCount = 0;
+  let missingPathCount = 0;
+  let invalidPathCount = 0;
+  let missOver250mCount = 0;
+  let outOfOrderCount = 0;
+  let excessiveGapRouteCount = 0;
+  let reversedCount = 0;
+  let loopCount = 0;
+  let flaggedCount = 0;
+  const flagCounts = {};
+  const routeMetrics = [];
+
+  for (const r of list) {
+    const pa = auditDecodedPath(r, options);
+    if (pa.hasPath) auditedCount += 1;
+    if (pa.status === 'missing_path') missingPathCount += 1;
+    if (pa.status === 'invalid_path') invalidPathCount += 1;
+    if (pa.missedWaypointCount > 0) missOver250mCount += 1;
+    if (pa.outOfOrderCount > 0) outOfOrderCount += 1;
+    if (pa.excessiveGapCount > 0) excessiveGapRouteCount += 1;
+    if (pa.matchedDirection === 'reverse') reversedCount += 1;
+    if (pa.isLoop) loopCount += 1;
+    if (pa.needsReview) flaggedCount += 1;
+    for (const f of pa.flags) {
+      flagCounts[f] = (flagCounts[f] ?? 0) + 1;
+    }
+
+    routeMetrics.push({
+      id: r?.id ?? null,
+      title: r?.title ?? '',
+      state: r?.state || 'UNSET',
+      hasPath: pa.hasPath,
+      status: pa.status,
+      matchedDirection: pa.matchedDirection,
+      isLoop: pa.isLoop,
+      waypointCount: pa.waypointCount,
+      invalidWaypointCount: pa.invalidWaypointCount,
+      decodedPoints: pa.decodedPoints,
+      maxErrorMeters: pa.maxErrorMeters,
+      missedWaypointCount: pa.missedWaypointCount,
+      outOfOrderCount: pa.outOfOrderCount,
+      maxGapMeters: pa.maxGapMeters,
+      excessiveGapCount: pa.excessiveGapCount,
+      trailVerified: pa.trailVerified,
+      inferredVerification: false,
+      needsReview: pa.needsReview,
+      flags: pa.flags,
+    });
+  }
+
+  return {
+    thresholdMeters: missMeters,
+    excessiveGapMeters,
+    totalRoutes: list.length,
+    auditedCount,
+    missingPathCount,
+    invalidPathCount,
+    missOver250mCount,
+    outOfOrderCount,
+    excessiveGapRouteCount,
+    reversedCount,
+    loopCount,
+    flaggedCount,
+    inferredVerificationCount: 0,
+    flagCounts,
+    routes: routeMetrics,
   };
 }
 
@@ -1077,6 +1472,17 @@ async function loadLiveCatalog(offline) {
       decodedGeometry: decoded,
     };
     item.geometry = analyzeRouteGeometry(item);
+    item.pathAudit = auditDecodedPath(item);
+    for (const flag of item.pathAudit.flags) {
+      if (
+        (flag === 'waypoint_miss_gt_250m' ||
+          flag === 'waypoint_out_of_order' ||
+          flag === 'excessive_path_gap') &&
+        !item.geometry.flags.includes(flag)
+      ) {
+        item.geometry.flags.push(flag);
+      }
+    }
     return item;
   });
 
@@ -1125,10 +1531,31 @@ function findDuplicateGroups(items) {
   return { idDupes, titleDupes, endpointDupes };
 }
 
-function reconcileEntriesAgainstCatalog(entries, catalog) {
+function buildCandidateMatch(row, matchBasis, endpointMatch = null) {
+  return {
+    id: row.id ?? null,
+    title: row.title ?? '',
+    state: row.state ?? 'UNSET',
+    matchBasis,
+    direction: endpointMatch?.direction ?? null,
+    endpointMaxMeters: endpointMatch?.matchedMaxMeters ?? null,
+    distanceKm: Number.isFinite(Number(row.distanceKm)) && Number(row.distanceKm) > 0
+      ? Number(row.distanceKm)
+      : null,
+  };
+}
+
+function reconcileEntriesAgainstCatalog(entries, catalog, options = {}) {
+  const endpointMeters = Number.isFinite(options.endpointMeters) && options.endpointMeters > 0
+    ? options.endpointMeters
+    : DUP_ENDPOINT_METERS;
+  const list = Array.isArray(entries) ? entries : [];
+  const catalogRows = Array.isArray(catalog) ? catalog : [];
+
   const byTitle = new Map();
-  for (const row of catalog) {
-    const key = normTitle(row.title);
+  for (const row of catalogRows) {
+    const key = normTitle(row?.title);
+    if (!key) continue;
     const arr = byTitle.get(key) ?? [];
     arr.push(row);
     byTitle.set(key, arr);
@@ -1136,72 +1563,295 @@ function reconcileEntriesAgainstCatalog(entries, catalog) {
 
   const matchedByTitle = [];
   const matchedByEndpointOnly = [];
+  const ambiguous = [];
   const missing = [];
+  const rows = [];
   const matchedCatalogIds = new Set();
+  const ambiguousCatalogIds = new Set();
   const byFile = {};
+  let matchedReverseEndpointCount = 0;
+  let requiresReviewCount = 0;
 
-  for (const entry of entries) {
+  for (let rowIndex = 0; rowIndex < list.length; rowIndex += 1) {
+    const entry = list[rowIndex] ?? {};
+    const source = entry.source ?? 'unknown';
     const bucket =
-      byFile[entry.source] ??
-      (byFile[entry.source] = { total: 0, matchedByTitle: 0, matchedByEndpointOnly: 0, missing: 0 });
+      byFile[source] ??
+      (byFile[source] = {
+        total: 0,
+        matchedByTitle: 0,
+        matchedByEndpointOnly: 0,
+        matchedReverseEndpoint: 0,
+        ambiguous: 0,
+        missing: 0,
+      });
     bucket.total += 1;
 
-    const titleHits = byTitle.get(normTitle(entry.title)) ?? [];
-    if (titleHits.length > 0) {
+    const entryState = entry.state ?? null;
+    const entryDistanceKm = Number.isFinite(Number(entry.distanceKm)) && Number(entry.distanceKm) > 0
+      ? Number(entry.distanceKm)
+      : null;
+    const hasValidEndpoints = isValidLatLng(entry.start) && isValidLatLng(entry.end);
+
+    const titleKey = normTitle(entry.title);
+    const titleHits = titleKey ? (byTitle.get(titleKey) ?? []) : [];
+
+    const endpointHits = [];
+    if (hasValidEndpoints) {
+      for (const row of catalogRows) {
+        const epMatch = classifyEndpointMatch(
+          entry.start,
+          entry.end,
+          row?.start,
+          row?.end,
+          endpointMeters,
+        );
+        if (epMatch) endpointHits.push({ row, epMatch });
+      }
+    }
+
+    const endpointByRowId = new Map();
+    const candidatesByKey = new Map();
+    const addCandidate = (row, matchBasis, epMatch = null) => {
+      const key = row?.id ? `id:${row.id}` : `title:${normTitle(row?.title)}|${normTitle(row?.state)}`;
+      const existing = candidatesByKey.get(key);
+      if (existing) {
+        if (matchBasis === 'title_and_endpoint') {
+          existing.matchBasis = 'title_and_endpoint';
+        }
+        if (epMatch) {
+          existing.direction = epMatch.direction;
+          existing.endpointMaxMeters = epMatch.matchedMaxMeters;
+        }
+        return;
+      }
+      candidatesByKey.set(key, buildCandidateMatch(row, matchBasis, epMatch));
+    };
+
+    for (const ep of endpointHits) {
+      if (ep.row?.id) endpointByRowId.set(ep.row.id, ep.epMatch);
+    }
+
+    const distinctTitleIds = new Set(titleHits.map((h) => h.id).filter(Boolean));
+    const hasConflictingEndpointHit =
+      titleHits.length === 1 &&
+      endpointHits.some((ep) => !ep.row?.id || !distinctTitleIds.has(ep.row.id));
+
+    const reviewReasons = [];
+    let status = 'unmatched';
+    let matchType = 'unmatched';
+    let direction = null;
+    let liveId = null;
+    let liveTitle = null;
+    let liveState = null;
+
+    if (titleHits.length > 1 || (titleHits.length === 1 && hasConflictingEndpointHit)) {
+      status = 'ambiguous';
+      matchType = titleHits.length > 1 ? 'title_ambiguous' : 'title_endpoint_conflict';
+      for (const hit of titleHits) {
+        const epMatch = hit.id ? (endpointByRowId.get(hit.id) ?? null) : null;
+        addCandidate(hit, epMatch ? 'title_and_endpoint' : 'title', epMatch);
+        if (hit.id) ambiguousCatalogIds.add(hit.id);
+      }
+      for (const ep of endpointHits) {
+        if (titleHits.includes(ep.row)) continue;
+        addCandidate(ep.row, 'endpoint', ep.epMatch);
+        if (ep.row?.id) ambiguousCatalogIds.add(ep.row.id);
+      }
+      if (titleHits.length > 1) reviewReasons.push('multiple_title_matches');
+      if (hasConflictingEndpointHit) reviewReasons.push('title_and_endpoint_conflict');
+      if (endpointHits.some((ep) => ep.epMatch.direction === 'reverse')) {
+        reviewReasons.push('reverse_endpoint_candidate');
+      }
+    } else if (titleHits.length === 1) {
       const hit = titleHits[0];
-      matchedCatalogIds.add(hit.id);
+      const epMatch = hit.id ? (endpointByRowId.get(hit.id) ?? null) : null;
+      status = 'matched';
+      matchType = 'title_exact';
+      direction = epMatch?.direction ?? null;
+      liveId = hit.id ?? null;
+      liveTitle = hit.title ?? null;
+      liveState = hit.state ?? 'UNSET';
+      addCandidate(hit, epMatch ? 'title_and_endpoint' : 'title', epMatch);
+      if (hit.id) matchedCatalogIds.add(hit.id);
+
+      if (epMatch?.direction === 'reverse') {
+        matchedReverseEndpointCount += 1;
+        bucket.matchedReverseEndpoint += 1;
+        reviewReasons.push('reverse_endpoint_match');
+      }
+      if (entryState && hit.state && entryState.toUpperCase() !== String(hit.state).toUpperCase()) {
+        reviewReasons.push('state_mismatch');
+      }
+      const hitDistanceKm = Number(hit.distanceKm ?? 0);
+      if (entryDistanceKm !== null && Number.isFinite(hitDistanceKm) && hitDistanceKm > 0) {
+        const diffRatio = Math.abs(hitDistanceKm - entryDistanceKm) / entryDistanceKm;
+        if (diffRatio > DISTANCE_MISMATCH_RATIO) {
+          reviewReasons.push('distance_mismatch');
+        }
+      }
+    } else if (endpointHits.length > 1) {
+      status = 'ambiguous';
+      matchType = 'endpoint_ambiguous';
+      for (const ep of endpointHits) {
+        addCandidate(ep.row, 'endpoint', ep.epMatch);
+        if (ep.row?.id) ambiguousCatalogIds.add(ep.row.id);
+      }
+      reviewReasons.push('multiple_endpoint_matches');
+      if (endpointHits.some((ep) => ep.epMatch.direction === 'reverse')) {
+        reviewReasons.push('reverse_endpoint_candidate');
+      }
+    } else if (endpointHits.length === 1) {
+      const { row: hit, epMatch } = endpointHits[0];
+      status = 'matched';
+      matchType = `endpoint_${epMatch.direction}`;
+      direction = epMatch.direction;
+      liveId = hit.id ?? null;
+      liveTitle = hit.title ?? null;
+      liveState = hit.state ?? 'UNSET';
+      addCandidate(hit, 'endpoint', epMatch);
+      if (hit.id) matchedCatalogIds.add(hit.id);
+
+      reviewReasons.push('endpoint_match_title_differs');
+      if (epMatch.direction === 'reverse') {
+        matchedReverseEndpointCount += 1;
+        bucket.matchedReverseEndpoint += 1;
+        reviewReasons.push('reverse_endpoint_match');
+      } else if (epMatch.direction === 'both') {
+        reviewReasons.push('loop_endpoint_match');
+      }
+      if (entryState && hit.state && entryState.toUpperCase() !== String(hit.state).toUpperCase()) {
+        reviewReasons.push('state_mismatch');
+      }
+      const hitDistanceKm = Number(hit.distanceKm ?? 0);
+      if (entryDistanceKm !== null && Number.isFinite(hitDistanceKm) && hitDistanceKm > 0) {
+        const diffRatio = Math.abs(hitDistanceKm - entryDistanceKm) / entryDistanceKm;
+        if (diffRatio > DISTANCE_MISMATCH_RATIO) {
+          reviewReasons.push('distance_mismatch');
+        }
+      }
+    } else {
+      status = 'unmatched';
+      matchType = 'unmatched';
+      if (!hasValidEndpoints) reviewReasons.push('missing_endpoints');
+      reviewReasons.push('no_catalog_match_requires_corridor_review');
+    }
+
+    const candidates = [...candidatesByKey.values()];
+    const candidateLiveIds = [...new Set(candidates.map((c) => c.id).filter(Boolean))];
+    const needsReview = status !== 'matched' || reviewReasons.length > 0;
+    if (needsReview) requiresReviewCount += 1;
+
+    const rowRecord = {
+      rowIndex,
+      source,
+      title: entry.title ?? '',
+      sqlState: entryState,
+      distanceKm: entryDistanceKm,
+      hasRiderSource: entry.hasRiderSource ?? null,
+      status,
+      matchType,
+      direction,
+      liveId,
+      liveTitle,
+      liveState,
+      candidateLiveIds,
+      candidates,
+      needsReview,
+      reviewReasons,
+      // Reconciliation alone never clears a route for import or publication.
+      clearedForImport: false,
+    };
+    rows.push(rowRecord);
+
+    if (status === 'ambiguous') {
+      bucket.ambiguous += 1;
+      ambiguous.push({
+        rowIndex,
+        source,
+        title: entry.title ?? '',
+        sqlState: entryState,
+        matchType,
+        candidateLiveIds,
+        candidates,
+        reviewReasons,
+        clearedForImport: false,
+      });
+    } else if (matchType === 'title_exact') {
       bucket.matchedByTitle += 1;
       matchedByTitle.push({
-        source: entry.source,
-        title: entry.title,
-        sqlState: entry.state ?? null,
-        liveId: hit.id,
-        liveTitle: hit.title,
-        liveState: hit.state ?? 'UNSET',
-        ...(titleHits.length > 1
-          ? { allLiveIds: [...new Set(titleHits.map((h) => h.id).filter(Boolean))] }
-          : {}),
+        rowIndex,
+        source,
+        title: entry.title ?? '',
+        sqlState: entryState,
+        liveId,
+        liveTitle,
+        liveState,
+        direction,
+        needsReview,
+        reviewReasons,
+        clearedForImport: false,
       });
-      continue;
-    }
-
-    const endpointHit = catalog.find((row) =>
-      isEndpointDup(entry.start, entry.end, row.start, row.end),
-    );
-    if (endpointHit) {
-      matchedCatalogIds.add(endpointHit.id);
+    } else if (status === 'matched') {
       bucket.matchedByEndpointOnly += 1;
       matchedByEndpointOnly.push({
-        source: entry.source,
-        title: entry.title,
-        sqlState: entry.state ?? null,
-        liveId: endpointHit.id,
-        liveTitle: endpointHit.title,
-        liveState: endpointHit.state ?? 'UNSET',
+        rowIndex,
+        source,
+        title: entry.title ?? '',
+        sqlState: entryState,
+        liveId,
+        liveTitle,
+        liveState,
+        matchType,
+        direction,
+        needsReview,
+        reviewReasons,
+        clearedForImport: false,
       });
-      continue;
+    } else {
+      bucket.missing += 1;
+      missing.push({
+        rowIndex,
+        source,
+        title: entry.title ?? '',
+        sqlState: entryState,
+        distanceKm: entryDistanceKm,
+        hasRiderSource: entry.hasRiderSource ?? null,
+        reviewReasons,
+        clearedForImport: false,
+      });
     }
-
-    bucket.missing += 1;
-    missing.push({
-      source: entry.source,
-      title: entry.title,
-      sqlState: entry.state ?? null,
-      distanceKm: entry.distanceKm ?? null,
-      hasRiderSource: entry.hasRiderSource ?? null,
-    });
   }
 
   return {
-    totalEntries: entries.length,
+    totalEntries: list.length,
     matchedByTitleCount: matchedByTitle.length,
     matchedByEndpointOnlyCount: matchedByEndpointOnly.length,
+    matchedReverseEndpointCount,
+    ambiguousCount: ambiguous.length,
     missingCount: missing.length,
+    unmatchedCount: missing.length,
+    clearedCount: 0,
+    requiresReviewCount,
     matchedCatalogIds,
+    ambiguousCatalogIds,
     byFile,
     matchedByTitle,
     matchedByEndpointOnly,
+    ambiguous,
     missing,
+    rows,
+    summary: {
+      totalEntries: list.length,
+      matchedCount: matchedByTitle.length + matchedByEndpointOnly.length,
+      matchedByTitleCount: matchedByTitle.length,
+      matchedByEndpointOnlyCount: matchedByEndpointOnly.length,
+      matchedReverseEndpointCount,
+      ambiguousCount: ambiguous.length,
+      unmatchedCount: missing.length,
+      clearedCount: 0,
+      requiresReviewCount,
+    },
   };
 }
 
@@ -1328,8 +1978,15 @@ async function main() {
       sqlVsRm151Overlap: {
         matchedByTitleCount: sqlVsRm151.matchedByTitleCount,
         matchedByEndpointOnlyCount: sqlVsRm151.matchedByEndpointOnlyCount,
+        matchedReverseEndpointCount: sqlVsRm151.matchedReverseEndpointCount,
+        ambiguousCount: sqlVsRm151.ambiguousCount,
+        unmatchedCount: sqlVsRm151.unmatchedCount,
+        clearedCount: sqlVsRm151.clearedCount,
+        requiresReviewCount: sqlVsRm151.requiresReviewCount,
         matchedByTitle: sqlVsRm151.matchedByTitle,
         matchedByEndpointOnly: sqlVsRm151.matchedByEndpointOnly,
+        ambiguous: sqlVsRm151.ambiguous,
+        rows: sqlVsRm151.rows,
       },
     },
     targets: {
@@ -1470,6 +2127,7 @@ async function main() {
         title: r.title,
         state: r.state || 'UNSET',
         hasRiderSource: hasRiderSource(r.sources),
+        hasAmbiguousSqlCandidate: sqlVsLive.ambiguousCatalogIds.has(r.id),
       }));
 
     const sweep329Ids = new Set(sweep329.enumerated.map((x) => x.id));
@@ -1500,6 +2158,7 @@ async function main() {
       const matchedFromLocalSql =
         sqlVsLive.matchedByTitle.filter((x) => x.sqlState === cc).length +
         sqlVsLive.matchedByEndpointOnly.filter((x) => x.sqlState === cc).length;
+      const ambiguousFromLocalSql = sqlVsLive.ambiguous.filter((x) => x.sqlState === cc).length;
       const missingFromLocalSql = sqlVsLive.missing.filter((x) => x.sqlState === cc).length;
       const extraInLiveNotInLocalSql = liveAdditionsNotInLocalSql.filter((x) => x.state === cc).length;
       const tasksMdExpected = EXPECTED_TASKS_MD.RM002[cc] ?? null;
@@ -1511,6 +2170,7 @@ async function main() {
         remaining,
         localSqlCount,
         matchedFromLocalSql,
+        ambiguousFromLocalSql,
         missingFromLocalSql,
         extraInLiveNotInLocalSql,
         tasksMdExpected,
@@ -1558,6 +2218,7 @@ async function main() {
     const rm107Coverage = computeRm107CoverageSummary(live.routes, {
       baselineIds: rm151Ids.size > 0 ? rm151Ids : null,
     });
+    const pathAudit = summarizePathAudit(live.routes);
 
     report.liveSummary = {
       tableChecks: live.tableChecks,
@@ -1628,17 +2289,31 @@ async function main() {
           totalSqlEntries: sqlVsLive.totalEntries,
           matchedByTitleCount: sqlVsLive.matchedByTitleCount,
           matchedByEndpointOnlyCount: sqlVsLive.matchedByEndpointOnlyCount,
+          matchedReverseEndpointCount: sqlVsLive.matchedReverseEndpointCount,
+          ambiguousCount: sqlVsLive.ambiguousCount,
           missingFromLiveCount: sqlVsLive.missingCount,
+          unmatchedCount: sqlVsLive.unmatchedCount,
+          clearedCount: sqlVsLive.clearedCount,
+          requiresReviewCount: sqlVsLive.requiresReviewCount,
           byFile: sqlVsLive.byFile,
           matchedByEndpointOnly: sqlVsLive.matchedByEndpointOnly,
+          ambiguous: sqlVsLive.ambiguous,
           missingFromLive: sqlVsLive.missing,
+          rows: sqlVsLive.rows,
         },
         remainingIntlReconciliation: {
           sqlTotal: remIntlVsLive.totalEntries,
           matchedByTitleCount: remIntlVsLive.matchedByTitleCount,
           matchedByEndpointOnlyCount: remIntlVsLive.matchedByEndpointOnlyCount,
+          matchedReverseEndpointCount: remIntlVsLive.matchedReverseEndpointCount,
+          ambiguousCount: remIntlVsLive.ambiguousCount,
           missingFromLiveCount: remIntlVsLive.missingCount,
+          unmatchedCount: remIntlVsLive.unmatchedCount,
+          clearedCount: remIntlVsLive.clearedCount,
+          requiresReviewCount: remIntlVsLive.requiresReviewCount,
+          ambiguous: remIntlVsLive.ambiguous,
           missingFromLive: remIntlVsLive.missing,
+          rows: remIntlVsLive.rows,
         },
         liveAdditionsNotInLocalSql: {
           count: liveAdditionsNotInLocalSql.length,
@@ -1674,6 +2349,7 @@ async function main() {
         flagCounts: geometryFlagCounts,
         flagged: geometryFlagged,
       },
+      pathAudit,
       rm107Coverage,
       liveCheckedBaselineCount: liveById.size,
     };
@@ -1694,6 +2370,7 @@ async function main() {
     console.log(`RM-001 AZ additions=${ls.rm001Progress.azAdditions.current}/${RM001_TARGETS.AZ_ADDITIONS}, West additions=${ls.rm001Progress.westAdditions.current}/${RM001_TARGETS.WEST_COMBINED_ADDITIONS}`);
     console.log(`RM-002 remaining=${ls.rm002TotalRemaining} (FR:${ls.rm002Progress.FR.remaining}, GB:${ls.rm002Progress.GB.remaining}, NL:${ls.rm002Progress.NL.remaining}, MA:${ls.rm002Progress.MA.remaining}, TR:${ls.rm002Progress.TR.remaining}, CN:${ls.rm002Progress.CN.remaining}, ID:${ls.rm002Progress.ID.remaining})`);
     console.log(`RM-107 coverage (${ls.rm107Coverage.targetPercent}% target): fieldsMeeting=${ls.rm107Coverage.fieldsMeetingTargetCount}/${RM107_COVERAGE_FIELDS.length}, routesMeeting=${ls.rm107Coverage.routesMeetingTargetCount}/${ls.rm107Coverage.totalRoutes}, avg=${ls.rm107Coverage.averageRouteCoveragePercent}%`);
+    console.log(`Path audit: audited=${ls.pathAudit.auditedCount}/${ls.pathAudit.totalRoutes}, miss>250m=${ls.pathAudit.missOver250mCount}, outOfOrder=${ls.pathAudit.outOfOrderCount}, excessiveGaps=${ls.pathAudit.excessiveGapRouteCount}, missing=${ls.pathAudit.missingPathCount}, flagged=${ls.pathAudit.flaggedCount}`);
     console.log(`FR300 matches=${ls.fr300Check.length}, geometryFlagged=${ls.geometryAudit.flaggedCount}, badPhotos=${ls.badPhotoAudit.length}, bannedAccess=${ls.accessRejectionsCheck.length}`);
   }
 }
@@ -1708,17 +2385,27 @@ function isDirectExecution(metaUrl) {
 }
 
 export {
+  DUP_ENDPOINT_METERS,
+  PATH_AUDIT_EXCESSIVE_GAP_KM,
+  PATH_AUDIT_LOOP_END_TOLERANCE_METERS,
+  PATH_AUDIT_MISS_METERS,
   RM107_COVERAGE_FIELDS,
   RM107_COVERAGE_TARGET_PERCENT,
+  auditDecodedPath,
   buildSafePublicLiveIndex,
+  classifyEndpointMatch,
   computeElevationStats,
   computeRm107CoverageSummary,
   evaluateRm107RouteCoverage,
   findDuplicateGroups,
   hasValidSurfaceBreakdown,
   hasValidTechnicalSections,
+  isEndpointDup,
   isLoopTrack,
+  normTitle,
+  projectPointToSegment,
   reconcileEntriesAgainstCatalog,
+  summarizePathAudit,
 };
 
 if (isDirectExecution(import.meta.url)) {

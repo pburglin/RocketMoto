@@ -98,7 +98,7 @@ exception
 end;
 $$;
 
-revoke execute on function public.route_conditions_actor_flags() from public;
+revoke execute on function public.route_conditions_actor_flags() from public, anon;
 grant execute on function public.route_conditions_actor_flags() to authenticated;
 
 create or replace function public.route_conditions_is_admin()
@@ -108,7 +108,10 @@ stable
 security definer
 set search_path = ''
 as $$
-  select coalesce((select f.is_admin from public.route_conditions_actor_flags() f limit 1), false);
+  select case
+    when auth.uid() is null then false
+    else coalesce((select f.is_admin from public.route_conditions_actor_flags() f limit 1), false)
+  end;
 $$;
 
 revoke execute on function public.route_conditions_is_admin() from public;
@@ -214,9 +217,11 @@ for each row execute function public.enforce_route_conditions_write();
 -- Row Level Security
 alter table public.route_conditions enable row level security;
 
+-- Revoke all default table grants (including Supabase default anon INSERT and TRUNCATE)
+-- before granting only the intended columns and privileges.
 -- Column-level SELECT prevents public/anon and non-admin riders from reading
 -- private reviewer fields (moderation_note, reviewed_by, reviewed_at).
-revoke select on public.route_conditions from public, anon, authenticated;
+revoke all on table public.route_conditions from public, anon, authenticated;
 grant select (
   id,
   route_id,
@@ -239,8 +244,7 @@ grant select (
   updated_at
 ) on public.route_conditions to anon, authenticated;
 grant insert on public.route_conditions to authenticated;
--- Direct updates/deletes are intentionally restricted to RPCs with explicit guards.
-revoke update, delete on public.route_conditions from anon, authenticated;
+-- Direct updates/deletes/truncates are intentionally withheld (mutations go through RPCs).
 
 drop policy if exists route_conditions_read_public on public.route_conditions;
 create policy route_conditions_read_public on public.route_conditions

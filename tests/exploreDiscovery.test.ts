@@ -650,6 +650,48 @@ test('Back navigation preserves Tucson filters, bounds, map position, and select
   assert.equal(scrollA?.scrollY, 740);
   assert.equal(scrollA?.loadedCount, 40);
   assert.equal(scrollA?.selectedRouteId, 'tucson-route-7');
+  assert.equal(scrollA?.listScrollTop, undefined);
+  assert.equal(scrollA?.sheetSnap, undefined);
+  assert.equal(scrollA?.selectedLinkIndex, undefined);
+
+  // Desktop 1366 and mobile 390 nested list scroll + sheetSnap + exact link index snapshots round-trip cleanly
+  saveExploreScrollSnapshot('user-a', {
+    filterKey: 'tucson-key',
+    scrollY: 1252,
+    listScrollTop: 10454,
+    sheetSnap: 'half',
+    loadedCount: 40,
+    selectedRouteId: 'tucson-route-26',
+    selectedLinkIndex: 2,
+  }, session);
+  const mobileScrollA = loadExploreScrollSnapshot('user-a', session);
+  assert.deepEqual(mobileScrollA, {
+    filterKey: 'tucson-key',
+    scrollY: 1252,
+    listScrollTop: 10454,
+    sheetSnap: 'half',
+    loadedCount: 40,
+    selectedRouteId: 'tucson-route-26',
+    selectedLinkIndex: 2,
+  });
+
+  // Invalid optional scroll fields are stripped safely without dropping the snapshot
+  saveExploreScrollSnapshot('user-a', {
+    filterKey: 'tucson-key',
+    scrollY: 4270,
+    listScrollTop: -50,
+    sheetSnap: 'invalid' as never,
+    loadedCount: 40,
+    selectedRouteId: 'tucson-route-26',
+    selectedLinkIndex: 99,
+  }, session);
+  const sanitizedDesktopA = loadExploreScrollSnapshot('user-a', session);
+  assert.deepEqual(sanitizedDesktopA, {
+    filterKey: 'tucson-key',
+    scrollY: 4270,
+    loadedCount: 40,
+    selectedRouteId: 'tucson-route-26',
+  });
 
   // Account switch to User B or Guest never sees User A's Tucson filters or scroll snapshot
   assert.equal(loadExplorePrefs('user-b', local), null);
@@ -734,6 +776,18 @@ test('migration, rollback, and Explore map discovery wiring satisfy RM-102/RM-10
   assert.match(searchResults, /includeMapPins: includePins/);
   assert.match(searchResults, /explore-sheet-snap-btn/);
   assert.match(searchResults, /viewMode !== 'list'/);
+  // Pre-removal card navigation capture, instant restore for window + nested list, and preventScroll focus
+  assert.match(searchResults, /onClickCapture=\{\(e\) => handleCardClickCapture\(route\.id, e\)\}/);
+  assert.match(searchResults, /navigationSnapshotLockedRef/);
+  assert.match(searchResults, /behavior: 'instant'/);
+  assert.match(searchResults, /listPaneRef/);
+  assert.match(searchResults, /focus\(\{ preventScroll: true \}\)/);
+  // Passive unmount cleanup must never call persistCurrentScroll (which would save clamped height)
+  const scrollCleanupBlock = searchResults.match(
+    /window\.addEventListener\('scroll', onScroll, \{ passive: true \}\);[\s\S]*?return \(\) => \{([\s\S]*?)\};/,
+  )?.[1] ?? '';
+  assert.ok(scrollCleanupBlock.length > 0, 'Expected scroll effect cleanup block');
+  assert.doesNotMatch(scrollCleanupBlock, /persistCurrentScroll|saveExploreScrollSnapshot/);
 
   const appStore = readFileSync('src/context/AppStore.tsx', 'utf8');
   assert.match(appStore, /const currentRefreshState[\s\S]*isSearchRoute\(pathnameRef\.current\)[\s\S]*loadOwnProfile/);

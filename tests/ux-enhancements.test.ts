@@ -99,7 +99,11 @@ test('SearchResults restores scroll position and loaded pages on POP/Back', () =
   assert.match(src, /loadExploreScrollSnapshot/);
   assert.match(src, /saveExploreScrollSnapshot/);
   assert.match(src, /clearExploreScrollSnapshot/);
-  assert.match(src, /window\.scrollTo\?\.\(\{ top: targetY, behavior: 'auto' \}\)/);
+  assert.match(src, /const handleCardClickCapture = useCallback/);
+  assert.match(src, /onClickCapture=\{\(e\) => handleCardClickCapture\(route\.id, e\)\}/);
+  assert.match(src, /window\.scrollTo\?\.\(\{ top: targetWindowY, behavior: 'instant' \}\)/);
+  assert.match(src, /listEl\.scrollTo\?\.\(\{ top: targetListTop, behavior: 'instant' \}\)/);
+  assert.match(src, /if \(Math\.abs\(listEl\.scrollTop - targetListTop\) > 1\)\s*\{\s*listEl\.scrollTop = targetListTop;\s*\}/);
 });
 
 test('backfill-road-cache script defaults to dry-run and requires service role key for apply', () => {

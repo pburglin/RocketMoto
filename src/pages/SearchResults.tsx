@@ -43,12 +43,13 @@ import {
   loadExploreScrollSnapshot,
   saveExploreScrollSnapshot,
   type ExploreScrollSnapshot,
+  type ExploreSheetSnap,
 } from '../lib/exploreScroll';
 import { lookupAddressOnline } from '../lib/geo';
 import type { LatLng, RouteTag } from '../types';
 
 const ALL_TAGS: readonly RouteTag[] = EXPLORE_ALLOWED_TAGS;
-type SheetSnap = 'collapsed' | 'half' | 'expanded';
+type SheetSnap = ExploreSheetSnap;
 
 const SHEET_ORDER: readonly SheetSnap[] = ['collapsed', 'half', 'expanded'];
 
@@ -125,6 +126,16 @@ function SearchResultsInner({
   }
   const initialPrefs = initialMountRef.current.prefs;
 
+  // On browser Back (POP) to Explore, read saved scroll, nested list scroll, sheet snap, and selected link.
+  const pendingScrollRestoreRef = useRef<ExploreScrollSnapshot | null>(null);
+  const scrollInitCheckedRef = useRef(false);
+  if (!scrollInitCheckedRef.current) {
+    scrollInitCheckedRef.current = true;
+    if (navigationType === 'POP' && !switchedUser) {
+      pendingScrollRestoreRef.current = loadExploreScrollSnapshot(activeUserId);
+    }
+  }
+
   const [query, setQuery] = useState(initialPrefs.query);
   const [debouncedQuery, setDebouncedQuery] = useState(initialPrefs.query);
   const [selectedTags, setSelectedTags] = useState<Set<RouteTag>>(() => new Set(initialPrefs.tags));
@@ -138,7 +149,9 @@ function SearchResultsInner({
   const [mapCenter, setMapCenter] = useState<LatLng | null>(initialPrefs.mapCenter ?? null);
   const [mapZoom, setMapZoom] = useState<number | null>(initialPrefs.mapZoom ?? null);
   const [viewMode, setViewMode] = useState<ExploreViewMode>(initialPrefs.viewMode ?? 'split');
-  const [sheetSnap, setSheetSnap] = useState<SheetSnap>('half');
+  const [sheetSnap, setSheetSnap] = useState<SheetSnap>(
+    () => pendingScrollRestoreRef.current?.sheetSnap ?? 'half',
+  );
 
   const [locationInput, setLocationInput] = useState('');
   const [locationMsg, setLocationMsg] = useState<string | null>(null);
@@ -178,6 +191,8 @@ function SearchResultsInner({
 
   const requestGuardRef = useRef(createExploreRequestGuard());
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const listPaneRef = useRef<HTMLDivElement>(null);
+  const navigationSnapshotLockedRef = useRef(false);
   const filterGenerationRef = useRef(0);
   const loadingRef = useRef(loading);
   const loadingMoreRef = useRef(loadingMore);
@@ -185,22 +200,14 @@ function SearchResultsInner({
   const nextOffsetRef = useRef(nextOffset);
   const itemsLengthRef = useRef(items.length);
   const selectedRouteIdRef = useRef(selectedRouteId);
+  const sheetSnapRef = useRef<SheetSnap>(sheetSnap);
   loadingRef.current = loading;
   loadingMoreRef.current = loadingMore;
   hasMoreRef.current = hasMore;
   nextOffsetRef.current = nextOffset;
   itemsLengthRef.current = items.length;
   selectedRouteIdRef.current = selectedRouteId;
-
-  // On browser Back (POP) to Explore, remember the saved scroll position, loaded count, and selected route.
-  const pendingScrollRestoreRef = useRef<ExploreScrollSnapshot | null>(null);
-  const scrollInitCheckedRef = useRef(false);
-  if (!scrollInitCheckedRef.current) {
-    scrollInitCheckedRef.current = true;
-    if (navigationType === 'POP' && !switchedUser) {
-      pendingScrollRestoreRef.current = loadExploreScrollSnapshot(activeUserId);
-    }
-  }
+  sheetSnapRef.current = sheetSnap;
 
   // Apply persisted origin once on mount without overwriting an explicit manual origin with GPS/profile.
   useEffect(() => {
@@ -545,7 +552,64 @@ function SearchResultsInner({
     };
   }, [filterKey, demoCatalogKey, loadPage]);
 
-  // Apply pending scroll & selected-route restoration once restored items are rendered in the DOM.
+  const persistCurrentScroll = useCallback(
+    (overrides?: { selectedRouteId?: string | null; selectedLinkIndex?: number | null; lock?: boolean }) => {
+      if (navigationSnapshotLockedRef.current && !overrides?.lock) return;
+      if (pendingScrollRestoreRef.current || loadingRef.current || itemsLengthRef.current === 0) return;
+      const routeId =
+        overrides && 'selectedRouteId' in overrides
+          ? overrides.selectedRouteId
+          : selectedRouteIdRef.current;
+      const listScrollTop = Math.max(0, listPaneRef.current?.scrollTop ?? 0);
+      const snapshot: ExploreScrollSnapshot = {
+        filterKey: filterKeyRef.current,
+        scrollY: Math.max(0, window.scrollY || 0),
+        loadedCount: Math.max(EXPLORE_PAGE_SIZE, itemsLengthRef.current),
+        sheetSnap: sheetSnapRef.current,
+      };
+      if (listScrollTop > 0) {
+        snapshot.listScrollTop = listScrollTop;
+      }
+      if (routeId) {
+        snapshot.selectedRouteId = routeId;
+      }
+      if (
+        overrides &&
+        typeof overrides.selectedLinkIndex === 'number' &&
+        Number.isInteger(overrides.selectedLinkIndex) &&
+        overrides.selectedLinkIndex >= 0
+      ) {
+        snapshot.selectedLinkIndex = overrides.selectedLinkIndex;
+      }
+      if (overrides?.lock) {
+        navigationSnapshotLockedRef.current = true;
+      }
+      saveExploreScrollSnapshot(activeUserId, snapshot);
+    },
+    [activeUserId],
+  );
+
+  // Capture exact window + nested list scroll immediately on card link click BEFORE DOM removal.
+  const handleCardClickCapture = useCallback(
+    (routeId: string, e: React.MouseEvent<HTMLDivElement>) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!anchor || !e.currentTarget.contains(anchor)) return;
+      const href = anchor.getAttribute('href') ?? '';
+      if (!href.startsWith('/routes/')) return;
+      const anchors = Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('a[href]'));
+      const linkIndex = anchors.indexOf(anchor);
+      persistCurrentScroll({
+        selectedRouteId: routeId,
+        selectedLinkIndex: linkIndex >= 0 ? linkIndex : null,
+        lock: true,
+      });
+    },
+    [persistCurrentScroll],
+  );
+
+  // Apply pending window + nested list scroll and focus same link (without moving) once items render.
   useEffect(() => {
     const pending = pendingScrollRestoreRef.current;
     if (!pending || loading) return;
@@ -553,50 +617,78 @@ function SearchResultsInner({
       pendingScrollRestoreRef.current = null;
       return;
     }
-    const targetY = pending.scrollY;
-    if (pending.selectedRouteId) {
-      setSelectedRouteId(pending.selectedRouteId);
+    const targetWindowY = pending.scrollY;
+    const targetListTop = pending.listScrollTop ?? 0;
+    const targetRouteId = pending.selectedRouteId ?? null;
+    const targetLinkIndex = pending.selectedLinkIndex ?? null;
+
+    if (targetRouteId) {
+      setSelectedRouteId(targetRouteId);
     }
     pendingScrollRestoreRef.current = null;
-    if (targetY <= 0) return;
+    if (targetWindowY <= 0 && targetListTop <= 0 && !targetRouteId) return;
+
+    const applyRestore = () => {
+      if (targetWindowY > 0) {
+        window.scrollTo?.({ top: targetWindowY, behavior: 'instant' });
+      }
+      const listEl = listPaneRef.current;
+      if (listEl && targetListTop > 0) {
+        listEl.scrollTo?.({ top: targetListTop, behavior: 'instant' });
+        if (Math.abs(listEl.scrollTop - targetListTop) > 1) {
+          listEl.scrollTop = targetListTop;
+        }
+      }
+    };
+
+    const focusTargetLink = () => {
+      if (!targetRouteId) return;
+      const cardEl = cardRefs.current.get(targetRouteId);
+      if (!cardEl) return;
+      const anchors = cardEl.querySelectorAll<HTMLAnchorElement>('a[href]');
+      const targetAnchor =
+        targetLinkIndex !== null && targetLinkIndex >= 0 && targetLinkIndex < anchors.length
+          ? anchors[targetLinkIndex]
+          : anchors[0];
+      if (targetAnchor && typeof targetAnchor.focus === 'function') {
+        targetAnchor.focus({ preventScroll: true });
+      }
+    };
+
+    let raf2 = 0;
     const raf1 = window.requestAnimationFrame(() => {
-      window.scrollTo?.({ top: targetY, behavior: 'auto' });
-      window.requestAnimationFrame(() => {
-        window.scrollTo?.({ top: targetY, behavior: 'auto' });
+      applyRestore();
+      raf2 = window.requestAnimationFrame(() => {
+        applyRestore();
+        focusTargetLink();
       });
     });
-    return () => window.cancelAnimationFrame(raf1);
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
   }, [loading, items.length, filterKey]);
 
-  // Continuously save vertical scroll position, loaded count, and selected route for Back navigation.
+  // Continuously save window + nested list scroll while browsing.
+  // Never overwrite on unmount cleanup, which runs passively after DOM removal when scroll is clamped.
   useEffect(() => {
     let rafId: number | null = null;
-    const persistScroll = () => {
-      if (pendingScrollRestoreRef.current || loadingRef.current || itemsLengthRef.current === 0) return;
-      const snapshot: ExploreScrollSnapshot = {
-        filterKey: filterKeyRef.current,
-        scrollY: window.scrollY || 0,
-        loadedCount: Math.max(EXPLORE_PAGE_SIZE, itemsLengthRef.current),
-      };
-      if (selectedRouteIdRef.current) {
-        snapshot.selectedRouteId = selectedRouteIdRef.current;
-      }
-      saveExploreScrollSnapshot(activeUserId, snapshot);
-    };
+    const listEl = listPaneRef.current;
     const onScroll = () => {
-      if (rafId !== null) return;
+      if (navigationSnapshotLockedRef.current || rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        persistScroll();
+        persistCurrentScroll();
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    listEl?.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      listEl?.removeEventListener('scroll', onScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      persistScroll();
     };
-  }, [activeUserId]);
+  }, [persistCurrentScroll, viewMode]);
 
   const handleLoadMore = useCallback(() => {
     if (loadingRef.current || loadingMoreRef.current || !hasMoreRef.current) return;
@@ -707,6 +799,7 @@ function SearchResultsInner({
     originLookupTokenRef.current += 1;
     shouldPersistRef.current = false;
     pendingScrollRestoreRef.current = null;
+    navigationSnapshotLockedRef.current = false;
     setQuery('');
     setDebouncedQuery('');
     setSelectedTags(new Set());
@@ -1057,7 +1150,7 @@ function SearchResultsInner({
         )}
 
         {viewMode !== 'map' && (
-          <div className={`explore-list-pane sheet-${sheetSnap}`}>
+          <div ref={listPaneRef} className={`explore-list-pane sheet-${sheetSnap}`}>
             {viewMode === 'split' && (
               <div className="explore-mobile-sheet-host">
                 <button
@@ -1128,6 +1221,7 @@ function SearchResultsInner({
                             else cardRefs.current.delete(route.id);
                           }}
                           className={`explore-card-slot${isHighlighted ? ' is-highlighted' : ''}${isSelected ? ' is-selected' : ''}`}
+                          onClickCapture={(e) => handleCardClickCapture(route.id, e)}
                           onMouseEnter={() => setHoveredRouteId(route.id)}
                           onMouseLeave={() => setHoveredRouteId((prev) => (prev === route.id ? null : prev))}
                           onFocus={() => setHoveredRouteId(route.id)}

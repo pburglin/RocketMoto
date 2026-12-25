@@ -1,5 +1,5 @@
 import { haversineKm } from './geo.ts';
-import { decodePolyline5 } from './polyline.ts';
+import { parseRoadCacheRow } from './polyline.ts';
 import { fetchRoadRoute } from './routing.ts';
 import { buildGpxTrackXml, isTrailRoute } from './trailFidelity.ts';
 import type { LatLng, RouteItem } from '../types.ts';
@@ -145,6 +145,7 @@ const ROAD_WINDING_FACTOR = 1.22;
 const CONNECTOR_AVG_KMH = 65;
 const CLOSED_LOOP_THRESHOLD_KM = 5;
 const CONNECTOR_NOT_NEEDED_KM = 0.2;
+const LEG_CONTINUITY_MAX_KM = 0.5;
 const BIKE_SAFE_RANGE_FACTOR = 0.85;
 const DEFAULT_MAX_ROUTED_CANDIDATES = 6;
 const SAVED_PLANS_STORAGE_KEY_PREFIX = 'rocketmoto-saved-ride-plans-v1';
@@ -168,22 +169,52 @@ const DIFFICULTY_RANK: Record<RouteItem['difficulty'], number> = {
   Backcountry: 3,
 };
 
-function decodeValidRoadCacheTrack(route: Pick<RouteItem, 'roadCache'>): LatLng[] | null {
+function pointsWithinKm(
+  a: LatLng | null | undefined,
+  b: LatLng | null | undefined,
+  maxKm: number,
+): boolean {
+  if (!isValidCoord(a) || !isValidCoord(b)) return false;
+  const dist = haversineKm(a, b);
+  return Number.isFinite(dist) && dist <= maxKm;
+}
+
+function hasOnlyValidCoords(points: readonly LatLng[]): boolean {
+  return points.length > 0 && points.every((pt) => isValidCoord(pt));
+}
+
+function decodeValidRoadCacheTrack(
+  route: Pick<RouteItem, 'roadCache' | 'waypoints' | 'startPoint' | 'endPoint'>,
+): LatLng[] | null {
   const cache = route.roadCache;
+  if (!cache || !Array.isArray(route.waypoints) || route.waypoints.length < 2) {
+    return null;
+  }
+  const parsed = parseRoadCacheRow(
+    {
+      waypoints: cache.waypoints,
+      polyline: cache.polyline,
+      distance_km: cache.distanceKm,
+      duration_minutes: cache.durationMinutes,
+    },
+    route.waypoints,
+  );
+  if (!parsed) return null;
+  const decoded = parsed.geometry;
   if (
-    !cache ||
-    typeof cache.polyline !== 'string' ||
-    cache.polyline.length === 0 ||
-    !Array.isArray(cache.waypoints) ||
-    cache.waypoints.length < 2
+    !isValidCoord(route.startPoint) ||
+    !isValidCoord(route.endPoint) ||
+    !pointsWithinKm(decoded[0], route.startPoint, LEG_CONTINUITY_MAX_KM) ||
+    !pointsWithinKm(decoded[decoded.length - 1], route.endPoint, LEG_CONTINUITY_MAX_KM)
   ) {
     return null;
   }
-  const decoded = decodePolyline5(cache.polyline);
-  return decoded.length >= 2 ? decoded : null;
+  return decoded;
 }
 
-export function resolvePathStatus(route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified' | 'roadCache'>): PathStatus {
+export function resolvePathStatus(
+  route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified' | 'roadCache' | 'waypoints' | 'startPoint' | 'endPoint'>,
+): PathStatus {
   const hasRoadCache = decodeValidRoadCacheTrack(route) !== null;
   if (isTrailRoute(route)) {
     // Never infer trail verification from a cached path alone.
@@ -254,7 +285,7 @@ export function checkPlannedLoopGpxReadiness(
     | 'outboundGeometry'
     | 'returnGeometry'
     | 'routeTrack'
-  >,
+  > & Partial<Pick<PlannedRideLoop, 'origin' | 'startPoint' | 'endPoint' | 'isClosedLoop' | 'returnMode'>>,
 ): PlannedGpxReadiness {
   const reasons: string[] = [];
 
@@ -266,20 +297,98 @@ export function checkPlannedLoopGpxReadiness(
     reasons.push('Route lacks saved road geometry (approximate corridor only) — rejected from ready GPX.');
   }
 
-  if (!Array.isArray(plan.routeTrack) || plan.routeTrack.length < 2) {
-    reasons.push('Route track geometry is missing.');
+  const hasValidTrack =
+    Array.isArray(plan.routeTrack) &&
+    plan.routeTrack.length >= 2 &&
+    hasOnlyValidCoords(plan.routeTrack);
+  if (!hasValidTrack) {
+    reasons.push('Route track geometry is missing or contains invalid coordinates.');
+  }
+
+  const hasOrigin = isValidCoord(plan.origin);
+  const hasStart = isValidCoord(plan.startPoint);
+  const hasEnd = isValidCoord(plan.endPoint);
+  if (!hasOrigin || !hasStart || !hasEnd) {
+    reasons.push('Loop origin, route start, or route end coordinates are missing or invalid.');
+  } else if (hasValidTrack) {
+    const trackStart = plan.routeTrack[0];
+    const trackEnd = plan.routeTrack[plan.routeTrack.length - 1];
+    if (!pointsWithinKm(trackStart, plan.startPoint, LEG_CONTINUITY_MAX_KM)) {
+      reasons.push('Route track does not start at the route start point — discontinuous path rejected from ready GPX.');
+    }
+    if (!pointsWithinKm(trackEnd, plan.endPoint, LEG_CONTINUITY_MAX_KM)) {
+      reasons.push('Route track does not end at the route end point — discontinuous path rejected from ready GPX.');
+    }
   }
 
   if (plan.outboundConnectorStatus === 'estimated') {
     reasons.push('Outbound connector is a straight-line estimate — road routing is required for ready GPX.');
-  } else if (plan.outboundConnectorStatus === 'routed' && plan.outboundGeometry.length < 2) {
-    reasons.push('Outbound road connector geometry is missing.');
+  } else if (plan.outboundConnectorStatus === 'routed') {
+    if (
+      !Array.isArray(plan.outboundGeometry) ||
+      plan.outboundGeometry.length < 2 ||
+      !hasOnlyValidCoords(plan.outboundGeometry)
+    ) {
+      reasons.push('Outbound road connector geometry is missing or contains invalid coordinates.');
+    } else if (hasOrigin && hasStart && hasValidTrack) {
+      const outStart = plan.outboundGeometry[0];
+      const outEnd = plan.outboundGeometry[plan.outboundGeometry.length - 1];
+      if (!pointsWithinKm(outStart, plan.origin, LEG_CONTINUITY_MAX_KM)) {
+        reasons.push('Outbound connector does not start at the loop origin — discontinuous leg rejected from ready GPX.');
+      }
+      if (
+        !pointsWithinKm(outEnd, plan.startPoint, LEG_CONTINUITY_MAX_KM) ||
+        !pointsWithinKm(outEnd, plan.routeTrack[0], LEG_CONTINUITY_MAX_KM)
+      ) {
+        reasons.push('Outbound connector does not join the start of the route track — discontinuous leg rejected from ready GPX.');
+      }
+    }
+  } else if (plan.outboundConnectorStatus === 'not_needed') {
+    if (hasOrigin && hasStart && hasValidTrack) {
+      if (
+        !pointsWithinKm(plan.origin, plan.startPoint, LEG_CONTINUITY_MAX_KM) ||
+        !pointsWithinKm(plan.origin, plan.routeTrack[0], LEG_CONTINUITY_MAX_KM)
+      ) {
+        reasons.push('Outbound connector is marked not needed, but the origin does not meet the start of the route track.');
+      }
+    }
+  } else {
+    reasons.push('Outbound connector status is invalid.');
   }
 
   if (plan.returnConnectorStatus === 'estimated') {
     reasons.push('Return connector is a straight-line estimate — road routing is required for ready GPX.');
-  } else if (plan.returnConnectorStatus === 'routed' && plan.returnGeometry.length < 2) {
-    reasons.push('Return road connector geometry is missing.');
+  } else if (plan.returnConnectorStatus === 'routed') {
+    if (
+      !Array.isArray(plan.returnGeometry) ||
+      plan.returnGeometry.length < 2 ||
+      !hasOnlyValidCoords(plan.returnGeometry)
+    ) {
+      reasons.push('Return road connector geometry is missing or contains invalid coordinates.');
+    } else if (hasOrigin && hasEnd && hasValidTrack) {
+      const retStart = plan.returnGeometry[0];
+      const retEnd = plan.returnGeometry[plan.returnGeometry.length - 1];
+      if (
+        !pointsWithinKm(retStart, plan.endPoint, LEG_CONTINUITY_MAX_KM) ||
+        !pointsWithinKm(retStart, plan.routeTrack[plan.routeTrack.length - 1], LEG_CONTINUITY_MAX_KM)
+      ) {
+        reasons.push('Return connector does not start at the end of the route track — discontinuous leg rejected from ready GPX.');
+      }
+      if (!pointsWithinKm(retEnd, plan.origin, LEG_CONTINUITY_MAX_KM)) {
+        reasons.push('Return connector does not return to the loop origin — discontinuous leg rejected from ready GPX.');
+      }
+    }
+  } else if (plan.returnConnectorStatus === 'not_needed') {
+    if (hasOrigin && hasEnd && hasValidTrack) {
+      if (
+        !pointsWithinKm(plan.endPoint, plan.origin, LEG_CONTINUITY_MAX_KM) ||
+        !pointsWithinKm(plan.routeTrack[plan.routeTrack.length - 1], plan.origin, LEG_CONTINUITY_MAX_KM)
+      ) {
+        reasons.push('Return connector is marked not needed, but the end of the route track does not meet the origin.');
+      }
+    }
+  } else {
+    reasons.push('Return connector status is invalid.');
   }
 
   return {
@@ -452,7 +561,7 @@ function buildScoredCandidate(params: {
   }
 
   const pathStatus = resolvePathStatus(route);
-  const reusesVerifiedPath = pathStatus === 'verified_track' || pathStatus === 'saved_road';
+  const reusesVerifiedPath = pathStatus === 'verified_track';
   const isClosedLoop = haversineKm(route.startPoint, route.endPoint) <= CLOSED_LOOP_THRESHOLD_KM;
   const roadPrefMatched = matchesRoadPreference(route, roadPreference);
   const routeTrack = resolveRouteTrack(route);
@@ -462,6 +571,9 @@ function buildScoredCandidate(params: {
     tags: route.tags,
     difficulty: route.difficulty,
     pathStatus,
+    origin,
+    startPoint: route.startPoint,
+    endPoint: route.endPoint,
     outboundConnectorStatus: outbound.status,
     returnConnectorStatus: back.status,
     outboundGeometry: outbound.geometry,
@@ -479,13 +591,21 @@ function buildScoredCandidate(params: {
     compatibilityNotes.push('Base trail route reuses verified track geometry (confirm current openness before riding)');
   } else if (pathStatus === 'saved_road') {
     score += 24;
-    compatibilityNotes.push('Base route reuses saved road geometry');
+    compatibilityNotes.push('Base route uses saved calculated road geometry (not trail-verified)');
   } else {
     warnings.push(
       isTrailRoute(route)
         ? 'Unverified trail corridor — not confirmed open and blocked from ready GPX'
         : 'Uses approximate waypoint corridor — verify path and blocked from ready GPX',
     );
+  }
+
+  if (
+    !gpxReadiness.ready &&
+    (pathStatus === 'verified_track' || pathStatus === 'saved_road') &&
+    connectorsVerified
+  ) {
+    warnings.push(...gpxReadiness.reasons);
   }
 
   // Honest connector verification status
@@ -1183,7 +1303,7 @@ export function buildPlannedLoopGpx(plan: PlannedRideLoop): string {
     },
     fullTrack,
     shapingWaypoints,
-    { isEstimate: !plan.reusesVerifiedPath || hasEstimatedConnectors },
+    { isEstimate: plan.pathStatus === 'approximate_corridor' || hasEstimatedConnectors },
   );
 }
 

@@ -28,7 +28,7 @@ create index if not exists idx_rider_trips_owner_updated
 
 alter table public.rider_trips enable row level security;
 
-revoke all on public.rider_trips from public, anon;
+revoke all on public.rider_trips from public, anon, authenticated;
 grant select, insert, update, delete on public.rider_trips to authenticated;
 
 drop policy if exists rider_trips_owner_select on public.rider_trips;
@@ -75,7 +75,7 @@ create index if not exists idx_trip_shares_owner
 
 alter table public.trip_shares enable row level security;
 
-revoke all on public.trip_shares from public, anon;
+revoke all on public.trip_shares from public, anon, authenticated;
 grant select, insert, update, delete on public.trip_shares to authenticated;
 
 drop policy if exists trip_shares_owner_select on public.trip_shares;
@@ -311,7 +311,7 @@ create index if not exists idx_passport_checkins_user_route
 
 alter table public.passport_checkins enable row level security;
 
-revoke all on public.passport_checkins from public, anon;
+revoke all on public.passport_checkins from public, anon, authenticated;
 grant select, insert, update, delete on public.passport_checkins to authenticated;
 
 drop policy if exists passport_checkins_owner_select on public.passport_checkins;

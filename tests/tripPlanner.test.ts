@@ -28,6 +28,7 @@ import {
   updateTripSettings,
   upsertDayConnector,
 } from '../src/lib/tripPlanner.ts';
+import { encodePolyline5 } from '../src/lib/polyline.ts';
 import type { RouteItem } from '../src/types.ts';
 
 function makeRoute(overrides: Partial<RouteItem> & { id: string; title: string }): RouteItem {
@@ -296,4 +297,281 @@ test('share token generation and URL parsing preserve entropy and bounds', () =>
   const search = new URL(url).search;
   assert.equal(extractShareTokenFromSearch(search), tokenA);
   assert.equal(extractShareTokenFromSearch('?trip=short'), null);
+});
+
+test('GPX export preserves validated roadCache geometry, reverses without mutation, and labels sparse fallbacks as estimates', () => {
+  const start = { lat: 34.2, lng: -112.7 };
+  const mid = { lat: 34.4, lng: -112.5 };
+  const end = { lat: 34.54, lng: -112.46 };
+  const sparseWaypoints = [start, mid, end];
+  const fullGeometry = [
+    start,
+    { lat: 34.25, lng: -112.66 },
+    { lat: 34.33, lng: -112.58 },
+    mid,
+    { lat: 34.47, lng: -112.48 },
+    end,
+  ];
+  const validPolyline = encodePolyline5(fullGeometry);
+
+  const cachedRoute = makeRoute({
+    id: 'r-cached',
+    title: 'Cached Full Track',
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: {
+      waypoints: sparseWaypoints.map((p) => ({ ...p })),
+      polyline: validPolyline,
+      distanceKm: 60,
+      durationMinutes: 65,
+    },
+  });
+
+  const staleRoute = makeRoute({
+    id: 'r-stale',
+    title: 'Stale Cache Route',
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: {
+      waypoints: [start, { lat: 34.41, lng: -112.5 }, end],
+      polyline: validPolyline,
+      distanceKm: 60,
+      durationMinutes: 65,
+    },
+  });
+
+  const missingRoute = makeRoute({
+    id: 'r-missing',
+    title: 'Missing Cache Route',
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: null,
+  });
+
+  const routesById = new Map<string, RouteItem>([
+    [cachedRoute.id, cachedRoute],
+    [staleRoute.id, staleRoute],
+    [missingRoute.id, missingRoute],
+  ]);
+
+  const secretTrip = 'PRIVATE-TRIP-NOTE-551';
+  const secretRide = 'PRIVATE-RIDE-NOTE-662';
+  let trip = createTrip('Geometry GPX Check');
+  trip = updateTripSettings(trip, { privateNote: secretTrip });
+  const d1 = trip.days[0].id;
+  trip = addRideToDay(trip, d1, cachedRoute.id, { route: cachedRoute, reversed: true });
+  trip = updateRidePrivateNote(trip, d1, trip.days[0].rides[0].id, secretRide);
+  trip = addRideToDay(trip, d1, staleRoute.id, { route: staleRoute });
+  trip = addRideToDay(trip, d1, missingRoute.id, { route: missingRoute });
+
+  const waypointsBefore = cachedRoute.waypoints.map((p) => ({ ...p }));
+  const cacheWaypointsBefore = cachedRoute.roadCache!.waypoints.map((p) => ({ ...p }));
+
+  const gpx = buildTripGpxXml(trip, routesById);
+
+  // Full geometry preserved in reverse order without mutating originals
+  assert.deepEqual(cachedRoute.waypoints, waypointsBefore);
+  assert.deepEqual(cachedRoute.roadCache!.waypoints, cacheWaypointsBefore);
+  assert.ok(!gpx.includes(secretTrip));
+  assert.ok(!gpx.includes(secretRide));
+
+  const trkBlocks = gpx.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(trkBlocks.length, 3);
+
+  // Validated reversed track uses full geometry and is not labeled as a sparse estimate
+  const cachedTrk = trkBlocks[0];
+  assert.ok(cachedTrk.includes('<name>Day 1: Cached Full Track (Reversed)</name>'));
+  assert.ok(!cachedTrk.includes('Waypoint estimate'));
+  const cachedPts = [...cachedTrk.matchAll(/<trkpt lat="([^"]+)" lon="([^"]+)" \/>/g)].map((m) => ({
+    lat: Number(m[1]),
+    lng: Number(m[2]),
+  }));
+  assert.equal(cachedPts.length, fullGeometry.length);
+  assert.deepEqual(cachedPts[0], end);
+  assert.deepEqual(cachedPts[cachedPts.length - 1], start);
+
+  // Stale cache falls back to sparse waypoints and is explicitly labeled as an estimate
+  const staleTrk = trkBlocks[1];
+  assert.ok(staleTrk.includes('<name>Day 1: Stale Cache Route (Waypoint estimate)</name>'));
+  assert.match(staleTrk, /<desc>[^<]*Estimated sparse waypoint track[^<]*<\/desc>/);
+  const stalePts = staleTrk.match(/<trkpt /g) ?? [];
+  assert.equal(stalePts.length, sparseWaypoints.length);
+
+  // Missing cache falls back to sparse waypoints and is explicitly labeled as an estimate
+  const missingTrk = trkBlocks[2];
+  assert.ok(missingTrk.includes('<name>Day 1: Missing Cache Route (Waypoint estimate)</name>'));
+  assert.match(missingTrk, /<desc>[^<]*Estimated sparse waypoint track[^<]*<\/desc>/);
+  const missingPts = missingTrk.match(/<trkpt /g) ?? [];
+  assert.equal(missingPts.length, sparseWaypoints.length);
+
+  // Shared snapshot does not include dense roadCache geometry, preserves privacy, and labels sparse exports
+  const snapshot = buildSharedTripSnapshot(trip, routesById);
+  assert.equal(snapshot.days[0].rides[0].waypoints.length, sparseWaypoints.length);
+  assert.ok(!('roadCache' in snapshot.days[0].rides[0]));
+  assert.ok(!JSON.stringify(snapshot).includes(validPolyline));
+  assert.ok(!JSON.stringify(snapshot).includes(secretTrip));
+  assert.ok(!JSON.stringify(snapshot).includes(secretRide));
+
+  const sharedGpx = buildGpxFromSharedSnapshot(snapshot);
+  assert.ok(!sharedGpx.includes(secretTrip));
+  assert.ok(!sharedGpx.includes(secretRide));
+  const sharedTrkBlocks = sharedGpx.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(sharedTrkBlocks.length, 3);
+  for (const trk of sharedTrkBlocks) {
+    assert.ok(trk.includes('(Waypoint estimate)'));
+    assert.match(trk, /<desc>[^<]*Estimated sparse waypoint track[^<]*<\/desc>/);
+  }
+});
+
+test('GPX export rejects decoded tracks with invalid coordinates or >500m endpoint drift and marks unverified trail caches', () => {
+  const start = { lat: 34.2, lng: -112.7 };
+  const mid = { lat: 34.4, lng: -112.5 };
+  const end = { lat: 34.54, lng: -112.46 };
+  const sparseWaypoints = [start, mid, end];
+  const validGeometry = [
+    start,
+    { lat: 34.3, lng: -112.6 },
+    mid,
+    { lat: 34.47, lng: -112.48 },
+    end,
+  ];
+
+  // Shift start by ~1.1 km (> 500 m) while keeping roadCache.waypoints identical
+  const driftedStartRoute = makeRoute({
+    id: 'r-drift-start',
+    title: 'Drifted Start Cache',
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: {
+      waypoints: sparseWaypoints.map((p) => ({ ...p })),
+      polyline: encodePolyline5([
+        { lat: 34.21, lng: -112.7 },
+        { lat: 34.3, lng: -112.6 },
+        mid,
+        end,
+      ]),
+      distanceKm: 60,
+      durationMinutes: 65,
+    },
+  });
+
+  // Shift end by ~1.1 km (> 500 m) while keeping roadCache.waypoints identical
+  const driftedEndRoute = makeRoute({
+    id: 'r-drift-end',
+    title: 'Drifted End Cache',
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: {
+      waypoints: sparseWaypoints.map((p) => ({ ...p })),
+      polyline: encodePolyline5([
+        start,
+        mid,
+        { lat: 34.47, lng: -112.48 },
+        { lat: 34.55, lng: -112.46 },
+      ]),
+      distanceKm: 60,
+      durationMinutes: 65,
+    },
+  });
+
+  // Out-of-range coordinates (lat > 90) with matching waypoint metadata
+  const invalidCoordRoute = makeRoute({
+    id: 'r-invalid-coord',
+    title: 'Invalid Coord Cache',
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: {
+      waypoints: sparseWaypoints.map((p) => ({ ...p })),
+      polyline: encodePolyline5([
+        { lat: 95.0, lng: -112.7 },
+        mid,
+        end,
+      ]),
+      distanceKm: 60,
+      durationMinutes: 65,
+    },
+  });
+
+  // Unverified trail route with valid matching roadCache geometry
+  const unverifiedTrailRoute = makeRoute({
+    id: 'r-unverified-trail',
+    title: 'Unverified Dirt Track',
+    surface: 'gravel',
+    difficulty: 'Backcountry',
+    tags: ['dirt'],
+    trailVerified: false,
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: {
+      waypoints: sparseWaypoints.map((p) => ({ ...p })),
+      polyline: encodePolyline5(validGeometry),
+      distanceKm: 60,
+      durationMinutes: 65,
+    },
+  });
+
+  // Verified trail route with valid matching roadCache geometry
+  const verifiedTrailRoute = makeRoute({
+    id: 'r-verified-trail',
+    title: 'Verified Dirt Track',
+    surface: 'gravel',
+    difficulty: 'Backcountry',
+    tags: ['dirt'],
+    trailVerified: true,
+    waypoints: sparseWaypoints,
+    startPoint: start,
+    endPoint: end,
+    roadCache: {
+      waypoints: sparseWaypoints.map((p) => ({ ...p })),
+      polyline: encodePolyline5(validGeometry),
+      distanceKm: 60,
+      durationMinutes: 65,
+    },
+  });
+
+  const routesById = new Map<string, RouteItem>([
+    [driftedStartRoute.id, driftedStartRoute],
+    [driftedEndRoute.id, driftedEndRoute],
+    [invalidCoordRoute.id, invalidCoordRoute],
+    [unverifiedTrailRoute.id, unverifiedTrailRoute],
+    [verifiedTrailRoute.id, verifiedTrailRoute],
+  ]);
+
+  let trip = createTrip('RM-302 Validation Check');
+  const d1 = trip.days[0].id;
+  trip = addRideToDay(trip, d1, driftedStartRoute.id, { route: driftedStartRoute });
+  trip = addRideToDay(trip, d1, driftedEndRoute.id, { route: driftedEndRoute });
+  trip = addRideToDay(trip, d1, invalidCoordRoute.id, { route: invalidCoordRoute });
+  trip = addRideToDay(trip, d1, unverifiedTrailRoute.id, { route: unverifiedTrailRoute });
+  trip = addRideToDay(trip, d1, verifiedTrailRoute.id, { route: verifiedTrailRoute });
+
+  const gpx = buildTripGpxXml(trip, routesById);
+  const trkBlocks = gpx.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(trkBlocks.length, 5);
+
+  // Drifted start, drifted end, and invalid coord caches all fall back to sparse estimate
+  for (let i = 0; i < 3; i += 1) {
+    assert.ok(trkBlocks[i].includes('(Waypoint estimate)'));
+    assert.match(trkBlocks[i], /<desc>[^<]*Estimated sparse waypoint track[^<]*<\/desc>/);
+    assert.equal((trkBlocks[i].match(/<trkpt /g) ?? []).length, sparseWaypoints.length);
+  }
+
+  // Unverified trail keeps valid cached geometry but is marked unverified in description
+  const unverifiedTrk = trkBlocks[3];
+  assert.ok(!unverifiedTrk.includes('(Waypoint estimate)'));
+  assert.match(unverifiedTrk, /<desc>[^<]*Unverified trail path[^<]*<\/desc>/);
+  assert.equal((unverifiedTrk.match(/<trkpt /g) ?? []).length, validGeometry.length);
+
+  // Verified trail keeps valid cached geometry and is NOT marked unverified
+  const verifiedTrk = trkBlocks[4];
+  assert.ok(!verifiedTrk.includes('(Waypoint estimate)'));
+  assert.ok(!/unverified/i.test(verifiedTrk));
+  assert.equal((verifiedTrk.match(/<trkpt /g) ?? []).length, validGeometry.length);
 });
