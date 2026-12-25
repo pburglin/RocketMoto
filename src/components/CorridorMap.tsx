@@ -27,6 +27,7 @@ export interface CorridorMapProps {
   onSelect: (id: string | null) => void;
   recommendedIds: string[];
   itineraryIds: string[];
+  itineraryOnly?: boolean;
   onAdd: (id: string) => void;
   onRemove: (id: string) => void;
   loading: boolean;
@@ -252,6 +253,7 @@ export function CorridorMap({
   onSelect,
   recommendedIds,
   itineraryIds,
+  itineraryOnly = false,
   onAdd,
   onRemove,
   loading,
@@ -275,11 +277,6 @@ export function CorridorMap({
     return LAYER_ORDER.filter((layer) => activeSet.has(layer));
   }, [layers]);
 
-  const visibleStops = useMemo(() => {
-    const activeSet = new Set(enabledLayers);
-    return stops.filter((stop) => activeSet.has(stop.layer) && isValidPoint(stop));
-  }, [stops, enabledLayers]);
-
   // Deduplicated visit order matching the parent itinerary list.
   const itineraryOrderMap = useMemo(() => {
     const order = new Map<string, number>();
@@ -291,6 +288,12 @@ export function CorridorMap({
     }
     return order;
   }, [itineraryIds]);
+
+  const visibleStops = useMemo(() => {
+    const activeSet = new Set(enabledLayers);
+    return stops.filter(stop => activeSet.has(stop.layer) && isValidPoint(stop) &&
+      (!itineraryOnly || itineraryOrderMap.has(stop.id)));
+  }, [stops, enabledLayers, itineraryOnly, itineraryOrderMap]);
 
   const visibleItineraryStops = useMemo(() => {
     const list: Array<{ stop: RouteStop; order: number }> = [];
@@ -758,7 +761,8 @@ export function CorridorMap({
   }, [selectedStop]);
 
   const fallbackLayers = enabledLayers.length > 0 ? enabledLayers : LAYER_ORDER;
-  const showFallbackLinks = unavailable || (!loading && visibleStops.length === 0);
+  const emptySelection = itineraryOnly && !loading && !unavailable && visibleStops.length === 0;
+  const showFallbackLinks = unavailable || (!loading && !itineraryOnly && visibleStops.length === 0);
   const selectedItineraryOrder = selectedStop ? itineraryOrderMap.get(selectedStop.id) ?? null : null;
   const selectedIsRecommended = selectedStop ? recommendedSet.has(selectedStop.id) : false;
 
@@ -783,7 +787,7 @@ export function CorridorMap({
             </span>
             <span>Finish</span>
           </span>
-          {enabledLayers.map((layer) => (
+          {enabledLayers.filter(layer => !itineraryOnly || layerCounts[layer] > 0).map((layer) => (
             <span key={layer} className="rm-corridor-legend-item">
               <span
                 className={`rm-corridor-swatch-badge rm-corridor-swatch-badge--${layer}`}
@@ -837,6 +841,12 @@ export function CorridorMap({
           </button>
         )}
       </div>
+
+      {emptySelection && (
+        <p className="rm-corridor-status" role="status">
+          No active stops in Your stops. Add a stop below or turn off “Your stops only” to see all enabled layers.
+        </p>
+      )}
 
       {/* Inline Leaflet map */}
       <div

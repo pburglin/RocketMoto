@@ -32,6 +32,7 @@ export interface OfflineRoutePackage {
   difficulty: RouteItem['difficulty'];
   distanceKm: number;
   durationMinutes: number;
+  terrainEstimate?: boolean;
   elevationGainFt: number;
   peakElevationFt: number;
   roadNotes: string;
@@ -175,6 +176,7 @@ function buildTechnicalSectionNotes(
 }
 
 export function buildOfflineRoutePackage(params: {
+  terrainEstimate?: boolean;
   route: RouteItem;
   provenance?: RouteProvenanceMeta | null;
   trackPoints?: LatLng[] | null;
@@ -334,6 +336,7 @@ export function buildOfflineRoutePackage(params: {
     difficulty: route.difficulty,
     distanceKm: route.distanceKm,
     durationMinutes: route.durationMinutes,
+    ...(params.terrainEstimate ? { terrainEstimate: true } : {}),
     elevationGainFt: route.elevationGainFt,
     peakElevationFt: route.peakElevationFt,
     roadNotes: guidance ? [route.roadNotes, guidance.text].filter(Boolean).join('\n\n') : route.roadNotes,

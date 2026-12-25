@@ -78,6 +78,9 @@ function ElevationProfileSvg({
               {profile.elevationSource}
             </a>
           ) : profile.elevationSource}
+          {profile.elevationSource.startsWith('Mapzen Terrain Tiles') && (
+            <> · Terrain estimates can differ from road height at bridges, tunnels and steep slopes.</>
+          )}
         </small>
       )}
     </div>

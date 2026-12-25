@@ -171,6 +171,7 @@ export function reconcileBriefingMetrics(
 
 export function buildElevationStats(
   rawProfile: Array<{ distanceKm: number; elevationFt: number }> | null | undefined,
+  options: { reversed?: boolean } = {},
 ): ElevationStats | null {
   if (!Array.isArray(rawProfile) || rawProfile.length < 2) return null;
   const clean = rawProfile
@@ -183,27 +184,41 @@ export function buildElevationStats(
         Number.isFinite(pt.elevationFt) &&
         pt.distanceKm >= 0,
     )
+    .map((pt) => ({ distanceKm: pt.distanceKm, elevationFt: pt.elevationFt }))
     .sort((a, b) => a.distanceKm - b.distanceKm);
 
   if (clean.length < 2) return null;
 
-  let minFt = clean[0].elevationFt;
-  let maxFt = clean[0].elevationFt;
+  const forwardTotalDistanceKm = clean[clean.length - 1].distanceKm;
+  if (forwardTotalDistanceKm <= 0) return null;
+
+  const points = options.reversed
+    ? [...clean].reverse().map((pt) => {
+        const remapped = forwardTotalDistanceKm - pt.distanceKm;
+        return {
+          distanceKm: remapped <= 0 ? 0 : remapped,
+          elevationFt: pt.elevationFt,
+        };
+      })
+    : clean;
+
+  let minFt = points[0].elevationFt;
+  let maxFt = points[0].elevationFt;
   let gainFt = 0;
   let lossFt = 0;
-  for (let i = 1; i < clean.length; i += 1) {
-    const ele = clean[i].elevationFt;
+  for (let i = 1; i < points.length; i += 1) {
+    const ele = points[i].elevationFt;
     if (ele < minFt) minFt = ele;
     if (ele > maxFt) maxFt = ele;
-    const delta = ele - clean[i - 1].elevationFt;
+    const delta = ele - points[i - 1].elevationFt;
     if (delta >= 3) gainFt += delta;
     else if (delta <= -3) lossFt += Math.abs(delta);
   }
-  const totalDistanceKm = clean[clean.length - 1].distanceKm;
+  const totalDistanceKm = points[points.length - 1].distanceKm;
   if (totalDistanceKm <= 0) return null;
 
   return {
-    points: clean,
+    points,
     minFt: Math.round(minFt),
     maxFt: Math.round(maxFt),
     gainFt: Math.round(gainFt),
@@ -254,9 +269,11 @@ export function buildRideBriefing(
     road?: { geometry: LatLng[]; distanceKm: number; durationMinutes: number } | null;
     distanceFromUserKm?: number | null;
     provenance?: RouteProvenanceMeta;
+    reversed?: boolean;
   } = {},
 ): RideBriefing {
   const provenance = options.provenance ?? {};
+  const reversed = Boolean(options.reversed);
   const metrics = reconcileBriefingMetrics(
     route,
     options.road ?? null,
@@ -266,16 +283,20 @@ export function buildRideBriefing(
   const difficultyLabel = formatDifficultyLabel(route.difficulty);
   const surfaceBreakdown = formatSurfaceBreakdownList(provenance.surfaceBreakdown);
   const surfaceSourceUrl = surfaceBreakdown ? provenance.surfaceSourceUrl ?? null : null;
-  const elevationProfile = buildElevationStats(provenance.elevationProfile);
+  const elevationProfile = buildElevationStats(provenance.elevationProfile, { reversed });
   if (elevationProfile && provenance.elevationSource) {
     elevationProfile.elevationSource = provenance.elevationSource;
     elevationProfile.elevationSourceUrl = provenance.elevationSourceUrl;
   }
-  const elevationGainFt = route.elevationGainFt > 0
-    ? Math.round(route.elevationGainFt)
-    : elevationProfile && elevationProfile.gainFt > 0
+  const elevationGainFt = reversed
+    ? elevationProfile && elevationProfile.gainFt > 0
       ? elevationProfile.gainFt
-      : null;
+      : null
+    : route.elevationGainFt > 0
+      ? Math.round(route.elevationGainFt)
+      : elevationProfile && elevationProfile.gainFt > 0
+        ? elevationProfile.gainFt
+        : null;
   const peakElevationFt = route.peakElevationFt > 0
     ? Math.round(route.peakElevationFt)
     : elevationProfile && elevationProfile.maxFt > 0

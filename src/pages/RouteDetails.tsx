@@ -58,6 +58,7 @@ import {
   extractRouteProvenance,
   type RouteProvenanceMeta,
 } from '../lib/routeConfidence';
+import { loadTerrainFallback } from '../lib/terrainFallback';
 import { reviewedRoadGuidance } from '../lib/roadGuidance';
 import { buildRideBriefing } from '../lib/rideBriefing';
 import {
@@ -200,6 +201,7 @@ export function RouteDetails() {
   const [loadedTrack, setLoadedTrack] = useState<{
     key: string;
     road: RoadRouteResult | null;
+    terrain?: RouteProvenanceMeta;
     provenance: RouteProvenanceMeta;
   } | null>(null);
   const [trackLoadError, setTrackLoadError] = useState<{
@@ -391,7 +393,16 @@ export function RouteDetails() {
         return;
       }
       setTrackLoadError(null);
-      setLoadedTrack({ key: keyForRun, road, provenance: provenanceResult.provenance });
+      const meta = provenanceResult.provenance;
+      const loaded = { key: keyForRun, road, provenance: meta };
+      setLoadedTrack(loaded);
+      // Optional terrain never delays navigation or replaces an imported profile.
+      if (road && !meta.elevationProfile?.length && !meta.preservedTrack?.length && !meta.importedFromGpx) {
+        void loadTerrainFallback(current.id, road.geometry, road.distanceKm, signal).then(terrain => {
+          if (!terrain || signal.aborted || trackReqIdRef.current !== reqId) return;
+          setLoadedTrack(previous => previous === loaded ? { ...loaded, terrain } : previous);
+        });
+      }
     });
 
     return () => {
@@ -629,8 +640,8 @@ export function RouteDetails() {
   const activeRoute = displayRoute ?? route;
   const isOneWayRoute = (provenance.direction ?? route.direction) === 'one_way';
   const reversedWarningText = isOneWayRoute
-    ? 'This route is marked one-way. Reversed one-way roads and access are not verified. Elevation and climb data remain from the original direction.'
-    : 'Reversed view: one-way roads and access are not verified. Elevation and climb data remain from the original direction.';
+    ? 'This route is marked one-way. Reversed one-way roads and access are not verified.'
+    : 'Reversed view: one-way roads and access are not verified.';
   const effectiveDistanceFromUserKm = reversed && activeLocation
     ? haversineKm(activeLocation.coords, activeRoute.startPoint)
     : stats.distanceFromUserKm;
@@ -644,7 +655,10 @@ export function RouteDetails() {
   const briefing = buildRideBriefing(activeRoute, {
     road: displayRoad,
     distanceFromUserKm: effectiveDistanceFromUserKm,
-    provenance: displayProvenance,
+    provenance: trackReady && loadedTrack.terrain
+      ? { ...displayProvenance, ...loadedTrack.terrain, sources: displayProvenance.sources }
+      : displayProvenance,
+    reversed,
   });
   const googleToStartUrl = activeLocation
     ? buildGoogleDirectionsUrl([activeRoute.startPoint], activeLocation.coords)
@@ -1151,6 +1165,11 @@ export function RouteDetails() {
               {trackReady ? (
                 <RideExtras
                   route={activeRoute}
+                  offlineElevation={{
+                    elevationGainFt: briefing.elevationGainFt ?? 0,
+                    peakElevationFt: briefing.peakElevationFt ?? 0,
+                    terrainEstimate: Boolean(briefing.elevationProfile?.elevationSource?.startsWith('Mapzen Terrain Tiles')),
+                  }}
                   calculatedRoad={displayRoad}
                   provenance={displayProvenance}
                   reversed={reversed}

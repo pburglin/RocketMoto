@@ -988,6 +988,7 @@
             difficulty: typeof raw.difficulty === 'string' ? raw.difficulty.slice(0, 40) : '',
             distanceKm: typeof raw.distanceKm === 'number' && Number.isFinite(raw.distanceKm) ? raw.distanceKm : 0,
             durationMinutes: typeof raw.durationMinutes === 'number' && Number.isFinite(raw.durationMinutes) ? raw.durationMinutes : 0,
+            terrainEstimate: raw.terrainEstimate === true,
             elevationGainFt: typeof raw.elevationGainFt === 'number' && Number.isFinite(raw.elevationGainFt) && raw.elevationGainFt >= 0 ? raw.elevationGainFt : 0,
             peakElevationFt: typeof raw.peakElevationFt === 'number' && Number.isFinite(raw.peakElevationFt) && raw.peakElevationFt >= 0 ? raw.peakElevationFt : 0,
             oneWay: conditions.some(function (item) { return item.source === 'route_note' && item.id === 'one-way-' + raw.routeId; }),
@@ -1687,6 +1688,7 @@
           var metaParts = [];
           if (pack.region) metaParts.push(pack.region);
           metaParts.push(formatDistance(pack.distanceKm, state.distanceUnit, 1));
+          if (pack.terrainEstimate) metaParts.push('Terrain estimates (Mapzen / USGS)');
           if (pack.elevationGainFt > 0) {
             metaParts.push('Gain ' + formatElevation(pack.elevationGainFt, state.distanceUnit));
           }
@@ -1810,6 +1812,7 @@
             var metaParts = [];
             if (pack.region) metaParts.push(pack.region);
             metaParts.push(formatDistance(pack.distanceKm || 0, state.distanceUnit, 1));
+            if (pack.terrainEstimate) metaParts.push('Terrain estimates (Mapzen / USGS)');
             if (pack.elevationGainFt > 0) {
               metaParts.push('Gain ' + formatElevation(pack.elevationGainFt, state.distanceUnit));
             }

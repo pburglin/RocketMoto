@@ -142,6 +142,16 @@ function parseRequestedLayers(postData) {
           }
           const requested = parseRequestedLayers(route.request().postData());
           const elements = requested.map((layer) => MOCK_ELEMENTS[layer]).filter(Boolean);
+          if (overpassMode === 'long-list') {
+            for (let i = 0; i < 32; i++) {
+              const fraction = (i + 1) / 33;
+              elements.push({
+                ...MOCK_ELEMENTS.services, id: 8000 + i,
+                lat: 34.1604 + fraction * 0.0368, lon: -112.852 + fraction * 0.0617,
+                tags: { amenity: 'cafe', name: 'Cafe ' + i },
+              });
+            }
+          }
           return route.fulfill({ json: { elements } });
         }
         // Block external map tiles and all other external network traffic.
@@ -299,6 +309,8 @@ function parseRequestedLayers(postData) {
       };
 
       const readGoogleMapsChain = async (itineraryRegion) => {
+        // Export is intentionally paused while changes trigger a stop refresh.
+        await itineraryRegion.locator('.ci-export-box a').first().waitFor();
         const hrefs = await itineraryRegion
           .locator('.ci-export-box a[href^="https://www.google.com/maps/dir/"]')
           .evaluateAll((links) => links.map((a) => a.getAttribute('href') || ''));
@@ -339,7 +351,19 @@ function parseRequestedLayers(postData) {
       const itineraryRegion = fuelPanel.getByRole('region', { name: 'Corridor itinerary' });
       await itineraryRegion.waitFor();
 
+      const only = fuelPanel.getByRole('checkbox', { name: 'Your stops only' });
+      const beforeFilter = await readTelemetry();
+      await only.check();
+      await fuelPanel.getByText(/No active stops in Your stops/).waitFor();
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--services').count(), 0);
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--fuel').count(), 0);
+      assert.deepEqual(await readTelemetry(), beforeFilter);
       await itineraryRegion.getByRole('button', { name: 'Add Congress Fuel Stop to itinerary' }).click();
+      await mapRegion.locator('.rm-corridor-pin--fuel').waitFor();
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--services').count(), 0);
+      await only.uncheck();
+      await mapRegion.locator('.rm-corridor-pin--services').waitFor();
+      await only.check();
       await itineraryRegion.getByRole('button', { name: 'Add Summit Cafe to itinerary' }).click();
 
       const forwardState = await readItineraryState(itineraryRegion);
@@ -362,6 +386,8 @@ function parseRequestedLayers(postData) {
       await reverseBtn.waitFor();
       await reverseBtn.click();
 
+      assert.ok(await only.isChecked());
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--services').count(), 1);
       const reversedState = await readItineraryState(itineraryRegion);
       assert.deepEqual(reversedState.visits, ['Summit Cafe', 'Congress Fuel Stop']);
       assert.equal(reversedState.finishTotal, formatDistance(yarnellKm, 'mi', 1));
@@ -394,6 +420,9 @@ function parseRequestedLayers(postData) {
       // Remove one suggestion and verify total, Google Maps URLs, and KML export.
       await itineraryRegion.getByRole('button', { name: 'Remove Congress Fuel Stop from itinerary' }).click();
 
+      await mapRegion.locator('.rm-corridor-pin--fuel').waitFor({ state: 'detached' });
+      assert.equal(await mapRegion.locator('.rm-corridor-pin--services').count(), 1);
+      await only.uncheck();
       const afterRemoveState = await readItineraryState(itineraryRegion);
       assert.deepEqual(afterRemoveState.visits, ['Summit Cafe']);
       assert.equal(afterRemoveState.finishTotal, formatDistance(yarnellKm, 'mi', 1));
@@ -449,9 +478,13 @@ function parseRequestedLayers(postData) {
         `Expected recommended fuel pin aria-label, got: ${recPinLabel}`,
       );
 
+      await only.check();
+      await mapRegion.locator('.rm-corridor-pin--recommended').waitFor({ state: 'detached' });
+      assert.ok((await fuelPlanPanel.innerText()).includes('Congress Fuel Stop'));
       // "Show on map" button selects the recommended stop in the info card.
       await fuelPlanPanel.getByRole('button', { name: /Show Congress Fuel Stop on map/i }).click();
       await infoCard.waitFor();
+      assert.ok(!(await only.isChecked()));
       assert.ok((await infoCard.innerText()).includes('Congress Fuel Stop'));
       assert.ok((await infoCard.textContent()).includes('Recommended fuel'));
       await assertNoOverflow();
@@ -493,6 +526,30 @@ function parseRequestedLayers(postData) {
       assert.equal(await page.getByText('Stale Old Fuel').count(), 0);
       assert.equal(await mapRegion.locator('.rm-corridor-pin--services').count(), 1);
       assert.equal(await mapRegion.locator('.rm-corridor-pin--fuel').count(), 1);
+
+      overpassMode = 'long-list';
+      await loadStopsBtn.click();
+      await itineraryRegion.getByText('Add corridor stops (34)', { exact: true }).waitFor();
+      const suggestions = itineraryRegion.locator('.ci-suggestion-row');
+      assert.equal(await suggestions.count(), 10);
+      await itineraryRegion.getByRole('button', { name: /^More 10/ }).click();
+      assert.equal(await suggestions.count(), 20);
+      await itineraryRegion.getByRole('button', { name: 'Collapse Add corridor stops and return to top' }).click();
+      const expand = itineraryRegion.getByRole('button', { name: 'Expand Add corridor stops' });
+      assert.equal(await suggestions.count(), 0);
+      assert.ok(await expand.evaluate(el => el === document.activeElement));
+      await expand.click();
+      assert.equal(await suggestions.count(), 10);
+      await itineraryRegion.getByRole('button', { name: 'Add all visible (34)' }).click();
+      const allState = await readItineraryState(itineraryRegion);
+      assert.equal(allState.visits.length, 34);
+      await itineraryRegion.getByRole('button', { name: 'Collapse Your stops and return to top' }).click();
+      assert.equal(await itineraryRegion.locator('.ci-table').count(), 0);
+      await itineraryRegion.getByText(/34 stops selected/).waitFor();
+      await itineraryRegion.getByRole('button', { name: 'Expand Your stops' }).click();
+      assert.deepEqual(await readItineraryState(itineraryRegion), allState);
+      await itineraryRegion.getByRole('button', { name: 'Clear itinerary' }).click();
+      await assertNoOverflow();
 
       // 8. HTTP 500 error shows unavailable notice and Google Maps fallback links.
       overpassMode = 'http-500';

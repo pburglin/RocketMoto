@@ -121,6 +121,7 @@ function formatShortDistance(meters: number, unit: DistanceUnit): string {
 }
 
 export interface RideExtrasProps {
+  offlineElevation?: { elevationGainFt: number; peakElevationFt: number; terrainEstimate: boolean };
   route: RouteItem;
   reversed?: boolean;
   calculatedRoad?: RoadRouteResult | null;
@@ -499,6 +500,7 @@ function VectorTrackMap({ trackPoints, waypoints, stops, userPos, nearestPoint }
 }
 
 export function RideExtras({
+  offlineElevation,
   route,
   reversed = false,
   calculatedRoad,
@@ -549,6 +551,7 @@ export function RideExtras({
 
   // RM-203 state
   const [selectedLayers, setSelectedLayers] = useState<StopLayer[]>(['fuel', 'rest']);
+  const [itineraryOnly, setItineraryOnly] = useState(false);
   const [corridorMapOpen, setCorridorMapOpen] = useState<boolean>(false);
   const [selectedStopId, setSelectedStopId] = useState<string | null>(null);
   const [addedStopState, setAddedStopState] = useState<{
@@ -643,6 +646,7 @@ export function RideExtras({
   useEffect(() => clearStopsDebounce, [clearStopsDebounce]);
 
   useLayoutEffect(() => {
+    setItineraryOnly(false);
     setAddedStopState({ key: rideKey, ids: [], layers: {} });
     setDismissedStopState({ key: rideKey, ids: [] });
   }, [rideKey]);
@@ -1028,6 +1032,8 @@ export function RideExtras({
   };
 
   const handleShowStopOnMap = (id: string) => {
+    // An explicit Show on map for an unchosen stop must reveal its marker.
+    if (!itineraryIds.includes(id)) setItineraryOnly(false);
     setCorridorMapOpen(true);
     setSelectedStopId(id);
     window.setTimeout(() => {
@@ -1451,7 +1457,12 @@ export function RideExtras({
     setOfflineError(null);
     const freshConditions = filterPublicConditionsForOfflinePack(conditions, Date.now());
     const pack = buildOfflineRoutePackage({
-      route,
+      route: offlineElevation ? {
+        ...route,
+        elevationGainFt: offlineElevation.elevationGainFt,
+        peakElevationFt: offlineElevation.peakElevationFt,
+      } : route,
+      terrainEstimate: offlineElevation?.terrainEstimate,
       provenance,
       trackPoints: effectiveTrackPoints,
       trackSource: resolvedTrack.source,
@@ -2073,7 +2084,21 @@ export function RideExtras({
 
             {corridorMapOpen && (
               <div ref={corridorMapRef}>
+                <label className="re-actions-row" style={{ cursor: 'pointer', minHeight: '2.75rem' }}>
+                  <input
+                    type="checkbox"
+                    checked={itineraryOnly}
+                    onChange={event => {
+                      setItineraryOnly(event.target.checked);
+                      if (event.target.checked && selectedStopId && !itineraryIds.includes(selectedStopId)) {
+                        setSelectedStopId(null);
+                      }
+                    }}
+                  />
+                  <span>Your stops only</span>
+                </label>
                 <CorridorMap
+                  itineraryOnly={itineraryOnly}
                   track={effectiveTrackPoints}
                   stops={visibleStops}
                   layers={selectedLayers}

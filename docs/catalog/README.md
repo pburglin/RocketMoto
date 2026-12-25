@@ -425,3 +425,13 @@ Using the ADOT TravelSurfaceType procedure above, [SR 85](arizona-sr85.json) mat
 The US terrain procedure above yielded complete zoom 11 profiles for SR 85 (215 samples), SR 86 (751) and SR 289 (66). At zoom 12, SR 288 (341) and Coal Creek Canyon (122) cleared the same 15% screen after failing at zoom 11. SR 188 failed both resolutions and remains without a profile.
 
 See the [California surface audit](research/california-surface.md), [Colorado surface audit](research/colorado-surface.md) and [Nevada surface audit](research/nevada-surface.md). The batch checker now displays coverage for the staged set only after all reports pass. Compare with liveSummary.rm107Coverage from the public reconciliation separately.
+
+## Terrain estimates
+
+The December 25 build screened 170 aligned US road tracks. Use a JSON array of public records with `route_id`, `polyline` (polyline5) and `distance_km`. Cache [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) Terrarium PNGs by zoom as `x-y.png`. Set NODE_PATH to a directory containing pngjs 7. Run the following for zoom 11, then repeat for the rejected rows at zoom 12 with the matching tile directory.
+
+```sh
+node scripts/build-terrain-fallback.mjs rows.json tiles11 11 > profiles11.json
+```
+
+Merge accepted profiles by route ID into `src/data/terrain.json`. Zoom 11 supplied 76 and zoom 12 added 40. Leave the remaining 54 out pending review. The browser checks track identity before using estimates. Terrain can differ from road height at bridges, tunnels and steep slopes. Data courtesy of the US Geological Survey, USGS 3DEP via Mapzen. See [source attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).

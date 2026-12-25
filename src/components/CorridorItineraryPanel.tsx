@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ChevronDown,
+  ChevronUp,
   Download,
   ExternalLink,
   Flag,
@@ -20,6 +22,7 @@ import type { DistanceUnit, LatLng } from '../types';
 import '../styles/corridorItinerary.css';
 
 const SUGGESTION_PAGE_SIZE = 10;
+const COLLAPSE_FOOTER_THRESHOLD = 5;
 const MAX_KML_BYTES = 5 * 1024 * 1024;
 const MY_MAPS_IMPORT_HELP_URL = 'https://support.google.com/mymaps/answer/3024836';
 const LAYER_ORDER: readonly StopLayer[] = ['fuel', 'rest', 'services', 'viewpoints'];
@@ -77,8 +80,16 @@ export function CorridorItineraryPanel({
 }: CorridorItineraryPanelProps) {
   const [layerFilter, setLayerFilter] = useState<StopLayer | 'all'>('all');
   const [visibleLimit, setVisibleLimit] = useState(SUGGESTION_PAGE_SIZE);
+  const [stopsExpanded, setStopsExpanded] = useState(true);
+  const [suggestionsExpanded, setSuggestionsExpanded] = useState(true);
   const [kmlError, setKmlError] = useState<string | null>(null);
   const [kmlNotice, setKmlNotice] = useState<string | null>(null);
+
+  const baseId = useId();
+  const stopsPanelId = `${baseId}-stops-panel`;
+  const suggestionsPanelId = `${baseId}-suggestions-panel`;
+  const stopsToggleRef = useRef<HTMLButtonElement | null>(null);
+  const suggestionsToggleRef = useRef<HTMLButtonElement | null>(null);
 
   const recommendedSet = useMemo(() => new Set(recommendedIds), [recommendedIds]);
   const selectedIds = useMemo(
@@ -128,6 +139,36 @@ export function CorridorItineraryPanel({
   const handleSelectLayer = (next: StopLayer | 'all') => {
     setLayerFilter(next);
     setVisibleLimit(SUGGESTION_PAGE_SIZE);
+  };
+
+  const handleToggleStops = () => {
+    setStopsExpanded((prev) => !prev);
+  };
+
+  const handleCollapseStopsFromBottom = () => {
+    setStopsExpanded(false);
+    const toggle = stopsToggleRef.current;
+    if (toggle) {
+      toggle.focus({ preventScroll: true });
+      toggle.scrollIntoView?.({ block: 'nearest' });
+    }
+  };
+
+  const handleToggleSuggestions = () => {
+    if (suggestionsExpanded) {
+      setVisibleLimit(SUGGESTION_PAGE_SIZE);
+    }
+    setSuggestionsExpanded((prev) => !prev);
+  };
+
+  const handleCollapseSuggestionsFromBottom = () => {
+    setSuggestionsExpanded(false);
+    setVisibleLimit(SUGGESTION_PAGE_SIZE);
+    const toggle = suggestionsToggleRef.current;
+    if (toggle) {
+      toggle.focus({ preventScroll: true });
+      toggle.scrollIntoView?.({ block: 'nearest' });
+    }
   };
 
   const handleDownloadKml = () => {
@@ -191,6 +232,22 @@ export function CorridorItineraryPanel({
             <Trash2 size={14} aria-hidden="true" />
             Clear itinerary
           </button>
+          <button
+            ref={stopsToggleRef}
+            type="button"
+            className="ci-btn ci-btn-secondary"
+            aria-expanded={stopsExpanded}
+            aria-controls={stopsPanelId}
+            aria-label={stopsExpanded ? 'Collapse Your stops' : 'Expand Your stops'}
+            onClick={handleToggleStops}
+          >
+            {stopsExpanded ? (
+              <ChevronUp size={14} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={14} aria-hidden="true" />
+            )}
+            {stopsExpanded ? 'Collapse' : 'Expand'}
+          </button>
         </div>
       </div>
 
@@ -208,7 +265,15 @@ export function CorridorItineraryPanel({
       )}
 
       {/* Selected stops table (Start -> numbered chosen visits -> Finish) */}
-      <div className="ci-table-wrap">
+      {!stopsExpanded ? (
+        <p id={stopsPanelId} className="ci-collapsed-summary tabular" role="status">
+          {itinerary.rows.length === 0
+            ? `0 stops selected · ${formatDistance(itinerary.totalKm, unit, 1)} total`
+            : `${itinerary.rows.length} ${itinerary.rows.length === 1 ? 'stop' : 'stops'} selected · ${formatDistance(itinerary.totalKm, unit, 1)} total`}
+        </p>
+      ) : (
+        <div id={stopsPanelId} className="ci-list-region">
+          <div className="ci-table-wrap">
         <table className="ci-table">
           <caption className="ci-sr-only">
             Ordered itinerary of your chosen corridor stops with leg and cumulative distances
@@ -344,6 +409,22 @@ export function CorridorItineraryPanel({
         </table>
       </div>
 
+          {itinerary.rows.length > COLLAPSE_FOOTER_THRESHOLD && (
+            <div className="ci-collapse-row">
+              <button
+                type="button"
+                className="ci-btn ci-btn-secondary"
+                aria-label="Collapse Your stops and return to top"
+                onClick={handleCollapseStopsFromBottom}
+              >
+                <ChevronUp size={14} aria-hidden="true" />
+                Collapse
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       <p className="ci-disclaimer">
         <Info size={14} aria-hidden="true" className="ci-disclaimer-icon" />
         <span>
@@ -445,18 +526,52 @@ export function CorridorItineraryPanel({
             </h5>
           </div>
 
-          <button
-            type="button"
-            className="ci-btn ci-btn-secondary"
-            onClick={onAddAll}
-            disabled={available.length === 0}
-          >
-            <Plus size={14} aria-hidden="true" />
-            Add all visible ({available.length})
-          </button>
+          <div className="ci-header-actions">
+            <button
+              type="button"
+              className="ci-btn ci-btn-secondary"
+              onClick={onAddAll}
+              disabled={available.length === 0}
+            >
+              <Plus size={14} aria-hidden="true" />
+              Add all visible ({available.length})
+            </button>
+            <button
+              ref={suggestionsToggleRef}
+              type="button"
+              className="ci-btn ci-btn-secondary"
+              aria-expanded={suggestionsExpanded}
+              aria-controls={suggestionsPanelId}
+              aria-label={
+                suggestionsExpanded
+                  ? 'Collapse Add corridor stops'
+                  : 'Expand Add corridor stops'
+              }
+              onClick={handleToggleSuggestions}
+            >
+              {suggestionsExpanded ? (
+                <ChevronUp size={14} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={14} aria-hidden="true" />
+              )}
+              {suggestionsExpanded ? 'Collapse' : 'Expand'}
+            </button>
+          </div>
         </div>
 
-        {/* Optional layer filters */}
+        {!suggestionsExpanded ? (
+          <p id={suggestionsPanelId} className="ci-collapsed-summary tabular" role="status">
+            {available.length === 0
+              ? hiddenCount > 0
+                ? `0 suggestions visible · ${hiddenCount} removed`
+                : '0 suggestions available'
+              : layerFilter === 'all'
+                ? `${available.length} ${available.length === 1 ? 'suggestion' : 'suggestions'} available`
+                : `${filteredAvailable.length} of ${available.length} shown (${STOP_LAYER_META[layerFilter].label} filter active)`}
+          </p>
+        ) : (
+          <div id={suggestionsPanelId} className="ci-list-region">
+            {/* Optional layer filters */}
         <div className="ci-filter-bar" role="group" aria-label="Filter suggestions by category">
           <button
             type="button"
@@ -551,18 +666,33 @@ export function CorridorItineraryPanel({
               })}
             </ul>
 
-            {remainingCount > 0 && (
+            {(remainingCount > 0 || pagedAvailable.length > COLLAPSE_FOOTER_THRESHOLD) && (
               <div className="ci-more-row">
-                <button
-                  type="button"
-                  className="ci-btn ci-btn-secondary"
-                  onClick={() => setVisibleLimit((prev) => prev + SUGGESTION_PAGE_SIZE)}
-                >
-                  More {Math.min(SUGGESTION_PAGE_SIZE, remainingCount)} ({remainingCount} left)
-                </button>
+                {remainingCount > 0 && (
+                  <button
+                    type="button"
+                    className="ci-btn ci-btn-secondary"
+                    onClick={() => setVisibleLimit((prev) => prev + SUGGESTION_PAGE_SIZE)}
+                  >
+                    More {Math.min(SUGGESTION_PAGE_SIZE, remainingCount)} ({remainingCount} left)
+                  </button>
+                )}
+                {pagedAvailable.length > COLLAPSE_FOOTER_THRESHOLD && (
+                  <button
+                    type="button"
+                    className="ci-btn ci-btn-secondary"
+                    aria-label="Collapse Add corridor stops and return to top"
+                    onClick={handleCollapseSuggestionsFromBottom}
+                  >
+                    <ChevronUp size={14} aria-hidden="true" />
+                    Collapse
+                  </button>
+                )}
               </div>
             )}
           </>
+        )}
+          </div>
         )}
       </div>
     </section>

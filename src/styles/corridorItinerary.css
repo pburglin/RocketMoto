@@ -96,6 +96,15 @@
   color: var(--ink);
 }
 
+.ci-btn[aria-expanded] {
+  scroll-margin-top: 6rem;
+}
+
+.ci-btn:focus-visible {
+  outline: 2px solid var(--course);
+  outline-offset: 2px;
+}
+
 .ci-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -659,7 +668,29 @@
   text-align: center;
 }
 
+.ci-list-region {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.ci-collapsed-summary {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.ci-collapse-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .ci-more-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 0.45rem;
 }
