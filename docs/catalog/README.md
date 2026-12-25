@@ -811,3 +811,11 @@ Keep N269 separate and on hold. Revised pins removed return loops, but C2 sign p
 - ADOT HPMS layers 54 and 20 show eight continuous asphalt or bituminous segments from mile 0.1543 to 45.0387 and a two-way facility. The USGS terrain profile has 279 samples. The peak photo is regional. The Sasabe church photo is off route.
 - Neither Sasabe nor SR 286 appeared in the 39 listed [TransView road closures and cautions](https://www.transview.org/Incidents#RoadClosures). Check [AZ 511](https://az511.gov/) and local signs before riding. Hold West Arivaca Road because of two flood cautions near Marley’s Ranch. The separately reviewed 36.1 km Arivaca alignment was clear of overlap but has no publication approval from this review.
 - Skip the proposed Nogales–Sonoita addition. The [existing Patagonia Highway ride](https://rocketmoto.us/routes/3ed3b606-fe61-4607-b7b6-133394385be4) has no indexed state, so a state-only search misses it.
+
+### Southern SR 83 review · December 25, 2026
+
+[Sonoita to the Parker Canyon Lake turnoff](arizona-sr83-south.json) follows SR 83 south of SR 82. It excludes the lake access road. The two photos show the destination beyond the reviewed route. [Motorcycle Roads](https://www.motorcycleroads.com/motorcycle-roads/arizona/route-83-to-parker-canyon-lake?s=32) reports rough patches. Historical observations do not establish present pavement condition.
+
+- Independent OSRM runs measured 44,959.5 m each with 1,057 vertices, exact pins and identical coordinates in reverse. All steps used AZ 83. No overlap flag against 434 tracks, including the published northern ride.
+- Each direction had 9,507 samples at 5 m spacing within 9.2 m of both the ADOT centerline and the paved HPMS layer 54 lines for S 083. The unrelated county feature marked unknown was excluded. Layer 20 reports a continuous two-way road. USGS terrain yielded 181 samples. The southern 13.7 km of the state surface geometry accumulated about 3,916 degrees of absolute heading change versus 614 degrees over 11.4 km near Sonoita. The briefing calls out the tighter southern bends.
+- [AZ 511](https://az511.gov/list/events/traffic) listed an alternating traffic operation January 5–6, 2027 at MP 58, north of this ride. No matching Parker Canyon restriction appeared. Check again before departure.

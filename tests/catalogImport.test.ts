@@ -175,6 +175,7 @@ const expectedBatches = {
   'arizona-sr286.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr288.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr289.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-sr83-south.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr85.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr86.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
@@ -595,6 +596,44 @@ test('southeast Arizona routes end on the reviewed highway without the Douglas s
     assert.deepEqual(ride.end, end);
     assert.ok(haversineMeters(decodePolyline5(ride.roadCache.polyline).at(-1), end) < 2);
   }
+});
+
+test('SR 83 south preserves two photos, ADOT surface and technical sources, one section, either direction, and endpoints', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-sr83-south.json'), owner).sql);
+  const start = { lat: 31.679198, lng: -110.655757 };
+  const end = { lat: 31.429112, lng: -110.440312 };
+  const hpmsUrl = 'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54';
+  const expectedSections = [
+    {
+      id: 'sr83-south-bends',
+      label: 'Linked bends near Parker Canyon Lake',
+      description: 'The curves come closer together near the southern end of SR 83. Set your speed before each bend and leave room for oncoming traffic.',
+    },
+  ];
+  const path = decodePolyline5(ride.roadCache.polyline);
+  assert.equal(ride.details.state, 'AZ');
+  assert.equal(ride.details.highway, 'SR 83');
+  assert.equal(ride.photos.length, 2);
+  assert.equal(ride.details.surface, 'paved');
+  assert.deepEqual(ride.details.surfaceBreakdown, { paved: 100 });
+  assert.equal(ride.details.direction, 'either');
+  assert.equal(ride.details.surfaceSourceUrl, hpmsUrl);
+  assert.equal(ride.details.technicalSourceUrl, hpmsUrl);
+  assert.ok(ride.details.sources.includes(hpmsUrl));
+  assert.equal(ride.details.technicalSections.length, 1);
+  assert.deepEqual(ride.details.technicalSections, expectedSections);
+  assert.deepEqual(
+    extractRouteProvenance(ride.details).technicalSections,
+    expectedSections.map(section => ({ ...section, milepost: undefined, difficulty: undefined, coords: undefined })),
+  );
+  assert.deepEqual(ride.start, start);
+  assert.deepEqual(ride.end, end);
+  assert.equal(ride.details.waypoints.length, 5);
+  assert.deepEqual(ride.details.waypoints[0], start);
+  assert.deepEqual(ride.details.waypoints.at(-1), end);
+  assert.ok(path.length >= 2);
+  assert.ok(haversineMeters(path[0], start) <= 10);
+  assert.ok(haversineMeters(path.at(-1), end) <= 10);
 });
 
 test('SR 85 ends within 10 m of the Kris Eggle Visitor Center turnoff without going south of 31.9537', () => {
