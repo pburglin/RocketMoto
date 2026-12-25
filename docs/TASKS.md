@@ -6,6 +6,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Ajo to Organ Pipe · 00:23 Arizona
+
+RM-001, 003. [SR 85](catalog/README.md#organ-pipe--december-25-2026) passed live validation and repeat local import. 29 batches now cover 58 staged routes, 91 photos, 174 tags, 58 stages and 58 caches. Chrome at 390 and 1366 px verified seven Maps waypoints, both credits and 385/385 GPX points. Antigravity Gemini Helium Medium ran 570 tests, typecheck and build successfully. Offline release check passed. Catalog owner confirmation and production imports pending.
+
 ### Catalog revalidation · 00:22 Arizona
 
 RM-001–003. Refreshed the public index of 359 rides and ran OSRM and Commons checks on 28 batches. [Batch verification](catalog/README.md#checking-multiple-reports) matched all 57 paths and metrics, 89 photos and 171 tags. No SQL executed. Gemini ran 567 tests, typecheck and build successfully. Recheck access and authorized owner before imports.

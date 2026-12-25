@@ -1295,6 +1295,12 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Donner_Lake_as_seen_from_Donner_Pass.jpg"
   },
+  "Downtown_Ajo.jpg": {
+    "author": "https://www.flickr.com/photos/kenlund/",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Downtown_Ajo.jpg"
+  },
   "Downtown_De_Smet_South_Dakota_9-5-2010.jpg": {
     "author": "Ross Griff",
     "license": "CC BY 2.0",
@@ -1912,6 +1918,12 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knidos_traces_of_mosaic_95_023.jpg"
+  },
+  "Kris_Eggle_Visitor_Center.jpg": {
+    "author": "daveynin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kris_Eggle_Visitor_Center.jpg"
   },
   "Kuta_Bali_Indonesia_Pura-Luhur-Uluwatu-03.jpg": {
     "author": "CEphoto, Uwe Aranas",

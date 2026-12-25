@@ -405,3 +405,9 @@ Visually reviewed both Jeffrey Beall photos. Entrance and village views lie 11 m
 ### Checking multiple reports
 
 Save each validation report under its input filename in a separate private report directory. Run `node scripts/check-catalog-batches.mjs /path/to/reports` from the repository root. This checks every top-level catalog JSON batch against its matching report, validates the proposed rows and totals the passing batches. A missing or inconsistent report fails the check. It does not check road closures, establish ownership or execute SQL.
+
+### Organ Pipe · December 25, 2026
+
+[Ajo to Organ Pipe](arizona-sr85.json) follows SR 85 through Why. [Rider Magazine](https://ridermagazine.com/riding-a-thousand-miles-of-arizona-highways/) describes riding south from Why into the monument. [NPS directions](https://www.nps.gov/orpi/planyourvisit/directions.htm) confirm paved vehicle access. Stop at the Puerto Blanco Drive junction. A separate OSRM calculation to the visitor center confirmed the turn at 31.953838, −112.799798. The route omits the side roads and ends north of Lukeville.
+
+OSRM reported 53.43 km entirely on AZ 85 with no U-turns and less than one metre of snap. The 350 m corridor check found no overlaps against 359 live and 57 staged paths. Driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Visually reviewed the downtown Ajo and visitor center images. Commons geotags are 1 m and 141 m from the ride. The center lies west of the finish. Recheck access with the park before publishing.

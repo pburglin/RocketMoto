@@ -170,6 +170,7 @@ const expectedBatches = {
   'arizona-cactus-forest.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
+  'arizona-sr85.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-echo-cliffs.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },
@@ -566,6 +567,16 @@ test('southeast Arizona routes end on the reviewed highway without the Douglas s
     assert.deepEqual(ride.end, end);
     assert.ok(haversineMeters(decodePolyline5(ride.roadCache.polyline).at(-1), end) < 2);
   }
+});
+
+test('SR 85 ends within 10 m of the Lukeville checkpoint without going south of 31.9537', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-sr85.json'), owner).sql);
+  const endpoint = { lat: 31.953838, lng: -112.799798 };
+  const path = decodePolyline5(ride.roadCache.polyline);
+  assert.ok(path.length >= 2);
+  assert.equal(ride.details.waypoints.length, 7);
+  assert.ok(haversineMeters(path.at(-1), endpoint) <= 10);
+  assert.ok(path.every(point => point.lat >= 31.9537));
 });
 
 test('SR 92 starts southbound clear of the East Busby Drive spur and ends before the Lowell junction', () => {

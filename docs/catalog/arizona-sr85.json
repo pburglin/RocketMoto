@@ -1,0 +1,128 @@
+[
+  {
+    "state": "AZ",
+    "title": "Ajo to Organ Pipe on SR 85",
+    "highway": "AZ-85",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "description": "Ride south from downtown Ajo through the Sonoran Desert. At Why, stay on SR 85 toward Organ Pipe Cactus National Monument. The route ends at the Puerto Blanco Drive turnoff for the Kris Eggle Visitor Center.",
+    "start": {
+      "lat": 32.374981,
+      "lng": -112.864092
+    },
+    "via": [
+      {
+        "lat": 32.369289,
+        "lng": -112.852517
+      },
+      {
+        "lat": 32.327654,
+        "lng": -112.779083
+      },
+      {
+        "lat": 32.267808,
+        "lng": -112.739024
+      },
+      {
+        "lat": 32.143433,
+        "lng": -112.766082
+      },
+      {
+        "lat": 32.056025,
+        "lng": -112.789056
+      }
+    ],
+    "end": {
+      "lat": 31.953838,
+      "lng": -112.799798
+    },
+    "sources": [
+      "https://www.nps.gov/orpi/planyourvisit/directions.htm",
+      "https://ridermagazine.com/rolling-to-the-january-jam-in-rocky-point-mexico-favorite-ride/",
+      "https://ridermagazine.com/riding-a-thousand-miles-of-arizona-highways/"
+    ],
+    "photos": [
+      {
+        "title": "Downtown Ajo.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Downtown_Ajo.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Downtown_Ajo.jpg",
+        "attribution": "https://www.flickr.com/photos/kenlund/",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Downtown Ajo along SR 85 — https://www.flickr.com/photos/kenlund/, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "Kris Eggle Visitor Center.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Kris_Eggle_Visitor_Center.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Kris_Eggle_Visitor_Center.jpg",
+        "attribution": "daveynin",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Kris Eggle Visitor Center just west of the finish — daveynin, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "accessNote": "Watch for passing traffic on the two-lane highway. Check for flooding after rain. For the visitor center, turn west at the finish. The ride excludes the unpaved scenic drives and the border crossing.",
+    "distanceKm": 53.43,
+    "durationMinutes": 41,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 53.43,
+      "durationMinutes": 41,
+      "polyline": "sfrdEpwzoTCkABSJONMh@]LKVQLIHEJEFCJAHA\\Aj@AT?vAIXERGJCNKLKJOPWJSHQFOVw@HSVu@FSFUBI\\cANe@DODOBQ?M?S?OEUESAIOm@Us@c@{AMc@AIGUGWE_@CUEm@Ao@?_@@UB_@Da@JaAh@kEJi@Nk@HWJWZi@Z_@X]\\Ud@[pCuAn@]n@m@BCDE@CPUf@w@Ri@Ro@Jw@Fq@LoAXcE@KhAgPp@}IRyCZwERkCX_CViBRaATiA`@}A\\mA`@cAj@qA^u@Zm@vA}BfB{Bj@o@fBkBzBeC`BgBfBmBnAyA`DgDjCsCtEcFbDmDj@s@b@c@X[t@{@r@y@Za@TWT_@j@}@h@_ApByDrAoC~@eB`AwBnAeC^u@jRw_@zHuO~AcDBE`KkSlDiHBGTc@nAcCzA}ClIsPjIqPd@aAhVkf@vP_]Xi@pBaEvRi`@zHwOJSdKoS|@gB~DcIzD}HrDoHlFsKr@uAh@}@Vc@NWh@s@RYt@{@h@g@\\[`@[dAw@f@]v@e@tHsE|@k@lHiEvUoNn]ySlY_Qj\\_Sd]oS~K{GjAs@xQyKd@YjPyJfAo@dAm@d@Wf@Wf@U`@QXKdAa@f@Qh@SlC_ArDqAzG_CbC}@bYwJ~FuBXIhE{AlKsDfE{AvAg@jC}@hCaAjCaAZKZIjA[j@IhAKz@ClA@\\B^Dt@JjBb@bD~@`A\\dBd@vBj@bAXpDfArDfAfJlCzDhAlHpBfQfFnU|Gpl@`QzBn@nDdA`KvCbD~@bBf@lDbAhCv@p_@|Krc@lMbJ~BvH|AjJ~ArJnAtFh@zIn@jUpArEX`Nv@hRnAnBN|UnAfGXxBLtKj@~Jn@|If@|Ih@lDPvCP|Jn@`FVxJh@bHd@t[jBpFZdCPdDRfFXbBJvBLdLp@bG`@hNt@hIh@vY`BfHb@bGZ|c@fCbG^rFZfEXxY`BzVxAp[jBfEV`Kl@dEXtSnAz@FxGd@z@DtAHrADlAFjHd@fDNjEX|UvArLj@fFZhETzSnA`QbAzSvAxGXdH^dIh@bG`@|CX~B^bCb@zA^nF~AvDjApP~EpH~BfFxAp@RvBl@xg@pO`D~@lNhEnP`F~IjCjJpCxLtDvDdApIjC`GdBbLjDxY|IdQbFpQtFtVhHhF~A`MtDtEvAje@tNdMnD~p@bS|OzExOhErPbE|OdDtQ`DrRpCfI~@pNzAjCRpCR|SrAfOn@rQ^nONdFIrGItBA`FG|GGjPOdRWhOUfNS|L?`HLvDVpHf@hCFfCMrBO`BUpBi@z@YzCmA`FyBlW}LlH{CvAk@|DeAtEaA~Dm@dHc@jJa@bAGxK_@jDM"
+    },
+    "details": {
+      "shortTitle": "Ajo to Organ Pipe on SR 85",
+      "subtitle": "AZ-85 — Ajo through Why to the visitor center turnoff",
+      "region": "Sonoran Desert, Arizona",
+      "highway": "AZ-85",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "roadNotes": "Watch for passing traffic on the two-lane highway. Check for flooding after rain. For the visitor center, turn west at the finish. The ride excludes the unpaved scenic drives and the border crossing.",
+      "waypoints": [
+        {
+          "lat": 32.374981,
+          "lng": -112.864092
+        },
+        {
+          "lat": 32.369289,
+          "lng": -112.852517
+        },
+        {
+          "lat": 32.327654,
+          "lng": -112.779083
+        },
+        {
+          "lat": 32.267808,
+          "lng": -112.739024
+        },
+        {
+          "lat": 32.143433,
+          "lng": -112.766082
+        },
+        {
+          "lat": 32.056025,
+          "lng": -112.789056
+        },
+        {
+          "lat": 31.953838,
+          "lng": -112.799798
+        }
+      ],
+      "sources": [
+        "https://www.nps.gov/orpi/planyourvisit/directions.htm",
+        "https://ridermagazine.com/rolling-to-the-january-jam-in-rocky-point-mexico-favorite-ride/",
+        "https://ridermagazine.com/riding-a-thousand-miles-of-arizona-highways/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Ajo",
+      "endName": "Kris Eggle Visitor Center access road junction"
+    }
+  }
+]
