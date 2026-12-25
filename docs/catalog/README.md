@@ -513,3 +513,9 @@ Reverse details.waypoints at six decimals and request OSRM driving with overview
 | UT-35 | 0035PM | 3381 | 9.7 | 0 |
 
 Hold CO 17 and UT 25 due to gaps over 1 km in the inventory comparison. NV 225 and UT 210 exceeded the 100 m reverse limit. County G16, County J41, South Grade Road and Rim Rock Drive matched in reverse but require separate road authority checks. No direction was inferred from reverse routing alone. Surface values were missing on parts of several highways. No new surface percentages were assigned.
+
+### French divided roads · December 25, 2026
+
+The [IGN BD TOPO](https://www.data.gouv.fr/datasets/bd-topo-r) query described above returned all 214 D290 and 3,058 D559 features. At 20 m spacing the nearest IGN segments included 16 of 1,828 samples on directional features on D290 and 86 of 882 on D559. Examples include the Route des Gorges roundabout near Vallon-Pont-d’Arc (TRONROUT0000000318395367) and Boulevard de la Plage at Agay (TRONROUT0000000075179475). Both drafts now identify these sections. Leave direction unset because simply reversing GPX points can trace the opposing carriageway.
+
+Reversing all six original D559 waypoints in OSRM produced two U-turns around Agay and a 210 m maximum ordered deviation rounded up. Remove only the shaping point at 43.432017, 6.869303. Recalculate both ways with the five remaining coordinates at six decimals, driving, full polyline5 geometry and steps. Both responses used D559 throughout with zero U-turns. The reverse ordered offset was 26.93 m or less. The revised forward line omitted only the snapped vertex at 43.43202, 6.86930. All 1,110 other vertices remained in order and all 90 recomputed elevation samples matched. No endpoint, distance or duration change at catalog precision. Actual navigation apps may choose different roads.
