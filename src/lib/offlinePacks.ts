@@ -234,8 +234,10 @@ export function buildOfflineRoutePackage(params: {
     !trackWarning?.includes(ONE_WAY_ROUTE_WARNING)
       ? ONE_WAY_ROUTE_WARNING
       : '';
+  const guidance = reviewedRoadGuidance(route);
+  const gpxGuidance = guidance && !route.description?.includes(guidance.text) ? guidance.text : '';
   const gpxXml = buildGpxTrackXml(
-    { ...route, description: [trackWarning, gpxOneWay, route.description, warning].filter(Boolean).join(' ') },
+    { ...route, description: [trackWarning, gpxOneWay, gpxGuidance, route.description, warning].filter(Boolean).join(' ') },
     resolvedTrack,
     waypoints,
     { isEstimate: trail && pathStatus === 'approximate_corridor' && !warning && !trackWarning },
@@ -280,7 +282,6 @@ export function buildOfflineRoutePackage(params: {
     });
   }
 
-  const guidance = reviewedRoadGuidance(route);
   const noteTimestamp = route.updatedAt ?? route.createdAt ?? downloadedAt;
   const technicalConditions = buildTechnicalSectionNotes(route, params.provenance, noteTimestamp);
   const sanitizedConditions: OfflineConditionItem[] = [

@@ -535,9 +535,101 @@ test('RM-003/301: Trail Ridge Road and Angeles Crest Highway guidance is scoped 
     assert.equal(note.details, guidance.text);
     assert.match(note.details, /^Reviewed December 25, 2026 \(UTC\)\./);
     assert.match(note.details, tc.detailPattern);
+    assert.match(saved.gpxXml, tc.detailPattern);
     assert.match(note.details, /over 20%.*confirm distance, fuel, and current access before riding/);
     assert.doesNotMatch(note.details, tc.forbiddenPattern);
     assert.doesNotMatch(note.details, /https?:|\b\d+(?:\.\d+)?\s*(?:km|mi|m|ft|miles?|meters?|feet)\b/i);
+  }
+});
+
+test('RM-003/301: Geiger Grade and Carroll Summit guidance is scoped by id and title, supports reversal, and avoids closure claims', () => {
+  const ndotSource = {
+    label: 'Nevada DOT route layer',
+    url: 'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1',
+  };
+  const cases = [
+    {
+      id: '6061844f-82e1-4ad3-b67b-af32f10c3855',
+      title: 'Geiger Grade',
+      waypoints: [
+        { lat: 39.40631, lng: -119.7402 },
+        { lat: 39.3571, lng: -119.6694 },
+        { lat: 39.30971, lng: -119.64992 },
+      ],
+      detailPattern: /Toll Road and Bain Springs Road off SR 341/,
+      forbiddenPattern: /Smith Creek|SR 722/,
+    },
+    {
+      id: '8edec430-a892-460b-abbe-6ddacf19a1c8',
+      title: 'Carroll Summit (NV-722)',
+      waypoints: [
+        { lat: 39.2994, lng: -117.8781 },
+        { lat: 39.2564, lng: -117.6197 },
+        { lat: 39.4933, lng: -117.0695 },
+      ],
+      detailPattern: /Smith Creek Road off SR 722/,
+      forbiddenPattern: /Toll Road|Bain Springs|SR 341/,
+    },
+  ];
+
+  const storage = makeMemoryStorage();
+  for (const tc of cases) {
+    const route = Object.freeze({
+      ...SAMPLE_ROUTE,
+      id: tc.id,
+      title: tc.title,
+      waypoints: tc.waypoints,
+      startPoint: tc.waypoints[0],
+      endPoint: tc.waypoints[tc.waypoints.length - 1],
+    });
+    const changedMiddleWaypoints = [
+      tc.waypoints[0],
+      { lat: tc.waypoints[1].lat + 0.01, lng: tc.waypoints[1].lng },
+      tc.waypoints[2],
+    ];
+    assert.equal(reviewedRoadGuidance({ id: tc.id, title: tc.title }), null);
+    for (const other of [
+      { ...route, id: 'different-id' },
+      { ...route, title: `${tc.title} (copy)` },
+      { ...route, waypoints: changedMiddleWaypoints },
+    ]) {
+      assert.equal(reviewedRoadGuidance(other), null);
+      const plain = buildOfflineRoutePackage({ route: other });
+      assert.equal(plain.roadNotes, route.roadNotes);
+      assert.equal(plain.conditions.length, 1);
+    }
+
+    const guidance = reviewedRoadGuidance(route);
+    assert.ok(guidance);
+    assert.equal(guidance.reviewedAt, '2026-12-25T08:30:00Z');
+    assert.deepEqual(guidance.sources, [ndotSource]);
+
+    const reversedRoute = Object.freeze({
+      ...route,
+      waypoints: [...route.waypoints].reverse(),
+      startPoint: route.endPoint,
+      endPoint: route.startPoint,
+    });
+    assert.deepEqual(reviewedRoadGuidance(reversedRoute), guidance);
+
+    const pack = buildOfflineRoutePackage({ route, downloadedAt: '2026-12-26T16:00:00Z' });
+    assert.equal(saveOfflinePack(pack, storage).ok, true);
+    const saved = getOfflinePack(route.id, storage);
+    assert.ok(saved);
+    assert.ok(saved.roadNotes.startsWith(route.roadNotes));
+    assert.ok(saved.roadNotes.includes(guidance.text));
+    assert.equal(saved.conditions[0].details, route.roadNotes);
+    const note = saved.conditions[1];
+    assert.equal(note.source, 'route_note');
+    assert.equal(note.reportedAt, guidance.reviewedAt);
+    assert.equal(note.details, guidance.text);
+    assert.match(note.details, /^Reviewed December 25, 2026 \(UTC\)\./);
+    assert.match(note.details, tc.detailPattern);
+    assert.match(saved.gpxXml, tc.detailPattern);
+    assert.match(note.details, /Verify the intended road, surface, and current access before following the map or GPX\./);
+    assert.doesNotMatch(note.details, tc.forbiddenPattern);
+    assert.doesNotMatch(note.details, /clos(?:e|ed|ure|ures|ing)\b/i);
+    assert.doesNotMatch(note.details, /https?:/);
   }
 });
 

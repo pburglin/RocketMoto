@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Nevada highway audit · 01:34 Arizona
+
+RM-003, RM-101, RM-301. All four public caches and waypoint lists matched the comparison inputs point for point. Routed alternatives and the NDOT overlay show detours on [Geiger Grade](catalog/research/nv-341.md) and [Carroll Summit](catalog/research/nv-722.md). Preserve original paths until the purpose of the intermediate stops is established. Warn on details, Maps handoff, GPX and fresh downloads in either direction. [Silver State](catalog/research/nv-318.md) needs endpoint confirmation. [NV 375](catalog/research/nv-375.md) needs a denser independent track.
+
+662 tests, typecheck and production build passed. Local browser checks at 390 and 1366 px matched the three Google Maps coordinates and every GPX point in both directions, 776 on Geiger and 810 on Carroll. Run the read-only comparison with `node scripts/check-nevada-alignment.mjs input.json`. Supply NDOT WGS84 Esri `features` and `rides` containing title, highway (exact RouteNameFull), track and stops as latitude/longitude objects with lat and lng keys. Optional candidateTrack and candidateStops use the same format. Distances use straight segments between vertices.
+
 ### Direction and corridor planning · 01:26 Arizona
 
 Live cdc9744, Netlify 6b2e28bd0a2503cd333a8a0f. Hosted checks passed on mobile and desktop for reversal with replayed Rim Road stops, three road notices, two distance conflicts and matching offline files. Fresh mobile lookup hit service failure and showed all four category search links.

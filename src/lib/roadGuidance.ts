@@ -1,4 +1,5 @@
-import type { RouteItem } from '../types.ts';
+import type { LatLng, RouteItem } from '../types.ts';
+import { waypointsMatchExact } from './polyline.ts';
 
 export interface RoadGuidance {
   reviewedAt: string;
@@ -95,7 +96,52 @@ const angelesCrestHighway: RoadGuidance = {
   ],
 };
 
-export function reviewedRoadGuidance(route: Pick<RouteItem, 'id' | 'title'>): RoadGuidance | null {
+const nevadaDotSource = [
+  {
+    label: 'Nevada DOT route layer',
+    url: 'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1',
+  },
+] as const;
+
+const geigerGrade: RoadGuidance = {
+  reviewedAt: '2026-12-25T08:30:00Z',
+  text: 'Reviewed December 25, 2026 (UTC). This saved route’s waypoints go via Toll Road and Bain Springs Road off SR 341. Verify the intended road, surface, and current access before following the map or GPX.',
+  sources: nevadaDotSource,
+};
+
+const carrollSummit: RoadGuidance = {
+  reviewedAt: '2026-12-25T08:30:00Z',
+  text: 'Reviewed December 25, 2026 (UTC). This saved route’s waypoints go via Smith Creek Road off SR 722. Verify the intended road, surface, and current access before following the map or GPX.',
+  sources: nevadaDotSource,
+};
+
+const geigerGradeWaypoints: readonly LatLng[] = [
+  { lat: 39.40631, lng: -119.7402 },
+  { lat: 39.3571, lng: -119.6694 },
+  { lat: 39.30971, lng: -119.64992 },
+];
+
+const carrollSummitWaypoints: readonly LatLng[] = [
+  { lat: 39.2994, lng: -117.8781 },
+  { lat: 39.2564, lng: -117.6197 },
+  { lat: 39.4933, lng: -117.0695 },
+];
+
+function matchesReviewedWaypoints(
+  waypoints: readonly LatLng[] | undefined,
+  reviewed: readonly LatLng[],
+): boolean {
+  if (!waypoints) return false;
+  const expected = reviewed.map((p) => ({ lat: p.lat, lng: p.lng }));
+  return (
+    waypointsMatchExact(waypoints, expected) ||
+    waypointsMatchExact(waypoints, [...expected].reverse())
+  );
+}
+
+export function reviewedRoadGuidance(
+  route: Pick<RouteItem, 'id' | 'title'> & { waypoints?: readonly LatLng[] },
+): RoadGuidance | null {
   if (route.id === 'ed55d92b-6c39-4930-9d28-e45805a50836' && route.title === 'Moki Dugway') return mokiDugway;
   if (route.id === '4f2af487-c445-41b5-9c79-90ba19aa19e1' && route.title === 'Grand Canyon North Rim (AZ-67)') return northRim;
   if (route.id === '2045e686-04fb-4856-97f2-3c8fb12c82ac' && route.title === 'Swift Trail (Mount Graham)') return swiftTrail;
@@ -103,5 +149,11 @@ export function reviewedRoadGuidance(route: Pick<RouteItem, 'id' | 'title'>): Ro
   if (route.id === '7ff8e544-a103-467c-89b8-60b2852fe3ae' && route.title === 'Wheeler Peak Scenic Drive') return wheelerPeak;
   if (route.id === 'c05f9639-5b52-41e2-950d-e4f54573359a' && route.title === 'Trail Ridge Road') return trailRidgeRoad;
   if (route.id === '5ccc3c8a-aabe-486f-b328-c85568d77df2' && route.title === 'Angeles Crest Highway') return angelesCrestHighway;
+  if (route.id === '6061844f-82e1-4ad3-b67b-af32f10c3855' && route.title === 'Geiger Grade') {
+    return matchesReviewedWaypoints(route.waypoints, geigerGradeWaypoints) ? geigerGrade : null;
+  }
+  if (route.id === '8edec430-a892-460b-abbe-6ddacf19a1c8' && route.title === 'Carroll Summit (NV-722)') {
+    return matchesReviewedWaypoints(route.waypoints, carrollSummitWaypoints) ? carrollSummit : null;
+  }
   return null;
 }

@@ -471,6 +471,8 @@ export function RouteDetails() {
     ? buildGoogleDirectionsUrl([activeRoute.startPoint], activeLocation.coords)
     : `https://www.google.com/maps/dir/?api=1&destination=${activeRoute.startPoint.lat},${activeRoute.startPoint.lng}&travelmode=driving`;
 
+  const normalizedRoadNotes = normalizeDisplayText(route.roadNotes).trim();
+  const guidanceText = guidance?.text.trim() ?? '';
   const baseNavigationWarning = confidenceAssessment.trackWarning
     ? `${confidenceAssessment.trackWarning} Google Maps calculates directions from waypoints and may take a different road. ${hasPreservedGpx
       ? 'The GPX download preserves the original import.'
@@ -478,20 +480,17 @@ export function RouteDetails() {
     : !hasPreservedGpx && !hasSavedRoadTrack
       ? 'The GPX is an estimate. Straight lines connect the waypoints.'
       : undefined;
-  const navigationWarning = reversed
-    ? [reversedWarningText, baseNavigationWarning].filter(Boolean).join(' ')
-    : baseNavigationWarning;
+  const advisories = [reversed ? reversedWarningText : '', guidanceText].filter(Boolean);
+  const navigationWarning = [...advisories, baseNavigationWarning].filter(Boolean).join(' ') || undefined;
 
   const handleDownloadGpx = () => {
     if (!trackReady) return;
-    // Preserve exact imported GPX track geometry whenever present.
-    const gpxRoute = reversed
-      ? {
-          ...activeRoute,
-          title: `${activeRoute.title} (reversed)`,
-          description: [reversedWarningText, activeRoute.description].filter(Boolean).join(' '),
-        }
-      : route;
+    const description = activeRoute.description ?? '';
+    const gpxRoute = {
+      ...activeRoute,
+      title: reversed ? `${activeRoute.title} (reversed)` : activeRoute.title,
+      description: [...advisories.filter((text) => !description.includes(text)), description].filter(Boolean).join(' '),
+    };
     const gpxAssessment = reversed
       ? assessRouteConfidence(activeRoute, displayRoad?.geometry, displayProvenance, distanceUnit)
       : confidenceAssessment;
@@ -695,27 +694,29 @@ export function RouteDetails() {
                 </p>
               )}
 
-              <div className="notice notice-warn" style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
-                <AlertTriangle size={17} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
-                <div className="detail-wrap">
-                  <strong style={{ color: 'var(--ink)', display: 'block', marginBottom: '0.2rem' }}>
-                    Road guidance notice
-                  </strong>
-                  <span>{normalizeDisplayText(route.roadNotes)}</span>
-                  {guidance && (
-                    <>
-                      <p style={{ margin: '0.65rem 0' }}>{guidance.text}</p>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
-                        {guidance.sources.map(({ label, url }) => (
-                          <a key={url} href={url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
-                            {label}
-                          </a>
-                        ))}
-                      </div>
-                    </>
-                  )}
+              {(normalizedRoadNotes || guidance) && (
+                <div className="notice notice-warn" style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
+                  <AlertTriangle size={17} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
+                  <div className="detail-wrap">
+                    <strong style={{ color: 'var(--ink)', display: 'block', marginBottom: '0.2rem' }}>
+                      Road guidance notice
+                    </strong>
+                    {normalizedRoadNotes && <span>{normalizedRoadNotes}</span>}
+                    {guidance && (
+                      <>
+                        <p style={{ margin: normalizedRoadNotes ? '0.65rem 0' : '0 0 0.65rem' }}>{guidance.text}</p>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
+                          {guidance.sources.map(({ label, url }) => (
+                            <a key={url} href={url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                              {label}
+                            </a>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="rm-actions-sticky" role="group" aria-label="Route actions">
                 <button
