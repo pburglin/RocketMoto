@@ -1,6 +1,6 @@
 # NL-06 · Oesterdam, Netherlands · December 25, 2026
 
-**Research only.** The [N659 road account](https://www.dangerousroads.org/europe/netherlands/3523-n659.html) describes a paved crossing. [Route Index](https://www.routeindex.nl/routes/motorroutes/motorrijden/tholen-oesterdam-boerenweggetjes-c76df2ca) lists a longer motorcycle ride. Its 83 km distance must not be used for this segment. The [held draft](oesterdam.json) begins at Oude Rijksweg and ends at Postweg.
+**Historical hold.** The [reviewed candidate](../netherlands-oesterdam.json) supersedes this research snapshot. The [N659 road account](https://www.dangerousroads.org/europe/netherlands/3523-n659.html) describes a paved crossing. [Route Index](https://www.routeindex.nl/routes/motorroutes/motorrijden/tholen-oesterdam-boerenweggetjes-c76df2ca) lists a longer motorcycle ride. Its 83 km distance must not be used for this segment. The [held draft](oesterdam.json) begins at Oude Rijksweg and ends at Postweg.
 
 The original OSRM driving steps covered 14,454 m entirely on N659, including the roundabout and the northern section named Reimerswaalseweg. A second public request using all four pins reproduced the 211-point polyline, 14.45 km and estimated 11 minutes. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No segment bounding box from the 359 public and 65 staged tracks intersected the wider search window (51.30–51.65 N, 4.00–4.40 E). This screen includes the Zeeland Bridge ride and all five staged Dutch tracks.
 
@@ -24,6 +24,14 @@ Combine both NWB pages into an array of 1,109 features. Supply [NDW current sign
 node scripts/audit-dutch-signs.mjs docs/catalog/research/oesterdam.json 0 roads.json signs-*.json
 ```
 
-The eight tiles returned 301 signs, 286 distinct and 35 flagged for review. G12A signs on NRB sections 601067153 and 601067145 lie within five metres of the track. Confirm which paths they govern before promotion. Nearby C12 and C1 signs also require care on adjoining roads. Proximity alone cannot establish access.
+The eight tiles returned 301 signs, 286 distinct and 35 flagged for review. G12A signs on NRB sections 601067153 and 601067145 lie within five metres of the track. See the subsequent pavement review below. Nearby C12 and C1 signs also require care on adjoining roads. Proximity alone cannot establish access.
 
 The [NDW feeds](https://opendata.ndw.nu/) at 18:23 UTC (current) and 18:00 UTC (planned) had zero and 18 records respectively with parsed coordinate bounds intersecting 4.16–4.23 E, 51.425–51.54 N. None of those 18 had overall dates covering December 25. This check can miss records without readable coordinates. Recheck provincial notices before publication.
+
+## Path review and staging
+
+At the resort, [cycleway 7260673](https://www.openstreetmap.org/way/7260673) carries the G12a tag. The N659 arcs [613120947](https://www.openstreetmap.org/way/613120947), [1161671041](https://www.openstreetmap.org/way/1161671041), [1161671042](https://www.openstreetmap.org/way/1161671042) and [1161671043](https://www.openstreetmap.org/way/1161671043) form a separate road roundabout. Both NDW signs were registered before the [2020 roundabout plan](https://zoek.officielebekendmakingen.nl/stcrt-2020-52627.pdf). Their associations alone cannot establish current lane placement.
+
+Use auditBgt in scripts/audit-bgt.mjs with each decoded OSRM track and the [BGT wegdeel polygons](https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel/items?bbox=4.184,51.4994,4.186,51.501&limit=1000&f=json). Restrict track vertices to the linked bounding box for the roundabout check. At intervals of at most one metre, all 146 northbound and 135 southbound samples fall on regional roadway. A separate southbound track follows the other arc. This supports staying on the signed N659 through the junction.
+
+For the full corridor, combine the eight NDW tile extents with BGT wegdeel and deduplicate by version. Of 14,551 northbound and 14,544 southbound samples, 14,520 and 14,513 respectively matched regional pavement alone. Each direction had three cycleway samples at the [Oude Rijksweg crossing](https://www.openstreetmap.org/node/994686233), where N659 crosses the cycleway. Each had 23 unmapped samples near that crossing and 51.5101 N, plus five overlapping classifications near 51.5172 N. The NWB mainline check covers those positions. No claim of current unobstructed access. Recheck posted restrictions and temporary works before publication.

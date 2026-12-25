@@ -584,7 +584,7 @@ export function RouteDetails() {
     }));
   }, [photos, route]);
 
-  const reverseNotice = "The reverse track uses separate pins for divided roads. Check signs and current access before riding.";
+  const reverseNotice = "The reverse track follows a separately routed path. Check signs and current access before riding.";
   const activeReverseRoad = reversed && trackReady ? loadedTrack.reverseRoad ?? null : null;
 
   const displayRoute = useMemo(() => {

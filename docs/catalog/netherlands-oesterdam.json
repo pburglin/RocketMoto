@@ -1,0 +1,100 @@
+[
+  {
+    "state": "NL",
+    "title": "Oesterdam crossing from Rilland to Tholen",
+    "highway": "N659",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "start": {
+      "lat": 51.4281,
+      "lng": 4.223849
+    },
+    "via": [
+      {
+        "lat": 51.460209,
+        "lng": 4.221534
+      },
+      {
+        "lat": 51.515031,
+        "lng": 4.177625
+      }
+    ],
+    "end": {
+      "lat": 51.537138,
+      "lng": 4.190152
+    },
+    "description": "Cross the Oesterdam on the N659, then continue on Reimerswaalseweg to the Postweg junction on Tholen.",
+    "accessNote": "Watch for cyclists crossing near Oude Rijksweg. Follow N659 through the resort roundabout and stay off the parallel cycleway. Check Zeeland traffic notices for closures before departure.",
+    "sources": [
+      "https://www.dangerousroads.org/europe/netherlands/3523-n659.html",
+      "https://www.routeindex.nl/routes/motorroutes/motorrijden/tholen-oesterdam-boerenweggetjes-c76df2ca",
+      "https://www.zeeland.nl/actueel/verkeersinfo-en-wegwerkzaamheden",
+      "https://zeelandbereikbaar.nl/"
+    ],
+    "photos": [
+      {
+        "title": "Oesterdam work.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Oesterdam_work.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Oesterdam_work.jpg",
+        "attribution": "Rijkswaterstaat",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Oesterdam construction at Molenplaat in 1983 — Rijkswaterstaat, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 14.46,
+    "durationMinutes": 11,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 14.46,
+      "durationMinutes": 11,
+      "polyline": "sp{xHa~wXI?E@G?A?C@I?m@HyBXiAJgADo@Ao@Ee@E}AQ{H{@qDc@oC[kAKkAEkB?wDR_Ed@gCZoGt@gBToFr@kFf@iEn@sBViBTcOfB}Fr@cBRgI`AkBTiEh@eDd@eBTuHjAeFn@mAHmADoBKgASwA]cGgCuCkAcEqB{CqAgBm@mAW{@Im@CkBBkGp@_Ef@wEj@mBT{WjD}QrBqBXaD^_BPyHz@{M`BaBReQvBwC^}@J{ARgCZqKpAaBTu@Ru@X]P_B|@_@XcAz@k@j@_AhAu@jAw@pAc@~@g@lAi@zA_@nAYfAYrA_@pBo@dDiApGkItd@_Gd]k@fDaBdJsEnWm@pDuEvWq@~Do@`DYfAKVUt@GTELGAE?GDEDCHCN?PBLFJEj@Gp@?b@WlBe@xCiAtGcCjNi@xCg@tC_@~A[jAe@vAk@vAm@nAm@fAs@jA{@fAo@n@k@j@iAz@w@f@eAd@eBj@u@N_AJ_ADu@D}@C{ASgB_@_A_@u@a@oD{Bo@a@KIs@_@iAq@WOoCgB{DeC_CyAsEwCs@a@u@a@y@c@aAa@]Ma@Og@Qi@OuA[gCc@IAoAMmAGoACoA?eBFmGf@eCTeCRg@?eA@mBGkAM{@O}@UoAa@mAg@uAu@iAy@aBuAgAiAiBaCgBoCyDqGoKeQmIeNmAeBsAwA}@w@}@m@a@UQKw@]aA[e@Mq@M_AKaAEqABYIeAHaANo@RMD"
+    },
+    "details": {
+      "shortTitle": "Oesterdam crossing",
+      "subtitle": "N659 from the Oude Rijksweg junction to Postweg",
+      "region": "Zeeland, Netherlands",
+      "highway": "N659",
+      "state": "NL",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "roadNotes": "Watch for cyclists crossing near Oude Rijksweg. Follow N659 through the resort roundabout and stay off the parallel cycleway. Check Zeeland traffic notices for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 51.4281,
+          "lng": 4.223849
+        },
+        {
+          "lat": 51.460209,
+          "lng": 4.221534
+        },
+        {
+          "lat": 51.515031,
+          "lng": 4.177625
+        },
+        {
+          "lat": 51.537138,
+          "lng": 4.190152
+        }
+      ],
+      "sources": [
+        "https://www.dangerousroads.org/europe/netherlands/3523-n659.html",
+        "https://www.routeindex.nl/routes/motorroutes/motorrijden/tholen-oesterdam-boerenweggetjes-c76df2ca",
+        "https://www.zeeland.nl/actueel/verkeersinfo-en-wegwerkzaamheden",
+        "https://zeelandbereikbaar.nl/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Oude Rijksweg junction near Rilland",
+      "endName": "Postweg junction on Tholen",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://www.dangerousroads.org/europe/netherlands/3523-n659.html"
+    }
+  }
+]

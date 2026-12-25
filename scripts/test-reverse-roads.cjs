@@ -13,6 +13,7 @@ const drafts = [
   ...require('../docs/catalog/arizona-us89.json'),
   ...require('../docs/catalog/arizona-us93-south.json'),
   ...require('../docs/catalog/arizona-us93.json'),
+  ...require('../docs/catalog/netherlands-oesterdam.json'),
   ...require('../docs/catalog/nevadasr225.json'),
   ...require('../docs/catalog/utah-little-cottonwood.json'),
 ];
@@ -23,7 +24,7 @@ async function checkFile(page, button, track) {
   await button.waitFor().catch(async e => { console.log((await page.locator("body").innerText()).slice(0,1100));throw e });
   const [file] = await Promise.all([page.waitForEvent('download'), button.click()]);
   const xml = fs.readFileSync(await file.path(), 'utf8');
-  if (track.reverseCheck) assert.match(xml, /separate pins for divided roads/);
+  if (track.reverseCheck) assert.match(xml, /separately routed path/);
   const actual = Array.from(xml.matchAll(/<trkpt lat="([^"]+)" lon="([^"]+)"/g), m => [+m[1], +m[2]]);
   assert.deepEqual(actual, decodePolyline5(track.polyline).map(p => [p.lat, p.lng]));
 }

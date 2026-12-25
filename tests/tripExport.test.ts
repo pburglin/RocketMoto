@@ -22,6 +22,7 @@ import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' 
 import arizonaUs89 from '../docs/catalog/arizona-us89.json' with { type: 'json' };
 import arizonaUs93South from '../docs/catalog/arizona-us93-south.json' with { type: 'json' };
 import arizonaUs93 from '../docs/catalog/arizona-us93.json' with { type: 'json' };
+import netherlandsOesterdam from '../docs/catalog/netherlands-oesterdam.json' with { type: 'json' };
 import nevadaSr225 from '../docs/catalog/nevadasr225.json' with { type: 'json' };
 import utahLittleCottonwood from '../docs/catalog/utah-little-cottonwood.json' with { type: 'json' };
 import reverseRoads from '../src/data/reverseRoads.json' with { type: 'json' };
@@ -437,6 +438,7 @@ const catalogDrafts = [
   ...arizonaUs89,
   ...arizonaUs93South,
   ...arizonaUs93,
+  ...netherlandsOesterdam,
   ...nevadaSr225,
   ...utahLittleCottonwood,
 ];
@@ -454,6 +456,7 @@ const REQUIRED_REVERSE_TITLES = [
   'Black Canyon to the Kingman approach on US 93',
   'Wikieup to Burro Creek on US 93',
   'Joshua Forest to Wickenburg on US 93',
+  netherlandsOesterdam[0].title,
   nevadaSr225[0].title,
   utahLittleCottonwood[0].title,
 ];

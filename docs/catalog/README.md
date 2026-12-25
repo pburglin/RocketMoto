@@ -650,3 +650,7 @@ Omit return vertex 3574 near Wikieup to avoid a U-turn. The last northbound Josh
 Reviewed Commons pages 54069469 and 53946108 by Chris English (CC BY-SA 3.0), 133756730 by Alexander Hatley (CC BY 2.0) and 149460457 by 5of7 (CC BY-SA 2.0). Geotags were within 7, 536, 21 and 8 m respectively. The bridge view is from the campground off the highway.
 
 Wickenburg overlap review. Sample the southbound track at about 20 m (3,395 samples) and compare to every segment of Wickenburg to Prescott with projectPointToSegment. The first 3,026 samples were more than 350 m away. Only the final 369 were within that buffer, and only the final 337 within 100 m. This is a shared approach in opposite directions. The first 60 km of the Joshua Forest ride are distinct. Retain the endpoint and shared-road disclosure.
+
+## Oesterdam · December 25, 2026
+
+[Netherlands candidate](netherlands-oesterdam.json) follows N659 for 14.46 km between Oude Rijksweg and Postweg. [Road, sign and photo evidence](research/oesterdam.md) includes a separate return track for the roundabout. No corridor match among 359 public and 68 staged rides at 350 m tolerance. The Rijkswaterstaat construction photo shows 1983 conditions. Keep its historic caption. Recheck closures before import.
