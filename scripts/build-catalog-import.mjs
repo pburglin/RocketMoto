@@ -46,7 +46,7 @@ function source(value) {
   return raw;
 }
 
-function reviewedRow(row) {
+export function reviewedRow(row) {
   check(row && typeof row === 'object' && !Array.isArray(row), 'route');
   if (row.publicationHold != null) throw new Error('Publication blocked by publicationHold');
   const title = text(row.title, 'title');

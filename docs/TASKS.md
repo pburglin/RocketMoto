@@ -6,6 +6,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Catalog revalidation · 00:22 Arizona
+
+RM-001–003. Refreshed the public index of 359 rides and ran OSRM and Commons checks on 28 batches. [Batch verification](catalog/README.md#checking-multiple-reports) matched all 57 paths and metrics, 89 photos and 171 tags. No SQL executed. Gemini ran 567 tests, typecheck and build successfully. Recheck access and authorized owner before imports.
+
 ### Production promotion · 00:17 Arizona
 
 [Release 8bcca38](https://github.com/pburglin/RocketMoto/commit/8bcca380865d31b0f8247a4281fd6dadbdcf341f) is live on [RocketMoto](https://rocketmoto.us). GitHub main and Netlify production agree. Supabase upgraded from v7 to v12 after authorized backup and rehearsal. [Release evidence and restore notes](RELEASE-REVIEW.md#production-release--december-25-2026). All 564 tests passed under Node 24, plus typecheck, build, 11 restored-database checks, 10 local Supabase checks and hosted guest/privacy probes.
