@@ -1,6 +1,7 @@
 import { useId, useMemo } from 'react';
 import { AlertTriangle, Download, ExternalLink } from 'lucide-react';
 import { RouteMap } from './RouteMap';
+import burrTrailRaw from '../data/burrTrail.json';
 import poudreRaw from '../data/poudre.json';
 import tamiamiRaw from '../data/tamiami.json';
 import { formatDistance, formatDuration } from '../lib/geo';
@@ -13,7 +14,7 @@ import {
 } from '../lib/trailFidelity';
 import type { DistanceUnit, LatLng } from '../types';
 
-export type AlternativePreviewId = 'tamiami' | 'poudre';
+export type AlternativePreviewId = 'tamiami' | 'poudre' | 'burrTrail';
 
 interface AlternativeDirectionData {
   waypoints: LatLng[];
@@ -39,6 +40,12 @@ interface AlternativeConfig {
   downloadLabel: string;
   warningLead: string;
   advisoryTail?: string;
+  surface?: 'paved' | 'mixed';
+  rideTimeUnavailable?: boolean;
+  sourceCredit?: {
+    label: string;
+    url: string;
+  };
   dataset: AlternativeDataset;
   forward: AlternativeDirectionConfig;
   reverse: AlternativeDirectionConfig;
@@ -79,6 +86,7 @@ const ALTERNATIVE_CONFIGS: Record<AlternativePreviewId, AlternativeConfig> = {
     warningLead:
       'Download the CO 14 GPX below for the canyon. The main map, planner and offline package still follow the Wyoming detour.',
     advisoryTail: 'The saved ride and offline package use a different track through Wyoming.',
+    rideTimeUnavailable: true,
     dataset: poudreRaw as AlternativeDataset,
     forward: {
       directionLabel: 'US 287 junction → Walden',
@@ -93,6 +101,34 @@ const ALTERNATIVE_CONFIGS: Record<AlternativePreviewId, AlternativeConfig> = {
       accessNote:
         'Ends on CO 14 just west of US 287. The Fort Collins approach is excluded. Check COtrip, weather, and winter restrictions before riding.',
       gpxFilename: 'co-14-poudre-canyon-alternative-walden-to-us-287',
+    },
+  },
+  burrTrail: {
+    heading: 'Burr Trail without Wolverine Loop',
+    downloadLabel: 'Download Burr Trail GPX',
+    warningLead:
+      'Download the Burr Trail GPX below for the main road without Wolverine Loop. The main map, planner and offline package still include Wolverine Loop.',
+    advisoryTail: 'The saved ride and offline package still include Wolverine Loop.',
+    surface: 'mixed',
+    rideTimeUnavailable: true,
+    sourceCredit: {
+      label: 'NPS: Driving the Burr Trail',
+      url: 'https://www.nps.gov/thingstodo/driving-the-burr-trail.htm',
+    },
+    dataset: burrTrailRaw as AlternativeDataset,
+    forward: {
+      directionLabel: 'Boulder (SR 12) → Burr Trail switchbacks',
+      corridor: 'Burr Trail Road without Wolverine Loop',
+      accessNote:
+        'Starts in Boulder on SR 12 and ends near the Burr Trail switchbacks. Mixed surface with unpaved sections. Check current road and weather conditions before riding. Do not stop on the switchbacks.',
+      gpxFilename: 'burr-trail-without-wolverine-loop-boulder-to-switchbacks',
+    },
+    reverse: {
+      directionLabel: 'Burr Trail switchbacks → Boulder (SR 12)',
+      corridor: 'Burr Trail Road without Wolverine Loop',
+      accessNote:
+        'Starts near the Burr Trail switchbacks and ends in Boulder on SR 12. Mixed surface with unpaved sections. Check current road and weather conditions before riding. Do not stop on the switchbacks.',
+      gpxFilename: 'burr-trail-without-wolverine-loop-switchbacks-to-boulder',
     },
   },
 };
@@ -132,9 +168,10 @@ export default function TamiamiAlternative({
   const advisoryText = [
     `${config.heading} (${directionLabel} via ${corridor}).`,
     'Separate planning preview only — the main route planner and offline downloads still use the original route.',
-    alternative === 'poudre' ? 'Distance is estimated. Ride time unavailable.' : 'Distance and duration are estimates.',
+    config.rideTimeUnavailable ? 'Distance is estimated. Ride time unavailable.' : 'Distance and duration are estimates.',
     accessNote,
     config.advisoryTail,
+    config.sourceCredit ? `Source: ${config.sourceCredit.label} (${config.sourceCredit.url}).` : '',
     'Google Maps calculates directions from waypoints and may reroute between stops.',
     'Map data © OpenStreetMap contributors. Routing via OSRM.',
   ]
@@ -150,7 +187,7 @@ export default function TamiamiAlternative({
       {
         title,
         description: advisoryText,
-        surface: 'paved',
+        surface: config.surface ?? 'paved',
         tags: ['scenic', 'touring'],
       },
       trackPoints,
@@ -187,7 +224,7 @@ export default function TamiamiAlternative({
           {config.heading}
         </h2>
         <span className="tabular" style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
-          {distanceText} · {alternative === 'poudre' ? 'Ride time unavailable' : `${durationText} est.`}
+          {distanceText} · {config.rideTimeUnavailable ? 'Ride time unavailable' : `${durationText} est.`}
         </span>
       </div>
 
@@ -261,6 +298,19 @@ export default function TamiamiAlternative({
           >
             OSRM
           </a>
+          {config.sourceCredit && (
+            <>
+              {' '}· Source:{' '}
+              <a
+                href={config.sourceCredit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'var(--ink-muted)', textDecoration: 'underline' }}
+              >
+                {config.sourceCredit.label}
+              </a>
+            </>
+          )}
         </span>
       </div>
 

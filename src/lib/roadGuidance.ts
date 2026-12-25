@@ -4,7 +4,7 @@ import { waypointsMatchExact } from './polyline.ts';
 
 export interface RoadGuidance {
   hideReviewedPins?: boolean;
-  alternative?: 'tamiami' | 'poudre';
+  alternative?: 'tamiami' | 'poudre' | 'burrTrail';
   reviewedAt: string;
   text: string;
   sources: readonly { label: string; url: string }[];
@@ -146,6 +146,22 @@ const poudreCanyon: RoadGuidance = {
   ],
 };
 
+const burrTrail: RoadGuidance = {
+  alternative: 'burrTrail',
+  reviewedAt: '2026-12-25T22:36:00Z',
+  text: 'The saved ride doubles back on remote Wolverine Loop Road. The main map, planner and offline downloads include that detour. Use the separate Burr Trail GPX to stay on the main road. Expect a mixed surface with unpaved sections. Do not stop on the switchbacks. The National Park Service reported high-clearance conditions on December 20, 2026. Check current road conditions before riding.',
+  sources: [
+    {
+      label: 'National Park Service Driving the Burr Trail',
+      url: 'https://www.nps.gov/thingstodo/driving-the-burr-trail.htm',
+    },
+    {
+      label: 'Capitol Reef road conditions',
+      url: 'https://www.nps.gov/care/planyourvisit/conditions.htm',
+    },
+  ],
+};
+
 const ruckerCanyonLeslieCanyon: RoadGuidance = {
   reviewedAt: '2026-12-25T16:30:00Z',
   text: 'Reviewed December 25, 2026 (UTC). This saved track follows East Rucker Canyon Road, FR 74 Tex Canyon, AZ 80, and FR 317 Price Canyon, skipping most of FR 74 E. The Price Canyon endpoint pin misses the saved track. Confirm the intended destination and access before riding.',
@@ -217,6 +233,13 @@ const poudreCanyonWaypoints: readonly LatLng[] = [
   { lat: 40.730123, lng: -106.2821135 },
 ];
 
+const burrTrailWaypoints: readonly LatLng[] = [
+  { lat: 37.9094, lng: -111.424278 },
+  { lat: 37.843956, lng: -111.116018 },
+  { lat: 37.85071, lng: -111.027172 },
+  { lat: 37.851141, lng: -111.019631 },
+];
+
 const ruckerCanyonLeslieCanyonWaypoints: readonly LatLng[] = [
   { lat: 31.5998, lng: -109.6648 },
   { lat: 31.589, lng: -109.512 },
@@ -283,6 +306,9 @@ function existingReviewedRoadGuidance(
   }
   if (route.id === '09c58c63-8d4c-41d5-8320-5f1bdec02255' && route.title === 'Poudre Canyon') {
     return matchesReviewedWaypoints(route.waypoints, poudreCanyonWaypoints) ? poudreCanyon : null;
+  }
+  if (route.id === '55dbbe93-8d1d-4efb-9fe9-4d32afd37768' && route.title === 'Burr Trail Scenic Backway') {
+    return matchesReviewedWaypoints(route.waypoints, burrTrailWaypoints) ? burrTrail : null;
   }
   if (route.id === 'faefa0a0-4de3-4d1a-875a-3e5e5652add2' && route.title === 'Rucker Canyon & Leslie Canyon (FR 74)') {
     return matchesReviewedWaypoints(route.waypoints, ruckerCanyonLeslieCanyonWaypoints) ? ruckerCanyonLeslieCanyon : null;

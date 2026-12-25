@@ -165,6 +165,11 @@ function isMissingStageTableError(err: unknown): boolean {
 const ALTERNATIVE_PREVIEW_META = {
   tamiami: { label: 'US 41 alternative', panelId: 'us41-preview', loadingLabel: 'Loading US 41 preview…' },
   poudre: { label: 'CO 14 alternative', panelId: 'co14-preview', loadingLabel: 'Loading CO 14 preview…' },
+  burrTrail: {
+    label: 'Burr Trail without Wolverine Loop',
+    panelId: 'burr-trail-preview',
+    loadingLabel: 'Loading Burr Trail preview…',
+  },
 } as const;
 
 const TamiamiAlternative = lazy(() => import('../components/TamiamiAlternative').catch(() => ({

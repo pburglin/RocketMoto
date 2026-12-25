@@ -350,3 +350,21 @@ Four of 28 Nevada tracks contained changes in heading above 175 degrees. For the
 | Ely to Pioche | 10,843 m | 619 m | 10,833 m | The return reaches 38.48745, -114.66848. The routing preview supplied no road name. Flag uncertain access and surface. |
 
 For Ely to Pioche, query [NDOT](https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1) in the WGS84 envelope -114.69,38.47,-114.63,38.54. The result includes US93N (10LN) and Muleshoe Valley Road (203998LN). Compare the stored return at indexes 915–1210 against 10LN with auditSurface. The largest separation across 544 samples was 1,826.84 m. The other inventory line also fails to cover the return. Neither the road name nor current access can be inferred from this proximity check. No geometry has been replaced.
+
+### Burr Trail and the six longest flagged returns · December 25, 2026
+
+Use the [extended survey](catalog/research/extended-returns-441.md) with the original public cache waypoints in order. Request OSRM driving with steps, full overview and polyline5 geometry. Compare all decoded coordinates, not just route length. The scan limits a candidate return to 12 km, so look for earlier departures and later rejoins as well.
+
+The [Burr Trail ride](https://rocketmoto.us/routes/55dbbe93-8d1d-4efb-9fe9-4d32afd37768) reproduces all 1,439 saved points. The 11.36 km detection is part of a larger excursion. The first intermediate waypoint lies on Wolverine Loop Road. The route leaves Burr Trail Road at 37.865701, -111.104027, continues past that pin, and comes back through it before rejoining at the same junction. The [National Park Service itinerary](https://www.nps.gov/thingstodo/driving-the-burr-trail.htm) places the remote side road at 29.2 miles from Boulder. The [park conditions page](https://www.nps.gov/care/planyourvisit/conditions.htm) listed high clearance on December 20. Neither source guarantees motorcycle access in current conditions.
+
+For the [separate preview](../src/data/burrTrail.json) replace only that intermediate pin with the junction. The original vertices 517 and 1056 (zero based) are the same junction. Concatenate the original vertices before 517 with vertices 1056 through the end. All 900 points equal the new forward preview and the reversed return preview. Both OSRM runs snap exactly and follow SR 12 and Burr Trail Road. The estimate drops from 86.310 to 57.729 km. Preserve the original map, plan, offline package and GPX. The separate preview and GPX cover only the saved endpoints, not the entire road to Bullfrog.
+
+| Other flagged ride | Preview finding | Decision |
+|---|---|---|
+| Tafraoute | Exact geometry, middle pin snapped about 75 m, return near that pin | Verify the intended stop and road identity. |
+| Bandung to Subang | Exact geometry, middle pin snapped within 1 m, turnaround 26 m from pin | Check attraction access before changing the stop. |
+| Tazekka | Exact geometry, middle pin snapped 204 m, turnaround about 2.7 km from pin | Verify road continuity independently. |
+| SW Minnesota Loop | Preview differs from cache. Turnaround coincides with middle pin. | Check loop naming and intended finish. |
+| Zhangye | Exact geometry, middle pin snapped within 1 m, turnaround 352 m from pin | Verify access and side roads. |
+
+A reproduced preview only confirms the routing engine can generate the same line. All original tracks remain intact.
