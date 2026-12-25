@@ -211,6 +211,50 @@ const loneliestRoadWest: RoadGuidance = {
   ],
 };
 
+const tazekkaNationalPark: RoadGuidance = {
+  reviewedAt: '2026-12-25T22:42:00Z',
+  text: 'The mountain detour returns to the same junction. Check access to the middle waypoint and allow fuel for both legs.',
+  sources: [
+    {
+      label: 'OpenStreetMap',
+      url: 'https://www.openstreetmap.org/?mlat=34.07277&mlon=-4.12438#map=16/34.07277/-4.12438',
+    },
+  ],
+};
+
+const evoTriangle: RoadGuidance = {
+  reviewedAt: '2026-12-25T22:42:00Z',
+  text: 'This ride is not a closed loop. It doubles back on B4501 and returns to the same junction. Check road access and plan fuel through to the separate finish.',
+  sources: [
+    {
+      label: 'OpenStreetMap',
+      url: 'https://www.openstreetmap.org/?mlat=53.0262&mlon=-3.56137#map=16/53.0262/-3.56137',
+    },
+  ],
+};
+
+const aitBenhaddouOunilaValley: RoadGuidance = {
+  reviewedAt: '2026-12-25T22:42:00Z',
+  text: 'The side trip off RP1506 returns to the same junction. Check valley road access and allow fuel for the return leg.',
+  sources: [
+    {
+      label: 'OpenStreetMap',
+      url: 'https://www.openstreetmap.org/?mlat=31.1129&mlon=-7.13709#map=16/31.1129/-7.13709',
+    },
+  ],
+};
+
+const coloradoRiverScenicByway: RoadGuidance = {
+  reviewedAt: '2026-12-25T22:42:00Z',
+  text: 'The side trip off SR 128 returns to the same junction. Navigation apps may take a different path. Compare directions with the saved track and check access and fuel before leaving the highway.',
+  sources: [
+    {
+      label: 'OpenStreetMap',
+      url: 'https://www.openstreetmap.org/?mlat=38.81093&mlon=-109.30518#map=16/38.81093/-109.30518',
+    },
+  ],
+};
+
 const geigerGradeWaypoints: readonly LatLng[] = [
   { lat: 39.40631, lng: -119.7402 },
   { lat: 39.3571, lng: -119.6694 },
@@ -271,6 +315,32 @@ const loneliestRoadWestWaypoints: readonly LatLng[] = [
   { lat: 39.49332, lng: -117.06953 },
 ];
 
+const tazekkaNationalParkWaypoints: readonly LatLng[] = [
+  { lat: 34.213, lng: -4.0103 },
+  { lat: 34.091, lng: -4.161 },
+  { lat: 34.0695, lng: -4.1225 },
+];
+
+const evoTriangleWaypoints: readonly LatLng[] = [
+  { lat: 53.0258, lng: -3.5535 },
+  { lat: 53.058, lng: -3.4892 },
+  { lat: 53.095, lng: -3.5504 },
+  { lat: 53.0472, lng: -3.6584 },
+];
+
+const aitBenhaddouOunilaValleyWaypoints: readonly LatLng[] = [
+  { lat: 31.2896, lng: -7.2356 },
+  { lat: 31.129762, lng: -7.180893 },
+  { lat: 31.047, lng: -7.1319 },
+];
+
+const coloradoRiverScenicBywayWaypoints: readonly LatLng[] = [
+  { lat: 38.605039, lng: -109.5737 },
+  { lat: 38.684, lng: -109.422128 },
+  { lat: 38.807345, lng: -109.2672 },
+  { lat: 38.969293, lng: -109.3201 },
+];
+
 function matchesReviewedWaypoints(
   waypoints: readonly LatLng[] | undefined,
   reviewed: readonly LatLng[],
@@ -324,6 +394,18 @@ function existingReviewedRoadGuidance(
   }
   if (route.id === '354a14f1-b459-436e-b044-3d0ce9a7dd54' && route.title === 'Loneliest Road West (Fallon to Austin)') {
     return matchesReviewedWaypoints(route.waypoints, loneliestRoadWestWaypoints) ? loneliestRoadWest : null;
+  }
+  if (route.id === '35e6a3e6-7d83-49b9-be37-e8d71a62a9b9' && route.title === 'Tazekka National Park (Taza)') {
+    return matchesReviewedWaypoints(route.waypoints, tazekkaNationalParkWaypoints) ? tazekkaNationalPark : null;
+  }
+  if (route.id === '3bb578be-2d0b-4d08-8584-5638469af958' && route.title === 'Evo Triangle (North Wales)') {
+    return matchesReviewedWaypoints(route.waypoints, evoTriangleWaypoints) ? evoTriangle : null;
+  }
+  if (route.id === '4c41c983-3d18-4d47-813a-ca491193d7de' && route.title === 'Ait Benhaddou & Ounila Valley') {
+    return matchesReviewedWaypoints(route.waypoints, aitBenhaddouOunilaValleyWaypoints) ? aitBenhaddouOunilaValley : null;
+  }
+  if (route.id === '239071f0-77ab-4b21-93f4-321e1668c13a' && route.title === 'Colorado River Scenic Byway') {
+    return matchesReviewedWaypoints(route.waypoints, coloradoRiverScenicBywayWaypoints) ? coloradoRiverScenicByway : null;
   }
   return null;
 }

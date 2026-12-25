@@ -368,3 +368,16 @@ For the [separate preview](../src/data/burrTrail.json) replace only that interme
 | Zhangye | Exact geometry, middle pin snapped within 1 m, turnaround 352 m from pin | Verify access and side roads. |
 
 A reproduced preview only confirms the routing engine can generate the same line. All original tracks remain intact.
+
+### Four intermediate pins and return legs · December 25, 2026
+
+Compared [the longer sections](catalog/research/extended-returns-441.md#longer-sections-around-the-flagged-turns) with fresh [OSRM driving routes](https://router.project-osrm.org/) using all saved pins, then omitting only the indicated pin in both directions. Distances below use router metres. Match means equal vertex counts and coordinates within 0.000006 degrees per axis. For the omission, compare with the saved line cut between the two occurrences of the junction, retaining one copy.
+
+| Ride | All pins | Omitted pin | Forward without pin | Reverse without pin |
+|---|---|---:|---|---|
+| Tazekka | 54,775.5 match | 2 | 30,761.4 match | 30,671.8 differs |
+| Evo Triangle | 49,434.9 match | 3 | 27,898.0 match | 27,898.1 differs |
+| Ait Benhaddou | 70,521.7 match | 2 | 45,823.5 match | 45,823.5 match |
+| Colorado River | 96,263.3 differs from vertex 920 | 3 | 72,653.8 match | 71,955.0 differs |
+
+Evo Triangle follows B4501 out and back and ends away from its start. Dropping pin 3 also loses B4501. The Colorado River reproduction includes Shura Road and Triangle Road off SR 128. Verify the saved branch before offering directions. Ounila is a candidate for a separate RP1506 preview after an independent road check. Tazekka requires separate return routing. None of the comparisons establishes access, road condition or why the contributor included the stop. Retain all four originals.
