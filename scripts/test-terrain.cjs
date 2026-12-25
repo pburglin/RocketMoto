@@ -1,17 +1,20 @@
 // Guest-only smoke. Never requests location or writes to a rider account.
-const { chromium } = require('playwright');
+const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const catalog = require('../src/data/terrain.json');
 const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
 
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const browser = process.env.RM_WEBKIT ? await webkit.launch() : await chromium.launch({ channel: 'chrome' });
   try {
     for (const [width, unit, id] of [
       [390, 'mi', 'bcaea0c6-8a5c-4d1f-ac91-4259731839cb'],
       [1366, 'km', 'bcaea0c6-8a5c-4d1f-ac91-4259731839cb'],
       [390, 'mi', 'ddfd0d3c-a0c8-4198-ba24-a791d51122ff'],
       [1366, 'km', '0d7c751b-8ff2-4f0d-b4c8-ba1ab6bdb39c'],
+      [390, 'km', '042d4b28-8061-4cd8-85e3-5a032f010c83'],
+      [390, 'km', '14b5cd76-2f9d-4ea9-bc46-5a376885a062'],
+      [1366, 'mi', '04474a57-6f35-4e75-97e6-443754b5d844'],
     ]) {
       const page = await browser.newPage({ viewport: { width, height: 844 } });
       page.setDefaultTimeout(16000);
@@ -22,6 +25,9 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       const direct = catalog[id][2] === '3dep';
       const source = card.getByRole('link', { name: direct ? /USGS 3DEP/ : /Mapzen Terrain Tiles/ });
       await source.waitFor();
+      const worldCredit = await source.innerText();
+      if (catalog[id][2]?.includes('uk_lidar')) assert.match(worldCredit, /Environment Agency.*2015. All rights reserved/);
+      if (catalog[id][2]?.includes('gmted')) assert.match(worldCredit, /USGS GMTED2010/);
       if (direct) assert.equal(await source.getAttribute('href'), 'https://www.usgs.gov/3d-elevation-program');
       assert.match(await card.innerText(), /Terrain estimates can differ from road height/);
       assert.match(await card.innerText(), unit === 'mi' ? / ft/ : / m\b/);
@@ -61,7 +67,9 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       await page.context().setOffline(true);
       const response = await page.goto(origin + '/offline.html');
       assert(response.fromServiceWorker());
-      const attribution = direct ? 'Terrain estimates (USGS 3DEP)' : 'Terrain estimates (Mapzen / USGS)';
+      const attribution = catalog[id][2]?.startsWith('world:')
+        ? worldCredit
+        : direct ? 'Terrain estimates (USGS 3DEP)' : 'Terrain estimates (Mapzen / USGS)';
       await button('Open Ride Mode').waitFor();
       assert.ok((await page.locator('body').innerText()).includes(attribution));
       await button('Open Ride Mode').click();

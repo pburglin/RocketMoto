@@ -1174,3 +1174,72 @@ test('RM-107/301: offline packs retain direct USGS attribution only for terrain 
     }
   }
 });
+
+test('RM-301: offline packs preserve trusted international terrainSource, bound length, and drop invalid/conflicting values', () => {
+  const storage = makeMemoryStorage();
+  const worldLabel = 'Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers';
+  const pack = buildOfflineRoutePackage({
+    route: SAMPLE_ROUTE,
+    terrainEstimate: true,
+    terrainSource: `  ${worldLabel}  `,
+    downloadedAt: '2026-12-25T10:00:00Z',
+  });
+  assert.equal(pack.terrainEstimate, true);
+  assert.equal(pack.directUsgsTerrain, undefined);
+  assert.equal(pack.terrainSource, worldLabel);
+  assert.equal(saveOfflinePack(pack, storage).ok, true);
+  assert.equal(getOfflinePack(SAMPLE_ROUTE.id, storage)?.terrainSource, worldLabel);
+
+  // Overlong trusted label is bounded to 360 chars on both build and load
+  const overlongLabel = `Mapzen Terrain Tiles · estimate · ${'A'.repeat(400)}`;
+  const overlongPack = buildOfflineRoutePackage({
+    route: { ...SAMPLE_ROUTE, id: 'world-overlong' },
+    terrainEstimate: true,
+    terrainSource: overlongLabel,
+    downloadedAt: '2026-12-25T10:00:00Z',
+  });
+  assert.equal(overlongPack.terrainSource?.length, 360);
+  assert.equal(overlongPack.terrainSource, overlongLabel.slice(0, 360));
+
+  // Direct storage tampering with overlong or untrusted terrainSource is sanitized in getOfflinePack
+  storage.setItem(
+    'rocketmoto-offline-pack-v1:world-raw-overlong',
+    JSON.stringify({ ...overlongPack, routeId: 'world-raw-overlong', terrainSource: overlongLabel }),
+  );
+  const loadedOverlong = getOfflinePack('world-raw-overlong', storage);
+  assert.equal(loadedOverlong?.terrainSource?.length, 360);
+  assert.equal(loadedOverlong?.terrainSource, overlongLabel.slice(0, 360));
+
+  storage.setItem(
+    'rocketmoto-offline-pack-v1:world-raw-untrusted',
+    JSON.stringify({ ...pack, routeId: 'world-raw-untrusted', terrainSource: 'Untrusted Terrain Label' }),
+  );
+  assert.equal(getOfflinePack('world-raw-untrusted', storage)?.terrainSource, undefined);
+
+  // Direct USGS, missing terrainEstimate, legacy Mapzen label, and untrusted labels omit terrainSource
+  const directUsgsPack = buildOfflineRoutePackage({
+    route: { ...SAMPLE_ROUTE, id: 'world-direct-usgs' },
+    terrainEstimate: true,
+    directUsgsTerrain: true,
+    terrainSource: worldLabel,
+    downloadedAt: '2026-12-25T10:00:00Z',
+  });
+  assert.equal(directUsgsPack.directUsgsTerrain, true);
+  assert.equal(directUsgsPack.terrainSource, undefined);
+
+  const nonEstimatePack = buildOfflineRoutePackage({
+    route: { ...SAMPLE_ROUTE, id: 'world-non-estimate' },
+    terrainEstimate: false,
+    terrainSource: worldLabel,
+    downloadedAt: '2026-12-25T10:00:00Z',
+  });
+  assert.equal(nonEstimatePack.terrainSource, undefined);
+
+  const untrustedPack = buildOfflineRoutePackage({
+    route: { ...SAMPLE_ROUTE, id: 'world-untrusted' },
+    terrainEstimate: true,
+    terrainSource: 'Mapzen Terrain Tiles · USGS 3DEP terrain estimate · December 2026',
+    downloadedAt: '2026-12-25T10:00:00Z',
+  });
+  assert.equal(untrustedPack.terrainSource, undefined);
+});

@@ -493,3 +493,68 @@ test('switching units never starts GPS, clears stale state, or hides safety warn
   assert.equal(page.getEl('ride-status-banner').getAttribute('role'), 'alert');
   assert.ok(collectText(page.getEl('ride-route-badges')).includes(warningPack.trackWarning));
 });
+
+test('RM-301: offline.html renders trusted international terrainSource in pack and Ride Mode metadata, preserves legacy/USGS, bounds length, and renders plain text', () => {
+  const worldLabel = 'Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers';
+  const overlongLabel = `Mapzen Terrain Tiles · estimate · ${'E'.repeat(400)}`;
+  const htmlLikeLabel = 'Mapzen Terrain Tiles · estimate · <img src=x onerror=alert(1)>';
+
+  const cases = [
+    {
+      name: 'international terrainSource',
+      pack: { ...SAMPLE_PACK, routeId: 't-world', terrainEstimate: true, terrainSource: worldLabel },
+      expected: worldLabel,
+      forbidden: ['Mapzen / USGS', 'USGS 3DEP'],
+    },
+    {
+      name: 'legacy fallback without terrainSource',
+      pack: { ...SAMPLE_PACK, routeId: 't-legacy', terrainEstimate: true },
+      expected: 'Terrain estimates (Mapzen / USGS)',
+      forbidden: ['USGS 3DEP', 'estimate ·'],
+    },
+    {
+      name: 'direct USGS wins over terrainSource',
+      pack: { ...SAMPLE_PACK, routeId: 't-usgs', terrainEstimate: true, directUsgsTerrain: true, terrainSource: worldLabel },
+      expected: 'Terrain estimates (USGS 3DEP)',
+      forbidden: ['Mapzen / USGS', 'EU-DEM'],
+    },
+    {
+      name: 'untrusted prefix falls back to legacy',
+      pack: { ...SAMPLE_PACK, routeId: 't-untrusted', terrainEstimate: true, terrainSource: 'Custom Terrain Label' },
+      expected: 'Terrain estimates (Mapzen / USGS)',
+      forbidden: ['Custom Terrain Label'],
+    },
+    {
+      name: 'overlong terrainSource bounded to 360 chars',
+      pack: { ...SAMPLE_PACK, routeId: 't-overlong', terrainEstimate: true, terrainSource: overlongLabel },
+      expected: overlongLabel.slice(0, 360),
+      forbidden: ['E'.repeat(328)],
+    },
+    {
+      name: 'HTML-like terrainSource rendered as plain text',
+      pack: { ...SAMPLE_PACK, routeId: 't-html', terrainEstimate: true, terrainSource: htmlLikeLabel },
+      expected: htmlLikeLabel,
+      forbidden: ['Mapzen / USGS'],
+    },
+  ];
+
+  for (const tc of cases) {
+    const page = bootOfflinePage({ language: 'en-US', packs: [tc.pack] });
+    const packText = collectText(page.getEl('offline-packs-container'));
+    assert.ok(packText.includes(tc.expected), `${tc.name}: missing expected text in pack card`);
+    for (const bad of tc.forbidden) {
+      assert.equal(packText.includes(bad), false, `${tc.name}: unexpected text "${bad}" in pack card`);
+    }
+
+    const openBtns = findButtons(page.getEl('offline-packs-container'), 'Open Ride Mode');
+    assert.equal(openBtns.length, 1, `${tc.name}: expected Open Ride Mode button`);
+    openBtns[0].dispatch('click');
+
+    const rideMeta = page.getEl('ride-route-meta');
+    assert.ok(rideMeta.textContent.includes(tc.expected), `${tc.name}: missing expected text in Ride Mode meta`);
+    assert.equal(rideMeta.children.length, 0, `${tc.name}: Ride Mode meta must remain plain text with no HTML children`);
+    for (const bad of tc.forbidden) {
+      assert.equal(rideMeta.textContent.includes(bad), false, `${tc.name}: unexpected text "${bad}" in Ride Mode meta`);
+    }
+  }
+});

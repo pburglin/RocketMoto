@@ -13,6 +13,18 @@ export const THREE_DEP_ELEVATION_SOURCE =
 export const THREE_DEP_ELEVATION_SOURCE_URL =
   'https://www.usgs.gov/3d-elevation-program';
 
+export const WORLD_SOURCE_PREFIX = 'world:';
+const WORLD_SOURCE_CREDITS = [
+  [
+    'eudem',
+    'Produced using Copernicus data and information funded by the European Union - EU-DEM layers',
+  ],
+  ['srtm', 'USGS SRTM'],
+  ['gmted', 'USGS GMTED2010'],
+  ['etopo', 'NOAA ETOPO1'],
+  ['uk_lidar', 'United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved.'],
+] as const;
+
 const MIN_SAMPLES = 2;
 const MAX_SAMPLES = 10_000;
 const MAX_SPACING_KM = 0.251;
@@ -20,11 +32,51 @@ const MAX_GRADE_RATIO = 0.15;
 const METERS_PER_FOOT = 0.3048;
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 
-export type TerrainFallbackSourceTag = typeof THREE_DEP_SOURCE_TAG;
+export type WorldTerrainSourceTag = `${typeof WORLD_SOURCE_PREFIX}${string}`;
+export type TerrainFallbackSourceTag = typeof THREE_DEP_SOURCE_TAG | WorldTerrainSourceTag;
 export type TerrainFallbackEntry =
   | readonly [hash: string, elevationsFt: readonly number[]]
   | readonly [hash: string, elevationsFt: readonly number[], sourceTag: TerrainFallbackSourceTag];
 export type TerrainFallbackMap = Readonly<Record<string, TerrainFallbackEntry>>;
+
+function formatWorldElevationSource(sourceTag: unknown): string | null {
+  if (typeof sourceTag !== 'string' || !sourceTag.startsWith(WORLD_SOURCE_PREFIX)) {
+    return null;
+  }
+  const rawParts = sourceTag.slice(WORLD_SOURCE_PREFIX.length).split(',');
+  if (rawParts.length === 0) return null;
+
+  const credits: string[] = [];
+  let lastIndex = -1;
+  for (const part of rawParts) {
+    const idx = WORLD_SOURCE_CREDITS.findIndex(([key]) => key === part);
+    if (idx <= lastIndex) return null;
+    lastIndex = idx;
+    credits.push(WORLD_SOURCE_CREDITS[idx][1]);
+  }
+  return `Mapzen Terrain Tiles · estimate · ${credits.join(', ')}`;
+}
+
+export function isWorldTerrainTag(sourceTag: unknown): sourceTag is WorldTerrainSourceTag {
+  return formatWorldElevationSource(sourceTag) !== null;
+}
+
+export function hasWorldTerrainEntry(data: unknown, routeId: string): boolean {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+  if (!Object.prototype.hasOwnProperty.call(data, routeId)) return false;
+  const entry = (data as Record<string, unknown>)[routeId];
+  return Array.isArray(entry) && entry.length === 3 && isWorldTerrainTag(entry[2]);
+}
+
+function isInUsTerrainBounds(point: LatLng | undefined): boolean {
+  return Boolean(
+    point &&
+      point.lat > 24 &&
+      point.lat < 49 &&
+      point.lng > -125 &&
+      point.lng < -67,
+  );
+}
 
 function bytesToLowerHex(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
@@ -61,8 +113,18 @@ export async function resolveTerrainFallback(
   if (!Array.isArray(entry) || (entry.length !== 2 && entry.length !== 3)) return null;
 
   const [expectedHash, samples, sourceTag] = entry;
-  if (entry.length === 3 && sourceTag !== THREE_DEP_SOURCE_TAG) {
-    return null;
+  let elevationSource = ELEVATION_SOURCE;
+  let elevationSourceUrl = ELEVATION_SOURCE_URL;
+  if (entry.length === 3) {
+    if (sourceTag === THREE_DEP_SOURCE_TAG) {
+      elevationSource = THREE_DEP_ELEVATION_SOURCE;
+      elevationSourceUrl = THREE_DEP_ELEVATION_SOURCE_URL;
+    } else {
+      const worldSource = formatWorldElevationSource(sourceTag);
+      if (!worldSource) return null;
+      elevationSource = worldSource;
+      elevationSourceUrl = ELEVATION_SOURCE_URL;
+    }
   }
   if (typeof expectedHash !== 'string' || !SHA256_HEX_RE.test(expectedHash)) {
     return null;
@@ -121,11 +183,6 @@ export async function resolveTerrainFallback(
     elevationFt,
   }));
 
-  const elevationSource =
-    entry.length === 3 ? THREE_DEP_ELEVATION_SOURCE : ELEVATION_SOURCE;
-  const elevationSourceUrl =
-    entry.length === 3 ? THREE_DEP_ELEVATION_SOURCE_URL : ELEVATION_SOURCE_URL;
-
   return {
     sources: [elevationSourceUrl],
     elevationProfile,
@@ -151,9 +208,12 @@ export async function loadTerrainFallback(
 
   try {
     const first = geometry?.[0];
-    if (!first || first.lat <= 24 || first.lat >= 49 || first.lng <= -125 || first.lng >= -67) return null;
+    if (!first) return null;
     const { default: data } = await import('../data/terrain.json');
     if (signal.aborted) return null;
+    if (!isInUsTerrainBounds(first) && !hasWorldTerrainEntry(data, routeId)) {
+      return null;
+    }
     return await resolveTerrainFallback(data, routeId, geometry, distanceKm, signal);
   } catch {
     return null;

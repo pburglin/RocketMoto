@@ -1340,6 +1340,9 @@ export function RouteDetails() {
                     peakElevationFt: briefing.peakElevationFt ?? 0,
                     terrainEstimate: isTerrainEstimate(briefing.elevationProfile?.elevationSource),
                     directUsgsTerrain: briefing.elevationProfile?.elevationSource?.startsWith('USGS 3DEP') ?? false,
+                    terrainSource: briefing.elevationProfile?.elevationSource?.startsWith('Mapzen Terrain Tiles · estimate ·')
+                      ? briefing.elevationProfile.elevationSource
+                      : undefined,
                   }}
                   calculatedRoad={displayRoad}
                   provenance={rideExtrasProvenance}

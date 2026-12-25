@@ -16,7 +16,10 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluateExtremeDetour } from './catalog-detour.mjs';
-import { resolveTerrainFallback } from '../src/lib/terrainFallback.ts';
+import {
+  hasWorldTerrainEntry,
+  resolveTerrainFallback,
+} from '../src/lib/terrainFallback.ts';
 import {
   resolveTechnicalFallback,
   TECHNICAL_FALLBACK_DATA,
@@ -1506,7 +1509,7 @@ async function applyReviewedBriefingFallbacks(routes, options = {}) {
         first.lat < 49 &&
         first.lng > -125 &&
         first.lng < -67;
-      if (inTerrainBounds) {
+      if (inTerrainBounds || hasWorldTerrainEntry(terrainData, route.id)) {
         const terrain = await resolveTerrainFallback(
           terrainData,
           route.id,

@@ -45,6 +45,7 @@ export interface OfflineRoutePackage {
   durationMinutes: number;
   terrainEstimate?: boolean;
   directUsgsTerrain?: boolean;
+  terrainSource?: string;
   elevationGainFt: number;
   peakElevationFt: number;
   roadNotes: string;
@@ -102,6 +103,15 @@ export const MAX_SINGLE_PACK_BYTES = 1 * 1024 * 1024; // 1 MB per route package
 export const DEFAULT_OFF_COURSE_METERS = 120;
 export const GPS_STALE_MS = 30_000;
 export const GPS_WEAK_ACCURACY_METERS = 150;
+const WORLD_TERRAIN_SOURCE_PREFIX = 'Mapzen Terrain Tiles · estimate ·';
+const TERRAIN_SOURCE_MAX_CHARS = 360;
+
+function normalizeTerrainSource(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  if (!trimmed.startsWith(WORLD_TERRAIN_SOURCE_PREFIX)) return undefined;
+  return trimmed.slice(0, TERRAIN_SOURCE_MAX_CHARS);
+}
 
 export const OFFLINE_LICENSE_NOTICE =
   'Packaged vector track, waypoints, GPX, stops, and dated public conditions. OpenStreetMap data © OpenStreetMap contributors (ODbL). Bulk raster tile caching from tile.openstreetmap.org is intentionally disabled to comply with OSM tile usage policy. Private rider notes and account credentials are never stored in offline packages.';
@@ -178,6 +188,7 @@ function buildTechnicalSectionNotes(
 export function buildOfflineRoutePackage(params: {
   terrainEstimate?: boolean;
   directUsgsTerrain?: boolean;
+  terrainSource?: string;
   route: RouteItem;
   provenance?: RouteProvenanceMeta | null;
   trackPoints?: LatLng[] | null;
@@ -330,6 +341,10 @@ export function buildOfflineRoutePackage(params: {
     ...sanitizedExternalConditions,
   ];
 
+  const terrainSource = params.terrainEstimate && !params.directUsgsTerrain
+    ? normalizeTerrainSource(params.terrainSource)
+    : undefined;
+
   const basePack: OfflineRoutePackage = {
     schemaVersion: 1,
     routeId: route.id,
@@ -341,6 +356,7 @@ export function buildOfflineRoutePackage(params: {
     durationMinutes: route.durationMinutes,
     ...(params.terrainEstimate ? { terrainEstimate: true } : {}),
     ...(params.terrainEstimate && params.directUsgsTerrain ? { directUsgsTerrain: true } : {}),
+    ...(terrainSource ? { terrainSource } : {}),
     elevationGainFt: route.elevationGainFt,
     peakElevationFt: route.peakElevationFt,
     roadNotes: guidance ? [route.roadNotes, guidance.text].filter(Boolean).join('\n\n') : route.roadNotes,
@@ -434,6 +450,14 @@ export function getOfflinePack(routeId: string, storage?: StorageLike): OfflineR
     if (pack.pathStatus === 'verified_track' && !normalizeVerificationDate(pack.verifiedAt)) {
       pack.pathStatus = 'approximate_corridor';
       delete pack.verifiedAt;
+    }
+    const normalizedTerrainSource = pack.terrainEstimate === true && pack.directUsgsTerrain !== true
+      ? normalizeTerrainSource(pack.terrainSource)
+      : undefined;
+    if (normalizedTerrainSource) {
+      pack.terrainSource = normalizedTerrainSource;
+    } else {
+      delete pack.terrainSource;
     }
     return pack;
   } catch {

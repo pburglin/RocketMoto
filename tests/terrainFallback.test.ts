@@ -7,8 +7,11 @@ import {
   THREE_DEP_ELEVATION_SOURCE,
   THREE_DEP_ELEVATION_SOURCE_URL,
   THREE_DEP_SOURCE_TAG,
+  hasWorldTerrainEntry,
+  isWorldTerrainTag,
   resolveTerrainFallback,
 } from '../src/lib/terrainFallback.ts';
+import { applyReviewedBriefingFallbacks } from '../scripts/catalog-reconcile.mjs';
 import type { LatLng } from '../src/types.ts';
 
 async function sha256Hex(value: string): Promise<string> {
@@ -292,4 +295,190 @@ test('resolveTerrainFallback rejects invalid source tags and unexpected tuple le
       null,
     );
   }
+});
+
+test('resolveTerrainFallback accepts canonical world tags in fixed order with Mapzen attribution', async () => {
+  const hash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
+  const samples = [1000, 1050, 1100, 1120, 1100];
+  const distanceKm = 1.0;
+  const signal = new AbortController().signal;
+
+  const cases: ReadonlyArray<[string, string]> = [
+    [
+      'world:eudem',
+      'Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers',
+    ],
+    ['world:uk_lidar', 'Mapzen Terrain Tiles · estimate · United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved.'],
+    ['world:srtm', 'Mapzen Terrain Tiles · estimate · USGS SRTM'],
+    ['world:gmted', 'Mapzen Terrain Tiles · estimate · USGS GMTED2010'],
+    ['world:etopo', 'Mapzen Terrain Tiles · estimate · NOAA ETOPO1'],
+    [
+      'world:eudem,srtm',
+      'Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers, USGS SRTM',
+    ],
+    [
+      'world:srtm,gmted,etopo',
+      'Mapzen Terrain Tiles · estimate · USGS SRTM, USGS GMTED2010, NOAA ETOPO1',
+    ],
+    [
+      'world:eudem,srtm,gmted,etopo',
+      'Mapzen Terrain Tiles · estimate · Produced using Copernicus data and information funded by the European Union - EU-DEM layers, USGS SRTM, USGS GMTED2010, NOAA ETOPO1',
+    ],
+  ];
+
+  for (const [tag, expectedSource] of cases) {
+    assert.equal(isWorldTerrainTag(tag), true, `expected valid tag: ${tag}`);
+    const result = await resolveTerrainFallback(
+      { 'route-world': [hash, samples, tag] },
+      'route-world',
+      SAMPLE_GEOMETRY,
+      distanceKm,
+      signal,
+    );
+
+    assert.ok(result, `expected resolution for tag: ${tag}`);
+    assert.equal(result.elevationSource, expectedSource);
+    assert.equal(result.elevationSourceUrl, ELEVATION_SOURCE_URL);
+    assert.deepEqual(result.sources, [ELEVATION_SOURCE_URL]);
+    assert.deepEqual(
+      result.elevationProfile?.map((pt) => pt.distanceKm),
+      [0, 0.25, 0.5, 0.75, 1.0],
+    );
+    assert.deepEqual(
+      result.elevationProfile?.map((pt) => pt.elevationFt),
+      samples,
+    );
+  }
+});
+
+test('resolveTerrainFallback rejects non-canonical world tags and mismatched hashes', async () => {
+  const hash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
+  const samples = [1000, 1020, 1040];
+  const distanceKm = 0.5;
+  const signal = new AbortController().signal;
+
+  const invalidTags: unknown[] = [
+    'world:',
+    'world:,',
+    'world:eudem,',
+    'world:,eudem',
+    'world:eudem,,srtm',
+    'world:srtm,eudem',
+    'world:etopo,gmted,srtm,eudem',
+    'world:eudem,eudem',
+    'world:eudem,srtm,eudem',
+    'world:EUDEM',
+    'WORLD:eudem',
+    ' world:eudem',
+    'world:eudem ',
+    'world: eudem',
+    'world:eudem, srtm',
+    'world:3dep',
+    'world:eudem,unknown',
+    'world:copernicus',
+    'eudem',
+  ];
+
+  for (const tag of invalidTags) {
+    assert.equal(isWorldTerrainTag(tag), false, `expected invalid tag: ${String(tag)}`);
+    assert.equal(
+      await resolveTerrainFallback({ 'r': [hash, samples, tag] }, 'r', SAMPLE_GEOMETRY, distanceKm, signal),
+      null,
+      `expected null for tag: ${String(tag)}`,
+    );
+  }
+
+  // Extra tuple element must still be rejected
+  assert.equal(
+    await resolveTerrainFallback(
+      { 'r': [hash, samples, 'world:eudem', 'extra'] },
+      'r',
+      SAMPLE_GEOMETRY,
+      distanceKm,
+      signal,
+    ),
+    null,
+  );
+
+  // Hash mismatch must still be rejected for valid world tags
+  const otherGeometry: LatLng[] = [
+    { lat: 46.5, lng: 11.3 },
+    { lat: 46.505, lng: 11.31 },
+  ];
+  assert.equal(
+    await resolveTerrainFallback(
+      { 'r': [hash, samples, 'world:eudem,srtm'] },
+      'r',
+      otherGeometry,
+      distanceKm,
+      signal,
+    ),
+    null,
+  );
+});
+
+test('hasWorldTerrainEntry checks own tuple entries with valid world tags only', async () => {
+  const hash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
+  const data = {
+    worldOk: [hash, [100, 120], 'world:eudem,srtm'],
+    untagged: [hash, [100, 120]],
+    threeDep: [hash, [100, 120], THREE_DEP_SOURCE_TAG],
+    badTag: [hash, [100, 120], 'world:srtm,eudem'],
+    badLen: [hash, [100, 120], 'world:eudem', 'extra'],
+  };
+
+  assert.equal(hasWorldTerrainEntry(data, 'worldOk'), true);
+  assert.equal(hasWorldTerrainEntry(data, 'untagged'), false);
+  assert.equal(hasWorldTerrainEntry(data, 'threeDep'), false);
+  assert.equal(hasWorldTerrainEntry(data, 'badTag'), false);
+  assert.equal(hasWorldTerrainEntry(data, 'badLen'), false);
+  assert.equal(hasWorldTerrainEntry(data, 'missing'), false);
+  assert.equal(hasWorldTerrainEntry(data, 'toString'), false);
+  assert.equal(hasWorldTerrainEntry(null, 'worldOk'), false);
+  assert.equal(hasWorldTerrainEntry([], 'worldOk'), false);
+});
+
+test('applyReviewedBriefingFallbacks preserves US bounds for untagged/3dep and allows matching world tags', async () => {
+  const intlGeometry: LatLng[] = [
+    { lat: 46.5, lng: 11.3 },
+    { lat: 46.502, lng: 11.304 },
+    { lat: 46.504, lng: 11.308 },
+  ];
+  const intlHash = await sha256Hex(encodePolyline5(intlGeometry));
+  const usHash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
+  const samples = [1000, 1020, 1040];
+
+  const terrainData = {
+    'intl-world': [intlHash, samples, 'world:eudem,srtm'],
+    'intl-untagged': [intlHash, samples],
+    'intl-3dep': [intlHash, samples, THREE_DEP_SOURCE_TAG],
+    'intl-bad-tag': [intlHash, samples, 'world:srtm,eudem'],
+    'intl-bad-hash': [usHash, samples, 'world:eudem'],
+    'us-untagged': [usHash, samples],
+    'us-3dep': [usHash, samples, THREE_DEP_SOURCE_TAG],
+  };
+
+  const routes = [
+    { id: 'intl-world', cacheAligned: true, decodedGeometry: intlGeometry, cacheDistanceKm: 0.5 },
+    { id: 'intl-untagged', cacheAligned: true, decodedGeometry: intlGeometry, cacheDistanceKm: 0.5 },
+    { id: 'intl-3dep', cacheAligned: true, decodedGeometry: intlGeometry, cacheDistanceKm: 0.5 },
+    { id: 'intl-bad-tag', cacheAligned: true, decodedGeometry: intlGeometry, cacheDistanceKm: 0.5 },
+    { id: 'intl-bad-hash', cacheAligned: true, decodedGeometry: intlGeometry, cacheDistanceKm: 0.5 },
+    { id: 'us-untagged', cacheAligned: true, decodedGeometry: SAMPLE_GEOMETRY, cacheDistanceKm: 0.5 },
+    { id: 'us-3dep', cacheAligned: true, decodedGeometry: SAMPLE_GEOMETRY, cacheDistanceKm: 0.5 },
+  ];
+
+  const result = await applyReviewedBriefingFallbacks(routes, {
+    terrainData,
+    technicalData: {},
+  });
+  const byId = new Map(result.map((r) => [r.id, r]));
+
+  assert.equal(byId.get('intl-world')?.elevationProfile?.length, samples.length);
+  assert.equal(byId.get('intl-untagged')?.elevationProfile, undefined);
+  assert.equal(byId.get('intl-3dep')?.elevationProfile, undefined);
+  assert.equal(byId.get('intl-bad-tag')?.elevationProfile, undefined);
+  assert.equal(byId.get('intl-bad-hash')?.elevationProfile, undefined);
+  assert.equal(byId.get('us-untagged')?.elevationProfile?.length, samples.length);
+  assert.equal(byId.get('us-3dep')?.elevationProfile?.length, samples.length);
 });

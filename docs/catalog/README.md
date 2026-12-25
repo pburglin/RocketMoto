@@ -711,3 +711,16 @@ Separately request the return legs outside the split, retaining their original p
 For France, compare both OSRM tracks against IGN sens_de_circulation using the [IGN specification](https://geoservices.ign.fr/sites/default/files/2025-08/DC_BDTOPO_3-5.pdf#page=365). D290 had 21,361 outbound and 21,370 return samples within 9.64 m. D559 had 10,452 and 10,465 within 6.56 m. All eleven pins landed on two-way sections. Use independent return geometry for the roundabouts and divided roads.
 
 Lee Canyon, Taliouine, Middle Atlas and the Strait coast use separate OSRM returns. Ordered offsets below 59 m, no reported U-turns. For the Strait coast use original forward vertices 14 and 837 as endpoints to avoid terminating inside roundabouts. Revised forward distance 27.96 km. These routing comparisons do not establish legal access or current road conditions.
+
+### International track estimates · December 25, 2026
+
+The 415-route snapshot provided 119 aligned international road caches without path flags, imported tracks or elevation data. Of these, 50 passed at zoom 12 and another three passed at zoom 13. The 10,404 retained samples cover 15 Dutch, 11 British, nine Moroccan, eight Indonesian, six French, two Chinese and two Turkish rides. Keep the other 66 profiles out. A steep change may reflect terrain below a bridge or above a tunnel.
+
+Use public rows with route_id, polyline and numeric distance_km. Generate the tile manifest using the first command. Save [Terrarium](https://registry.opendata.aws/terrain-tiles/) tiles from elevation-tiles-prod/terrarium/{zoom}/{x}/{y}.png as x-y.png and the x-amz-meta-x-imagery-sources response header as a JSON string in x-y.json. Use a separate directory per zoom. This review used 1,129 zoom 12 tiles and 1,454 zoom 13 tiles. Only retry withheld entries at the second zoom.
+
+```sh
+node scripts/build-terrain-fallback.mjs rows.json tiles12 12 --world --list-tiles
+node scripts/build-terrain-fallback.mjs rows.json tiles12 12 --world > reviewed12.json
+```
+
+The importer of these estimates must preserve the encoded track hash, samples and source tag together. The tag records the union of [attribution sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) reported for every sampled tile. It does not imply a specific source for an individual pixel. The app and audit reject stale geometry and unrecognized source tags. Existing profiles and GPX imports take precedence. Saved packs keep the displayed credit text. Updating an older pack requires downloading it again.

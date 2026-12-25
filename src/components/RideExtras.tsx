@@ -159,6 +159,7 @@ export interface RideExtrasProps {
     peakElevationFt: number;
     terrainEstimate: boolean;
     directUsgsTerrain?: boolean;
+    terrainSource?: string;
   };
   route: RouteItem;
   preferenceWaypoints?: readonly LatLng[];
@@ -1696,6 +1697,7 @@ export function RideExtras({
       } : route,
       terrainEstimate: offlineElevation?.terrainEstimate,
       directUsgsTerrain: offlineElevation?.directUsgsTerrain,
+      terrainSource: offlineElevation?.terrainSource,
       provenance,
       trackPoints: effectiveTrackPoints,
       trackSource: resolvedTrack.source,
