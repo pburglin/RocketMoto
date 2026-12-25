@@ -8,6 +8,8 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ### Direction and corridor planning · 01:26 Arizona
 
+Live cdc9744, Netlify 6b2e28bd0a2503cd333a8a0f. Hosted checks passed on mobile and desktop for reversal with replayed Rim Road stops, three road notices, two distance conflicts and matching offline files. Fresh mobile lookup hit service failure and showed all four category search links.
+
 RM-203, RM-107, RM-301. Reverse direction for the current route view, preserve selections, re-evaluate fuel and export ordered segments or labeled KML. Selected stops include estimated return detours. Confirm one-way restrictions separately. 657 tests, typecheck, build and Chrome at 390 and 1366 passed including stale responses, failure fallback, reversal twice, removal and export. Rim Road preview used earlier public stop data after Overpass capacity errors. Verified three road notices and paused conflicting distance estimates. No schema change.
 
 RM-003. Screened 359 published routes for extreme detours, none above both thresholds. 29 still have stop offsets over 250 m. Keep Lamoille Canyon and Wheeler Peak stops unchanged pending intent review. 62 staged candidates validated in 33 batches. Publication still needs catalog owner.
