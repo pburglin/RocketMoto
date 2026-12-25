@@ -135,6 +135,67 @@ test('resolveRouteDirection only derives loop from closed geometry without guess
   assert.equal(resolveRouteDirection(loop, null), 'loop');
 });
 
+test('resolveRouteDirection suppresses inferred loop on retraced out-and-back routes while keeping documented directions and genuine loops', () => {
+  // Simple closed A-B-A retrace (~22 km round trip)
+  const simpleRetrace = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.1, lng: -112.0 },
+    { lat: 34.0, lng: -112.0 },
+  ];
+  assert.equal(resolveRouteDirection(simpleRetrace, null), null);
+  // Documented directions remain authoritative even on retraced geometry
+  assert.equal(resolveRouteDirection(simpleRetrace, 'loop'), 'loop');
+  assert.equal(resolveRouteDirection(simpleRetrace, 'out_and_back'), 'out_and_back');
+  assert.equal(resolveRouteDirection(simpleRetrace, 'one_way'), 'one_way');
+
+  // Differently sampled curved retrace (sparse outbound vs dense return along the same arc)
+  const arcPoint = (fraction: number) => {
+    const theta = fraction * Math.PI;
+    return {
+      lat: 34.0 + 0.05 * Math.sin(theta),
+      lng: -112.0 + 0.06 * (1 - Math.cos(theta)),
+    };
+  };
+  const outboundSparse = Array.from({ length: 8 }, (_, idx) => arcPoint(idx / 7));
+  const returnDense = Array.from({ length: 80 }, (_, idx) => arcPoint(1 - idx / 79)).slice(1);
+  const curvedRetrace = [...outboundSparse, ...returnDense];
+  assert.equal(resolveRouteDirection(curvedRetrace, null), null);
+
+  // Genuine triangle loop
+  const triangle = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.05, lng: -112.0 },
+    { lat: 34.025, lng: -111.95 },
+    { lat: 34.0, lng: -112.0 },
+  ];
+  assert.equal(resolveRouteDirection(triangle, null), 'loop');
+
+  // Genuine figure-eight loop starting at the crossing point
+  const figureEightCenter = { lat: 34.0, lng: -112.0 };
+  const figureEight = [
+    figureEightCenter,
+    { lat: 34.03, lng: -112.02 },
+    { lat: 34.03, lng: -112.05 },
+    { lat: 34.0, lng: -112.05 },
+    figureEightCenter,
+    { lat: 33.97, lng: -111.98 },
+    { lat: 33.97, lng: -111.95 },
+    { lat: 34.0, lng: -111.95 },
+    figureEightCenter,
+  ];
+  assert.equal(resolveRouteDirection(figureEight, null), 'loop');
+
+  // Duplicate consecutive vertices on a retraced track do not break interpolation
+  const duplicatePointsRetrace = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.1, lng: -112.0 },
+    { lat: 34.1, lng: -112.0 },
+    { lat: 34.0, lng: -112.0 },
+  ];
+  assert.equal(resolveRouteDirection(duplicatePointsRetrace, null), null);
+});
+
 test('surfaceSourceUrl requires valid breakdown and credential-free HTTPS URL listed in sources', () => {
   const baseRoute = {
     distanceKm: 40,

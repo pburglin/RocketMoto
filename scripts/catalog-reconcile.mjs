@@ -24,6 +24,7 @@ import {
   resolveTechnicalFallback,
   TECHNICAL_FALLBACK_DATA,
 } from '../src/lib/technicalFallback.ts';
+import { resolveRouteDirection } from '../src/lib/rideBriefing.ts';
 
 const DEFAULT_OUT = '/tmp/rm24-catalog-reconcile.json';
 const DEFAULT_RM151_PATH = '/tmp/rm151.csv';
@@ -48,8 +49,6 @@ const RM107_SURFACE_VALUES = new Set(['paved', 'mixed', 'gravel']);
 const RM107_DIFFICULTY_VALUES = new Set(['easy', 'moderate', 'technical', 'backcountry']);
 const RM107_DIRECTION_VALUES = new Set(['one_way', 'out_and_back', 'loop', 'either']);
 const RM107_BREAKDOWN_KEYS = ['paved', 'mixed', 'gravel', 'dirt', 'unknown'];
-const RM107_LOOP_CLOSURE_KM = 0.5;
-const RM107_MIN_LOOP_DISTANCE_KM = 1.5;
 const TERRAIN_FALLBACK_PATH = resolve(fileURLToPath(new URL('../src/data/terrain.json', import.meta.url)));
 const RM107_COVERAGE_FIELDS = [
   { key: 'distance', label: 'Distance' },
@@ -1205,15 +1204,6 @@ function normalizeDifficultyValue(raw) {
   return 'Unknown';
 }
 
-function isLoopTrack(points) {
-  if (!Array.isArray(points) || points.length < 3) return false;
-  if (!points.every(isValidLatLng)) return false;
-  const totalKm = polylineLengthKm(points);
-  if (totalKm < RM107_MIN_LOOP_DISTANCE_KM) return false;
-  const gapKm = haversineMeters(points[0], points[points.length - 1]) / 1000;
-  return gapKm <= RM107_LOOP_CLOSURE_KM;
-}
-
 function computeElevationStats(rawProfile) {
   if (!Array.isArray(rawProfile) || rawProfile.length < 2) return null;
   const clean = rawProfile
@@ -1334,9 +1324,14 @@ function evaluateRm107RouteCoverage(route) {
         : Array.isArray(safeRoute.waypoints)
           ? safeRoute.waypoints
           : [];
+  const documentedDirection =
+    typeof safeRoute.direction === 'string' && RM107_DIRECTION_VALUES.has(safeRoute.direction)
+      ? safeRoute.direction
+      : null;
+  const validActivePoints =
+    Array.isArray(activePoints) && activePoints.every(isValidLatLng) ? activePoints : [];
   const hasDirection =
-    (typeof safeRoute.direction === 'string' && RM107_DIRECTION_VALUES.has(safeRoute.direction)) ||
-    isLoopTrack(activePoints);
+    resolveRouteDirection(validActivePoints, documentedDirection) !== null;
 
   const hasBreakdown = hasValidSurfaceBreakdown(safeRoute.surfaceBreakdown);
   const hasTechSections = hasValidTechnicalSections(safeRoute.technicalSections);
@@ -2710,7 +2705,6 @@ export {
   hasValidSurfaceBreakdown,
   hasValidTechnicalSections,
   isEndpointDup,
-  isLoopTrack,
   loadBundledTerrainData,
   normTitle,
   projectPointToSegment,

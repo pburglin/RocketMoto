@@ -1,5 +1,5 @@
 import { formatDifficultyLabel, formatSurfaceLabel } from './artwork.ts';
-import { estimateDurationMinutes, polylineDistanceKm } from './geo.ts';
+import { estimateDurationMinutes, haversineKm, polylineDistanceKm } from './geo.ts';
 import {
   isLoopTrack,
   type RouteProvenanceMeta,
@@ -245,14 +245,91 @@ export function formatSurfaceBreakdownList(
   return list;
 }
 
+const RETRACE_SAMPLE_COUNT = 64;
+const RETRACE_MIN_MATCH_RATIO = 0.9;
+const RETRACE_MAX_THRESHOLD_KM = 0.35;
+const RETRACE_MIN_THRESHOLD_KM = 0.05;
+const RETRACE_RELATIVE_THRESHOLD = 0.02;
+
+function interpolateLatLng(a: LatLng, b: LatLng, fraction: number): LatLng {
+  let dLng = b.lng - a.lng;
+  if (dLng > 180) dLng -= 360;
+  else if (dLng < -180) dLng += 360;
+  let lng = a.lng + dLng * fraction;
+  if (lng > 180) lng -= 360;
+  else if (lng < -180) lng += 360;
+  return {
+    lat: a.lat + (b.lat - a.lat) * fraction,
+    lng,
+  };
+}
+
+/**
+ * Detects closed routes that simply retrace the outbound path in reverse
+ * using bounded O(n) distance-based sampling paired from both ends.
+ */
+function isRetracedOutAndBack(points: LatLng[]): boolean {
+  if (points.length < 3) return false;
+  const totalKm = polylineDistanceKm(points);
+  if (!Number.isFinite(totalKm) || totalKm <= 0) return false;
+
+  const halfKm = totalKm / 2;
+  const thresholdKm = Math.min(
+    RETRACE_MAX_THRESHOLD_KM,
+    Math.max(RETRACE_MIN_THRESHOLD_KM, totalKm * RETRACE_RELATIVE_THRESHOLD),
+  );
+
+  let forwardIdx = 0;
+  let forwardDist = 0;
+  let forwardSegLen = haversineKm(points[0], points[1]);
+
+  let backwardIdx = points.length - 1;
+  let backwardDist = 0;
+  let backwardSegLen = haversineKm(points[backwardIdx], points[backwardIdx - 1]);
+
+  let matched = 0;
+  for (let s = 1; s <= RETRACE_SAMPLE_COUNT; s += 1) {
+    const targetKm = (s / (RETRACE_SAMPLE_COUNT + 1)) * halfKm;
+
+    while (forwardIdx < points.length - 2 && forwardDist + forwardSegLen < targetKm) {
+      forwardDist += forwardSegLen;
+      forwardIdx += 1;
+      forwardSegLen = haversineKm(points[forwardIdx], points[forwardIdx + 1]);
+    }
+    const forwardFraction =
+      forwardSegLen > 0
+        ? Math.max(0, Math.min(1, (targetKm - forwardDist) / forwardSegLen))
+        : 0;
+    const pOut = interpolateLatLng(points[forwardIdx], points[forwardIdx + 1], forwardFraction);
+
+    while (backwardIdx > 1 && backwardDist + backwardSegLen < targetKm) {
+      backwardDist += backwardSegLen;
+      backwardIdx -= 1;
+      backwardSegLen = haversineKm(points[backwardIdx], points[backwardIdx - 1]);
+    }
+    const backwardFraction =
+      backwardSegLen > 0
+        ? Math.max(0, Math.min(1, (targetKm - backwardDist) / backwardSegLen))
+        : 0;
+    const pBack = interpolateLatLng(points[backwardIdx], points[backwardIdx - 1], backwardFraction);
+
+    if (haversineKm(pOut, pBack) <= thresholdKm) {
+      matched += 1;
+    }
+  }
+
+  return matched / RETRACE_SAMPLE_COUNT >= RETRACE_MIN_MATCH_RATIO;
+}
+
 export function resolveRouteDirection(
   points: LatLng[],
   documented: RouteDirection | null | undefined,
 ): RouteDirection | null {
   if (documented) return documented;
-  // Derive ONLY 'loop' when geometry strongly closes back onto the start.
+  // Derive ONLY 'loop' when geometry strongly closes back onto the start
+  // without simply retracing the outbound path in reverse.
   // Never guess 'one_way' vs 'out_and_back' without explicit metadata.
-  if (isLoopTrack(points)) return 'loop';
+  if (isLoopTrack(points) && !isRetracedOutAndBack(points)) return 'loop';
   return null;
 }
 

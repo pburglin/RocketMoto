@@ -10,7 +10,6 @@ import {
   findDuplicateGroups,
   hasValidSurfaceBreakdown,
   hasValidTechnicalSections,
-  isLoopTrack,
   reconcileEntriesAgainstCatalog,
 } from '../scripts/catalog-reconcile.mjs';
 import {
@@ -406,8 +405,37 @@ test('RM-107 coverage summary matches src/lib/rideBriefing.ts contract and targe
   const scriptKeys = RM107_COVERAGE_FIELDS.map((field) => field.key);
   assert.deepEqual(scriptKeys, briefingKeys);
 
-  assert.equal(isLoopTrack(SYNTH_LOOP), true);
-  assert.equal(isLoopTrack([SYNTH_START, SYNTH_END]), false);
+  assert.equal(
+    evaluateRm107RouteCoverage({ cacheAligned: true, decodedGeometry: SYNTH_LOOP }).fields.direction,
+    true,
+  );
+  assert.equal(
+    evaluateRm107RouteCoverage({ cacheAligned: true, decodedGeometry: [SYNTH_START, SYNTH_END] }).fields.direction,
+    false,
+  );
+  assert.equal(
+    evaluateRm107RouteCoverage({
+      cacheAligned: true,
+      decodedGeometry: [SYNTH_START, SYNTH_END, SYNTH_START],
+    }).fields.direction,
+    false,
+  );
+  assert.equal(
+    evaluateRm107RouteCoverage({
+      cacheAligned: true,
+      decodedGeometry: [SYNTH_START, SYNTH_END, SYNTH_START],
+      direction: 'out_and_back',
+    }).fields.direction,
+    true,
+  );
+  assert.equal(
+    evaluateRm107RouteCoverage({
+      cacheAligned: true,
+      decodedGeometry: [SYNTH_START, SYNTH_END, SYNTH_START],
+      direction: 'invalid',
+    }).fields.direction,
+    false,
+  );
   assert.equal(hasValidSurfaceBreakdown({ paved: 70, gravel: 30 }), true);
   assert.equal(hasValidSurfaceBreakdown({ paved: 60, gravel: 20 }), false);
   assert.equal(hasValidSurfaceBreakdown({ paved: 100, dirt: -5 }), false);
