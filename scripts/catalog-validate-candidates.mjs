@@ -28,6 +28,7 @@ const DEFAULT_BASELINE = '/tmp/rm151.csv';
 const DEFAULT_OUT = '/tmp/rm24-candidates-validated.json';
 const DUP_ENDPOINT_METERS = 100;
 const MAX_OSRM_SNAP_METERS = 250;
+const OSRM_ACCESS_CLASSES = new Set(['ferry', 'motorway', 'restricted', 'toll']);
 const MAX_CACHE_ENDPOINT_METERS = 250;
 const MIN_PHOTO_WIDTH = 800;
 const PHOTO_REVIEW_METERS = 5000;
@@ -1029,6 +1030,7 @@ async function checkOsrmRoute(waypoints, fetchImpl) {
     }
   }
 
+  const accessReview = new Set();
   let uTurns = 0;
   if (!Array.isArray(route.legs) || route.legs.length !== waypoints.length - 1 ||
       route.legs.some(leg => !Array.isArray(leg?.steps) || !leg.steps.length)) {
@@ -1045,6 +1047,16 @@ async function checkOsrmRoute(waypoints, fetchImpl) {
         return { ok: false, issues: ['invalid_route_step'], polyline: route.geometry };
       }
       if (step.maneuver.modifier === 'uturn' || step.maneuver.type === 'uturn') uTurns++;
+      // The driving profile cannot establish whether motorcycles may use these segments.
+      if (step.mode === 'ferry') accessReview.add('ferry');
+      if (Array.isArray(step.intersections)) {
+        for (const intersection of step.intersections) {
+          if (!Array.isArray(intersection?.classes)) continue;
+          for (const roadClass of intersection.classes) {
+            if (OSRM_ACCESS_CLASSES.has(roadClass)) accessReview.add(roadClass);
+          }
+        }
+      }
       const dist = Number(step.distance ?? 0);
       totalStepMeters += dist;
       const ref = String(step.ref ?? step.name ?? '').trim();
@@ -1060,6 +1072,7 @@ async function checkOsrmRoute(waypoints, fetchImpl) {
     .slice(0, 5)
     .map(([ref, m]) => ({ ref, km: Number((m / 1000).toFixed(2)) }));
 
+  for (const flag of [...accessReview].sort()) issues.push(`motorcycle_access_review:${flag}`);
   if (uTurns) issues.push(`uturns:${uTurns}`);
   if (maxSnapMeters > MAX_OSRM_SNAP_METERS) {
     issues.push(`snap_exceeds_${MAX_OSRM_SNAP_METERS}m:${Math.ceil(maxSnapMeters)}m`);
@@ -1142,8 +1155,9 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
         ({ polyline = null, ...osrmCheck } = await checkOsrmRoute(waypoints, fetchImpl));
         if (!osrmCheck.ok) {
           for (const issue of osrmCheck.issues ?? [osrmCheck.reason]) {
-            // A U-turn needs review. Invalid geometry and unusable snaps reject the route.
-            const target = issue.startsWith('uturns:') || !osrmCheck.issues ? warnings : blockers;
+            // Access signals and U-turns need manual review even when geometry is valid.
+            const review = issue.startsWith('uturns:') || issue.startsWith('motorcycle_access_review:');
+            const target = review || !osrmCheck.issues ? warnings : blockers;
             target.push(`osrm_issue:${issue}`);
           }
         }

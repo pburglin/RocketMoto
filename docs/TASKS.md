@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Motorcycle access review · 19:41 Arizona
+
+- RM-001, 002, 003. All 22 staged routes matched fresh OSRM driving polylines exactly. The validator now sends ferry steps and ferry, motorway, restricted or toll intersection classes to manual review. No flags appeared in this batch. Missing class data does not establish motorcycle access. Confirm local restrictions before publication. 375 tests, typecheck and build passed.
+
 ### Release access and guest privacy · 19:40 Arizona
 
 - Safari SQL Editor verified the production project and 359 routes by read-only query. Free tier has no scheduled backup. CLI authorization pending for the full backup and isolated restore in [the release procedure](SELF-HOSTING.md#7-backup-and-rollback). No production migration or push.

@@ -759,3 +759,45 @@ test('Indonesian ride descriptions qualify only at the two exact reviewed YouTub
     }
   }
 });
+
+test('OSRM ferry mode and ferry class each independently trigger motorcycle access review', async () => {
+  for (const metadata of [{ mode: 'ferry' }, { intersections: [{ classes: ['ferry'] }] }]) {
+    const legs = [{ steps: [{ maneuver: { type: 'depart' }, ...metadata }] }];
+    const result = await simulateOsrm({ routes: [{ ...osrmRoute, legs }] });
+    assert.equal(result.status, 'needs_review');
+    assert.deepEqual(result.blockers, []);
+    assert.deepEqual(result.osrmCheck.issues, ['motorcycle_access_review:ferry']);
+    assert.deepEqual(result.warnings, ['osrm_issue:motorcycle_access_review:ferry']);
+  }
+});
+
+test('OSRM deduplicates access warnings across steps and keeps independent geometry blockers', async () => {
+  const legs = [{ steps: [
+    { maneuver: { type: 'depart' }, mode: 'ferry', intersections: [
+      { classes: ['toll', 'motorway', 'toll'] }, { classes: ['restricted', 'ferry'] },
+    ] },
+    { maneuver: { type: 'continue' }, intersections: [{ classes: ['motorway', 'tunnel', 'restricted'] }] },
+  ] }];
+  const routes = [{ ...osrmRoute, legs }];
+  const expected = ['ferry', 'motorway', 'restricted', 'toll'].map(flag => 'motorcycle_access_review:' + flag);
+  const result = await simulateOsrm({ routes });
+  assert.equal(result.status, 'needs_review');
+  assert.deepEqual(result.blockers, []);
+  assert.deepEqual(result.osrmCheck.issues, expected);
+  assert.deepEqual(result.warnings, expected.map(issue => 'osrm_issue:' + issue));
+  const distant = await simulateOsrm({ routes, waypoints: [{ ...osrmSnaps[0], distance: 300 }, osrmSnaps[1]] });
+  assert.equal(distant.status, 'rejected');
+  assert.deepEqual(distant.warnings, result.warnings);
+  assert.deepEqual(distant.blockers, ['osrm_issue:snap_exceeds_250m:300m']);
+});
+
+test('missing OSRM mode or classes and unrelated classes create no access warnings', async () => {
+  const legs = [{ steps: [
+    { maneuver: { type: 'depart' } },
+    { maneuver: { type: 'continue' }, mode: 'driving', intersections: [{}, { classes: [] }, { classes: ['tunnel'] }] },
+  ] }];
+  const result = await simulateOsrm({ routes: [{ ...osrmRoute, legs }] });
+  assert.equal(result.status, 'ready');
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(result.osrmCheck.issues, []);
+});
