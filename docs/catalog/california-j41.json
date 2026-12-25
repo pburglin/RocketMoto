@@ -1,0 +1,122 @@
+[
+  {
+    "state": "CA",
+    "highway": "County J41",
+    "title": "Nine Mile Canyon to Kennedy Meadows",
+    "start": {
+      "lat": 35.83904,
+      "lng": -117.90837
+    },
+    "via": [
+      {
+        "lat": 35.84649,
+        "lng": -117.96926
+      },
+      {
+        "lat": 35.86129,
+        "lng": -118.00823
+      },
+      {
+        "lat": 35.92832,
+        "lng": -118.05365
+      },
+      {
+        "lat": 35.96489,
+        "lng": -118.09308
+      }
+    ],
+    "end": {
+      "lat": 36.02877,
+      "lng": -118.12781
+    },
+    "description": "Ride west from the desert side of the Sierra Nevada on Nine Mile Canyon Road. Cross the unnamed pass at the Inyo–Tulare county line and follow the road north to Kennedy Meadows.",
+    "accessNote": "Check both county road reports for closures and snow before leaving US 395. This segment ends at Kennedy Meadows. Check Sherman Pass separately before continuing west.",
+    "surface": "paved",
+    "difficulty": "Technical",
+    "sources": [
+      "https://www.pashnit.com/sherman-pass-rd",
+      "https://sierramountainpasses.com/listings/unnamed-pass/",
+      "https://www.inyocounty.us/services/public-works/news/inyo-county-road-openclosed-status",
+      "https://tularecounty.ca.gov/rma/public-works/roads/road-bridge-information-and-closures"
+    ],
+    "photos": [
+      {
+        "title": "Nice Road - panoramio (2).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Nice_Road_-_panoramio_%282%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Nice_Road_-_panoramio_(2).jpg",
+        "attribution": "kallahar",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Curves on the Kennedy Meadows approach — kallahar, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "Must be water down there - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Must_be_water_down_there_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Must_be_water_down_there_-_panoramio.jpg",
+        "attribution": "kallahar",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 1,
+        "caption": "Greenery below Nine Mile Canyon Road — kallahar, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 36.93,
+    "durationMinutes": 45,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 36.93,
+      "durationMinutes": 45,
+      "polyline": "_yvyEh~snUcCnE_@v@Qb@Sj@o@bC_@~A{AbG{@lDi@vBkAzEcAnEo@zCYfAw@pCyA`FgAbEs@~B[z@Yj@QVWZsApAY\\kAdBa@n@GPM`@q@vDYrAMd@IRe@~@e@r@O\\Uh@Qp@ADMj@K`ACr@AhEIxBIz@cAtGOfACZCbABfDA`AC^E^Op@Ud@iBdCU^Yh@w@zAi@bAEV?TBTHRTTt@b@PPNZJb@Fp@Bb@?d@AXEd@G^K\\c@rAe@rAS`@OZW\\WRyCbBuB`AMHEHGLAPBNFLJHJDXJpA`@nBp@vAd@z@^tA~@|AhAdBbB`@b@`@h@P^JXP`AN~@`@zBXpAL\\LRRN\\PVXNTL\\D`@@b@Ad@C\\Mj@Sx@Ml@Ef@CZ?VBZF\\h@rAJd@ZzAL|@Hx@Dd@@f@C`@Iv@MdAG^GZIVQZQXYd@Wf@Qb@Of@Mh@[jASn@Yn@e@dASf@c@~Ag@`Bg@zAUn@QZa@h@UVUP_@Va@P]Le@Ro@`@i@b@w@t@aA|@_Az@mBvBsBpBaB|A_BzAqC~BoA|@YTKNKTCT?RBPDPVl@Nf@Bb@@j@KnBc@vFMvAOtAGx@Ap@Av@Bv@B^Fb@DNHLNLNDR@XEp@Ob@En@Ch@?VBVFZPTPR^Vn@LZRZRVVRXLZDZ?\\GlBs@t@Ub@M\\G`@CZ@d@BZHXHXPb@\\X\\\\l@z@hBn@zA`@bANXRTXXb@\\l@\\PHZD^Bt@ArBEV?LBJBJHFLBPAZEdAEtAIjAAb@?VB`@?d@ALCRIVWt@QXm@dA_A|A]t@q@dB[n@Ub@W^Y\\[Tm@j@k@`@s@\\c@N{@Ta@HcAJSBSHKJQPc@f@QNYPg@Xw@\\m@T]Ha@Di@DUBODMFy@j@}@h@cChAm@Va@L[Bc@Bk@D[Bq@@k@Am@CYASBSHSLONKRMTI\\Eb@@b@Ff@TbAZlAr@tCFd@BZ?\\C^E\\I^O`@Ub@SV[ZaCfC}@|@c@^{BvAcD~AWJQDWDk@JQDOJOPKTGTCZ@VDVFPHJLPZVVXNTFVBX?j@@b@DZJVLPPLTFT@VCxA[j@G`@Cz@A|BAn@?l@Df@Jb@Nd@Vd@^RTV\\Xh@Vt@Lp@L|@LbANpABt@?p@Cf@Gl@Kp@Qn@Ul@[j@cA`BsAjBUVm@j@e@`@k@p@g@x@_@x@Md@EZC\\B\\D\\LZVb@j@~@fAdBh@nAl@dBRx@Hh@@f@Ah@In@WfA_@xAKn@Ep@Al@@d@@j@?d@Ed@K\\O\\ST[Ti@ZcAb@mAj@_Br@YNMJGFKRGVAZChAE\\ITOTSR_@\\ORMVI\\A^Bp@?n@C^I\\KRKLQP_@P]NULUVS`@Uf@QTWRUL_B`@[PWTS^Qn@S~@M^Od@W`@[`@kArAq@t@Y\\MXK\\Kj@Kp@Mn@MTOLSHUFc@Ha@Jm@Pu@Hk@B[BYHcBl@MDmCbAoAf@}Ah@oAd@oAh@i@Vg@Xs@T{@Vc@Ro@b@a@^a@`@a@h@S\\[`@]\\g@T_@Nc@Vc@d@W`@U`@Yh@k@t@m@d@i@\\c@b@QVm@fAq@dAY`@e@b@m@d@UTQVUb@q@nAy@nAiAhBq@lAMXK^GZIl@Cr@Gd@G^O`@QXe@`@{@\\sBr@mBl@sBh@iB\\qBVwCd@mCXq@H{@NkA\\kA\\cAd@kAp@}A`AyCbBkBdAeCrAgB|@q@Rw@PqAVw@ZcAh@wBbAu@Zu@^{@j@y@t@u@p@{@l@yA~@_@VWXW^Ud@]z@o@vA[h@c@j@g@d@yFlDeE`CeBbAkAl@gAr@e@\\g@n@w@zAo@`Ak@n@}@`Au@l@q@`@cA`@iBl@iAT}Cl@oBVcBReBJg@Da@Hg@Tc@Xg@\\i@^m@Zw@RaB^sAZkBZkCNcAJ{@LaARuBb@qB\\kAPc@B[Ak@CqAS}A_@kASq@Gy@A{@@{AFwBD_B@q@Dq@Jo@L_@Li@Pu@\\s@`@g@\\w@n@uApAsAtAq@t@i@n@o@v@_@h@[b@y@xAq@bAu@~@aA~@aAx@kBxAa@Tw@`@kAd@c@L}@ZuA`@cBh@wA`@oAd@eBj@wAj@gBx@{BnAkBhAcBfAuAbA_BvAuAjA_BrA}AxAyA`B_@Z_@N}@TyA`@_Cf@m@Hy@F_@F[JUJSLUTOVKZE^@ZL\\NXRZRb@J`@H`@?d@Kh@KZMXYf@Of@Qv@S`ASt@_@hAe@fAi@`Aw@pAq@hAg@x@c@n@[`@_@`@_@Zw@n@i@Ze@Ns@Nu@LqD`@oAFc@Be@FA?}@TwA^}A`@wBn@cAVe@Pw@^i@Zi@\\g@\\]Ta@^g@^WL[Ju@Ls@Jc@H_@Ne@\\m@l@g@h@e@d@g@^k@\\c@Za@\\gAbAm@j@o@d@s@Ze@Ji@Fe@J]T]^U`@Qj@GZE\\E\\In@I^M\\Ob@[n@e@`Ae@~@m@bA_@p@Uj@Kl@Kz@EdA?z@B|@@`ACbAMdAWvAk@`Ck@tBWbAY~@]bAe@lA]p@[`@w@x@m@l@y@z@m@v@k@t@eAzAgAxAm@t@Yb@OZM`@E\\Cd@Ap@?h@?b@Db@D\\H\\L^Xl@Td@JTDXBV@`@C`@Eh@Mx@Kz@Ir@Ej@Gv@Cl@Cl@G\\KZW\\w@p@[`@QVQ\\Od@Ol@WlAk@rCKv@Mv@Mj@uAxEeAtDg@|A]`AO^Yb@a@d@[X]XY\\UZ[f@STWT]XkBdAmBbASN[RSPUTU`@Q\\Wr@kApDM^KTQTQNm@Xy@Xi@Nc@H_@Bc@Cm@Aa@@a@FWHSJQPMVMTQ^SZk@t@]d@QPKHSHMDs@PwAZkAXi@LYJUNWPu@p@UNOJYP]NYHWBWAWCc@IcAQ}@Iq@Cs@?k@@w@BU?UCa@Mo@Yg@YSGUE]CY@c@Lk@Vo@ZaBv@e@XYVg@p@[n@[|@Kj@Il@Iv@Gf@I\\IXOVONSHWDWAUGk@Y[OSEOAO?WDYNWRk@n@aChD_BvBe@f@_@Va@PuB\\_ANw@Hi@Bo@Am@K_AU[I[Oe@c@aAkAcAmAq@y@][c@]e@Ye@]e@_@c@e@]i@Wm@_@s@OQQM_@MqDy@wA_@y@Os@K}AI{AGyAImAGc@?e@D[FYFc@NwAh@eBv@gEzB{@b@u@`@sEbCs@f@q@h@}AlA_@ViAj@uAn@{@`@_Af@a@Rc@VcAt@a@Xe@XeFzCo@b@yBlA_@Ri@Li@Ds@?o@Da@H]P]\\c@p@Wb@Y^a@^_@Ra@Jc@Fk@@k@@yBFoADo@Bo@B[?WCUGWISKcAi@c@Oc@Oc@E_@?k@@qFj@}@Ji@H]NUPMRQ^Q`@a@|@W\\[Zm@`@gAp@q@d@cAr@i@Zq@`@{A|@sAt@{@f@cAj@uAz@aCxA_C|AwA`AkAr@oDlC_@ZQTKRM\\Kd@CZCd@Cj@?l@@vDAlAA`@C^It@Ox@Oz@Qn@Qf@MTWV_@Xc@P[Ja@F{D`@a@H_@Hi@Re@T[Rg@\\a@`@]d@S`@IPk@xAa@rAgAnDQh@aBvE{@`CgBhFiBtFa@dA[z@Wx@Qj@_@~@Sf@[fAY`AWr@]l@]f@aArAu@nAa@h@[Xe@Nw@HgCJgBJmBJgADkAHoAHcDPmCPM@gEV}CT[D}@DI@gFV}CRuDTyDRe@@_@Go@Mq@UiG_BuBg@sCw@_@I[AS@UFSNWRYVWZSZWj@Qf@Wz@Ur@Ud@Qf@[bAMl@Kt@QjDGx@Iz@Mp@Kh@Oj@O^Wj@[f@k@x@i@p@YX"
+    },
+    "details": {
+      "shortTitle": "Nine Mile Canyon to Kennedy Meadows",
+      "subtitle": "County J41 — Nine Mile Canyon Road near US 395 to Kennedy Meadows",
+      "region": "Inyo and Tulare counties, California",
+      "highway": "County J41",
+      "state": "CA",
+      "surface": "paved",
+      "difficulty": "Technical",
+      "roadNotes": "Check both county road reports for closures and snow before leaving US 395. This segment ends at Kennedy Meadows. Check Sherman Pass separately before continuing west.",
+      "waypoints": [
+        {
+          "lat": 35.83904,
+          "lng": -117.90837
+        },
+        {
+          "lat": 35.84649,
+          "lng": -117.96926
+        },
+        {
+          "lat": 35.86129,
+          "lng": -118.00823
+        },
+        {
+          "lat": 35.92832,
+          "lng": -118.05365
+        },
+        {
+          "lat": 35.96489,
+          "lng": -118.09308
+        },
+        {
+          "lat": 36.02877,
+          "lng": -118.12781
+        }
+      ],
+      "sources": [
+        "https://www.pashnit.com/sherman-pass-rd",
+        "https://sierramountainpasses.com/listings/unnamed-pass/",
+        "https://www.inyocounty.us/services/public-works/news/inyo-county-road-openclosed-status",
+        "https://tularecounty.ca.gov/rma/public-works/roads/road-bridge-information-and-closures"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Nine Mile Canyon Road near US 395",
+      "endName": "Kennedy Meadows"
+    }
+  }
+]

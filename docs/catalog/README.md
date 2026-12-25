@@ -184,3 +184,9 @@ Visually reviewed the La Manga Pass road and Cumbres summit sign. Their Commons 
 [South Grade Road](california-palomar.json) follows the southern climb from CA 76 to the East Grade junction. See the [motorcycle loop](https://www.motorcycleroads.com/motorcycle-roads/california/the-palomar-mountain-loop) and [San Diego road guide](https://www.pcasdr.org/palomar-mountain-rd-south). The selected 11 km segment avoids the draft’s Tribal Access Lane and Canfield Road extensions. OSRM returned CR S6 and the shared S6/S7 section with no U-turns and a maximum snap of 1 m. Check current conditions before riding.
 
 Reviewed the geotagged La Jolla Amago valley view and Palomar cloud cover images. The batch includes the Commons source pages, authors and licenses.
+
+## Nine Mile Canyon · December 24, 2026
+
+[California J41](california-j41.json) covers 36.93 km from near US 395 to Kennedy Meadows. [Pashnit](https://www.pashnit.com/sherman-pass-rd) describes the wider ride. [Sierra Mountain Passes](https://sierramountainpasses.com/listings/unnamed-pass/) locates the county line pass. OSRM followed CR J41 throughout, with no U-turn and a maximum snap of 1 m. Neither the separate Sherman Pass crossing nor Utah’s Nine Mile Canyon Backway is part of this track.
+
+The two Commons photos show road curves and canyon greenery. Their geotags are 63 m and 6 m from the track. The batch includes credit and license links. Check [Inyo](https://www.inyocounty.us/services/public-works/news/inyo-county-road-openclosed-status) and [Tulare](https://tularecounty.ca.gov/rma/public-works/roads/road-bridge-information-and-closures) for current closures. No claim of year-round access.

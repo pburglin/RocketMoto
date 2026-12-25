@@ -8,6 +8,11 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### CLI access and California J41 · 20:32 Arizona
+
+- Release. Authorized the CLI in Safari and verified the expected healthy production project on PostgreSQL 15.8.1.038. The default CLI login cannot read routes. Automatic review rejected switching to postgres. Scoped permission requested for backup, checks and conditional upgrade. No production data changes.
+- RM-001, 003. [California Nine Mile Canyon](catalog/README.md#nine-mile-canyon--december-24-2026) cleared 359 live and 32 staged tracks. Two isolated imports left one J41 route. Chrome verified six Maps stops, 1,202 GPX points and both photo credits at 390 and 1366 px. 407 tests, typecheck and local build passed. 33 local proposals await approved ownership and release.
+
 ### Palomar Mountain and map privacy · 20:26 Arizona
 
 - RM-001, 003. [Palomar S6](catalog/README.md#palomar-mountain--december-24-2026) passed comparison against 359 live and 31 staged paths. Two local imports left one route. Chrome at 390 and 1366 px verified six ordered Maps stops, 569 GPX points and two credits. Now 32 local proposals. Revalidate before publishing with the approved catalog owner.

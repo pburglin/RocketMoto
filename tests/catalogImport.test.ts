@@ -167,6 +167,7 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
+  'california-j41.json': { routes: 1, photos: 2, tags: 3 },
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-cumbres.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-highways.json': { routes: 1, photos: 2, tags: 3 },
@@ -409,4 +410,16 @@ test('Palomar preserves the six South Grade stops between CA 76 and East Grade',
     assert.ok(index < path.length, 'track must visit each stop in order');
     index++;
   }
+});
+
+test('California J41 crosses the Inyo–Tulare pass on the way to Kennedy Meadows', () => {
+  const [route] = readBatch('california-j41.json');
+  const [imported] = extractPayload(buildCatalogImport([route], owner).sql);
+  const path = decodePolyline5(imported.roadCache.polyline);
+  const pass = { lat: 35 + 51 / 60 + 40 / 3600, lng: -(118 + 29 / 3600) };
+  assert.equal(imported.details.state, 'CA');
+  assert.equal(imported.details.highway, 'County J41');
+  assert.ok(haversineMeters(path[0], { lat: 35.83904, lng: -117.90837 }) < 5);
+  assert.ok(path.some(point => haversineMeters(point, pass) < 60));
+  assert.ok(haversineMeters(path.at(-1), { lat: 36.02877, lng: -118.12781 }) < 5);
 });
