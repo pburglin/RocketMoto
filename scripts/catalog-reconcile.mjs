@@ -16,6 +16,11 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluateExtremeDetour } from './catalog-detour.mjs';
+import { resolveTerrainFallback } from '../src/lib/terrainFallback.ts';
+import {
+  resolveTechnicalFallback,
+  TECHNICAL_FALLBACK_DATA,
+} from '../src/lib/technicalFallback.ts';
 
 const DEFAULT_OUT = '/tmp/rm24-catalog-reconcile.json';
 const DEFAULT_RM151_PATH = '/tmp/rm151.csv';
@@ -42,6 +47,7 @@ const RM107_DIRECTION_VALUES = new Set(['one_way', 'out_and_back', 'loop', 'eith
 const RM107_BREAKDOWN_KEYS = ['paved', 'mixed', 'gravel', 'dirt', 'unknown'];
 const RM107_LOOP_CLOSURE_KM = 0.5;
 const RM107_MIN_LOOP_DISTANCE_KM = 1.5;
+const TERRAIN_FALLBACK_PATH = resolve(fileURLToPath(new URL('../src/data/terrain.json', import.meta.url)));
 const RM107_COVERAGE_FIELDS = [
   { key: 'distance', label: 'Distance' },
   { key: 'duration', label: 'Est. ride time' },
@@ -1434,6 +1440,120 @@ function computeRm107CoverageSummary(routes, options = {}) {
   return summary;
 }
 
+function loadBundledTerrainData(terrainPath = TERRAIN_FALLBACK_PATH) {
+  if (!existsSync(terrainPath)) return null;
+  try {
+    const parsed = JSON.parse(readFileSync(terrainPath, 'utf8'));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Applies hash-validated bundled terrain and technical fallbacks to routes
+ * matching RouteDetails semantics before RM-107 reviewed coverage evaluation.
+ * Never mutates input routes or replaces existing profiles/sections or GPX imports.
+ */
+async function applyReviewedBriefingFallbacks(routes, options = {}) {
+  const list = Array.isArray(routes) ? routes : [];
+  const {
+    terrainData = loadBundledTerrainData(),
+    technicalData = TECHNICAL_FALLBACK_DATA,
+    signal = new AbortController().signal,
+  } = options;
+
+  const out = [];
+  for (const route of list) {
+    if (!route || typeof route !== 'object') {
+      out.push(route);
+      continue;
+    }
+    const geometry =
+      route.cacheAligned === true &&
+      Array.isArray(route.decodedGeometry) &&
+      route.decodedGeometry.length >= 2
+        ? route.decodedGeometry
+        : null;
+    const cacheDistanceKm = Number(route.cacheDistanceKm);
+    const hasAlignedRoad =
+      geometry !== null && Number.isFinite(cacheDistanceKm) && cacheDistanceKm > 0;
+    const hasPreservedTrack =
+      route.hasPreservedTrack === true ||
+      (Array.isArray(route.preservedTrack) && route.preservedTrack.length > 0);
+    const importedFromGpx = route.importedFromGpx === true;
+    if (!hasAlignedRoad || hasPreservedTrack || importedFromGpx || signal?.aborted) {
+      out.push(route);
+      continue;
+    }
+
+    const hasExistingProfile =
+      Array.isArray(route.elevationProfile) && route.elevationProfile.length > 0;
+    const hasExistingTech =
+      Array.isArray(route.technicalSections) && route.technicalSections.length > 0;
+    if (hasExistingProfile && hasExistingTech) {
+      out.push(route);
+      continue;
+    }
+
+    let nextElevationProfile = route.elevationProfile;
+    let appliedTerrain = false;
+    if (!hasExistingProfile && terrainData) {
+      const first = geometry[0];
+      const inTerrainBounds =
+        first &&
+        first.lat > 24 &&
+        first.lat < 49 &&
+        first.lng > -125 &&
+        first.lng < -67;
+      if (inTerrainBounds) {
+        const terrain = await resolveTerrainFallback(
+          terrainData,
+          route.id,
+          geometry,
+          cacheDistanceKm,
+          signal,
+        );
+        if (terrain?.elevationProfile?.length) {
+          nextElevationProfile = terrain.elevationProfile;
+          appliedTerrain = true;
+        }
+      }
+    }
+
+    let nextTechnicalSections = route.technicalSections;
+    let appliedTechnical = false;
+    if (
+      !hasExistingTech &&
+      technicalData &&
+      Object.prototype.hasOwnProperty.call(technicalData, route.id)
+    ) {
+      const technical = await resolveTechnicalFallback(
+        technicalData,
+        route.id,
+        geometry,
+        cacheDistanceKm,
+        signal,
+      );
+      if (technical?.sections?.length) {
+        nextTechnicalSections = technical.sections;
+        appliedTechnical = true;
+      }
+    }
+
+    out.push(
+      appliedTerrain || appliedTechnical
+        ? {
+            ...route,
+            ...(appliedTerrain ? { elevationProfile: nextElevationProfile } : {}),
+            ...(appliedTechnical ? { technicalSections: nextTechnicalSections } : {}),
+          }
+        : route,
+    );
+  }
+  return out;
+}
+
 /**
  * Derives a strictly allowlisted safe public live route index for local
  * deduplication and candidate validation from public GET catalog rows.
@@ -1620,6 +1740,8 @@ async function loadLiveCatalog(offline) {
           : null,
       direction: typeof details.direction === 'string' ? details.direction : null,
       technicalSections: Array.isArray(details.technicalSections) ? details.technicalSections : null,
+      importedFromGpx: details.importedFromGpx === true,
+      hasPreservedTrack: Array.isArray(details.preservedTrack) && details.preservedTrack.length > 0,
       trailVerified: details.trailVerified === true,
       hasStageRow,
       stageAligned: eff.stageAligned,
@@ -2394,6 +2516,10 @@ async function main() {
     const rm107Coverage = computeRm107CoverageSummary(live.routes, {
       baselineIds: rm151Ids.size > 0 ? rm151Ids : null,
     });
+    const reviewedRoutes = await applyReviewedBriefingFallbacks(live.routes);
+    const rm107ReviewedCoverage = computeRm107CoverageSummary(reviewedRoutes, {
+      baselineIds: rm151Ids.size > 0 ? rm151Ids : null,
+    });
     const pathAudit = summarizePathAudit(live.routes);
 
     report.liveSummary = {
@@ -2528,6 +2654,7 @@ async function main() {
       },
       pathAudit,
       rm107Coverage,
+      rm107ReviewedCoverage,
       liveCheckedBaselineCount: liveById.size,
     };
   }
@@ -2569,6 +2696,7 @@ export {
   RM107_COVERAGE_FIELDS,
   RM107_COVERAGE_TARGET_PERCENT,
   analyzeRouteGeometry,
+  applyReviewedBriefingFallbacks,
   auditDecodedPath,
   buildSafePublicLiveIndex,
   classifyEndpointMatch,
@@ -2580,6 +2708,7 @@ export {
   hasValidTechnicalSections,
   isEndpointDup,
   isLoopTrack,
+  loadBundledTerrainData,
   normTitle,
   projectPointToSegment,
   reconcileEntriesAgainstCatalog,

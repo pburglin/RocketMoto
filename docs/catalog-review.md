@@ -229,3 +229,28 @@ After Codex reviews the updated `/tmp/rm24-catalog-reconcile-live.json`:
 1. Confirm `fr300Check` live length/waypoints, `surfaceChecks` for `Three Forks (FR 249)`, `badPhotoAudit`, `accessRejectionsCheck`, and `staleCacheCount` after the `[start, end]` fallback fix.
 2. Reconcile `docs/TASKS.md` RM-001 counts (`28/100 AZ`, `49/100 West` net additions vs prior `40/64`) and inspect `ledgerReconciliation.localSqlVsLive.missingFromLive` for the missing CO/UT and `remainingIntl.sql` entries.
 3. Exclude already-live routes flagged as `duplicate_already_live` or `possible_existing_match` by `catalog-validate-candidates.mjs` before sourcing remaining RM-001 (`72 AZ`, `51 West`) and RM-002 (`44` intl) routes.
+
+## December 25, 2026 · 415 public routes
+
+Use a private output directory with fresh filenames. Run from the project root with the same Node runtime as the tests.
+
+```sh
+node scripts/catalog-public.mjs --out "$AUDIT_DIR/public.json"
+node scripts/geometry-review-queue.mjs --input "$AUDIT_DIR/public.json" --format markdown --out "$AUDIT_DIR/review.md"
+```
+
+The read-only queue combines geometry and path findings by public ID. Of 80 flagged rides, 14 dirt or mixed-surface rides lead the queue. Nine endpoint offsets over 250 m overlap with the 29 waypoint misses. Both detected loops had no path flags. Review the actual maps, authoritative road data and GPX before changing any alignment. A high detour ratio alone may reflect switchbacks.
+
+Compare liveSummary.rm107Coverage (stored data) with liveSummary.rm107ReviewedCoverage (including the checkout's matching terrain and technical data). Neither estimates what an older offline installation has downloaded. At 415 rides the 95% threshold requires 395 per field.
+
+| Field | Stored | With reviewed data |
+| --- | ---: | ---: |
+| Distance and duration, each | 415 | 415 |
+| Surface | 291 | 291 |
+| Difficulty | 281 | 281 |
+| Profile, gain and peak, each | 46 | 188 |
+| Direction | 31 | 31 |
+| Surface breakdown | 33 | 33 |
+| Technical sections | 9 | 11 |
+
+Presence does not prove accuracy. The Angeles Crest and Trail Ridge distance discrepancies persist. Preserve closure and distance warnings until track review resolves them.
