@@ -172,3 +172,9 @@ Visually inspected both Commons files. The Independence Monument photograph is g
 [County G16](california-highways.json) follows Carmel Valley Road, Arroyo Seco Road and Elm Avenue from Carmel Valley Village to El Camino Real in Greenfield. The [motorcycle report](https://motorcycleroads.com/motorcycle-roads/california/carmel-valley-road-south-of-monterey) covers the Carmel Valley section. The [G16 inventory](https://cahighways.org/CR-G16.html) lists the approach into Greenfield. Check Monterey County closures before departure.
 
 OSRM returned 65.85 km entirely on G16, with no reversal. The nearest track segment is 978 m from the former side-road stop. Both images depict the village area. The welcome sign photo was taken 165 m from the track and the airfield view 353 m away. Both were inspected visually and carry CC BY-SA 4.0 credits.
+
+## Cumbres Pass · December 24, 2026
+
+[Antonito to Cumbres Pass](colorado-cumbres.json) follows CO 17 for 57.56 km. The [motorcycle report](https://www.motorcycleroads.com/motorcycle-roads/colorado/espanola-to-chama-to-sa-luis-to-taos-loop) describes riding the corridor in reverse. The finish is 13.4 m from the [historical marker](https://www.hmdb.org/m.asp?m=125500). The nearest track segment stays 175 m from the previous forest road stop. [CDOT’s November reopening](https://www.codot.gov/news/2026/november2026news/co-17-open-to-travel-nov6) is historical. Check [COtrip](https://www.cotrip.org/) before departure.
+
+Visually reviewed the La Manga Pass road and Cumbres summit sign. Their Commons geotags fall within 6 m and 1 m of the route respectively. The batch includes author and license links.

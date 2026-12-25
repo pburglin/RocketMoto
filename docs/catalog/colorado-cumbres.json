@@ -1,0 +1,122 @@
+[
+  {
+    "state": "CO",
+    "highway": "CO-17",
+    "title": "Antonito to Cumbres Pass",
+    "start": {
+      "lat": 37.07905,
+      "lng": -106.00878
+    },
+    "via": [
+      {
+        "lat": 37.06824,
+        "lng": -106.22776
+      },
+      {
+        "lat": 37.11292,
+        "lng": -106.32129
+      },
+      {
+        "lat": 37.10863,
+        "lng": -106.36996
+      },
+      {
+        "lat": 37.02714,
+        "lng": -106.41252
+      }
+    ],
+    "end": {
+      "lat": 37.01907,
+      "lng": -106.44856
+    },
+    "description": "Follow CO 17 west from Antonito through the Conejos River valley. Climb over La Manga Pass, then continue to the Cumbres Pass railway crossing area.",
+    "accessNote": "Check COtrip for snow, construction and closures before riding. Use designated parking near the summit and keep the railway crossing clear.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/colorado/espanola-to-chama-to-sa-luis-to-taos-loop",
+      "https://www.codot.gov/news/2026/november2026news/co-17-open-to-travel-nov6",
+      "https://www.hmdb.org/m.asp?m=125500",
+      "https://www.cotrip.org/"
+    ],
+    "photos": [
+      {
+        "title": "La Manga Pass.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/La_Manga_Pass.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:La_Manga_Pass.JPG",
+        "attribution": "Jeffrey Beall",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "La Manga Pass — Jeffrey Beall, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "Cumbres Pass.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Cumbres_Pass.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Cumbres_Pass.JPG",
+        "attribution": "Ericshawwhite",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Cumbres Pass summit sign — Ericshawwhite, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 57.56,
+    "durationMinutes": 49,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 57.56,
+      "durationMinutes": 49,
+      "polyline": "a_iaFzy_fSJ?|D?jE@t@?vC@N?tD@vE?fB@d@DPFPHVRZXRV~B`D\\n@JRrDlHbApBtAlC|DvH~@jBv@zA|@lBh@vA`AjCx@bCv@hCl@bCt@hDr@vDp@zE|Fdl@JxAZbERnFDtCBrDDtmA?rFHdr@?jMRxeA@rQDxD^lDh@|C~TzfAj@xC`BtM^hDR~D?lCG|Ag@~De@dCu@tBi@dAgAnBa@j@[^_AnAi@p@o@x@gIfKe@r@g@z@S\\OZ]x@_@bA[vASjAOlAIfAGpA?nBXlk@@t@D`VJvq@@bCDxAFpAJvAJ~@NdATlA\\vAX`A\\|@n@tAp@pAr@bAnChDhJrKrAzA|BpCf@t@j@z@f@z@h@bAz@dBh@tAb@pApApFBN`@`C\\fDPbDR|DjCvq@RdDx@xHn@|EbHdh@v@jFb@fF^dG|Ahe@B`Eo@rw@GnGE`BG~BKvBO~BAPu@vIGzAAjB?lBFxFChAGdB]`Ce@hB_@bAIRe@~@s@x@iBbBaJhGaEpCcFfDeYnREB_BfAe@ZGDu@n@wArA{@bAgA~AWh@Ud@MVa@`A[x@GTQh@]zACPOv@S~AKvACRE~@C`AEz@?^AX?LAj@qEdqBOrG}@t_@C~ABlADlANjA~BrNFp@@nAC~@GlA_AhMwAzRsAzQi@tHKnB?bABvAN`CRvCF~@LfBp@pKH~A@jA?pAEtAKnAQvA]pBa@pAg@|AeLdZy@`C_@tAYbA]tAQt@Or@Kl@QjAGr@KdAEhAC~@Ax@@~@@h@@j@Bp@@hC?v@I~@O|@Sr@Ul@_@x@iGpKS`@Sj@Kb@Id@Id@MbB_@lJMfDCp@Av@An@@dA?RFhBHpAb@zCJ~@l@zDjBfMNxAHrA@l@?v@Gx@KjA]hBuJ`]St@Sx@O|@UnBk@xHIhAM`BOhAOx@UhAo@pBqH|T_@bA_@|@u@zA{OhZm@jA{@nA{@`AURQLu@d@mAl@{@^cChAg@RuCvAu@h@u@h@gAz@qAbAaA`@YJk@Lk@Fm@B_@AeAKy@Gq@E_AG]Cg@?[Ba@FMBuAd@a@Tu@r@q@r@y@x@a@d@y@l@m@XaAVuBj@{FxAeMdDmBn@w@`@s@f@u@t@y@bA{DtG}@xAo@r@c@f@i@Zm@\\iAb@oGnBw@Xk@XeB`AeA|@]`@s@p@oWvZ_AjAYZYX_@Za@\\WPKFcCzAeBbAi@Zg@\\g@b@[ZSTUZq@~@GHmEvGg@n@[^WVUR_@Vc@Vm@ZYLWHYH]F]F]B[BS@U@[?k@Bi@Be@B_@D]DQBMBUHa@Lc@Pg@Xe@VyD`DwSrQqDrDiCxCuAbBw@`A_@j@wB`Ds@fAuFvJq@lAiAjB_I`L_AtAk@dAm@xAW|@[nAa@lBa@xA]`AgIvS[x@Sj@Up@IVAFGT[jAa@bBCRa@`CObAyDfWUdBUrCArCHfBRdBX`Bl@xBt@`B|@~AbApAnBnBXXLLdB`B`KtJz@z@dA`AhA`AbBrA~@r@zC|BvB~AhA`AvClDbAz@hAt@p@j@\\l@`@tA\\vAd@~@~@|@XNz@f@rAr@z@r@HFz@lAn@dBZbCTjDb@hDh@|Bh@|An@tAv@tAz@hAz@|@fA~@pAbAjAjArA~AhDbFjAnAv@r@hAr@dAh@lBp@tC|@bAVjADfBDp@Pt@d@b@j@l@d@VP\\D\\C`@MXUPUVm@Hw@?e@Ic@Wq@e@e@q@W}BGwAMeA[y@q@k@{@c@mAcAeFaFcY?q@Jo@\\a@^WZEXBb@V\\`@Nr@Er@Qt@Wv@QdA?z@Lx@`@~@n@jA|@zAVd@Tp@Nr@Dj@RfCNl@LXPZZ\\VJb@Jf@@f@IfAq@|BsCxC{Bj@m@`BkBXS^Qx@KbCNhAGh@QbA_@XQr@QdA?`APf@Zh@b@p@hAZtAH|A?dAEnAGbCAp@Bx@Hd@L^NZV\\~@`@nALzABz@Lz@`@|AnAhAt@~@P`BD|ACjAJv@\\bA|@dAnAhBtArCvAdDpBfAr@tAr@pBnA|Ar@nA^fAV~AJzBBdJi@fBMfCKr@CnA@r@BjALnB`@rA^tAp@jC~AnWdRjKtHlCfBZLvB`ArBr@~BhA`AbAn@jAv@zBf@tAb@fAp@~@tDxCrA`Bp@`B^fBp@pFr@zGj@bDZjAp@dBt@zAp@bAp@~@`A`Ax@l@\\VdB`AbCr@x@HdAJ`C@|AE~AUvDi@fLaBlKwAtCw@pDuAfA[z@KfAAvAH|AHxBVhBd@bEfBr@RxAXpAPxQ|@pADfBVfA\\fBr@t@`@fAt@rHdHtChBfChAbBfAXThAvAn@dBx@~Cv@rBt@rBVbAL|@F|ACjAKbAyA~JMrB?bAAhANpEVjCf@~Al@dARVh@b@dA^b@Fv@Ff@Cj@Ip@KvIsBdASnAYdAOlAM`AGv@At@@v@Fz@JdANn@Pv@RxDfAPFdCt@fHxB`EhAfAX`BVv@FrALfBDjABzAGnBMpPqAdAEr@?x@ArAF~@Jr@LlCr@dAb@dBz@dClAfCtAjBbAbDzAhEtA~F|AnEhAfD`A~Ax@vB~AnGhGv@dAj@`Ab@`Af@~ARhANvAd@fOFvF?zAGrBKrAMfAObAa@tBYdBSvAOvA_@tDSvBSlBKx@Mv@Q~@SdA]rA]nAc@nAe@jAc@dA[v@Y|@St@On@O|@OjAUnBMx@Kl@Sr@Sn@Wj@Wd@uArBs@dAc@x@[r@i@`Bk@dB[v@g@v@w@hAaDjEm@fAu@dB_@tA]vAUrBCr@Bv@HnAVnATr@d@|@X`@JPVVb@^lAp@pErCZPHH`@Th@^"
+    },
+    "details": {
+      "shortTitle": "Antonito to Cumbres Pass",
+      "subtitle": "CO-17 — Antonito to Cumbres Pass",
+      "region": "Conejos County, Colorado",
+      "highway": "CO-17",
+      "state": "CO",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check COtrip for snow, construction and closures before riding. Use designated parking near the summit and keep the railway crossing clear.",
+      "waypoints": [
+        {
+          "lat": 37.07905,
+          "lng": -106.00878
+        },
+        {
+          "lat": 37.06824,
+          "lng": -106.22776
+        },
+        {
+          "lat": 37.11292,
+          "lng": -106.32129
+        },
+        {
+          "lat": 37.10863,
+          "lng": -106.36996
+        },
+        {
+          "lat": 37.02714,
+          "lng": -106.41252
+        },
+        {
+          "lat": 37.01907,
+          "lng": -106.44856
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/colorado/espanola-to-chama-to-sa-luis-to-taos-loop",
+        "https://www.codot.gov/news/2026/november2026news/co-17-open-to-travel-nov6",
+        "https://www.hmdb.org/m.asp?m=125500",
+        "https://www.cotrip.org/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Antonito",
+      "endName": "Cumbres Pass"
+    }
+  }
+]

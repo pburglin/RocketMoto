@@ -167,7 +167,7 @@ The original Carmel Valley stop at 36.40982, −121.57695 generated two reversed
 
 ## Colorado road audit · December 24, 2026
 
-[Seven research paths](catalog/research/colorado.json) use six stops each. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). All had at most 1 m of waypoint offset and no marked U-turns after correction. The validator rejects these inputs for missing motorcycle sources. Each still needs access verification and two licensed photographs. Rim Rock Drive is [separately staged](catalog/README.md#colorado--december-24-2026).
+[Seven research paths](catalog/research/colorado.json) use six stops each. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). All had at most 1 m of waypoint offset and no marked U-turns after correction. The validator rejects these research inputs for missing motorcycle sources. [Cumbres Pass has since passed separately](catalog/README.md#cumbres-pass--december-24-2026). Each still needs access verification and two licensed photographs. Rim Rock Drive is [separately staged](catalog/README.md#colorado--december-24-2026).
 
 | Lead | Revised km | Decision |
 | --- | ---: | --- |

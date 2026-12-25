@@ -5,7 +5,7 @@ import { existsSync, writeFileSync, readdirSync, readFileSync, mkdtempSync, rmSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { decodePolyline5 } from '../scripts/catalog-corridors.mjs';
+import { decodePolyline5, haversineMeters } from '../scripts/catalog-corridors.mjs';
 import { isEndpointDup, projectPointToSegment } from '../scripts/catalog-reconcile.mjs';
 import { resolveCommonsCredit } from '../src/lib/commonsCredit.ts';
 import { buildCatalogImport, verifyCatalogReport } from '../scripts/build-catalog-import.mjs';
@@ -167,6 +167,7 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
+  'colorado-cumbres.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-highways.json': { routes: 1, photos: 2, tags: 3 },
   'france-highways.json': { routes: 2, photos: 2, tags: 6 },
   'indonesia-highways.json': { routes: 3, photos: 3, tags: 9 },
@@ -218,6 +219,25 @@ test('California G16 uses the corrected Carmel Valley endpoints and avoids the h
   assert.ok(path.length >= 2);
   for (let i = 1; i < path.length; i++) {
     assert.ok(projectPointToSegment(detour, path[i - 1], path[i]).distanceMeters > 250);
+  }
+});
+
+test('Colorado CO-17 ends at Cumbres Pass and avoids the former FR 119.1A waypoint', () => {
+  const [route] = readBatch('colorado-cumbres.json');
+  const [imported] = extractPayload(buildCatalogImport([route], owner).sql);
+  assert.equal(imported.details.state, 'CO');
+  assert.equal(imported.details.highway, 'CO-17');
+  const summit = { lat: 37.019167, lng: -106.44865 };
+  const sideRoad = { lat: 37.020854, lng: -106.449556 };
+  const path = decodePolyline5(imported.roadCache.polyline);
+  assert.ok(path.length >= 2);
+  assert.ok(haversineMeters(imported.end, summit) <= 30);
+  assert.ok(haversineMeters(path.at(-1), summit) <= 30);
+  for (const stop of imported.details.waypoints) {
+    assert.ok(haversineMeters(stop, sideRoad) > 100);
+  }
+  for (let i = 1; i < path.length; i++) {
+    assert.ok(projectPointToSegment(sideRoad, path[i - 1], path[i]).distanceMeters > 100);
   }
 });
 
