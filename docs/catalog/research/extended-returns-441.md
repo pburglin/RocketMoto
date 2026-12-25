@@ -58,3 +58,25 @@ Distances follow the stored forward track. Span includes both legs. The pin colu
 | [Wheeler Peak Scenic Drive](https://rocketmoto.us/routes/7ff8e544-a103-467c-89b8-60b2852fe3ae) | 4.99 | 1653 | 787 | [Map](https://www.openstreetmap.org/?mlat=39.01250&mlon=-114.25555#map=16/39.01250/-114.25555) |
 | [Mutianyu Great Wall Run (Huairou, Beijing)](https://rocketmoto.us/routes/d021c3ce-9ce6-46c9-aac5-563c26f44d43) | 20.31 | 1634 | 418 | [Map](https://www.openstreetmap.org/?mlat=40.42908&mlon=116.56357#map=16/40.42908/116.56357) |
 | [Wickenburg to Prescott](https://rocketmoto.us/routes/bcaea0c6-8a5c-4d1f-ac91-4259731839cb) | 41.52 | 1593 | 87 | [Map](https://www.openstreetmap.org/?mlat=34.22721&mlon=-112.74916#map=16/34.22721/-112.74916) |
+
+## Longer sections around the flagged turns
+
+For each flagged apex, look for the first and last occurrences of each identical decoded coordinate on opposite sides of that apex. Choose the pair with the largest vertex index gap. Sum the track distance between those vertices. These 15 sections exceed the original detection by more than 1 km. They may contain a deliberate loop, overlapping roads or multiple stops. The distance column measures the entire section, not the amount a rider should skip. Check road names and original pins first.
+
+| Ride | Detected (km) | Enclosing section (km) | Vertex indexes | Shared coordinate |
+|---|---:|---:|---:|---|
+| [Burr Trail Scenic Backway](https://rocketmoto.us/routes/55dbbe93-8d1d-4efb-9fe9-4d32afd37768) | 11.36 | 28.58 | 517–1056 | [Map](https://www.openstreetmap.org/?mlat=37.8657&mlon=-111.10403#map=16/37.8657/-111.10403) |
+| [Ait Benhaddou & Ounila Valley](https://rocketmoto.us/routes/4c41c983-3d18-4d47-813a-ca491193d7de) | 2.63 | 24.72 | 1647–2589 | [Map](https://www.openstreetmap.org/?mlat=31.1129&mlon=-7.13709#map=16/31.1129/-7.13709) |
+| [Tazekka National Park (Taza)](https://rocketmoto.us/routes/35e6a3e6-7d83-49b9-be37-e8d71a62a9b9) | 11.87 | 24.05 | 1397–3429 | [Map](https://www.openstreetmap.org/?mlat=34.07277&mlon=-4.12438#map=16/34.07277/-4.12438) |
+| [Colorado River Scenic Byway](https://rocketmoto.us/routes/239071f0-77ab-4b21-93f4-321e1668c13a) | 1.75 | 23.61 | 753–1344 | [Map](https://www.openstreetmap.org/?mlat=38.81093&mlon=-109.30518#map=16/38.81093/-109.30518) |
+| [Evo Triangle (North Wales)](https://rocketmoto.us/routes/3bb578be-2d0b-4d08-8584-5638469af958) | 2.98 | 21.50 | 946–1696 | [Map](https://www.openstreetmap.org/?mlat=53.0262&mlon=-3.56137#map=16/53.0262/-3.56137) |
+| [Bandung to Subang via Lembang](https://rocketmoto.us/routes/72e68b53-c19a-4952-8e2c-3ea46e0dd7ba) | 11.90 | 20.76 | 650–2058 | [Map](https://www.openstreetmap.org/?mlat=-6.80463&mlon=107.58856#map=16/-6.80463/107.58856) |
+| [Atlantic Coast (Essaouira to Agadir)](https://rocketmoto.us/routes/36687b02-1846-43cf-be97-b63a48e96c57) | 2.73 | 20.62 | 2314–3290 | [Map](https://www.openstreetmap.org/?mlat=30.89107&mlon=-9.73757#map=16/30.89107/-9.73757) |
+| [Yangshuo Li River & Ten-Mile Gallery](https://rocketmoto.us/routes/fc10304c-ad0b-47cb-a5a2-ea8904535c6d) | 5.50 | 17.11 | 573–1147 | [Map](https://www.openstreetmap.org/?mlat=24.81785&mlon=110.41051#map=16/24.81785/110.41051) |
+| [Tafraoute & Anti-Atlas Granite Road](https://rocketmoto.us/routes/2f44e2ba-9381-467d-9d05-720951e38bb6) | 11.95 | 14.61 | 1836–3110 | [Map](https://www.openstreetmap.org/?mlat=29.91316&mlon=-9.02791#map=16/29.91316/-9.02791) |
+| [SW Minnesota Loop](https://rocketmoto.us/routes/a58a4011-c911-458a-a7fb-4ccfd594bbd6) | 11.77 | 13.46 | 490–601 | [Map](https://www.openstreetmap.org/?mlat=43.65433&mlon=-96.21289#map=16/43.65433/-96.21289) |
+| [Great Basin Highway (Ely to Pioche)](https://rocketmoto.us/routes/d0f61c59-e2a3-4d9e-ad70-3287b5e384cc) | 10.84 | 12.63 | 895–1231 | [Map](https://www.openstreetmap.org/?mlat=38.5339&mlon=-114.65084#map=16/38.5339/-114.65084) |
+| [Edremit to Assos (Behramkale)](https://rocketmoto.us/routes/7119b3b3-7657-4101-9898-8fd4d7e6e7b2) | 5.46 | 8.86 | 522–864 | [Map](https://www.openstreetmap.org/?mlat=39.55899&mlon=26.68074#map=16/39.55899/26.68074) |
+| [A487 Machynlleth to Dolgellau (Cader Idris)](https://rocketmoto.us/routes/cc03dd1c-c946-44cc-a714-758421619b03) | 5.57 | 8.62 | 340–722 | [Map](https://www.openstreetmap.org/?mlat=52.66805&mlon=-3.86818#map=16/52.66805/-3.86818) |
+| [Cap Corse (Corsica)](https://rocketmoto.us/routes/3030a588-b48c-49bf-baae-19199e1aebc7) | 6.39 | 8.57 | 4332–4784 | [Map](https://www.openstreetmap.org/?mlat=42.83791&mlon=9.32009#map=16/42.83791/9.32009) |
+| [Trinity Highway (CA-299)](https://rocketmoto.us/routes/d55b06cd-eece-410c-8d61-af80bcbc184e) | 2.30 | 3.59 | 1676–1819 | [Map](https://www.openstreetmap.org/?mlat=40.93896&mlon=-123.6298#map=16/40.93896/-123.6298) |
