@@ -469,3 +469,100 @@ test('RM-301: Delete all clears only offline pack keys and notifies service work
   assert.equal(h.storageMap.get('unrelated-user-key'), 'keep-me');
   assert.deepStrictEqual(JSON.parse(JSON.stringify(h.swMessages)), [{ type: 'CLEAR_OFFLINE_PACKS' }]);
 });
+
+test('RM-301: offline.html displays saved conditionsStatus and conditionsNote safely across unavailable, loading, legacy v1 and expired packs', () => {
+  const now = Date.parse('2026-12-24T17:00:00Z');
+  const unavailablePack = {
+    ...SAMPLE_PACK,
+    routeId: 'pack-unavailable',
+    title: 'Unavailable Pack',
+    conditions: [],
+    conditionsStatus: 'unavailable',
+    conditionsNote: 'Public conditions are unavailable on this backend and were not included.',
+  };
+  const loadingPack = {
+    ...SAMPLE_PACK,
+    routeId: 'pack-loading',
+    title: 'Loading Pack',
+    conditions: [],
+    conditionsStatus: 'loading',
+    conditionsNote: 'Public conditions were still loading when this package was built.',
+  };
+  const legacyV1Pack = {
+    ...SAMPLE_PACK,
+    routeId: 'pack-legacy',
+    title: 'Legacy v1 Pack',
+    conditions: [],
+  };
+  const expiredPack = {
+    ...SAMPLE_PACK,
+    routeId: 'pack-expired',
+    title: 'Expired Conditions Pack',
+    conditionsStatus: 'loaded',
+    conditionsNote: 'Includes only approved, active, dated public conditions.',
+    conditions: [
+      {
+        id: 'cond-old',
+        label: 'Old closure',
+        details: 'Expired gate warning.',
+        source: 'official',
+        reportedAt: '2026-12-01T10:00:00Z',
+        expiresAt: '2026-12-10T10:00:00Z',
+      },
+    ],
+  };
+
+  const h = createOfflineHarness(
+    {
+      'rocketmoto-offline-packs-index-v1': JSON.stringify([
+        { routeId: 'pack-unavailable' },
+        { routeId: 'pack-loading' },
+        { routeId: 'pack-legacy' },
+        { routeId: 'pack-expired' },
+      ]),
+      'rocketmoto-offline-pack-v1:pack-unavailable': JSON.stringify(unavailablePack),
+      'rocketmoto-offline-pack-v1:pack-loading': JSON.stringify(loadingPack),
+      'rocketmoto-offline-pack-v1:pack-legacy': JSON.stringify(legacyV1Pack),
+      'rocketmoto-offline-pack-v1:pack-expired': JSON.stringify(expiredPack),
+    },
+    now,
+  );
+
+  const packsContainer = h.elementsById.get('offline-packs-container')!;
+  const listText = packsContainer.allText();
+  assert.ok(listText.includes('Conditions unavailable'));
+  assert.ok(listText.includes('Conditions incomplete'));
+  assert.ok(listText.includes('Conditions status unknown'));
+  assert.ok(listText.includes('Conditions expired'));
+  assert.ok(listText.includes('Public conditions are unavailable on this backend and were not included.'));
+  assert.ok(listText.includes('Public conditions were still loading when this package was built.'));
+  assert.equal(listText.includes('Includes only approved, active, dated public conditions.'), false);
+
+  const openButtons = packsContainer.findButtons('Open Ride Mode');
+  assert.equal(openButtons.length, 4);
+
+  // Unavailable pack
+  openButtons[0].click();
+  let condText = h.elementsById.get('ride-conditions-container')!.allText();
+  assert.ok(condText.includes('Conditions unavailable'));
+  assert.ok(condText.includes('Public conditions are unavailable on this backend and were not included.'));
+
+  // Loading pack
+  h.elementsById.get('offline-packs-container')!.findButtons('Open Ride Mode')[0].click();
+  condText = h.elementsById.get('ride-conditions-container')!.allText();
+  assert.ok(condText.includes('Conditions incomplete'));
+  assert.ok(condText.includes('Public conditions were still loading when this package was built.'));
+
+  // Legacy v1 pack (missing conditionsStatus / conditionsNote)
+  h.elementsById.get('offline-packs-container')!.findButtons('Open Ride Mode')[1].click();
+  condText = h.elementsById.get('ride-conditions-container')!.allText();
+  assert.ok(condText.includes('Conditions status unknown'));
+  assert.ok(condText.includes('older package'));
+
+  // Expired pack must never suggest fresh/active conditions
+  h.elementsById.get('offline-packs-container')!.findButtons('Open Ride Mode')[2].click();
+  condText = h.elementsById.get('ride-conditions-container')!.allText();
+  assert.ok(condText.includes('Conditions expired'));
+  assert.ok(condText.includes('not fresh'));
+  assert.equal(condText.includes('Includes only approved, active, dated public conditions.'), false);
+});

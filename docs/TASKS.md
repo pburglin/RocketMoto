@@ -8,6 +8,14 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Local verification · 18:38 Arizona
+
+- RM-001–002. Of 601 production photo references, 474 use Commons upload URLs. The lazy gallery and lightbox credit index covers 473. One file name includes an email address and was excluded from the index for privacy. Review that image and the remaining 127 references separately. Verify subject and rights before counting imports. The flagged barbed-wire image is from Skull Valley but does not establish the road. The [Bagdad town view by Martinoulis](https://commons.wikimedia.org/wiki/File:Bagdad_Arizona_01_2003.JPG) is a replacement candidate under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). No image was replaced. Chrome at 390 px showed the correct author and license for both test images as the lightbox advanced.
+- RM-003. Rechecked 359 public tracks with ordered matching that allows repeated visits. The three previous order flags have feasible matches within 250 m. There are 37 flagged routes, 29 waypoint misses including nine endpoint offsets and eight large segment gaps. Inspect Walker Lake Highway (middle waypoint 2,280.9 m from the path) and New Castle-Buford Road (1,388.7 m). No edits to public tracks.
+- RM-101, 108, 301. On local Supabase, a downloaded package preserved all three original synthetic GPX points and the approved closure. Neither the pending report nor the reviewer note appeared. With networking disabled, Chrome reopened the pack, started with GPS off, recovered from simulated position loss and removed the saved package. Physical GPS testing remains open.
+- RM-107, 302. A signed-in local browser exported a two-day trip with the same track forward and reversed. All six points appeared in order. Guest access showed both days without private notes or unsupported climb. Revocation blocked the next guest visit. Retest hosted accounts after the upgrade.
+- All 316 tests, typecheck, production build and whitespace checks passed locally. Helium reached quota, Sonnet could not invoke the unattended command tool, and Pi could not refresh its session. Codex Astra 6.3 low finished the fixes. Supabase dashboard sign-in and CLI authorization remain unavailable. Keep main at ac95b33 until the schema upgrade can run.
+
 ### Local release rehearsal · 18:26 Arizona
 
 - The owner authorized local testing and then live deployment if checks pass. GitHub main and the Netlify production deploy both reported ac95b33. The public backend lacks the new tables and RPCs. A local production build against that backend showed unavailable leaderboards and conditions. Authenticate to Supabase and verify the production prerequisites before pushing main. No remote writes yet.

@@ -435,3 +435,15 @@ test('route provenance and briefing metadata survive save_stage save+reload roun
   assert.match(editor, /Route was not modified\./);
   assert.match(editor, /Dismiss/);
 });
+
+test('RM-101: malformed preserved and calculated tracks cannot bridge invalid coordinates', () => {
+  const waypoints = [{ lat: 34, lng: -112 }, { lat: 35, lng: -112 }];
+  const broken = [waypoints[0], { lat: 34.5, lng: NaN }, waypoints[1]];
+  assert.equal(extractRouteProvenance({ preservedTrack: broken }).preservedTrack, null);
+  const assessment = assessRouteConfidence({
+    surface: 'gravel', tags: ['dirt'], difficulty: 'Backcountry', trailVerified: true,
+    waypoints, createdAt: '2026-01-01',
+  }, broken, { preservedTrack: broken });
+  assert.equal(assessment.tier, 'insufficient_evidence');
+  assert.equal(assessment.preservedTrackPointCount, 0);
+});

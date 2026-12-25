@@ -1,3 +1,5 @@
+import { CommonsCredit } from '../components/CommonsCredit';
+import { parseCommonsUploadUrl } from '../lib/commonsCredit';
 import { live } from '../lib/backend';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -137,6 +139,7 @@ export function RouteDetails() {
 
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const lookupManagerRef = useRef(createMissingRouteLookupManager());
+  const conditionsReqIdRef = useRef(0);
   const navKey = location.key || 'default';
   const currentLookupKey = id ? makeRouteRefreshKey(navKey, id) : '';
 
@@ -168,9 +171,12 @@ export function RouteDetails() {
 
   // Reset state when route changes.
   useEffect(() => {
+    conditionsReqIdRef.current += 1;
     setCalculatedRoad(null);
     setProvenance({});
     setConditions([]);
+    setConditionsSupported(true);
+    setConditionsLoading(false);
     setConditionsError(null);
     setPickingCorrection(false);
     setCorrectionPoints([]);
@@ -189,6 +195,14 @@ export function RouteDetails() {
     setConfirmDelete(false);
     window.scrollTo?.({ top: 0, behavior: 'auto' });
   }, [id]);
+
+  // Clear coordinate-dependent overlays when waypoints change on the same route ID.
+  useEffect(() => {
+    setPickingCorrection(false);
+    setCorrectionPoints([]);
+    setPickingConditionPin(false);
+    setDraftConditionPin(null);
+  }, [waypointsKey]);
 
   const handleSelectNearbyRoute = useCallback(
     (routeId: string) => {
@@ -223,18 +237,19 @@ export function RouteDetails() {
   // Lazily load cached road geometry for this route by ID.
   // Never calls OSRM when viewing routes.
   useEffect(() => {
+    setCalculatedRoad(null);
     if (!route?.id || !waypointsKey) return;
     const controller = new AbortController();
     let cancelled = false;
     loadRouteRoadCache(route.id, waypointsRef.current, { signal: controller.signal })
       .then((cached) => {
         if (cancelled || controller.signal.aborted) return;
-        if (cached) {
-          setCalculatedRoad(cached);
-        }
+        setCalculatedRoad(cached ?? null);
       })
       .catch(() => {
-        // Ignore cache read failures; keep approximate waypoint corridor.
+        if (!cancelled && !controller.signal.aborted) {
+          setCalculatedRoad(null);
+        }
       });
     return () => {
       cancelled = true;
@@ -244,6 +259,7 @@ export function RouteDetails() {
 
   // Lazily load provenance & briefing metadata (RM-101 / RM-107).
   useEffect(() => {
+    setProvenance({});
     if (!route?.id) return;
     const controller = new AbortController();
     let cancelled = false;
@@ -254,7 +270,9 @@ export function RouteDetails() {
         }
       })
       .catch(() => {
-        // Keep empty provenance safely on read error.
+        if (!cancelled && !controller.signal.aborted) {
+          setProvenance({});
+        }
       });
     return () => {
       cancelled = true;
@@ -263,10 +281,11 @@ export function RouteDetails() {
   }, [route?.id, route]);
 
   const refreshConditions = useCallback(async (routeId: string, signal?: AbortSignal) => {
+    const reqId = ++conditionsReqIdRef.current;
     setConditionsLoading(true);
     setConditionsError(null);
     const res = await loadRouteConditions(routeId, { signal });
-    if (signal?.aborted) return;
+    if (signal?.aborted || conditionsReqIdRef.current !== reqId) return;
     setConditions(res.conditions);
     setConditionsSupported(res.supported);
     setConditionsError(res.error);
@@ -275,7 +294,13 @@ export function RouteDetails() {
 
   // Lazily load route conditions (RM-108).
   useEffect(() => {
-    if (!route?.id) return;
+    setConditions([]);
+    setConditionsSupported(true);
+    setConditionsError(null);
+    if (!route?.id) {
+      setConditionsLoading(false);
+      return;
+    }
     const controller = new AbortController();
     void refreshConditions(route.id, controller.signal);
     return () => {
@@ -803,7 +828,15 @@ export function RouteDetails() {
               onModerateCondition={handleModerateCondition}
             />
 
-            <RideExtras route={route} />
+            <RideExtras
+              route={route}
+              calculatedRoad={calculatedRoad}
+              provenance={provenance}
+              conditions={conditions}
+              conditionsSupported={conditionsSupported}
+              conditionsLoading={conditionsLoading}
+              conditionsError={conditionsError}
+            />
 
             <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
               <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: 0 }}>
@@ -990,10 +1023,11 @@ export function RouteDetails() {
                 <div style={{ display: 'grid', gap: '0.75rem' }}>
                   {photos.map((photo, idx) => {
                     const isVideo = photo.kind === 'youtube' && Boolean(photo.videoId);
+                    const showCredit = !isVideo && parseCommonsUploadUrl(photo.url) !== null;
                     const thumbSrc = isVideo ? youTubeThumbnailUrl(photo.videoId!) : photo.url;
                     const isBroken = Boolean(brokenGallery[photo.id]);
                     return (
-                      <figure key={photo.id} style={{ margin: 0, display: 'grid', gap: '0.35rem' }}>
+                      <figure key={photo.id} style={{ minWidth: 0, margin: 0, display: 'grid', gap: '0.35rem' }}>
                         <button
                           type="button"
                           className="gallery-thumb-btn"
@@ -1030,9 +1064,10 @@ export function RouteDetails() {
                             </>
                           )}
                         </button>
-                        {photo.caption && (
+                        {(photo.caption || showCredit) && (
                           <figcaption className="detail-wrap" style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                            {normalizeDisplayText(photo.caption)}
+                            {photo.caption && normalizeDisplayText(photo.caption)}
+                            {showCredit && <CommonsCredit url={photo.url} />}
                           </figcaption>
                         )}
                       </figure>

@@ -212,3 +212,94 @@ test('RM-301: offline.html supports airplane-mode packs and sw.js handles contro
   assert.deepEqual(deletedCaches, ['rocketmoto-pack-yarnell']);
   assert.deepEqual(postedMessages, [{ type: 'OFFLINE_PACKS_CLEARED' }]);
 });
+
+test('RM-101/301: sparse fallback is never marked verified and GPX warning matches geometry', () => {
+  const trailRoute: RouteItem = {
+    ...SAMPLE_ROUTE,
+    id: 'trail-fallback-test',
+    surface: 'gravel',
+    difficulty: 'Backcountry',
+    tags: ['dirt'],
+    trailVerified: true,
+    waypoints: [
+      { lat: 34.0, lng: -112.8 },
+      { lat: 34.2, lng: -112.8 },
+    ],
+    startPoint: { lat: 34.0, lng: -112.8 },
+    endPoint: { lat: 34.2, lng: -112.8 },
+  };
+
+  const fallbackPack = buildOfflineRoutePackage({
+    route: trailRoute,
+    trackPoints: trailRoute.waypoints,
+    trackSource: 'waypoints_fallback',
+    downloadedAt: '2026-12-24T16:00:00Z',
+  });
+  assert.equal(fallbackPack.trackSource, 'waypoints_fallback');
+  assert.equal(fallbackPack.pathStatus, 'approximate_corridor');
+  assert.ok(fallbackPack.gpxXml.includes('Estimated trail corridor'));
+
+  // Even without explicit trackSource, passing the sparse waypoint array without a roadCache must never verify.
+  const implicitFallbackPack = buildOfflineRoutePackage({
+    route: trailRoute,
+    trackPoints: trailRoute.waypoints,
+    downloadedAt: '2026-12-24T16:00:00Z',
+  });
+  assert.equal(implicitFallbackPack.trackSource, 'waypoints_fallback');
+  assert.equal(implicitFallbackPack.pathStatus, 'approximate_corridor');
+  assert.ok(implicitFallbackPack.gpxXml.includes('Estimated trail corridor'));
+});
+
+test('RM-108/301: buildOfflineRoutePackage filters invalid/expired conditions and strips extra fields', () => {
+  const pack = buildOfflineRoutePackage({
+    route: SAMPLE_ROUTE,
+    downloadedAt: '2026-12-24T16:00:00Z',
+    conditionsStatus: 'loaded',
+    conditionsNote: 'Includes only approved, active, dated public conditions.',
+    conditions: [
+      {
+        id: 'cond-ok',
+        label: 'Official restriction',
+        details: 'Closed gate at mile 4.',
+        source: 'official',
+        reportedAt: '2026-12-24T12:00:00Z',
+        expiresAt: '2026-12-30T12:00:00Z',
+        // Inject unexpected private field via cast
+        ...({ moderationNote: 'SECRET_REVIEWER_NOTE', reviewedBy: 'admin-123' } as Record<string, unknown>),
+      },
+      {
+        id: 'cond-expired',
+        label: 'Old washout',
+        details: 'Already expired.',
+        source: 'community',
+        reportedAt: '2026-12-01T12:00:00Z',
+        expiresAt: '2026-12-10T12:00:00Z',
+      },
+      {
+        id: 'cond-bad-date',
+        label: 'Invalid date',
+        details: 'Should be dropped.',
+        source: 'community',
+        reportedAt: 'not-a-date',
+      },
+    ],
+  });
+
+  // route_note + cond-ok only
+  assert.equal(pack.conditions.length, 2);
+  assert.equal(pack.conditions.some((c) => c.id === 'cond-ok'), true);
+  assert.equal(pack.conditions.some((c) => c.id === 'cond-expired'), false);
+  assert.equal(pack.conditions.some((c) => c.id === 'cond-bad-date'), false);
+  assert.equal(pack.conditionsStatus, 'loaded');
+
+  const json = JSON.stringify(pack);
+  assert.equal(json.includes('SECRET_REVIEWER_NOTE'), false);
+  assert.equal(json.includes('reviewedBy'), false);
+  assert.equal(json.includes('admin-123'), false);
+});
+
+test('RM-301: paved waypoint GPX warns about the estimate', () => {
+  const pack = buildOfflineRoutePackage({ route: SAMPLE_ROUTE, trackSource: 'waypoints_fallback' });
+  assert.match(pack.gpxXml, /<desc>.*Waypoint estimate — unverified path.*<\/desc>/);
+  assert.doesNotMatch(pack.gpxXml, /Estimated trail corridor/);
+});

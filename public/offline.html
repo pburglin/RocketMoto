@@ -779,6 +779,16 @@
               })
             : [];
 
+          var conditionsStatus = (
+            raw.conditionsStatus === 'loaded' ||
+            raw.conditionsStatus === 'loading' ||
+            raw.conditionsStatus === 'unavailable' ||
+            raw.conditionsStatus === 'not_provided'
+          ) ? raw.conditionsStatus : 'not_provided';
+          var conditionsNote = typeof raw.conditionsNote === 'string'
+            ? raw.conditionsNote.trim().slice(0, 300)
+            : '';
+
           return {
             schemaVersion: 1,
             routeId: raw.routeId,
@@ -794,6 +804,8 @@
             gpxXml: typeof raw.gpxXml === 'string' ? raw.gpxXml : '',
             stops: stops,
             conditions: conditions,
+            conditionsStatus: conditionsStatus,
+            conditionsNote: conditionsNote,
             licenseNotice: typeof raw.licenseNotice === 'string' ? raw.licenseNotice.slice(0, 500) : '',
             downloadedAt: typeof raw.downloadedAt === 'string' ? raw.downloadedAt : '',
             sizeBytes: typeof raw.sizeBytes === 'number' && Number.isFinite(raw.sizeBytes) ? raw.sizeBytes : 0,
@@ -1084,8 +1096,89 @@
           rideStopsContainer.appendChild(list);
         }
 
+        function getPackConditionsMeta(pack, nowMs) {
+          var status = pack && pack.conditionsStatus ? pack.conditionsStatus : 'not_provided';
+          var savedNote = pack && typeof pack.conditionsNote === 'string' ? pack.conditionsNote.trim() : '';
+          var list = (pack && Array.isArray(pack.conditions)) ? pack.conditions : [];
+          var datedConditions = list.filter(function (c) { return c && c.expiresAt; });
+          var hasExpired = datedConditions.some(function (c) { return isConditionExpired(c, nowMs); });
+          var allDatedExpired = datedConditions.length > 0 && datedConditions.every(function (c) { return isConditionExpired(c, nowMs); });
+
+          if (status === 'unavailable') {
+            return {
+              status: status,
+              badgeText: 'Conditions unavailable',
+              badgeCls: 'warn',
+              note: savedNote || 'Public conditions were unavailable when this package was saved. Verify official closures before riding.',
+              isExpired: hasExpired,
+            };
+          }
+          if (status === 'loading') {
+            return {
+              status: status,
+              badgeText: 'Conditions incomplete',
+              badgeCls: 'warn',
+              note: savedNote || 'Public conditions were still loading when this package was saved. Verify official closures before riding.',
+              isExpired: hasExpired,
+            };
+          }
+          if (allDatedExpired) {
+            return {
+              status: status,
+              badgeText: 'Conditions expired',
+              badgeCls: 'warn',
+              note: 'Saved condition notices have expired since this package was downloaded. Conditions are not fresh — verify official closures before riding.',
+              isExpired: true,
+            };
+          }
+          if (hasExpired) {
+            return {
+              status: status,
+              badgeText: 'Some conditions expired',
+              badgeCls: 'warn',
+              note: 'One or more saved condition notices have expired since download. Do not rely on this package for current conditions; verify official closures before riding.',
+              isExpired: true,
+            };
+          }
+          if (status === 'loaded') {
+            return {
+              status: status,
+              badgeText: 'Saved public conditions',
+              badgeCls: 'info',
+              note: savedNote || 'Snapshot saved with this package. Verify official closures before riding.',
+              isExpired: false,
+            };
+          }
+          return {
+            status: 'not_provided',
+            badgeText: 'Conditions status unknown',
+            badgeCls: 'warn',
+            note: savedNote || 'Conditions status was not recorded for this older package. Verify official closures before riding.',
+            isExpired: false,
+          };
+        }
+
         function renderConditions(pack) {
           clearChildren(rideConditionsContainer);
+          var nowMs = Date.now();
+          var meta = getPackConditionsMeta(pack, nowMs);
+
+          var statusWrap = document.createElement('div');
+          statusWrap.className = 'item-card';
+          var statusRow = document.createElement('div');
+          statusRow.className = 'badge-row';
+          var statusBadge = document.createElement('span');
+          statusBadge.className = 'badge ' + meta.badgeCls;
+          statusBadge.textContent = meta.badgeText;
+          statusRow.appendChild(statusBadge);
+          statusWrap.appendChild(statusRow);
+
+          var statusNote = document.createElement('p');
+          statusNote.className = 'pack-meta';
+          statusNote.textContent = meta.note;
+          statusWrap.appendChild(statusNote);
+          rideConditionsContainer.appendChild(statusWrap);
+
           if (!pack.conditions || pack.conditions.length === 0) {
             var empty = document.createElement('p');
             empty.className = 'pack-meta';
@@ -1093,7 +1186,6 @@
             rideConditionsContainer.appendChild(empty);
             return;
           }
-          var nowMs = Date.now();
           var list = document.createElement('ul');
           list.className = 'item-list';
           pack.conditions.forEach(function (cond) {
@@ -1509,6 +1601,11 @@
               stBadge.textContent = pack.stops.length + (pack.stops.length === 1 ? ' stop' : ' stops');
               badges.appendChild(stBadge);
             }
+            var condMeta = getPackConditionsMeta(pack, Date.now());
+            var cStatusBadge = document.createElement('span');
+            cStatusBadge.className = 'badge ' + condMeta.badgeCls;
+            cStatusBadge.textContent = condMeta.badgeText;
+            badges.appendChild(cStatusBadge);
             if (pack.conditions && pack.conditions.length > 0) {
               var coBadge = document.createElement('span');
               coBadge.className = 'badge course';
@@ -1524,7 +1621,12 @@
               }));
             }
 
-            if (pack.conditions && pack.conditions.length > 0) {
+            if (condMeta.status === 'unavailable' || condMeta.status === 'loading' || condMeta.isExpired) {
+              var condNoteEl = document.createElement('div');
+              condNoteEl.className = 'pack-meta';
+              condNoteEl.textContent = condMeta.note;
+              card.appendChild(condNoteEl);
+            } else if (pack.conditions && pack.conditions.length > 0) {
               var latest = pack.conditions[0];
               var cond = document.createElement('div');
               cond.className = 'pack-meta';

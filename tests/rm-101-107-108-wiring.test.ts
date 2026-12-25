@@ -5,7 +5,11 @@ import { readFileSync } from 'node:fs';
 test('RouteDetails wires RM-101, RM-107, RM-108, dedicated CSS, and RideExtras extension slot', () => {
   const src = readFileSync('src/pages/RouteDetails.tsx', 'utf8');
   assert.match(src, /import \{ RideExtras \} from '\.\.\/components\/RideExtras'/);
-  assert.match(src, /<RideExtras route=\{route\} \/>/);
+  const rideExtras = src.match(/<RideExtras\b[^>]*\/>/)?.[0];
+  assert.ok(rideExtras);
+  for (const prop of ['route', 'calculatedRoad', 'provenance', 'conditions', 'conditionsSupported', 'conditionsLoading', 'conditionsError']) {
+    assert.match(rideExtras, new RegExp(`\\s${prop}=\\{${prop}\\}`));
+  }
   assert.match(src, /RouteConfidencePanel/);
   assert.match(src, /RideBriefingPanel/);
   assert.match(src, /RouteConditionsPanel/);

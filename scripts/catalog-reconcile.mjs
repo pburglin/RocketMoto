@@ -695,18 +695,51 @@ function buildCumulativeTrackMeters(points) {
   return { cum, totalMeters: cum[cum.length - 1] ?? 0, maxGapMeters, gaps };
 }
 
-function projectWaypointToTrack(wp, points, cum) {
+function collectTrackCandidates(wp, points, cum, missMeters) {
   let bestDist = Infinity;
   let bestPos = 0;
+  const feasible = [];
+
   for (let i = 1; i < points.length; i += 1) {
     const proj = projectPointToSegment(wp, points[i - 1], points[i]);
+    const segLen = cum[i] - cum[i - 1];
+    const pos = cum[i - 1] + proj.t * segLen;
     if (proj.distanceMeters < bestDist) {
       bestDist = proj.distanceMeters;
-      const segLen = cum[i] - cum[i - 1];
-      bestPos = cum[i - 1] + proj.t * segLen;
+      bestPos = pos;
+    }
+    if (proj.distanceMeters <= missMeters) {
+      feasible.push({ distanceMeters: proj.distanceMeters, positionMeters: pos });
     }
   }
-  return { distanceMeters: bestDist, positionMeters: bestPos };
+
+  return {
+    nearest: { distanceMeters: bestDist, positionMeters: bestPos },
+    feasible,
+  };
+}
+
+function findMonotoneMatch(feasibleByWaypoint, thresholdMeters, orderToleranceMeters) {
+  let reachablePos = -Infinity;
+  const matches = [];
+  for (let i = 0; i < feasibleByWaypoint.length; i += 1) {
+    const cands = feasibleByWaypoint[i];
+    let matched = null;
+    for (let j = 0; j < cands.length; j += 1) {
+      const c = cands[j];
+      if (
+        c.distanceMeters <= thresholdMeters &&
+        c.positionMeters + orderToleranceMeters >= reachablePos
+      ) {
+        matched = c;
+        break;
+      }
+    }
+    if (!matched) return null;
+    reachablePos = matched.positionMeters;
+    matches.push(matched);
+  }
+  return matches;
 }
 
 function evaluateWaypointOrder(waypoints, points, options) {
@@ -721,58 +754,166 @@ function evaluateWaypointOrder(waypoints, points, options) {
     totalMeters >= 100 &&
     haversineMeters(points[0], points[points.length - 1]) <= loopEndToleranceMeters;
 
-  const positions = [];
-  let maxErrorMeters = 0;
-  let missedWaypointCount = 0;
+  const entryOffsetMeters = haversineMeters(waypoints[0], points[0]);
+  const exitOffsetMeters = haversineMeters(
+    waypoints[waypoints.length - 1],
+    points[points.length - 1],
+  );
+
+  const feasibleByWaypoint = [];
+  const nearestByWaypoint = [];
+  let maxGlobalError = 0;
 
   for (let i = 0; i < waypoints.length; i += 1) {
     const wp = waypoints[i];
-    const best = projectWaypointToTrack(wp, points, cum);
-    let pos = best.positionMeters;
-
-    if (isLoopEnds && totalMeters > 0) {
-      if (i === 0 && pos >= totalMeters - loopEndToleranceMeters) {
-        const startDist = haversineMeters(wp, points[0]);
-        if (startDist <= Math.max(missMeters, best.distanceMeters + 10)) {
-          pos = 0;
-        }
-      } else if (i === waypoints.length - 1 && pos <= loopEndToleranceMeters) {
-        const endDist = haversineMeters(wp, points[points.length - 1]);
-        if (endDist <= Math.max(missMeters, best.distanceMeters + 10)) {
-          pos = totalMeters;
-        }
-      }
-    }
-
-    positions.push(pos);
-    if (best.distanceMeters > maxErrorMeters) {
-      maxErrorMeters = best.distanceMeters;
-    }
-    if (best.distanceMeters > missMeters) {
-      missedWaypointCount += 1;
+    const { nearest, feasible } = collectTrackCandidates(wp, points, cum, missMeters);
+    feasibleByWaypoint.push(feasible);
+    nearestByWaypoint.push(nearest);
+    if (nearest.distanceMeters > maxGlobalError) {
+      maxGlobalError = nearest.distanceMeters;
     }
   }
 
+  let reachablePos = -Infinity;
+  let missedWaypointCount = 0;
   let outOfOrderCount = 0;
-  for (let i = 1; i < positions.length; i += 1) {
-    if (positions[i] + orderToleranceMeters < positions[i - 1]) {
-      outOfOrderCount += 1;
+  const orderedMatches = [];
+  const statusByWaypoint = [];
+
+  for (let i = 0; i < waypoints.length; i += 1) {
+    const feasible = feasibleByWaypoint[i];
+    if (feasible.length === 0) {
+      missedWaypointCount += 1;
+      orderedMatches.push(null);
+      statusByWaypoint.push({ missed: true, outOfOrder: false });
+      continue;
     }
+
+    let matched = null;
+    for (let j = 0; j < feasible.length; j += 1) {
+      const c = feasible[j];
+      if (c.positionMeters + orderToleranceMeters >= reachablePos) {
+        matched = c;
+        break;
+      }
+    }
+
+    if (matched) {
+      reachablePos = matched.positionMeters;
+      orderedMatches.push(matched);
+      statusByWaypoint.push({ missed: false, outOfOrder: false });
+    } else {
+      outOfOrderCount += 1;
+      orderedMatches.push(null);
+      statusByWaypoint.push({ missed: false, outOfOrder: true });
+    }
+  }
+
+  let finalMatches = orderedMatches;
+  let maxErrorMeters = maxGlobalError;
+
+  if (missedWaypointCount === 0 && outOfOrderCount === 0) {
+    let hi = 0;
+    for (const m of orderedMatches) {
+      if (m && m.distanceMeters > hi) hi = m.distanceMeters;
+    }
+    const lo = maxGlobalError;
+    if (hi - lo > 0.5) {
+      const atLo = findMonotoneMatch(feasibleByWaypoint, lo, orderToleranceMeters);
+      if (atLo) {
+        finalMatches = atLo;
+      } else {
+        let low = lo;
+        let high = Math.min(missMeters, hi);
+        for (let iter = 0; iter < 12 && high - low > 0.5; iter += 1) {
+          const mid = (low + high) / 2;
+          const attempt = findMonotoneMatch(feasibleByWaypoint, mid, orderToleranceMeters);
+          if (attempt) {
+            finalMatches = attempt;
+            high = mid;
+          } else {
+            low = mid;
+          }
+        }
+      }
+    }
+    maxErrorMeters = 0;
+    for (const m of finalMatches) {
+      if (m && m.distanceMeters > maxErrorMeters) {
+        maxErrorMeters = m.distanceMeters;
+      }
+    }
+  }
+
+  const lastIdx = waypoints.length - 1;
+  const waypointEvidence = [];
+  for (let i = 0; i < waypoints.length; i += 1) {
+    const nearest = nearestByWaypoint[i];
+    const matched = finalMatches[i];
+    const state = statusByWaypoint[i];
+    const entry = {
+      index: i,
+      nearestDistanceMeters: Number(nearest.distanceMeters.toFixed(1)),
+      orderedDistanceMeters: matched ? Number(matched.distanceMeters.toFixed(1)) : null,
+      nearestPositionMeters: Number(nearest.positionMeters.toFixed(1)),
+      orderedPositionMeters: matched ? Number(matched.positionMeters.toFixed(1)) : null,
+      missed: state.missed,
+      outOfOrder: state.outOfOrder,
+    };
+    if (i === 0) {
+      entry.endpointOffsetMeters = Number(entryOffsetMeters.toFixed(1));
+    } else if (i === lastIdx) {
+      entry.endpointOffsetMeters = Number(exitOffsetMeters.toFixed(1));
+    }
+    waypointEvidence.push(entry);
   }
 
   return {
     isLoopEnds,
+    entryOffsetMeters,
+    exitOffsetMeters,
     maxErrorMeters,
     missedWaypointCount,
     outOfOrderCount,
+    waypointEvidence,
   };
 }
 
+function isBetterDirectionCandidate(candidate, current, missMeters) {
+  if (candidate.outOfOrderCount !== current.outOfOrderCount) {
+    return candidate.outOfOrderCount < current.outOfOrderCount;
+  }
+  if (candidate.missedWaypointCount !== current.missedWaypointCount) {
+    return candidate.missedWaypointCount < current.missedWaypointCount;
+  }
+  const candEndpointOver =
+    (candidate.entryOffsetMeters > missMeters ? 1 : 0) +
+    (candidate.exitOffsetMeters > missMeters ? 1 : 0);
+  const currEndpointOver =
+    (current.entryOffsetMeters > missMeters ? 1 : 0) +
+    (current.exitOffsetMeters > missMeters ? 1 : 0);
+  if (candEndpointOver !== currEndpointOver) {
+    return candEndpointOver < currEndpointOver;
+  }
+  if (candidate.maxErrorMeters + 1 < current.maxErrorMeters) {
+    return true;
+  }
+  if (current.maxErrorMeters + 1 < candidate.maxErrorMeters) {
+    return false;
+  }
+  const candEndMax = Math.max(candidate.entryOffsetMeters, candidate.exitOffsetMeters);
+  const currEndMax = Math.max(current.entryOffsetMeters, current.exitOffsetMeters);
+  return candEndMax + 1 < currEndMax;
+}
+
 /**
- * RM-003 path audit: compares every shaping waypoint in order against the
- * decoded public track using nearest segment projection. Handles loop ends and
- * reversed tracks, reports max error, out-of-order count, missing/invalid path,
- * and excessive gaps. Never infers verification and never emits raw coordinates.
+ * RM-003 path audit: checks monotone ordered feasibility of every shaping
+ * waypoint against the decoded public track, supporting repeated visits,
+ * out-and-back tracks, loop ends, and reversed tracks. Reports entry/exit
+ * endpoint offsets from actual track ends independently, max error,
+ * out-of-order count, excessive gaps, and compact index/distance-only
+ * per-waypoint evidence for flagged routes. Never infers verification and
+ * never emits raw coordinates.
  */
 function auditDecodedPath(route, options = {}) {
   const safeRoute = route && typeof route === 'object' ? route : {};
@@ -839,6 +980,8 @@ function auditDecodedPath(route, options = {}) {
       invalidWaypointCount,
       decodedPoints: Array.isArray(rawPoints) ? rawPoints.length : 0,
       maxErrorMeters: null,
+      entryOffsetMeters: null,
+      exitOffsetMeters: null,
       missedWaypointCount: 0,
       outOfOrderCount: 0,
       maxGapMeters: null,
@@ -847,6 +990,7 @@ function auditDecodedPath(route, options = {}) {
       inferredVerification: false,
       needsReview: true,
       flags,
+      waypointEvidence: [],
     };
   }
 
@@ -869,6 +1013,8 @@ function auditDecodedPath(route, options = {}) {
       invalidWaypointCount,
       decodedPoints: points.length,
       maxErrorMeters: null,
+      entryOffsetMeters: null,
+      exitOffsetMeters: null,
       missedWaypointCount: 0,
       outOfOrderCount: 0,
       maxGapMeters: Number(maxGapMeters.toFixed(1)),
@@ -877,6 +1023,7 @@ function auditDecodedPath(route, options = {}) {
       inferredVerification: false,
       needsReview: true,
       flags,
+      waypointEvidence: [],
     };
   }
 
@@ -887,16 +1034,16 @@ function auditDecodedPath(route, options = {}) {
 
   let chosen = fwd;
   let matchedDirection = 'forward';
-  if (
-    rev.outOfOrderCount < fwd.outOfOrderCount ||
-    (rev.outOfOrderCount === fwd.outOfOrderCount && rev.maxErrorMeters + 1 < fwd.maxErrorMeters)
-  ) {
+  if (isBetterDirectionCandidate(rev, fwd, missMeters)) {
     chosen = rev;
     matchedDirection = 'reverse';
   }
 
   if (chosen.missedWaypointCount > 0) flags.push('waypoint_miss_gt_250m');
   if (chosen.outOfOrderCount > 0) flags.push('waypoint_out_of_order');
+  if (chosen.entryOffsetMeters > missMeters || chosen.exitOffsetMeters > missMeters) {
+    flags.push('endpoint_offset_gt_250m');
+  }
 
   const needsReview = flags.length > 0;
   return {
@@ -908,6 +1055,8 @@ function auditDecodedPath(route, options = {}) {
     invalidWaypointCount,
     decodedPoints: points.length,
     maxErrorMeters: Number(chosen.maxErrorMeters.toFixed(1)),
+    entryOffsetMeters: Number(chosen.entryOffsetMeters.toFixed(1)),
+    exitOffsetMeters: Number(chosen.exitOffsetMeters.toFixed(1)),
     missedWaypointCount: chosen.missedWaypointCount,
     outOfOrderCount: chosen.outOfOrderCount,
     maxGapMeters: Number(maxGapMeters.toFixed(1)),
@@ -916,6 +1065,7 @@ function auditDecodedPath(route, options = {}) {
     inferredVerification: false,
     needsReview,
     flags,
+    waypointEvidence: needsReview ? chosen.waypointEvidence : [],
   };
 }
 
@@ -938,6 +1088,7 @@ function summarizePathAudit(routes, options = {}) {
   let missingPathCount = 0;
   let invalidPathCount = 0;
   let missOver250mCount = 0;
+  let endpointOffsetOver250mCount = 0;
   let outOfOrderCount = 0;
   let excessiveGapRouteCount = 0;
   let reversedCount = 0;
@@ -952,6 +1103,12 @@ function summarizePathAudit(routes, options = {}) {
     if (pa.status === 'missing_path') missingPathCount += 1;
     if (pa.status === 'invalid_path') invalidPathCount += 1;
     if (pa.missedWaypointCount > 0) missOver250mCount += 1;
+    if (
+      (Number.isFinite(pa.entryOffsetMeters) && pa.entryOffsetMeters > missMeters) ||
+      (Number.isFinite(pa.exitOffsetMeters) && pa.exitOffsetMeters > missMeters)
+    ) {
+      endpointOffsetOver250mCount += 1;
+    }
     if (pa.outOfOrderCount > 0) outOfOrderCount += 1;
     if (pa.excessiveGapCount > 0) excessiveGapRouteCount += 1;
     if (pa.matchedDirection === 'reverse') reversedCount += 1;
@@ -973,6 +1130,8 @@ function summarizePathAudit(routes, options = {}) {
       invalidWaypointCount: pa.invalidWaypointCount,
       decodedPoints: pa.decodedPoints,
       maxErrorMeters: pa.maxErrorMeters,
+      entryOffsetMeters: pa.entryOffsetMeters,
+      exitOffsetMeters: pa.exitOffsetMeters,
       missedWaypointCount: pa.missedWaypointCount,
       outOfOrderCount: pa.outOfOrderCount,
       maxGapMeters: pa.maxGapMeters,
@@ -981,6 +1140,7 @@ function summarizePathAudit(routes, options = {}) {
       inferredVerification: false,
       needsReview: pa.needsReview,
       flags: pa.flags,
+      waypointEvidence: pa.waypointEvidence,
     });
   }
 
@@ -992,6 +1152,7 @@ function summarizePathAudit(routes, options = {}) {
     missingPathCount,
     invalidPathCount,
     missOver250mCount,
+    endpointOffsetOver250mCount,
     outOfOrderCount,
     excessiveGapRouteCount,
     reversedCount,
@@ -2370,7 +2531,7 @@ async function main() {
     console.log(`RM-001 AZ additions=${ls.rm001Progress.azAdditions.current}/${RM001_TARGETS.AZ_ADDITIONS}, West additions=${ls.rm001Progress.westAdditions.current}/${RM001_TARGETS.WEST_COMBINED_ADDITIONS}`);
     console.log(`RM-002 remaining=${ls.rm002TotalRemaining} (FR:${ls.rm002Progress.FR.remaining}, GB:${ls.rm002Progress.GB.remaining}, NL:${ls.rm002Progress.NL.remaining}, MA:${ls.rm002Progress.MA.remaining}, TR:${ls.rm002Progress.TR.remaining}, CN:${ls.rm002Progress.CN.remaining}, ID:${ls.rm002Progress.ID.remaining})`);
     console.log(`RM-107 coverage (${ls.rm107Coverage.targetPercent}% target): fieldsMeeting=${ls.rm107Coverage.fieldsMeetingTargetCount}/${RM107_COVERAGE_FIELDS.length}, routesMeeting=${ls.rm107Coverage.routesMeetingTargetCount}/${ls.rm107Coverage.totalRoutes}, avg=${ls.rm107Coverage.averageRouteCoveragePercent}%`);
-    console.log(`Path audit: audited=${ls.pathAudit.auditedCount}/${ls.pathAudit.totalRoutes}, miss>250m=${ls.pathAudit.missOver250mCount}, outOfOrder=${ls.pathAudit.outOfOrderCount}, excessiveGaps=${ls.pathAudit.excessiveGapRouteCount}, missing=${ls.pathAudit.missingPathCount}, flagged=${ls.pathAudit.flaggedCount}`);
+    console.log(`Path audit: audited=${ls.pathAudit.auditedCount}/${ls.pathAudit.totalRoutes}, miss>250m=${ls.pathAudit.missOver250mCount}, endpointOffset>250m=${ls.pathAudit.endpointOffsetOver250mCount}, outOfOrder=${ls.pathAudit.outOfOrderCount}, excessiveGaps=${ls.pathAudit.excessiveGapRouteCount}, missing=${ls.pathAudit.missingPathCount}, flagged=${ls.pathAudit.flaggedCount}`);
     console.log(`FR300 matches=${ls.fr300Check.length}, geometryFlagged=${ls.geometryAudit.flaggedCount}, badPhotos=${ls.badPhotoAudit.length}, bannedAccess=${ls.accessRejectionsCheck.length}`);
   }
 }

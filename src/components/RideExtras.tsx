@@ -74,11 +74,25 @@ import {
   type OfflineRoutePackage,
   type OfflineStorageSummary,
 } from '../lib/offlinePacks';
+import {
+  filterPublicConditionsForOfflinePack,
+  resolveOfflineConditionsStatus,
+  resolveOfflineTrackSource,
+} from '../lib/offlinePackInputs';
+import type { RouteCondition } from '../lib/routeConditions';
+import type { RouteProvenanceMeta } from '../lib/routeConfidence';
+import type { RoadRouteResult } from '../lib/routing';
 import type { LatLng, RouteItem } from '../types';
 import '../styles/rideExtras.css';
 
 export interface RideExtrasProps {
   route: RouteItem;
+  calculatedRoad?: RoadRouteResult | null;
+  provenance?: RouteProvenanceMeta | null;
+  conditions?: readonly RouteCondition[];
+  conditionsSupported?: boolean;
+  conditionsLoading?: boolean;
+  conditionsError?: string | null;
 }
 
 type ExtrasTab = 'planner' | 'stops' | 'offline';
@@ -367,11 +381,29 @@ function VectorTrackMap({ trackPoints, waypoints, stops, userPos, nearestPoint }
   );
 }
 
-export function RideExtras({ route }: RideExtrasProps) {
+export function RideExtras({
+  route,
+  calculatedRoad,
+  provenance,
+  conditions,
+  conditionsSupported,
+  conditionsLoading,
+  conditionsError,
+}: RideExtrasProps) {
   const { state, activeLocation, distanceUnit, activeUser, notify } = useApp();
   const garage = useGarage();
   const activeBike = garage?.activeBike ?? null;
   const planScopeId = activeUser?.id ?? 'guest';
+
+  const waypointsKey = route.waypoints
+    .map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`)
+    .join(';');
+  const routeKey = `${route.id}::${waypointsKey}`;
+  const routeKeyRef = useRef(routeKey);
+  routeKeyRef.current = routeKey;
+  const hasExternalRoadProp = calculatedRoad !== undefined;
+  const waypointsRef = useRef(route.waypoints);
+  waypointsRef.current = route.waypoints;
 
   const [activeTab, setActiveTab] = useState<ExtrasTab>('planner');
   const [cachedGeometry, setCachedGeometry] = useState<LatLng[] | null>(null);
@@ -438,12 +470,22 @@ export function RideExtras({ route }: RideExtrasProps) {
 
   useEffect(() => {
     setStopsResult(null);
+    setStopsLoading(false);
     setWeatherResult(null);
+    setWeatherLoading(false);
     setCachedGeometry(null);
     setOfflineError(null);
-    if (route.id && route.waypoints.length >= 2) {
+    setGpsPos(null);
+    setGpsAccuracy(null);
+    setGpsTimestamp(null);
+    setGpsError(null);
+    // Avoid duplicate loadRouteRoadCache when RouteDetails already passes calculatedRoad.
+    if (hasExternalRoadProp) {
+      return undefined;
+    }
+    if (route.id && waypointsRef.current.length >= 2) {
       const controller = new AbortController();
-      loadRouteRoadCache(route.id, route.waypoints, { signal: controller.signal })
+      loadRouteRoadCache(route.id, waypointsRef.current, { signal: controller.signal })
         .then((cached) => {
           if (!controller.signal.aborted && cached?.geometry?.length) {
             setCachedGeometry(cached.geometry);
@@ -455,7 +497,7 @@ export function RideExtras({ route }: RideExtrasProps) {
       return () => controller.abort();
     }
     return undefined;
-  }, [route.id, route.waypoints]);
+  }, [route.id, waypointsKey, hasExternalRoadProp]);
 
   useEffect(() => {
     void estimateNavigatorStorage().then((est) => {
@@ -463,11 +505,34 @@ export function RideExtras({ route }: RideExtrasProps) {
     });
   }, [storageSummary.count]);
 
-  const effectiveTrackPoints = useMemo<LatLng[]>(() => {
-    if (cachedGeometry && cachedGeometry.length >= 2) return cachedGeometry;
-    if (route.waypoints.length >= 2) return route.waypoints;
-    return [route.startPoint, route.endPoint];
-  }, [cachedGeometry, route.waypoints, route.startPoint, route.endPoint]);
+  const resolvedTrack = useMemo(
+    () =>
+      resolveOfflineTrackSource({
+        route,
+        provenance,
+        calculatedRoad: hasExternalRoadProp ? calculatedRoad : null,
+        cachedGeometry: hasExternalRoadProp ? null : cachedGeometry,
+      }),
+    [route, provenance, hasExternalRoadProp, calculatedRoad, cachedGeometry],
+  );
+
+  const effectiveTrackPoints = resolvedTrack.trackPoints;
+
+  const publicPackConditions = useMemo(
+    () => filterPublicConditionsForOfflinePack(conditions),
+    [conditions],
+  );
+
+  const packConditionsMeta = useMemo(
+    () =>
+      resolveOfflineConditionsStatus({
+        conditions,
+        supported: conditionsSupported,
+        loading: conditionsLoading,
+        error: conditionsError,
+      }),
+    [conditions, conditionsSupported, conditionsLoading, conditionsError],
+  );
 
   const resolvedOrigin = useMemo<{ label: string; coords: LatLng } | null>(() => {
     if (originPreset === 'active') {
@@ -639,6 +704,7 @@ export function RideExtras({ route }: RideExtrasProps) {
   };
 
   const handleLoadStops = async () => {
+    const reqKey = routeKeyRef.current;
     setStopsLoading(true);
     try {
       const res = await fetchRouteStops(
@@ -647,9 +713,13 @@ export function RideExtras({ route }: RideExtrasProps) {
         route.distanceKm,
         route.durationMinutes,
       );
-      setStopsResult(res);
+      if (routeKeyRef.current === reqKey) {
+        setStopsResult(res);
+      }
     } finally {
-      setStopsLoading(false);
+      if (routeKeyRef.current === reqKey) {
+        setStopsLoading(false);
+      }
     }
   };
 
@@ -673,6 +743,7 @@ export function RideExtras({ route }: RideExtrasProps) {
   );
 
   const handleLoadWeather = async () => {
+    const reqKey = routeKeyRef.current;
     setWeatherLoading(true);
     try {
       const parsedDeparture = new Date(departureLocal);
@@ -685,9 +756,13 @@ export function RideExtras({ route }: RideExtrasProps) {
         route.durationMinutes,
         departureIso,
       );
-      setWeatherResult(res);
+      if (routeKeyRef.current === reqKey) {
+        setWeatherResult(res);
+      }
     } finally {
-      setWeatherLoading(false);
+      if (routeKeyRef.current === reqKey) {
+        setWeatherLoading(false);
+      }
     }
   };
 
@@ -696,7 +771,11 @@ export function RideExtras({ route }: RideExtrasProps) {
     const pack = buildOfflineRoutePackage({
       route,
       trackPoints: effectiveTrackPoints,
+      trackSource: resolvedTrack.source,
       stops: stopsResult?.stops ?? [],
+      conditions: publicPackConditions,
+      conditionsStatus: packConditionsMeta.status,
+      conditionsNote: packConditionsMeta.note,
     });
     const saved = saveOfflinePack(pack);
     setStorageSummary(saved.summary);
@@ -1406,7 +1485,11 @@ export function RideExtras({ route }: RideExtrasProps) {
                 const pack = currentSavedPack ?? buildOfflineRoutePackage({
                   route,
                   trackPoints: effectiveTrackPoints,
+                  trackSource: resolvedTrack.source,
                   stops: stopsResult?.stops ?? [],
+                  conditions: publicPackConditions,
+                  conditionsStatus: packConditionsMeta.status,
+                  conditionsNote: packConditionsMeta.note,
                 });
                 downloadTextFile(sanitizeGpxFilename(route.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8');
               }}
@@ -1414,6 +1497,18 @@ export function RideExtras({ route }: RideExtrasProps) {
               <Download size={14} aria-hidden="true" />
               Export GPX
             </button>
+          </div>
+
+          <div className="re-timestamp" role="status">
+            Track source: <strong>{resolvedTrack.label}</strong> ({effectiveTrackPoints.length} pts)
+            {' · '}
+            {packConditionsMeta.status === 'unavailable'
+              ? `Conditions unavailable: ${packConditionsMeta.note}`
+              : packConditionsMeta.status === 'loading'
+                ? 'Conditions loading — only route guidance notice included until loaded.'
+                : packConditionsMeta.status === 'not_provided'
+                  ? 'Conditions not provided — only route guidance notice included.'
+                  : `${publicPackConditions.length} active public dated condition(s) ready to pack.`}
           </div>
 
           {offlineError && (
@@ -1451,7 +1546,10 @@ export function RideExtras({ route }: RideExtrasProps) {
                     <div>
                       <strong>{normalizeDisplayText(pack.title)}</strong>
                       <div className="re-timestamp">
-                        Saved {new Date(pack.downloadedAt).toLocaleString()} · {formatBytes(pack.sizeBytes)} · {pack.trackPoints.length} track pts · {pack.stops.length} stops · {pack.conditions.length} dated notice(s)
+                        Saved {new Date(pack.downloadedAt).toLocaleString()} · {formatBytes(pack.sizeBytes)} · {pack.trackPoints.length} track pts ({pack.pathStatus.replace('_', ' ')}) · {pack.stops.length} stops · {pack.conditions.length} dated notice(s)
+                        {pack.conditionsStatus === 'unavailable' && ' · public conditions unavailable'}
+                        {pack.conditionsStatus === 'loading' && ' · public conditions were still loading'}
+                        {pack.conditionsStatus === 'not_provided' && ' · public conditions not provided'}
                       </div>
                     </div>
                     <div className="re-actions-row">
@@ -1612,7 +1710,11 @@ export function RideExtras({ route }: RideExtrasProps) {
                 const pack = currentSavedPack ?? buildOfflineRoutePackage({
                   route,
                   trackPoints: rideTrack,
+                  trackSource: resolvedTrack.source,
                   stops: rideStops,
+                  conditions: publicPackConditions,
+                  conditionsStatus: packConditionsMeta.status,
+                  conditionsNote: packConditionsMeta.note,
                 });
                 downloadTextFile(sanitizeGpxFilename(route.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8');
               }}

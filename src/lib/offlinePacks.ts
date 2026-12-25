@@ -1,8 +1,14 @@
 import { haversineKm } from './geo.ts';
-import { decodePolyline5 } from './polyline.ts';
-import { buildGpxTrackXml, isUnverifiedTrailEstimate } from './trailFidelity.ts';
+import {
+  decodeValidatedRouteRoadCache,
+  isTrackContinuousWithRoute,
+  sanitizeLatLngArray,
+  type OfflineConditionsStatus,
+  type OfflineTrackSourceKind,
+} from './offlinePackInputs.ts';
+import { isValidTrack } from './routeConfidence.ts';
+import { buildGpxTrackXml, isTrailRoute } from './trailFidelity.ts';
 import type { PathStatus, StorageLike } from './ridePlanner.ts';
-import { resolvePathStatus } from './ridePlanner.ts';
 import type { RouteStop } from './stopsWeather.ts';
 import type { LatLng, RouteItem } from '../types.ts';
 
@@ -28,11 +34,14 @@ export interface OfflineRoutePackage {
   peakElevationFt: number;
   roadNotes: string;
   pathStatus: PathStatus;
+  trackSource?: OfflineTrackSourceKind;
   trackPoints: LatLng[];
   waypoints: LatLng[];
   gpxXml: string;
   stops: RouteStop[];
   conditions: OfflineConditionItem[];
+  conditionsStatus?: OfflineConditionsStatus;
+  conditionsNote?: string;
   licenseNotice: string;
   downloadedAt: string;
   sizeBytes: number;
@@ -97,36 +106,60 @@ function utf8Bytes(text: string): number {
 export function buildOfflineRoutePackage(params: {
   route: RouteItem;
   trackPoints?: LatLng[] | null;
+  trackSource?: OfflineTrackSourceKind;
   stops?: readonly RouteStop[];
   conditions?: readonly OfflineConditionItem[];
+  conditionsStatus?: OfflineConditionsStatus;
+  conditionsNote?: string;
   downloadedAt?: string;
 }): OfflineRoutePackage {
   const { route, stops = [], conditions = [] } = params;
   const downloadedAt = params.downloadedAt ?? new Date().toISOString();
+  const downloadedAtMs = Number.isFinite(Date.parse(downloadedAt)) ? Date.parse(downloadedAt) : Date.now();
 
-  let resolvedTrack: LatLng[] = [];
-  if (Array.isArray(params.trackPoints) && params.trackPoints.length >= 2) {
-    resolvedTrack = params.trackPoints.map((p) => ({ lat: p.lat, lng: p.lng }));
-  } else if (route.roadCache?.polyline) {
-    const decoded = decodePolyline5(route.roadCache.polyline);
-    if (decoded.length >= 2) {
-      resolvedTrack = decoded;
-    }
+  const waypoints = sanitizeLatLngArray(route.waypoints.length ? route.waypoints : [route.startPoint, route.endPoint]);
+  const fallbackTrack = waypoints.length >= 2
+    ? waypoints
+    : sanitizeLatLngArray([route.startPoint, route.endPoint]);
+  const validPassedTrack = sanitizeLatLngArray(params.trackPoints);
+  const validatedRoadCache = decodeValidatedRouteRoadCache(route);
+
+  let resolvedTrack: LatLng[] = fallbackTrack;
+  let effectiveSource: OfflineTrackSourceKind = 'waypoints_fallback';
+
+  if (params.trackSource === 'preserved_gpx' && validPassedTrack.length >= 2) {
+    resolvedTrack = validPassedTrack;
+    effectiveSource = 'preserved_gpx';
+  } else if (
+    params.trackSource === 'saved_road' &&
+    validPassedTrack.length >= 2 &&
+    isTrackContinuousWithRoute(validPassedTrack, route)
+  ) {
+    resolvedTrack = validPassedTrack;
+    effectiveSource = 'saved_road';
+  } else if (params.trackSource !== 'waypoints_fallback' && validatedRoadCache) {
+    resolvedTrack = validatedRoadCache;
+    effectiveSource = 'saved_road';
   }
-  if (resolvedTrack.length < 2) {
-    resolvedTrack = route.waypoints.length >= 2
-      ? route.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }))
-      : [route.startPoint, route.endPoint];
-  }
 
-  const waypoints = route.waypoints.length > 0
-    ? route.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }))
-    : [route.startPoint, route.endPoint];
-
-  const isEstimate = isUnverifiedTrailEstimate(route, resolvedTrack);
-  const pathStatus = resolvePathStatus(route);
-
-  const gpxXml = buildGpxTrackXml(route, resolvedTrack, waypoints, { isEstimate });
+  const trail = isTrailRoute(route);
+  // Sparse fallback is never marked verified or saved_road.
+  // A road verification flag cannot attest to a separately imported GPX.
+  const pathStatus: PathStatus = effectiveSource !== 'saved_road'
+    ? 'approximate_corridor'
+    : !trail ? 'saved_road'
+    : route.trailVerified === true ? 'verified_track' : 'approximate_corridor';
+  const warning = effectiveSource === 'preserved_gpx'
+    ? '[Imported GPX — unverified path]'
+    : effectiveSource === 'waypoints_fallback' && !trail
+      ? '[Waypoint estimate — unverified path]'
+      : '';
+  const gpxXml = buildGpxTrackXml(
+    { ...route, description: [route.description, warning].filter(Boolean).join(' ') },
+    resolvedTrack,
+    waypoints,
+    { isEstimate: trail && pathStatus === 'approximate_corridor' && !warning },
+  );
 
   // Strip any unexpected fields from public stops/conditions to prevent leaking private data.
   const sanitizedStops: RouteStop[] = stops.map((s) => ({
@@ -144,6 +177,29 @@ export function buildOfflineRoutePackage(params: {
     ...(s.openingHours ? { openingHours: String(s.openingHours).slice(0, 120) } : {}),
   }));
 
+  const allowedSources = new Set<OfflineConditionItem['source']>(['official', 'community', 'route_note']);
+  const sanitizedExternalConditions: OfflineConditionItem[] = [];
+  for (const c of conditions) {
+    if (!c || !allowedSources.has(c.source)) continue;
+    const reportedMs = Date.parse(c.reportedAt);
+    if (!Number.isFinite(reportedMs)) continue;
+    if (c.expiresAt !== undefined) {
+      const expiresMs = Date.parse(c.expiresAt);
+      if (!Number.isFinite(expiresMs) || expiresMs <= downloadedAtMs) continue;
+    }
+    const label = typeof c.label === 'string' ? c.label.trim().slice(0, 100) : '';
+    const details = typeof c.details === 'string' ? c.details.trim().slice(0, 500) : '';
+    if (!label && !details) continue;
+    sanitizedExternalConditions.push({
+      id: String(c.id),
+      label,
+      details,
+      source: c.source,
+      reportedAt: c.reportedAt,
+      ...(c.expiresAt ? { expiresAt: c.expiresAt } : {}),
+    });
+  }
+
   const sanitizedConditions: OfflineConditionItem[] = [
     ...(route.roadNotes?.trim()
       ? [{
@@ -154,14 +210,7 @@ export function buildOfflineRoutePackage(params: {
           reportedAt: route.updatedAt ?? route.createdAt ?? downloadedAt,
         }]
       : []),
-    ...conditions.map((c) => ({
-      id: String(c.id),
-      label: String(c.label).slice(0, 100),
-      details: String(c.details).slice(0, 500),
-      source: c.source,
-      reportedAt: c.reportedAt,
-      ...(c.expiresAt ? { expiresAt: c.expiresAt } : {}),
-    })),
+    ...sanitizedExternalConditions,
   ];
 
   const basePack: OfflineRoutePackage = {
@@ -177,11 +226,14 @@ export function buildOfflineRoutePackage(params: {
     peakElevationFt: route.peakElevationFt,
     roadNotes: route.roadNotes,
     pathStatus,
+    trackSource: effectiveSource,
     trackPoints: resolvedTrack,
     waypoints,
     gpxXml,
     stops: sanitizedStops,
     conditions: sanitizedConditions,
+    ...(params.conditionsStatus ? { conditionsStatus: params.conditionsStatus } : {}),
+    ...(params.conditionsNote ? { conditionsNote: params.conditionsNote.slice(0, 240) } : {}),
     licenseNotice: OFFLINE_LICENSE_NOTICE,
     downloadedAt,
     sizeBytes: 0,
@@ -241,7 +293,7 @@ export function getOfflinePack(routeId: string, storage?: StorageLike): OfflineR
     const raw = target.getItem(`${OFFLINE_PACK_KEY_PREFIX}${routeId}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<OfflineRoutePackage>;
-    if (parsed.schemaVersion !== 1 || parsed.routeId !== routeId || !Array.isArray(parsed.trackPoints)) {
+    if (parsed.schemaVersion !== 1 || parsed.routeId !== routeId || !isValidTrack(parsed.trackPoints)) {
       return null;
     }
     return parsed as OfflineRoutePackage;

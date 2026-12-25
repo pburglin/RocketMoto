@@ -250,18 +250,143 @@ test('auditDecodedPath handles missing paths, malformed polylines, and invalid c
   assert.ok(badCoords.flags.includes('insufficient_waypoints'));
 });
 
+test('auditDecodedPath supports repeated visits and out-and-back tracks without order errors', () => {
+  const A = { lat: 34.350, lng: -112.350 };
+  const B = { lat: 34.360, lng: -112.340 };
+  const C = { lat: 34.370, lng: -112.330 };
+  const D = { lat: 34.370, lng: -112.310 };
+  const E = { lat: 34.355, lng: -112.300 };
+
+  const outAndBackTrack = buildPolylinePoints([A, B, C, B, A], 10);
+  const outAndBack = auditDecodedPath({
+    id: 'out-and-back-1',
+    title: 'Synthetic Out-and-Back Route',
+    waypoints: [A, B, C, B, A],
+    decodedGeometry: outAndBackTrack,
+    trailVerified: false,
+  });
+
+  assert.equal(outAndBack.hasPath, true);
+  assert.equal(outAndBack.status, 'ok');
+  assert.equal(outAndBack.outOfOrderCount, 0);
+  assert.equal(outAndBack.missedWaypointCount, 0);
+  assert.ok(outAndBack.maxErrorMeters !== null && outAndBack.maxErrorMeters < 1);
+  assert.ok(outAndBack.entryOffsetMeters !== null && outAndBack.entryOffsetMeters < 1);
+  assert.ok(outAndBack.exitOffsetMeters !== null && outAndBack.exitOffsetMeters < 1);
+  assert.deepEqual(outAndBack.flags, []);
+  assert.deepEqual(outAndBack.waypointEvidence, []);
+
+  // Lollipop / repeated-segment track: passes through B twice in valid order.
+  const repeatTrack = buildPolylinePoints([A, B, C, D, B, E], 10);
+  const repeatOk = auditDecodedPath({
+    id: 'repeat-ok-1',
+    title: 'Synthetic Repeat Visit Route',
+    waypoints: [A, B, C, D, B, E],
+    decodedGeometry: repeatTrack,
+    trailVerified: false,
+  });
+
+  assert.equal(repeatOk.hasPath, true);
+  assert.equal(repeatOk.status, 'ok');
+  assert.equal(repeatOk.outOfOrderCount, 0);
+  assert.equal(repeatOk.missedWaypointCount, 0);
+  assert.ok(repeatOk.entryOffsetMeters !== null && repeatOk.entryOffsetMeters < 1);
+  assert.ok(repeatOk.exitOffsetMeters !== null && repeatOk.exitOffsetMeters < 1);
+  assert.deepEqual(repeatOk.flags, []);
+  assert.deepEqual(repeatOk.waypointEvidence, []);
+});
+
+test('auditDecodedPath flags genuine out-of-order waypoints on repeated-segment tracks', () => {
+  const A = { lat: 34.380, lng: -112.380 };
+  const B = { lat: 34.390, lng: -112.370 };
+  const C = { lat: 34.400, lng: -112.360 };
+  const D = { lat: 34.400, lng: -112.340 };
+  const E = { lat: 34.385, lng: -112.330 };
+
+  const repeatTrack = buildPolylinePoints([A, B, C, D, B, E], 10);
+  const badOrder = auditDecodedPath({
+    id: 'repeat-bad-1',
+    title: 'Synthetic Repeat Out-of-Order Route',
+    waypoints: [A, D, C, B, E],
+    decodedGeometry: repeatTrack,
+    trailVerified: false,
+  });
+
+  assert.equal(badOrder.hasPath, true);
+  assert.equal(badOrder.status, 'flagged');
+  assert.ok(badOrder.outOfOrderCount > 0);
+  assert.ok(badOrder.flags.includes('waypoint_out_of_order'));
+  assert.equal(badOrder.waypointEvidence.length, 5);
+  assert.equal(badOrder.waypointEvidence[2].index, 2);
+  assert.equal(badOrder.waypointEvidence[2].outOfOrder, true);
+  assert.equal(badOrder.waypointEvidence[2].orderedDistanceMeters, null);
+  assert.equal(badOrder.waypointEvidence[2].orderedPositionMeters, null);
+});
+
+test('auditDecodedPath flags >250 m displaced endpoints even when later segments pass nearby', () => {
+  const A = { lat: 34.410, lng: -112.410 };
+  const A_LATE = { lat: 34.415, lng: -112.410 }; // ~556 m north of A
+  const B = { lat: 34.410, lng: -112.390 };
+  const C = { lat: 34.410, lng: -112.370 };
+  const D = { lat: 34.410, lng: -112.350 };
+  const D_EARLY = { lat: 34.405, lng: -112.350 }; // ~556 m south of D
+
+  // Track starts ~556 m away from A, passes directly over A, visits B, C, D,
+  // and ends ~556 m away from D.
+  const displacedTrack = buildPolylinePoints([A_LATE, A, B, C, D, D_EARLY], 10);
+  const result = auditDecodedPath({
+    id: 'displaced-ends-1',
+    title: 'Synthetic Displaced Endpoints Route',
+    waypoints: [A, B, C, D],
+    decodedGeometry: displacedTrack,
+    trailVerified: false,
+  });
+
+  assert.equal(result.hasPath, true);
+  assert.equal(result.status, 'flagged');
+  assert.equal(result.missedWaypointCount, 0);
+  assert.equal(result.outOfOrderCount, 0);
+  assert.ok(result.entryOffsetMeters !== null && result.entryOffsetMeters > PATH_AUDIT_MISS_METERS);
+  assert.ok(result.exitOffsetMeters !== null && result.exitOffsetMeters > PATH_AUDIT_MISS_METERS);
+  assert.ok(result.flags.includes('endpoint_offset_gt_250m'));
+  assert.equal(result.waypointEvidence.length, 4);
+  assert.equal(result.waypointEvidence[0].index, 0);
+  assert.ok(
+    typeof result.waypointEvidence[0].endpointOffsetMeters === 'number' &&
+      result.waypointEvidence[0].endpointOffsetMeters > PATH_AUDIT_MISS_METERS,
+  );
+  assert.equal(result.waypointEvidence[3].index, 3);
+  assert.ok(
+    typeof result.waypointEvidence[3].endpointOffsetMeters === 'number' &&
+      result.waypointEvidence[3].endpointOffsetMeters > PATH_AUDIT_MISS_METERS,
+  );
+});
+
 test('summarizePathAudit emits compact metrics without raw tracks or inferred verification', () => {
   const start = { lat: 34.600, lng: -112.600 };
+  const mid = { lat: 34.605, lng: -112.600 };
   const end = { lat: 34.610, lng: -112.600 };
-  const goodTrack = buildPolylinePoints([start, end], 10);
+  const goodTrack = buildPolylinePoints([start, mid, end], 10);
+  const displacedEndTrack = buildPolylinePoints(
+    [start, mid, end, { lat: 34.615, lng: -112.600 }],
+    10,
+  );
 
   const summary = summarizePathAudit([
     {
       id: 'ok-1',
       title: 'Clean Route',
       state: 'AZ',
-      waypoints: [start, end],
+      waypoints: [start, mid, end],
       decodedGeometry: goodTrack,
+      trailVerified: false,
+    },
+    {
+      id: 'end-off-1',
+      title: 'Displaced End Route',
+      state: 'AZ',
+      waypoints: [start, mid, end],
+      decodedGeometry: displacedEndTrack,
       trailVerified: false,
     },
     {
@@ -275,15 +400,30 @@ test('summarizePathAudit emits compact metrics without raw tracks or inferred ve
     },
   ]);
 
-  assert.equal(summary.totalRoutes, 2);
-  assert.equal(summary.auditedCount, 1);
+  assert.equal(summary.totalRoutes, 3);
+  assert.equal(summary.auditedCount, 2);
   assert.equal(summary.missingPathCount, 1);
-  assert.equal(summary.flaggedCount, 1);
+  assert.equal(summary.endpointOffsetOver250mCount, 1);
+  assert.equal(summary.flaggedCount, 2);
   assert.equal(summary.inferredVerificationCount, 0);
-  assert.equal(summary.routes.length, 2);
+  assert.equal(summary.routes.length, 3);
+  assert.deepEqual(summary.routes[0].waypointEvidence, []);
+  assert.equal(summary.routes[1].waypointEvidence.length, 3);
+  assert.ok(
+    summary.routes[1].exitOffsetMeters !== null &&
+      summary.routes[1].exitOffsetMeters > PATH_AUDIT_MISS_METERS,
+  );
 
   const serialized = JSON.stringify(summary);
-  for (const forbidden of ['"decodedGeometry"', '"polyline"', '"waypoints"', '"effectiveWaypoints"', '"coordinates"']) {
+  for (const forbidden of [
+    '"decodedGeometry"',
+    '"polyline"',
+    '"waypoints"',
+    '"effectiveWaypoints"',
+    '"coordinates"',
+    '"lat"',
+    '"lng"',
+  ]) {
     assert.equal(serialized.includes(forbidden), false, `summary leaked ${forbidden}`);
   }
 });

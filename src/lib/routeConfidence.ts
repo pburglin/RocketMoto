@@ -137,6 +137,14 @@ export function isValidLatLng(point: unknown): point is LatLng {
   );
 }
 
+export function isValidTrack(points: unknown): points is LatLng[] {
+  if (!Array.isArray(points) || points.length < 2) return false;
+  for (const point of points) {
+    if (!isValidLatLng(point)) return false;
+  }
+  return true;
+}
+
 export function normalizeIsoDate(raw: unknown): string | null {
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
@@ -174,8 +182,8 @@ export function isLoopTrack(points: LatLng[]): boolean {
 export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
   if (!raw || typeof raw !== 'object') return {};
   const obj = raw as Record<string, unknown>;
-  const preservedRaw = Array.isArray(obj.preservedTrack)
-    ? obj.preservedTrack.filter(isValidLatLng)
+  const preservedRaw = isValidTrack(obj.preservedTrack)
+    ? obj.preservedTrack.map(({ lat, lng }) => ({ lat, lng }))
     : null;
   const profileRaw = Array.isArray(obj.elevationProfile)
     ? obj.elevationProfile
@@ -271,17 +279,17 @@ export function assessRouteConfidence(
   provenance: RouteProvenanceMeta = {},
 ): RouteConfidenceAssessment {
   const isTrail = isTrailRoute(route);
-  const hasMatchedRoad = Array.isArray(roadGeometry) && roadGeometry.length >= 2;
+  const hasMatchedRoad = isValidTrack(roadGeometry);
   const activePoints = hasMatchedRoad ? roadGeometry! : route.waypoints;
   const isLoop = isLoopTrack(activePoints);
-  const hasImportedGpx = Boolean(provenance.importedFromGpx || (provenance.preservedTrack && provenance.preservedTrack.length >= 2));
-  const preservedTrackPointCount = provenance.preservedTrack?.length ?? 0;
+  const hasImportedGpx = Boolean(provenance.importedFromGpx || isValidTrack(provenance.preservedTrack));
+  const preservedTrackPointCount = isValidTrack(provenance.preservedTrack) ? provenance.preservedTrack.length : 0;
   const verifiedAt = normalizeIsoDate(provenance.verifiedAt);
 
   // Explicit verification requires backend trailVerified === true AND matching loaded track geometry.
   // For trail routes we reuse isVerifiedTrailTrack directly.
   // For non-trail routes, we still require trailVerified === true AND matched geometry AND explicit verifiedAt date.
-  const isVerifiedTrail = isVerifiedTrailTrack(route, roadGeometry);
+  const isVerifiedTrail = hasMatchedRoad && isVerifiedTrailTrack(route, roadGeometry);
   const isVerifiedPaved = !isTrail && route.trailVerified === true && hasMatchedRoad && Boolean(verifiedAt);
   const isExplicitlyVerified = isVerifiedTrail || isVerifiedPaved;
 
@@ -667,8 +675,8 @@ export function detectNavigationDeviations(
   options: { thresholdKm?: number } = {},
 ): NavigationDeviationReport {
   const thresholdKm = options.thresholdKm ?? DEFAULT_DEVIATION_THRESHOLD_KM;
-  const refPts = referenceTrack.filter(isValidLatLng);
-  const candPts = candidateTrack.filter(isValidLatLng);
+  const refPts = isValidTrack(referenceTrack) ? referenceTrack : [];
+  const candPts = isValidTrack(candidateTrack) ? candidateTrack : [];
   const referenceDistanceKm = polylineDistanceKm(refPts);
   const candidateDistanceKm = polylineDistanceKm(candPts);
   const distanceDeltaKm = candidateDistanceKm - referenceDistanceKm;

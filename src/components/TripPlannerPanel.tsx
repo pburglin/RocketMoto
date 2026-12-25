@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -23,22 +23,32 @@ import {
 import { useApp } from '../context/AppStore';
 import { useRideQueue } from '../context/RideQueueContext';
 import { normalizeDisplayText } from '../lib/artwork';
-import { live } from '../lib/backend';
+import { db, live } from '../lib/backend';
 import { formatDateShort, formatDistance, formatDuration, formatElevation, kmToMiles, milesToKm } from '../lib/geo';
 import { buildQrSvgPath, encodeQrMatrix } from '../lib/qrCode';
+import { hydrateRouteRoadCaches, loadRoutesByIdsBatched } from '../lib/repository';
+import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
+import {
+  TRIP_EXPORT_PROVENANCE_CONCURRENCY,
+  TRIP_EXPORT_ROAD_CACHE_BATCH_SIZE,
+  TRIP_EXPORT_ROUTE_BATCH_SIZE,
+  prepareOwnerTripGpxExport,
+} from '../lib/tripExport';
 import {
   addRideToDay,
   addTripDay,
   addTripStop,
   buildGpxFromSharedSnapshot,
   buildSharedTripSnapshot,
-  buildTripGpxXml,
   buildTripShareUrl,
   computeDayTotals,
   computeFuelGapsForDay,
   computeTripTotals,
   createTrip,
   generateShareToken,
+  knownRideGainFt,
+  sharedTripClimb,
+  type ClimbSummary,
   moveRideInDay,
   moveRideToDay,
   removeRideFromDay,
@@ -114,6 +124,17 @@ export function QrCodeSvg({ url, size = 180 }: { url: string; size?: number }) {
   );
 }
 
+function TripClimb({ totals }: { totals: ClimbSummary }) {
+  const { distanceUnit } = useApp();
+  if (totals.elevationGainFt === null) return null;
+  return (
+    <div className="trip-kpi-cell">
+      <div className="trip-kpi-value tabular">{formatElevation(totals.elevationGainFt, distanceUnit)}</div>
+      <div className="trip-kpi-label">{totals.climbIncomplete ? 'Known climb (partial)' : 'Total climb'}</div>
+    </div>
+  );
+}
+
 interface SharedTripRecipientViewProps {
   snapshot: SharedTripSnapshot;
   expiresAt: string | null;
@@ -131,21 +152,19 @@ export function SharedTripRecipientView({
   const totals = useMemo(() => {
     let totalKm = 0;
     let totalMin = 0;
-    let totalElev = 0;
     let rideCount = 0;
     for (const day of safe.days) {
       for (const ride of day.rides) {
         rideCount += 1;
         totalKm += ride.distanceKm;
         totalMin += ride.durationMinutes;
-        totalElev += ride.elevationGainFt;
       }
       for (const conn of day.connectors) {
         totalKm += conn.distanceKm;
         totalMin += conn.durationMinutes;
       }
     }
-    return { totalKm, totalMin, totalElev, rideCount };
+    return { totalKm, totalMin, rideCount, ...sharedTripClimb(safe) };
   }, [safe]);
 
   const handleDownloadGpx = () => {
@@ -200,10 +219,7 @@ export function SharedTripRecipientView({
           <div className="trip-kpi-value tabular">{formatDuration(totals.totalMin)}</div>
           <div className="trip-kpi-label">Est. time</div>
         </div>
-        <div className="trip-kpi-cell">
-          <div className="trip-kpi-value tabular">{formatElevation(totals.totalElev, distanceUnit)}</div>
-          <div className="trip-kpi-label">Total climb</div>
-        </div>
+        <TripClimb totals={totals} />
       </div>
 
       {safe.includePrivateNotes && safe.privateNote && (
@@ -257,7 +273,7 @@ export function SharedTripRecipientView({
                           <div className="trip-ride-meta tabular">
                             <span>{formatDistance(ride.distanceKm, distanceUnit)}</span>
                             <span>{formatDuration(ride.durationMinutes)}</span>
-                            {ride.elevationGainFt > 0 && (
+                            {knownRideGainFt(ride.elevationGainFt, ride.reversed) !== null && (
                               <span>+{formatElevation(ride.elevationGainFt, distanceUnit)}</span>
                             )}
                             {ride.region && <span>{normalizeDisplayText(ride.region)}</span>}
@@ -352,11 +368,39 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
 
   // Export & Share state
   const [includeNotesInGpx, setIncludeNotesInGpx] = useState(false);
+  const [exportingGpx, setExportingGpx] = useState(false);
   const [includeNotesInShare, setIncludeNotesInShare] = useState(false);
   const [shareExpiryDays, setShareExpiryDays] = useState<number>(30);
   const [shares, setShares] = useState<TripShareRecord[]>([]);
   const [latestShareUrl, setLatestShareUrl] = useState<string | null>(null);
   const [confirmDeleteTrip, setConfirmDeleteTrip] = useState(false);
+
+  const mountedRef = useRef(true);
+  const exportTokenRef = useRef(0);
+  const exportAbortRef = useRef<AbortController | null>(null);
+
+  const cancelActiveExport = () => {
+    exportTokenRef.current += 1;
+    if (exportAbortRef.current) {
+      exportAbortRef.current.abort();
+      exportAbortRef.current = null;
+    }
+    if (mountedRef.current) {
+      setExportingGpx(false);
+    }
+  };
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      exportTokenRef.current += 1;
+      if (exportAbortRef.current) {
+        exportAbortRef.current.abort();
+        exportAbortRef.current = null;
+      }
+    };
+  }, []);
 
   const routesById = useMemo(() => {
     const map = new Map<string, RouteItem>();
@@ -366,6 +410,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
 
   // Clear ALL local state on account switch / sign-out (strict two-account isolation).
   useEffect(() => {
+    cancelActiveExport();
     setTrips([]);
     setPersistedIds([]);
     setActiveTripId(null);
@@ -413,6 +458,11 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     () => trips.find((t) => t.id === activeTripId) ?? trips[0] ?? null,
     [trips, activeTripId],
   );
+
+  // Cancel any in-flight GPX export if trip, account, or note consent changes.
+  useEffect(() => {
+    cancelActiveExport();
+  }, [activeTrip?.id, includeNotesInGpx, userId]);
 
   // Load shares for active persisted trip
   useEffect(() => {
@@ -503,17 +553,96 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     notify('Trip deleted.');
   };
 
-  const handleExportGpx = () => {
+  const handleExportGpx = async () => {
     if (!activeTrip) return;
-    const xml = buildTripGpxXml(activeTrip, routesById, {
-      includePrivateNotes: includeNotesInGpx,
-    });
-    downloadTextFile(sanitizeTripFilename(activeTrip.name), xml);
-    notify(
-      includeNotesInGpx
-        ? 'Exported GPX with your notes included.'
-        : 'Exported GPX (private notes excluded).',
-    );
+    cancelActiveExport();
+    const token = exportTokenRef.current;
+    const controller = new AbortController();
+    exportAbortRef.current = controller;
+
+    const exportTrip = activeTrip;
+    const exportIncludeNotes = includeNotesInGpx;
+    const exportRoutesById = routesById;
+    const isCurrent = () =>
+      mountedRef.current &&
+      exportTokenRef.current === token &&
+      !controller.signal.aborted;
+
+    setExportingGpx(true);
+    setError(null);
+
+    try {
+      const client = live ? db : null;
+      const result = await prepareOwnerTripGpxExport({
+        trip: exportTrip,
+        existingRoutesById: exportRoutesById,
+        includePrivateNotes: exportIncludeNotes,
+        signal: controller.signal,
+        isCurrent,
+        roadCacheBatchSize: TRIP_EXPORT_ROAD_CACHE_BATCH_SIZE,
+        routeBatchSize: TRIP_EXPORT_ROUTE_BATCH_SIZE,
+        provenanceConcurrency: TRIP_EXPORT_PROVENANCE_CONCURRENCY,
+        sources: client
+          ? {
+              loadRoutesByIds: async (routeIds, signal) => {
+                const res = await loadRoutesByIdsBatched(client, routeIds, {
+                  chunkSize: TRIP_EXPORT_ROUTE_BATCH_SIZE,
+                  signal,
+                });
+                return res.routes;
+              },
+              hydrateRoadCaches: (routes, signal) =>
+                hydrateRouteRoadCaches(client, routes, {
+                  maxCandidates: TRIP_EXPORT_ROAD_CACHE_BATCH_SIZE,
+                  signal,
+                }),
+              loadProvenanceMeta: (routeId, signal) =>
+                loadRouteProvenanceMeta(routeId, { signal }),
+            }
+          : {},
+      });
+
+      if (!isCurrent()) return;
+
+      if (result.status === 'cancelled') return;
+
+      if (result.status === 'incomplete') {
+        setError(result.message);
+        notify(result.message);
+        return;
+      }
+
+      downloadTextFile(result.filename, result.xml);
+
+      const sourceParts: string[] = [];
+      if (result.summary.preservedGpxCount > 0) {
+        sourceParts.push(`${result.summary.preservedGpxCount} preserved GPX`);
+      }
+      if (result.summary.cachedRoadCount > 0) {
+        sourceParts.push(`${result.summary.cachedRoadCount} cached road`);
+      }
+      if (result.summary.waypointEstimateCount > 0) {
+        sourceParts.push(`${result.summary.waypointEstimateCount} estimate${result.summary.waypointEstimateCount === 1 ? '' : 's'}`);
+      }
+      const sourceText = sourceParts.length > 0 ? ` (${sourceParts.join(', ')})` : '';
+      const privacyText = result.includePrivateNotes
+        ? 'with your notes included'
+        : 'private notes excluded';
+      notify(`Exported GPX — ${privacyText}${sourceText}.`);
+      if (result.warnings.length > 0) {
+        setError(result.warnings.join(' '));
+      }
+    } catch {
+      if (!isCurrent()) return;
+      const msg = 'Could not export GPX. Please try again.';
+      setError(msg);
+      notify(msg);
+    } finally {
+      if (mountedRef.current && exportTokenRef.current === token) {
+        exportAbortRef.current = null;
+        setExportingGpx(false);
+      }
+    }
   };
 
   const handleCreateShareLink = async () => {
@@ -701,10 +830,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
               <div className="trip-kpi-value tabular">{formatDuration(tripTotals.totalDurationMinutes)}</div>
               <div className="trip-kpi-label">Est. time</div>
             </div>
-            <div className="trip-kpi-cell">
-              <div className="trip-kpi-value tabular">{formatElevation(tripTotals.elevationGainFt, distanceUnit)}</div>
-              <div className="trip-kpi-label">Total climb</div>
-            </div>
+            <TripClimb totals={tripTotals} />
             <div className="trip-kpi-cell">
               <div className={`trip-kpi-value tabular${tripTotals.criticalFuelGapCount > 0 ? ' danger' : tripTotals.fuelGapCount > 0 ? ' warn' : ''}`}>
                 {tripTotals.fuelGapCount}
@@ -787,9 +913,14 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                   <Plus size={14} aria-hidden="true" />
                   Add day
                 </button>
-                <button type="button" className="btn btn-secondary btn-sm" onClick={handleExportGpx}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => void handleExportGpx()}
+                  disabled={exportingGpx}
+                >
                   <Download size={14} aria-hidden="true" />
-                  Export GPX
+                  {exportingGpx ? 'Exporting…' : 'Export GPX'}
                 </button>
                 <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', color: 'var(--ink-muted)', cursor: 'pointer' }}>
                   <input
@@ -863,7 +994,9 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                         <span>{formatDistance(dayTotals.rideDistanceKm, distanceUnit)} rides</span>
                         <span>{formatDistance(dayTotals.connectorDistanceKm, distanceUnit)} connectors</span>
                         <span>{formatDuration(dayTotals.totalDurationMinutes)}</span>
-                        <span>+{formatElevation(dayTotals.elevationGainFt, distanceUnit)}</span>
+                        {dayTotals.elevationGainFt !== null && (
+                          <span>+{formatElevation(dayTotals.elevationGainFt, distanceUnit)} {dayTotals.climbIncomplete ? 'partial climb' : 'climb'}</span>
+                        )}
                       </div>
                     </div>
 
@@ -936,7 +1069,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                                     <div className="trip-ride-meta tabular">
                                       <span>{formatDistance(route.distanceKm, distanceUnit)}</span>
                                       <span>{formatDuration(route.durationMinutes)}</span>
-                                      {route.elevationGainFt > 0 && (
+                                      {knownRideGainFt(route.elevationGainFt, entry.reversed) !== null && (
                                         <span>+{formatElevation(route.elevationGainFt, distanceUnit)}</span>
                                       )}
                                       {route.region && <span>{normalizeDisplayText(route.region)}</span>}

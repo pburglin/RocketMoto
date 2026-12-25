@@ -23,6 +23,7 @@ import {
   removeTripDay,
   sanitizeSnapshotForRecipient,
   sanitizeTripFilename,
+  sharedTripClimb,
   toggleRideReversal,
   updateRidePrivateNote,
   updateTripSettings,
@@ -217,6 +218,11 @@ test('connector estimates, fuel gap alerts, and daily/trip totals compute accura
   const dayTotals = computeDayTotals(trip.days[0], routesById, 200, 40);
   assert.equal(dayTotals.rideDistanceKm, 240);
   assert.equal(dayTotals.elevationGainFt, 4000);
+  assert.equal(dayTotals.climbIncomplete, true);
+  assert.equal(computeTripTotals(trip, routesById).climbIncomplete, true);
+  assert.deepEqual(sharedTripClimb(buildSharedTripSnapshot(trip, routesById)), {
+    elevationGainFt: 4000, climbIncomplete: true,
+  });
   assert.ok(dayTotals.connectorDistanceKm > 0);
   assert.equal(dayTotals.fuelGapCount, 0);
 
@@ -574,4 +580,36 @@ test('GPX export rejects decoded tracks with invalid coordinates or >500m endpoi
   assert.ok(!verifiedTrk.includes('(Waypoint estimate)'));
   assert.ok(!/unverified/i.test(verifiedTrk));
   assert.equal((verifiedTrk.match(/<trkpt /g) ?? []).length, validGeometry.length);
+});
+
+test('two-day climb distinguishes unknown, partial, missing and complete data for owners and recipients', () => {
+  const route = makeRoute({ id: 'a', title: 'Ascent', elevationGainFt: 0 });
+  const other = makeRoute({ id: 'b', title: 'Return', elevationGainFt: NaN });
+  const routes = new Map([[route.id, route], [other.id, other]]);
+  let trip = addTripDay(createTrip('Weekend'), 'Sunday');
+  trip = addRideToDay(trip, trip.days[0].id, route.id, { route });
+  trip = addRideToDay(trip, trip.days[1].id, other.id, { route: other });
+  function check(elevationGainFt: number | null, climbIncomplete: boolean) {
+    const totals = computeTripTotals(trip, routes);
+    assert.equal(totals.elevationGainFt, elevationGainFt);
+    assert.equal(totals.climbIncomplete, climbIncomplete);
+    assert.deepEqual(sharedTripClimb(buildSharedTripSnapshot(trip, routes)), { elevationGainFt, climbIncomplete });
+  }
+  check(null, true);
+  assert.equal(computeDayTotals(trip.days[0], routes, 200, 40).elevationGainFt, null);
+  route.elevationGainFt = 800;
+  check(800, true);
+  routes.delete(other.id);
+  check(800, true);
+  routes.set(other.id, { ...other, elevationGainFt: 500 });
+  check(1300, false);
+  const day = trip.days[1];
+  trip = toggleRideReversal(trip, day.id, day.rides[0].id, other);
+  check(800, true);
+  const legacy = buildSharedTripSnapshot(trip, routes, { includePrivateNotes: true });
+  assert.equal(legacy.version, 1);
+  assert.equal(legacy.days[1].rides[0].elevationGainFt, 0);
+  legacy.days[1].rides[0].elevationGainFt = 500;
+  assert.deepEqual(sharedTripClimb(legacy), { elevationGainFt: 800, climbIncomplete: true });
+  assert.match(buildGpxFromSharedSnapshot(legacy), /<trkpt/);
 });

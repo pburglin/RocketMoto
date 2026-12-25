@@ -1,3 +1,5 @@
+import { CommonsCredit } from './CommonsCredit';
+import { parseCommonsUploadUrl } from '../lib/commonsCredit';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, ImageOff, Play, Video, X } from 'lucide-react';
@@ -126,6 +128,7 @@ export function PhotoLightbox({
   if (!current) return null;
 
   const isVideo = current.kind === 'youtube' && Boolean(current.videoId);
+  const showCredit = !isVideo && parseCommonsUploadUrl(current.url) !== null;
   const videoId = isVideo ? current.videoId! : '';
   const thumbUrl = isVideo ? youTubeThumbnailUrl(videoId) : current.url;
   const isBroken = Boolean(broken[thumbUrl]);
@@ -241,7 +244,15 @@ export function PhotoLightbox({
               onError={() => setBroken((prev) => ({ ...prev, [current.url]: true }))}
             />
           )}
-          {current.caption && <figcaption className="lightbox-caption">{current.caption}</figcaption>}
+          {(current.caption || showCredit) && (
+            <figcaption
+              className="lightbox-caption"
+              style={{ maxHeight: '40%', overflowY: 'auto', overflowWrap: 'anywhere', background: 'rgba(0, 0, 0, 0.78)' }}
+            >
+              {current.caption}
+              {showCredit && <CommonsCredit url={current.url} variant="lightbox" />}
+            </figcaption>
+          )}
         </figure>
 
         {hasMultiple && (
