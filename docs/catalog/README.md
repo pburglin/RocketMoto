@@ -289,3 +289,7 @@ The final paths use sampled highway points in place of initial town-centre detou
 - IJssel valley, 25.83 km. All calculated distance follows N337. The [provincial filing](https://zoek.officielebekendmakingen.nl/prb-2026-4691.html) concerns diversion signs for dike work. Confirm current restrictions separately.
 
 Both tracks had zero reported U-turns. The Harskamp mill and Olst church photos were taken roughly 450 and 425 metres from the respective tracks. Neither is a route stop.
+
+### Little Cottonwood Canyon · December 24, 2026
+
+[SR 210](utah-little-cottonwood.json) follows the [CanyonChasers ride](https://www.canyonchasers.net/maps/?id=36) toward Alta. All 12.52 km of the calculated track matched SR 210, with no U-turns and a maximum snap of one metre. No corridor match against 359 public and 53 staged tracks. Two eastbound road views by Famartin carry CC BY-SA 4.0 credits. Check [UDOT road information](https://cottonwoodcanyons.udot.utah.gov/road-information/) for avalanche control, closures and traction requirements before publication.

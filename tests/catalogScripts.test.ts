@@ -1068,3 +1068,23 @@ test('Dutch Veluwe and national rider context sources qualify only at the three 
     }
   }
 });
+
+test('CanyonChasers motorcycle guide qualifies only at the exact reviewed URL', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const url = 'https://www.canyonchasers.net/maps/?id=36';
+  const route = makeCandidate({ state: 'UT', sources: [url] });
+  assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true);
+  assert.equal(evaluateCandidateOffline(route, existing).status, 'ready');
+  for (const lookalike of [
+    'https://www.canyonchasers.net/maps/?id=37',
+    'https://www.canyonchasers.net/maps/?id=360',
+    'https://canyonchasers.net/maps/?id=36',
+    'https://www.canyonchasers.net.example/maps/?id=36',
+    'https://www.canyonchasers.net/maps/?id=36&other=1',
+    'https://www.canyonchasers.net/maps/?id=36#top',
+    'https://www.canyonchasers.net/maps/?id=36/',
+    url.replace('https:', 'http:'),
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, lookalike);
+  }
+});

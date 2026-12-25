@@ -69,6 +69,8 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://app-ms-portal-prd.azurewebsites.net/nl-nl/blog/routes/motorrijden-op-de-veluwe/',
   'https://stradamotoren.nl/blog/dwars-over-de-veluwe-motorroute/',
   'https://www.motorcamping.eu/motorroutes/nederland',
+  // Utah Little Cottonwood Canyon motorcycle guide.
+  'https://www.canyonchasers.net/maps/?id=36',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

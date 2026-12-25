@@ -189,6 +189,7 @@ const expectedBatches = {
   'turkey-coasts.json': { routes: 5, photos: 5, tags: 15 },
   'turkey-highways.json': { routes: 2, photos: 2, tags: 6 },
   'utah-highways.json': { routes: 1, photos: 2, tags: 3 },
+  'utah-little-cottonwood.json': { routes: 1, photos: 2, tags: 3 },
 };
 
 function readBatch(name: string) {

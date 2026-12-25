@@ -1,0 +1,118 @@
+[
+  {
+    "state": "UT",
+    "highway": "UT-210",
+    "title": "Little Cottonwood Canyon to Alta",
+    "start": {
+      "lat": 40.57268,
+      "lng": -111.77648
+    },
+    "via": [
+      {
+        "lat": 40.57222,
+        "lng": -111.74713
+      },
+      {
+        "lat": 40.57196,
+        "lng": -111.72013
+      },
+      {
+        "lat": 40.57445,
+        "lng": -111.69433
+      },
+      {
+        "lat": 40.57955,
+        "lng": -111.66746
+      }
+    ],
+    "end": {
+      "lat": 40.58928,
+      "lng": -111.64172
+    },
+    "description": "Climb SR 210 alongside Little Cottonwood Creek toward Snowbird. Follow the canyon bends to the Alta approach, where the track ends before the village roads.",
+    "accessNote": "Plan for dry, snow-free conditions. Check UDOT for avalanche closures and traction restrictions before entering the canyon. Watch for cyclists and turning resort traffic.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://www.canyonchasers.net/maps/?id=36",
+      "https://cottonwoodcanyons.udot.utah.gov/road-information/"
+    ],
+    "photos": [
+      {
+        "title": "2015-09-29 12 32 12 View east along Little Cottonwood Canyon Road (Utah State Route 210) about 4.8 miles southeast of the intersection with Big Cottonwood Canyon Road (Utah State Route 190) in Salt Lake County, Utah.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/2015-09-29_12_32_12_View_east_along_Little_Cottonwood_Canyon_Road_%28Utah_State_Route_210%29_about_4.8_miles_southeast_of_the_intersection_with_Big_Cottonwood_Canyon_Road_%28Utah_State_Route_190%29_in_Salt_Lake_County%2C_Utah.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2015-09-29_12_32_12_View_east_along_Little_Cottonwood_Canyon_Road_(Utah_State_Route_210)_about_4.8_miles_southeast_of_the_intersection_with_Big_Cottonwood_Canyon_Road_(Utah_State_Route_190)_in_Salt_Lake_County%2C_Utah.jpg",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Looking east up SR 210 in Little Cottonwood Canyon — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "2015-09-29 12 37 31 View east along Little Cottonwood Canyon Road (Utah State Route 210) about 8.3 miles southeast of the intersection with Big Cottonwood Canyon Road (Utah State Route 190) in Salt Lake County, Utah.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/2015-09-29_12_37_31_View_east_along_Little_Cottonwood_Canyon_Road_%28Utah_State_Route_210%29_about_8.3_miles_southeast_of_the_intersection_with_Big_Cottonwood_Canyon_Road_%28Utah_State_Route_190%29_in_Salt_Lake_County%2C_Utah.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2015-09-29_12_37_31_View_east_along_Little_Cottonwood_Canyon_Road_(Utah_State_Route_210)_about_8.3_miles_southeast_of_the_intersection_with_Big_Cottonwood_Canyon_Road_(Utah_State_Route_190)_in_Salt_Lake_County%2C_Utah.jpg",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Upper canyon bends on the approach to Snowbird — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 12.52,
+    "durationMinutes": 15,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 12.52,
+      "durationMinutes": 15,
+      "polyline": "gjsvF~ifiTHUFWFWHYDYDYBUn@wGDW`A_KL_B@U?[?SAYAUCSCUC[Kg@OaACYCSCWAYAYAY?W?W@[B[Dc@De@F]Ny@Py@BUBM@O@Q?Q?Q?QAOAOGc@G_@Ig@W}AM}@Ks@CWC[ASASAS?M@_@@W@YBWJcANmAB]JcADm@Bq@@g@?q@?e@Cg@Cc@IsAC_@A]?W?[B]B[Du@HaA@U?S?Q?O?O?YCSAOC_@Ga@CWKg@Gc@G]EUE[CYCYCc@A_@?_@@W@YDYDWFYJa@Rw@H[DYF_@DYD_@De@Ba@Dc@@_@Bc@@k@@q@@k@BoB?W@Y@{@@S@Y@a@B[PkBB_@B]?a@?]A]C[E[Ga@Kc@I_@i@sBEQEUGYIi@OgAQeAMs@CUCUAY?U?SBQBQFSFUTs@Tq@JWJWNYPYl@aAR]HQHSFSDQ@O@QBc@@sA?}@?W?WAUCg@E]Ga@E[GWGYGUIWKWISOYa@o@OWKUIQGOESESCWAUAW?U@W@WBw@Ds@@]BUBSBSD[H]Ng@J_@DWDW@O@S?SAWA[MeAEUC_@Cc@C]Ce@Ai@IwECkAEcAEy@Aa@A_@@]?_@B_@BYD]Fk@NmAD]BW@U@UAYASCSEQIYg@iB_@mAI[GWAQCQ?S@QBODODON[Xk@N[JWHWFUBUBQ@[@[AYCiAGgAC]E[GYGUISKUMQUY]_@WYKMGIGIGMEOCIAKAIAK?M?M?U@SR{CJkBF_AFk@Ho@JaAb@aELoAFu@Ds@Be@@q@B}ABq@B_@D]Fc@PgAD[BYB[@i@Bk@B[BSHe@Ha@F_@@S@[@s@?W@SDYDYHa@T_ADUF[B[@]@c@?_@Ag@Ei@Ei@ScBEm@Ee@A[?YA_@@Y@a@B]D]NgALgAFe@HaADkADm@Da@DYJi@XyALm@Fg@Fk@@[@]?YCYC[GWGUIYMWWm@Qe@IUGSESCQAQ?S?S@S@UBUFw@@W@W?Y?W?YEsCA[?Y@]@[D[BYF[Js@f@cCDU@M@K?O?K?MAMAOCMESKk@[wAEQEMEOISIMKMOQMKQKSMWMiAk@}@c@_Aa@qBu@]OKGIGIIGKEICMCOAO?O@S@SBYJuABa@B_@?a@?c@Ac@Cc@Ec@G_@G[{@wDEWEYE[QeBEYEUWuAIg@CWAU?M?M?O?MBq@HsB@s@@w@?w@AyBAmACq@Ci@Ec@Ek@Is@Kk@Kg@Ka@Me@Oa@Uq@Qa@K[GYGYE[Ea@Co@Cs@Cs@A]@_@?Y@]HuA@]@]?[?[A[Cs@Cc@Eq@Ei@Ek@G_@Kq@QgAIe@Mc@K_@Qe@Uk@KYIWIWGUCUAUAY?Q@S@UBUD]PuAHe@BY@Y?Y?WCYCUSoAC[E[C]IyAC_@C]EYEYKc@Og@Og@a@oAGQGOMUMUOOKMOKg@]yAaAWSUSUUUUOYQSw@_AIKIMIQGOGQEUCQCU?U?QBODSFQRm@Vq@Ng@HYJa@Nk@Je@Ha@H]D]BUB[@[@W?_@?a@Ae@CeBCcAAo@AYAYCSAUCUCOQm@EWIYIYIUM]OYe@y@e@{@MOOSOOQOWQSOKMMMKMMUKUKUSg@ISGUGSCQCQ?QAO@ODaB?U@QAQ?QASASCQIq@Io@G_@G[G[GSEQMe@Me@EQEQGWCUCYA[Cc@C]CYEYEUU_AKe@Su@Me@Ke@Ka@G[Ic@SwAEOCOEOGOGOKQIMIMk@s@KMKQIOIOIOQa@_BoDMc@g@qAk@wA[o@Qc@Ug@Wg@We@a@s@_@i@]i@Y][_@e@g@c@c@c@c@y@u@u@u@]]e@g@WYYYm@o@_@a@]a@_@c@UWQYOUIQISGQEQGUEYE][aCQkAG[G_@I]G[K]IYMg@Qo@W_AQo@Oi@I]Ia@EYC_@AUAW?Y?_@@u@?a@@k@Ai@Aa@Ai@Es@EkAAKCq@Eu@Ci@?SAW?O?M?O@]@Y?Q?O?YASAWCUCUIc@Ci@M}@"
+    },
+    "details": {
+      "shortTitle": "Little Cottonwood Canyon to Alta",
+      "subtitle": "UT-210 — Little Cottonwood Canyon mouth to Alta approach",
+      "region": "Salt Lake County, Utah",
+      "highway": "UT-210",
+      "state": "UT",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Plan for dry, snow-free conditions. Check UDOT for avalanche closures and traction restrictions before entering the canyon. Watch for cyclists and turning resort traffic.",
+      "waypoints": [
+        {
+          "lat": 40.57268,
+          "lng": -111.77648
+        },
+        {
+          "lat": 40.57222,
+          "lng": -111.74713
+        },
+        {
+          "lat": 40.57196,
+          "lng": -111.72013
+        },
+        {
+          "lat": 40.57445,
+          "lng": -111.69433
+        },
+        {
+          "lat": 40.57955,
+          "lng": -111.66746
+        },
+        {
+          "lat": 40.58928,
+          "lng": -111.64172
+        }
+      ],
+      "sources": [
+        "https://www.canyonchasers.net/maps/?id=36",
+        "https://cottonwoodcanyons.udot.utah.gov/road-information/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Little Cottonwood Canyon mouth",
+      "endName": "Alta approach"
+    }
+  }
+]

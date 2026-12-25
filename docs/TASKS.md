@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Little Cottonwood Canyon · 22:11 Arizona
+
+RM-001, 003. [SR 210](catalog/utah-little-cottonwood.json) passed local import twice. Chrome verified six Maps stops, both credits and 774 GPX points at 390 and 1366 px. Local totals reached 54 proposals, 83 photos and 162 tags. 504 tests, typecheck, build and offline release check passed. Verify canyon access before publication.
+
 ### Dutch routes · 22:09 Arizona
 
 RM-002, 003. [Veluwe and IJssel](catalog/netherlands-veluwe-ijssel.json) passed live OSRM and Commons checks and two local imports. Chrome verified 16 Maps stops, both credits and all 1,666 GPX points at 390 and 1366 px. Local totals reached 53 proposals, 81 photos and 159 tags. Five Dutch proposals would bring 14 public rides to 19. Verify road works before publication. 501 tests, typecheck, build and offline release check passed. Supabase CLI confirmed ACTIVE_HEALTHY. Production backup and migration still await role authorization.
