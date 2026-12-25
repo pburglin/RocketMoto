@@ -17,6 +17,12 @@ node scripts/catalog-public.mjs --out /tmp/current-catalog.json
 node scripts/catalog-validate-candidates.mjs --input docs/catalog/nevadasr225.json --reconcile /tmp/current-catalog.json --out /tmp/checked-sr225.json --live-osrm --live-commons
 ```
 
+## Multi-road checks and publication holds
+
+For domestic itineraries written as a slash-separated list of recognized highway references, every named highway must have positive matching mileage. At least 75% of the total distance must follow the listed roads. A segment carrying two numbers counts once. On December 24, 2026 the Copper Corridor Triangle matched AZ 177, AZ 77 and US 60 over 99.88% of its distance.
+
+A non-null top-level `publicationHold` records why a candidate cannot ship. The validator reports `publication_hold` and the SQL generator independently refuses the row. See the [Big Lake review](../road-evidence.md#big-lake-corridor-review--december-24-2026-arizona).
+
 ## Import and recovery
 
 Use the report from the preceding validation run for the same JSON batch. The CLI compares the parsed input digest, complete catalog index, ordered results, route geometry, metrics and Commons file identities. A warning, missing check or changed batch stops SQL generation. Resolve the cause and rerun validation. The digest detects accidental changes. It cannot authenticate the report or establish current road access.

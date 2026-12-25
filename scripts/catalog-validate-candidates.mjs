@@ -668,6 +668,7 @@ function evaluateCandidateOffline(candidate, existing) {
 
   if (!String(candidate.title ?? '').trim()) blockers.push('missing_title');
   if (!candidate.state) warnings.push('missing_state');
+  if (candidate.publicationHold != null) warnings.push('publication_hold');
 
   for (const pat of BANNED_ACCESS_RE) {
     if (pat.re.test(candidate.title)) blockers.push(`banned_access:${pat.label}`);
@@ -837,6 +838,7 @@ function normalizeCandidateList(raw, defaultState = null) {
       state: (item.state ?? defaultState ?? '').toUpperCase() || null,
       title: item.title ?? '',
       highway: item.highway ?? item.details?.highway ?? null,
+      publicationHold: item.publicationHold ?? null,
       roadCache: item.roadCache?.polyline == null ? null : { polyline: item.roadCache.polyline },
       surface: item.surface ?? null,
       difficulty: item.difficulty ?? null,
@@ -1014,6 +1016,13 @@ function domesticHighwayRef(label, state) {
   return `${match[1] === 'SR' ? state : match[1]}-${match[2]}`;
 }
 
+function domesticHighwayRefs(label, state) {
+  if (typeof label !== 'string') return null;
+  // Slashes list itinerary roads. Semicolons denote concurrent refs on an OSRM step only.
+  const refs = label.split('/').map(token => domesticHighwayRef(token, state));
+  return refs.every(Boolean) ? new Set(refs) : null;
+}
+
 async function checkOsrmRoute(waypoints, state, highway, fetchImpl) {
   const coords = waypoints.map((p) => `${p.lng.toFixed(6)},${p.lat.toFixed(6)}`).join(';');
   const url = new URL(`https://router.project-osrm.org/route/v1/driving/${coords}`);
@@ -1081,7 +1090,8 @@ async function checkOsrmRoute(waypoints, state, highway, fetchImpl) {
     return { ok: false, issues: ['missing_route_steps'], polyline: route.geometry };
   }
   const refDist = new Map();
-  const expectedRef = domesticHighwayRef(highway, state);
+  const expectedRefs = domesticHighwayRefs(highway, state);
+  const missingRefs = new Set(expectedRefs);
   let matchedMeters = 0;
   let totalStepMeters = 0;
   let pavedHwyMeters = 0;
@@ -1116,9 +1126,15 @@ async function checkOsrmRoute(waypoints, state, highway, fetchImpl) {
         }
       }
       const dist = Number(step.distance ?? 0);
-      if (expectedRef && typeof step.ref === 'string' &&
-          step.ref.split(';').some(token => domesticHighwayRef(token, state) === expectedRef)) {
-        matchedMeters += dist;
+      if (expectedRefs && dist > 0 && typeof step.ref === 'string') {
+        let matched = false;
+        for (const token of step.ref.split(';')) {
+          const ref = domesticHighwayRef(token, state);
+          if (!expectedRefs.has(ref)) continue;
+          missingRefs.delete(ref);
+          matched = true;
+        }
+        if (matched) matchedMeters += dist;
       }
       totalStepMeters += dist;
       const ref = String(step.ref ?? step.name ?? '').trim();
@@ -1135,14 +1151,15 @@ async function checkOsrmRoute(waypoints, state, highway, fetchImpl) {
     .map(([ref, m]) => ({ ref, km: Number((m / 1000).toFixed(2)) }));
 
   for (const flag of [...accessReview].sort()) issues.push(`motorcycle_access_review:${flag}`);
-  const highwayCoverage = expectedRef ? {
-    ref: expectedRef,
+  const highwayCoverage = expectedRefs ? {
+    ref: [...expectedRefs].join(' / '),
+    ...(expectedRefs.size > 1 ? { missingRefs: [...missingRefs] } : {}),
     matchedMeters,
     totalStepMeters,
     share: totalStepMeters > 0 ? matchedMeters / totalStepMeters : null,
   } : null;
-  if (highwayCoverage && !(highwayCoverage.share >= 0.75)) {
-    issues.push(`highway_coverage_review:${expectedRef}`);
+  if (highwayCoverage && (missingRefs.size || !(highwayCoverage.share >= 0.75))) {
+    issues.push(`highway_coverage_review:${highwayCoverage.ref}`);
   }
   // OSRM may start a new leg without marking a U-turn at the via point.
   for (let i = 1; i < route.legs.length; i++) {

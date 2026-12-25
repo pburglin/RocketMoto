@@ -1,0 +1,139 @@
+[
+  {
+    "state": "AZ",
+    "title": "Big Lake high country from Eagar toward Sunrise",
+    "highway": "AZ-261 / AZ-273",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 34.104865,
+      "lng": -109.344408
+    },
+    "via": [
+      {
+        "lat": 34.063096,
+        "lng": -109.355606
+      },
+      {
+        "lat": 33.997851,
+        "lng": -109.369231
+      },
+      {
+        "lat": 33.919249,
+        "lng": -109.412147
+      },
+      {
+        "lat": 33.920345,
+        "lng": -109.429888
+      },
+      {
+        "lat": 33.938574,
+        "lng": -109.491358
+      },
+      {
+        "lat": 34.002315,
+        "lng": -109.530778
+      }
+    ],
+    "end": {
+      "lat": 34.035811,
+      "lng": -109.587541
+    },
+    "description": "Start west of Eagar on SR 261. Turn northwest onto SR 273 near Big Lake and follow the road past the Sunrise area toward SR 260. The ride ends at a different highway junction and does not include the return on SR 260.",
+    "accessNote": "Seasonal road. ADOT scheduled both Big Lake approaches to close December 31, 2026, possibly earlier with snowfall. Verify both sections on AZ 511 before riding. Stay on public roads.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/big-lake-recreation-area?s=32",
+      "https://azdot.gov/news/seasonal-closures-arizona-high-country-highways-begin-soon",
+      "https://www.az511.gov/",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6"
+    ],
+    "photos": [
+      {
+        "title": "Arizona SR 273.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Arizona_SR_273.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Arizona_SR_273.jpg",
+        "attribution": "Greggens",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Looking south on SR 273 between mileposts 388 and 389 — Greggens, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Sunrise Park Resort Aerial SWG Media-3.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Sunrise_Park_Resort_Aerial_SWG_Media-3.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sunrise_Park_Resort_Aerial_SWG_Media-3.jpg",
+        "attribution": "Mtntas12",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Aerial winter view of Sunrise Park Resort near the route — Mtntas12, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "publicationHold": "Verify both SR 261 and SR 273 are open after the 2026–27 winter closure before publication.",
+    "distanceKm": 54.36,
+    "durationMinutes": 59,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 54.36,
+      "durationMinutes": 59,
+      "polyline": "mbdoEpikzSJGx@s@x@{@n@o@~AyA`@a@ZQXI|@OhBYp@Qn@WhBw@^O`@Ih@Ir@AfABhFFL?bEDbABfEDbKLjHFb@AXCh@KlCy@t@Qr@Gn@Bv@Jh@Vl@\\~CrCz@p@r@`@v@XvA\\dCj@x@Jr@@v@EnD_@l@Cl@@t@Fr@RpG`CzBv@fCbArBt@f@R\\V\\b@Rf@Pf@p@`DVn@`@l@b@^h@VxAb@f@Xd@h@~@zA^~@XnATj@V`@dApAX^Vh@Vr@Zn@Xb@~@|@X\\Vf@x@fCXj@`BlCZZTPXFVDZCZK\\UX_@Zq@`AyBNc@Lk@Bc@?a@Ga@Kc@Qe@uCcEUc@K]C_@@]F]Re@vBaEZe@\\SXI^@ZPZXz@hB^h@d@Zh@Hf@A`@M`@YVY~AyBV[XSZM`@Gd@?b@Fd@V\\`@P^Ln@DtA?xIBn@Nh@Vb@ZTZH`@@`@IZQZa@|@oBTa@VUXQ^Ib@B\\H^TZXd@j@^t@X`AL~@FjABnDCp@It@k@vCGb@Af@Dh@l@`ELf@R`@VXb@Lf@@|Fi@|D_@lAMr@Ml@Qh@SDAvDeB\\SZ_@Tc@\\_ATc@T]ZY`@Ub@K`@Eb@@b@F`@P^T\\b@Xb@vElIN`@Nj@?`@CdA@d@B\\R`@TPXF\\C`@MhBgAfBqAb@a@Pc@Le@FgABqAFu@Nu@`@gAfBeFVg@Z_@d@[lBw@^Y\\_@R[Rc@Jc@vBqMXmA~@kCh@gAHGHITM`@M\\Gn@GvAM\\CVBNBHFFDNNFJFPH^DTD\\Hp@FbAAfBItAInAK~ACn@B^FVJVVXVPPJVNZVZXVh@Nv@b@hEDj@?p@Cv@[hCw@tGIj@@dAFd@\\bAbDhHVx@Jl@@t@UbD?x@Hh@P\\Z^b@Nb@DPAz@o@hLcSb@k@p@k@dCaBz@u@f@cAPq@?y@?u@Eq@CsAFqA^uB~DuOpCsK\\w@f@i@d@c@d@]r@]d@Mz@M~BIdAA~Qm@tB@tADrAR`BX~Ah@dAf@fAp@t@h@ZTXVXXVXp@v@bBpBpJpLp@r@vCtD`@p@^n@Vt@Pv@NxAFrBH~BFhAVvA`@pA^x@j@|@n@n@z@l@j@XfA^b_@jK|Bn@`Cp@hATb@Br@Ar@EvBWx@It@EhBAxGPlABh@Bj@D`@Hb@Jf@Pd@PjAp@rChB~@b@j@RhB`@tA\\^Nd@T^V`EzDDDvGpGjG`G~A|AfF`FbE|DvCrCr@t@b@Zf@Zl@Th@Ln@Fr@@tGDhEBx@?r@C`@EXKb@SHGVQp@s@nA_BrCqD@Cr@s@pAaAnDcClE{C`CaB`BkAhCaBp@Yx@Yp@M|@Kr@Cz@@tANhAVzAh@|YfMpJdEZPx@p@tFfFlHxGvCnChCbCpCbCt@h@~DzB~BvApCtB`WbTbHxFzVzS`W`TbAxAt@zAzFvPrErMn@|@x@v@p@Tv@L~@ApEWz@CdAJ|@\\t@l@lAvAfB~ArBxAvBdAlAd@`Cf@nEn@jDj@tAd@`Ax@l@|@pCpGpA~Bb@z@d@l@n@v@t@r@vFbEdAv@r@t@t@bAfArBnCjH`@x@j@t@v@p@n@b@t@b@|@RlALt@@pGUxBKbGStAEh@Gd@M^]`@g@d@m@b@e@\\O`@MZ?h@Df@NhBz@nB~@pAn@LFbBv@lOjHxVnLpHjDhLpFz@^x@Tr@JHBn@BjAB|BCfYGpAAjHCdAI|@M|AUp@Kt@Er@?x@Hv@Nx@Z|IrE|@z@l@|@f@`Ap@vAaAz@kEfGkAjBsArBaAxBaAnCsCrLsA~EiA~CkEpJwAzC}AjDs@~B]dBy@vDcAxBsAhA_D`CMJ_AtAm@~A_@bCIlCFnB\\tC|@dFl@`DRlCEzCw@xVIfFBvE`@jQBhAQnBWtAi@zA[t@oCzFm@dB[fBm@dHk@`CeApBaAr@gFzBaA|@m@nAi@|A]`DY|AS~@s@hAgFdH]n@Yl@[|@Qv@O`AGfAi@`LKpAUtAk@jCwCjKo@~B[pBERYfCO|Bo@tOEjB@bBJdBVjB~AzJNrADfABlAJvIDvCZdFH~A?jAC~@Cv@]`CWdA[`Ae@hA]p@s@hA}BpDa@hASbAGjAApCCjAOfAYdAWn@g@r@kGrGi@n@i@bAa@zAq@jCc@z@_@h@g@h@s@b@y@Vs@Jm@?o@I_B_@iAWsAUcBKmAMcAOuAc@q@Y_@QkD{Bm@Ww@Su@Go@@s@Fm@NqD|Ay@Z{@Lw@@y@Cq@Q{@]aDgB{@[o@Ko@?w@Di@Ji@Ps@`@}AxAsDjD{DtDiAdA{@h@}@b@y@\\}@Xw@NyC^A?_UrCqAT{@`@m@^m@n@m@z@e@`AiDrMs@jCy@hC_FjLw@pBSr@M|@IjAElCEp@Mp@Uj@Wb@OPONUNKHSHSFQDUBI?M?M?OAQAWGYGOG[SQOOSe@o@Yc@gAcBu@sAq@wA[u@{AkD_DuHiAeCo@cAg@i@{@m@u@Qy@Ok@EuA?uB`@{AT}GbAkEx@cCRsBDwG@uAF_AFoATyA^aFlAgBZwFf@mFd@oDVkDXoBb@mBf@oB~@uAdAiBbBoB~BcB|CaAzCsBtGqAhDu@tAs@fAcCdDuDhDyGzFqExD_DxCyAhBsBtDaBtDgFfMeBfDuDrFuErGqHjKiHbKqIzLwB|CwAhBcA~A_AhBy@bCa@~BENQjBEvBBzB\\tHXdHZvGPnDZzBfAxHl@nFXzDFtFB|CB`RDpCLxAXxBlBlLZ`B\\dCR`BLjDA~AOhB]zBaAnDmAdCeBpBwFpEkHtFiAzAm@jB[~B_@rGi@~KKl@O~@e@vAY^W\\WZe@f@wAn@_B`@sAHiA?_AAwBEkDC}BA{DCgC@sBHcD\\}Bj@cBh@cCdAuBlAwB`B{B|BuBpCkBbDqCvGuFtMcEpImDvFqBjCkDxD{ClCaFvDcAl@gFtCaMpG}NpHw@d@o@XeXfN"
+    },
+    "details": {
+      "shortTitle": "Big Lake high country from Eagar toward Sunrise",
+      "subtitle": "AZ-261 / AZ-273 — SR 261 west of Eagar to SR 273 near SR 260",
+      "region": "Apache County, Arizona",
+      "highway": "AZ-261 / AZ-273",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Seasonal road. ADOT scheduled both Big Lake approaches to close December 31, 2026, possibly earlier with snowfall. Verify both sections on AZ 511 before riding. Stay on public roads.",
+      "waypoints": [
+        {
+          "lat": 34.104865,
+          "lng": -109.344408
+        },
+        {
+          "lat": 34.063096,
+          "lng": -109.355606
+        },
+        {
+          "lat": 33.997851,
+          "lng": -109.369231
+        },
+        {
+          "lat": 33.919249,
+          "lng": -109.412147
+        },
+        {
+          "lat": 33.920345,
+          "lng": -109.429888
+        },
+        {
+          "lat": 33.938574,
+          "lng": -109.491358
+        },
+        {
+          "lat": 34.002315,
+          "lng": -109.530778
+        },
+        {
+          "lat": 34.035811,
+          "lng": -109.587541
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/big-lake-recreation-area?s=32",
+        "https://azdot.gov/news/seasonal-closures-arizona-high-country-highways-begin-soon",
+        "https://www.az511.gov/",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 261 west of Eagar",
+      "endName": "SR 273 near SR 260"
+    }
+  }
+]

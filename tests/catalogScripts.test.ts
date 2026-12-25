@@ -906,7 +906,23 @@ test('domestic numbered highways require exact refs covering at least 75% of OSR
       assert.equal(miss.osrmCheck.highwayCoverage.share, 0);
     }
   }
-  for (const highway of [undefined, 'AZ-177 / AZ-77 / US-60', 'US 93; AZ 97', 'Historic Highway']) {
+  const pair = await check('AZ', 'AZ-261 / AZ-273', [75, 'SR 261; AZ 273; AZ-261'], [25]);
+  assert.equal(pair.status, 'ready');
+  assert.deepEqual(pair.osrmCheck.highwayCoverage, {
+    ref: 'AZ-261 / AZ-273', matchedMeters: 75, totalStepMeters: 100, share: 0.75, missingRefs: [],
+  });
+  const below = await check('AZ', 'AZ-261/AZ-273', [74, 'SR 261; SR 273'], [26]);
+  assert.equal(below.status, 'needs_review');
+  assert.equal(below.osrmCheck.highwayCoverage.share, 0.74);
+  const itinerary = 'AZ-177 / AZ-77 / US-60';
+  assert.equal((await check('AZ', itinerary, [25, 'SR 177'], [25, 'AZ 77'], [25, 'US 60'], [25])).status, 'ready');
+  const missing = await check('AZ', itinerary, [100, 'US 60'], [0, 'SR 177'], [1, 'AZ 77A']);
+  assert.equal(missing.status, 'needs_review');
+  assert.deepEqual(missing.blockers, []);
+  assert.deepEqual(missing.warnings, ['osrm_issue:highway_coverage_review:' + itinerary]);
+  assert.deepEqual(missing.osrmCheck.highwayCoverage.missingRefs, ['AZ-177', 'AZ-77']);
+  assert.equal((await check('FR', itinerary, [100])).osrmCheck.highwayCoverage, null);
+  for (const highway of [undefined, 'AZ-177 / Historic Highway', 'AZ-77/', 'US 93; AZ 97', 'Historic Highway']) {
     const multi = await check('AZ', highway, [100, 'US 60']);
     assert.equal(multi.status, 'ready');
     assert.equal(multi.osrmCheck.highwayCoverage, null);
@@ -955,4 +971,29 @@ test('US 89 rider evidence accepts only the reviewed Arizona itinerary on Riders
     const route = makeCandidate({ state: 'AZ', sources: [source] });
     assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, source === url);
   }
+});
+
+test('a publication hold survives normalization and passing Commons and OSRM checks', async () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const publicationHold = 'Awaiting road access confirmation';
+  const [candidate] = normalizeCandidateList([makeCandidate({
+    state: 'MA', start: osrmStart, end: osrmEnd, photos: ['File:Road.jpg'], publicationHold,
+  })]);
+  assert.equal(candidate.publicationHold, publicationHold);
+  assert.equal(evaluateCandidateOffline({ ...candidate, publicationHold: null }, existing).status, 'ready');
+  assert.equal(evaluateCandidateOffline(candidate, existing).status, 'needs_review');
+  const { results } = await validateCandidates([candidate], existing, { liveCommons: true, liveOsrm: true },
+    async (url: URL) => {
+      if (url.hostname === 'router.project-osrm.org') {
+        return Response.json({ code: 'Ok', routes: [osrmRoute], waypoints: osrmSnaps });
+      }
+      const extmetadata = { LicenseShortName: { value: 'Public domain' } };
+      const imageinfo = [{ mime: 'image/jpeg', width: 1200, height: 900, extmetadata }];
+      return Response.json({ query: { pages: { '1': { title: 'File:Road.jpg', imageinfo } } } });
+    });
+  assert.equal(results[0].osrmCheck.ok, true);
+  assert.equal(results[0].commonsChecks[0].ok, true);
+  assert.deepEqual(results[0].warnings, ['publication_hold']);
+  assert.deepEqual(results[0].blockers, []);
+  assert.equal(results[0].status, 'needs_review');
 });

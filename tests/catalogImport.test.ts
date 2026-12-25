@@ -525,3 +525,13 @@ test('Coronado Trail excludes the unresolved Clifton bend and preserves the deta
   assert.deepEqual(east[0], { lat: 34.14766, lng: -109.9628 });
   assert.deepEqual(east.at(-1), { lat: 34.11095, lng: -109.28353 });
 });
+
+test('publicationHold blocks SQL generation independently of a matching ready report', () => {
+  const [row] = fixture();
+  for (const publicationHold of ['Pending review', '', false, 0, {}]) {
+    const rows = [{ ...row, publicationHold }];
+    verifyCatalogReport(rows, liveReport(rows));
+    assert.throws(() => buildCatalogImport(rows, owner), /Row 1: .*publicationHold/);
+  }
+  assert.equal(buildCatalogImport([{ ...row, publicationHold: null }], owner).sql, buildCatalogImport([row], owner).sql);
+});

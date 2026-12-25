@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Big Lake and multi-road checks · 21:35 Arizona
+
+RM-001, 003. [Big Lake research](road-evidence.md#big-lake-corridor-review--december-24-2026-arizona) now has two verified photo licenses and 100% combined road coverage. The live report retained the seasonal hold and direct SQL generation refused it. Verify access after winter. The Copper Corridor Triangle passed the new multi-road check at 99.88%. 493 tests, typecheck, build and offline release check passed. The held route is excluded from the 46 staged proposals.
+
 ### North Rim and winter guidance · 21:32 Arizona
 
 RM-003, 107, 301. [ADOT and park GIS](road-evidence.md#north-rim-highway-and-park-road--december-24-2026-arizona) account for the full North Rim path. Added dated SR 67 and Swift Trail winter guidance. New offline packs show reviewed guidance even when public conditions are unavailable. Refresh older downloads. Chrome fixtures at 390 and 1366 px verified both notices in details, saved cards and offline Ride Mode. Cold restart and GPS recovery passed separately. 491 tests, typecheck, build and offline release check passed. RM-001 Big Lake geometry checked, awaiting access and photos. No production changes.
