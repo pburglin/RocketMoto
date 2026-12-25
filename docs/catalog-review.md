@@ -306,3 +306,9 @@ The 415-route sweep and 19 individual additions cover all 434 unique public IDs 
 ### December 25, 2026 · 435 public routes
 
 The 415-route sweep and 20 individual additions cover all 435 unique public IDs in Explore and direct-link results. No duplicate IDs. Repeat the sweep after the last import. The 95% target requires 414 rides per field. Distance and duration each cover 435, surface 311, difficulty 301, elevation gain, peak and profile 256 each, direction and surface breakdown 38 each, technical sections 21.
+
+### December 25, 2026 · 436 public routes
+
+The 415-route sweep and 21 individual additions cover all 436 unique public IDs in Explore and direct-link results. No duplicate IDs. Repeat the sweep after the last import. The 95% target requires 415 rides per field. Distance and duration each cover 436, surface 312, difficulty 302, elevation gain, peak and profile 257 each, direction and surface breakdown 39 each, technical sections 21.
+
+Parallel review of [short retraces](catalog/research/retraces-435.md) left five candidates unresolved. The nearest saved pins were 327 m away on Alpine Loop, 7,978 m on Burr Trail, 1,211 m and 819 m on Oracle Control Road, and 558 m on Montezuma Pass. Preserve all four tracks until road and stop evidence confirms whether the returns were intended.
