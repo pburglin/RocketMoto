@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -94,6 +94,27 @@ function StopIcon({ kind }: { kind: TripStopKind }) {
   if (kind === 'meetup') return <Users size={13} aria-hidden="true" />;
   if (kind === 'fuel') return <Fuel size={13} aria-hidden="true" />;
   return <MapPin size={13} aria-hidden="true" />;
+}
+
+interface FuelRide {
+  id: string;
+  reversed: boolean;
+  title: string;
+}
+
+function fuelRideLabel(ride: FuelRide, index: number) {
+  return `Ride ${index + 1} · ${normalizeDisplayText(ride.title)}${ride.reversed ? ' (reversed)' : ''}`;
+}
+
+function FuelPlacement({ rides, beforeRideEntryId }: { rides: FuelRide[]; beforeRideEntryId?: string }) {
+  const index = rides.findIndex(ride => ride.id === beforeRideEntryId);
+  return (
+    <span className="trip-fuel-placement">
+      {index < 0
+        ? 'Unplaced · Does not reset fuel range'
+        : `Refuel at the start of ${fuelRideLabel(rides[index], index)}`}
+    </span>
+  );
 }
 
 export function QrCodeSvg({ url, size = 180 }: { url: string; size?: number }) {
@@ -320,6 +341,9 @@ export function SharedTripRecipientView({
                           {stop.kind}
                         </span>
                         <strong>{stop.label}</strong>
+                        {stop.kind === 'fuel' && (
+                          <FuelPlacement rides={day.rides} beforeRideEntryId={stop.beforeRideEntryId} />
+                        )}
                         {stop.locationLabel && <span style={{ color: 'var(--ink-muted)' }}>{stop.locationLabel}</span>}
                         {stop.timeLabel && <span className="tabular" style={{ color: 'var(--course)' }}>{stop.timeLabel}</span>}
                       </div>
@@ -339,10 +363,11 @@ export function SharedTripRecipientView({
 }
 
 interface TripPlannerPanelProps {
+  onDemoShareRevoked?: (token: string) => void;
   onDemoShareCreated?: (token: string, snapshot: SharedTripSnapshot, expiresAt: string | null) => void;
 }
 
-export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) {
+export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: TripPlannerPanelProps) {
   const { state, activeUser, distanceUnit, notify } = useApp();
   const { queue } = useRideQueue();
   const userId = activeUser?.id ?? null;
@@ -358,7 +383,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
   const [newTripName, setNewTripName] = useState('');
   const [selectedRouteByDay, setSelectedRouteByDay] = useState<Record<string, string>>({});
   const [stopDraftByDay, setStopDraftByDay] = useState<
-    Record<string, { kind: TripStopKind; label: string; locationLabel: string; timeLabel: string; privateNote: string }>
+    Record<string, { kind: TripStopKind; beforeRideEntryId?: string; label: string; locationLabel: string; timeLabel: string; privateNote: string }>
   >({});
   const [connectorDraftKey, setConnectorDraftKey] = useState<string | null>(null);
   const [connectorDraftLabel, setConnectorDraftLabel] = useState('');
@@ -372,7 +397,10 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
   const [includeNotesInShare, setIncludeNotesInShare] = useState(false);
   const [shareExpiryDays, setShareExpiryDays] = useState<number>(30);
   const [shares, setShares] = useState<TripShareRecord[]>([]);
-  const [latestShareUrl, setLatestShareUrl] = useState<string | null>(null);
+  const [latestShareId, setLatestShareId] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const [sharingSupported, setSharingSupported] = useState(true);
+  const shareScope = useRef<{ userId: string | null; tripId?: string } | null>(null);
   const [confirmDeleteTrip, setConfirmDeleteTrip] = useState(false);
 
   const mountedRef = useRef(true);
@@ -415,7 +443,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     setPersistedIds([]);
     setActiveTripId(null);
     setShares([]);
-    setLatestShareUrl(null);
+    setLatestShareId(null);
     setIncludeNotesInGpx(false);
     setIncludeNotesInShare(false);
     setError(null);
@@ -464,26 +492,45 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     cancelActiveExport();
   }, [activeTrip?.id, includeNotesInGpx, userId]);
 
-  // Load shares for active persisted trip
-  useEffect(() => {
-    setLatestShareUrl(null);
+  // A new identity on every selection also guards against switching A → B → A.
+  useLayoutEffect(() => () => { shareScope.current = null; }, []);
+  useLayoutEffect(() => {
+    setIncludeNotesInGpx(false);
+    setIncludeNotesInShare(false);
     setConfirmDeleteTrip(false);
-    if (!live || !backendSupported || !userId || !activeTrip || !persistedIds.includes(activeTrip.id)) {
-      if (!live) return;
-      setShares([]);
-      return;
-    }
+    if (shareScope.current?.userId === userId && shareScope.current.tripId === activeTrip?.id) return;
+    shareScope.current = { userId, tripId: activeTrip?.id };
+    setLatestShareId(null);
+    setSharing(false);
+    setSaving(false);
+    if (live) setShares([]);
+  }, [userId, activeTrip?.id]);
+
+  const persistedTripId = activeTrip && persistedIds.includes(activeTrip.id) ? activeTrip.id : null;
+  useEffect(() => {
+    if (!live || !backendSupported || !userId || !persistedTripId) return;
+    const scope = shareScope.current;
     let active = true;
-    listOwnerTripShares(userId, activeTrip.id).then((res) => {
-      if (!active) return;
-      if (res.supported) {
-        setShares(res.shares);
+    listOwnerTripShares(userId, persistedTripId).then((res) => {
+      if (!active || scope !== shareScope.current) return;
+      if (!res.supported) {
+        setSharingSupported(false);
+        return;
       }
+      if (res.error) {
+        setError(res.error);
+        return;
+      }
+      // List responses omit raw URLs and may predate a create or revoke.
+      setShares((prev) => [
+        ...prev,
+        ...res.shares.filter((item) => item.tripId === persistedTripId && !prev.some((s) => s.id === item.id)),
+      ]);
+    }).catch(() => {
+      if (active && scope === shareScope.current) setError('Could not load share links.');
     });
-    return () => {
-      active = false;
-    };
-  }, [userId, activeTrip?.id, backendSupported, persistedIds]);
+    return () => { active = false; };
+  }, [userId, persistedTripId, backendSupported]);
 
   const mutateActiveTrip = (updater: (trip: TripItinerary) => TripItinerary) => {
     if (!activeTrip) return;
@@ -518,7 +565,9 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     setSaving(true);
     setError(null);
     const isNew = !persistedIds.includes(activeTrip.id);
+    const scope = shareScope.current;
     const res = await saveOwnerTrip(userId, activeTrip, isNew);
+    if (scope !== shareScope.current) return;
     setSaving(false);
     if (!res.ok) {
       if (!res.supported) setBackendSupported(false);
@@ -536,7 +585,9 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     if (!activeTrip || !userId) return;
     if (live && backendSupported && persistedIds.includes(activeTrip.id)) {
       setSaving(true);
+      const scope = shareScope.current;
       const res = await deleteOwnerTrip(userId, activeTrip.id);
+      if (scope !== shareScope.current) return;
       setSaving(false);
       if (!res.ok && res.error) {
         setError(res.error);
@@ -547,8 +598,13 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     setTrips(remaining);
     setPersistedIds((prev) => prev.filter((id) => id !== activeTrip.id));
     setActiveTripId(remaining[0]?.id ?? null);
-    setShares([]);
-    setLatestShareUrl(null);
+    if (!live) {
+      for (const share of shares) {
+        if (share.tripId === activeTrip.id) onDemoShareRevoked?.(share.id);
+      }
+    }
+    setShares((prev) => prev.filter((s) => s.tripId !== activeTrip.id));
+    setLatestShareId(null);
     setConfirmDeleteTrip(false);
     notify('Trip deleted.');
   };
@@ -645,8 +701,11 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     }
   };
 
+  const canShare = !live || (backendSupported && sharingSupported);
   const handleCreateShareLink = async () => {
-    if (!activeTrip || !userId) return;
+    const scope = shareScope.current;
+    if (!activeTrip || !userId || !scope || sharing || saving || !canShare) return;
+    setLatestShareId(null);
     const token = generateShareToken();
     const expiresAt =
       shareExpiryDays > 0
@@ -657,47 +716,59 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     });
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://rocketmoto.us';
 
-    if (live && backendSupported) {
-      let tripIdToShare = activeTrip.id;
-      if (!persistedIds.includes(activeTrip.id)) {
-        const saved = await saveOwnerTrip(userId, activeTrip, true);
-        if (!saved.ok) {
-          setError(saved.error);
+    if (live) {
+      setSharing(true);
+      try {
+        let tripIdToShare = activeTrip.id;
+        if (!persistedIds.includes(activeTrip.id)) {
+          const saved = await saveOwnerTrip(userId, activeTrip, true);
+          if (scope !== shareScope.current) return;
+          if (!saved.ok) {
+            setError(saved.error);
+            return;
+          }
+          // The initial insert replaces the draft ID without changing the selected trip.
+          scope.tripId = saved.trip.id;
+          setTrips((prev) => prev.map((t) => (t.id === activeTrip.id ? saved.trip : t)));
+          setPersistedIds((prev) => [...prev, saved.trip.id]);
+          setActiveTripId(saved.trip.id);
+          tripIdToShare = saved.trip.id;
+        }
+
+        const res = await createOwnerTripShare({
+          tripId: tripIdToShare,
+          token,
+          snapshot,
+          includePrivateNotes: includeNotesInShare,
+          expiresAt,
+          origin,
+        });
+        if (scope !== shareScope.current) return;
+        if (!res.ok) {
+          if (!res.supported) setSharingSupported(false);
+          setError(res.error);
           return;
         }
-        setTrips((prev) => prev.map((t) => (t.id === activeTrip.id ? saved.trip : t)));
-        setPersistedIds((prev) => [...prev, saved.trip.id]);
-        setActiveTripId(saved.trip.id);
-        tripIdToShare = saved.trip.id;
+        if (res.record.tripId !== scope.tripId) return;
+        setShares((prev) => [res.record, ...prev.filter((s) => s.id !== res.record.id)]);
+        setLatestShareId(res.record.id);
+        notify(
+          includeNotesInShare
+            ? 'Share link created (notes included).'
+            : 'Share link created (private notes excluded).',
+        );
+      } catch {
+        if (scope === shareScope.current) setError('Could not create the share link.');
+      } finally {
+        if (scope === shareScope.current) setSharing(false);
       }
-
-      const res = await createOwnerTripShare({
-        tripId: tripIdToShare,
-        token,
-        snapshot,
-        includePrivateNotes: includeNotesInShare,
-        expiresAt,
-        origin,
-      });
-      if (!res.ok) {
-        if (!res.supported) setBackendSupported(false);
-        setError(res.error);
-        return;
-      }
-      setShares((prev) => [res.record, ...prev]);
-      setLatestShareUrl(res.record.url);
-      notify(
-        includeNotesInShare
-          ? 'Share link created (notes included).'
-          : 'Share link created (private notes excluded).',
-      );
       return;
     }
 
-    // Demo mode / pre-migration fallback: create local revocable share record
+    // Only demo riders use in-memory links.
     const url = buildTripShareUrl(origin, token);
     const localRecord: TripShareRecord = {
-      id: `share-${Date.now()}`,
+      id: token,
       tripId: activeTrip.id,
       tokenPreview: `${token.slice(0, 4)}…${token.slice(-4)}`,
       url,
@@ -707,41 +778,49 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
       createdAt: new Date().toISOString(),
     };
     setShares((prev) => [localRecord, ...prev]);
-    setLatestShareUrl(url);
+    setLatestShareId(localRecord.id);
     onDemoShareCreated?.(token, snapshot, expiresAt);
     notify('Demo share link created (valid in this session only).');
   };
 
   const handleRevokeShare = async (shareId: string) => {
-    if (live && backendSupported) {
-      const res = await revokeOwnerTripShare(shareId);
-      if (!res.ok && res.error) {
-        setError(res.error);
+    const scope = shareScope.current;
+    if (!scope || !shares.some((s) => s.id === shareId && s.tripId === scope.tripId)) return;
+    if (live) {
+      const res = await revokeOwnerTripShare(shareId).catch(() => ({
+        ok: false, error: 'Could not revoke share link.',
+      }));
+      if (scope !== shareScope.current) return;
+      if (!res.ok) {
+        setError(res.error || 'Could not revoke share link.');
         return;
       }
+    } else {
+      onDemoShareRevoked?.(shareId);
     }
     const revokedAt = new Date().toISOString();
     setShares((prev) =>
       prev.map((s) => (s.id === shareId ? { ...s, revokedAt, url: null } : s)),
     );
-    setLatestShareUrl((curr) => {
-      const target = shares.find((s) => s.id === shareId);
-      return target?.url && curr === target.url ? null : curr;
-    });
+    setLatestShareId((curr) => curr === shareId ? null : curr);
     notify('Share link revoked.');
   };
 
   const handleCopyUrl = async (url: string) => {
+    const scope = shareScope.current;
     try {
       await navigator.clipboard.writeText(url);
-      notify('Share link copied.');
+      if (scope === shareScope.current) notify('Share link copied.');
     } catch {
-      notify('Copy the URL directly from the link field.');
+      if (scope === shareScope.current) notify('Copy the URL directly from the link field.');
     }
   };
 
   const tripTotals = activeTrip ? computeTripTotals(activeTrip, routesById) : null;
   const activeTripShares = activeTrip ? shares.filter((s) => s.tripId === activeTrip.id) : [];
+
+  const latestShare = activeTripShares.find((s) => s.id === latestShareId && !s.revokedAt);
+  const latestShareUrl = latestShare?.url;
 
   const formatRangeInput = (km: number) =>
     distanceUnit === 'mi' ? Math.round(kmToMiles(km)) : Math.round(km);
@@ -750,7 +829,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
     <div className="trip-shell">
       {!backendSupported && live && (
         <div className="notice">
-          Trips are kept in memory for this session until migration <code>20261224000400_trips_and_passport.sql</code> is applied. GPX export and QR preview work right now.
+          Trips are kept in memory for this session until migration <code>20261224000400_trips_and_passport.sql</code> is applied. GPX export is available. Sharing requires the live trip service.
         </div>
       )}
 
@@ -901,7 +980,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-                <button type="button" className="btn btn-primary btn-sm" onClick={() => void handleSaveTrip()} disabled={saving}>
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => void handleSaveTrip()} disabled={saving || sharing}>
                   <Save size={14} aria-hidden="true" />
                   {saving ? 'Saving…' : 'Save trip'}
                 </button>
@@ -939,7 +1018,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                 </button>
               ) : (
                 <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-                  <button type="button" className="btn btn-danger btn-sm" onClick={() => void handleDeleteTrip()}>
+                  <button type="button" className="btn btn-danger btn-sm" disabled={sharing || saving} onClick={() => void handleDeleteTrip()}>
                     Confirm delete
                   </button>
                   <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirmDeleteTrip(false)}>
@@ -955,13 +1034,23 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
             {activeTrip.days.map((day) => {
               const dayTotals = computeDayTotals(day, routesById, activeTrip.tankRangeKm, activeTrip.reserveBufferKm);
               const fuelGaps = computeFuelGapsForDay(day, routesById, activeTrip.tankRangeKm, activeTrip.reserveBufferKm);
+              const fuelRides = day.rides.map(entry => ({
+                id: entry.id,
+                reversed: entry.reversed,
+                title: routesById.get(entry.routeId)?.title ?? 'Unavailable route',
+              }));
               const stopDraft = stopDraftByDay[day.id] ?? {
                 kind: 'lodging' as TripStopKind,
+                beforeRideEntryId: undefined,
                 label: '',
                 locationLabel: '',
                 timeLabel: '',
                 privateNote: '',
               };
+
+              const placement = stopDraft.kind === 'fuel'
+                ? fuelRides.find(ride => ride.id === stopDraft.beforeRideEntryId)?.id
+                : undefined;
 
               return (
                 <section key={day.id} className="panel trip-day-card" aria-label={`Day ${day.dayNumber}: ${day.title}`}>
@@ -1039,6 +1128,14 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                           ? resolveConnectorForPair(day, entry, nextEntry, routesById)
                           : null;
                         const pairKey = nextEntry ? `${day.id}:${entry.id}:${nextEntry.id}` : '';
+                        const hasManualConnector = day.connectors.some(c => !c.isEstimate &&
+                          (c.fromRideEntryId === entry.id || c.toRideEntryId === entry.id));
+                        const hasFuelPlacement = placement === entry.id ||
+                          day.stops.some(stop => stop.kind === 'fuel' && stop.beforeRideEntryId === entry.id);
+                        const reversalWarning = [
+                          hasManualConnector && 'Changing direction removes manual connectors to and from this ride.',
+                          hasFuelPlacement && 'Changing direction clears fuel placement at this ride’s start.',
+                        ].filter(Boolean).join(' ');
                         const isFirst = idx === 0;
                         const isLast = idx === day.rides.length - 1;
 
@@ -1081,7 +1178,20 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                                   <button
                                     type="button"
                                     className="btn btn-secondary btn-sm"
-                                    onClick={() => mutateActiveTrip((t) => toggleRideReversal(t, day.id, entry.id, route))}
+                                    aria-describedby={reversalWarning ? `reverse-warning-${entry.id}` : undefined}
+                                    onClick={() => {
+                                      if (placement === entry.id) {
+                                        setStopDraftByDay(prev => ({
+                                          ...prev,
+                                          [day.id]: { ...stopDraft, beforeRideEntryId: undefined },
+                                        }));
+                                      }
+                                      if (connectorDraftKey === pairKey ||
+                                        connectorDraftKey === `${day.id}:${day.rides[idx - 1]?.id}:${entry.id}`) {
+                                        setConnectorDraftKey(null);
+                                      }
+                                      mutateActiveTrip(t => toggleRideReversal(t, day.id, entry.id, route));
+                                    }}
                                     aria-pressed={entry.reversed}
                                     title="Toggle reverse direction (shows legal/safety guidance)"
                                   >
@@ -1143,6 +1253,12 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                                 </div>
                               </div>
 
+                              {reversalWarning && (
+                                <div className="trip-warning-line" id={`reverse-warning-${entry.id}`}>
+                                  <AlertTriangle size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
+                                  <span>{reversalWarning}</span>
+                                </div>
+                              )}
                               {entry.reversed && entry.legalReversalWarning && (
                                 <div className="trip-warning-line">
                                   <AlertTriangle size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
@@ -1318,6 +1434,9 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                                 {stop.kind}
                               </span>
                               <strong>{stop.label}</strong>
+                              {stop.kind === 'fuel' && (
+                                <FuelPlacement rides={fuelRides} beforeRideEntryId={stop.beforeRideEntryId} />
+                              )}
                               {stop.locationLabel && <span style={{ color: 'var(--ink-muted)' }}>{stop.locationLabel}</span>}
                               {stop.timeLabel && <span className="tabular" style={{ color: 'var(--course)' }}>{stop.timeLabel}</span>}
                               {stop.privateNote && (
@@ -1348,6 +1467,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                         mutateActiveTrip((t) =>
                           addTripStop(t, day.id, {
                             kind: stopDraft.kind,
+                            beforeRideEntryId: placement,
                             label: stopDraft.label,
                             locationLabel: stopDraft.locationLabel,
                             coords: null,
@@ -1370,7 +1490,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                           onChange={(e) =>
                             setStopDraftByDay((prev) => ({
                               ...prev,
-                              [day.id]: { ...stopDraft, kind: e.target.value as TripStopKind },
+                              [day.id]: { ...stopDraft, kind: e.target.value as TripStopKind, beforeRideEntryId: undefined },
                             }))
                           }
                         >
@@ -1410,6 +1530,33 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                           }
                         />
                       </div>
+                      {stopDraft.kind === 'fuel' && (
+                        <div className="field trip-fuel-field">
+                          <label htmlFor={`fuel-placement-${day.id}`}>Fuel placement (optional)</label>
+                          <select
+                            id={`fuel-placement-${day.id}`}
+                            className="select"
+                            aria-describedby={`fuel-help-${day.id}`}
+                            value={placement ?? ''}
+                            onChange={(e) => {
+                              const beforeRideEntryId = e.currentTarget.value || undefined;
+                              setStopDraftByDay(prev => ({
+                                ...prev,
+                                [day.id]: { ...stopDraft, beforeRideEntryId },
+                              }));
+                            }}
+                          >
+                            <option value="">Unplaced</option>
+                            {fuelRides.map((ride, index) => (
+                              <option key={ride.id} value={ride.id}>{fuelRideLabel(ride, index)}</option>
+                            ))}
+                          </select>
+                          <small id={`fuel-help-${day.id}`}>
+                            Refuel at the selected ride’s start, after any inbound connector.
+                            Unplaced stops do not reset fuel range.
+                          </small>
+                        </div>
+                      )}
                       <button type="submit" className="btn btn-secondary btn-sm" disabled={!stopDraft.label.trim()}>
                         <Plus size={14} aria-hidden="true" />
                         Add stop
@@ -1434,11 +1581,13 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
               </span>
             </div>
 
+            {!canShare && <p role="status">Share links are unavailable. You can still export GPX.</p>}
             <div className="trip-share-grid">
               <div style={{ display: 'grid', gap: '0.75rem' }}>
                 <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.86rem', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
+                    disabled={sharing || !canShare}
                     checked={includeNotesInShare}
                     onChange={(e) => setIncludeNotesInShare(e.target.checked)}
                   />
@@ -1466,7 +1615,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
                       <option value={0}>No expiry (manual revoke)</option>
                     </select>
                   </div>
-                  <button type="button" className="btn btn-primary btn-sm" onClick={() => void handleCreateShareLink()}>
+                  <button type="button" className="btn btn-primary btn-sm" disabled={!canShare || sharing || saving} onClick={() => void handleCreateShareLink()}>
                     <Link2 size={14} aria-hidden="true" />
                     Create share link &amp; QR
                   </button>
@@ -1474,7 +1623,7 @@ export function TripPlannerPanel({ onDemoShareCreated }: TripPlannerPanelProps) 
 
                 {latestShareUrl && (
                   <div className="notice notice-ok" style={{ display: 'grid', gap: '0.45rem' }}>
-                    <strong style={{ fontSize: '0.82rem' }}>Active link (copy or scan QR — raw token is not stored in the database)</strong>
+                    <strong style={{ fontSize: '0.82rem' }}>Active link · {latestShare?.includePrivateNotes ? 'Private notes included' : 'Private notes excluded'}</strong>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
                       <input
                         className="input"

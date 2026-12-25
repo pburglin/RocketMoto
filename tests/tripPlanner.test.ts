@@ -206,6 +206,7 @@ test('connector estimates, fuel gap alerts, and daily/trip totals compute accura
   // Add a planned fuel stop between Leg 1 & Leg 2 -> drops cumulative reset
   trip = addTripStop(trip, d1, {
     kind: 'fuel',
+    beforeRideEntryId: trip.days[0].rides[1].id,
     label: 'Chevron Black Canyon',
     locationLabel: 'I-17 Exit',
     coords: { lat: 34.07, lng: -112.14 },
@@ -612,4 +613,103 @@ test('two-day climb distinguishes unknown, partial, missing and complete data fo
   legacy.days[1].rides[0].elevationGainFt = 500;
   assert.deepEqual(sharedTripClimb(legacy), { elevationGainFt: 800, climbIncomplete: true });
   assert.match(buildGpxFromSharedSnapshot(legacy), /<trkpt/);
+});
+
+function fuelTrip() {
+  const route = makeRoute({ id: 'repeated', title: 'Circuit', distanceKm: 60 });
+  const routes = new Map([[route.id, route]]);
+  let trip = createTrip('Fuel check', { dayCount: 2 });
+  const [day, other] = trip.days;
+  for (let i = 0; i < 4; i++) trip = addRideToDay(trip, day.id, route.id);
+  trip = addRideToDay(trip, other.id, route.id);
+  const entries = trip.days[0].rides.map(entry => entry.id);
+  for (let i = 1; i < entries.length; i++) {
+    trip = upsertDayConnector(trip, day.id, {
+      fromRideEntryId: entries[i - 1], toRideEntryId: entries[i],
+      label: 'Connection', distanceKm: 10, durationMinutes: 15, surfaceNote: '', isEstimate: false,
+    });
+  }
+  const fuel = {
+    kind: 'fuel' as const, label: 'Town pumps', locationLabel: 'Main Street',
+    coords: null, timeLabel: '10:30', privateNote: 'Private stop note',
+  };
+  return { trip, dayId: day.id, otherId: other.id, entries, routes, fuel };
+}
+
+test('RM-302: only an explicit same-day fuel placement resets the chosen ride entry', () => {
+  const { trip, dayId, entries, routes, fuel } = fuelTrip();
+  const gaps = (plan: typeof trip) => computeFuelGapsForDay(plan.days[0], routes, 200, 40);
+  const legacy = addTripStop(trip, dayId, fuel);
+  assert.deepEqual(gaps(legacy).map(g => g.cumulativeSinceFuelKm), [210, 270]);
+  for (const placement of [
+    { beforeRideEntryId: trip.days[1].rides[0].id },
+    { beforeRideEntryId: 'repeated' },
+    { beforeRideEntryId: entries[2], kind: 'meetup' as const },
+  ]) {
+    const unplaced = addTripStop(trip, dayId, { ...fuel, ...placement });
+    assert.ok(!('beforeRideEntryId' in unplaced.days[0].stops[0]));
+    assert.deepEqual(gaps(unplaced), gaps(legacy));
+  }
+  const planned = addTripStop(trip, dayId, { ...fuel, beforeRideEntryId: entries[2] });
+  assert.deepEqual(gaps(planned), []);
+  const late = addTripStop(trip, dayId, { ...fuel, beforeRideEntryId: entries[3] });
+  const alerts = gaps(late);
+  assert.equal(alerts.length, 1);
+  assert.equal(alerts[0].afterRideEntryId, entries[2]);
+  assert.equal(alerts[0].cumulativeSinceFuelKm, 210);
+  assert.equal(alerts[0].severity, 'critical');
+});
+
+test('RM-302: removing, moving or reversing a ride clears its fuel placement and both adjacent connectors', () => {
+  const { trip, dayId, otherId, entries, fuel } = fuelTrip();
+  const placed = addTripStop(trip, dayId, { ...fuel, beforeRideEntryId: entries[1] });
+  const plan = addTripStop(placed, dayId, { ...fuel, beforeRideEntryId: entries[3] });
+  const original = plan.days[0];
+  for (const result of [
+    removeRideFromDay(plan, dayId, entries[1]),
+    moveRideToDay(plan, dayId, otherId, entries[1]),
+    toggleRideReversal(plan, dayId, entries[1]),
+  ]) {
+    const day = result.days[0];
+    const { beforeRideEntryId: _target, ...unplaced } = original.stops[0];
+    assert.deepEqual(day.stops, [unplaced, original.stops[1]]);
+    assert.deepEqual(day.connectors, [original.connectors[2]]);
+    assert.equal(result.days[1].stops.length, 0);
+  }
+  assert.equal(original.stops[0].beforeRideEntryId, entries[1]);
+  assert.equal(original.connectors.length, 3);
+  assert.deepEqual(moveRideInDay(plan, dayId, entries[1], 'top').days[0].stops, original.stops);
+});
+
+test('RM-302: shares retain valid placement without private notes and strip stale placements', () => {
+  const { trip, dayId, entries, routes, fuel } = fuelTrip();
+  const planned = addTripStop(trip, dayId, { ...fuel, beforeRideEntryId: entries[1] });
+  const snapshot = buildSharedTripSnapshot(planned, routes);
+  assert.equal(snapshot.days[0].stops[0].beforeRideEntryId, entries[1]);
+  assert.ok(!JSON.stringify(snapshot).includes(fuel.privateNote));
+  assert.ok(!buildGpxFromSharedSnapshot(snapshot).includes(fuel.privateNote));
+  const other = trip.days[1].rides[0].id;
+  planned.days[0].stops[0].beforeRideEntryId = other;
+  assert.ok(!('beforeRideEntryId' in buildSharedTripSnapshot(planned, routes).days[0].stops[0]));
+  const optIn = buildSharedTripSnapshot(planned, routes, { includePrivateNotes: true });
+  optIn.days[0].stops[0].beforeRideEntryId = other;
+  const clean = sanitizeSnapshotForRecipient(optIn);
+  assert.equal(clean.days[0].stops[0].privateNote, fuel.privateNote);
+  assert.ok(!('beforeRideEntryId' in clean.days[0].stops[0]));
+  assert.ok(!JSON.stringify(sanitizeSnapshotForRecipient({ ...optIn, includePrivateNotes: false })).includes(fuel.privateNote));
+});
+
+test('RM-302: both GPX exports label unconfirmed start refuels on the correct ride without inventing waypoints', () => {
+  const { trip, dayId, entries, routes, fuel } = fuelTrip();
+  let plan = addTripStop(trip, dayId, { ...fuel, label: 'Unplaced fuel' });
+  for (const label of ['Pumps & <Cafe>', 'Backup stop']) {
+    plan = addTripStop(plan, dayId, { ...fuel, label, beforeRideEntryId: entries[1] });
+  }
+  for (const xml of [buildTripGpxXml(plan, routes), buildGpxFromSharedSnapshot(buildSharedTripSnapshot(plan, routes))]) {
+    assert.doesNotMatch(xml, /<wpt\b|Private stop note|Unplaced fuel|<Cafe>/);
+    const tracks = xml.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+    assert.equal(tracks.length, 5);
+    assert.match(tracks[1], /<desc>[^<]*Planned refuel at ride start \(unconfirmed\): Pumps &amp; &lt;Cafe&gt;, Backup stop\.[^<]*<\/desc>/);
+    assert.equal(tracks.filter(track => track.includes('Planned refuel')).length, 1);
+  }
 });

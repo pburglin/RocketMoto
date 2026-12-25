@@ -10,6 +10,7 @@ export type TripStopKind = 'lodging' | 'meetup' | 'fuel' | 'note';
 export interface TripStop {
   id: string;
   kind: TripStopKind;
+  beforeRideEntryId?: string;
   label: string;
   locationLabel: string;
   coords: LatLng | null;
@@ -108,6 +109,7 @@ export interface TripTotals extends ClimbSummary {
 export interface SharedTripStop {
   id: string;
   kind: TripStopKind;
+  beforeRideEntryId?: string;
   label: string;
   locationLabel: string;
   coords: LatLng | null;
@@ -488,6 +490,23 @@ export function computeConnectorEstimate(
   };
 }
 
+function validFuelPlacement(
+  stop: Pick<TripStop, 'kind' | 'beforeRideEntryId'>,
+  rides: readonly { id: string }[],
+): string | undefined {
+  const id = stop.beforeRideEntryId;
+  return stop.kind === 'fuel' && typeof id === 'string' && id.trim() && rides.some(ride => ride.id === id)
+    ? id : undefined;
+}
+
+function clearFuelPlacement(stops: TripStop[], entryId: string): TripStop[] {
+  return stops.map(stop => {
+    if (stop.beforeRideEntryId !== entryId) return stop;
+    const { beforeRideEntryId: _placement, ...unplaced } = stop;
+    return unplaced;
+  });
+}
+
 function pruneStaleConnectors(day: TripDay): TripDay {
   const validPairs = new Set<string>();
   for (let i = 0; i < day.rides.length - 1; i += 1) {
@@ -535,7 +554,7 @@ export function removeRideFromDay(trip: TripItinerary, dayId: string, entryId: s
       if (day.id !== dayId) return day;
       const nextRides = day.rides.filter((r) => r.id !== entryId);
       if (nextRides.length === day.rides.length) return day;
-      return pruneStaleConnectors({ ...day, rides: nextRides });
+      return pruneStaleConnectors({ ...day, rides: nextRides, stops: clearFuelPlacement(day.stops, entryId) });
     }),
     updatedAt: new Date().toISOString(),
   };
@@ -595,12 +614,14 @@ export function moveRideToDay(
         return pruneStaleConnectors({
           ...day,
           rides: day.rides.filter((r) => r.id !== entryId),
+          stops: clearFuelPlacement(day.stops, entryId),
         });
       }
       if (day.id === toDayId) {
         return {
           ...day,
           rides: [...day.rides, entry],
+          stops: clearFuelPlacement(day.stops, entryId),
         };
       }
       return day;
@@ -618,9 +639,11 @@ export function toggleRideReversal(
   return {
     ...trip,
     days: trip.days.map((day) => {
-      if (day.id !== dayId) return day;
+      if (day.id !== dayId || !day.rides.some(entry => entry.id === entryId)) return day;
       return {
         ...day,
+        stops: clearFuelPlacement(day.stops, entryId),
+        connectors: day.connectors.filter(c => c.fromRideEntryId !== entryId && c.toRideEntryId !== entryId),
         rides: day.rides.map((entry) => {
           if (entry.id !== entryId) return entry;
           const reversed = !entry.reversed;
@@ -705,9 +728,13 @@ export function addTripStop(
   dayId: string,
   input: Omit<TripStop, 'id'> & { id?: string },
 ): TripItinerary {
+  const target = trip.days.find(day => day.id === dayId);
+  if (!target) return trip;
+  const beforeRideEntryId = validFuelPlacement(input, target.rides);
   const stop: TripStop = {
     id: input.id ?? makeLocalId('stop'),
     kind: input.kind,
+    ...(beforeRideEntryId ? { beforeRideEntryId } : {}),
     label: input.label.trim().slice(0, 120) || 'Stop',
     locationLabel: input.locationLabel.trim().slice(0, 160),
     coords: input.coords,
@@ -762,9 +789,8 @@ export function resolveConnectorForPair(
 
 /**
  * Evaluates cumulative distance against bike tank range and reserve buffer.
- * Adding a 'fuel' stop on the day resets the alert threshold only if explicitly planned
- * before the segment exceeds safe range; otherwise alerts remain visible so riders
- * verify real open stations.
+ * Only a planned refill at this ride's start resets the counter. The previous
+ * ride's distance and outgoing connector have already been checked for alerts.
  */
 export function computeFuelGapsForDay(
   day: TripDay,
@@ -775,10 +801,11 @@ export function computeFuelGapsForDay(
   const safeTank = clampTankRange(tankRangeKm);
   const safeBuffer = clampReserveBuffer(reserveBufferKm, safeTank);
   const safeRangeKm = Math.max(15, safeTank - safeBuffer);
-  const fuelStopCount = day.stops.filter((s) => s.kind === 'fuel').length;
+  const fuelStarts = new Set(day.stops
+    .filter(stop => stop.kind === 'fuel' && stop.beforeRideEntryId)
+    .map(stop => stop.beforeRideEntryId));
 
   let cumulativeKm = 0;
-  let remainingFuelResets = fuelStopCount;
   const alerts: FuelGapAlert[] = [];
 
   for (let i = 0; i < day.rides.length; i += 1) {
@@ -786,13 +813,7 @@ export function computeFuelGapsForDay(
     const route = routesById.get(entry.routeId);
     const segKm = route ? Math.max(0, route.distanceKm) : 0;
 
-    // If rider added planned fuel stops and the next ride would cross safe range,
-    // allow a planned refuel reset between segments while still flagging single-ride stretches.
-    if (i > 0 && remainingFuelResets > 0 && cumulativeKm + segKm > safeRangeKm && cumulativeKm <= safeTank) {
-      remainingFuelResets -= 1;
-      cumulativeKm = 0;
-    }
-
+    if (fuelStarts.has(entry.id)) cumulativeKm = 0;
     cumulativeKm += segKm;
 
     if (i < day.rides.length - 1) {
@@ -983,9 +1004,11 @@ export function buildSharedTripSnapshot(
     }
 
     const stops: SharedTripStop[] = day.stops.map((stop) => {
+      const beforeRideEntryId = validFuelPlacement(stop, day.rides);
       const cleanStop: SharedTripStop = {
         id: stop.id,
         kind: stop.kind,
+        ...(beforeRideEntryId ? { beforeRideEntryId } : {}),
         label: stop.label,
         locationLabel: stop.locationLabel,
         coords: stop.coords,
@@ -1032,25 +1055,21 @@ export function buildSharedTripSnapshot(
  * when includePrivateNotes is false.
  */
 export function sanitizeSnapshotForRecipient(snapshot: SharedTripSnapshot): SharedTripSnapshot {
-  if (snapshot.includePrivateNotes) return snapshot;
-  const cleanDays: SharedTripDay[] = snapshot.days.map((day) => {
-    const { privateNote: _dayNote, ...restDay } = day;
-    return {
-      ...restDay,
-      rides: day.rides.map((ride) => {
-        const { privateNote: _rideNote, ...restRide } = ride;
-        return restRide;
-      }),
-      stops: day.stops.map((stop) => {
-        const { privateNote: _stopNote, ...restStop } = stop;
-        return restStop;
-      }),
-    };
-  });
-  const { privateNote: _tripNote, ...restTrip } = snapshot;
+  function sharedFields<T extends { privateNote?: string }>(item: T) {
+    const { privateNote: _note, ...rest } = item;
+    return snapshot.includePrivateNotes ? item : rest;
+  }
   return {
-    ...restTrip,
-    days: cleanDays,
+    ...sharedFields(snapshot),
+    days: snapshot.days.map(day => ({
+      ...sharedFields(day),
+      rides: day.rides.map(sharedFields),
+      stops: day.stops.map(stop => {
+        const { beforeRideEntryId: _placement, ...rest } = sharedFields(stop);
+        const beforeRideEntryId = validFuelPlacement(stop, day.rides);
+        return beforeRideEntryId ? { ...rest, beforeRideEntryId } : rest;
+      }),
+    })),
   };
 }
 
@@ -1081,6 +1100,13 @@ export function extractShareTokenFromSearch(search: string): string | null {
   } catch {
     return null;
   }
+}
+
+function plannedRefuelNote(stops: readonly SharedTripStop[], entryId: string): string {
+  const labels = stops
+    .filter(stop => stop.kind === 'fuel' && stop.beforeRideEntryId === entryId)
+    .map(stop => stop.label);
+  return labels.length ? `Planned refuel at ride start (unconfirmed): ${labels.join(', ')}.` : '';
 }
 
 function escapeXml(value: string): string {
@@ -1183,6 +1209,7 @@ export function buildTripGpxXml(
         track.source === 'preserved_gpx' ? 'Preserved original GPX track.' : '',
         track.isEstimate ? SPARSE_TRACK_ESTIMATE_NOTE : '',
         track.isUnverifiedTrail ? UNVERIFIED_TRAIL_NOTE : '',
+        plannedRefuelNote(day.stops, entry.id),
         entry.reversed ? entry.legalReversalWarning || getLegalReversalGuidance(route) : '',
         includePrivateNotes && entry.privateNote.trim() ? entry.privateNote.trim() : '',
       ].filter(Boolean);
@@ -1270,7 +1297,9 @@ export function buildGpxFromSharedSnapshot(snapshot: SharedTripSnapshot): string
       const trackTitle = `Day ${day.dayNumber}: ${ride.title}${ride.reversed ? ' (Reversed)' : ''} (Waypoint estimate)`;
       lines.push('  <trk>');
       lines.push(`    <name>${escapeXml(trackTitle)}</name>`);
-      lines.push(`    <desc>${escapeXml(SHARED_SPARSE_TRACK_ESTIMATE_NOTE)}</desc>`);
+      const description = [SHARED_SPARSE_TRACK_ESTIMATE_NOTE, plannedRefuelNote(day.stops, ride.id)]
+        .filter(Boolean).join(' ');
+      lines.push(`    <desc>${escapeXml(description)}</desc>`);
       lines.push('    <trkseg>');
       for (const pt of ride.waypoints) {
         lines.push(`      <trkpt lat="${pt.lat.toFixed(6)}" lon="${pt.lng.toFixed(6)}" />`);

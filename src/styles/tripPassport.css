@@ -318,6 +318,29 @@
   flex: 1 1 180px;
 }
 
+.trip-add-row .trip-fuel-field {
+  flex: 1 1 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.trip-fuel-field .select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.trip-fuel-field small,
+.trip-fuel-placement {
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.trip-fuel-placement {
+  flex-basis: 100%;
+}
+
 /* Share & QR card */
 .trip-share-panel {
   display: grid;

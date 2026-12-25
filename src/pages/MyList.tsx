@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowDown,
@@ -28,6 +28,12 @@ interface DemoShareEntry {
 }
 
 export function MyList() {
+  const { activeUser } = useApp();
+  // Drop all session-only demo links and recipient snapshots on identity changes.
+  return <RiderList key={activeUser?.id ?? 'guest'} />;
+}
+
+function RiderList() {
   const {
     state,
     activeUser,
@@ -94,7 +100,7 @@ export function MyList() {
   }, [personalScope.active, activeUser?.id, queueRouteKey, sharedToken, hydratePersonalRouteIds]);
 
   // Resolve shared trip token for recipients (both guests and signed-in riders).
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!sharedToken) {
       setSharedStatus({ state: 'idle' });
       return;
@@ -328,6 +334,13 @@ export function MyList() {
 
       {activeTab === 'trips' ? (
         <TripPlannerPanel
+          onDemoShareRevoked={(token) => {
+            setDemoShares((prev) => {
+              const next = { ...prev };
+              delete next[token];
+              return next;
+            });
+          }}
           onDemoShareCreated={(token, snapshot, expiresAt) => {
             setDemoShares((prev) => ({
               ...prev,
