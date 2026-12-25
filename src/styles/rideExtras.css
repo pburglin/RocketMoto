@@ -434,6 +434,10 @@
   -webkit-overflow-scrolling: touch;
 }
 
+.rm-ride-overlay > * {
+  flex-shrink: 0;
+}
+
 .rm-ride-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -478,6 +482,59 @@
   border-color: #30d158;
   background: #072911;
   color: #e9ffef;
+}
+
+.rm-ride-guidance {
+  flex-shrink: 0;
+  border: 2px solid #ffe14d;
+  background: #141414;
+  color: #ffffff;
+  padding: 0.65rem 0.9rem;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.rm-ride-guidance-heading {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffe14d;
+}
+
+.rm-ride-guidance-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #ffffff;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.rm-ride-guidance-details {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.rm-ride-guidance-summary {
+  cursor: pointer;
+  color: #ffe14d;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  min-height: 44px;
+  padding-block: 0.8rem;
+  display: list-item;
+}
+
+.rm-ride-guidance-summary:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .rm-ride-stats {

@@ -89,6 +89,7 @@ import {
   type OfflineRoutePackage,
   type OfflineStorageSummary,
 } from '../lib/offlinePacks';
+import { reviewedRoadGuidance } from '../lib/roadGuidance';
 import {
   filterPublicConditionsForOfflinePack,
   resolveOfflineConditionsStatus,
@@ -119,6 +120,26 @@ function rangeKmToDisplayValue(km: number, unit: DistanceUnit): string {
   const value = unit === 'mi' ? km / KM_PER_MILE : km;
   const rounded = Math.round(value * 10) / 10;
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
+const RIDE_GUIDANCE_PREVIEW_CHARS = 220;
+
+function splitRideGuidance(
+  text: string,
+  limit = RIDE_GUIDANCE_PREVIEW_CHARS,
+): { preview: string; remainder: string } {
+  if (text.length <= limit) return { preview: text, remainder: '' };
+
+  const prefix = text.slice(0, limit);
+  const boundary = /[.!?](?=\s)[^.!?]*$/.exec(prefix);
+  const lastSpace = prefix.search(/\s+\S*$/);
+  let splitIdx = boundary ? boundary.index + 1 : lastSpace >= limit / 2 ? lastSpace : limit;
+  if (/[\uD800-\uDBFF]/.test(text[splitIdx - 1])) splitIdx--;
+
+  return {
+    preview: text.slice(0, splitIdx).trimEnd(),
+    remainder: text.slice(splitIdx).trimStart(),
+  };
 }
 
 function formatShortDistance(meters: number, unit: DistanceUnit): string {
@@ -1841,6 +1862,30 @@ export function RideExtras({
   const rideWaypoints = useSavedPack && currentSavedPack ? currentSavedPack.waypoints : route.waypoints;
   const rideStops = useSavedPack && currentSavedPack ? savedPackStops : offlineStopsToSave;
 
+  const rideGuidance = useMemo(() => {
+    if (!rideModeOpen) return null;
+    const savedText =
+      useSavedPack && currentSavedPack && typeof currentSavedPack.roadNotes === 'string'
+        ? currentSavedPack.roadNotes.trim()
+        : '';
+    if (savedText) {
+      return {
+        heading: 'Saved road guidance',
+        ...splitRideGuidance(savedText),
+      };
+    }
+    const guidance = reviewedRoadGuidance(route);
+    const liveText = [route.roadNotes, guidance?.text]
+      .filter((part): part is string => typeof part === 'string' && part.trim().length > 0)
+      .join('\n\n')
+      .trim();
+    if (!liveText) return null;
+    return {
+      heading: 'Road guidance',
+      ...splitRideGuidance(liveText),
+    };
+  }, [rideModeOpen, useSavedPack, currentSavedPack, route]);
+
   const rideProgress = useMemo(
     () =>
       evaluateRideProgress({
@@ -2874,6 +2919,22 @@ export function RideExtras({
               `ON COURSE · ${formatShortDistance(rideProgress.crossTrackMeters ?? 0, distanceUnit)} from track`
             )}
           </div>
+
+          {rideGuidance && (
+            <section
+              className="rm-ride-guidance"
+              aria-label={rideGuidance.heading}
+            >
+              <h3 className="rm-ride-guidance-heading">{rideGuidance.heading}</h3>
+              <p className="rm-ride-guidance-text">{rideGuidance.preview}</p>
+              {rideGuidance.remainder && (
+                <details className="rm-ride-guidance-details">
+                  <summary className="rm-ride-guidance-summary">More guidance</summary>
+                  <p className="rm-ride-guidance-text">{rideGuidance.remainder}</p>
+                </details>
+              )}
+            </section>
+          )}
 
           <div className="rm-ride-stats">
             <div className="rm-ride-stat">

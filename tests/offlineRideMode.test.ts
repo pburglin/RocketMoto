@@ -768,3 +768,120 @@ test('RM-301: Ride Mode verifies both km and mi units without starting GPS or hi
   assert.equal(el('metric-accuracy').textContent, '±26 ft');
   assert.equal(el('metric-cross-track').textContent, '—');
 });
+
+test('RM-301: saved road guidance preserves >600 chars as safe expandable text, deduplicates legacy fallback, hides empty, clears on close and warns past 12,000 chars', () => {
+  const now = Date.parse('2026-12-24T17:00:00Z');
+  const collect = (root: FakeElement, pred: (node: FakeElement) => boolean): FakeElement[] => {
+    const out: FakeElement[] = [];
+    for (const child of root.children) {
+      if (pred(child)) out.push(child);
+      out.push(...collect(child, pred));
+    }
+    return out;
+  };
+  const unsafePayload = '<img src=x onerror=alert(1)>';
+  const longRoadNotes = [
+    'START-MARKER',
+    'Long switchback descent with gravel washouts and limited cell coverage.',
+    unsafePayload,
+    'A'.repeat(280),
+    'MID-MARKER',
+    'B'.repeat(420),
+    'END-MARKER',
+  ].join(' ');
+  assert.ok(longRoadNotes.length > 600);
+
+  const overLimitNotes = `${'X'.repeat(11990)}KEPT-EDGE${'Z'.repeat(100)}PAST-LIMIT`;
+  assert.ok(overLimitNotes.length > 12000);
+
+  const packs = [
+    { ...SAMPLE_PACK, routeId: 'long-notes', title: 'Long Notes Route', roadNotes: longRoadNotes, conditions: [] },
+    {
+      ...SAMPLE_PACK,
+      routeId: 'legacy-fallback',
+      title: 'Legacy Fallback Route',
+      conditions: [
+        { id: 'note-legacy-fallback', source: 'route_note', details: 'Primary route note.' },
+        { id: 'guidance-legacy-fallback', source: 'route_note', details: 'Primary route note.' },
+        { id: 'guidance-legacy-fallback', source: 'route_note', details: 'Unique guidance line.' },
+        { id: 'note-other-route', source: 'route_note', details: 'Foreign note ignored.' },
+        { id: 'guidance-other-route', source: 'route_note', details: 'Foreign guidance ignored.' },
+        { id: 'note-legacy-fallback', source: 'official', details: 'Official source ignored.' },
+        { id: 'cond-public-1', source: 'community', details: 'Community report ignored.' },
+        { id: 'tech-legacy-fallback-1', source: 'route_note', details: 'Tech section ignored.' },
+      ],
+    },
+    { ...SAMPLE_PACK, routeId: 'empty-notes', title: 'Empty Notes Route', roadNotes: '   ', conditions: [] },
+    { ...SAMPLE_PACK, routeId: 'over-limit', title: 'Over Limit Route', roadNotes: overLimitNotes, conditions: [] },
+  ];
+
+  const storage: Record<string, string> = {
+    'rocketmoto-offline-packs-index-v1': JSON.stringify(packs.map(({ routeId }) => ({ routeId }))),
+  };
+  for (const pack of packs) {
+    storage[`rocketmoto-offline-pack-v1:${pack.routeId}`] = JSON.stringify(pack);
+  }
+
+  const h = createOfflineHarness(storage, now);
+  const el = (id: string) => h.elementsById.get(id)!;
+  const region = () => el('ride-road-guidance');
+  const body = () => el('ride-road-guidance-body');
+  const openAt = (index: number) => {
+    el('offline-packs-container').findButtons('Open Ride Mode')[index].click();
+    assert.equal(h.getWatchCount(), 0, 'Road guidance must not auto-start GPS');
+  };
+
+  // 1. Long roadNotes (>600 chars): visible, expandable, full text preserved as safe text, no truncation note
+  openAt(0);
+  assert.equal(region().hidden, false);
+  const longText = body().allText();
+  for (const token of ['START-MARKER', 'MID-MARKER', 'END-MARKER', unsafePayload]) {
+    assert.ok(longText.includes(token), `Missing token: ${token}`);
+  }
+  assert.equal(collect(body(), (n) => n.tagName === 'img' || n.tagName === 'script').length, 0);
+  const longDetails = collect(body(), (n) => n.tagName === 'details');
+  assert.equal(longDetails.length, 1);
+  const longSummary = collect(longDetails[0], (n) => n.tagName === 'summary');
+  assert.equal(longSummary.length, 1);
+  assert.ok(longSummary[0].textContent.trim().length > 0);
+  assert.equal(collect(body(), (n) => n.getAttribute('role') === 'note').length, 0);
+
+  // 2. Closing Ride Mode clears and hides road guidance
+  el('ride-close-btn').click();
+  assert.equal(region().hidden, true);
+  assert.equal(body().children.length, 0);
+
+  // 3. Legacy fallback: matches note-/guidance- for this route, deduplicates, ignores public/foreign/other IDs
+  openAt(1);
+  assert.equal(region().hidden, false);
+  const fallbackText = body().allText();
+  assert.equal(fallbackText.split('Primary route note.').length - 1, 1);
+  assert.equal(fallbackText.split('Unique guidance line.').length - 1, 1);
+  for (const ignored of [
+    'Foreign note ignored.',
+    'Foreign guidance ignored.',
+    'Official source ignored.',
+    'Community report ignored.',
+    'Tech section ignored.',
+  ]) {
+    assert.equal(fallbackText.includes(ignored), false, `Should ignore: ${ignored}`);
+  }
+
+  // 4. Empty/whitespace roadNotes hides guidance and clears previous body
+  el('ride-close-btn').click();
+  openAt(2);
+  assert.equal(region().hidden, true);
+  assert.equal(body().children.length, 0);
+
+  // 5. >12,000 chars truncates and renders a warning referencing 12,000
+  el('ride-close-btn').click();
+  openAt(3);
+  assert.equal(region().hidden, false);
+  const truncatedText = body().allText();
+  assert.ok(truncatedText.includes('KEPT-EDGE'));
+  assert.equal(truncatedText.includes('PAST-LIMIT'), false);
+  const notes = collect(body(), (n) => n.getAttribute('role') === 'note');
+  assert.equal(notes.length, 1);
+  assert.ok(notes[0].textContent.includes('12,000'));
+  assert.equal(h.getWatchCount(), 0);
+});
