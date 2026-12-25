@@ -431,7 +431,7 @@ test('route provenance and briefing metadata survive save_stage save+reload roun
   const editor = readFileSync('src/pages/RouteEditor.tsx', 'utf8');
   assert.match(editor, /if \(gpxError\)/);
   assert.match(editor, /file\.size > MAX_GPX_BYTES/);
-  assert.match(editor, /loadedProvenance\.verificationNote/);
+  assert.match(editor, /\.\.\.provenancePayload\.details/);
   assert.match(editor, /existing\?\.heroObjectPosition \|\| '75% 60%'/);
   assert.match(editor, /Route was not modified\./);
   assert.match(editor, /Dismiss/);

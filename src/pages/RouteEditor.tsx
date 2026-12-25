@@ -18,6 +18,7 @@ import { loadRouteRoadCache } from '../lib/roadCache';
 import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
 import {
   MAX_GPX_BYTES,
+  buildEditorProvenancePayload,
   detectNavigationDeviations,
   parseGpxXml,
   sanitizeHttpsUrl,
@@ -107,9 +108,15 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const [newTechMilepost, setNewTechMilepost] = useState('');
   const [newTechDesc, setNewTechDesc] = useState('');
   const [loadedProvenance, setLoadedProvenance] = useState<RouteProvenanceMeta>({});
+  const [provenanceLoadedForId, setProvenanceLoadedForId] = useState<string | null>(null);
+  const [provenanceLoading, setProvenanceLoading] = useState(false);
+  const [provenanceError, setProvenanceError] = useState<string | null>(null);
+  const [provenanceAttempt, setProvenanceAttempt] = useState(0);
+  const [gpxReplaced, setGpxReplaced] = useState(false);
 
   const routingAbortRef = useRef<AbortController | null>(null);
   const cacheAbortRef = useRef<AbortController | null>(null);
+  const provenanceAbortRef = useRef<AbortController | null>(null);
   const routingSeqRef = useRef(0);
   const waypointsKeyRef = useRef('');
 
@@ -119,6 +126,14 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       cacheAbortRef.current = null;
     }
     setCacheLoading(false);
+  }, []);
+
+  const cancelProvenanceLoad = useCallback(() => {
+    if (provenanceAbortRef.current) {
+      provenanceAbortRef.current.abort();
+      provenanceAbortRef.current = null;
+    }
+    setProvenanceLoading(false);
   }, []);
 
   const cancelRouting = useCallback(() => {
@@ -163,6 +178,12 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       setManualCalculatedKey('');
       setRoutingError(null);
       setNeedsApproxConfirm(false);
+      setGpxReplaced(false);
+      setGpxMsg(null);
+      setGpxError(null);
+      setLoadedProvenance({});
+      setProvenanceLoadedForId(null);
+      setProvenanceError(null);
       cancelRouting();
       cancelCacheLoad();
       setCacheLoading(true);
@@ -188,28 +209,6 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             setCacheLoading(false);
           }
         });
-      loadRouteProvenanceMeta(existing.id, { signal: controller.signal, localFallback: existing })
-        .then((meta) => {
-          if (cancelled || controller.signal.aborted) return;
-          setLoadedProvenance(meta);
-          setImportedFromGpx(Boolean(meta.importedFromGpx));
-          setImportedAt(meta.importedAt ?? null);
-          setOriginalFilename(meta.originalFilename ?? null);
-          setPreservedTrack(meta.preservedTrack ?? null);
-          setElevationProfile(meta.elevationProfile ?? null);
-          setProvenanceSource(meta.provenanceSource ?? '');
-          setProvenanceUrl(meta.provenanceUrl ?? '');
-          setDirection(meta.direction ?? '');
-          setPavedPct(meta.surfaceBreakdown?.paved !== undefined ? String(meta.surfaceBreakdown.paved) : '');
-          setMixedPct(meta.surfaceBreakdown?.mixed !== undefined ? String(meta.surfaceBreakdown.mixed) : '');
-          setGravelPct(meta.surfaceBreakdown?.gravel !== undefined ? String(meta.surfaceBreakdown.gravel) : '');
-          setDirtPct(meta.surfaceBreakdown?.dirt !== undefined ? String(meta.surfaceBreakdown.dirt) : '');
-          setUnknownPct(meta.surfaceBreakdown?.unknown !== undefined ? String(meta.surfaceBreakdown.unknown) : '');
-          setTechnicalSections(meta.technicalSections ?? []);
-        })
-        .catch(() => {
-          // Ignore provenance read failures on edit load.
-        });
       return () => {
         cancelled = true;
         controller.abort();
@@ -217,6 +216,73 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       };
     }
   }, [mode, existing?.id, cancelRouting, cancelCacheLoad]);
+
+  // Load provenance metadata with its own AbortController so waypoint edits (which
+  // abort road cache loading) never cancel or bypass provenance loading.
+  useEffect(() => {
+    if (mode !== 'edit' || !existing) {
+      cancelProvenanceLoad();
+      setProvenanceLoadedForId(null);
+      setProvenanceError(null);
+      return;
+    }
+    const routeId = existing.id;
+    cancelProvenanceLoad();
+    setProvenanceLoading(true);
+    setProvenanceError(null);
+    setProvenanceLoadedForId(null);
+
+    const controller = new AbortController();
+    provenanceAbortRef.current = controller;
+    let cancelled = false;
+
+    loadRouteProvenanceMeta(routeId, {
+      signal: controller.signal,
+      localFallback: existing,
+      throwOnError: true,
+    })
+      .then((meta) => {
+        if (cancelled || controller.signal.aborted) return;
+        setLoadedProvenance(meta);
+        setImportedFromGpx(Boolean(meta.importedFromGpx));
+        setImportedAt(meta.importedAt ?? null);
+        setOriginalFilename(meta.originalFilename ?? null);
+        setPreservedTrack(meta.preservedTrack ?? null);
+        setElevationProfile(meta.elevationProfile ?? null);
+        setProvenanceSource(meta.provenanceSource ?? '');
+        setProvenanceUrl(meta.provenanceUrl ?? '');
+        setDirection(meta.direction ?? '');
+        setPavedPct(meta.surfaceBreakdown?.paved !== undefined ? String(meta.surfaceBreakdown.paved) : '');
+        setMixedPct(meta.surfaceBreakdown?.mixed !== undefined ? String(meta.surfaceBreakdown.mixed) : '');
+        setGravelPct(meta.surfaceBreakdown?.gravel !== undefined ? String(meta.surfaceBreakdown.gravel) : '');
+        setDirtPct(meta.surfaceBreakdown?.dirt !== undefined ? String(meta.surfaceBreakdown.dirt) : '');
+        setUnknownPct(meta.surfaceBreakdown?.unknown !== undefined ? String(meta.surfaceBreakdown.unknown) : '');
+        setTechnicalSections(meta.technicalSections ?? []);
+        setProvenanceLoadedForId(routeId);
+        setProvenanceError(null);
+        setProvenanceLoading(false);
+        if (provenanceAbortRef.current === controller) {
+          provenanceAbortRef.current = null;
+        }
+      })
+      .catch(() => {
+        if (cancelled || controller.signal.aborted) return;
+        setProvenanceLoadedForId(null);
+        setProvenanceError('Check your connection and try again.');
+        setProvenanceLoading(false);
+        if (provenanceAbortRef.current === controller) {
+          provenanceAbortRef.current = null;
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      if (provenanceAbortRef.current === controller) {
+        provenanceAbortRef.current = null;
+      }
+    };
+  }, [mode, existing?.id, provenanceAttempt, cancelProvenanceLoad]);
 
   // Auto-select the best illustration while creating unless the rider explicitly chose one.
   const recommendedArtwork = useMemo(
@@ -257,6 +323,9 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
 
   const waypointsUnchanged =
     mode === 'edit' && Boolean(existing) && waypointsEqual(waypoints, existing!.waypoints);
+  const provenanceReady =
+    mode !== 'edit' ||
+    (Boolean(existing) && provenanceLoadedForId === existing!.id && !provenanceLoading && !provenanceError);
 
   const previewDistanceKm = useMemo(() => polylineDistanceKm(waypoints), [waypoints]);
   const previewDurationMin = useMemo(
@@ -308,6 +377,49 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
           <Link to={existing ? `/routes/${existing.id}` : '/search'} className="btn btn-primary">
             {existing ? 'Return to route' : 'Explore routes'}
           </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'edit' && existing && !provenanceReady) {
+    return (
+      <div className="container section">
+        <div
+          className="panel"
+          style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center', display: 'grid', gap: '0.85rem' }}
+        >
+          {provenanceError ? (
+            <>
+              <h1 className="panel-title">Could not load route metadata</h1>
+              <p role="alert" style={{ color: 'var(--danger)', margin: 0 }}>
+                {provenanceError}
+              </p>
+              <p style={{ color: 'var(--ink-muted)', margin: 0, fontSize: '0.9rem' }}>
+                We need to load the saved track and its sources before you can edit this ride.
+              </p>
+              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setProvenanceAttempt((n) => n + 1)}
+                >
+                  <RefreshCw size={14} aria-hidden="true" />
+                  Retry
+                </button>
+                <Link to={`/routes/${existing.id}`} className="btn btn-ghost">
+                  Return to route
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <h1 className="panel-title">Loading route metadata...</h1>
+              <p role="status" style={{ color: 'var(--ink-muted)', margin: 0, fontSize: '0.9rem' }}>
+                Loading the saved track and its sources.
+              </p>
+            </>
+          )}
         </div>
       </div>
     );
@@ -369,6 +481,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       setImportedFromGpx(true);
       setImportedAt(new Date().toISOString());
       setOriginalFilename(file.name.slice(0, 120));
+      setGpxReplaced(true);
       if (!provenanceSource.trim()) {
         setProvenanceSource(`Imported GPX (${file.name.slice(0, 80)})`);
       }
@@ -385,6 +498,10 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
         setElevationProfile(parsed.elevationProfile);
         setElevationGainFt(String(parsed.elevationGainFt));
         setPeakElevationFt(String(parsed.peakElevationFt));
+      } else {
+        setElevationProfile(null);
+        setElevationGainFt('0');
+        setPeakElevationFt('0');
       }
       setGpxMsg(
         `Preserved ${parsed.trackPoints.length} GPX track points (${parsed.distanceKm.toFixed(1)} km${parsed.isLoop ? ', loop detected' : ''}${parsed.hasElevationData ? ', elevation profile extracted' : ', no elevation data in file'}). Saving keeps verification off until reviewed.`,
@@ -443,6 +560,10 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const persistRoute = async (opts: { allowApproximate?: boolean } = {}) => {
     setFormError(null);
 
+    if (mode === 'edit' && !provenanceReady) {
+      setFormError('Wait for route provenance metadata to finish loading before saving.');
+      return;
+    }
     if (gpxError) {
       setFormError('Resolve or dismiss the rejected GPX import error before saving.');
       return;
@@ -456,15 +577,17 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       return;
     }
 
-    const preserveTrail = shouldPreserveVerifiedTrail({
-      mode,
-      isTrail: isTrailRoute({ surface, difficulty, tags: Array.from(tags) }),
-      trailVerified: existing?.trailVerified,
-      hasCachedGeometry: hasMatchingCalculation && !hasManualCalculation,
-      waypointsUnchanged,
-      manualRecalc: hasManualCalculation,
-    });
-    const needRoadCalc = !preserveTrail && (mode === 'create' || !waypointsUnchanged);
+    const preserveTrail =
+      !gpxReplaced &&
+      shouldPreserveVerifiedTrail({
+        mode,
+        isTrail: isTrailRoute({ surface, difficulty, tags: Array.from(tags) }),
+        trailVerified: existing?.trailVerified,
+        hasCachedGeometry: hasMatchingCalculation && !hasManualCalculation,
+        waypointsUnchanged,
+        manualRecalc: hasManualCalculation,
+      });
+    const needRoadCalc = !preserveTrail && (mode === 'create' || !waypointsUnchanged || gpxReplaced);
     let roadForSave: RoadRouteResult | null = hasMatchingCalculation ? calculatedRoad : null;
     let roadCachePayload: RouteItem['roadCache'] = undefined;
 
@@ -566,8 +689,34 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       surfaceBreakdown = sbCandidate;
     }
 
-    const preserveVerified =
-      mode === 'edit' && existing?.trailVerified === true && waypointsUnchanged && !hasManualCalculation;
+    const normalizedElevationGainFt = Math.max(0, Number(elevationGainFt) || 0);
+    const normalizedPeakElevationFt = Math.max(0, Number(peakElevationFt) || 0);
+    const provenancePayload = buildEditorProvenancePayload({
+      mode,
+      existing: existing
+        ? {
+            elevationGainFt: existing.elevationGainFt,
+            peakElevationFt: existing.peakElevationFt,
+            trailVerified: existing.trailVerified,
+          }
+        : undefined,
+      loadedProvenance,
+      pathUnchanged: waypointsUnchanged,
+      manualRecalc: hasManualCalculation,
+      gpxReplaced,
+      elevationGainFt: normalizedElevationGainFt,
+      peakElevationFt: normalizedPeakElevationFt,
+      elevationProfile,
+      surfaceBreakdown,
+      direction,
+      technicalSections,
+      provenanceSource,
+      provenanceUrl: safeProvenanceUrl,
+      importedFromGpx,
+      importedAt,
+      originalFilename,
+      preservedTrack,
+    });
 
     const payload = {
       title: title.trim(),
@@ -578,8 +727,8 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       roadNotes: roadNotes.trim() || 'Check road closures and weather before riding.',
       surface,
       difficulty,
-      elevationGainFt: Math.max(0, Number(elevationGainFt) || 0),
-      peakElevationFt: Math.max(0, Number(peakElevationFt) || 0),
+      elevationGainFt: normalizedElevationGainFt,
+      peakElevationFt: normalizedPeakElevationFt,
       distanceKm: metrics.distanceKm,
       durationMinutes: metrics.durationMinutes,
       waypoints,
@@ -590,22 +739,9 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       heroObjectPosition: existing?.heroObjectPosition || '75% 60%',
       tags: Array.from(tags),
       // Never allow arbitrary client creation of trailVerified=true; preserve only when
-      // editing metadata on an already-verified route with unchanged waypoints.
-      ...(mode === 'edit' && existing?.trailVerified === true && waypointsUnchanged && !hasManualCalculation
-        ? { trailVerified: true }
-        : { trailVerified: false }),
-      ...(preserveVerified && loadedProvenance.verifiedAt ? { verifiedAt: loadedProvenance.verifiedAt } : {}),
-      ...(preserveVerified && loadedProvenance.verificationNote ? { verificationNote: loadedProvenance.verificationNote } : {}),
-      ...(provenanceSource.trim() ? { provenanceSource: provenanceSource.trim().slice(0, 160) } : {}),
-      ...(safeProvenanceUrl ? { provenanceUrl: safeProvenanceUrl } : {}),
-      ...(importedFromGpx ? { importedFromGpx: true } : {}),
-      ...(importedAt ? { importedAt } : {}),
-      ...(originalFilename ? { originalFilename } : {}),
-      ...(preservedTrack && preservedTrack.length >= 2 ? { preservedTrack } : {}),
-      ...(elevationProfile && elevationProfile.length >= 2 ? { elevationProfile } : {}),
-      ...(surfaceBreakdown ? { surfaceBreakdown } : {}),
-      ...(direction ? { direction } : {}),
-      ...(technicalSections.length > 0 ? { technicalSections } : {}),
+      // editing metadata on an already-verified route with unchanged waypoints and no GPX replacement.
+      trailVerified: provenancePayload.trailVerified,
+      ...provenancePayload.details,
       ...(roadCachePayload !== undefined ? { roadCache: roadCachePayload } : {}),
     };
 

@@ -13,6 +13,8 @@ export type ConfidenceTier =
   | 'insufficient_evidence';
 
 export interface RouteProvenanceMeta {
+  /** Optional sanitized list of HTTPS source URLs referenced by stage details. */
+  sources?: string[] | null;
   /** Optional ISO date string when track accuracy was explicitly verified. */
   verifiedAt?: string | null;
   /** Optional documented source label (e.g. "USFS Motor Vehicle Use Map", "Rider GPX"). */
@@ -182,6 +184,22 @@ export function isLoopTrack(points: LatLng[]): boolean {
   return gapKm <= LOOP_CLOSURE_KM;
 }
 
+function sanitizeListedSources(rawSources: unknown): string[] | null {
+  if (!Array.isArray(rawSources)) return null;
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const entry of rawSources) {
+    const safeUrl = sanitizeHttpsUrl(entry);
+    if (!safeUrl) continue;
+    const parsed = new URL(safeUrl);
+    if (parsed.username || parsed.password) continue;
+    if (seen.has(safeUrl)) continue;
+    seen.add(safeUrl);
+    out.push(safeUrl);
+  }
+  return out.length > 0 ? out : null;
+}
+
 function pickListedHttpsSourceUrl(rawUrl: unknown, sources: unknown): string | null {
   const candidateUrl = sanitizeHttpsUrl(rawUrl);
   if (!candidateUrl || !Array.isArray(sources)) return null;
@@ -197,6 +215,7 @@ function pickListedHttpsSourceUrl(rawUrl: unknown, sources: unknown): string | n
 export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
   if (!raw || typeof raw !== 'object') return {};
   const obj = raw as Record<string, unknown>;
+  const sources = sanitizeListedSources(obj.sources);
   const preservedRaw = isValidTrack(obj.preservedTrack)
     ? obj.preservedTrack.map(({ lat, lng }) => ({ lat, lng }))
     : null;
@@ -219,7 +238,7 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
     ? obj.elevationSource.trim().slice(0, 160) || null
     : null;
   const elevationSourceUrl = elevationSource
-    ? pickListedHttpsSourceUrl(obj.elevationSourceUrl, obj.sources)
+    ? pickListedHttpsSourceUrl(obj.elevationSourceUrl, sources)
     : null;
 
   let surfaceBreakdown: SurfaceBreakdown | null = null;
@@ -238,7 +257,7 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
     }
   }
   const surfaceSourceUrl = surfaceBreakdown
-    ? pickListedHttpsSourceUrl(obj.surfaceSourceUrl, obj.sources)
+    ? pickListedHttpsSourceUrl(obj.surfaceSourceUrl, sources)
     : null;
 
   const rawDir = obj.direction;
@@ -272,10 +291,11 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
     if (parsed.length > 0) technicalSections = parsed;
   }
   const technicalSourceUrl = technicalSections
-    ? pickListedHttpsSourceUrl(obj.technicalSourceUrl, obj.sources)
+    ? pickListedHttpsSourceUrl(obj.technicalSourceUrl, sources)
     : null;
 
   return {
+    sources,
     verifiedAt: normalizeIsoDate(obj.verifiedAt),
     provenanceSource: typeof obj.provenanceSource === 'string' && obj.provenanceSource.trim()
       ? obj.provenanceSource.trim().slice(0, 160)
@@ -298,6 +318,218 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
     verificationNote: typeof obj.verificationNote === 'string' && obj.verificationNote.trim()
       ? obj.verificationNote.trim().slice(0, 300)
       : null,
+  };
+}
+
+export interface EditorProvenanceInput {
+  mode: 'create' | 'edit';
+  existing?: {
+    elevationGainFt?: number;
+    peakElevationFt?: number;
+    trailVerified?: boolean;
+  };
+  loadedProvenance: RouteProvenanceMeta;
+  pathUnchanged: boolean;
+  manualRecalc?: boolean;
+  gpxReplaced: boolean;
+  elevationGainFt: number;
+  peakElevationFt: number;
+  elevationProfile: Array<{ distanceKm: number; elevationFt: number }> | null;
+  surfaceBreakdown: SurfaceBreakdown | null;
+  direction: '' | 'one_way' | 'out_and_back' | 'loop' | 'either';
+  technicalSections: TechnicalSection[];
+  provenanceSource: string;
+  provenanceUrl: string | null;
+  importedFromGpx: boolean;
+  importedAt: string | null;
+  originalFilename: string | null;
+  preservedTrack: LatLng[] | null;
+}
+
+export interface EditorProvenanceDetails {
+  sources?: string[];
+  verifiedAt?: string;
+  verificationNote?: string;
+  provenanceSource?: string;
+  provenanceUrl?: string;
+  importedFromGpx?: boolean;
+  importedAt?: string;
+  originalFilename?: string;
+  preservedTrack?: LatLng[];
+  elevationProfile?: Array<{ distanceKm: number; elevationFt: number }>;
+  elevationSource?: string;
+  elevationSourceUrl?: string;
+  surfaceBreakdown?: SurfaceBreakdown;
+  surfaceSourceUrl?: string;
+  direction?: 'one_way' | 'out_and_back' | 'loop' | 'either';
+  technicalSections?: TechnicalSection[];
+  technicalSourceUrl?: string;
+}
+
+export interface EditorProvenanceResult {
+  trailVerified: boolean;
+  details: EditorProvenanceDetails;
+}
+
+function elevationProfilesEqual(
+  a: Array<{ distanceKm: number; elevationFt: number }> | null | undefined,
+  b: Array<{ distanceKm: number; elevationFt: number }> | null | undefined,
+): boolean {
+  const listA = Array.isArray(a) && a.length >= 2 ? a : null;
+  const listB = Array.isArray(b) && b.length >= 2 ? b : null;
+  if (!listA && !listB) return true;
+  if (!listA || !listB || listA.length !== listB.length) return false;
+  for (let i = 0; i < listA.length; i += 1) {
+    if (listA[i].distanceKm !== listB[i].distanceKm || listA[i].elevationFt !== listB[i].elevationFt) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function surfaceBreakdownsEqual(
+  a: SurfaceBreakdown | null | undefined,
+  b: SurfaceBreakdown | null | undefined,
+): boolean {
+  if (!a && !b) return true;
+  if (!a || !b) return false;
+  for (const key of ['paved', 'mixed', 'gravel', 'dirt', 'unknown'] as const) {
+    if ((a[key] ?? 0) !== (b[key] ?? 0)) return false;
+  }
+  return true;
+}
+
+function technicalSectionsEqual(
+  a: TechnicalSection[] | null | undefined,
+  b: TechnicalSection[] | null | undefined,
+): boolean {
+  const listA = Array.isArray(a) && a.length > 0 ? a : null;
+  const listB = Array.isArray(b) && b.length > 0 ? b : null;
+  if (!listA && !listB) return true;
+  if (!listA || !listB || listA.length !== listB.length) return false;
+  for (let i = 0; i < listA.length; i += 1) {
+    const x = listA[i];
+    const y = listB[i];
+    if (
+      x.id !== y.id ||
+      x.label !== y.label ||
+      (x.description ?? undefined) !== (y.description ?? undefined) ||
+      (x.milepost ?? undefined) !== (y.milepost ?? undefined) ||
+      (x.difficulty ?? undefined) !== (y.difficulty ?? undefined)
+    ) {
+      return false;
+    }
+    const hasCoordsX = isValidLatLng(x.coords);
+    const hasCoordsY = isValidLatLng(y.coords);
+    if (hasCoordsX !== hasCoordsY) return false;
+    if (hasCoordsX && hasCoordsY && (x.coords!.lat !== y.coords!.lat || x.coords!.lng !== y.coords!.lng)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Pure helper for RouteEditor saves (`save_stage` replaces `details`).
+ * - Preserves sanitized listed `sources` when editing an existing route.
+ * - Preserves `elevationSource`/`elevationSourceUrl`, `surfaceSourceUrl`, and
+ *   `technicalSourceUrl` only when their respective content AND the route path
+ *   are unchanged and no GPX replacement occurred.
+ * - Drops affected attribution immediately when the path or content is edited.
+ * - Never preserves `trailVerified`, `verifiedAt`, or `verificationNote` on
+ *   create, path edits, manual recalculation, or GPX replacement (even with
+ *   identical waypoints).
+ */
+export function buildEditorProvenancePayload(input: EditorProvenanceInput): EditorProvenanceResult {
+  const isEdit = input.mode === 'edit';
+  const pathStable = isEdit && input.pathUnchanged && !input.manualRecalc && !input.gpxReplaced;
+  const preserveVerified = pathStable && input.existing?.trailVerified === true;
+
+  const loaded = input.loadedProvenance;
+  const sanitizedSources = isEdit ? sanitizeListedSources(loaded.sources) : null;
+
+  const elevationUnchanged =
+    pathStable &&
+    (input.existing?.elevationGainFt ?? 0) === input.elevationGainFt &&
+    (input.existing?.peakElevationFt ?? 0) === input.peakElevationFt &&
+    elevationProfilesEqual(loaded.elevationProfile, input.elevationProfile);
+
+  const surfaceUnchanged =
+    pathStable &&
+    surfaceBreakdownsEqual(loaded.surfaceBreakdown, input.surfaceBreakdown);
+
+  const technicalUnchanged =
+    pathStable &&
+    technicalSectionsEqual(
+      loaded.technicalSections,
+      input.technicalSections.length > 0 ? input.technicalSections : null,
+    );
+
+  const details: EditorProvenanceDetails = {};
+
+  if (sanitizedSources) {
+    details.sources = sanitizedSources;
+  }
+
+  if (preserveVerified) {
+    if (loaded.verifiedAt) details.verifiedAt = loaded.verifiedAt;
+    if (loaded.verificationNote) details.verificationNote = loaded.verificationNote;
+  }
+
+  const trimmedSource = input.provenanceSource.trim();
+  if (trimmedSource) {
+    details.provenanceSource = trimmedSource.slice(0, 160);
+  }
+  const safeProvUrl = input.provenanceUrl ? sanitizeHttpsUrl(input.provenanceUrl) : null;
+  if (safeProvUrl) {
+    details.provenanceUrl = safeProvUrl;
+  }
+
+  if (input.importedFromGpx) details.importedFromGpx = true;
+  if (input.importedAt) details.importedAt = input.importedAt;
+  if (input.originalFilename) details.originalFilename = input.originalFilename;
+  if (input.preservedTrack && input.preservedTrack.length >= 2) {
+    details.preservedTrack = input.preservedTrack;
+  }
+
+  if (input.elevationProfile && input.elevationProfile.length >= 2) {
+    details.elevationProfile = input.elevationProfile;
+  }
+  if (elevationUnchanged && loaded.elevationSource) {
+    details.elevationSource = loaded.elevationSource;
+    const safeElevationUrl = pickListedHttpsSourceUrl(loaded.elevationSourceUrl, sanitizedSources);
+    if (safeElevationUrl) {
+      details.elevationSourceUrl = safeElevationUrl;
+    }
+  }
+
+  if (input.surfaceBreakdown) {
+    details.surfaceBreakdown = input.surfaceBreakdown;
+    if (surfaceUnchanged) {
+      const safeSurfaceUrl = pickListedHttpsSourceUrl(loaded.surfaceSourceUrl, sanitizedSources);
+      if (safeSurfaceUrl) {
+        details.surfaceSourceUrl = safeSurfaceUrl;
+      }
+    }
+  }
+
+  if (input.direction) {
+    details.direction = input.direction;
+  }
+
+  if (input.technicalSections.length > 0) {
+    details.technicalSections = input.technicalSections;
+    if (technicalUnchanged) {
+      const safeTechUrl = pickListedHttpsSourceUrl(loaded.technicalSourceUrl, sanitizedSources);
+      if (safeTechUrl) {
+        details.technicalSourceUrl = safeTechUrl;
+      }
+    }
+  }
+
+  return {
+    trailVerified: preserveVerified,
+    details,
   };
 }
 

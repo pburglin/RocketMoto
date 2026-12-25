@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Editor recovery · 22:53 Arizona
+
+RM-101, 107. Failed route detail reads now block editing until retry succeeds. Source links survive unrelated edits. Replacing GPX clears verification even for identical waypoints. Local Chrome tested two synthetic Rim Rock copies with a forced HTTP 500 on the stage read, retry and save. SQL confirmed four sources, both section entries, surface and technical attribution, and matching preserved geometry on the copy with synthetic GPX data. 552 tests, typecheck, build and offline release check passed. Repeat with the production schema after backup and restore clearance.
+
 ### Technical sections · 22:49 Arizona
 
 RM-107. Staged both approaches to [Rim Rock Drive](https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm) with NPS tunnel and switchback descriptions. The importer checks section IDs and requires a listed source. Chrome verified both descriptions and attribution at 390 and 1366 px on local Supabase. 544 tests, typecheck, build and offline release check passed. Review other staged rides individually. Nevada pavement percentages remain unverified.

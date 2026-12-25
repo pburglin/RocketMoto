@@ -174,6 +174,7 @@ test('RouteDetails and RouteEditor wire verified badge, GPX export, and invalida
 
   const editor = readFileSync('src/pages/RouteEditor.tsx', 'utf8');
   assert.match(editor, /shouldPreserveVerifiedTrail/);
-  assert.match(editor, /existing\?\.trailVerified === true && waypointsUnchanged && !hasManualCalculation/);
-  assert.match(editor, /trailVerified: false/);
+  assert.match(editor, /pathUnchanged: waypointsUnchanged/);
+  assert.match(editor, /manualRecalc: hasManualCalculation/);
+  assert.match(editor, /trailVerified: provenancePayload.trailVerified/);
 });
