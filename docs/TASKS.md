@@ -5,6 +5,7 @@
 Work top to bottom within each priority. Keep IDs stable when reordering. Update this file at handoff, review, release or blockage. Unchecked means queued unless marked in progress, in review or blocked. Record the next action and evidence beside each active ID. Check off only after verification. Keep a dated completion history.
 
 ## Delivery review · 2026-12-25
+- RM-301. Main 48e4897 and Netlify 6b2e9942acbe0f06286d3e18 verified live. Chrome and Playwright WebKit 27.2 at 390 and 1366 px on Apache Trail with browser-only fixtures checked selected/all/none, failed refresh preserving previous pack, retry, service worker reopening with network disabled, reversed order and bend units. WebKit required a fetch fixture after request interception missed the public stop lookup. User requested browser testing only. No phone test.
 - RM-301/107. Offline downloads restore selected stops in itinerary order, offer all loaded stops or explicit exclusion, and block incomplete refreshes. Derived bend ranges follow saved direction and active units. Chrome restart tests passed at 390 and 1366 px including selected stops and simulated GPS recovery. All 796 tests, typecheck and build passed. Xcode now lists a paired phone as available. Physical testing pending.
 - RM-107. Main eb66579 and Netlify 6b2e97f56fbd139921674463 ready. Live Chrome checked all four SR 88 and SR 89 bend ranges from both starts, original order restored, source links and layout at 390 px in miles and 1366 px in kilometers. Apache Trail elevation remained visible. Offline shell matches.
 - RM-001/003/107. [ADOT bend review](catalog/README.md#arizona-technical-sections--december-25) added four technical sections across two public Arizona route briefings, plus staged Ruby Road and Coronado Trail details. Rechecked three routes and six photos. All 34 batches passed, 4/65 staged routes with technical sections. Four difficulty ratings remain unknown. Typecheck, 792 tests, build and Chrome in both units and directions passed.
@@ -521,6 +522,7 @@ Antigravity Helium resumed implementation. Claude Sonnet also passed a connectiv
 ## P3 · Riding, trips and community
 
 - [ ] **RM-301 · Offline downloads and Ride Mode.** Package licensed maps, tracks, stops, GPX and dated conditions. Provide storage controls, high contrast, large controls and off-course cues. Verify airplane-mode reopening, GPS loss and safe recovery on supported devices. Document platform limits.
+  Browser testing only per user instruction. Leave physical airplane-mode and GPS verification open. Do not interact with the phone.
 - [x] **RM-302 · My List trip planner.** Create named multi-day itineraries with ordered rides, legal reversals, connectors, lodging, meetups, fuel gaps and daily totals. Export GPX and revocable trip links or QR codes. Test recipient access and exclude private notes by default.
 - [x] **RM-303 · Riding Passport.** Show personal history, mileage, regions, map and achievements. Prompt for optional accuracy, difficulty, conditions and photos after completion. Verify undo, moderation and privacy. Retire synthetic rankings as genuine participation grows.
 
