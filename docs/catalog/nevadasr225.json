@@ -32,7 +32,8 @@
       "https://www.bestbikingroads.com/motorcycle-roads/united-states/nevada/ride/nv-225-elko-owyhee",
       "https://www.dot.nv.gov/Home/Components/News/News/7584/16?cftype=News",
       "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "photos": [
       {
@@ -101,7 +102,8 @@
         "https://www.bestbikingroads.com/motorcycle-roads/united-states/nevada/ride/nv-225-elko-owyhee",
         "https://www.dot.nv.gov/Home/Components/News/News/7584/16?cftype=News",
         "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "SR 225 north of Idaho Street, Elko",

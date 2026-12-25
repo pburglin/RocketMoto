@@ -37,7 +37,8 @@
       "https://www.canyonchasers.net/maps/?id=36",
       "https://cottonwoodcanyons.udot.utah.gov/road-information/",
       "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
+      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
     ],
     "photos": [
       {
@@ -113,7 +114,8 @@
         "https://www.canyonchasers.net/maps/?id=36",
         "https://cottonwoodcanyons.udot.utah.gov/road-information/",
         "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-        "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
+        "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Little Cottonwood Canyon mouth",

@@ -588,3 +588,17 @@ Use the [OSRM procedure and attribution](#separate-turkish-reverse-tracks--decem
 Both previews had snaps below 1 m and no reported U-turns. These endpoints shape the track and do not indicate safe stopping places. Current access, parking and turn restrictions remain unverified.
 
 The [FHWA inventory check](https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) now supports either direction on these drafts. Repeat the western inventory query above using RouteNumber 225 and 210 respectively. All 651 records on 43EL and 119 on 0210PM reported FACILITY_TYPE 2. Use auditSurface at 20 m spacing on both lines. NV 225 had 7,747 forward and 7,746 reverse samples, at most 16.7 and 8.4 m from inventory respectively. UT 210 had 627 and 626 samples, at most 5.1 and 7.3 m away. These are inventory directions, subject to temporary restrictions.
+
+### Arizona main highway direction cross-check · December 25, 2026
+
+The earlier proximity screen flagged nearby ramps or incomplete return geometry. Check the actual highway separately. Each nonzero reverse OSRM step stayed on the indicated highway. Each sample in both directions matches the state and federal extracts of main roadway records coded 2. Ramps and secondary inventory lines do not supply coverage.
+
+Use the [Arizona direction review](#arizona-direction-review--december-25-2026) ADOT query with exact trimmed RouteId. Repeat the [FHWA query](https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) with STATE_ID 4, the forward bounding box plus 0.001 degrees, RouteNumber 82 or 92, and for the alternate highway use ROUTE_ID LIKE '~~UA089%' instead of RouteNumber. Select mainline FACILITY_TYPE 2 only. Check the original and return geometry every 20 m with auditSurface. SR 92 requires the separate return track. Maximum offsets in metres rounded up to tenths.
+
+| Ride | ADOT ID | FHWA segments | Samples forward / return | ADOT max forward / return | FHWA max forward / return |
+|---|---|---:|---:|---:|---:|
+| Bitter Springs to Navajo Bridge | UA089 | 185 | 1132 / 1132 | 4.3 / 4.3 | 4.3 / 4.3 |
+| Sonoita to the Tombstone junction | S 082 | 393 | 2849 / 2849 | 4.5 / 4.5 | 4.5 / 4.5 |
+| Sierra Vista to Bisbee | S 092 | 438 | 2682 / 2679 | 10.0 / 10.1 | 10.0 / 10.1 |
+
+Keep direction unset for Echo Cliffs, SR 288, SR 86, Flagstaff to Cameron and US 191. In at least one direction each lacked mainline type 2 coverage within 20 m. Highway inventory cannot confirm temporary closures, access to stops or permission to turn around.
