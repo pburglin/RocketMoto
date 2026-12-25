@@ -9,6 +9,9 @@ export const TECHNICAL_SOURCE_URL =
 export const TECHNICAL_ALL_ROADS_SOURCE_URL =
   'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6';
 
+export const TECHNICAL_NDOT_SOURCE_URL =
+  'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1';
+
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 
 export interface TechnicalFallbackSection {
@@ -296,6 +299,110 @@ export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
       },
     ],
   },
+  // NDOT ALRS — Kingsbury Grade (NV-207)
+  '06b5ef34-6d52-4719-ab95-d4420b136386': {
+    reviewedDistanceKm: 22.16,
+    hash: '8f9efc2e6eaeb70e019a139a8da0283dae3047dbc0d9444c685c8288ae5fc3c1',
+    sourceUrl: TECHNICAL_NDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr207-75-bend',
+        label: 'SR 207 sharp bend',
+        startKm: 2.5,
+        endKm: 2.8,
+        description:
+          'One sharp bend turns roughly 75 degrees.',
+      },
+      {
+        id: 'sr207-80-bend',
+        label: 'SR 207 tight corner',
+        startKm: 4.1,
+        endKm: 4.4,
+        description:
+          'One sharp bend turns roughly 80 degrees.',
+      },
+    ],
+  },
+  // NDOT ALRS — Mount Rose Highway
+  '328d5741-5528-4473-b268-bf4ca85f995b': {
+    reviewedDistanceKm: 42.148,
+    hash: 'c36511d6a1a9de6cd69ddaf208904566ea2cd6e3d0df433a33abf5871995a1f8',
+    sourceUrl: TECHNICAL_NDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr431-79-bend',
+        label: 'SR 431 sharp curve',
+        startKm: 17.6,
+        endKm: 17.9,
+        description:
+          'One sharp bend turns roughly 79 degrees.',
+      },
+      {
+        id: 'sr431-81-bend',
+        label: 'SR 431 tight bend',
+        startKm: 19.5,
+        endKm: 19.9,
+        description:
+          'One sharp bend turns roughly 81 degrees.',
+      },
+    ],
+  },
+  // NDOT ALRS — Denio Junction and the Sheldon refuge
+  '7314546c-95c1-4f36-8036-cd88ee51d8e8': {
+    reviewedDistanceKm: 176.98,
+    hash: 'aed270f66db5964980f5cc65e82c589123befc44ca1bc99c6ddead6488857d32',
+    sourceUrl: TECHNICAL_NDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr140-single-bend',
+        label: 'SR 140 sharp bend',
+        startKm: 105.2,
+        endKm: 105.5,
+        description:
+          'One sharp turn bends roughly 90 degrees.',
+      },
+    ],
+  },
+  // NDOT ALRS — Deer Creek Road
+  '82f7aa1e-7d69-48da-b306-e2d38f21f548': {
+    reviewedDistanceKm: 14.26,
+    hash: '7774aa87134511b9263c3b9894d5c08444555272edecde7b441fca1e8786368a',
+    sourceUrl: TECHNICAL_NDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr158-65-curve',
+        label: 'SR 158 angled curve',
+        startKm: 0,
+        endKm: 0.2,
+        description:
+          'One distinct curve turns roughly 65 degrees.',
+      },
+    ],
+  },
+  // NDOT ALRS — Angel Lake Scenic Byway
+  'e31e8961-0ddf-4ef8-ae57-5b87f27bcd70': {
+    reviewedDistanceKm: 20.71,
+    hash: '23ba618face8df2b233dfa28ef897753bb893ecf31dfc1603832eb37c7cc180b',
+    sourceUrl: TECHNICAL_NDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr231-102-bend',
+        label: 'SR 231 tight bend',
+        startKm: 14.1,
+        endKm: 14.4,
+        description:
+          'One sharp bend turns roughly 102 degrees.',
+      },
+      {
+        id: 'sr231-bend-cluster',
+        label: 'SR 231 bend cluster',
+        startKm: 16.8,
+        endKm: 17.9,
+        description:
+          'Four close bends follow in succession, with one turning over 100 degrees.',
+      },
+    ],
+  },
 };
 
 function bytesToLowerHex(buffer: ArrayBuffer): string {
@@ -404,7 +511,7 @@ export async function resolveTechnicalFallback(
 }
 
 /**
- * Loads derived read-only technical section fallback data for the 11 known public routes.
+ * Loads derived read-only technical section fallback data for the 16 known public routes.
  * Performs no external network requests and keeps unknown/private route IDs local.
  * Fails closed to null when unavailable, missing, stale, invalid, or aborted.
  */

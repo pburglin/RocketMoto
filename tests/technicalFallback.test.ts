@@ -8,6 +8,7 @@ import {
   resolveTechnicalFallback,
   TECHNICAL_ALL_ROADS_SOURCE_URL,
   TECHNICAL_FALLBACK_DATA,
+  TECHNICAL_NDOT_SOURCE_URL,
   TECHNICAL_SOURCE_URL,
   type ResolvedTechnicalFallback,
 } from '../src/lib/technicalFallback.ts';
@@ -113,7 +114,57 @@ const EXPECTED_ALL_ROADS_ENTRIES = [
   },
 ] as const;
 
-test('TECHNICAL_FALLBACK_DATA defines only the eleven expected public roads with distinct labels and no mileposts or difficulty', () => {
+const EXPECTED_NDOT_SOURCE_URL =
+  'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1';
+
+const EXPECTED_NDOT_ENTRIES = [
+  {
+    title: 'Kingsbury Grade (NV-207)',
+    id: '06b5ef34-6d52-4719-ab95-d4420b136386',
+    reviewedDistanceKm: 22.16,
+    hash: '8f9efc2e6eaeb70e019a139a8da0283dae3047dbc0d9444c685c8288ae5fc3c1',
+    ranges: [
+      [2.5, 2.8],
+      [4.1, 4.4],
+    ],
+  },
+  {
+    title: 'Mount Rose Highway',
+    id: '328d5741-5528-4473-b268-bf4ca85f995b',
+    reviewedDistanceKm: 42.148,
+    hash: 'c36511d6a1a9de6cd69ddaf208904566ea2cd6e3d0df433a33abf5871995a1f8',
+    ranges: [
+      [17.6, 17.9],
+      [19.5, 19.9],
+    ],
+  },
+  {
+    title: 'Denio Junction and the Sheldon refuge',
+    id: '7314546c-95c1-4f36-8036-cd88ee51d8e8',
+    reviewedDistanceKm: 176.98,
+    hash: 'aed270f66db5964980f5cc65e82c589123befc44ca1bc99c6ddead6488857d32',
+    ranges: [[105.2, 105.5]],
+  },
+  {
+    title: 'Deer Creek Road',
+    id: '82f7aa1e-7d69-48da-b306-e2d38f21f548',
+    reviewedDistanceKm: 14.26,
+    hash: '7774aa87134511b9263c3b9894d5c08444555272edecde7b441fca1e8786368a',
+    ranges: [[0, 0.2]],
+  },
+  {
+    title: 'Angel Lake Scenic Byway',
+    id: 'e31e8961-0ddf-4ef8-ae57-5b87f27bcd70',
+    reviewedDistanceKm: 20.71,
+    hash: '23ba618face8df2b233dfa28ef897753bb893ecf31dfc1603832eb37c7cc180b',
+    ranges: [
+      [14.1, 14.4],
+      [16.8, 17.9],
+    ],
+  },
+] as const;
+
+test('TECHNICAL_FALLBACK_DATA defines only the sixteen expected public roads with distinct labels and no mileposts or difficulty', () => {
   const routeIds = Object.keys(TECHNICAL_FALLBACK_DATA).sort();
   assert.deepEqual(
     routeIds,
@@ -121,8 +172,11 @@ test('TECHNICAL_FALLBACK_DATA defines only the eleven expected public roads with
       'af7a1540-5980-4676-a2be-c293038b7706',
       'bcaea0c6-8a5c-4d1f-ac91-4259731839cb',
       ...EXPECTED_ALL_ROADS_ENTRIES.map((e) => e.id),
+      ...EXPECTED_NDOT_ENTRIES.map((e) => e.id),
     ].sort(),
   );
+
+  assert.equal(TECHNICAL_NDOT_SOURCE_URL, EXPECTED_NDOT_SOURCE_URL);
 
   const sr88 = TECHNICAL_FALLBACK_DATA['af7a1540-5980-4676-a2be-c293038b7706'];
   assert.equal(sr88.hash, '2ef1be427acefcf5ebcd6f39f48f48c9baeffcfae6cd6b0ed259971eeac4a340');
@@ -158,6 +212,32 @@ test('TECHNICAL_FALLBACK_DATA defines only the eleven expected public roads with
     );
     assert.equal(entry.sections[0].endKm < entry.sections[1].startKm, true);
     assert.equal(entry.sections[1].endKm <= expected.reviewedDistanceKm, true);
+    for (const sec of entry.sections) {
+      assert.doesNotMatch(
+        sec.description,
+        /\b(mph|km\/h|speed|safe|guaranteed|open|closed|permit|paved|asphalt|gravel|dirt|unpaved|surface|north|south|east|west|uphill|downhill|climb|descend)\b/i,
+      );
+    }
+  }
+
+  for (const expected of EXPECTED_NDOT_ENTRIES) {
+    const entry = TECHNICAL_FALLBACK_DATA[expected.id];
+    assert.ok(entry, expected.title);
+    assert.equal(entry.hash, expected.hash);
+    assert.equal(entry.reviewedDistanceKm, expected.reviewedDistanceKm);
+    assert.equal(entry.sourceUrl, TECHNICAL_NDOT_SOURCE_URL);
+    assert.deepEqual(
+      entry.sections.map((s) => [s.startKm, s.endKm]),
+      expected.ranges.map(([startKm, endKm]) => [startKm, endKm]),
+    );
+    assert.equal(entry.sections[0].startKm >= 0, true);
+    for (let i = 0; i < entry.sections.length - 1; i += 1) {
+      assert.equal(entry.sections[i].endKm < entry.sections[i + 1].startKm, true);
+    }
+    assert.equal(
+      entry.sections[entry.sections.length - 1].endKm <= expected.reviewedDistanceKm,
+      true,
+    );
     for (const sec of entry.sections) {
       assert.doesNotMatch(
         sec.description,
@@ -459,7 +539,7 @@ test('formatTechnicalFallbackSections reverses order and remaps bounds from reve
 
 test('loadTechnicalFallback suppresses changed tracks and distance drift across all new allowlisted routes', async () => {
   const signal = new AbortController().signal;
-  for (const expected of EXPECTED_ALL_ROADS_ENTRIES) {
+  for (const expected of [...EXPECTED_ALL_ROADS_ENTRIES, ...EXPECTED_NDOT_ENTRIES]) {
     assert.equal(
       await loadTechnicalFallback(expected.id, SAMPLE_GEOMETRY, expected.reviewedDistanceKm, signal),
       null,
@@ -518,5 +598,69 @@ test('formatTechnicalFallbackSections reverses offsets and units for all new ADO
         `Est\\. ${formatDistance(expected.reviewedDistanceKm - secondRange[1], 'mi')}–${formatDistance(expected.reviewedDistanceKm - secondRange[0], 'mi')} from current start\\.`,
       ),
     );
+  }
+});
+
+test('formatTechnicalFallbackSections formats forward and reversed offsets and units for all new NDOT entries', () => {
+  for (const expected of EXPECTED_NDOT_ENTRIES) {
+    const entry = TECHNICAL_FALLBACK_DATA[expected.id];
+    assert.ok(entry, expected.title);
+    const fallback: ResolvedTechnicalFallback = {
+      sourceUrl: entry.sourceUrl,
+      sections: entry.sections,
+    };
+
+    for (const unit of ['km', 'mi'] as const) {
+      const forward = formatTechnicalFallbackSections(
+        fallback,
+        expected.reviewedDistanceKm,
+        unit,
+        false,
+      );
+      assert.ok(forward, `${expected.title} forward ${unit}`);
+      assert.equal(forward.technicalSourceUrl, TECHNICAL_NDOT_SOURCE_URL);
+      assert.deepEqual(
+        forward.technicalSections.map((s) => s.id),
+        entry.sections.map((s) => s.id),
+      );
+      for (let i = 0; i < expected.ranges.length; i += 1) {
+        const [startKm, endKm] = expected.ranges[i];
+        const sec = forward.technicalSections[i];
+        assert.match(
+          sec.description ?? '',
+          new RegExp(
+            `Est\\. ${formatDistance(startKm, unit)}–${formatDistance(endKm, unit)} from current start\\.`,
+          ),
+        );
+        assert.equal(sec.milepost, undefined);
+        assert.equal(sec.difficulty, undefined);
+      }
+
+      const reversed = formatTechnicalFallbackSections(
+        fallback,
+        expected.reviewedDistanceKm,
+        unit,
+        true,
+      );
+      assert.ok(reversed, `${expected.title} reversed ${unit}`);
+      assert.equal(reversed.technicalSourceUrl, TECHNICAL_NDOT_SOURCE_URL);
+      assert.deepEqual(
+        reversed.technicalSections.map((s) => s.id),
+        [...entry.sections].reverse().map((s) => s.id),
+      );
+      const reversedRanges = [...expected.ranges].reverse();
+      for (let i = 0; i < reversedRanges.length; i += 1) {
+        const [startKm, endKm] = reversedRanges[i];
+        const sec = reversed.technicalSections[i];
+        assert.match(
+          sec.description ?? '',
+          new RegExp(
+            `Est\\. ${formatDistance(expected.reviewedDistanceKm - endKm, unit)}–${formatDistance(expected.reviewedDistanceKm - startKm, unit)} from current start\\.`,
+          ),
+        );
+        assert.equal(sec.milepost, undefined);
+        assert.equal(sec.difficulty, undefined);
+      }
+    }
   }
 });

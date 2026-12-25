@@ -872,3 +872,19 @@ The [Genoa itinerary](https://nevadarider.com/rides-lake-tahoe-genoa-loop/) supp
 - Use U 070 mainline vertices 0–1050 inclusive, retaining fifths of the line and trimming 100 m inside the ends. OSRM driving reported US 70 including the AZ 77 concurrency, snaps under 5 m, no U-turns and 120.40 km in 96 minutes either way. Save the separate return geometry because the lines differ near 33.12626, -110.11550. Verify all 1,197 outbound and 1,187 return points independently.
 - All 6,018 samples each way were within 15.8 m of the ADOT centerline, two-way facility records and pavement inventory. Each direction matched 3,104 asphalt concrete, 1,118 bonded wearing course and 1,796 paved blacktop samples. Use 483 zoom 12 terrain estimates. Difficulty is unclassified. No corridor flag against 440 public tracks.
 - The December 25 [AZ511](https://az511.gov/list/events/traffic) review identified intermittent flagging and a pilot car near Ashurst Cemetery Road (MP 308–310) and lane closures approaching Reay Lane (MP 330–336). Check again after April 30 and July 1, 2027 respectively. Inspected Commons 51069618 (Pinal Mountains near Globe) and 80316404 (Pima Town Hall), both CC BY-SA 4.0. The images illustrate the corridor and do not designate stops.
+
+### Nevada centerline bend review · December 25, 2026
+
+Ran scripts/catalog-bends.mjs findBends on all 28 decoded Nevada tracks and separately on each [NDOT ALRS](https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1) WGS84 path for SR 140, 158, 169, 207, 227, 231, 318, 341, 431, 446, 447 and 722. Pair nearest bend centers under 12 m on the named road. The table lists forward km from the cached start, change of heading on track / centerline in degrees, and separation in meters rounded up. The heading comparison uses 60 m on either side. These are selected examples, not a full inventory of turns or an assessment of current access.
+
+| Ride | NDOT RouteID | Matches (km, degrees, m) |
+|---|---|---|
+| [Kingsbury Grade](https://rocketmoto.us/routes/06b5ef34-6d52-4719-ab95-d4420b136386) | 39DO | 2.6469, 75.3/76, 6 · 4.2524, 79.7/78.8, 1 |
+| [Mount Rose Highway](https://rocketmoto.us/routes/328d5741-5528-4473-b268-bf4ca85f995b) | 99WA | 17.7211, 79.1/80.6, 11 · 19.6869, 80.5/82, 10 |
+| [Denio Junction](https://rocketmoto.us/routes/7314546c-95c1-4f36-8036-cd88ee51d8e8) | 21HU | 105.3311, 90/90.7, 1 |
+| [Deer Creek Road](https://rocketmoto.us/routes/82f7aa1e-7d69-48da-b306-e2d38f21f548) | 27CL | 0.0672, 64.7/62.1, 3 |
+| [Angel Lake](https://rocketmoto.us/routes/e31e8961-0ddf-4ef8-ae57-5b87f27bcd70) | 49EL | 14.2665, 102.3/102.2, 3 · 16.913, 82.2/78.1, 9 · 17.0579, 69.4/64.3, 11 · 17.5587, 102.8/106.9, 7 · 17.7212, 84.5/85.1, 4 |
+
+Eleven of twelve matches are included across eight sections. The milder Angel Lake bend at 19.3361 km (62.4/61, 2 m) was omitted. Notes are bound to the exact stored geometry and its reviewed distance. All five resolved against their original tracks and disappeared with a vertex removed or a kilometer added to the stored distance. Use the Mount Rose cache distance of 42.148 km for reverse offsets.
+
+RM-003 follow-up: changes over 175 degrees require separate review on Mount Rose (29.0399 km), Fallon to Austin (44.2016), Wheeler Peak (5.8153) and Ely to Pioche (110.234). Do not treat these as confirmed turns or remove them without checking intent.
