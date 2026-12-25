@@ -473,3 +473,22 @@ Rechecked the eight remaining US drafts using the zoom 13 procedure above. Use e
 This supersedes the earlier SR 188 hold. Terrain around the bridge can differ from deck height. The other six US holds remain in effect. Across 65 staged drafts, 50 now have elevation profiles, gain and peak estimates. Twelve more are needed for 95%. Live OSRM and Commons checks passed for all four rides and eight photos in the changed batches. No production records changed.
 
 The nine international holds also failed at zoom 13. Using the same sample positions and 259 tiles, the maximum absolute adjacent terrain changes as percentages of sample spacing were 20.52 for Pusuk Sembalun, 17.25 for Kelok Sembilan, 18.66 for the Strait coast, 65.03 for Loch Cluanie, 39.18 for Alanya, 48.12 for Anamur, 41.86 for Cide, 48.10 for Sinop and 30.79 for Gökova. These values flag terrain data for review. They do not measure road grades. Seek road-specific elevations before adding any of these profiles.
+
+### Arizona direction review · December 25, 2026
+
+[ADOT FacilityType 2025](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/20) supports either direction on the eight staged highway segments below. The [FHWA field manual](https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page04.cfm) defines code 2 as two-way operation during non-peak hours. Code 6 identifies the secondary inventory direction. Exclude it from the primary-road comparison. It cannot establish direction by itself. These records do not guarantee current access or reversible turns at every junction.
+
+Query layer 20 in WGS84 with all fields and geometry. Use RouteId prefixes with two leading spaces, S or U, one space and three digits. For US 89A use UA089. SR 85 uses suffix 1 in position 32. Check the prefixes S 080, 082, 083, 085, 086, 087, 092, 188, 260, 288, 289 and U 089, 163, 191 plus UA089. Retain nearby ramps and other conflicting inventory types for screening. Require code 2 on the matching main highway within 20 m of every sample and no conflicting primary type within 20 m in the extract. Independently reproduce the distances with auditSurface on the listed OBJECTIDs and the decoded roadCache track at 20 m spacing. Maximum distances rounded up to 0.1 m.
+
+| Draft | Samples | Max (m) | ADOT OBJECTIDs |
+|---|---:|---:|---|
+| Kaibab Plateau descent from Jacob Lake to Fredonia | 2360 | 7.2 | 7587 |
+| Sonoita grasslands on SR 83 | 1981 | 5.9 | 4346, 4347 |
+| Kayenta to the Utah line | 1861 | 8.9 | 7134, 7135, 7136, 7137 |
+| Camp Verde to the Mogollon Rim on SR 260 | 2352 | 7.8 | 4819, 4820, 4821, 4822 |
+| Clints Well to Winslow on SR 87 | 4073 | 7.4 | 4499, 4500, 4501 |
+| Roosevelt Lake Bridge from US 60 | 2400 | 8.3 | 4765, 4766, 4767, 4768 |
+| Ajo to Organ Pipe on SR 85 | 2678 | 4.7 | 4404 |
+| Pinetop to Eagar through the White Mountains | 3657 | 10.9 | 4833, 4834, 4835, 4836, 4837 |
+
+Reverse details.waypoints at six decimals and request OSRM driving with overview=full, geometries=polyline and steps=true. Compare against the reversed stored line with the ordered alignment method in scripts/review-route-pins.mjs using all the original stops. Require snaps within 20 m, length within 2%, ordered offsets within 100 m and no U-turns. All eight qualified with offsets below 1 m. Leave SR 80, 289, 86, 92 and Flagstaff to Cameron unset after reverse divergence. Five other single-highway drafts passed the reverse screen but lacked unambiguous inventory coverage. The Copper Corridor loop and existing Cactus Forest one-way record were outside this check.
