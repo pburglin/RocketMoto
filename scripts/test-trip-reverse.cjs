@@ -13,6 +13,8 @@ const drafts = [
   ...require('../docs/catalog/arizona-sr86.json'),
   ...require('../docs/catalog/arizona-sr92.json'),
   ...require('../docs/catalog/arizona-us89.json'),
+  ...require('../docs/catalog/nevadasr225.json'),
+  ...require('../docs/catalog/utah-little-cottonwood.json'),
 ];
 const fixtures = entries.map(({ title }, i) => {
   const draft = drafts.find(d => d.title === title);

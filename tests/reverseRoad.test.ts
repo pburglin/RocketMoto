@@ -145,12 +145,16 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: arizonaSr86 },
     { default: arizonaSr92 },
     { default: arizonaUs89 },
+    { default: nevadaSr225 },
+    { default: utahLittleCottonwood },
     { default: entries },
   ] = await Promise.all([
     import('../docs/catalog/turkey-highways.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-sr86.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-sr92.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-us89.json', { with: { type: 'json' } }),
+    import('../docs/catalog/nevadasr225.json', { with: { type: 'json' } }),
+    import('../docs/catalog/utah-little-cottonwood.json', { with: { type: 'json' } }),
     import('../src/data/reverseRoads.json', { with: { type: 'json' } }),
   ]);
   const drafts = [
@@ -159,6 +163,8 @@ test('each reverse catalog entry resolves only for the matching forward route an
     ...arizonaSr86,
     ...arizonaSr92,
     ...arizonaUs89,
+    ...nevadaSr225,
+    ...utahLittleCottonwood,
   ];
   assert.equal(new Set(entries.map(entry => entry.title)).size, entries.length);
   for (const entry of entries) {

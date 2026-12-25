@@ -11,6 +11,8 @@ const drafts = [
   ...require('../docs/catalog/arizona-sr86.json'),
   ...require('../docs/catalog/arizona-sr92.json'),
   ...require('../docs/catalog/arizona-us89.json'),
+  ...require('../docs/catalog/nevadasr225.json'),
+  ...require('../docs/catalog/utah-little-cottonwood.json'),
 ];
 const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
 const id = '11111111-1111-4111-8111-111111111111';
@@ -26,7 +28,10 @@ async function checkFile(page, button, track) {
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
-    for (const entry of entries) {
+    const requested = process.env.RM_REVERSE_TITLES?.split('|') ?? [];
+    const selected = requested.length ? entries.filter(e => requested.includes(e.title)) : entries;
+    if (requested.length) assert.equal(selected.length, requested.length, 'Unknown or repeated route title');
+    for (const entry of selected) {
       const draft = drafts.find(r => r.title === entry.title);
       for (const width of [390, 1366]) {
         const page = await browser.newPage({ viewport: { width, height: 844 } });

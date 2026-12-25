@@ -577,3 +577,12 @@ Use the same [OSRM procedure and attribution](#separate-turkish-reverse-tracks--
 | [US 89](arizona-us89.json) | 2 | 69.34 km | 64 m | Adjust the start and remove original pins 4 and 5. |
 
 Each revised preview stayed on the named highway, with zero reported U-turns and snaps below 6 m. Hold SR 80 and SR 289. Removing reverse pin 2 on SR 80 still sent the preview onto Old Douglas Road (251 m maximum offset rounded up). Removing reverse pin 4 on Ruby Road left 102 m rounded up, above the 100 m limit.
+
+### Nevada and Utah return endpoints · December 25, 2026
+
+Use the [OSRM procedure and attribution](#separate-turkish-reverse-tracks--december-25-2026) for both entries in [reverseRoads.json](../../src/data/reverseRoads.json). Preserve every original forward pin. Only the indicated endpoint changes on return.
+
+- [NV 225](nevadasr225.json) now ends at 40.82745, -115.77659 in Elko on return. This avoids the West Idaho Street detour. All 154.86 km followed Mountain City Highway. The maximum ordered offset fell from 548 to 18 m rounded up.
+- [UT 210](utah-little-cottonwood.json) now starts at 40.58927, -111.64205 near Alta on return. This avoids routing east before heading west. All 12.50 km followed Little Cottonwood Canyon. The maximum ordered offset fell from 111 to 29 m rounded up. The previews split at the fifth return pin joined to reproduce all points.
+
+Both previews had snaps below 1 m and no reported U-turns. These endpoints shape the track and do not indicate safe stopping places. Current access, parking and turn restrictions remain unverified.

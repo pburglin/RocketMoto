@@ -20,6 +20,8 @@ import turkeyHighways from '../docs/catalog/turkey-highways.json' with { type: '
 import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' };
 import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' };
 import arizonaUs89 from '../docs/catalog/arizona-us89.json' with { type: 'json' };
+import nevadaSr225 from '../docs/catalog/nevadasr225.json' with { type: 'json' };
+import utahLittleCottonwood from '../docs/catalog/utah-little-cottonwood.json' with { type: 'json' };
 import reverseRoads from '../src/data/reverseRoads.json' with { type: 'json' };
 import { decodePolyline5, encodePolyline5 } from '../src/lib/polyline.ts';
 import type { RouteProvenanceMeta } from '../src/lib/routeConfidence.ts';
@@ -431,6 +433,8 @@ const catalogDrafts = [
   ...arizonaSr86,
   ...arizonaSr92,
   ...arizonaUs89,
+  ...nevadaSr225,
+  ...utahLittleCottonwood,
 ];
 
 const REQUIRED_REVERSE_TITLES = [
@@ -443,6 +447,8 @@ const REQUIRED_REVERSE_TITLES = [
   arizonaSr86[0].title,
   arizonaSr92[0].title,
   arizonaUs89[0].title,
+  nevadaSr225[0].title,
+  utahLittleCottonwood[0].title,
 ];
 
 function makeCatalogRoute(id: string, title: string): RouteItem {
