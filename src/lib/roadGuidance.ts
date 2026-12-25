@@ -51,9 +51,21 @@ const swiftTrail: RoadGuidance = {
   sources: arizonaWinterSources,
 };
 
+const peakToPeak: RoadGuidance = {
+  reviewedAt: '2026-12-25T07:37:09Z',
+  text: 'Reviewed December 25, 2026 (UTC). This saved track starts in southern Colorado (37.6781, -106.5861), far beyond the 55-mile Peak to Peak Highway byway. Check the start point and full track before navigating or downloading offline maps.',
+  sources: [
+    {
+      label: 'Colorado DOT Peak to Peak',
+      url: 'https://www.codot.gov/travel/coloradobyways/north-central/peak-to-peak/peak-to-peak',
+    },
+  ],
+};
+
 export function reviewedRoadGuidance(route: Pick<RouteItem, 'id' | 'title'>): RoadGuidance | null {
   if (route.id === 'ed55d92b-6c39-4930-9d28-e45805a50836' && route.title === 'Moki Dugway') return mokiDugway;
   if (route.id === '4f2af487-c445-41b5-9c79-90ba19aa19e1' && route.title === 'Grand Canyon North Rim (AZ-67)') return northRim;
   if (route.id === '2045e686-04fb-4856-97f2-3c8fb12c82ac' && route.title === 'Swift Trail (Mount Graham)') return swiftTrail;
+  if (route.id === '21d06f60-6266-42ab-b9a7-8e223efc6568' && route.title === 'Peak to Peak Highway') return peakToPeak;
   return null;
 }

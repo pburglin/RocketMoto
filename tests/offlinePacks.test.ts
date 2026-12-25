@@ -400,6 +400,46 @@ test('RM-003/107/301: Arizona winter guidance is dated, route-specific and prese
   }
 });
 
+test('RM-003: Peak to Peak Highway guidance requires exact id and title and warns about start location', () => {
+  const route = Object.freeze({
+    ...SAMPLE_ROUTE,
+    id: '21d06f60-6266-42ab-b9a7-8e223efc6568',
+    title: 'Peak to Peak Highway',
+  });
+  for (const other of [
+    { ...route, id: 'different-id' },
+    { ...route, title: 'Peak to Peak Highway (copy)' },
+  ]) {
+    assert.equal(reviewedRoadGuidance(other), null);
+    const plain = buildOfflineRoutePackage({ route: other });
+    assert.equal(plain.roadNotes, route.roadNotes);
+    assert.equal(plain.conditions.length, 1);
+  }
+
+  const guidance = reviewedRoadGuidance(route);
+  assert.ok(guidance);
+  assert.equal(guidance.reviewedAt, '2026-12-25T07:37:09Z');
+  assert.deepEqual(guidance.sources, [
+    {
+      label: 'Colorado DOT Peak to Peak',
+      url: 'https://www.codot.gov/travel/coloradobyways/north-central/peak-to-peak/peak-to-peak',
+    },
+  ]);
+
+  const pack = buildOfflineRoutePackage({ route, downloadedAt: '2026-12-26T16:00:00Z' });
+  assert.ok(pack.roadNotes.startsWith(route.roadNotes));
+  assert.ok(pack.roadNotes.includes(guidance.text));
+  assert.equal(pack.conditions[0].details, route.roadNotes);
+  const note = pack.conditions[1];
+  assert.equal(note.source, 'route_note');
+  assert.equal(note.reportedAt, guidance.reviewedAt);
+  assert.equal(note.details, guidance.text);
+  assert.match(note.details, /southern Colorado \(37\.6781, -106\.5861\)/);
+  assert.match(note.details, /55-mile/);
+  assert.match(note.details, /Check the start point and full track before navigating or downloading offline maps/);
+  assert.doesNotMatch(note.details, /https?:/);
+});
+
 test('RM-301/107: one-way direction prepends route_note and warns in GPX description', () => {
   const fromRoute = buildOfflineRoutePackage({
     route: { ...SAMPLE_ROUTE, direction: 'one_way' },

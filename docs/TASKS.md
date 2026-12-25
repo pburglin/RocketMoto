@@ -6,6 +6,18 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Route review assignments
+
+RM-001–003. Use separate Antigravity agents for route onboarding, detailed review and corrections. Use Codex as backup. Assign each agent its own research file. Return the proposed change, sources, validation result and unresolved issues to the coordinator. Keep status and release decisions in this pipeline. First assignments cover Arizona candidates, Huntington Canyon and Peak to Peak.
+
+The Peak to Peak advisory passed 585 local tests, typecheck and build. It applies to the original ID and title only and travels with newly saved or refreshed offline packages. Local Chrome at 390 and 1366 px verified the warning, source link, Google Maps area and offline restart. Fresh backup restore passed 11 checks with only known extension privilege differences. Pending deployment.
+
+### Offline verification and track review · 00:37 Arizona
+
+RM-301. Revision 040d4d8 published on Netlify deploy 6b2e1c8a6212f1063f6c4790. Live guest Chrome verified the Catalina Highway Google Maps area link and offline restart. Native downloads and physical phone GPS remain unverified.
+
+RM-003. The public Peak to Peak Highway record starts at 37.678099, -106.586149 and ends near Estes Park. Its 451 distance field and saved track extend well beyond the [55-mile Colorado byway](https://www.codot.gov/travel/coloradobyways/north-central/peak-to-peak/peak-to-peak). No public stage evidence explains the approach. Preserve the track pending confirmation of intended endpoints.
+
 ### Offline street maps · 00:34 Arizona
 
 RM-301. Saving a package reveals an optional [Google Maps area link](https://developers.google.com/maps/documentation/urls/get-started#map-action) based on saved track bounds. The rider must [select the area and download it](https://support.google.com/maps/answer/6291838). RocketMoto cannot confirm external readiness. Gemini ran 584 tests, typecheck and build. Local Chrome at 390 and 1366 px verified the link, steps, mobile fit, offline restart and GPS recovery. Verify native phone handoff and offline coverage separately. Fresh backup restored with only known PostGIS privilege drift. All 11 checks passed.
