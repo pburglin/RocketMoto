@@ -213,3 +213,85 @@ test('surfaceSourceUrl requires valid breakdown and credential-free HTTPS URL li
     null,
   );
 });
+
+test('technicalSourceUrl requires valid technicalSections and credential-free HTTPS URL listed in sources', () => {
+  const baseRoute = {
+    distanceKm: 40,
+    durationMinutes: 50,
+    surface: 'mixed' as const,
+    difficulty: 'Technical' as const,
+    elevationGainFt: 0,
+    peakElevationFt: 0,
+    waypoints: [
+      { lat: 34.0, lng: -112.0 },
+      { lat: 34.2, lng: -112.0 },
+    ],
+  };
+  const sections = [{ id: 't1', label: 'Loose switchbacks', milepost: 'MP 8' }];
+  const expectedSections = [
+    {
+      id: 't1',
+      label: 'Loose switchbacks',
+      description: undefined,
+      milepost: 'MP 8',
+      difficulty: undefined,
+      coords: undefined,
+    },
+  ];
+  const validUrl = 'https://example.com/technical-evidence';
+
+  const valid = extractRouteProvenance({
+    technicalSections: sections,
+    technicalSourceUrl: validUrl,
+    sources: [validUrl],
+  });
+  assert.equal(valid.technicalSourceUrl, validUrl);
+  const validBriefing = buildRideBriefing(baseRoute, { provenance: valid });
+  assert.equal(validBriefing.technicalSourceUrl, validUrl);
+  assert.deepEqual(validBriefing.technicalSections, expectedSections);
+
+  // Legacy author sections without links are preserved
+  const legacy = extractRouteProvenance({
+    technicalSections: sections,
+  });
+  assert.equal(legacy.technicalSourceUrl, null);
+  const legacyBriefing = buildRideBriefing(baseRoute, { provenance: legacy });
+  assert.equal(legacyBriefing.technicalSourceUrl, null);
+  assert.deepEqual(legacyBriefing.technicalSections, expectedSections);
+
+  const unlisted = extractRouteProvenance({
+    technicalSections: sections,
+    technicalSourceUrl: validUrl,
+    sources: ['https://example.com/other'],
+  });
+  assert.equal(unlisted.technicalSourceUrl, null);
+  assert.deepEqual(buildRideBriefing(baseRoute, { provenance: unlisted }).technicalSections, expectedSections);
+
+  const credUrl = 'https://user:pass@example.com/technical-evidence';
+  const withCreds = extractRouteProvenance({
+    technicalSections: sections,
+    technicalSourceUrl: credUrl,
+    sources: [credUrl],
+  });
+  assert.equal(withCreds.technicalSourceUrl, null);
+
+  const httpUrl = 'http://example.com/technical-evidence';
+  const withHttp = extractRouteProvenance({
+    technicalSections: sections,
+    technicalSourceUrl: httpUrl,
+    sources: [httpUrl],
+  });
+  assert.equal(withHttp.technicalSourceUrl, null);
+
+  const absentSections = extractRouteProvenance({
+    technicalSourceUrl: validUrl,
+    sources: [validUrl],
+  });
+  assert.equal(absentSections.technicalSections, null);
+  assert.equal(absentSections.technicalSourceUrl, null);
+  assert.equal(buildRideBriefing(baseRoute, { provenance: absentSections }).technicalSourceUrl, null);
+  assert.equal(
+    buildRideBriefing(baseRoute, { provenance: { technicalSourceUrl: validUrl } }).technicalSourceUrl,
+    null,
+  );
+});

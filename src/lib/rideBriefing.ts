@@ -72,6 +72,7 @@ export interface RideBriefing {
   direction: RouteDirection | null;
   directionLabel: string | null;
   technicalSections: TechnicalSection[] | null;
+  technicalSourceUrl?: string | null;
   coverage: BriefingCoverageReport;
 }
 
@@ -290,6 +291,7 @@ export function buildRideBriefing(
     provenance.technicalSections && provenance.technicalSections.length > 0
       ? provenance.technicalSections
       : null;
+  const technicalSourceUrl = technicalSections ? provenance.technicalSourceUrl ?? null : null;
 
   const items: BriefingCoverageItem[] = [
     { key: 'distance', label: 'Distance', present: metrics.rideDistanceKm > 0 },
@@ -320,6 +322,7 @@ export function buildRideBriefing(
     direction,
     directionLabel,
     technicalSections,
+    technicalSourceUrl,
     coverage: {
       items,
       presentCount,

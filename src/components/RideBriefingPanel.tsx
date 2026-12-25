@@ -262,6 +262,13 @@ export function RideBriefingPanel({
               </li>
             ))}
           </ul>
+          {briefing.technicalSourceUrl && (
+            <small style={{ color: 'var(--ink-muted)', overflowWrap: 'anywhere' }}>
+              <a href={briefing.technicalSourceUrl} target="_blank" rel="noopener noreferrer">
+                Technical sections source
+              </a>
+            </small>
+          )}
         </div>
       )}
 

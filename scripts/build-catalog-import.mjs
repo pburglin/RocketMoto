@@ -17,6 +17,8 @@ const PHOTO_MINIMUM = {
 };
 
 const SURFACE_BREAKDOWN_KEYS = new Set(['paved', 'gravel', 'dirt', 'mixed', 'unknown']);
+const TECHNICAL_SECTION_KEYS = new Set(['id', 'label', 'description', 'milepost', 'difficulty']);
+const TECHNICAL_SECTION_DIFFICULTIES = new Set(['Moderate', 'Technical', 'Backcountry']);
 
 function check(condition, field) {
   if (!condition) throw new Error(`Invalid ${field}`);
@@ -92,6 +94,45 @@ function reviewedRow(row) {
       );
     }
     details.surfaceBreakdown = normalized;
+  }
+  const { technicalSections, technicalSourceUrl } = row.details;
+  if (technicalSections !== undefined || technicalSourceUrl !== undefined) {
+    check(
+      Array.isArray(technicalSections) && technicalSections.length >= 1 && technicalSections.length <= 12,
+      'technical sections',
+    );
+    details.technicalSourceUrl = source(technicalSourceUrl);
+    check(details.sources.includes(details.technicalSourceUrl), 'technical source membership');
+    const seenIds = new Set();
+    const normalizedSections = [];
+    for (let i = 0; i < technicalSections.length; i++) {
+      const entry = technicalSections[i];
+      check(entry && typeof entry === 'object' && !Array.isArray(entry), 'technical section');
+      for (const key of Object.keys(entry)) {
+        check(TECHNICAL_SECTION_KEYS.has(key), 'technical section key');
+      }
+      const id = text(entry.id, 'technical section id');
+      check(id.length <= 64, 'technical section id length');
+      const idKey = id.toLowerCase();
+      check(!seenIds.has(idKey), 'technical section id duplicate');
+      seenIds.add(idKey);
+      const label = text(entry.label, 'technical section label');
+      check(label.length <= 120, 'technical section label length');
+      const description = text(entry.description, 'technical section description');
+      check(description.length <= 500, 'technical section description length');
+      const section = { id, label, description };
+      if (entry.milepost !== undefined) {
+        const milepost = text(entry.milepost, 'technical section milepost');
+        check(milepost.length <= 60, 'technical section milepost length');
+        section.milepost = milepost;
+      }
+      if (entry.difficulty !== undefined) {
+        check(TECHNICAL_SECTION_DIFFICULTIES.has(entry.difficulty), 'technical section difficulty');
+        section.difficulty = entry.difficulty;
+      }
+      normalizedSections.push(section);
+    }
+    details.technicalSections = normalizedSections;
   }
   const { elevationProfile, elevationSource, elevationSourceUrl } = row.details;
   if (elevationProfile !== undefined || elevationSource !== undefined || elevationSourceUrl !== undefined) {

@@ -36,6 +36,7 @@ export interface RouteProvenanceMeta {
   direction?: 'one_way' | 'out_and_back' | 'loop' | 'either' | null;
   /** Optional documented technical sections. */
   technicalSections?: TechnicalSection[] | null;
+  technicalSourceUrl?: string | null;
   /** Optional route last verified reviewer note (non-private). */
   verificationNote?: string | null;
 }
@@ -181,6 +182,14 @@ export function isLoopTrack(points: LatLng[]): boolean {
   return gapKm <= LOOP_CLOSURE_KM;
 }
 
+function pickListedHttpsSourceUrl(rawUrl: unknown, sources: unknown): string | null {
+  const candidateUrl = sanitizeHttpsUrl(rawUrl);
+  if (!candidateUrl || !Array.isArray(sources)) return null;
+  const parsed = new URL(candidateUrl);
+  if (parsed.username || parsed.password) return null;
+  return sources.some((url) => sanitizeHttpsUrl(url) === candidateUrl) ? candidateUrl : null;
+}
+
 /**
  * Extracts and validates optional provenance metadata attached to a route or
  * loaded lazily from route_stages.details. Never invents verification dates or sources.
@@ -209,11 +218,8 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
   const elevationSource = typeof obj.elevationSource === 'string'
     ? obj.elevationSource.trim().slice(0, 160) || null
     : null;
-  const candidateUrl = sanitizeHttpsUrl(obj.elevationSourceUrl);
-  const sourceUrl = candidateUrl && new URL(candidateUrl);
-  const elevationSourceUrl = elevationSource && sourceUrl && !sourceUrl.username && !sourceUrl.password &&
-    Array.isArray(obj.sources) && obj.sources.some(url => sanitizeHttpsUrl(url) === candidateUrl)
-    ? candidateUrl
+  const elevationSourceUrl = elevationSource
+    ? pickListedHttpsSourceUrl(obj.elevationSourceUrl, obj.sources)
     : null;
 
   let surfaceBreakdown: SurfaceBreakdown | null = null;
@@ -231,11 +237,8 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
       surfaceBreakdown = candidate;
     }
   }
-  const surfaceCandidateUrl = sanitizeHttpsUrl(obj.surfaceSourceUrl);
-  const parsedSurfaceUrl = surfaceCandidateUrl && new URL(surfaceCandidateUrl);
-  const surfaceSourceUrl = surfaceBreakdown && parsedSurfaceUrl && !parsedSurfaceUrl.username && !parsedSurfaceUrl.password &&
-    Array.isArray(obj.sources) && obj.sources.some(url => sanitizeHttpsUrl(url) === surfaceCandidateUrl)
-    ? surfaceCandidateUrl
+  const surfaceSourceUrl = surfaceBreakdown
+    ? pickListedHttpsSourceUrl(obj.surfaceSourceUrl, obj.sources)
     : null;
 
   const rawDir = obj.direction;
@@ -268,6 +271,9 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
       .filter((s): s is TechnicalSection => s !== null);
     if (parsed.length > 0) technicalSections = parsed;
   }
+  const technicalSourceUrl = technicalSections
+    ? pickListedHttpsSourceUrl(obj.technicalSourceUrl, obj.sources)
+    : null;
 
   return {
     verifiedAt: normalizeIsoDate(obj.verifiedAt),
@@ -288,6 +294,7 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
     surfaceSourceUrl,
     direction,
     technicalSections,
+    technicalSourceUrl,
     verificationNote: typeof obj.verificationNote === 'string' && obj.verificationNote.trim()
       ? obj.verificationNote.trim().slice(0, 300)
       : null,

@@ -9,6 +9,7 @@ import { decodePolyline5, haversineMeters } from '../scripts/catalog-corridors.m
 import { isEndpointDup, projectPointToSegment } from '../scripts/catalog-reconcile.mjs';
 import { resolveCommonsCredit } from '../src/lib/commonsCredit.ts';
 import { buildElevationStats } from '../src/lib/rideBriefing.ts';
+import { extractRouteProvenance } from '../src/lib/routeConfidence.ts';
 import { buildCatalogImport, verifyCatalogReport } from '../scripts/build-catalog-import.mjs';
 
 const owner = '12345678-1234-4234-8234-123456789012';
@@ -773,6 +774,224 @@ test('RM-107 import rejects invalid surfaceBreakdown, missing or insecure source
     { details: { ...mixedBase, surface: 'paved', surfaceBreakdown: { gravel: 100 } }, match: /Invalid surface breakdown paved mismatch/ },
     { details: { ...mixedBase, surface: 'Paved', surfaceBreakdown: { paved: 99.9999995 } }, match: /Invalid surface breakdown paved mismatch/ },
     { details: { ...mixedBase, surface: 'paved', surfaceBreakdown: { paved: 100, gravel: 1e-7 } }, match: /Invalid surface breakdown paved mismatch/ },
+  ];
+
+  for (const { details, match } of invalidCases) {
+    assert.throws(() => buildCatalogImport([{ ...baseRow, details }], owner), match);
+  }
+});
+
+test('RM-107 import preserves sourced technicalSections and roundtrips through extractRouteProvenance', () => {
+  const [omitted] = fixture();
+  delete omitted.details.technicalSections;
+  delete omitted.details.technicalSourceUrl;
+  const [{ details: omittedDetails }] = extractPayload(buildCatalogImport([omitted], owner).sql);
+  assert.equal(omittedDetails.technicalSections, undefined);
+  assert.equal(omittedDetails.technicalSourceUrl, undefined);
+  assert.equal(extractRouteProvenance(omittedDetails).technicalSections, null);
+
+  const [row] = fixture();
+  const technicalSourceUrl = 'https://example.org/technical-report';
+  Object.assign(row.details, {
+    sources: [...row.details.sources, technicalSourceUrl],
+    technicalSourceUrl: `  ${technicalSourceUrl}  `,
+    technicalSections: [
+      {
+        id: '  switchbacks-1  ',
+        label: '  Upper Switchbacks  ',
+        description: '  Tight hairpin climbs with loose gravel on the outside edge.  ',
+        milepost: '  MP 12.4–14.1  ',
+        difficulty: 'Technical',
+      },
+      {
+        id: 'canyon-floor',
+        label: 'Canyon Floor',
+        description: 'Narrow single-lane pavement with rockfall risk.',
+      },
+      {
+        id: 'ridge-climb',
+        label: 'Ridge Climb',
+        description: 'Steep grade with exposed drop-offs.',
+        difficulty: 'Moderate',
+      },
+      {
+        id: 'summit-spur',
+        label: 'Summit Spur',
+        description: 'Rutted track above treeline.',
+        difficulty: 'Backcountry',
+      },
+    ],
+  });
+  const [{ details }] = extractPayload(buildCatalogImport([row], owner).sql);
+  assert.equal(details.technicalSourceUrl, technicalSourceUrl);
+  assert.deepEqual(details.technicalSections, [
+    {
+      id: 'switchbacks-1',
+      label: 'Upper Switchbacks',
+      description: 'Tight hairpin climbs with loose gravel on the outside edge.',
+      milepost: 'MP 12.4–14.1',
+      difficulty: 'Technical',
+    },
+    {
+      id: 'canyon-floor',
+      label: 'Canyon Floor',
+      description: 'Narrow single-lane pavement with rockfall risk.',
+    },
+    {
+      id: 'ridge-climb',
+      label: 'Ridge Climb',
+      description: 'Steep grade with exposed drop-offs.',
+      difficulty: 'Moderate',
+    },
+    {
+      id: 'summit-spur',
+      label: 'Summit Spur',
+      description: 'Rutted track above treeline.',
+      difficulty: 'Backcountry',
+    },
+  ]);
+
+  const provenance = extractRouteProvenance(details);
+  assert.deepEqual(provenance.technicalSections, [
+    {
+      id: 'switchbacks-1',
+      label: 'Upper Switchbacks',
+      description: 'Tight hairpin climbs with loose gravel on the outside edge.',
+      milepost: 'MP 12.4–14.1',
+      difficulty: 'Technical',
+      coords: undefined,
+    },
+    {
+      id: 'canyon-floor',
+      label: 'Canyon Floor',
+      description: 'Narrow single-lane pavement with rockfall risk.',
+      milepost: undefined,
+      difficulty: undefined,
+      coords: undefined,
+    },
+    {
+      id: 'ridge-climb',
+      label: 'Ridge Climb',
+      description: 'Steep grade with exposed drop-offs.',
+      milepost: undefined,
+      difficulty: 'Moderate',
+      coords: undefined,
+    },
+    {
+      id: 'summit-spur',
+      label: 'Summit Spur',
+      description: 'Rutted track above treeline.',
+      milepost: undefined,
+      difficulty: 'Backcountry',
+      coords: undefined,
+    },
+  ]);
+
+  // Exactly 12 sections allowed.
+  const [maxRow] = fixture();
+  Object.assign(maxRow.details, {
+    technicalSourceUrl: maxRow.details.sources[0],
+    technicalSections: Array.from({ length: 12 }, (_, i) => ({
+      id: `sec-${i + 1}`,
+      label: `Section ${i + 1}`,
+      description: `Description ${i + 1}`,
+    })),
+  });
+  const [{ details: maxDetails }] = extractPayload(buildCatalogImport([maxRow], owner).sql);
+  assert.equal(maxDetails.technicalSections.length, 12);
+});
+
+test('RM-107 import rejects malformed technicalSections, unsupported coords, unknown fields and invalid source URLs', () => {
+  const [baseRow] = fixture();
+  const technicalSourceUrl = baseRow.details.sources[0];
+  const validSection = {
+    id: 'sec-1',
+    label: 'Upper Switchbacks',
+    description: 'Tight hairpins with loose shoulder.',
+  };
+  const validBase = {
+    ...baseRow.details,
+    technicalSourceUrl,
+    technicalSections: [validSection],
+  };
+  const sparse: unknown[] = [];
+  sparse.length = 1;
+
+  const invalidCases: Array<{ details: Record<string, unknown>; match: RegExp }> = [
+    // Paired requirement
+    { details: { ...validBase, technicalSourceUrl: undefined }, match: /Invalid source/ },
+    { details: { ...validBase, technicalSections: undefined }, match: /Invalid technical sections/ },
+    // Source URL requirements
+    { details: { ...validBase, technicalSourceUrl: ' ' }, match: /Invalid source/ },
+    { details: { ...validBase, technicalSourceUrl: 'https://example.org/unlisted' }, match: /Invalid technical source membership/ },
+    {
+      details: { ...validBase, technicalSourceUrl: 'http://example.org/tech', sources: ['http://example.org/tech'] },
+      match: /Invalid source URL/,
+    },
+    {
+      details: { ...validBase, technicalSourceUrl: 'https://u:p@example.org/tech', sources: ['https://u:p@example.org/tech'] },
+      match: /Invalid source URL/,
+    },
+    // Array shape and bounds (1-12)
+    { details: { ...validBase, technicalSections: null }, match: /Invalid technical sections/ },
+    { details: { ...validBase, technicalSections: {} }, match: /Invalid technical sections/ },
+    { details: { ...validBase, technicalSections: 'sec-1' }, match: /Invalid technical sections/ },
+    { details: { ...validBase, technicalSections: [] }, match: /Invalid technical sections/ },
+    {
+      details: {
+        ...validBase,
+        technicalSections: Array.from({ length: 13 }, (_, i) => ({
+          id: `sec-${i + 1}`,
+          label: `Section ${i + 1}`,
+          description: `Description ${i + 1}`,
+        })),
+      },
+      match: /Invalid technical sections/,
+    },
+    // Entry shape / sparse array
+    { details: { ...validBase, technicalSections: sparse }, match: /Invalid technical section/ },
+    { details: { ...validBase, technicalSections: [null] }, match: /Invalid technical section/ },
+    { details: { ...validBase, technicalSections: [[]] }, match: /Invalid technical section/ },
+    { details: { ...validBase, technicalSections: ['bad'] }, match: /Invalid technical section/ },
+    // Unknown fields and unsupported coords
+    {
+      details: { ...validBase, technicalSections: [{ ...validSection, coords: { lat: 34.5, lng: -112.5 } }] },
+      match: /Invalid technical section key/,
+    },
+    {
+      details: { ...validBase, technicalSections: [{ ...validSection, extra: 'nope' }] },
+      match: /Invalid technical section key/,
+    },
+    {
+      details: { ...validBase, technicalSections: [JSON.parse('{"id":"sec-1","label":"L","description":"D","__proto__":{"x":1}}')] },
+      match: /Invalid technical section key/,
+    },
+    // Missing / invalid / oversized / duplicate id
+    { details: { ...validBase, technicalSections: [{ ...validSection, id: undefined }] }, match: /Invalid technical section id/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, id: '   ' }] }, match: /Invalid technical section id/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, id: 'a'.repeat(65) }] }, match: /Invalid technical section id length/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, id: 'bad\u0000id' }] }, match: /Invalid technical section id/ },
+    {
+      details: { ...validBase, technicalSections: [validSection, { ...validSection, id: '  SEC-1  ' }] },
+      match: /Invalid technical section id duplicate/,
+    },
+    // Missing / invalid / oversized label
+    { details: { ...validBase, technicalSections: [{ ...validSection, label: undefined }] }, match: /Invalid technical section label/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, label: ' ' }] }, match: /Invalid technical section label/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, label: 'a'.repeat(121) }] }, match: /Invalid technical section label length/ },
+    // Missing / invalid / oversized description
+    { details: { ...validBase, technicalSections: [{ ...validSection, description: undefined }] }, match: /Invalid technical section description/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, description: ' ' }] }, match: /Invalid technical section description/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, description: 'a'.repeat(501) }] }, match: /Invalid technical section description length/ },
+    // Optional milepost
+    { details: { ...validBase, technicalSections: [{ ...validSection, milepost: ' ' }] }, match: /Invalid technical section milepost/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, milepost: 12 }] }, match: /Invalid technical section milepost/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, milepost: 'a'.repeat(61) }] }, match: /Invalid technical section milepost length/ },
+    // Optional difficulty
+    { details: { ...validBase, technicalSections: [{ ...validSection, difficulty: 'Easy' }] }, match: /Invalid technical section difficulty/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, difficulty: 'technical' }] }, match: /Invalid technical section difficulty/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, difficulty: null }] }, match: /Invalid technical section difficulty/ },
+    { details: { ...validBase, technicalSections: [{ ...validSection, difficulty: '' }] }, match: /Invalid technical section difficulty/ },
   ];
 
   for (const { details, match } of invalidCases) {

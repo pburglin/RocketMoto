@@ -120,7 +120,20 @@
       "surfaceBreakdown": {
         "paved": 100
       },
-      "surfaceSourceUrl": "https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm"
+      "surfaceSourceUrl": "https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm",
+      "technicalSourceUrl": "https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm",
+      "technicalSections": [
+        {
+          "id": "west-switchbacks",
+          "label": "West entrance switchbacks",
+          "description": "Two short tunnels curve through the rock along the western switchbacks."
+        },
+        {
+          "id": "east-switchbacks",
+          "label": "East entrance switchbacks",
+          "description": "The eastern switchbacks include a single tunnel longer than either western tunnel."
+        }
+      ]
     }
   }
 ]
