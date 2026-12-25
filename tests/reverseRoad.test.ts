@@ -151,6 +151,9 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: netherlandsLauwersmeer },
     { default: netherlandsHighways },
     { default: netherlandsVeluweIjssel },
+    { default: franceHighways },
+    { default: nevadaSpringMountains },
+    { default: moroccoHighways },
     { default: nevadaSr225 },
     { default: utahLittleCottonwood },
     { default: entries },
@@ -165,6 +168,9 @@ test('each reverse catalog entry resolves only for the matching forward route an
     import('../docs/catalog/netherlands-lauwersmeer.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-highways.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-veluwe-ijssel.json', { with: { type: 'json' } }),
+    import('../docs/catalog/france-highways.json', { with: { type: 'json' } }),
+    import('../docs/catalog/nevada-spring-mountains.json', { with: { type: 'json' } }),
+    import('../docs/catalog/morocco-highways.json', { with: { type: 'json' } }),
     import('../docs/catalog/nevadasr225.json', { with: { type: 'json' } }),
     import('../docs/catalog/utah-little-cottonwood.json', { with: { type: 'json' } }),
     import('../src/data/reverseRoads.json', { with: { type: 'json' } }),
@@ -181,6 +187,9 @@ test('each reverse catalog entry resolves only for the matching forward route an
     ...netherlandsLauwersmeer,
     ...netherlandsHighways,
     ...netherlandsVeluweIjssel,
+    ...franceHighways,
+    ...nevadaSpringMountains,
+    ...moroccoHighways,
     ...nevadaSr225,
     ...utahLittleCottonwood,
   ];
@@ -219,5 +228,29 @@ test('Elspeet pins and tracks use the correct side of the one-way pair', async (
   for (const path of [resolved.waypoints, resolved.road.geometry]) {
     assert.ok(path.some(p => haversineKm(p, nachtegaalweg) < 0.005));
     assert.ok(path.every(p => haversineKm(p, nunspeterweg) > 0.03));
+  }
+});
+
+test('D290 and D559 return tracks use the opposite roundabout arc and carriageway', async () => {
+  const { default: drafts } = await import('../docs/catalog/france-highways.json', { with: { type: 'json' } });
+  // IGN BD TOPO sections 821077/821055 at Vallon and 13601633/15565884 at Agay.
+  for (const [highway, outbound, inbound] of [
+    ['D290', { lat: 44.39849, lng: 4.39573 }, { lat: 44.39877, lng: 4.39575 }],
+    ['D559', { lat: 43.43047, lng: 6.87082 }, { lat: 43.43053, lng: 6.87088 }],
+  ] as const) {
+    const draft = drafts.find(d => d.highway === highway)!;
+    const geometry = decodePolyline5(draft.roadCache.polyline);
+    const reverse = await resolveReverseRoad(
+      { title: draft.title, waypoints: draft.details.waypoints },
+      { ...draft.roadCache, geometry, provider: 'OSRM' }, {},
+    );
+    assert.ok(reverse);
+    for (const [track, expected, opposing] of [
+      [geometry, outbound, inbound],
+      [reverse.road.geometry, inbound, outbound],
+    ] as const) {
+      assert.ok(track.some(p => haversineKm(p, expected) < 0.002));
+      assert.ok(track.every(p => haversineKm(p, opposing) > 0.005));
+    }
   }
 });

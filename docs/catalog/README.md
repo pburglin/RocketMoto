@@ -1,6 +1,6 @@
 # Reviewed route candidates
 
-These files contain proposed additions only. Keep production counts tied to inserted IDs. Never apply historical draft SQL.
+These reviewed inputs include published routes. Check the current public index before selecting unpublished candidates. Keep production counts tied to inserted IDs. Never apply historical draft SQL.
 
 ## Mountain City Highway · Nevada
 
@@ -27,9 +27,10 @@ A non-null top-level `publicationHold` records why a candidate cannot ship. The 
 
 Use the report from the preceding validation run for the same JSON batch. The CLI compares the parsed input digest, complete catalog index, ordered results, route geometry, metrics and Commons file identities. A warning, missing check or changed batch stops SQL generation. Resolve the cause and rerun validation. The digest detects accidental changes. It cannot authenticate the report or establish current road access.
 
-Generate a new SQL file outside the repository. Supply the authorized catalog account UUID locally. Never substitute an arbitrary rider or the synthetic test owner.
+Generate a new SQL file outside the repository. For pending batches use the verified contributor stored in local Git configuration. If this checkout lacks the setting, verify the authorized account before importing. Never substitute an arbitrary rider or the synthetic test owner.
 
 ```sh
+CATALOG_OWNER_UUID="$(git config --local --get rocketmoto.catalogOwner)" || exit 1
 node scripts/build-catalog-import.mjs --input docs/catalog/nevadasr225.json --report /tmp/checked-sr225.json --owner "$CATALOG_OWNER_UUID" --out /tmp/review-sr225.sql
 ```
 
@@ -702,3 +703,11 @@ The [Veluwe draft](netherlands-veluwe-ijssel.json) now uses the northbound Nunsp
 The automatic whole-track comparison still fails at 152.56 m ordered offset. Manual review separates the two legally different paths. Use the [NWB inventory](https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?bbox=5.778,52.293,5.791,52.303&limit=1000&f=json) HR, RB and NRB sections and auditNwb on both tracks inside this box. Forward 595 samples matched within 1.92 m. Return 515 samples matched within 2.23 m, including one-way Nachtegaalweg sections 600380862, 600380868, 600388740, 600388742, 600388743 and 600394989.
 
 Separately request the return legs outside the split, retaining their original pins. End the northern leg at 52.29866 N, 5.78489 E and begin the southern leg at 52.29654 N, 5.78235 E. Both returned precision-5 geometries matched the corresponding return slices exactly. Against the reversed forward slices the maximum ordered offsets were 30.93 and 48.24 m respectively. Keep both routing pins and both geometries distinct. The regression test checks that each track and pin set avoids the other one-way street.
+
+### Public catalog and return tracks · December 25, 2026
+
+[Wikieup to Burro Creek](https://rocketmoto.us/routes/43aa4e03-dee0-4a16-bf65-485041acc789) and [Joshua Forest to Wickenburg](https://rocketmoto.us/routes/0835f493-1411-4474-b35d-21c7c2c6da19) are public. Subsequent batches added the remaining 21 Arizona drafts, nine Nevada, two California and four Colorado rides. The [Organ Pipe closure list](https://www.nps.gov/orpi/planyourvisit/conditions.htm) did not list SR 85. Check current conditions before riding.
+
+For France, compare both OSRM tracks against IGN sens_de_circulation using the [IGN specification](https://geoservices.ign.fr/sites/default/files/2025-08/DC_BDTOPO_3-5.pdf#page=365). D290 had 21,361 outbound and 21,370 return samples within 9.64 m. D559 had 10,452 and 10,465 within 6.56 m. All eleven pins landed on two-way sections. Use independent return geometry for the roundabouts and divided roads.
+
+Lee Canyon, Taliouine, Middle Atlas and the Strait coast use separate OSRM returns. Ordered offsets below 59 m, no reported U-turns. For the Strait coast use original forward vertices 14 and 837 as endpoints to avoid terminating inside roundabouts. Revised forward distance 27.96 km. These routing comparisons do not establish legal access or current road conditions.

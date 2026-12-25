@@ -852,9 +852,10 @@
         {
           "id": "vallon-pont-darc-roundabout-approaches",
           "label": "Vallon-Pont-d’Arc roundabout approaches",
-          "description": "Route des Gorges uses a roundabout with separate one-way approaches near Vallon-Pont-d’Arc. Follow posted lane directions and do not follow a reversed GPX track onto an opposing carriageway."
+          "description": "Route des Gorges has separate one-way approaches to the roundabout near Vallon-Pont-d’Arc. Select your direction before exporting the GPX. Follow posted lane signs and never trace the opposite track backwards."
         }
-      ]
+      ],
+      "direction": "either"
     }
   },
   {
@@ -1326,9 +1327,10 @@
         {
           "id": "agay-boulevard-de-la-plage-divided-carriageways",
           "label": "Agay divided carriageways",
-          "description": "Boulevard de la Plage splits into divided carriageways through Agay. Follow posted lane directions and do not follow a reversed GPX track onto the opposing carriageway."
+          "description": "Boulevard de la Plage and Boulevard de la Baumette have divided sections through Agay. Select your direction before exporting the GPX. Follow posted lane signs and never trace the opposite track backwards."
         }
-      ]
+      ],
+      "direction": "either"
     }
   }
 ]

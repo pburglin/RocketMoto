@@ -1508,12 +1508,12 @@
       }
     ],
     "start": {
-      "lat": 35.788649,
-      "lng": -5.754627
+      "lat": 35.78965,
+      "lng": -5.75395
     },
     "end": {
-      "lat": 35.841768,
-      "lng": -5.560661
+      "lat": 35.8427,
+      "lng": -5.56104
     },
     "via": [
       {
@@ -1535,7 +1535,7 @@
     ],
     "surface": "paved",
     "difficulty": "Moderate",
-    "distanceKm": 28.24,
+    "distanceKm": 27.96,
     "durationMinutes": 35,
     "tags": [
       "street",
@@ -1543,9 +1543,9 @@
       "coastal"
     ],
     "roadCache": {
-      "distanceKm": 28.24,
+      "distanceKm": 27.96,
       "durationMinutes": 35,
-      "polyline": "a~lyEl}bb@DEBI?QCMEIIGIAK?EBQEKAc@Au@a@i@[g@_@u@g@sAaAi@a@k@c@a@]e@e@m@m@_AaAc@c@QUOSOQk@q@]_A@KCIEGIEE@e@_@[o@[g@]m@e@w@i@}@e@y@Ua@U]S[s@eASYUWY][_@_@_@g@e@a@_@WSUQYQYQ]QMEUKy@]e@Q_@Oa@Uk@[i@YoC{AkBq@uAk@i@U_@Ye@c@[c@]_@g@]g@Wi@Qi@Ig@Ei@Bs@HsBP]?}@MICeAi@gAq@iAe@y@c@q@a@]Sq@Mi@ESAm@EYAsAK}@Iq@E[C_@I[KUGa@YQM[_@WWYe@a@aA[s@]aAWu@M[KQOSOOUQQGECKCME]QCAQGi@Qc@OYKa@Oi@Wk@W]S[QUQKECEECEAE@[Qg@IOIgAe@QKKIKIOQQ[Yg@Oa@c@iAYs@Mc@Kg@Ee@Ci@BiB@i@FwCDy@@m@?g@Ae@E[Ka@Q_@_AsAY[[[U_@W[KQGKMYGQEOG]AY@c@@YF_@B[Hw@@S@Q?YCa@A[Ee@EYGYIc@O_@KYQY[a@[Yg@[a@S[Iq@Kg@Ic@KSISMWUQUOYIUGYEg@?{@@_@?i@Ai@Eo@M{@McAGi@ASAQAg@As@@w@@s@H_ALu@NaARoAVaBZaAb@eAj@iAzA_Dx@aB`AwBd@gAHWHYD]B_@@a@Aa@Ce@Ge@Mc@O[S]EIOQYYWS_@SWMQKKIKKIOKQISI[AICICYAYB]BUFYFULUNQ\\Yt@e@d@]XWJMRSRYR_@Na@Nc@Le@H_@Je@Hm@De@B]@k@?e@Ca@C]Ou@Mq@w@{BMi@So@Wo@g@u@[YYK]Ca@?i@BmB`@gDp@c@Le@LUN_@\\MJIFi@l@c@b@WTWP[Ta@Pc@Da@Fm@C[E]K}Aq@kAm@qHqDqDeBaCu@yBg@yE}@sBe@yAg@o@]o@_@wAcAy@y@w@_A]]q@aAaAaBu@wBg@uB_@eBMu@Is@QoBKaC@e@?cA@mCBmF?U?c@?e@B{@@cA?WNoAR}AfAkDbAoDZcBX{CNcDR_Eh@oNFq@Au@Cy@Ga@Ms@Yy@Wo@{@kAsDyDq@mAa@iAQyAEqAJcBVsAb@mA`AsAlDqE|CgEN[JYT{ABg@As@G{@M{@[s@Wc@_A{@aCeBy@q@Wc@Ma@Ga@Eg@@q@Jw@`@aAfAaCt@qAhAwAp@i@NMzCyB`EsCvCoBd@YXW\\_@Xo@\\{AJq@@iAEy@Os@Uu@g@{@eBsBaB_CqAiB_@u@Um@Qw@C_@?e@@OB]@MRw@Xi@l@o@`Ay@v@q@p@y@v@kAn@cAp@}@r@s@~DuDn@w@RYPg@Fg@@W@cAGq@Qi@O]e@q@[Ya@UWGYCe@E}F[m@Km@Q_@Sq@i@WWU][k@Ui@Su@MeAEw@@_ABo@J{@Py@t@eCd@wAlAsDr@mBZe@RUb@a@d@_@nBgAbAu@\\_@^o@`@cATw@H_@b@sBtAiGl@yCVmAFOLc@^y@`@g@\\]t@m@z@k@d@a@h@i@PWR]Vk@No@Ne@Fi@DaABq@?y@AeC?sAE{BGeHBiH@[F_BXqB\\kAf@iB~AmD~A_D|@yAd@UVKr@Mv@AhABx@]`@_@LWPc@FgAMcA]i@[Wi@Oe@Gi@DiBRyDj@aBLg@A{@MaAWy@S_@Bk@PeBh@w@@s@Mo@_@qCeCqBaC_@}@Qq@O_ACq@@a@D[T}@t@}@rAqATWZ_@j@sAnA_FnAwFZ_Cj@qBv@{DFg@Fm@FoCCgD?gA@qBDi@L]Vo@r@u@fAeAzAyAr@k@JIlAq@|@e@vAg@nBs@\\M|Bg@dCo@tAs@rBsAtCkBtCiBzB_Bd@m@^u@J{@D{@Bu@Ls@Pi@BEZYbA_Az@o@^e@H[TiALiBFiBReDAsAGo@M_@U[W[q@S{@Be@T[Xm@t@k@dAaAdAy@^q@PgA@aBUgBYmG{@cEo@aCMqEDQ?{BSuBYkCa@K?{BGsBJ_ELcCB}BOcBI{AWsA_@qAk@iAc@cAe@{@a@QGuBgAcCuBaAkAs@}@Yo@Qk@O_ACaAAg@Fi@NcAn@_Bx@u@~@m@~@Iv@?tADdABz@Sp@k@Zk@Le@Jw@EkAOk@Si@m@mAeAyBAEIc@Gi@?u@Fo@|@qCZ_AL_@FWBKDc@@g@Cc@G[K]MUQSa@UqAQqAEmAGe@K[SSMSY]o@_@mA_@qAe@kAsAmBWc@{A_CWi@Sq@SaAUuAc@qDc@mDc@mDg@eEQ}AAe@Ak@@c@Fm@ZiBv@_EDUn@gFFa@Lc@bC{GJYFWBk@?_AMeAMc@]o@QSSU_@O_Dw@cAYu@[cCmBwDwCwHaJyHwJa@aAQ}@Cs@BaAvA_MRs@L_@Ta@PUp@u@l@o@Ze@Rg@FS`@iAFIBI@M?KCKEECEECe@qACOCMMg@Se@Yg@k@_Ac@e@m@[i@K{CMYEWIo@e@W_@Sa@M]Ie@Cg@F}D?i@Ec@YcAuAsDO]]_Ao@yAsAsCm@oAYm@g@k@_@Ui@Mq@?eBd@}Ah@mDpAc@Jm@FkADo@C}ASs@Sy@]}Ay@a@YOQU_@Si@Qs@kAuGAaAFk@HUNSRMXIzB[dBGdBWzAc@XIrAYnAUf@GJ?H?J@H@DBBBD@D@F@F@F@FBBBB@D?BCBA@E?C?CAEAAZgA"
+      "polyline": "idmyEdybb@g@_@u@g@sAaAi@a@k@c@a@]e@e@m@m@_AaAc@c@QUOSOQk@q@]_A@KCIEGIEE@e@_@[o@[g@]m@e@w@i@}@e@y@Ua@U]S[s@eASYUWY][_@_@_@g@e@a@_@WSUQYQYQ]QMEUKy@]e@Q_@Oa@Uk@[i@YoC{AkBq@uAk@i@U_@Ye@c@[c@]_@g@]g@Wi@Qi@Ig@Ei@Bs@HsBP]?}@MICeAi@gAq@iAe@y@c@q@a@]Sq@Mi@ESAm@EYAsAK}@Iq@E[C_@I[KUGa@YQM[_@WWYe@a@aA[s@]aAWu@M[KQOSOOUQQGECKCME]QCAQGi@Qc@OYKa@Oi@Wk@W]S[QUQKECEECEAE@[Qg@IOIgAe@QKKIKIOQQ[Yg@Oa@c@iAYs@Mc@Kg@Ee@Ci@BiB@i@FwCDy@@m@?g@Ae@E[Ka@Q_@_AsAY[[[U_@W[KQGKMYGQEOG]AY@c@@YF_@B[Hw@@S@Q?YCa@A[Ee@EYGYIc@O_@KYQY[a@[Yg@[a@S[Iq@Kg@Ic@KSISMWUQUOYIUGYEg@?{@@_@?i@Ai@Eo@M{@McAGi@ASAQAg@As@@w@@s@H_ALu@NaARoAVaBZaAb@eAj@iAzA_Dx@aB`AwBd@gAHWHYD]B_@@a@Aa@Ce@Ge@Mc@O[S]EIOQYYWS_@SWMQKKIKKIOKQISI[AICICYAYB]BUFYFULUNQ\\Yt@e@d@]XWJMRSRYR_@Na@Nc@Le@H_@Je@Hm@De@B]@k@?e@Ca@C]Ou@Mq@w@{BMi@So@Wo@g@u@[YYK]Ca@?i@BmB`@gDp@c@Le@LUN_@\\MJIFi@l@c@b@WTWP[Ta@Pc@Da@Fm@C[E]K}Aq@kAm@qHqDqDeBaCu@yBg@yE}@sBe@yAg@o@]o@_@wAcAy@y@w@_A]]q@aAaAaBu@wBg@uB_@eBMu@Is@QoBKaC@e@?cA@mCBmF?U?c@?e@B{@@cA?WNoAR}AfAkDbAoDZcBX{CNcDR_Eh@oNFq@Au@Cy@Ga@Ms@Yy@Wo@{@kAsDyDq@mAa@iAQyAEqAJcBVsAb@mA`AsAlDqE|CgEN[JYT{ABg@As@G{@M{@[s@Wc@_A{@aCeBy@q@Wc@Ma@Ga@Eg@@q@Jw@`@aAfAaCt@qAhAwAp@i@NMzCyB`EsCvCoBd@YXW\\_@Xo@\\{AJq@@iAEy@Os@Uu@g@{@eBsBaB_CqAiB_@u@Um@Qw@C_@?e@@OB]@MRw@Xi@l@o@`Ay@v@q@p@y@v@kAn@cAp@}@r@s@~DuDn@w@RYPg@Fg@@W@cAGq@Qi@O]e@q@[Ya@UWGYCe@E}F[m@Km@Q_@Sq@i@WWU][k@Ui@Su@MeAEw@@_ABo@J{@Py@t@eCd@wAlAsDr@mBZe@RUb@a@d@_@nBgAbAu@\\_@^o@`@cATw@H_@b@sBtAiGl@yCVmAFOLc@^y@`@g@\\]t@m@z@k@d@a@h@i@PWR]Vk@No@Ne@Fi@DaABq@?y@AeC?sAE{BGeHBiH@[F_BXqB\\kAf@iB~AmD~A_D|@yAd@UVKr@Mv@AhABx@]`@_@LWPc@FgAMcA]i@[Wi@Oe@Gi@DiBRyDj@aBLg@A{@MaAWy@S_@Bk@PeBh@w@@s@Mo@_@qCeCqBaC_@}@Qq@O_ACq@@a@D[T}@t@}@rAqATWZ_@j@sAnA_FnAwFZ_Cj@qBv@{DFg@Fm@FoCCgD?gA@qBDi@L]Vo@r@u@fAeAzAyAr@k@JIlAq@|@e@vAg@nBs@\\M|Bg@dCo@tAs@rBsAtCkBtCiBzB_Bd@m@^u@J{@D{@Bu@Ls@Pi@BEZYbA_Az@o@^e@H[TiALiBFiBReDAsAGo@M_@U[W[q@S{@Be@T[Xm@t@k@dAaAdAy@^q@PgA@aBUgBYmG{@cEo@aCMqEDQ?{BSuBYkCa@K?{BGsBJ_ELcCB}BOcBI{AWsA_@qAk@iAc@cAe@{@a@QGuBgAcCuBaAkAs@}@Yo@Qk@O_ACaAAg@Fi@NcAn@_Bx@u@~@m@~@Iv@?tADdABz@Sp@k@Zk@Le@Jw@EkAOk@Si@m@mAeAyBAEIc@Gi@?u@Fo@|@qCZ_AL_@FWBKDc@@g@Cc@G[K]MUQSa@UqAQqAEmAGe@K[SSMSY]o@_@mA_@qAe@kAsAmBWc@{A_CWi@Sq@SaAUuAc@qDc@mDc@mDg@eEQ}AAe@Ak@@c@Fm@ZiBv@_EDUn@gFFa@Lc@bC{GJYFWBk@?_AMeAMc@]o@QSSU_@O_Dw@cAYu@[cCmBwDwCwHaJyHwJa@aAQ}@Cs@BaAvA_MRs@L_@Ta@PUp@u@l@o@Ze@Rg@FS`@iAFIBI@M?KCKEECEECe@qACOCMMg@Se@Yg@k@_Ac@e@m@[i@K{CMYEWIo@e@W_@Sa@M]Ie@Cg@F}D?i@Ec@YcAuAsDO]]_Ao@yAsAsCm@oAYm@g@k@_@Ui@Mq@?eBd@}Ah@mDpAc@Jm@FkADo@C}ASs@Sy@]}Ay@a@YOQU_@Si@Qs@kAuGAaAFk@HUNSRMXIzB[dBGdBWzAc@XIrAYnAU"
     },
     "details": {
       "shortTitle": "Strait coast to Ksar es-Seghir",
@@ -1558,8 +1558,8 @@
       "roadNotes": "Expect local traffic and wind on the Strait. Stay on the coastal road.",
       "waypoints": [
         {
-          "lat": 35.788649,
-          "lng": -5.754627
+          "lat": 35.78965,
+          "lng": -5.75395
         },
         {
           "lat": 35.813471,
@@ -1578,8 +1578,8 @@
           "lng": -5.601024
         },
         {
-          "lat": 35.841768,
-          "lng": -5.560661
+          "lat": 35.8427,
+          "lng": -5.56104
         }
       ],
       "sources": [

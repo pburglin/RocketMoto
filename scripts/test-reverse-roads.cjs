@@ -17,6 +17,9 @@ const drafts = [
   ...require('../docs/catalog/netherlands-lauwersmeer.json'),
   ...require('../docs/catalog/netherlands-highways.json'),
   ...require('../docs/catalog/netherlands-veluwe-ijssel.json'),
+  ...require('../docs/catalog/france-highways.json'),
+  ...require('../docs/catalog/nevada-spring-mountains.json'),
+  ...require('../docs/catalog/morocco-highways.json'),
   ...require('../docs/catalog/nevadasr225.json'),
   ...require('../docs/catalog/utah-little-cottonwood.json'),
 ];

@@ -26,6 +26,9 @@ import netherlandsOesterdam from '../docs/catalog/netherlands-oesterdam.json' wi
 import netherlandsLauwersmeer from '../docs/catalog/netherlands-lauwersmeer.json' with { type: 'json' };
 import netherlandsHighways from '../docs/catalog/netherlands-highways.json' with { type: 'json' };
 import netherlandsVeluweIjssel from '../docs/catalog/netherlands-veluwe-ijssel.json' with { type: 'json' };
+import franceHighways from '../docs/catalog/france-highways.json' with { type: 'json' };
+import nevadaSpringMountains from '../docs/catalog/nevada-spring-mountains.json' with { type: 'json' };
+import moroccoHighways from '../docs/catalog/morocco-highways.json' with { type: 'json' };
 import nevadaSr225 from '../docs/catalog/nevadasr225.json' with { type: 'json' };
 import utahLittleCottonwood from '../docs/catalog/utah-little-cottonwood.json' with { type: 'json' };
 import reverseRoads from '../src/data/reverseRoads.json' with { type: 'json' };
@@ -445,6 +448,9 @@ const catalogDrafts = [
   ...netherlandsLauwersmeer,
   ...netherlandsHighways,
   ...netherlandsVeluweIjssel,
+  ...franceHighways,
+  ...nevadaSpringMountains,
+  ...moroccoHighways,
   ...nevadaSr225,
   ...utahLittleCottonwood,
 ];
@@ -468,6 +474,11 @@ const REQUIRED_REVERSE_TITLES = [
   netherlandsHighways[1].title,
   netherlandsHighways[2].title,
   ...netherlandsVeluweIjssel.map(row => row.title),
+  ...franceHighways.map(row => row.title),
+  'Lee Canyon Road',
+  'Taliouine to Tazenakht',
+  'Middle Atlas via Timahdite',
+  'Strait coast to Ksar es-Seghir',
   nevadaSr225[0].title,
   utahLittleCottonwood[0].title,
 ];
