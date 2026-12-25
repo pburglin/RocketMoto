@@ -115,6 +115,17 @@ const carrollSummit: RoadGuidance = {
   sources: nevadaDotSource,
 };
 
+const tamiamiTrail: RoadGuidance = {
+  reviewedAt: '2026-12-25T15:38:00Z',
+  text: 'Reviewed December 25, 2026 (UTC). The saved route takes I-75 across the Everglades and includes toll roads. It bypasses historic US 41. Check the map and GPX before riding and verify tolls.',
+  sources: [
+    {
+      label: 'National Park Service Big Cypress directions',
+      url: 'https://www.nps.gov/bicy/planyourvisit/directions.htm',
+    },
+  ],
+};
+
 const geigerGradeWaypoints: readonly LatLng[] = [
   { lat: 39.40631, lng: -119.7402 },
   { lat: 39.3571, lng: -119.6694 },
@@ -125,6 +136,11 @@ const carrollSummitWaypoints: readonly LatLng[] = [
   { lat: 39.2994, lng: -117.8781 },
   { lat: 39.2564, lng: -117.6197 },
   { lat: 39.4933, lng: -117.0695 },
+];
+
+const tamiamiTrailWaypoints: readonly LatLng[] = [
+  { lat: 25.7741728, lng: -80.19362 },
+  { lat: 27.9477595, lng: -82.458444 },
 ];
 
 function matchesReviewedWaypoints(
@@ -154,6 +170,9 @@ export function reviewedRoadGuidance(
   }
   if (route.id === '8edec430-a892-460b-abbe-6ddacf19a1c8' && route.title === 'Carroll Summit (NV-722)') {
     return matchesReviewedWaypoints(route.waypoints, carrollSummitWaypoints) ? carrollSummit : null;
+  }
+  if (route.id === 'c1f286df-c67b-4397-9029-55e8361d6580' && route.title === 'The Tamiami Trail') {
+    return matchesReviewedWaypoints(route.waypoints, tamiamiTrailWaypoints) ? tamiamiTrail : null;
   }
   return null;
 }

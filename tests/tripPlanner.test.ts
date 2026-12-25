@@ -32,6 +32,7 @@ import {
   upsertDayConnector,
 } from '../src/lib/tripPlanner.ts';
 import { encodePolyline5 } from '../src/lib/polyline.ts';
+import { reviewedRoadGuidance } from '../src/lib/roadGuidance.ts';
 import { ONE_WAY_ROUTE_WARNING } from '../src/lib/trailFidelity.ts';
 import type { RouteItem } from '../src/types.ts';
 
@@ -929,4 +930,51 @@ test('RM-101/107: trip trail verification requires valid date evidence and rejec
     provenanceByRouteId: new Map([[baseTrail.id, { verifiedAt: '2026-12-20T12:30:00Z' }]]),
   });
   assert.doesNotMatch(verifiedGpx, /Unverified trail path/);
+});
+
+test('RM-003: Tamiami reviewed road guidance is included forward and reverse in owner and shared GPX without private notes', () => {
+  const start = { lat: 25.7741728, lng: -80.19362 };
+  const end = { lat: 27.9477595, lng: -82.458444 };
+  const tamiami = makeRoute({
+    id: 'c1f286df-c67b-4397-9029-55e8361d6580',
+    title: 'The Tamiami Trail',
+    waypoints: [start, end],
+    startPoint: start,
+    endPoint: end,
+  });
+  const altered = makeRoute({
+    id: tamiami.id,
+    title: tamiami.title,
+    waypoints: [start, { lat: 26.5, lng: -81.0 }, end],
+    startPoint: start,
+    endPoint: end,
+  });
+  const expectedText = reviewedRoadGuidance(tamiami)?.text;
+  assert.ok(expectedText);
+
+  for (const reversed of [false, true]) {
+    const routes = new Map<string, RouteItem>([[tamiami.id, tamiami]]);
+    let trip = updateTripSettings(createTrip('Everglades Check'), { privateNote: 'SECRET-TRIP-NOTE' });
+    const dayId = trip.days[0].id;
+    trip = addRideToDay(trip, dayId, tamiami.id, { route: tamiami, reversed });
+    trip = updateRidePrivateNote(trip, dayId, trip.days[0].rides[0].id, 'SECRET-RIDE-NOTE');
+
+    const ownerGpx = buildTripGpxXml(trip, routes);
+    const snapshot = buildSharedTripSnapshot(trip, routes);
+    const sharedGpx = buildGpxFromSharedSnapshot(snapshot);
+
+    for (const xml of [ownerGpx, sharedGpx]) {
+      assert.ok(!xml.includes('SECRET-TRIP-NOTE'));
+      assert.ok(!xml.includes('SECRET-RIDE-NOTE'));
+      const tracks = xml.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+      assert.equal(tracks.length, 1);
+      assert.equal(tracks[0].split(expectedText).length - 1, 1);
+    }
+  }
+
+  let alteredTrip = createTrip('Altered Tamiami');
+  alteredTrip = addRideToDay(alteredTrip, alteredTrip.days[0].id, altered.id, { route: altered });
+  const alteredRoutes = new Map<string, RouteItem>([[altered.id, altered]]);
+  assert.ok(!buildTripGpxXml(alteredTrip, alteredRoutes).includes(expectedText));
+  assert.ok(!buildGpxFromSharedSnapshot(buildSharedTripSnapshot(alteredTrip, alteredRoutes)).includes(expectedText));
 });

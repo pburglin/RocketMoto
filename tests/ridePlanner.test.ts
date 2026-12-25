@@ -10,11 +10,13 @@ import {
   loadSavedRidePlans,
   planMyRide,
   planMyRideWithRouting,
+  reformatPlannedLoopForUnit,
   removeSavedRidePlan,
   resolvePathStatus,
   saveRidePlan,
   type StorageLike,
 } from '../src/lib/ridePlanner.ts';
+import { reviewedRoadGuidance } from '../src/lib/roadGuidance.ts';
 import { ONE_WAY_ROUTE_WARNING } from '../src/lib/trailFidelity.ts';
 import { readRoute } from '../src/lib/legacy.ts';
 import { readStageCardDetails, ROUTE_STAGE_CARD_PROJECTION } from '../src/lib/repository.ts';
@@ -1153,4 +1155,104 @@ test('RM-101/107: lightweight stage projections and readRoute carry verifiedAt a
   assert.equal(misaligned.trailVerified, undefined);
   assert.equal(misaligned.verifiedAt, undefined);
   assert.equal(misaligned.importedFromGpx, undefined);
+});
+
+test('RM-003: planned loops carry reviewedRoadGuidance into warnings, GPX description, and reformat without duplicates', async () => {
+  const geigerWaypoints: LatLng[] = [
+    { lat: 39.40631, lng: -119.7402 },
+    { lat: 39.3571, lng: -119.6694 },
+    { lat: 39.30971, lng: -119.64992 },
+  ];
+  const geigerRoute = makeRoute({
+    id: '6061844f-82e1-4ad3-b67b-af32f10c3855',
+    title: 'Geiger Grade',
+    region: 'Nevada',
+    surface: 'paved',
+    difficulty: 'Moderate',
+    distanceKm: 18,
+    durationMinutes: 25,
+    startPoint: geigerWaypoints[0],
+    endPoint: geigerWaypoints[2],
+    waypoints: geigerWaypoints,
+    roadCache: makeRoadCache(
+      geigerWaypoints,
+      [
+        geigerWaypoints[0],
+        { lat: 39.381, lng: -119.705 },
+        geigerWaypoints[1],
+        { lat: 39.333, lng: -119.66 },
+        geigerWaypoints[2],
+      ],
+      18,
+      25,
+    ),
+  });
+  const guidanceText = reviewedRoadGuidance(geigerRoute)?.text;
+  assert.ok(guidanceText, 'Expected reviewed road guidance for Geiger Grade');
+
+  const renoOrigin = { lat: 39.40631, lng: -119.7402 };
+  const routed = await planMyRideWithRouting(
+    {
+      origin: renoOrigin,
+      originLabel: 'Reno, NV',
+      timeBudgetMinutes: 180,
+      activeBike: null,
+      terrainPreference: 'paved',
+      roadPreference: 'any',
+      existingRoutes: [geigerRoute],
+    },
+    { fetchImpl: (async (url: string) => makeMockOsrmResponse(url, 18_000, 1_200)) as typeof fetch },
+  );
+
+  assert.equal(routed.plans.length, 1);
+  const plan = routed.plans[0];
+  assert.equal(plan.warnings.filter((w) => w === guidanceText).length, 1);
+
+  const draftGpx = buildPlannedLoopGpx(plan);
+  assert.equal(draftGpx.split(guidanceText).length - 1, 1);
+
+  const readyGpx = buildReadyPlannedLoopGpx(plan);
+  assert.equal(readyGpx.ok, true);
+  if (readyGpx.ok) {
+    assert.equal(readyGpx.gpxXml.split(guidanceText).length - 1, 1);
+  }
+
+  // Reformatting keeps guidance once
+  const reformatted = reformatPlannedLoopForUnit(plan, 'mi');
+  assert.equal(reformatted.warnings.filter((w) => w === guidanceText).length, 1);
+
+  // Reformatting a plan with duplicate guidance deduplicates it
+  const duplicated = reformatPlannedLoopForUnit(
+    { ...plan, warnings: [guidanceText, ...plan.warnings, guidanceText] },
+    'km',
+  );
+  assert.equal(duplicated.warnings.filter((w) => w === guidanceText).length, 1);
+
+  // Reformatting a saved/legacy plan missing guidance restores it once
+  const restored = reformatPlannedLoopForUnit({ ...plan, warnings: [] }, 'mi');
+  assert.equal(restored.warnings.filter((w) => w === guidanceText).length, 1);
+
+  // Mismatched waypoints must not receive Geiger Grade guidance
+  const alteredWaypoints: LatLng[] = [
+    geigerWaypoints[0],
+    { lat: 39.36, lng: -119.67 },
+    geigerWaypoints[2],
+  ];
+  const alteredRoute = makeRoute({
+    ...geigerRoute,
+    waypoints: alteredWaypoints,
+    roadCache: undefined,
+  });
+  const alteredRes = planMyRide({
+    origin: renoOrigin,
+    originLabel: 'Reno, NV',
+    timeBudgetMinutes: 180,
+    activeBike: null,
+    terrainPreference: 'paved',
+    roadPreference: 'any',
+    existingRoutes: [alteredRoute],
+  });
+  assert.equal(alteredRes.plans.length, 1);
+  assert.equal(alteredRes.plans[0].warnings.includes(guidanceText), false);
+  assert.equal(buildPlannedLoopGpx(alteredRes.plans[0]).includes(guidanceText), false);
 });

@@ -633,6 +633,79 @@ test('RM-003/301: Geiger Grade and Carroll Summit guidance is scoped by id and t
   }
 });
 
+test('RM-003/301: The Tamiami Trail guidance requires exact id, title, and two pins in either direction and warns in offline packs', () => {
+  const waypoints = [
+    { lat: 25.7741728, lng: -80.19362 },
+    { lat: 27.9477595, lng: -82.458444 },
+  ];
+  const route = Object.freeze({
+    ...SAMPLE_ROUTE,
+    id: 'c1f286df-c67b-4397-9029-55e8361d6580',
+    title: 'The Tamiami Trail',
+    waypoints,
+    startPoint: waypoints[0],
+    endPoint: waypoints[1],
+  });
+  const changedWaypoints = [
+    waypoints[0],
+    { lat: waypoints[1].lat + 0.01, lng: waypoints[1].lng },
+  ];
+  const extraPinWaypoints = [
+    waypoints[0],
+    { lat: 25.76, lng: -80.89 },
+    waypoints[1],
+  ];
+
+  assert.equal(reviewedRoadGuidance({ id: route.id, title: route.title }), null);
+  for (const other of [
+    { ...route, id: 'different-id' },
+    { ...route, title: 'The Tamiami Trail (copy)' },
+    { ...route, waypoints: changedWaypoints },
+    { ...route, waypoints: extraPinWaypoints },
+  ]) {
+    assert.equal(reviewedRoadGuidance(other), null);
+    const plain = buildOfflineRoutePackage({ route: other });
+    assert.equal(plain.roadNotes, route.roadNotes);
+    assert.equal(plain.conditions.length, 1);
+  }
+
+  const guidance = reviewedRoadGuidance(route);
+  assert.ok(guidance);
+  assert.equal(guidance.reviewedAt, '2026-12-25T15:38:00Z');
+  assert.deepEqual(guidance.sources, [
+    {
+      label: 'National Park Service Big Cypress directions',
+      url: 'https://www.nps.gov/bicy/planyourvisit/directions.htm',
+    },
+  ]);
+
+  const reversedRoute = Object.freeze({
+    ...route,
+    waypoints: [...route.waypoints].reverse(),
+    startPoint: route.endPoint,
+    endPoint: route.startPoint,
+  });
+  assert.deepEqual(reviewedRoadGuidance(reversedRoute), guidance);
+
+  const storage = makeMemoryStorage();
+  const pack = buildOfflineRoutePackage({ route, downloadedAt: '2026-12-26T16:00:00Z' });
+  assert.equal(saveOfflinePack(pack, storage).ok, true);
+  const saved = getOfflinePack(route.id, storage);
+  assert.ok(saved);
+  assert.ok(saved.roadNotes.startsWith(route.roadNotes));
+  assert.ok(saved.roadNotes.includes(guidance.text));
+  assert.equal(saved.conditions[0].details, route.roadNotes);
+  const note = saved.conditions[1];
+  assert.equal(note.source, 'route_note');
+  assert.equal(note.reportedAt, guidance.reviewedAt);
+  assert.equal(note.details, guidance.text);
+  assert.match(note.details, /^Reviewed December 25, 2026 \(UTC\)\./);
+  assert.match(note.details, /The saved route takes.*I-75 across the Everglades.*toll roads.*historic US 41/);
+  assert.match(note.details, /Check the map and GPX before riding.*verify tolls/);
+  assert.match(saved.gpxXml, /I-75 across the Everglades.*toll roads.*historic US 41/);
+  assert.doesNotMatch(note.details, /https?:|\b\d+(?:\.\d+)?\s*(?:km|mi|m|ft|miles?|meters?|feet)\b/i);
+});
+
 test('RM-301/107: one-way direction prepends route_note and warns in GPX description', () => {
   const fromRoute = buildOfflineRoutePackage({
     route: { ...SAMPLE_ROUTE, direction: 'one_way' },

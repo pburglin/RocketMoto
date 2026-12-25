@@ -3,6 +3,7 @@ import { assessTrackAlignment, TRACK_ALIGNMENT_METERS } from './trackAlignment.t
 import { assessRouteConfidence } from './routeConfidence.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import { fetchRoadRoute } from './routing.ts';
+import { reviewedRoadGuidance } from './roadGuidance.ts';
 import { buildGpxTrackXml, isTrailRoute, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { DistanceUnit, LatLng, RouteItem } from '../types.ts';
 
@@ -609,12 +610,19 @@ export function reformatPlannedLoopForUnit(
     return [warning];
   });
 
+  const guidanceText = reviewedRoadGuidance({
+    id: plan.routeId,
+    title: plan.title,
+    waypoints: plan.waypoints,
+  })?.text;
+  if (guidanceText) warnings.push(guidanceText);
+
   return {
     ...plan,
     gpxReady: gpxReadiness.ready,
     gpxBlockedReasons: gpxReadiness.reasons,
     compatibilityNotes,
-    warnings,
+    warnings: [...new Set(warnings)],
   };
 }
 
@@ -796,6 +804,11 @@ function buildScoredCandidate(params: {
         score += 6;
       }
     }
+  }
+
+  const guidanceText = reviewedRoadGuidance(route)?.text;
+  if (guidanceText && !warnings.includes(guidanceText)) {
+    warnings.push(guidanceText);
   }
 
   // Light tie-break from community score
@@ -1418,14 +1431,25 @@ export function buildPlannedLoopGpx(plan: PlannedRideLoop, distanceUnit: Distanc
       : [plan.origin, plan.startPoint, plan.endPoint, plan.origin];
 
   const oneWayNote = plan.direction === 'one_way' ? ONE_WAY_ROUTE_WARNING : '';
+  const guidanceNote = reviewedRoadGuidance({
+    id: plan.routeId,
+    title: plan.title,
+    waypoints: plan.waypoints,
+  })?.text ?? '';
+  const descriptionParts = Array.from(
+    new Set(
+      [
+        oneWayNote,
+        guidanceNote,
+        `Outbound (${formatDistance(plan.outboundKm, unit, 1)}) + route (${formatDistance(plan.routeDistanceKm, unit, 1)}) + return (${formatDistance(plan.returnKm, unit, 1)}).`,
+        connectorNote,
+      ].filter(Boolean),
+    ),
+  );
   return buildGpxTrackXml(
     {
       title: `${plan.title} Loop from ${plan.originLabel}`,
-      description: [
-        oneWayNote,
-        `Outbound (${formatDistance(plan.outboundKm, unit, 1)}) + route (${formatDistance(plan.routeDistanceKm, unit, 1)}) + return (${formatDistance(plan.returnKm, unit, 1)}).`,
-        connectorNote,
-      ].filter(Boolean).join(' '),
+      description: descriptionParts.join(' '),
       surface: plan.surface,
       tags: plan.tags,
     },

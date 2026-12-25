@@ -1,6 +1,7 @@
 import { formatDistance, haversineKm, KM_PER_MILE } from './geo.ts';
 import { savedTrackWarning } from './offlinePackInputs.ts';
 import { parseRoadCacheRow } from './polyline.ts';
+import { reviewedRoadGuidance } from './roadGuidance.ts';
 import { assessRouteConfidence, type RouteProvenanceMeta } from './routeConfidence.ts';
 import { isTrailRoute, isUnverifiedTrailEstimate, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { DistanceUnit, LatLng, RouteItem } from '../types.ts';
@@ -1356,9 +1357,17 @@ export function buildTripGpxXml(
         !(includePrivateNotes && entry.privateNote.includes(ONE_WAY_ROUTE_WARNING))
           ? ONE_WAY_ROUTE_WARNING
           : '';
+      const guidance = reviewedRoadGuidance(route);
+      const guidanceNote =
+        guidance &&
+        !track.trackWarning?.includes(guidance.text) &&
+        !(includePrivateNotes && entry.privateNote.includes(guidance.text))
+          ? guidance.text
+          : '';
       const trkDescParts = [
         track.trackWarning,
         oneWayNote,
+        guidanceNote,
         track.source === 'preserved_gpx' ? 'Preserved original GPX track.' : '',
         track.isEstimate ? SPARSE_TRACK_ESTIMATE_NOTE : '',
         track.isUnverifiedTrail ? UNVERIFIED_TRAIL_NOTE : '',
@@ -1454,9 +1463,14 @@ export function buildGpxFromSharedSnapshot(snapshot: SharedTripSnapshot): string
       if (ride.waypoints.length === 0) continue;
       const trackTitle = `Day ${day.dayNumber}: ${ride.title}${ride.reversed ? ' (Reversed)' : ''} (Waypoint estimate)`;
       const oneWayNote = !ride.reversed && ride.direction === 'one_way' ? ONE_WAY_ROUTE_WARNING : '';
+      const guidanceNote = reviewedRoadGuidance({
+        id: ride.routeId,
+        title: ride.title,
+        waypoints: ride.waypoints,
+      })?.text;
       lines.push('  <trk>');
       lines.push(`    <name>${escapeXml(trackTitle)}</name>`);
-      const description = [oneWayNote, SHARED_SPARSE_TRACK_ESTIMATE_NOTE, plannedRefuelNote(day.stops, ride.id)]
+      const description = [oneWayNote, guidanceNote, SHARED_SPARSE_TRACK_ESTIMATE_NOTE, plannedRefuelNote(day.stops, ride.id)]
         .filter(Boolean).join(' ');
       lines.push(`    <desc>${escapeXml(description)}</desc>`);
       lines.push('    <trkseg>');
