@@ -471,3 +471,5 @@ Rechecked the eight remaining US drafts using the zoom 13 procedure above. Use e
 | [Deer Creek Road](nevada-spring-mountains.json) | 59 | 8,408 |
 
 This supersedes the earlier SR 188 hold. Terrain around the bridge can differ from deck height. The other six US holds remain in effect. Across 65 staged drafts, 50 now have elevation profiles, gain and peak estimates. Twelve more are needed for 95%. Live OSRM and Commons checks passed for all four rides and eight photos in the changed batches. No production records changed.
+
+The nine international holds also failed at zoom 13. Using the same sample positions and 259 tiles, the maximum absolute adjacent terrain changes as percentages of sample spacing were 20.52 for Pusuk Sembalun, 17.25 for Kelok Sembilan, 18.66 for the Strait coast, 65.03 for Loch Cluanie, 39.18 for Alanya, 48.12 for Anamur, 41.86 for Cide, 48.10 for Sinop and 30.79 for Gökova. These values flag terrain data for review. They do not measure road grades. Seek road-specific elevations before adding any of these profiles.
