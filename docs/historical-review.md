@@ -164,3 +164,19 @@ Hold for two relevant licensed ground photographs. Geotag searches near the corr
 | 11 · Carmel Valley | 65.85 | Kept G16 through Arroyo Seco Road and Elm Avenue. Confirm [county road status](https://www.countyofmonterey.gov/Home/Components/News/News/12197/14263?widgetId=11989). |
 
 The original Carmel Valley stop at 36.40982, −121.57695 generated two reversed 1,083.1 m steps with no U-turn modifier. Replay confirmed the new manual review warning. The replacement finishes at the precise Elm Avenue junction to avoid another reversal on El Camino Real.
+
+## Colorado road audit · December 24, 2026
+
+[Seven research paths](catalog/research/colorado.json) use six stops each. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). All had at most 1 m of waypoint offset and no marked U-turns after correction. The validator rejects these inputs for missing motorcycle sources. Each still needs access verification and two licensed photographs. Rim Rock Drive is [separately staged](catalog/README.md#colorado--december-24-2026).
+
+| Lead | Revised km | Decision |
+| --- | ---: | --- |
+| 28 | 25.14 | Keep CO 72 through Coal Creek Canyon. Remove the reversal and CR 11 extension. |
+| 34 | 45.96 | Stop before the Taylor Park service roads. Omit CR 742. [Gunnison County](https://www.gunnisoncounty.org/AlertCenter.aspx?CID=6%2C7) announced a November 2 closure of Cottonwood Pass. Hold for confirmed reopening. |
+| 36 | 57.56 | Follow CO 17 from Antonito without the FR 118 and FR 119.1A detour. The new finish lies about 14 m from the [Cumbres marker](https://www.hmdb.org/m.asp?m=125500). |
+| 37 | 19.25 | Shortened to the Colorado City approach on CO 165. Omit the Bishop Castle claim and the Ophir Creek diversion. |
+| 38 | 37.11 | Keep only the southern CO 67 section between Deckers and Woodland Park. Omit the county road connectors and original reversal. |
+| 39 | 26.45 | Follow Boreas Pass Road from Como on CR 33 and CR 10. Stop before CR 530. Verify seasonal gates with the [Dillon Ranger District](https://www.fs.usda.gov/media/243971). |
+| 40 | 49.79 | End CR 12 at CO 133. Omit the 10 km continuation on CO 133. Verify current Kebler Pass gates with Gunnison County. |
+
+Compared with 359 public and 30 proposed paths and one another. The 350 m buffer screen showed 0.25 km of proximity to Peak to Peak Highway for lead 28 and 0.80 km to McClure Pass for lead 40. Neither reached the 2 km corridor threshold. Inspect the junctions before import.
