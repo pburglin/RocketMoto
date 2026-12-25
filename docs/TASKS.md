@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### GPX direction and desktop download · 23:04 Arizona
+
+RM-107, 202, 301, 302. Carry explicit one-way warnings into direct, planned loop, owner and new guest GPX files. Block contradictory reversed one-way snapshots. Older shares without direction need recreation. Removed sticky desktop briefing overlap that sent download clicks to the gallery. Local Chrome downloaded Cactus Forest with the warning and Copper Corridor without it at 390 and 1366 px. Trip privacy, revocation, offline restart and GPS recovery passed at both widths. 561 tests, typecheck, build and offline release check passed. Verify on production after release.
+
 ### Offline ride restrictions · 22:59 Arizona
 
 RM-301, 107. New packages include technical notes with source hostnames and one-way warnings on saved cards, in Ride Mode and in the GPX description. Refresh older downloads to receive them. The restart harness injects fictional guidance into a disposable build only. Chrome passed offline reopening, GPS recovery, guidance and GPX checks at 390 and 1366 px with the server stopped. 558 tests, typecheck, build and offline release check passed. Physical device and production checks remain open.

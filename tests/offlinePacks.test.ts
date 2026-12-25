@@ -14,6 +14,7 @@ import {
   saveOfflinePack,
 } from '../src/lib/offlinePacks.ts';
 import { reviewedRoadGuidance } from '../src/lib/roadGuidance.ts';
+import { ONE_WAY_ROUTE_WARNING } from '../src/lib/trailFidelity.ts';
 import type { StorageLike } from '../src/lib/ridePlanner.ts';
 import type { RouteItem } from '../src/types.ts';
 
@@ -428,6 +429,17 @@ test('RM-301/107: one-way direction prepends route_note and warns in GPX descrip
   });
   assert.equal(twoWay.conditions.some((c) => c.id === `one-way-${SAMPLE_ROUTE.id}`), false);
   assert.doesNotMatch(twoWay.gpxXml, /follow saved direction only/i);
+
+  const alreadyWarned = buildOfflineRoutePackage({
+    route: {
+      ...SAMPLE_ROUTE,
+      direction: 'one_way',
+      description: `${ONE_WAY_ROUTE_WARNING} ${SAMPLE_ROUTE.description}`,
+    },
+    provenance: { direction: 'one_way' },
+    downloadedAt: '2026-12-24T16:00:00Z',
+  });
+  assert.equal(alreadyWarned.gpxXml.split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
 });
 
 test('RM-301/107: technical sections export as bounded route_note entries with hostname-only attribution and no leakage', () => {

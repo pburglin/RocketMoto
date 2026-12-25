@@ -130,6 +130,9 @@ async function checkGps(page, offline) {
       const page = await ctx.newPage();
       await page.goto(url);
       await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+      const direct = page.waitForEvent('download');
+      await page.getByRole('button', { name: 'Download GPX track' }).click();
+      assert.match(readFileSync(await (await direct).path(), 'utf8'), /one-way/i);
       await page.getByText('Offline & Ride Mode', { exact: true }).click();
       const ready = page.getByText('Offline page ready', { exact: true });
       const missing = page.getByText('Offline page missing from browser storage.', { exact: true });

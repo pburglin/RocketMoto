@@ -11,6 +11,15 @@ const { join } = require('node:path');
   let server, browser;
   try {
     await build({
+      // Apply a fictional direction restriction only to the temporary demo rides.
+      plugins: [{
+        name: 'one-way-trip-fixture',
+        enforce: 'pre',
+        transform(code, id) {
+          if (!id.endsWith('/src/data/seed.ts')) return;
+          return code.replaceAll('stageNumber:', "direction: 'one_way', stageNumber:");
+        },
+      }],
       define: {
         'import.meta.env.VITE_SUPABASE_URL': '""',
         'import.meta.env.VITE_SUPABASE_ANON_KEY': '""',
@@ -53,6 +62,8 @@ const { join } = require('node:path');
         const xml = readFileSync(await (await download).path(), 'utf8');
         assert.doesNotMatch(xml, /owner-only-marker/);
         assert.match(xml, /Ridge station/);
+        const rides = xml.match(/<trk>[\s\S]*?<\/trk>/g) || [];
+        assert.equal(rides.filter(track => /one-way/i.test(track)).length, 2);
         assert.ok((xml.match(/<trk>/g) ?? []).length >= 2);
       };
       await verifyGpx();

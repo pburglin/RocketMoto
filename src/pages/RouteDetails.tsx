@@ -425,7 +425,7 @@ export function RouteDetails() {
   const handleDownloadGpx = () => {
     if (!trackReady) return;
     // Preserve exact imported GPX track geometry whenever present.
-    const xml = buildRouteDownload(route, calculatedRoad?.geometry, provenance.preservedTrack, confidenceAssessment);
+    const xml = buildRouteDownload(route, calculatedRoad?.geometry, provenance.preservedTrack, confidenceAssessment, provenance);
     const blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

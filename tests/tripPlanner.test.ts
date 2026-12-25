@@ -31,6 +31,7 @@ import {
   upsertDayConnector,
 } from '../src/lib/tripPlanner.ts';
 import { encodePolyline5 } from '../src/lib/polyline.ts';
+import { ONE_WAY_ROUTE_WARNING } from '../src/lib/trailFidelity.ts';
 import type { RouteItem } from '../src/types.ts';
 
 function makeRoute(overrides: Partial<RouteItem> & { id: string; title: string }): RouteItem {
@@ -765,4 +766,70 @@ test('explicit one-way trips preserve forward order and refuse stale reversed ex
   const repaired = toggleRideReversal(stale, day, entry.id, route);
   assert.equal(repaired.days[0].rides[0].reversed, false);
   assert.match(buildTripGpxXml(repaired, routes), /<trkpt/);
+});
+
+test('RM-107/302: forward one-way multi-day GPX and guest GPX include consistent warning without duplicates or private notes', () => {
+  const oneWayRoute = makeRoute({ id: 'ow-route', title: 'Cactus Forest', direction: 'one_way' });
+  const provOnlyRoute = makeRoute({ id: 'ow-prov', title: 'Provenance Rim' });
+  const twoWayRoute = makeRoute({ id: 'tw-route', title: 'Two Way Pass', direction: 'out_and_back' });
+  const routes = new Map<string, RouteItem>([
+    [oneWayRoute.id, oneWayRoute],
+    [provOnlyRoute.id, provOnlyRoute],
+    [twoWayRoute.id, twoWayRoute],
+  ]);
+  const provenanceByRouteId = new Map([
+    [provOnlyRoute.id, { direction: 'one_way' as const }],
+  ]);
+
+  let trip = createTrip('One-way Itinerary');
+  const dayId = trip.days[0].id;
+  trip = addRideToDay(trip, dayId, oneWayRoute.id, { route: oneWayRoute });
+  trip = updateRidePrivateNote(trip, dayId, trip.days[0].rides[0].id, 'SECRET_PRIVATE_NOTE');
+  trip = addRideToDay(trip, dayId, provOnlyRoute.id, { route: provOnlyRoute });
+  trip = addRideToDay(trip, dayId, twoWayRoute.id, { route: twoWayRoute });
+
+  const ownerGpx = buildTripGpxXml(trip, routes, { provenanceByRouteId });
+  assert.ok(!ownerGpx.includes('SECRET_PRIVATE_NOTE'));
+  const ownerTracks = ownerGpx.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(ownerTracks.length, 3);
+  assert.equal(ownerTracks[0].split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
+  assert.equal(ownerTracks[1].split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
+  assert.equal(ownerTracks[2].includes(ONE_WAY_ROUTE_WARNING), false);
+
+  // Guest/shared snapshot preserves public direction and warns on forward one-way tracks
+  const snapshot = buildSharedTripSnapshot(trip, routes, { provenanceByRouteId });
+  assert.equal(snapshot.days[0].rides[0].direction, 'one_way');
+  assert.equal(snapshot.days[0].rides[1].direction, 'one_way');
+  assert.equal(snapshot.days[0].rides[2].direction, 'out_and_back');
+  assert.ok(!JSON.stringify(snapshot).includes('SECRET_PRIVATE_NOTE'));
+
+  const guestGpx = buildGpxFromSharedSnapshot(snapshot);
+  assert.ok(!guestGpx.includes('SECRET_PRIVATE_NOTE'));
+  const guestTracks = guestGpx.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(guestTracks.length, 3);
+  assert.equal(guestTracks[0].split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
+  assert.equal(guestTracks[1].split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
+  assert.equal(guestTracks[2].includes(ONE_WAY_ROUTE_WARNING), false);
+
+  const invalid = structuredClone(snapshot);
+  invalid.days[0].rides[0].reversed = true;
+  assert.throws(() => buildGpxFromSharedSnapshot(invalid), /reversed one-way/);
+
+  // Older snapshots without direction remain unchanged
+  const { direction: _dropped, ...legacyRide } = snapshot.days[0].rides[0];
+  void _dropped;
+  const legacyGpx = buildGpxFromSharedSnapshot({
+    ...snapshot,
+    days: [{ ...snapshot.days[0], rides: [legacyRide] }],
+  });
+  assert.equal(legacyGpx.includes(ONE_WAY_ROUTE_WARNING), false);
+
+  // No duplicate warning when privateNote happens to include the warning text with opt-in
+  const optInGpx = buildTripGpxXml(
+    updateRidePrivateNote(trip, dayId, trip.days[0].rides[0].id, ONE_WAY_ROUTE_WARNING),
+    routes,
+    { includePrivateNotes: true, provenanceByRouteId },
+  );
+  const optInTracks = optInGpx.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(optInTracks[0].split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
 });

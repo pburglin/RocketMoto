@@ -103,7 +103,7 @@ export function RideBriefingPanel({
   const hasAnyDiscrepancy = metrics.hasDistanceDiscrepancy || metrics.hasDurationDiscrepancy;
 
   return (
-    <section className="panel rm-briefing-sticky" style={{ display: 'grid', gap: '1rem' }} aria-label="Ride briefing">
+    <section className="panel" style={{ display: 'grid', gap: '1rem' }} aria-label="Ride briefing">
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.5rem' }}>
         <h2 className="panel-title" style={{ marginBottom: 0 }}>Ride briefing</h2>
         <span className="tabular" style={{ fontSize: '0.72rem', color: 'var(--ink-dim)' }}>

@@ -2,7 +2,7 @@ import { haversineKm } from './geo.ts';
 import { savedTrackWarning } from './offlinePackInputs.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import type { RouteProvenanceMeta } from './routeConfidence.ts';
-import { isUnverifiedTrailEstimate } from './trailFidelity.ts';
+import { isUnverifiedTrailEstimate, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { LatLng, RouteItem } from '../types.ts';
 
 export type TripStopKind = 'lodging' | 'meetup' | 'fuel' | 'note';
@@ -130,6 +130,7 @@ export interface SharedTripRide {
   elevationGainFt: number;
   reversed: boolean;
   legalReversalWarning: string;
+  direction?: RouteItem['direction'];
   waypoints: LatLng[];
   privateNote?: string;
 }
@@ -1020,6 +1021,11 @@ export function buildSharedTripSnapshot(
   const days: SharedTripDay[] = trip.days.map((day) => {
     const rides: SharedTripRide[] = day.rides.map((entry) => {
       const route = routesById.get(entry.routeId);
+      const provenanceDir = options?.provenanceByRouteId?.get(entry.routeId)?.direction ?? undefined;
+      const direction =
+        route?.direction === 'one_way' || provenanceDir === 'one_way'
+          ? 'one_way'
+          : (route?.direction ?? provenanceDir);
       const ride: SharedTripRide = {
         id: entry.id,
         routeId: entry.routeId,
@@ -1035,6 +1041,7 @@ export function buildSharedTripSnapshot(
         legalReversalWarning: entry.reversed
           ? entry.legalReversalWarning || getLegalReversalGuidance(route)
           : '',
+        ...(direction ? { direction } : {}),
         waypoints: route ? getEffectiveRidePoints(route, entry.reversed) : [],
       };
       if (includePrivateNotes && entry.privateNote.trim()) {
@@ -1253,8 +1260,19 @@ export function buildTripGpxXml(
       }
 
       const trackTitle = `Day ${day.dayNumber}: ${route.title}${entry.reversed ? ' (Reversed)' : ''}${track.isEstimate ? ' (Waypoint estimate)' : ''}`;
+      const isOneWay =
+        route.direction === 'one_way' ||
+        provenanceByRouteId?.get(entry.routeId)?.direction === 'one_way';
+      const oneWayNote =
+        !entry.reversed &&
+        isOneWay &&
+        !track.trackWarning?.includes(ONE_WAY_ROUTE_WARNING) &&
+        !(includePrivateNotes && entry.privateNote.includes(ONE_WAY_ROUTE_WARNING))
+          ? ONE_WAY_ROUTE_WARNING
+          : '';
       const trkDescParts = [
         track.trackWarning,
+        oneWayNote,
         track.source === 'preserved_gpx' ? 'Preserved original GPX track.' : '',
         track.isEstimate ? SPARSE_TRACK_ESTIMATE_NOTE : '',
         track.isUnverifiedTrail ? UNVERIFIED_TRAIL_NOTE : '',
@@ -1308,8 +1326,13 @@ export function buildTripGpxXml(
   return lines.join('\n');
 }
 
+export function hasReversedOneWaySnapshot(snapshot: SharedTripSnapshot): boolean {
+  return snapshot.days.some(day => day.rides.some(ride => ride.reversed && ride.direction === 'one_way'));
+}
+
 export function buildGpxFromSharedSnapshot(snapshot: SharedTripSnapshot): string {
   const safe = sanitizeSnapshotForRecipient(snapshot);
+  if (hasReversedOneWaySnapshot(safe)) throw new Error(BLOCKED_REVERSAL_MESSAGE);
   const safeName = escapeXml(safe.tripName || 'RocketMoto Shared Trip');
   const lines: string[] = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1344,9 +1367,10 @@ export function buildGpxFromSharedSnapshot(snapshot: SharedTripSnapshot): string
       const ride = day.rides[i];
       if (ride.waypoints.length === 0) continue;
       const trackTitle = `Day ${day.dayNumber}: ${ride.title}${ride.reversed ? ' (Reversed)' : ''} (Waypoint estimate)`;
+      const oneWayNote = !ride.reversed && ride.direction === 'one_way' ? ONE_WAY_ROUTE_WARNING : '';
       lines.push('  <trk>');
       lines.push(`    <name>${escapeXml(trackTitle)}</name>`);
-      const description = [SHARED_SPARSE_TRACK_ESTIMATE_NOTE, plannedRefuelNote(day.stops, ride.id)]
+      const description = [oneWayNote, SHARED_SPARSE_TRACK_ESTIMATE_NOTE, plannedRefuelNote(day.stops, ride.id)]
         .filter(Boolean).join(' ');
       lines.push(`    <desc>${escapeXml(description)}</desc>`);
       lines.push('    <trkseg>');

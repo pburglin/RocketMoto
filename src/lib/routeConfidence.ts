@@ -3,6 +3,7 @@ import {
   buildGpxTrackXml,
   isTrailRoute,
   isVerifiedTrailTrack,
+  ONE_WAY_ROUTE_WARNING,
 } from './trailFidelity.ts';
 import { assessTrackAlignment } from './trackAlignment.ts';
 import type { LatLng, RouteItem } from '../types.ts';
@@ -574,20 +575,36 @@ export function buildEditorProvenancePayload(input: EditorProvenanceInput): Edit
 }
 
 export function buildRouteDownload(
-  route: Pick<RouteItem, 'title' | 'description' | 'surface' | 'tags' | 'waypoints'>,
+  route: Pick<RouteItem, 'title' | 'description' | 'surface' | 'tags' | 'waypoints'> &
+    Partial<Pick<RouteItem, 'direction'>>,
   road: LatLng[] | null | undefined,
   original: LatLng[] | null | undefined,
   assessment: RouteConfidenceAssessment,
+  provenance?: Pick<RouteProvenanceMeta, 'direction'> | null,
 ): string {
-  if (isValidTrack(original)) return buildGpxTrackXml(route, original, route.waypoints);
+  const isOneWay = route.direction === 'one_way' || provenance?.direction === 'one_way';
+  const withOneWay = (description: string | undefined): string => {
+    const base = description?.trim() ?? '';
+    if (!isOneWay || base.includes(ONE_WAY_ROUTE_WARNING)) return base;
+    return [ONE_WAY_ROUTE_WARNING, base].filter(Boolean).join(' ');
+  };
+
+  if (isValidTrack(original)) {
+    return buildGpxTrackXml(
+      { ...route, description: withOneWay(route.description) },
+      original,
+      route.waypoints,
+    );
+  }
 
   const saved = isValidTrack(road);
   const warning = !saved
     ? 'Estimate only. Straight lines connect the saved waypoints.'
     : assessment.trackWarning;
-  const metadata = warning
-    ? { ...route, description: `[${warning}] ${route.description || ''}` }
-    : route;
+  const baseDesc = warning
+    ? `[${warning}] ${route.description || ''}`.trim()
+    : route.description;
+  const metadata = { ...route, description: withOneWay(baseDesc) };
   return buildGpxTrackXml(metadata, saved ? road : route.waypoints, route.waypoints, {
     isEstimate: assessment.isTrail && !assessment.isExplicitlyVerified,
   });

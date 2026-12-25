@@ -514,14 +514,6 @@
   gap: 0.5rem;
 }
 
-/* Keep sticky sidebar briefing on desktop without breaking mobile stack */
-@media (min-width: 1024px) {
-  .rm-briefing-sticky {
-    position: sticky;
-    top: 78px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .rm-cond-pin,
   .rm-conf-badge {

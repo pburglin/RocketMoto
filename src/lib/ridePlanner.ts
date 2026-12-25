@@ -2,7 +2,7 @@ import { haversineKm } from './geo.ts';
 import { assessTrackAlignment, TRACK_ALIGNMENT_METERS } from './trackAlignment.ts';
 import { parseRoadCacheRow } from './polyline.ts';
 import { fetchRoadRoute } from './routing.ts';
-import { buildGpxTrackXml, isTrailRoute } from './trailFidelity.ts';
+import { buildGpxTrackXml, isTrailRoute, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { LatLng, RouteItem } from '../types.ts';
 
 export interface ActiveBikeLike {
@@ -64,6 +64,7 @@ export interface PlannedRideLoop {
   region: string;
   surface: RouteItem['surface'];
   difficulty: RouteItem['difficulty'];
+  direction?: RouteItem['direction'];
   tags: RouteItem['tags'];
   origin: LatLng;
   originLabel: string;
@@ -132,6 +133,7 @@ export interface SavedRidePlan {
   gpxReady?: boolean;
   surface: RouteItem['surface'];
   difficulty: RouteItem['difficulty'];
+  direction?: RouteItem['direction'];
   rangeStatus: PlannedRideLoop['rangeStatus'];
   savedAt: string;
 }
@@ -709,6 +711,7 @@ function buildScoredCandidate(params: {
     region: route.region,
     surface: route.surface,
     difficulty: route.difficulty,
+    ...(route.direction ? { direction: route.direction } : {}),
     tags: [...route.tags],
     origin: { lat: origin.lat, lng: origin.lng },
     originLabel,
@@ -1310,10 +1313,15 @@ export function buildPlannedLoopGpx(plan: PlannedRideLoop): string {
       ? [plan.startPoint, plan.endPoint]
       : [plan.origin, plan.startPoint, plan.endPoint, plan.origin];
 
+  const oneWayNote = plan.direction === 'one_way' ? ONE_WAY_ROUTE_WARNING : '';
   return buildGpxTrackXml(
     {
       title: `${plan.title} Loop from ${plan.originLabel}`,
-      description: `Outbound (${plan.outboundKm.toFixed(1)} km) + route (${plan.routeDistanceKm.toFixed(1)} km) + return (${plan.returnKm.toFixed(1)} km). ${connectorNote}`,
+      description: [
+        oneWayNote,
+        `Outbound (${plan.outboundKm.toFixed(1)} km) + route (${plan.routeDistanceKm.toFixed(1)} km) + return (${plan.returnKm.toFixed(1)} km).`,
+        connectorNote,
+      ].filter(Boolean).join(' '),
       surface: plan.surface,
       tags: plan.tags,
     },
@@ -1365,10 +1373,18 @@ export function toSavedRidePlan(plan: PlannedRideLoop): SavedRidePlan {
     gpxReady: plan.gpxReady,
     surface: plan.surface,
     difficulty: plan.difficulty,
+    ...(plan.direction ? { direction: plan.direction } : {}),
     rangeStatus: plan.rangeStatus,
     savedAt: new Date().toISOString(),
   };
 }
+
+const VALID_SAVED_DIRECTIONS = new Set<NonNullable<RouteItem['direction']>>([
+  'one_way',
+  'out_and_back',
+  'loop',
+  'either',
+]);
 
 export function deserializeSavedRidePlans(raw: string | null): SavedRidePlan[] {
   if (!raw) return [];
@@ -1388,6 +1404,13 @@ export function deserializeSavedRidePlans(raw: string | null): SavedRidePlan[] {
           typeof p.totalMinutes === 'number' &&
           Number.isFinite(p.totalMinutes)
         );
+      })
+      .map((p) => {
+        if (p.direction !== undefined && !VALID_SAVED_DIRECTIONS.has(p.direction)) {
+          const { direction: _invalid, ...rest } = p;
+          return rest;
+        }
+        return p;
       })
       .slice(0, MAX_SAVED_PLANS);
   } catch {

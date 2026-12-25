@@ -1,6 +1,7 @@
 import type { LatLng, RouteItem } from '../types.ts';
 
 export const GOOGLE_MAPS_MAX_INTERMEDIATE = 3;
+export const ONE_WAY_ROUTE_WARNING = 'One-way route — follow saved direction only.';
 
 export interface GoogleMapsSegment {
   index: number;

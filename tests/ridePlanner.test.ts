@@ -6,6 +6,7 @@ import {
   buildReadyPlannedLoopGpx,
   checkPlannedLoopGpxReadiness,
   clearSavedRidePlans,
+  deserializeSavedRidePlans,
   loadSavedRidePlans,
   planMyRide,
   planMyRideWithRouting,
@@ -14,6 +15,7 @@ import {
   saveRidePlan,
   type StorageLike,
 } from '../src/lib/ridePlanner.ts';
+import { ONE_WAY_ROUTE_WARNING } from '../src/lib/trailFidelity.ts';
 import type { LatLng, RouteItem } from '../src/types.ts';
 
 function makeRoadCache(
@@ -1002,4 +1004,53 @@ test('RM-003/101/202: matched metadata and endpoints cannot mask a bypass in a r
     assert.equal(ready.ok, false);
     if (!ready.ok) assert.ok(ready.reasons.some(reason => reason.includes('shaping waypoint')));
   }
+});
+
+test('RM-107/202: planned loops preserve optional direction, warn once in GPX, and survive save/reload', async () => {
+  const base = CATALOG.find((r) => r.id === 'lake-pleasant-loop')!;
+  const oneWayRoute: RouteItem = { ...base, direction: 'one_way' };
+  const twoWayRoute: RouteItem = { ...base, id: 'two-way-loop', title: 'Two Way Loop', direction: 'out_and_back' };
+
+  const routed = await planMyRideWithRouting(
+    {
+      origin: PEORIA_ORIGIN,
+      originLabel: 'Peoria, AZ',
+      timeBudgetMinutes: 240,
+      activeBike: null,
+      terrainPreference: 'paved',
+      roadPreference: 'any',
+      existingRoutes: [oneWayRoute, twoWayRoute],
+      maxResults: 2,
+    },
+    { fetchImpl: (async (url: string) => makeMockOsrmResponse(url, 42_000, 2_100)) as typeof fetch },
+  );
+
+  const oneWayPlan = routed.plans.find((p) => p.routeId === oneWayRoute.id)!;
+  const twoWayPlan = routed.plans.find((p) => p.routeId === twoWayRoute.id)!;
+  assert.equal(oneWayPlan.direction, 'one_way');
+  assert.equal(twoWayPlan.direction, 'out_and_back');
+
+  const draftGpx = buildPlannedLoopGpx(oneWayPlan);
+  assert.equal(draftGpx.split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
+
+  const readyGpx = buildReadyPlannedLoopGpx(oneWayPlan);
+  assert.equal(readyGpx.ok, true);
+  if (readyGpx.ok) {
+    assert.equal(readyGpx.gpxXml.split(ONE_WAY_ROUTE_WARNING).length - 1, 1);
+  }
+
+  assert.equal(buildPlannedLoopGpx(twoWayPlan).includes(ONE_WAY_ROUTE_WARNING), false);
+
+  const storage = makeMemoryStorage();
+  saveRidePlan(oneWayPlan, 'rider-dir', storage);
+  const reloaded = loadSavedRidePlans('rider-dir', storage);
+  assert.equal(reloaded.length, 1);
+  assert.equal(reloaded[0].direction, 'one_way');
+
+  // Invalid direction values are dropped on deserialize without failing reload
+  const sanitized = deserializeSavedRidePlans(
+    JSON.stringify([{ ...reloaded[0], direction: 'invalid_dir' }]),
+  );
+  assert.equal(sanitized.length, 1);
+  assert.equal(sanitized[0].direction, undefined);
 });

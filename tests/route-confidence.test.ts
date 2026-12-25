@@ -14,6 +14,7 @@ import {
 } from '../src/lib/routeConfidence.ts';
 import { buildRideBriefing } from '../src/lib/rideBriefing.ts';
 import { readRoute } from '../src/lib/legacy.ts';
+import { ONE_WAY_ROUTE_WARNING } from '../src/lib/trailFidelity.ts';
 import type { LatLng } from '../src/types.ts';
 
 function linePoints(count: number, latStep = 0.01, lngStep = 0): LatLng[] {
@@ -514,4 +515,64 @@ test('elevation attribution links only an explicitly listed HTTPS source and nev
     assert.equal(stats?.elevationSourceUrl, null);
   }
   assert.equal(buildRideBriefing(route, { provenance: { ...provenance, elevationProfile: null } }).elevationProfile, null);
+});
+
+test('RM-107: buildRouteDownload adds one-way warning on all paths for route or provenance one_way without duplicates', () => {
+  const road = linePoints(5);
+  const original = squareLoop();
+  const baseRoute = {
+    title: 'Cactus Forest Drive',
+    description: 'Scenic park loop.',
+    tags: ['scenic' as const],
+    surface: 'paved' as const,
+    difficulty: 'Easy' as const,
+    trailVerified: false,
+    createdAt: '2026-01-01',
+    waypoints: [road[0], road[2], road[4]],
+  };
+  const countWarning = (text: string) =>
+    text.split(ONE_WAY_ROUTE_WARNING).length - 1;
+
+  for (const source of [
+    { label: 'route', route: { ...baseRoute, direction: 'one_way' as const }, prov: undefined },
+    { label: 'provenance', route: baseRoute, prov: { direction: 'one_way' as const } },
+  ]) {
+    const savedAssessment = assessRouteConfidence(source.route, road);
+    const savedGpx = parseGpxXml(buildRouteDownload(source.route, road, null, savedAssessment, source.prov));
+    assert.ok(savedGpx.ok, source.label);
+    assert.equal(countWarning(savedGpx.description ?? ''), 1, `${source.label} saved road`);
+    assert.deepEqual(savedGpx.trackPoints, road);
+
+    const originalGpx = parseGpxXml(buildRouteDownload(source.route, road, original, savedAssessment, source.prov));
+    assert.ok(originalGpx.ok, source.label);
+    assert.equal(countWarning(originalGpx.description ?? ''), 1, `${source.label} preserved original`);
+    assert.deepEqual(originalGpx.trackPoints, original);
+
+    const fallbackAssessment = assessRouteConfidence(source.route, null);
+    const fallbackGpx = parseGpxXml(buildRouteDownload(source.route, null, null, fallbackAssessment, source.prov));
+    assert.ok(fallbackGpx.ok, source.label);
+    assert.equal(countWarning(fallbackGpx.description ?? ''), 1, `${source.label} fallback`);
+    assert.match(fallbackGpx.description ?? '', /Estimate only/);
+    assert.deepEqual(fallbackGpx.trackPoints, source.route.waypoints);
+  }
+
+  // Duplicate prevention when route description already carries the warning
+  const alreadyWarned = {
+    ...baseRoute,
+    direction: 'one_way' as const,
+    description: `${ONE_WAY_ROUTE_WARNING} Scenic park loop.`,
+  };
+  const dedupedGpx = parseGpxXml(
+    buildRouteDownload(alreadyWarned, road, original, assessRouteConfidence(alreadyWarned, road), { direction: 'one_way' }),
+  );
+  assert.ok(dedupedGpx.ok);
+  assert.equal(countWarning(dedupedGpx.description ?? ''), 1);
+
+  // Two-way route omits the warning
+  const twoWay = { ...baseRoute, direction: 'out_and_back' as const };
+  const twoWayGpx = parseGpxXml(
+    buildRouteDownload(twoWay, road, original, assessRouteConfidence(twoWay, road), { direction: 'either' }),
+  );
+  assert.ok(twoWayGpx.ok);
+  assert.equal(countWarning(twoWayGpx.description ?? ''), 0);
 });

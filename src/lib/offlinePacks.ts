@@ -9,7 +9,7 @@ import {
   type OfflineTrackSourceKind,
 } from './offlinePackInputs.ts';
 import { isValidTrack, sanitizeHttpsUrl, type RouteProvenanceMeta } from './routeConfidence.ts';
-import { buildGpxTrackXml, isTrailRoute } from './trailFidelity.ts';
+import { buildGpxTrackXml, isTrailRoute, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { PathStatus, StorageLike } from './ridePlanner.ts';
 import type { RouteStop } from './stopsWeather.ts';
 import type { LatLng, RouteItem } from '../types.ts';
@@ -227,11 +227,15 @@ export function buildOfflineRoutePackage(params: {
       ? '[Waypoint estimate — unverified path]'
       : '';
   const isOneWay = route.direction === 'one_way' || params.provenance?.direction === 'one_way';
-  const oneWayNotice = isOneWay
-    ? 'One-way route — follow saved direction only.'
-    : '';
+  const oneWayNotice = isOneWay ? ONE_WAY_ROUTE_WARNING : '';
+  const gpxOneWay =
+    isOneWay &&
+    !route.description?.includes(ONE_WAY_ROUTE_WARNING) &&
+    !trackWarning?.includes(ONE_WAY_ROUTE_WARNING)
+      ? ONE_WAY_ROUTE_WARNING
+      : '';
   const gpxXml = buildGpxTrackXml(
-    { ...route, description: [trackWarning, oneWayNotice, route.description, warning].filter(Boolean).join(' ') },
+    { ...route, description: [trackWarning, gpxOneWay, route.description, warning].filter(Boolean).join(' ') },
     resolvedTrack,
     waypoints,
     { isEstimate: trail && pathStatus === 'approximate_corridor' && !warning && !trackWarning },

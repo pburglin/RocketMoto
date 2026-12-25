@@ -39,6 +39,7 @@ import {
   addTripDay,
   addTripStop,
   buildGpxFromSharedSnapshot,
+  hasReversedOneWaySnapshot,
   buildSharedTripSnapshot,
   buildTripShareUrl,
   canReverseRide,
@@ -191,7 +192,9 @@ export function SharedTripRecipientView({
     return { totalKm, totalMin, rideCount, ...sharedTripClimb(safe) };
   }, [safe]);
 
+  const blockedDirection = hasReversedOneWaySnapshot(safe);
   const handleDownloadGpx = () => {
+    if (blockedDirection) return;
     downloadTextFile(sanitizeTripFilename(safe.tripName), buildGpxFromSharedSnapshot(safe));
   };
 
@@ -207,7 +210,7 @@ export function SharedTripRecipientView({
           </p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <button type="button" className="btn btn-primary btn-sm" onClick={handleDownloadGpx}>
+          <button type="button" className="btn btn-primary btn-sm" disabled={blockedDirection} onClick={handleDownloadGpx}>
             <Download size={14} aria-hidden="true" />
             Export GPX
           </button>
@@ -304,6 +307,13 @@ export function SharedTripRecipientView({
                           </div>
                         </div>
                       </div>
+                      {ride.direction === 'one_way' && (
+                        <div className="trip-warning-line">
+                          {ride.reversed
+                            ? 'This one-way ride is reversed. Export disabled. Ask the owner for a corrected itinerary.'
+                            : 'One-way route — follow saved direction only.'}
+                        </div>
+                      )}
                       {ride.reversed && ride.legalReversalWarning && (
                         <div className="trip-warning-line">
                           <AlertTriangle size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
