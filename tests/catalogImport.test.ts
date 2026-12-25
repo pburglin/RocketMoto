@@ -168,6 +168,7 @@ const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-echo-cliffs.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-us89.json': { routes: 1, photos: 2, tags: 3 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
@@ -496,4 +497,17 @@ test('Rim highway rides stop before the shared SR 87 segment and resume beyond L
   assert.deepEqual(east[0], { lat: 34.55243, lng: -111.30392 });
   assert.deepEqual(east.at(-1), { lat: 35.01987, lng: -110.6992 });
   assert.ok(east.every(p => p.lng > -111.31));
+});
+
+test('US 89 continues toward Page while US 89A crosses Navajo Bridge and resumes beyond Jacob Lake', () => {
+  const rides = extractPayload(buildCatalogImport(readBatch('arizona-echo-cliffs.json'), owner).sql);
+  const [page, bridge, fredonia] = rides.map(ride => decodePolyline5(ride.roadCache.polyline));
+  assert.deepEqual(page[0], { lat: 35.88228, lng: -111.40988 });
+  assert.deepEqual(page.at(-1), { lat: 36.88813, lng: -111.49406 });
+  assert.deepEqual(bridge[0], { lat: 36.63624, lng: -111.65253 });
+  assert.ok(bridge.some((point, i) => point.lat === 36.81666 && point.lng === -111.63039 &&
+    bridge[i + 1]?.lat === 36.81758 && bridge[i + 1]?.lng === -111.63236));
+  assert.deepEqual(bridge.at(-1), { lat: 36.8178, lng: -111.63487 });
+  assert.deepEqual(fredonia[0], { lat: 36.71576, lng: -112.21564 });
+  assert.deepEqual(fredonia.at(-1), { lat: 36.94065, lng: -112.5238 });
 });

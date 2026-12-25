@@ -947,3 +947,12 @@ test('OSRM reviews an unmarked out-and-back at a via point only with two long re
     await check(1083, 1083, via, null), await check(1083, 1083, via, junction, true),
   ]) assert.equal(ordinary.status, 'ready');
 });
+
+test('US 89 rider evidence accepts only the reviewed Arizona itinerary on Riders Share', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const url = 'https://www.riders-share.com/blog/article/top-10-motorcycle-rides-in-arizona';
+  for (const source of [url, new URL(url).origin, url + '?other', url + '-other']) {
+    const route = makeCandidate({ state: 'AZ', sources: [source] });
+    assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, source === url);
+  }
+});

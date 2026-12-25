@@ -233,3 +233,17 @@ OSRM returned 69.32 km entirely on US 89 with no U-turns and a maximum 5 m snap.
 Both calculations stayed on the named highway with zero U-turns. The generic highway heuristic counted 89.6% on SR 87 because 8.51 km used the SR reference instead of AZ. Both references match the same road. See [ADOT’s account of the paved Clints Well–Winslow section](https://azdot.gov/adot-blog/throwback-thursday-turning-point). These checks establish alignment only. Check [AZ 511](https://www.az511.gov/) for current access.
 
 Reviewed Commons images of Fort Verde and clouds above SR 260, plus a sunset panorama along SR 87 and the entrance to La Posada in Winslow. The landmark photos show nearby places. No stop or detour to those sites is encoded. Individual attribution and license links are in the proposal.
+
+### Echo Cliffs and US 89A · December 24, 2026
+
+[Three proposals](arizona-echo-cliffs.json) use the [Riders Share US 89 itinerary](https://www.riders-share.com/blog/article/top-10-motorcycle-rides-in-arizona), the [Motorcycle Roads loop](https://www.motorcycleroads.com/motorcycle-roads/arizona/southern-utah-northern-arizona-hwy-89-loop) and [ADOT’s US 89A history](https://azdot.gov/adot-blog/highway-history-us-89a-bitter-springs-fredonia). The validator accepts that individual Riders Share article only. OSRM followed the designated road throughout each ride with no U-turns. Both directions were sampled against [ADOT 2025](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6).
+
+| Ride | Feature and inclusive vertices | Distance | Samples each way | Maximum separation |
+| --- | --- | ---: | ---: | ---: |
+| Cameron north to the Page approach | 5924 · 1348–4160 | 125.10 km | 1,254 | 21.6 m |
+| Bitter Springs to Marble Canyon | 6975 · 4–645 | 22.59 km | 228 | 4.2 m |
+| Jacob Lake to Fredonia | 6975 · 2756–4310 | 47.20 km | 473 | 7.0 m |
+
+Compared with 359 public tracks and 41 preceding proposals. The US 89 name match near Cameron is a separate segment north of the earlier ride. The bridge ride has 0.31 km of buffered proximity to US 89 near the fork and 0.25 km to the existing Vermilion Cliffs ride at the other end. That existing ride covers the interval toward Jacob Lake. The road crossing follows ADOT geometry. The [National Park Service](https://www.nps.gov/places/navajo-bridge.htm) identifies the historic span as pedestrian access.
+
+Reviewed six landscape previews and attribution records. Historic Cameron bridge, Lees Ferry river scenery and the Fredonia aerial are context photos. The other views show US 89 scenery, the paired spans and the Jacob Lake junction. Use [AZ 511](https://www.az511.gov/) for current restrictions. The Fredonia track stays off the North Rim road.

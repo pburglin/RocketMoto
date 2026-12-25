@@ -1,0 +1,398 @@
+[
+  {
+    "state": "AZ",
+    "title": "Echo Cliffs on US 89 from Cameron toward Page",
+    "highway": "US-89",
+    "description": "Ride north from Cameron through the Painted Desert. Stay on US 89 at Bitter Springs for the climb through the Echo Cliffs and the approach to Page.",
+    "accessNote": "Check AZ 511 for wind and closures. Stay on the highway through Navajo Nation lands and use designated pullouts.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 35.882285,
+      "lng": -111.409931
+    },
+    "via": [
+      {
+        "lat": 36.100769,
+        "lng": -111.396105
+      },
+      {
+        "lat": 36.274261,
+        "lng": -111.436705
+      },
+      {
+        "lat": 36.428833,
+        "lng": -111.54765
+      },
+      {
+        "lat": 36.593293,
+        "lng": -111.655901
+      },
+      {
+        "lat": 36.642309,
+        "lng": -111.632207
+      },
+      {
+        "lat": 36.688787,
+        "lng": -111.60657
+      },
+      {
+        "lat": 36.823089,
+        "lng": -111.512753
+      }
+    ],
+    "end": {
+      "lat": 36.888134,
+      "lng": -111.494075
+    },
+    "sources": [
+      "https://www.riders-share.com/blog/article/top-10-motorcycle-rides-in-arizona",
+      "https://usroute89.com/project/flagstaff-to-page/",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/",
+      "https://azdot.gov/about/historic-and-scenic-roads/list-historic-roads"
+    ],
+    "photos": [
+      {
+        "title": "Side view of Cameron Suspension Bridge.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Side_view_of_Cameron_Suspension_Bridge.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Side_view_of_Cameron_Suspension_Bridge.JPG",
+        "attribution": "Rahul Narlanka",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Historic Cameron suspension bridge near the start, outside the driving route — Rahul Narlanka, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Pohled ze silnice US 89 - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Pohled_ze_silnice_US_89_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Pohled_ze_silnice_US_89_-_panoramio.jpg",
+        "attribution": "Pavel Špindler",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 1,
+        "caption": "View from US 89 near the Echo Cliffs — Pavel Špindler, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 125.1,
+    "durationMinutes": 92,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 125.1,
+      "durationMinutes": 92,
+      "polyline": "gg_zEvv~fTeE{@_GkAy@Om@OkCi@sJqBwIgBsCg@uCi@sAWgBYaImA_Fs@kH_AiHu@aJu@sUeB}OeA}OkAsPkAwPmAaHi@yPmAaDW_QoAuPkAwPmAeEUiS{AmN_AoPiAePiAqAKkBOgOqAiRoA_QcA{P{AcIi@aQeAeAImFa@kF]yPkAwPoAqPmAaPgAoPkA{PkAqPmAoPiAeTaB_QmAyNeAkPc@wEEyHB{GTuDNsF\\sGh@uPxAgQbBsNxA_MfAeFb@gCR{Fn@oALqJ|@qIp@Q@sIl@mNhAoCZwO`BgGn@{D^}FXkDFs@@iCDoCAcEAwMg@uN_AsNuAwk@{EwQ{AyOqAoGc@gIu@wOqA_X{Bi\\kCc@CaAK{BSeVqBkE]gHk@e@E_BOkBM{@GiDS{HO{KXgDFmPxA{ItAsNdC}LxB}A\\wDr@yT`E_L`B{I|@cCFg@@yHN}F@}DKo^}AwRy@qKg@cNi@cK]eFM_LBkGFwHb@sXjA{Rx@iJ^i^dBwYhAuVfAuR`Ay^bBmPn@gQ|@iEHyYpAuAHqJd@oAH_L`@wFTqFZgCBmBGgBEsFc@iEw@cDaA_JqDsIuDyGqCoEmBmGiCmCgA{DmAqCw@aASg@MqCi@qBUoC[uCUaBOkFQ{E@wEPsNT{@@uUh@{Qd@}JPyF^iD`@kBTcDd@}HhAiD`@eFr@uHxA{I|BcKhDsTdJcO`Hs@ZqGzDgO~KuJdH}E|D{HzFyLfJmFvDwErDuF|DuEhDkCrBeDbCwDtCwCzByF|DyDtBwIrD{KbEcLjEeHfCaHpDqCfBiF|DeBpAoQ~MgHlFiIhG}ApAsB|AqJlHcLtIw@j@gO|KwLfJoBxAqKbIgGtEaIdGiObLoLxHwAnAgH~E}RzMqE|CwEvCcPjKu@r@kMfJmYnVgEpDeGvFsClCQPwBbCaKhLcGnGqFhG}@dAqF`GwBhCoHhIkDvE{CxEoGvKcEfGyDrEaGjF{NtMsDbDuDhDuGvGie@le@s@r@{BtBoGlGqAlAkD~C{BbBcBjAaDtB{NtJcG|DgFjD{DzCiCdCeCnCuBjC{EdGiCjCcCtBoBrAiCvAyB`AyBv@mD|@{Cf@iFr@wPbCcIpA}FpAeGbBuFdBmDrAmElBkExBgIhEyEhCeIhEmFjCmD|AsDvAwHzCwFrBqGfCiFrBsO`GgG`CiG`CkDpAqBv@kGbC}GlCaGzBcA^yEhByIhDqHtCiFrBuBt@_GfCqC|AuCvB{BrBg[f[wClCqA`AaCxAkP|JoHlEqE|BwEpBi@ReIjD{EvBsGpCc@P}DbBiGfC_DrAaGdCmDzAoDxAuKvEaPdGsPjGsGdC{@`@{ErBgHdDkHjD_F~BkEpBmFhCiPxHaHbDMFgGtCkNvGuP`IgQjIkJnEmJnEsYbN_M~F}EzB{FzBgC~@mDlAgEzAeGhBsK|CyDhA_FrAc@NuEpAyJpC_Cp@kKxCaG`ByHzBgQ`FoLfDsCv@sMrDcBd@a@LyErAuHtBEBeKvCkLbDuJpCkD~@c@LmDfAwDdAuCx@_@J{F~AmHvBmGfBuGjBqDpAaDvAsBhAuBlA{B~AuB`BiIzHmGdGoN|MmAtAcB|BmFjIkDrFaChDuBbCiDvCmCrBaPjMgPpMaF~DwBpBqEtEqMhMeHvGeMpLwHlHgFfFuN|OkG`HiHhHkN~LoP|NuDbD}DlDmGpFs@n@kB`BwEdE}DlDuP`OiIjHsCxBKJgBlAsBnAqCxAaG~CkFnCuGhDuGhDyEfCcErBsB~@uBv@sBp@oEhAmD|@kBf@oBl@{CdAaDxAcCrA}B|AyFlDiJfG}NnJaLnHkIlFmEtCoFpDiC~AqGbEcG|DcC`ByBvA]RaBz@cC`A}Ad@oB`@_CVsCJkCAiBKuEi@_D_@}Ce@aQwBkCSyG_@uXqAkViAkJe@cH[cJc@gBIwEWsI_@iDQm@CuIa@eKe@gDQeAG}Je@kDMwBKwBYgBa@gBu@gAu@eA_Aw@{@{@mAs@wAo@aB[mAWmAU}AKeAImC@iCFgCB_@x@{Y^kMVwKNyEBoBCmACo@Cg@Gm@OkASgAUgAa@cBi@cBw@_BWa@Y_@Y]Y]u@w@qGsFeBgAu@[}@O_@Ge@E_A?i@Bi@Fa@Hc@Lk@Ru@b@g@`@e@d@iAzA}AbCy@jA]^YZs@h@m@\\g@Rg@Lc@Jg@Hc@Be@@iAGy@Mw@Is@CuAFcDz@qAZg@Je@BgA@o@Eg@Go@O_@O}As@{D_BiA]iAQkAIoA@gVxB_@?c@Cs@Mq@OqBs@y@Wk@MaAOkAGy@HiAVmEfBwB\\u@DeAFgFFgA@}CCyBNyAPi@Fu@BcAC{A[_Bq@qAs@u@c@cBaBmBcD{@qCiAuCgCuHYgAKw@OeBAqBLoBf@iCnBiGN}AF{AE}BCs@a@mBg@_BoA{B}BuBwEsCuHsEcS{LqVsOeEaCws@cc@oHoEcBeAgEkC{KiGu`@{Og\\oMECy_Ao_@s\\{M_HkCkDuAsBy@cLoEyR_IiHsCu]oN_a@aPmTsIeAe@wL}EoOeG_MaF}F_CyCmAwB_AmCwAgCaBiBqAcM}JqU_RAAiHyFmJuHaIoGsKsIkJqHwJ{HuJ}GgHcF_L}HuCwBiAw@cBwAkDeDaFqFwCaDuIeJsJcKaBeB}@sAm@yAc@cBwAcHUuAIqAAgABuAJoARiAh@cBt@{Aj@cA~AcCd@aAZ{@V_APmAHgA@q@@w@GuAOiAUiAo@{BW_AS}@MkAG_BO}II}AOiAYsAg@sAm@cAs@_Ay@q@aAi@kWsIyN}EoEwAgEuA{IuCsFmB{d@oOaEqAeKiDqHcCaIkCmL}DkL_EyFmBiJyCuL_EyNyE}CeA{G}BoNuEmKkDmKiDkEaA_C_@_CYcCScCK_FG{DGqACsDA[A_KKoLKaMKaLMuLKkCGeCQ}BUoC_@oGiAgF{@qLqB{HsAuJ_BSEmDm@mEs@qFaAaTuDaJwAmNcCyLqBeHoAu@OQE_@GuA[g@MsA]oBq@SG_A_@i@U]O]Oku@{^oDeB}GgD"
+    },
+    "details": {
+      "shortTitle": "Echo Cliffs on US 89 from Cameron toward Page",
+      "subtitle": "US-89 — Cameron to South of Page",
+      "region": "Coconino County, Arizona",
+      "highway": "US-89",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check AZ 511 for wind and closures. Stay on the highway through Navajo Nation lands and use designated pullouts.",
+      "waypoints": [
+        {
+          "lat": 35.882285,
+          "lng": -111.409931
+        },
+        {
+          "lat": 36.100769,
+          "lng": -111.396105
+        },
+        {
+          "lat": 36.274261,
+          "lng": -111.436705
+        },
+        {
+          "lat": 36.428833,
+          "lng": -111.54765
+        },
+        {
+          "lat": 36.593293,
+          "lng": -111.655901
+        },
+        {
+          "lat": 36.642309,
+          "lng": -111.632207
+        },
+        {
+          "lat": 36.688787,
+          "lng": -111.60657
+        },
+        {
+          "lat": 36.823089,
+          "lng": -111.512753
+        },
+        {
+          "lat": 36.888134,
+          "lng": -111.494075
+        }
+      ],
+      "sources": [
+        "https://www.riders-share.com/blog/article/top-10-motorcycle-rides-in-arizona",
+        "https://usroute89.com/project/flagstaff-to-page/",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/",
+        "https://azdot.gov/about/historic-and-scenic-roads/list-historic-roads"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Cameron",
+      "endName": "South of Page"
+    }
+  },
+  {
+    "state": "AZ",
+    "title": "Bitter Springs to Navajo Bridge on US 89A",
+    "highway": "US-89A",
+    "description": "Take US 89A north from the Bitter Springs junction toward the Colorado River. Cross the modern road bridge to the Marble Canyon side near the historic Navajo Bridge.",
+    "accessNote": "Use the road bridge only. The historic span is for pedestrians. Check AZ 511 and stop only in designated parking areas.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 36.636238,
+      "lng": -111.652555
+    },
+    "via": [
+      {
+        "lat": 36.681399,
+        "lng": -111.653969
+      },
+      {
+        "lat": 36.71791,
+        "lng": -111.648751
+      },
+      {
+        "lat": 36.778179,
+        "lng": -111.618676
+      },
+      {
+        "lat": 36.804434,
+        "lng": -111.612699
+      }
+    ],
+    "end": {
+      "lat": 36.817798,
+      "lng": -111.634871
+    },
+    "sources": [
+      "https://www.nps.gov/places/navajo-bridge.htm",
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/southern-utah-northern-arizona-hwy-89-loop",
+      "https://azdot.gov/adot-blog/highway-history-us-89a-bitter-springs-fredonia",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Navajo Bridges, Marble Canyon, AZ 9-15 (21803557652).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Navajo_Bridges%2C_Marble_Canyon%2C_AZ_9-15_%2821803557652%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Navajo_Bridges%2C_Marble_Canyon%2C_AZ_9-15_(21803557652).jpg",
+        "attribution": "Don Graham from Redlands, CA, USA - God bless it!",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "The two Navajo Bridge spans at Marble Canyon — Don Graham from Redlands, CA, USA - God bless it!, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "ColoradoRiverLeesFerry.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/ColoradoRiverLeesFerry.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:ColoradoRiverLeesFerry.jpg",
+        "attribution": "Denny Armstrong",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Colorado River near Lees Ferry, off the driving route — Denny Armstrong, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 22.59,
+    "durationMinutes": 17,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 22.59,
+      "durationMinutes": 17,
+      "polyline": "oor~EhcnhTW?iDQwG]UA{H]wJe@{Py@aQ{@gGW_Mk@gKg@cG[{I_@_DA{JN{BEiCQoBIuA?kBLsBXqBh@aLnCeQhEgGvAsHlBkLpCiCp@qBd@mBT{AJ_BEwBOgFm@wPmBsCGY?qADkBLkH`AiQfCiDb@{BFmCC_Qi@yCOiI_AcAMmBSaBCuADuALcKrAgQxBiIfAaQxBaLzA}BRiADyB?uH_@oE]yAWuAi@{A_AqAwA{@}AwA}ByAyB_BwCa@mAq@wBq@}Bq@mBmG}MQ_@sEsJgFkLeAuByA_CmAqAkAy@yAo@_Bc@wCi@aQiDsOaDaB]qPkDoEk@kE_@mQ{AkQ}AuPwAuCYyCk@iCw@oBy@u@a@[Q}EcDwBwAsDoBwGsC}PgHuF}BwPkHoPsHg@U}QqIaQ{Hu@]}CsAcHcD]OmD_BeHcDsEqBWQuB}@cHaDkGsCkIwD_DyA}BeA}GiD_HmD{EeCyGiDsDmBuFuCqE}BwB_AeBm@kBc@cCa@mBS}AGgBC_DDeHHcQPaED}BGaCQyAUwCq@uDaAw@OcAOqAEmAFgANuAf@_Ad@cAr@cDdCy@n@{@n@sG`FyG`F_HjFaCjBcB~AcChCwAbBmA`BkA`BeBrCoMxUc@`AY|@WrAKdAEhAOxIG`AWhB]pAo@nBi@tAe@rAwDhKo@dBOd@I^G`@Ed@A\\?f@@h@L~@R~@HP"
+    },
+    "details": {
+      "shortTitle": "Bitter Springs to Navajo Bridge on US 89A",
+      "subtitle": "US-89A — Bitter Springs to Marble Canyon",
+      "region": "Coconino County, Arizona",
+      "highway": "US-89A",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Use the road bridge only. The historic span is for pedestrians. Check AZ 511 and stop only in designated parking areas.",
+      "waypoints": [
+        {
+          "lat": 36.636238,
+          "lng": -111.652555
+        },
+        {
+          "lat": 36.681399,
+          "lng": -111.653969
+        },
+        {
+          "lat": 36.71791,
+          "lng": -111.648751
+        },
+        {
+          "lat": 36.778179,
+          "lng": -111.618676
+        },
+        {
+          "lat": 36.804434,
+          "lng": -111.612699
+        },
+        {
+          "lat": 36.817798,
+          "lng": -111.634871
+        }
+      ],
+      "sources": [
+        "https://www.nps.gov/places/navajo-bridge.htm",
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/southern-utah-northern-arizona-hwy-89-loop",
+        "https://azdot.gov/adot-blog/highway-history-us-89a-bitter-springs-fredonia",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Bitter Springs",
+      "endName": "Marble Canyon"
+    }
+  },
+  {
+    "state": "AZ",
+    "title": "Kaibab Plateau descent from Jacob Lake to Fredonia",
+    "highway": "US-89A",
+    "description": "Leave Jacob Lake on US 89A through the Kaibab Plateau forest. Follow the descending bends toward the open country at the foot of the plateau and continue to Fredonia.",
+    "accessNote": "Stay on US 89A. This ride does not enter the North Rim. Check AZ 511 for winter conditions, fire restrictions and closures.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 36.715774,
+      "lng": -112.215716
+    },
+    "via": [
+      {
+        "lat": 36.752879,
+        "lng": -112.269303
+      },
+      {
+        "lat": 36.793433,
+        "lng": -112.254906
+      },
+      {
+        "lat": 36.84693,
+        "lng": -112.254064
+      },
+      {
+        "lat": 36.860248,
+        "lng": -112.310147
+      },
+      {
+        "lat": 36.912653,
+        "lng": -112.421237
+      }
+    ],
+    "end": {
+      "lat": 36.94064,
+      "lng": -112.52381
+    },
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/southern-utah-northern-arizona-hwy-89-loop",
+      "https://azdot.gov/adot-blog/highway-history-us-89a-bitter-springs-fredonia",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Jacob Lake, Az (26678137419).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Jacob_Lake%2C_Az_%2826678137419%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Jacob_Lake%2C_Az_(26678137419).jpg",
+        "attribution": "Rodrigo Paredes from Ciudad Autónoma de Buenos Aires, Argentina",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Forest junction at Jacob Lake — Rodrigo Paredes from Ciudad Autónoma de Buenos Aires, Argentina, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "Fredonia, Arizona (101365804).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Fredonia%2C_Arizona_%28101365804%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Fredonia%2C_Arizona_(101365804).jpg",
+        "attribution": "Ken Lund from Reno, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Aerial view of Fredonia — Ken Lund from Reno, Nevada, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 47.2,
+    "durationMinutes": 40,
+    "tags": [
+      "street",
+      "scenic",
+      "mountain"
+    ],
+    "roadCache": {
+      "distanceKm": 47.2,
+      "durationMinutes": 40,
+      "polyline": "o`b_Fvb|kTm@McFmAmPsD_MeCwDi@wG_AkI_AqHs@iEWqF]eDMoDEwCXaD~@aD~AaBpA[VwBdB_BtAiAvAy@bBo@lCYjC?nBLdBl@`DtEzM`AhEZfDHxD_@lDq@`D_ArCwBpDgC~BeDvAmFbBoHpCgDjBqClCmB|CyAdDeApDk@lGG~Fg@hQcAlJuAdHiCfIaHhPm@pA{AhDeAhCe@nB_@hCQzC?hGN`GXbRC|Gq@pGmCnRQ~CBzETnHEdEk@dDiAhC{AlBqAz@qAl@kATuAFaGEsFGwBEqBWaBo@_BeAcDoCaDyCkCyByCmBmFiCmBeAcBmAeA{AkBkDeIqO_EcHkBuBiAeA_HoGeTySkB}A{B}@cBKgAFaAPaBn@wAhAq@~@q@|A_@bAk@|A}@bA}@t@kA^uAJiBVsD|B{Ab@sAJaBEmEk@oADeAXqC~AkBb@iBMeBk@qACaBPuGlBiCLsCYyCYmBTeBx@kBr@uCD}Ai@iA_A_AmBkAwDm@sAqAkAmDaAs@ImAOuFs@yEm@{BUmAFiFn@qAEmB[{BaAaCiAqB[cC?sBl@_R~GgFhAwD^uDDsDUmDo@yC_AiEgBcKeFkAa@gCm@oBSwAMyCDcE\\sNlA_BRcEd@{ANcCVwFr@_FTwDDmCM{DMoDNcDl@m@TwBx@oGtBgAZkAEwA_@oAcAsA{AeA_AmAa@mA@kAV}Bx@_Cz@_FhBqBp@sBd@oBGgBi@qA_AmAoAoAeA}Ao@uBUcC`@aA`@gJhE_BLy@Eu@WeAw@mBeDk@g@MMeA]}AG]Fk@H}@j@s@|@g@rAMbBHvBxA~Hh@nC^fAl@bAvAtAjBdAr@x@^hAPtABtAOtAY`AeC~G}BdGc@tBM`DTrBv@rCzDfMdEtLzAbGz@lGb@hFBbI]dGw@bH_BbGgCtGuC~EgHzKaA~AkHnLmBtDkC~GyHlWiHdV}CdKsBhHyFpR}BbHkCdG}BdEaDdFiJdO{OzVoOpVoPxWiPrWgO`ViPrWsIfNeGrJeNrT_OzUqN|TgD`GiB~D{B~F}@hCyDhLuF`PmBdGwIpW{IvW{I|W{B~GsKt[uD|KaDvJkBzGs@dDm@fD[bBwEjYkE~Ws@`F]dEQ|EUnKm@dXm@jXS|E_@fEi@bEo@xDgAfEyAnEkB~EaDjI_FlMwD~Jw@pBsJ`W_GnOqCnHwBzF{AvDkCdHmCbHaBjEiBhFkA|DgArEy@dEw@~Em@xFgCxYaAzLc@lFmCl[gCd[mCv[gC`ZuBnWcCbYyAtQyCp^_AvKe@jDw@fE_GzWy@vDcEjRgGxXsFvVMn@cBtHuAxGqBbJqB`JcAvEu@fDqAdGeAxEkDxOwAjGgAjFeAtEe@|BiBzFs@pA"
+    },
+    "details": {
+      "shortTitle": "Kaibab Plateau descent from Jacob Lake to Fredonia",
+      "subtitle": "US-89A — Jacob Lake to Fredonia",
+      "region": "Coconino County, Arizona",
+      "highway": "US-89A",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Stay on US 89A. This ride does not enter the North Rim. Check AZ 511 for winter conditions, fire restrictions and closures.",
+      "waypoints": [
+        {
+          "lat": 36.715774,
+          "lng": -112.215716
+        },
+        {
+          "lat": 36.752879,
+          "lng": -112.269303
+        },
+        {
+          "lat": 36.793433,
+          "lng": -112.254906
+        },
+        {
+          "lat": 36.84693,
+          "lng": -112.254064
+        },
+        {
+          "lat": 36.860248,
+          "lng": -112.310147
+        },
+        {
+          "lat": 36.912653,
+          "lng": -112.421237
+        },
+        {
+          "lat": 36.94064,
+          "lng": -112.52381
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/southern-utah-northern-arizona-hwy-89-loop",
+        "https://azdot.gov/adot-blog/highway-history-us-89a-bitter-springs-fredonia",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Jacob Lake",
+      "endName": "Fredonia"
+    }
+  }
+]

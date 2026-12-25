@@ -49,6 +49,8 @@ const ESTEREL_MOTORCYCLE_ITINERARY =
 
 // Reviewed individual itineraries and ride descriptions. Keep the hosts outside the domain list.
 const EXACT_RIDER_SOURCES = new Set([
+  // US 89 through Cameron and the Echo Cliffs to Page.
+  'https://www.riders-share.com/blog/article/top-10-motorcycle-rides-in-arizona',
   ESTEREL_MOTORCYCLE_ITINERARY,
   ESTEREL_MOTORCYCLE_ITINERARY + '#page=1',
   'https://www.youtube.com/watch?v=lvaixhDUWmI',

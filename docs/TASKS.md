@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Echo Cliffs and US 89A · 21:24 Arizona
+
+RM-001, 003. [Three northern Arizona proposals](catalog/README.md#echo-cliffs-and-us-89a--december-24-2026) passed road, duplicate and photo review. Two local imports left three routes, three stages, three caches, six photos and nine tags. Chrome at 390 and 1366 px verified six credits, 22 Maps stops and 1,367 GPX points. 483 tests, typecheck, build and offline release check passed. Now 44 staged proposals including 12 in Arizona. Production unchanged.
+
 ### Verde Valley and Winslow · 21:21 Arizona
 
 RM-001, 003. [SR 260 and SR 87](catalog/README.md#verde-valley-and-winslow--december-24-2026) passed routing, centerline, duplicate and Commons checks. Two local imports left two routes, two stages, two caches, four photos and six tags. Chrome at 390 and 1366 px verified all photo credits, 15 Maps stops and 975 GPX points. 479 tests, typecheck, build and offline release check passed. Now 41 staged proposals including nine Arizona rides. No production changes.
