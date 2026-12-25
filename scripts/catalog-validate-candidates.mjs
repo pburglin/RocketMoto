@@ -16,6 +16,7 @@
  */
 
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeExtMetadata, parseCommonsUploadUrl } from './commons-credits.mjs';
@@ -1110,7 +1111,7 @@ async function main() {
   });
 
   const { results, commonsRequests, osrmRequests } = await validateCandidates(candidates, existing, args);
-  writeReport(args, existing, results, commonsRequests, osrmRequests);
+  writeReport(args, existing, results, commonsRequests, osrmRequests, rawInput);
 }
 
 async function validateCandidates(candidates, existing, args, fetchImpl = fetch) {
@@ -1189,7 +1190,7 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
   return { results, commonsRequests, osrmRequests };
 }
 
-function writeReport(args, existing, results, commonsRequests, osrmRequests) {
+function writeReport(args, existing, results, commonsRequests, osrmRequests, rawInput) {
   const counts = {};
   const uniqueProductionIdsMatched = new Set();
   const matchSummary = {
@@ -1218,6 +1219,7 @@ function writeReport(args, existing, results, commonsRequests, osrmRequests) {
 
   const report = {
     generatedAt: new Date().toISOString(),
+    inputSha256: createHash('sha256').update(JSON.stringify(rawInput)).digest('hex'),
     mode: args.liveCommons || args.liveOsrm ? 'live_public_checks' : 'offline',
     inputPath: args.input,
     reconcilePath: args.reconcile && existsSync(args.reconcile) ? args.reconcile : null,

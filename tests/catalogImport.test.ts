@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, writeFileSync, readdirSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { resolveCommonsCredit } from '../src/lib/commonsCredit.ts';
-import { buildCatalogImport } from '../scripts/build-catalog-import.mjs';
+import { buildCatalogImport, verifyCatalogReport } from '../scripts/build-catalog-import.mjs';
 
 const owner = '12345678-1234-4234-8234-123456789012';
 const input = 'docs/catalog/nevadasr225.json';
@@ -88,19 +89,77 @@ test('one invalid row prevents generation of the entire batch', () => {
   for (const bad of [null, [], {}, row]) assert.throws(() => buildCatalogImport(bad, owner), /array/);
 });
 
-test('CLI requires explicit owner and writes only a fresh SQL file', t => {
+function liveReport(rows = fixture()) {
+  return {
+    mode: 'live_public_checks',
+    liveFlags: { liveOsrm: true, liveCommons: true },
+    existingIndexSummary: { hasCompleteLiveIndex: true },
+    inputSha256: createHash('sha256').update(JSON.stringify(rows)).digest('hex'),
+    totalCandidates: rows.length,
+    results: rows.map((row: any) => ({
+      state: row.state, title: row.title, status: 'ready', warnings: [], blockers: [],
+      polyline: row.roadCache.polyline,
+      osrmCheck: { ok: true, distanceKm: row.distanceKm, durationMinutes: row.durationMinutes },
+      commonsChecks: row.photos.map((photo: { title: string }, i: number) => ({
+        ok: true, title: i === 0 ? 'File:' + photo.title : photo.title.replaceAll(' ', '_'),
+      })),
+    })),
+  };
+}
+
+test('CLI requires a paired live report and explicit owner before writing a fresh SQL file', t => {
   const dir = mkdtempSync(join(tmpdir(), 'catalog-import-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const out = join(dir, 'review.sql');
+  const report = join(dir, 'report.json');
   const run = (...args: string[]) => spawnSync(process.execPath, [
     'scripts/build-catalog-import.mjs', '--input', input, '--out', out, ...args,
   ], { encoding: 'utf8' });
-  assert.equal(run().status, 1);
-  const success = run('--owner', owner);
+  const args = ['--owner', owner, '--report', report];
+  assert.match(run('--owner', owner).stderr, /--report/);
+  assert.match(run('--report', report).stderr, /--owner/);
+  writeFileSync(report, JSON.stringify({ ...liveReport(), inputSha256: 'stale' }));
+  assert.match(run(...args).stderr, /input digest/);
+  assert.equal(existsSync(out), false);
+  writeFileSync(report, JSON.stringify(liveReport()));
+  const success = run(...args);
   assert.equal(success.status, 0, success.stderr);
   assert.doesNotMatch(success.stdout, new RegExp(owner));
-  assert.equal(run('--owner', owner).status, 1);
+  assert.equal(run(...args).status, 1);
   assert.equal(readFileSync(out, 'utf8'), buildCatalogImport(fixture(), owner).sql);
+});
+
+test('report must cover the same parsed input, full live checks, complete index and ordered rows', () => {
+  const rows = readBatch('france-highways.json');
+  const report = liveReport(rows);
+  verifyCatalogReport(rows, report);
+  for (const changes of [
+    { mode: 'offline' }, { liveFlags: { liveOsrm: true } }, { liveFlags: { liveCommons: true } },
+    { existingIndexSummary: { hasCompleteLiveIndex: false } }, { inputSha256: undefined },
+    { totalCandidates: 1 }, { results: report.results.slice(0, 1) }, { results: [...report.results].reverse() },
+  ]) assert.throws(() => verifyCatalogReport(rows, { ...report, ...changes }), /Invalid report/);
+  rows[0].description += ' changed';
+  assert.throws(() => verifyCatalogReport(rows, report), /input digest/);
+});
+
+test('report rejects unresolved warnings and mismatched OSRM or Commons evidence', () => {
+  const rows = fixture();
+  const report = liveReport(rows);
+  const [result] = report.results;
+  const [first, second] = result.commonsChecks;
+  verifyCatalogReport(rows, report);
+  for (const changes of [
+    { title: 'Other' }, { state: 'CA' }, { status: 'needs_review' }, { warnings: ['review'] },
+    { blockers: ['invalid'] }, { warnings: undefined }, { blockers: null },
+    { polyline: 'different' }, { osrmCheck: null }, { osrmCheck: { ...result.osrmCheck, ok: false } },
+    { osrmCheck: { ...result.osrmCheck, distanceKm: 1 } },
+    { osrmCheck: { ...result.osrmCheck, durationMinutes: 1 } },
+    { commonsChecks: [] }, { commonsChecks: [first] }, { commonsChecks: [first, first] },
+    { commonsChecks: [first, { ...second, ok: false }] },
+    { commonsChecks: [first, { ...second, title: 'File:Other.jpg' }] },
+  ]) {
+    assert.throws(() => verifyCatalogReport(rows, { ...report, results: [{ ...result, ...changes }] }), /report row 1/);
+  }
 });
 
 const expectedBatches = {

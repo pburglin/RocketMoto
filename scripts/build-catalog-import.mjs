@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Generate only. No database connection, credentials, implicit owner or execution mode.
-// node scripts/build-catalog-import.mjs --input docs/catalog/nevadasr225.json --owner <uuid> --out /tmp/review.sql
+// node scripts/build-catalog-import.mjs --input docs/catalog/nevadasr225.json --report /tmp/validated.json --owner <uuid> --out /tmp/review.sql
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -199,15 +200,55 @@ commit;
   } };
 }
 
+function photoKey(title) {
+  return text(title, 'Commons title').replace(/^File:/i, '').trim().replace(/\s+/g, '_');
+}
+
+// The digest binds this report to the parsed batch. It does not authenticate the report.
+export function verifyCatalogReport(input, report) {
+  check(Array.isArray(input) && input.length > 0, 'reviewed route array');
+  check(report?.mode === 'live_public_checks' && report.liveFlags?.liveOsrm === true &&
+    report.liveFlags?.liveCommons === true, 'report live checks');
+  check(report.existingIndexSummary?.hasCompleteLiveIndex === true, 'report live index');
+  const digest = createHash('sha256').update(JSON.stringify(input)).digest('hex');
+  check(report.inputSha256 === digest, 'report input digest');
+  check(report.totalCandidates === input.length && Array.isArray(report.results) &&
+    report.results.length === input.length, 'report candidate count');
+
+  for (const [i, row] of input.entries()) {
+    const result = report.results[i];
+    const label = `report row ${i + 1}`;
+    check(result && row && result.title === row.title && result.state === row.state, `${label} identity`);
+    check(result.status === 'ready' && Array.isArray(result.warnings) && !result.warnings.length &&
+      Array.isArray(result.blockers) && !result.blockers.length, `${label} readiness`);
+    const osrm = result.osrmCheck;
+    check(osrm?.ok === true && result.polyline === row.roadCache?.polyline &&
+      osrm.distanceKm === row.distanceKm && osrm.durationMinutes === row.durationMinutes,
+      `${label} OSRM geometry or metrics`);
+
+    const photos = result.commonsChecks;
+    check(Array.isArray(row.photos) && Array.isArray(photos) && photos.length === row.photos.length &&
+      photos.every(photo => photo?.ok === true), `${label} Commons checks`);
+    const remaining = new Set(photos.map(photo => photoKey(photo.title)));
+    for (const photo of row.photos) {
+      const parsed = parseCommonsUploadUrl(photo?.url);
+      check(parsed.ok && remaining.delete(parsed.fileKey) &&
+        (photo.title === undefined || photoKey(photo.title) === parsed.fileKey), `${label} Commons title`);
+    }
+  }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const { values } = parseArgs({ options: {
-      input: { type: 'string' }, owner: { type: 'string' }, out: { type: 'string' },
+      input: { type: 'string' }, report: { type: 'string' }, owner: { type: 'string' }, out: { type: 'string' },
     } });
-    if (!values.input || !values.owner || !values.out?.endsWith('.sql')) {
-      throw new Error('Usage: node scripts/build-catalog-import.mjs --input reviewed.json --owner UUID --out review.sql');
+    if (!values.input || !values.report || !values.owner || !values.out?.endsWith('.sql')) {
+      throw new Error('Usage: node scripts/build-catalog-import.mjs --input reviewed.json --report validated.json --owner UUID --out review.sql');
     }
-    const { sql, counts } = buildCatalogImport(JSON.parse(readFileSync(values.input, 'utf8')), values.owner);
+    const input = JSON.parse(readFileSync(values.input, 'utf8'));
+    verifyCatalogReport(input, JSON.parse(readFileSync(values.report, 'utf8')));
+    const { sql, counts } = buildCatalogImport(input, values.owner);
     writeFileSync(values.out, sql, { flag: 'wx', mode: 0o600 });
     console.log('Generated SQL only. Candidate counts:', counts);
   } catch (err) {

@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Catalog release checks · 19:43 Arizona
+
+- RM-001, 002, 003. [SQL generation](catalog/README.md#import-and-recovery) now requires a matching validation report. Refreshed all seven batches against 359 public IDs. All 22 paths and estimates matched. All 31 Commons authors and licenses matched. Generated test SQL with a synthetic owner, never executed it. 377 tests, typecheck and build passed. Confirm road access, backup and authorized catalog owner before production import.
+
 ### Motorcycle access review · 19:41 Arizona
 
 - RM-001, 002, 003. All 22 staged routes matched fresh OSRM driving polylines exactly. The validator now sends ferry steps and ferry, motorway, restricted or toll intersection classes to manual review. No flags appeared in this batch. Missing class data does not establish motorcycle access. Confirm local restrictions before publication. 375 tests, typecheck and build passed.

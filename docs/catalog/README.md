@@ -19,10 +19,12 @@ node scripts/catalog-validate-candidates.mjs --input docs/catalog/nevadasr225.js
 
 ## Import and recovery
 
+Use the report from the preceding validation run for the same JSON batch. The CLI compares the parsed input digest, complete catalog index, ordered results, route geometry, metrics and Commons file identities. A warning, missing check or changed batch stops SQL generation. Resolve the cause and rerun validation. The digest detects accidental changes. It cannot authenticate the report or establish current road access.
+
 Generate a new SQL file outside the repository. Supply the authorized catalog account UUID locally. Never substitute an arbitrary rider or the synthetic test owner.
 
 ```sh
-node scripts/build-catalog-import.mjs --input docs/catalog/nevadasr225.json --owner "$CATALOG_OWNER_UUID" --out /tmp/review-sr225.sql
+node scripts/build-catalog-import.mjs --input docs/catalog/nevadasr225.json --report /tmp/checked-sr225.json --owner "$CATALOG_OWNER_UUID" --out /tmp/review-sr225.sql
 ```
 
 Review the generated insert-only transaction and verify the target project, account and current backup. For a dry run change the final commit to rollback in a separate copy. Check that one new route, one stage, one road cache, three tags and two photos are expected. A duplicate should add zero rows. Roll back on unexpected results. After commit, record the new route ID locally. If recovery is necessary, first check for saves, comments and other rider activity. Avoid cascading deletion. Use the backup and a reviewed correction specific to the recorded ID, preserving any new interactions. Verify the direct link, map, photo credits, GPX and Explore before counting a live addition.
