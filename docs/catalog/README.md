@@ -724,3 +724,21 @@ node scripts/build-terrain-fallback.mjs rows.json tiles12 12 --world > reviewed1
 ```
 
 The importer of these estimates must preserve the encoded track hash, samples and source tag together. The tag records the union of [attribution sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) reported for every sampled tile. It does not imply a specific source for an individual pixel. The app and audit reject stale geometry and unrecognized source tags. Existing profiles and GPX imports take precedence. Saved packs keep the displayed credit text. Updating an older pack requires downloading it again.
+
+### Arizona centerline bend review · December 25, 2026
+
+Run `findBends` from scripts/catalog-bends.mjs independently on each decoded polyline5 cache and the individual WGS84 paths of the [2025 ADOT All Roads Network](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6). Pair each candidate with the nearest detected centerline bend on the identified road. Below, each match shows distance from the stored start in km, track / agency heading change in degrees, and separation rounded to meters. Only pairs under 12 m appear here. These are selected examples, not a complete hazard inventory. A close match at one bend establishes neither whole-route alignment nor current access.
+
+| Ride | ADOT object | Matched bends (km, degrees, m) |
+| --- | ---: | --- |
+| [Swift Trail (Mount Graham)](https://rocketmoto.us/routes/2045e686-04fb-4856-97f2-3c8fb12c82ac) | 3364 | 15.7816, 158.5/158.7, 2 · 16.1151, 163.6/161.2, 1 · 16.6377, 160/158.2, 3 · 24.8524, 162.8/160, 5 |
+| [Oracle Control Road (Mt. Lemmon Backside)](https://rocketmoto.us/routes/06873e1d-93ec-403f-88dd-22554f357d6a) | 81044 | 53.6622, 157.7/155, 3 · 53.8163, 155/156.9, 9 · 56.6044, 167.9/167.1, 1 |
+| [Bloody Basin Road](https://rocketmoto.us/routes/0f5d0981-107a-4db3-8cc1-12a0240caee3) | 120250 | 32.4418, 131.9/128.7, 6 · 37.1266, 154.6/152.4, 2 · 44.2307, 150.3/147.4, 4 · 67.565, 131/134.6, 4 |
+| [Pinery Canyon & Onion Saddle (Chiricahua ADV)](https://rocketmoto.us/routes/383e8112-80d7-414b-bd85-e99dcec09cb9) | 17580 | 21.1815, 169.6/169.8, 5 · 23.472, 162.8/164.5, 6 · 26.3563, 153.5/153.4, 2 · 27.1056, 137.6/135.6, 1 |
+| [Rim Road (FR 300 — Mogollon Rim Dirt)](https://rocketmoto.us/routes/ddfd0d3c-a0c8-4198-ba24-a791d51122ff) | 25681 | 1.4552, 122.2/126.7, 1 · 6.9154, 97.2/96.9, 4 · 13.3836, 127.6/127.8, 11 · 16.3944, 121.5/123.4, 3 |
+| [Montezuma Pass (Coronado National Memorial)](https://rocketmoto.us/routes/6bda0352-863f-4457-99c0-869b3891a655) | 13753 | 2.8527, 117.9/109.5, 6 · 3.2979, 131.1/126.9, 5 · 3.8871, 164.4/163.7, 2 · 5.1799, 159.8/159.8, 2 |
+| [Middlemarch Road (Dragoon Mountains)](https://rocketmoto.us/routes/25163671-5f17-4f3f-a18a-27b59b37d491) | 16298 | 23.5364, 79.7/78.7, 3 · 23.7026, 101.7/98.7, 4 · 24.4418, 82.2/78.5, 1 · 31.1052, 74.6/77.1, 2 |
+| [South Mountain Summit Road](https://rocketmoto.us/routes/ade28889-53a3-4b2b-b0e5-b21dfd3b1177) | 55734 | 5.2263, 86.1/87.1, 5 · 5.7465, 84.1/82.1, 1 · 6.1621, 107.8/107.7, 1 · 7.347, 108.9/108.7, 1 |
+| [Harquahala Peak Scenic Backway](https://rocketmoto.us/routes/1ae124fa-ebea-4daa-9c99-4b7c6e25b3dc) | 600 | 8.7395, 152.2/146.4, 8 · 13.2353, 151.3/150.3, 2 · 13.7752, 142.6/139.7, 4 · 13.9512, 139.9/137.5, 6 |
+
+The Iron Springs candidate failed the independent bend match. The Rucker ride's strongest turns were on Highway 80 or Price Canyon Road. Neither supports a new technical note for the named road. Preserve both tracks for separate geometry review.

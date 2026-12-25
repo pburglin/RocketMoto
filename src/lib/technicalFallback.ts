@@ -6,6 +6,9 @@ import type { DistanceUnit, LatLng } from '../types.ts';
 export const TECHNICAL_SOURCE_URL =
   'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/17';
 
+export const TECHNICAL_ALL_ROADS_SOURCE_URL =
+  'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6';
+
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 
 export interface TechnicalFallbackSection {
@@ -74,6 +77,222 @@ export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
         endKm: 85.7,
         description:
           'Three bends stand out here, with two close together near the Prescott end of the section.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 3364 — Swift Trail (Mount Graham)
+  '2045e686-04fb-4856-97f2-3c8fb12c82ac': {
+    reviewedDistanceKm: 54.13,
+    hash: 'f6a7acdb29263e6cbfa1eb9df4295ee020e951cee98a137ae0716ba5f8cb0729',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'swift-trail-bend-cluster',
+        label: 'Swift Trail tight bend cluster',
+        startKm: 15.6,
+        endKm: 16.8,
+        description:
+          'Three tight bends turn roughly 160 to 165 degrees.',
+      },
+      {
+        id: 'swift-trail-isolated-hairpin',
+        label: 'Swift Trail hairpin',
+        startKm: 24.7,
+        endKm: 25.1,
+        description:
+          'One hairpin turns roughly 160 degrees.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 81044 — Oracle Control Road (Mt. Lemmon Backside)
+  '06873e1d-93ec-403f-88dd-22554f357d6a': {
+    reviewedDistanceKm: 57.95,
+    hash: 'ed40e1d1e2057aa92d31929235e7c8475ad0bf33cbf6f876844f7f121eeb201b',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'oracle-control-paired-bends',
+        label: 'Oracle Control paired bends',
+        startKm: 53.5,
+        endKm: 54.0,
+        description:
+          'Two tight bends turn roughly 155 to 160 degrees.',
+      },
+      {
+        id: 'oracle-control-sharp-reversal',
+        label: 'Oracle Control sharp reversal',
+        startKm: 56.4,
+        endKm: 56.8,
+        description:
+          'One tight bend turns roughly 170 degrees.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 120250 — Bloody Basin Road
+  '0f5d0981-107a-4db3-8cc1-12a0240caee3': {
+    reviewedDistanceKm: 68.71,
+    hash: '91dba92f1673e11f7303cba54f19530003b07139e1e512f3c5a82f716960ab9e',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'bloody-basin-155-bend',
+        label: 'Bloody Basin tight reversal',
+        startKm: 36.9,
+        endKm: 37.3,
+        description:
+          'One tight bend turns roughly 155 degrees.',
+      },
+      {
+        id: 'bloody-basin-150-bend',
+        label: 'Bloody Basin sharp bend',
+        startKm: 44.0,
+        endKm: 44.4,
+        description:
+          'One sharp bend turns roughly 150 degrees.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 17580 — Pinery Canyon & Onion Saddle (Chiricahua ADV)
+  '383e8112-80d7-414b-bd85-e99dcec09cb9': {
+    reviewedDistanceKm: 43.39,
+    hash: '64204abb3b82ff4d4e07f0e5e01199e53705a2b49abadd9d9ce5854f76a83db6',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'pinery-canyon-170-hairpin',
+        label: 'Pinery Canyon tight hairpin',
+        startKm: 21.0,
+        endKm: 21.4,
+        description:
+          'One tight hairpin turns roughly 170 degrees.',
+      },
+      {
+        id: 'pinery-canyon-164-hairpin',
+        label: 'Pinery Canyon sharp hairpin',
+        startKm: 23.3,
+        endKm: 23.7,
+        description:
+          'One sharp hairpin turns roughly 165 degrees.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 25681 — Rim Road (FR 300 — Mogollon Rim Dirt)
+  'ddfd0d3c-a0c8-4198-ba24-a791d51122ff': {
+    reviewedDistanceKm: 69.77,
+    hash: '1c820f4c239667483b44bc1bd2512dbe1f3ac3183ebb9a149b32a02a29d5201a',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'rim-road-west-sharp-bend',
+        label: 'Rim Road sharp bend',
+        startKm: 1.3,
+        endKm: 1.7,
+        description:
+          'One sharp bend turns roughly 125 degrees.',
+      },
+      {
+        id: 'rim-road-mid-sharp-bend',
+        label: 'Rim Road tight corner',
+        startKm: 13.2,
+        endKm: 13.6,
+        description:
+          'One tight corner turns roughly 130 degrees.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 13753 — Montezuma Pass (Coronado National Memorial)
+  '6bda0352-863f-4457-99c0-869b3891a655': {
+    reviewedDistanceKm: 5.99,
+    hash: '7c3c6e35039e242082a76fdd1b2693b8e8f6d93a141b8b017e015d6528f8c7e8',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'montezuma-pass-164-hairpin',
+        label: 'Montezuma Pass tight hairpin',
+        startKm: 3.7,
+        endKm: 4.1,
+        description:
+          'One tight hairpin turns roughly 165 degrees.',
+      },
+      {
+        id: 'montezuma-pass-160-hairpin',
+        label: 'Montezuma Pass hairpin',
+        startKm: 5.0,
+        endKm: 5.4,
+        description:
+          'One hairpin turns roughly 160 degrees.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 16298 — Middlemarch Road (Dragoon Mountains)
+  '25163671-5f17-4f3f-a18a-27b59b37d491': {
+    reviewedDistanceKm: 33.2,
+    hash: 'a3ecb74af5f8574a3a5a6e8f2309ee2457639cffd91efacfd98c6d2f49653e0e',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'middlemarch-bend-cluster',
+        label: 'Middlemarch grouped bends',
+        startKm: 23.3,
+        endKm: 24.6,
+        description:
+          'Three bends turn roughly 80 to 100 degrees.',
+      },
+      {
+        id: 'middlemarch-angled-corner',
+        label: 'Middlemarch sharp corner',
+        startKm: 30.9,
+        endKm: 31.3,
+        description:
+          'One sharp corner turns roughly 75 degrees.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 55734 — South Mountain Summit Road
+  'ade28889-53a3-4b2b-b0e5-b21dfd3b1177': {
+    reviewedDistanceKm: 9.46,
+    hash: 'd6375097c78222a9a8fac8a91a20f6332ba09495c1daed8d5a667d10b58550f3',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'south-mountain-108-bend',
+        label: 'South Mountain sharp bend',
+        startKm: 6.0,
+        endKm: 6.4,
+        description:
+          'One sharp bend turns roughly 110 degrees.',
+      },
+      {
+        id: 'south-mountain-109-bend',
+        label: 'South Mountain tight corner',
+        startKm: 7.1,
+        endKm: 7.5,
+        description:
+          'One tight corner turns roughly 110 degrees.',
+      },
+    ],
+  },
+  // ADOT All Roads Network object 600 — Harquahala Peak Scenic Backway
+  '1ae124fa-ebea-4daa-9c99-4b7c6e25b3dc': {
+    reviewedDistanceKm: 16.29,
+    hash: '8f04ac732268af8afc4a2d09db5e4574d2a9c0488ae423c06a9b17d1654654ef',
+    sourceUrl: TECHNICAL_ALL_ROADS_SOURCE_URL,
+    sections: [
+      {
+        id: 'harquahala-isolated-bend',
+        label: 'Harquahala tight switchback',
+        startKm: 8.5,
+        endKm: 8.9,
+        description:
+          'One tight hairpin turns roughly 150 degrees.',
+      },
+      {
+        id: 'harquahala-triple-hairpins',
+        label: 'Harquahala hairpin cluster',
+        startKm: 13.0,
+        endKm: 14.2,
+        description:
+          'Three hairpins turn roughly 140 to 150 degrees.',
       },
     ],
   },
@@ -185,7 +404,7 @@ export async function resolveTechnicalFallback(
 }
 
 /**
- * Loads derived read-only technical section fallback data for the 2 known public routes.
+ * Loads derived read-only technical section fallback data for the 11 known public routes.
  * Performs no external network requests and keeps unknown/private route IDs local.
  * Fails closed to null when unavailable, missing, stale, invalid, or aborted.
  */
