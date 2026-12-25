@@ -83,7 +83,7 @@ test('loadState defaults Supabase auth metadata toggles, falls back when activit
       return chain;
     },
     rpc: async (name: string) => {
-      if (name === 'route_activity_timestamps') {
+      if (name === 'current_rider_profile' || name === 'route_activity_timestamps') {
         return { data: null, error: { message: 'Missing RPC', code: 'PGRST202' } };
       }
       return { data: null, error: null };
@@ -137,6 +137,22 @@ test('loadState maps aggregate server activity timestamps without private identi
       return chain;
     },
     rpc: async (name: string) => {
+      if (name === 'current_rider_profile') {
+        return {
+          data: [
+            {
+              id: 'u1',
+              username: 'rider1',
+              created_at: '2025-01-01T00:00:00Z',
+              avatar_url: null,
+              location: null,
+              theme: 'light',
+              distance_unit: 'km',
+            },
+          ],
+          error: null,
+        };
+      }
       if (name === 'route_activity_timestamps') {
         return {
           data: [
@@ -157,6 +173,8 @@ test('loadState maps aggregate server activity timestamps without private identi
 
   const state = await loadState(mockClient, user);
   assert.equal(state.activitySupport, true);
+  assert.equal(state.users[0].theme, 'light');
+  assert.equal(state.users[0].distanceUnit, 'km');
   assert.equal(state.users[0].useCurrentLocation, false);
   assert.equal(state.users[0].autoRoadRouting, true);
   assert.deepEqual(state.serverActivity?.r1, {

@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Bookmark, Check, LocateFixed, MapPin, Search, Navigation } from 'lucide-react';
 import { useApp } from '../context/AppStore';
+import { useRideQueue } from '../context/RideQueueContext';
 import { RouteCard } from '../components/RouteCard';
 import { RouteImage } from '../components/RouteImage';
+import { HomePersonalization } from '../components/HomePersonalization';
 import { formatDistance, formatDuration, formatElevation, lookupAddressOnline } from '../lib/geo';
 import {
   formatDifficultyLabel,
@@ -17,16 +19,21 @@ import { HOME_RADIUS_KM, HOME_RADIUS_MILES, selectHomeRoutes } from '../lib/near
 export function Home() {
   const {
     state,
+    activeUser,
     distanceUnit,
     activeLocation,
     activityMap,
     useCurrentLocation,
+    homeScope,
+    retryHomeLoad,
+    hydrateHomeRouteIds,
     getRouteStats,
     toggleBookmark,
     setManualLocation,
     requestGpsLocation,
     tryAutoGpsOnHome,
   } = useApp();
+  const { queue } = useRideQueue();
   const navigate = useNavigate();
 
   const [selectedId, setSelectedId] = useState<string>('');
@@ -41,6 +48,16 @@ export function Home() {
   useEffect(() => {
     tryAutoGpsOnHome();
   }, [tryAutoGpsOnHome]);
+
+  // Forward signed-in My List queue route IDs so scoped live Home hydrates them in capped batches.
+  const queueRouteKey = useMemo(
+    () => queue.items.map((item) => item.routeId).join('|'),
+    [queue.items],
+  );
+  useEffect(() => {
+    if (!homeScope.active || !activeUser?.id || !queueRouteKey) return;
+    void hydrateHomeRouteIds(queueRouteKey.split('|'));
+  }, [homeScope.active, activeUser?.id, queueRouteKey, hydrateHomeRouteIds]);
 
   const homeSelection = useMemo(
     () => selectHomeRoutes(state.routes, activeLocation?.coords ?? null, activityMap),
@@ -269,27 +286,57 @@ export function Home() {
               <span className="stage-rule" aria-hidden="true" />
               <span>Local Routes · Within {radiusLabel}</span>
             </div>
-            <h1 className="hero-title" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
-              {homeSelection.hasOrigin
-                ? `No routes within ${radiusLabel} of ${activeLocation?.label}`
-                : 'Set your location to see nearby routes'}
-            </h1>
-            <p style={{ margin: 0, color: 'rgba(244, 236, 225, 0.82)', maxWidth: '52ch' }}>
-              {homeSelection.hasOrigin
-                ? `Home only shows routes starting within ${radiusLabel} of your chosen origin. Try another city or ZIP code below, or browse every route in Explore.`
-                : useCurrentLocation
-                  ? `Allow browser location, enter a city or ZIP code below, or save a home base in your profile to load routes within ${radiusLabel}.`
-                  : 'Automatic current location is turned off in your profile. Enter a city or ZIP code below, tap Near me, or browse every route in Explore.'}
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'center' }}>
-              <button type="button" className="btn btn-primary" onClick={handleUseGps} disabled={gpsLoading}>
-                <LocateFixed size={15} aria-hidden="true" />
-                <span>{gpsLoading ? 'Locating...' : 'Use current location'}</span>
-              </button>
-              <Link to="/search" className="btn btn-hero-secondary">
-                Explore all routes
-              </Link>
-            </div>
+            {homeScope.active && homeScope.nearbyOriginKey && homeScope.nearbyLoading ? (
+              <>
+                <h1 className="hero-title" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }} role="status">
+                  Loading nearby routes…
+                </h1>
+                <p style={{ margin: 0, color: 'rgba(244, 236, 225, 0.82)', maxWidth: '52ch' }}>
+                  Fetching bounded route summaries within {radiusLabel} of {activeLocation?.label ?? 'your origin'}.
+                </p>
+              </>
+            ) : homeScope.active && homeScope.nearbyOriginKey && homeScope.nearbyError ? (
+              <>
+                <h1 className="hero-title" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
+                  Could not load nearby routes
+                </h1>
+                <p role="alert" style={{ margin: 0, color: 'rgba(244, 236, 225, 0.82)', maxWidth: '52ch' }}>
+                  {homeScope.nearbyError}
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'center' }}>
+                  <button type="button" className="btn btn-primary" onClick={retryHomeLoad}>
+                    Retry
+                  </button>
+                  <Link to="/search" className="btn btn-hero-secondary">
+                    Explore all routes
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className="hero-title" style={{ fontSize: 'clamp(2.2rem, 6vw, 4rem)' }}>
+                  {homeSelection.hasOrigin
+                    ? `No routes within ${radiusLabel} of ${activeLocation?.label}`
+                    : 'Set your location to see nearby routes'}
+                </h1>
+                <p style={{ margin: 0, color: 'rgba(244, 236, 225, 0.82)', maxWidth: '52ch' }}>
+                  {homeSelection.hasOrigin
+                    ? `Home only shows routes starting within ${radiusLabel} of your chosen origin. Try another city or ZIP code below, or browse every route in Explore.`
+                    : useCurrentLocation
+                      ? `Allow browser location, enter a city or ZIP code below, or save a home base in your profile to load routes within ${radiusLabel}.`
+                      : 'Automatic current location is turned off in your profile. Enter a city or ZIP code below, tap Near me, or browse every route in Explore.'}
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', justifyContent: 'center' }}>
+                  <button type="button" className="btn btn-primary" onClick={handleUseGps} disabled={gpsLoading}>
+                    <LocateFixed size={15} aria-hidden="true" />
+                    <span>{gpsLoading ? 'Locating...' : 'Use current location'}</span>
+                  </button>
+                  <Link to="/search" className="btn btn-hero-secondary">
+                    Explore all routes
+                  </Link>
+                </div>
+              </>
+            )}
           </div>
         </section>
       )}
@@ -347,8 +394,18 @@ export function Home() {
               {locationFeedback}
             </p>
           )}
+          {homeScope.active && (homeScope.collectionsError || (homeScope.nearbyError && nearbyRoutes.length > 0)) && (
+            <div role="alert" style={{ marginTop: '0.65rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem', fontSize: '0.82rem', color: 'var(--warn)' }}>
+              <span>{homeScope.nearbyError || homeScope.collectionsError}</span>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={retryHomeLoad}>
+                Retry
+              </button>
+            </div>
+          )}
         </div>
       </section>
+
+      <HomePersonalization onRequestGps={() => void handleUseGps()} gpsLoading={gpsLoading} />
 
       <section className="section">
         <div className="container">
@@ -358,9 +415,13 @@ export function Home() {
               <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.92rem' }}>
                 {!homeSelection.hasOrigin
                   ? `Set your origin above to view local community activity within ${radiusLabel}.`
-                  : homeSelection.inRadiusCount === 0
-                    ? `No routes start within ${radiusLabel} of ${activeLocation?.label}.`
-                    : `Latest community activity across ${homeSelection.inRadiusCount} route${homeSelection.inRadiusCount === 1 ? '' : 's'} within ${radiusLabel} of ${activeLocation?.label}.`}
+                  : homeScope.active && homeScope.nearbyLoading && boardRoutes.length === 0
+                    ? `Loading local community activity within ${radiusLabel} of ${activeLocation?.label}…`
+                    : homeSelection.inRadiusCount === 0
+                      ? `No routes start within ${radiusLabel} of ${activeLocation?.label}.`
+                      : homeScope.active && homeScope.nearbyTruncated && homeScope.nearbyTotal > homeSelection.inRadiusCount
+                        ? `Latest community activity across the nearest ${homeSelection.inRadiusCount} of ${homeScope.nearbyTotal} routes within ${radiusLabel} of ${activeLocation?.label}. Open Explore for all matches.`
+                        : `Latest community activity across ${homeSelection.inRadiusCount} route${homeSelection.inRadiusCount === 1 ? '' : 's'} within ${radiusLabel} of ${activeLocation?.label}.`}
               </p>
             </div>
             <Link to="/search" className="btn btn-secondary btn-sm">
@@ -376,16 +437,26 @@ export function Home() {
             </div>
           ) : (
             <div className="panel" style={{ textAlign: 'center', padding: '2.5rem 1rem', display: 'grid', gap: '0.85rem', justifyItems: 'center' }}>
-              <p style={{ margin: 0, color: 'var(--ink-muted)', maxWidth: '48ch' }}>
-                {homeSelection.hasOrigin
-                  ? `We did not find routes starting within ${radiusLabel} of ${activeLocation?.label}. Change your origin or browse all routes without distance limits in Explore.`
-                  : 'Choose a city, ZIP code, or allow location access to see routes near you.'}
+              <p style={{ margin: 0, color: 'var(--ink-muted)', maxWidth: '48ch' }} role={homeScope.active && homeScope.nearbyLoading ? 'status' : undefined}>
+                {homeScope.active && homeScope.nearbyOriginKey && homeScope.nearbyLoading
+                  ? `Loading routes within ${radiusLabel} of ${activeLocation?.label}…`
+                  : homeScope.active && homeScope.nearbyOriginKey && homeScope.nearbyError
+                    ? `Unable to load nearby routes: ${homeScope.nearbyError}`
+                    : homeSelection.hasOrigin
+                      ? `We did not find routes starting within ${radiusLabel} of ${activeLocation?.label}. Change your origin or browse all routes without distance limits in Explore.`
+                      : 'Choose a city, ZIP code, or allow location access to see routes near you.'}
               </p>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                <button type="button" className="btn btn-secondary btn-sm" onClick={handleUseGps} disabled={gpsLoading}>
-                  <LocateFixed size={14} aria-hidden="true" />
-                  Near me
-                </button>
+                {homeScope.active && homeScope.nearbyOriginKey && homeScope.nearbyError ? (
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={retryHomeLoad}>
+                    Retry
+                  </button>
+                ) : (
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={handleUseGps} disabled={gpsLoading}>
+                    <LocateFixed size={14} aria-hidden="true" />
+                    Near me
+                  </button>
+                )}
                 <Link to="/search" className="btn btn-primary btn-sm">
                   Open Explore
                 </Link>

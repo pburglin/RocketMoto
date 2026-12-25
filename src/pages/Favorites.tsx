@@ -4,7 +4,7 @@ import { useApp } from '../context/AppStore';
 import { RouteCard } from '../components/RouteCard';
 
 export function Favorites() {
-  const { state, activeUser } = useApp();
+  const { state, activeUser, personalScope, retryPersonalLoad } = useApp();
 
   if (!activeUser) {
     return (
@@ -22,6 +22,8 @@ export function Favorites() {
 
   const savedIds = state.bookmarks[activeUser.id] ?? [];
   const savedRoutes = state.routes.filter((r) => savedIds.includes(r.id));
+  const isLoadingInitial = personalScope.active && personalScope.loading && savedRoutes.length === 0;
+  const displayCount = isLoadingInitial ? savedIds.length : savedRoutes.length;
 
   return (
     <div className="container section">
@@ -29,7 +31,9 @@ export function Favorites() {
         <div>
           <h1 className="section-title">Saved Routes</h1>
           <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
-            {savedRoutes.length} bookmarked for {activeUser.displayName}.
+            {isLoadingInitial && savedIds.length === 0
+              ? `Loading saved routes for ${activeUser.displayName}…`
+              : `${displayCount} bookmarked for ${activeUser.displayName}.`}
           </p>
         </div>
         <Link to="/search" className="btn btn-secondary btn-sm">
@@ -37,11 +41,34 @@ export function Favorites() {
         </Link>
       </div>
 
+      {personalScope.active && personalScope.error && (
+        <div
+          role="alert"
+          className="notice notice-warn"
+          style={{ marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}
+        >
+          <span>Could not load all saved routes: {personalScope.error}</span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={retryPersonalLoad}>
+            Retry
+          </button>
+        </div>
+      )}
+
+      {personalScope.active && personalScope.truncated && (
+        <div className="notice" style={{ marginBottom: '1rem' }}>
+          Showing the first batch cap of your saved routes. Older saves beyond the batch limit are not shown in this view.
+        </div>
+      )}
+
       {savedRoutes.length > 0 ? (
         <div className="route-grid">
           {savedRoutes.map((route) => (
             <RouteCard key={route.id} route={route} />
           ))}
+        </div>
+      ) : isLoadingInitial ? (
+        <div className="panel" role="status" style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--ink-muted)' }}>
+          Loading saved routes…
         </div>
       ) : (
         <div className="panel" style={{ textAlign: 'center', padding: '3rem 1rem' }}>

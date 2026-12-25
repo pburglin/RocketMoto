@@ -30,6 +30,7 @@ test('v2 worker cleans up targeted legacy caches without unregistering or cleari
         'rocketmoto-static-v3',
         'rocketmoto-offline-v0',
         'rocketmoto-offline-v1',
+        'rocketmoto-offline-v2',
         'other',
         'rocketmoto-v2-extra',
       ],
@@ -48,11 +49,12 @@ test('v2 worker cleans up targeted legacy caches without unregistering or cleari
   }
 
   assert.deepEqual(actions, [
-    'put:rocketmoto-offline-v1:/offline.html',
+    'put:rocketmoto-offline-v2:/offline.html',
     'skipWaiting',
     'delete:rocketmoto-v2',
     'delete:rocketmoto-static-v3',
     'delete:rocketmoto-offline-v0',
+    'delete:rocketmoto-offline-v1',
     'claim',
   ]);
   assert.equal(actions.includes('unregister'), false);

@@ -1,21 +1,33 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
-import { LocateFixed, MapPin, Search, X } from 'lucide-react';
+import { Columns2, List, LocateFixed, Map as MapIcon, MapPin, Search, X } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteCard } from '../components/RouteCard';
+import { ExploreMap, type ExploreMapViewport } from '../components/ExploreMap';
+import '../components/ExploreDiscovery.css';
 import { db } from '../lib/backend';
 import {
   createExploreRequestGuard,
   dedupeExploreEntries,
+  entryToMapPin,
   EXPLORE_DEBOUNCE_MS,
+  EXPLORE_MAX_MAP_PINS,
   EXPLORE_PAGE_SIZE,
-  fetchExplorePage,
+  fetchExploreBoundedPage,
   paginateExploreMemory,
   type ExploreFilters,
+  type ExploreQuerySource,
   type ExploreRouteEntry,
   type ExploreSortOption,
   type ExploreSurfaceFilter,
 } from '../lib/explore';
+import {
+  dedupeMapPins,
+  formatBoundsParam,
+  type ExploreBounds,
+  type ExploreMapPin,
+  type ExploreViewMode,
+} from '../lib/exploreMap';
 import {
   clearExplorePrefs,
   EXPLORE_ALLOWED_TAGS,
@@ -33,14 +45,22 @@ import {
   type ExploreScrollSnapshot,
 } from '../lib/exploreScroll';
 import { lookupAddressOnline } from '../lib/geo';
-import type { RouteTag } from '../types';
+import type { LatLng, RouteTag } from '../types';
 
 const ALL_TAGS: readonly RouteTag[] = EXPLORE_ALLOWED_TAGS;
+type SheetSnap = 'collapsed' | 'half' | 'expanded';
+
+const SHEET_ORDER: readonly SheetSnap[] = ['collapsed', 'half', 'expanded'];
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 /**
  * Outer wrapper keys the inner Explore view by active rider ID (or 'guest').
  * Switching users physically unmounts the previous rider's state so old criteria,
- * URL state, or in-flight origin lookups can never leak into the new user's key.
+ * bounds, map position, URL state, or in-flight lookups can never leak across accounts.
  */
 export function SearchResults() {
   const { activeUser } = useApp();
@@ -72,6 +92,7 @@ function SearchResultsInner({
   const {
     state,
     distanceUnit,
+    theme,
     activeLocation,
     getRouteStats,
     setManualLocation,
@@ -113,8 +134,21 @@ function SearchResultsInner({
   const [sortBy, setSortBy] = useState<ExploreSortOption>(initialPrefs.sortBy);
   const [hideCompleted, setHideCompleted] = useState(initialPrefs.hideCompleted);
   const [originPref, setOriginPref] = useState<ExploreOriginPref>(initialPrefs.origin);
+  const [activeBounds, setActiveBounds] = useState<ExploreBounds | null>(initialPrefs.bounds ?? null);
+  const [mapCenter, setMapCenter] = useState<LatLng | null>(initialPrefs.mapCenter ?? null);
+  const [mapZoom, setMapZoom] = useState<number | null>(initialPrefs.mapZoom ?? null);
+  const [viewMode, setViewMode] = useState<ExploreViewMode>(initialPrefs.viewMode ?? 'split');
+  const [sheetSnap, setSheetSnap] = useState<SheetSnap>('half');
+
   const [locationInput, setLocationInput] = useState('');
   const [locationMsg, setLocationMsg] = useState<string | null>(null);
+
+  // Card <-> Map sync state
+  const [selectedRouteId, setSelectedRouteId] = useState<string | null>(null);
+  const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
+  const [focusRequest, setFocusRequest] = useState<{ routeId: string; lat: number; lng: number; seq: number } | null>(null);
+  const focusSeqRef = useRef(0);
+  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 
   // Only persist when the user explicitly changes criteria or arrives with an explicit incoming query.
   const shouldPersistRef = useRef(initialMountRef.current.shouldPersistOnMount);
@@ -128,8 +162,12 @@ function SearchResultsInner({
     };
   }, []);
 
-  // Paginated feed state
+  // Paginated feed + compact map pins state
   const [items, setItems] = useState<ExploreRouteEntry[]>([]);
+  const [pins, setPins] = useState<ExploreMapPin[]>([]);
+  const [pinsTruncated, setPinsTruncated] = useState(false);
+  const [querySource, setQuerySource] = useState<ExploreQuerySource | null>(null);
+  const [sourceNotice, setSourceNotice] = useState<string | null>(null);
   const [total, setTotal] = useState(0);
   const [nextOffset, setNextOffset] = useState(0);
   const [hasMore, setHasMore] = useState(false);
@@ -146,14 +184,15 @@ function SearchResultsInner({
   const hasMoreRef = useRef(hasMore);
   const nextOffsetRef = useRef(nextOffset);
   const itemsLengthRef = useRef(items.length);
+  const selectedRouteIdRef = useRef(selectedRouteId);
   loadingRef.current = loading;
   loadingMoreRef.current = loadingMore;
   hasMoreRef.current = hasMore;
   nextOffsetRef.current = nextOffset;
   itemsLengthRef.current = items.length;
+  selectedRouteIdRef.current = selectedRouteId;
 
-  // On browser Back (POP) to Explore, remember the saved scroll position and loaded item count
-  // so we can fetch enough pages and restore vertical scroll seamlessly.
+  // On browser Back (POP) to Explore, remember the saved scroll position, loaded count, and selected route.
   const pendingScrollRestoreRef = useRef<ExploreScrollSnapshot | null>(null);
   const scrollInitCheckedRef = useRef(false);
   if (!scrollInitCheckedRef.current) {
@@ -164,7 +203,6 @@ function SearchResultsInner({
   }
 
   // Apply persisted origin once on mount without overwriting an explicit manual origin with GPS/profile.
-  // If we just switched users and the new user has no manual origin, clear the previous user's manualLocation.
   useEffect(() => {
     if (restoringOriginRef.current) return;
     restoringOriginRef.current = true;
@@ -202,6 +240,7 @@ function SearchResultsInner({
 
   const sortedTags = useMemo(() => Array.from(selectedTags).sort(), [selectedTags]);
   const tagsKey = sortedTags.join(',');
+  const boundsKey = activeBounds ? formatBoundsParam(activeBounds) : '';
 
   // Persist explicit criteria immediately for the active rider/guest (never stores exact GPS coords).
   useEffect(() => {
@@ -215,8 +254,28 @@ function SearchResultsInner({
       sortBy,
       hideCompleted,
       origin: originPref,
+      bounds: activeBounds,
+      mapCenter,
+      mapZoom,
+      viewMode,
     });
-  }, [activeUserId, query, tagsKey, surface, maxFromUser, maxRouteLength, sortBy, hideCompleted, originPref, sortedTags]);
+  }, [
+    activeUserId,
+    query,
+    tagsKey,
+    surface,
+    maxFromUser,
+    maxRouteLength,
+    sortBy,
+    hideCompleted,
+    originPref,
+    sortedTags,
+    boundsKey,
+    activeBounds,
+    mapCenter,
+    mapZoom,
+    viewMode,
+  ]);
 
   // Sync URL query params with a user-scoped history marker so returning via Back
   // never lets an obsolete URL overwrite newer preferences or resurrect cleared filters.
@@ -228,6 +287,8 @@ function SearchResultsInner({
     if (surface !== 'all') next.set('surface', surface);
     if (sortBy !== 'distance') next.set('sort', sortBy);
     if (hideCompleted) next.set('hideDone', '1');
+    if (activeBounds) next.set('bbox', formatBoundsParam(activeBounds));
+    if (viewMode !== 'split') next.set('view', viewMode);
     sortedTags.forEach((tag) => next.append('tag', tag));
     const currentState = (location.state && typeof location.state === 'object'
       ? location.state
@@ -240,7 +301,21 @@ function SearchResultsInner({
         state: { exploreSynced: true, userId: activeUserId },
       });
     }
-  }, [query, maxFromUser, maxRouteLength, surface, sortBy, hideCompleted, sortedTags, searchParams, setSearchParams, activeUserId, location.state]);
+  }, [
+    query,
+    maxFromUser,
+    maxRouteLength,
+    surface,
+    sortBy,
+    hideCompleted,
+    sortedTags,
+    activeBounds,
+    viewMode,
+    searchParams,
+    setSearchParams,
+    activeUserId,
+    location.state,
+  ]);
 
   // Synchronous effective origin: explicit persisted manual origin wins immediately on mount.
   const effectiveOrigin = useMemo(() => {
@@ -297,9 +372,24 @@ function SearchResultsInner({
         distanceUnit,
         originLat,
         originLng,
+        bounds: boundsKey,
         userId: activeUserId,
       }),
-    [debouncedQuery, tagsKey, surface, maxFromUser, maxRouteLength, sortBy, hideCompleted, signedIn, distanceUnit, originLat, originLng, activeUserId],
+    [
+      debouncedQuery,
+      tagsKey,
+      surface,
+      maxFromUser,
+      maxRouteLength,
+      sortBy,
+      hideCompleted,
+      signedIn,
+      distanceUnit,
+      originLat,
+      originLng,
+      boundsKey,
+      activeUserId,
+    ],
   );
 
   const filterKeyRef = useRef(filterKey);
@@ -331,32 +421,60 @@ function SearchResultsInner({
             ? pendingRestore.loadedCount
             : EXPLORE_PAGE_SIZE;
 
-        const fetchSinglePage = (pageOffset: number) =>
+        const fetchSinglePage = (pageOffset: number, includePins: boolean) =>
           db
-            ? fetchExplorePage(db, {
+            ? fetchExploreBoundedPage(db, {
                 filters: activeFilters,
                 origin: originCoords,
+                bounds: activeBounds,
                 offset: pageOffset,
                 limit: EXPLORE_PAGE_SIZE,
+                includeMapPins: includePins,
+                maxPins: EXPLORE_MAX_MAP_PINS,
               })
             : Promise.resolve(
-                paginateExploreMemory(demoEntriesRef.current, activeFilters, pageOffset, EXPLORE_PAGE_SIZE),
+                paginateExploreMemory(
+                  demoEntriesRef.current,
+                  activeFilters,
+                  pageOffset,
+                  EXPLORE_PAGE_SIZE,
+                  {
+                    bounds: activeBounds,
+                    includeMapPins: includePins,
+                    maxPins: EXPLORE_MAX_MAP_PINS,
+                  },
+                ),
               );
 
         let collected: ExploreRouteEntry[] = [];
+        let pagePins: ExploreMapPin[] | undefined;
+        let pagePinsTruncated = false;
+        let pageSource: ExploreQuerySource | null = null;
+        let pageNotice: string | null = null;
         let pageTotal = 0;
         let pageHasMore = false;
         let cursor = offset;
+        let isFirstCall = true;
 
         for (;;) {
-          const result = await fetchSinglePage(cursor);
+          const result = await fetchSinglePage(cursor, !append && isFirstCall);
           if (!requestGuardRef.current.isCurrent(token) || expectedGen !== filterGenerationRef.current) {
             return;
           }
+          if (isFirstCall && !append && result.pins) {
+            pagePins = result.pins;
+            pagePinsTruncated = Boolean(result.pinsTruncated);
+          } else if (!append && result.source === 'rpc_page') {
+            pagePins = dedupeMapPins(pagePins ?? [], result.items.map(entryToMapPin));
+            pagePinsTruncated = Boolean(result.hasMore);
+          }
+          pageSource = result.source ?? pageSource;
+          pageNotice = result.notice ?? pageNotice;
           collected = dedupeExploreEntries(collected, result.items);
           pageTotal = result.total;
           pageHasMore = result.hasMore;
           cursor += result.items.length;
+          isFirstCall = false;
 
           if (
             append ||
@@ -372,6 +490,15 @@ function SearchResultsInner({
         nextOffsetRef.current = updatedOffset;
         hasMoreRef.current = pageHasMore;
         setItems((prev) => (append ? dedupeExploreEntries(prev, collected) : collected));
+        if (!append) {
+          setPins(pagePins ?? collected.map(entryToMapPin));
+          setPinsTruncated(pagePinsTruncated);
+        } else if (pageSource === 'rpc_page') {
+          // Legacy page RPC pins grow only with loaded pages.
+          setPins((prev) => dedupeMapPins(prev, collected.map(entryToMapPin)));
+        }
+        setQuerySource(pageSource);
+        setSourceNotice(pageNotice);
         setTotal(pageTotal);
         setNextOffset(updatedOffset);
         setHasMore(pageHasMore);
@@ -386,6 +513,8 @@ function SearchResultsInner({
           nextOffsetRef.current = 0;
           hasMoreRef.current = false;
           setItems([]);
+          setPins([]);
+          setPinsTruncated(false);
           setTotal(0);
           setNextOffset(0);
           setHasMore(false);
@@ -403,10 +532,10 @@ function SearchResultsInner({
         }
       }
     },
-    [activeFilters, originCoords],
+    [activeFilters, originCoords, activeBounds],
   );
 
-  // Reset and load first page whenever filters/sort/origin/unit/demo catalog change
+  // Reset and load first page whenever filters/sort/origin/bounds/unit/demo catalog change
   useEffect(() => {
     filterGenerationRef.current += 1;
     const gen = filterGenerationRef.current;
@@ -416,7 +545,7 @@ function SearchResultsInner({
     };
   }, [filterKey, demoCatalogKey, loadPage]);
 
-  // Apply pending scroll restoration once restored items are rendered in the DOM.
+  // Apply pending scroll & selected-route restoration once restored items are rendered in the DOM.
   useEffect(() => {
     const pending = pendingScrollRestoreRef.current;
     if (!pending || loading) return;
@@ -425,6 +554,9 @@ function SearchResultsInner({
       return;
     }
     const targetY = pending.scrollY;
+    if (pending.selectedRouteId) {
+      setSelectedRouteId(pending.selectedRouteId);
+    }
     pendingScrollRestoreRef.current = null;
     if (targetY <= 0) return;
     const raf1 = window.requestAnimationFrame(() => {
@@ -436,16 +568,20 @@ function SearchResultsInner({
     return () => window.cancelAnimationFrame(raf1);
   }, [loading, items.length, filterKey]);
 
-  // Continuously save vertical scroll position and loaded page count for Back navigation.
+  // Continuously save vertical scroll position, loaded count, and selected route for Back navigation.
   useEffect(() => {
     let rafId: number | null = null;
     const persistScroll = () => {
       if (pendingScrollRestoreRef.current || loadingRef.current || itemsLengthRef.current === 0) return;
-      saveExploreScrollSnapshot(activeUserId, {
+      const snapshot: ExploreScrollSnapshot = {
         filterKey: filterKeyRef.current,
         scrollY: window.scrollY || 0,
         loadedCount: Math.max(EXPLORE_PAGE_SIZE, itemsLengthRef.current),
-      });
+      };
+      if (selectedRouteIdRef.current) {
+        snapshot.selectedRouteId = selectedRouteIdRef.current;
+      }
+      saveExploreScrollSnapshot(activeUserId, snapshot);
     };
     const onScroll = () => {
       if (rafId !== null) return;
@@ -498,6 +634,65 @@ function SearchResultsInner({
     return () => observer.disconnect();
   }, [filterKey, hasMore, loading, loadingMore, error, loadMoreError, loadPage]);
 
+  const handleSelectPin = useCallback((pin: ExploreMapPin | null) => {
+    if (!pin) {
+      setSelectedRouteId(null);
+      return;
+    }
+    setSelectedRouteId(pin.id);
+    const cardEl = cardRefs.current.get(pin.id);
+    if (cardEl && viewMode !== 'map') {
+      cardEl.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
+    }
+  }, [viewMode]);
+
+  const handleLocateCard = useCallback((route: ExploreRouteEntry['route']) => {
+    shouldPersistRef.current = true;
+    setSelectedRouteId(route.id);
+    focusSeqRef.current += 1;
+    setFocusRequest({
+      routeId: route.id,
+      lat: route.startPoint.lat,
+      lng: route.startPoint.lng,
+      seq: focusSeqRef.current,
+    });
+    if (viewMode === 'list') {
+      setViewMode('split');
+    }
+    setSheetSnap('half');
+  }, [viewMode]);
+
+  const handleSearchArea = useCallback((bounds: ExploreBounds) => {
+    shouldPersistRef.current = true;
+    setActiveBounds(bounds);
+  }, []);
+
+  const handleClearArea = useCallback(() => {
+    shouldPersistRef.current = true;
+    setActiveBounds(null);
+  }, []);
+
+  const handleViewportChange = useCallback((viewport: ExploreMapViewport) => {
+    if (!viewport.userMoved) return;
+    shouldPersistRef.current = true;
+    setMapCenter(viewport.center);
+    setMapZoom(viewport.zoom);
+  }, []);
+
+  const handleSheetKeyDown = (e: React.KeyboardEvent) => {
+    const idx = SHEET_ORDER.indexOf(sheetSnap);
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSheetSnap(SHEET_ORDER[Math.min(SHEET_ORDER.length - 1, idx + 1)]);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSheetSnap(SHEET_ORDER[Math.max(0, idx - 1)]);
+    }
+  };
+
   const toggleTag = (tag: RouteTag) => {
     shouldPersistRef.current = true;
     setSelectedTags((prev) => {
@@ -521,6 +716,8 @@ function SearchResultsInner({
     setSortBy('distance');
     setHideCompleted(false);
     setOriginPref(null);
+    setActiveBounds(null);
+    setSelectedRouteId(null);
     setLocationInput('');
     setLocationMsg(null);
     clearManualLocation({ silent: true });
@@ -575,14 +772,20 @@ function SearchResultsInner({
     sortBy !== 'distance' ||
     hideCompleted ||
     originPref !== null ||
+    Boolean(activeBounds) ||
     Boolean(state.manualLocation);
 
+  const cycleSheetSnap = () => {
+    const idx = SHEET_ORDER.indexOf(sheetSnap);
+    setSheetSnap(SHEET_ORDER[(idx + 1) % SHEET_ORDER.length]);
+  };
+
   return (
-    <div className="container section">
-      <div className="section-header">
+    <div className="container explore-page">
+      <div className="explore-header">
         <div>
           <h1 className="section-title">Explore Routes</h1>
-          <p style={{ margin: '0.35rem 0 0', color: 'var(--ink-muted)', fontSize: '0.9rem' }} aria-live="polite">
+          <p className="explore-header-meta" aria-live="polite">
             {loading && items.length === 0 ? (
               'Loading routes…'
             ) : (
@@ -590,20 +793,78 @@ function SearchResultsInner({
                 Showing <strong className="tabular">{items.length}</strong> of{' '}
                 <strong className="tabular">{total}</strong> routes
                 {effectiveOrigin && ` · Origin: ${effectiveOrigin.label}`}
+                {activeBounds && (
+                  <>
+                    {' '}
+                    <span className="explore-active-area-pill">
+                      Map area filter
+                      <button
+                        type="button"
+                        onClick={handleClearArea}
+                        aria-label="Clear map area filter"
+                        style={{ background: 'transparent', border: 'none', padding: 0, display: 'inline-grid', color: 'inherit' }}
+                      >
+                        <X size={12} aria-hidden="true" />
+                      </button>
+                    </span>
+                  </>
+                )}
               </>
             )}
           </p>
         </div>
-        {hasFilters && (
-          <button type="button" className="btn btn-ghost btn-sm" onClick={resetFilters}>
-            <X size={14} aria-hidden="true" />
-            Clear filters
-          </button>
-        )}
+
+        <div className="explore-header-actions">
+          <div className="explore-view-toggle" role="group" aria-label="Explore view mode">
+            <button
+              type="button"
+              className={`explore-view-btn explore-view-btn-split${viewMode === 'split' ? ' active' : ''}`}
+              aria-pressed={viewMode === 'split'}
+              onClick={() => {
+                shouldPersistRef.current = true;
+                setViewMode('split');
+              }}
+            >
+              <Columns2 size={14} aria-hidden="true" />
+              Split
+            </button>
+            <button
+              type="button"
+              className={`explore-view-btn${viewMode === 'list' ? ' active' : ''}`}
+              aria-pressed={viewMode === 'list'}
+              onClick={() => {
+                shouldPersistRef.current = true;
+                setViewMode('list');
+              }}
+            >
+              <List size={14} aria-hidden="true" />
+              List
+            </button>
+            <button
+              type="button"
+              className={`explore-view-btn${viewMode === 'map' ? ' active' : ''}`}
+              aria-pressed={viewMode === 'map'}
+              onClick={() => {
+                shouldPersistRef.current = true;
+                setViewMode('map');
+              }}
+            >
+              <MapIcon size={14} aria-hidden="true" />
+              Map
+            </button>
+          </div>
+
+          {hasFilters && (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={resetFilters}>
+              <X size={14} aria-hidden="true" />
+              Clear filters
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className="panel" style={{ marginBottom: '1.75rem', display: 'grid', gap: '1.1rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.85rem' }}>
+      <div className="panel explore-filter-panel">
+        <div className="explore-filter-grid">
           <div className="field">
             <label htmlFor="search-q">Keyword</label>
             <div className="input-icon-wrap">
@@ -691,7 +952,7 @@ function SearchResultsInner({
           </div>
         </div>
 
-        <form onSubmit={handleSetLocation} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+        <form onSubmit={handleSetLocation} className="explore-origin-row">
           <div className="input-icon-wrap" style={{ flex: '1 1 240px', maxWidth: 380 }}>
             <MapPin size={15} aria-hidden="true" />
             <input
@@ -763,75 +1024,193 @@ function SearchResultsInner({
         </div>
       </div>
 
-      {error ? (
-        <div className="panel" role="alert" style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
-          <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>
-            Could not load routes. {error}
-          </p>
-          <button type="button" className="btn btn-primary" onClick={() => void loadPage(0, false, filterGenerationRef.current)}>
-            Retry
-          </button>
+      {sourceNotice && querySource && querySource !== 'rpc_bounds' && querySource !== 'memory' && (
+        <div className="explore-notice-bar" role="status">
+          <span>{sourceNotice}</span>
         </div>
-      ) : loading && items.length === 0 ? (
-        <div className="panel" role="status" aria-live="polite" style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--ink-muted)' }}>
-          Loading routes…
-        </div>
-      ) : items.length > 0 ? (
-        <>
-          <div className="route-grid" aria-busy={loading || loadingMore}>
-            {items.map(({ route, stats }) => (
-              <RouteCard key={route.id} route={route} statsOverride={stats} />
-            ))}
+      )}
+
+      <div className={`explore-workspace mode-${viewMode}`}>
+        {viewMode !== 'list' && (
+          <div className="explore-map-pane">
+            <ExploreMap
+              pins={pins}
+              pinsTruncated={pinsTruncated}
+              totalMatching={total}
+              selectedRouteId={selectedRouteId}
+              hoveredRouteId={hoveredRouteId}
+              userLocation={originCoords}
+              activeBounds={activeBounds}
+              initialCenter={mapCenter}
+              initialZoom={mapZoom}
+              focusRequest={focusRequest}
+              distanceUnit={distanceUnit}
+              theme={theme}
+              loading={loading}
+              onSelectPin={handleSelectPin}
+              onHoverPin={setHoveredRouteId}
+              onSearchArea={handleSearchArea}
+              onClearArea={handleClearArea}
+              onViewportChange={handleViewportChange}
+            />
           </div>
+        )}
 
-          <div
-            key={filterKey}
-            ref={sentinelRef}
-            aria-hidden="true"
-            style={{ height: 1, marginTop: '1.5rem' }}
-          />
-
-          <div style={{ display: 'grid', justifyItems: 'center', gap: '0.65rem', marginTop: '1rem' }}>
-            {loadMoreError && (
-              <div role="alert" style={{ textAlign: 'center', color: 'var(--course)', fontSize: '0.9rem' }}>
-                Could not load more routes. {loadMoreError}
+        {viewMode !== 'map' && (
+          <div className={`explore-list-pane sheet-${sheetSnap}`}>
+            {viewMode === 'split' && (
+              <div className="explore-mobile-sheet-host">
+                <button
+                  type="button"
+                  className="explore-sheet-handle-btn"
+                  onClick={cycleSheetSnap}
+                  onKeyDown={handleSheetKeyDown}
+                  aria-expanded={sheetSnap !== 'collapsed'}
+                  aria-label={`Route list sheet, currently ${sheetSnap}. Press Enter to cycle or Up and Down arrows to resize.`}
+                >
+                  <span className="explore-sheet-pill" aria-hidden="true" />
+                  <span className="tabular">{total} routes</span>
+                </button>
+                <div className="explore-sheet-controls" role="group" aria-label="Sheet size">
+                  <button
+                    type="button"
+                    className={`explore-sheet-snap-btn${sheetSnap === 'collapsed' ? ' active' : ''}`}
+                    aria-pressed={sheetSnap === 'collapsed'}
+                    onClick={() => setSheetSnap('collapsed')}
+                  >
+                    Map
+                  </button>
+                  <button
+                    type="button"
+                    className={`explore-sheet-snap-btn${sheetSnap === 'half' ? ' active' : ''}`}
+                    aria-pressed={sheetSnap === 'half'}
+                    onClick={() => setSheetSnap('half')}
+                  >
+                    Half
+                  </button>
+                  <button
+                    type="button"
+                    className={`explore-sheet-snap-btn${sheetSnap === 'expanded' ? ' active' : ''}`}
+                    aria-pressed={sheetSnap === 'expanded'}
+                    onClick={() => setSheetSnap('expanded')}
+                  >
+                    List
+                  </button>
+                </div>
               </div>
             )}
 
-            {hasMore ? (
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={handleLoadMore}
-                disabled={loadingMore}
-                aria-busy={loadingMore}
-              >
-                {loadingMore
-                  ? 'Loading more routes…'
-                  : loadMoreError
-                    ? 'Retry loading more'
-                    : 'Load more routes'}
-              </button>
-            ) : (
-              <p
-                role="status"
-                style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-dim)' }}
-              >
-                You&apos;ve reached the end — showing all <strong className="tabular">{items.length}</strong> routes.
-              </p>
-            )}
+            <div className="explore-list-inner">
+              {error ? (
+                <div className="panel" role="alert" style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
+                  <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>
+                    Could not load routes. {error}
+                  </p>
+                  <button type="button" className="btn btn-primary" onClick={() => void loadPage(0, false, filterGenerationRef.current)}>
+                    Retry
+                  </button>
+                </div>
+              ) : loading && items.length === 0 ? (
+                <div className="panel" role="status" aria-live="polite" style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--ink-muted)' }}>
+                  Loading routes…
+                </div>
+              ) : items.length > 0 ? (
+                <>
+                  <div className="explore-cards-grid" aria-busy={loading || loadingMore}>
+                    {items.map(({ route, stats }) => {
+                      const isSelected = route.id === selectedRouteId;
+                      const isHighlighted = route.id === hoveredRouteId;
+                      return (
+                        <div
+                          key={route.id}
+                          ref={(el) => {
+                            if (el) cardRefs.current.set(route.id, el);
+                            else cardRefs.current.delete(route.id);
+                          }}
+                          className={`explore-card-slot${isHighlighted ? ' is-highlighted' : ''}${isSelected ? ' is-selected' : ''}`}
+                          onMouseEnter={() => setHoveredRouteId(route.id)}
+                          onMouseLeave={() => setHoveredRouteId((prev) => (prev === route.id ? null : prev))}
+                          onFocus={() => setHoveredRouteId(route.id)}
+                          onBlur={(e) => {
+                            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                              setHoveredRouteId((prev) => (prev === route.id ? null : prev));
+                            }
+                          }}
+                        >
+                          <button
+                            type="button"
+                            className="explore-card-locate-btn"
+                            onClick={() => handleLocateCard(route)}
+                            aria-label={`Show ${route.title} on map`}
+                          >
+                            <MapPin size={12} aria-hidden="true" />
+                            Map
+                          </button>
+                          <RouteCard route={route} statsOverride={stats} />
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div
+                    key={filterKey}
+                    ref={sentinelRef}
+                    aria-hidden="true"
+                    style={{ height: 1, marginTop: '1.25rem' }}
+                  />
+
+                  <div className="explore-pagination-wrap">
+                    {loadMoreError && (
+                      <div role="alert" style={{ textAlign: 'center', color: 'var(--course)', fontSize: '0.9rem' }}>
+                        Could not load more routes. {loadMoreError}
+                      </div>
+                    )}
+
+                    {hasMore ? (
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={handleLoadMore}
+                        disabled={loadingMore}
+                        aria-busy={loadingMore}
+                      >
+                        {loadingMore
+                          ? 'Loading more routes…'
+                          : loadMoreError
+                            ? 'Retry loading more'
+                            : 'Load more routes'}
+                      </button>
+                    ) : (
+                      <p
+                        role="status"
+                        style={{ margin: 0, fontSize: '0.85rem', color: 'var(--ink-dim)' }}
+                      >
+                        You&apos;ve reached the end — showing all <strong className="tabular">{items.length}</strong> routes.
+                      </p>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <div className="panel" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
+                  <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>
+                    No routes match your current filters{activeBounds ? ' in this map area' : ''}.
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>
+                    {activeBounds && (
+                      <button type="button" className="btn btn-secondary" onClick={handleClearArea}>
+                        Clear map area
+                      </button>
+                    )}
+                    <button type="button" className="btn btn-primary" onClick={resetFilters}>
+                      Reset filters
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-        </>
-      ) : (
-        <div className="panel" style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-          <p style={{ margin: '0 0 1rem', color: 'var(--ink-muted)' }}>
-            No routes match your current filters.
-          </p>
-          <button type="button" className="btn btn-primary" onClick={resetFilters}>
-            Reset filters
-          </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

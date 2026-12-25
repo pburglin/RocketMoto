@@ -1,0 +1,568 @@
+/* Dedicated styles for RM-302 (My List Trip Planner & Share/QR) and RM-303 (Riding Passport & Leaderboard policy) */
+
+.mylist-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  padding-bottom: 0.65rem;
+}
+
+.mylist-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.mylist-tab:hover {
+  color: var(--ink);
+  border-color: var(--course);
+}
+
+.mylist-tab.active {
+  background: var(--course-soft);
+  border-color: var(--course);
+  color: var(--course);
+}
+
+.mylist-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* Trip selector & summary bar */
+.trip-shell {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.trip-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.trip-selector-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 280px;
+}
+
+.trip-selector-group .select {
+  max-width: 300px;
+}
+
+.trip-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+.trip-kpi-cell {
+  padding: 0.75rem 0.9rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.trip-kpi-value {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.trip-kpi-value.warn {
+  color: var(--warn);
+}
+
+.trip-kpi-value.danger {
+  color: var(--danger);
+}
+
+.trip-kpi-label {
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+}
+
+/* Trip settings grid */
+.trip-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+
+/* Day cards */
+.trip-days-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.trip-day-card {
+  display: grid;
+  gap: 0.95rem;
+  border-left: 3px solid var(--course);
+}
+
+.trip-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.7rem;
+}
+
+.trip-day-badge {
+  display: inline-block;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--course);
+}
+
+.trip-day-title {
+  margin: 0.1rem 0 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.trip-day-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.trip-ride-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.trip-ride-row {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+}
+
+.trip-ride-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.trip-ride-main {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.trip-ride-link {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.trip-ride-link:hover,
+.trip-ride-link:focus-visible {
+  color: var(--course);
+  text-decoration: underline;
+}
+
+.trip-ride-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+
+.trip-ride-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.trip-reversal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.12rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--warn);
+  color: var(--warn);
+  background: rgba(224, 159, 45, 0.12);
+}
+
+.trip-warning-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+  border-left: 3px solid var(--warn);
+  background: rgba(224, 159, 45, 0.1);
+  color: var(--ink);
+}
+
+.trip-warning-line.critical {
+  border-left-color: var(--danger);
+  background: rgba(226, 76, 59, 0.12);
+}
+
+.trip-connector-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-left: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  border-left: 2px dashed var(--line-strong);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.trip-stops-section {
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.trip-stop-list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.trip-stop-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+}
+
+.trip-stop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line-strong);
+  color: var(--course);
+}
+
+.trip-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.trip-add-row .field {
+  flex: 1 1 180px;
+}
+
+/* Share & QR card */
+.trip-share-panel {
+  display: grid;
+  gap: 1rem;
+  border-top: 2px solid var(--course);
+}
+
+.trip-share-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 780px) {
+  .trip-share-grid {
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    align-items: start;
+  }
+}
+
+.trip-qr-box {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem;
+  background: #ffffff;
+  color: #0d0c0b;
+  border: 2px solid var(--course);
+  width: fit-content;
+}
+
+.trip-qr-caption {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #171411;
+  text-align: center;
+}
+
+.trip-share-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.trip-share-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  font-size: 0.82rem;
+}
+
+/* RM-303 Riding Passport */
+.passport-shell {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.passport-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 960px) {
+  .passport-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.passport-region-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.passport-region-row {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.passport-region-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+}
+
+.passport-bar-track {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.passport-bar-fill {
+  height: 100%;
+  background: var(--course);
+}
+
+.passport-achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.passport-badge-card {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.passport-badge-card.earned {
+  border-color: var(--course);
+  background: var(--course-soft);
+}
+
+.passport-badge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.passport-badge-title {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.passport-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-dim);
+}
+
+.passport-status-pill.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.passport-status-pill.pending {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.passport-status-pill.private {
+  border-color: var(--line-strong);
+  color: var(--ink-muted);
+}
+
+.passport-checkin-form {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--course);
+  background: var(--bg-elevated);
+}
+
+.passport-rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.passport-history-item {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.passport-history-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.passport-map-shell {
+  width: 100%;
+  height: 340px;
+  border: 1px solid var(--line-strong);
+  background: #141210;
+  overflow: hidden;
+}
+
+[data-theme='dark'] .passport-map-shell .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.75);
+}
+
+/* RM-303 Leaderboard synthetic retirement banner & badge */
+.leaderboard-policy-banner {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.leaderboard-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.45rem;
+  padding: 0.08rem 0.38rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-dim);
+  background: var(--bg-elevated);
+}
+
+@media (max-width: 560px) {
+  .trip-ride-controls .btn-sm,
+  .passport-history-head .btn-sm {
+    min-height: 40px;
+  }
+  .trip-qr-box {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mylist-tab {
+    transition: none;
+  }
+}

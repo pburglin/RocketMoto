@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Clock, Eye, Map as MapIcon, Shield, X } from 'lucide-react';
+import { AlertOctagon, Check, Clock, ExternalLink, Eye, Map as MapIcon, MapPin, Shield, X } from 'lucide-react';
 import { Account } from '../components/Account';
 import { RouteMap } from '../components/RouteMap';
 import { useApp } from '../context/AppStore';
@@ -14,6 +14,17 @@ import {
   reviewPendingSubmission,
   type PendingSubmission,
 } from '../lib/moderation';
+import {
+  CONDITION_CATEGORY_LABELS,
+  CONDITION_SEVERITY_LABELS,
+  formatConditionAge,
+  formatConditionExpiry,
+  type RouteCondition,
+} from '../lib/routeConditions';
+import {
+  loadPendingRouteConditions,
+  moderateRouteConditionById,
+} from '../lib/routeConditionsBackend';
 import { normalizeMediaSource, youTubeThumbnailUrl } from '../lib/video';
 import type { LatLng } from '../types';
 
@@ -195,9 +206,42 @@ function SubmissionPreview({
   );
 }
 
+function ConditionPhotoPreview({ url, label }: { url: string; label: string }) {
+  const isExternal = url.startsWith('https://');
+  const [loaded, setLoaded] = useState(!isExternal);
+  if (isExternal && !loaded) {
+    return (
+      <button
+        type="button"
+        className="btn btn-secondary btn-sm"
+        onClick={() => setLoaded(true)}
+      >
+        <Eye size={14} aria-hidden="true" />
+        Load preview
+      </button>
+    );
+  }
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer">
+      <img
+        src={url}
+        alt={label}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        style={{ width: 120, height: 84, objectFit: 'cover', borderRadius: 6, border: '1px solid var(--line)' }}
+      />
+    </a>
+  );
+}
+
 export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
   const { state, activeUser, moderation, notify, refreshState, refreshModerationStatus } = useApp();
   const [items, setItems] = useState<PendingSubmission[]>([]);
+  const [pendingConditions, setPendingConditions] = useState<RouteCondition[]>([]);
+  const [conditionsSupported, setConditionsSupported] = useState(true);
+  const [conditionsError, setConditionsError] = useState<string | null>(null);
+  const [conditionNotes, setConditionNotes] = useState<Record<string, string>>({});
+  const [busyConditionId, setBusyConditionId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -206,21 +250,34 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
   const load = useCallback(async () => {
     if (!db || !activeUser) {
       setItems([]);
+      setPendingConditions([]);
       setLoading(false);
       return;
     }
     if (mode === 'admin' && !moderation.isAdmin) {
       setItems([]);
+      setPendingConditions([]);
       setLoading(false);
       return;
     }
     setLoading(true);
     setError(null);
+    setConditionsError(null);
     try {
-      const list = mode === 'admin'
-        ? await loadAdminPendingQueue(db)
-        : await loadMySubmissions(db, activeUser.id);
-      setItems(list);
+      if (mode === 'admin') {
+        const [list, condRes] = await Promise.all([
+          loadAdminPendingQueue(db),
+          loadPendingRouteConditions(),
+        ]);
+        setItems(list);
+        setPendingConditions(condRes.conditions);
+        setConditionsSupported(condRes.supported);
+        setConditionsError(condRes.error);
+      } else {
+        const list = await loadMySubmissions(db, activeUser.id);
+        setItems(list);
+        setPendingConditions([]);
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to load submissions.');
     } finally {
@@ -292,6 +349,38 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
       void load();
     } finally {
       setBusyId(null);
+    }
+  };
+
+  const handleModerateCondition = async (
+    cond: RouteCondition,
+    decision: 'approve' | 'reject' | 'expire',
+  ) => {
+    if (!db || busyConditionId) return;
+    setBusyConditionId(cond.id);
+    setConditionsError(null);
+    try {
+      const res = await moderateRouteConditionById(
+        cond.id,
+        cond.routeId,
+        decision,
+        conditionNotes[cond.id] ?? '',
+      );
+      if (!res.ok) {
+        setConditionsError(res.error ?? 'Condition review failed. Reloading queue.');
+        void load();
+        return;
+      }
+      notify(
+        decision === 'approve'
+          ? 'Condition report approved and published.'
+          : decision === 'reject'
+            ? 'Condition report rejected.'
+            : 'Condition report marked expired.',
+      );
+      setPendingConditions((prev) => prev.filter((item) => item.id !== cond.id));
+    } finally {
+      setBusyConditionId(null);
     }
   };
 
@@ -409,6 +498,155 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
             );
           })}
         </div>
+      )}
+
+      {mode === 'admin' && (
+        <section style={{ display: 'grid', gap: '1rem', marginTop: '2.25rem' }} aria-label="Pending route conditions">
+          <div>
+            <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.35rem' }}>
+              <AlertOctagon size={20} color="var(--course)" aria-hidden="true" />
+              Pending condition reports ({pendingConditions.length})
+            </h2>
+            <p style={{ margin: '0.25rem 0 0', color: 'var(--ink-muted)', fontSize: '0.88rem' }}>
+              Review geolocated obstacle, closure, and official restriction reports before they appear publicly. Reviewer notes remain private to admins.
+            </p>
+          </div>
+
+          {!conditionsSupported && (
+            <div className="notice" role="note">
+              Apply migration <code>20261224000300_route_conditions.sql</code> to enable condition report moderation.
+            </div>
+          )}
+
+          {conditionsError && (
+            <div role="alert" className="notice notice-warn">
+              {conditionsError}
+            </div>
+          )}
+
+          {loading ? (
+            <div className="panel" role="status" style={{ textAlign: 'center', padding: '1.5rem 1rem', color: 'var(--ink-muted)' }}>
+              Loading condition reports…
+            </div>
+          ) : conditionsSupported && pendingConditions.length === 0 ? (
+            <div className="panel" style={{ textAlign: 'center', padding: '2rem 1rem', color: 'var(--ink-muted)' }}>
+              No pending condition reports in the review queue.
+            </div>
+          ) : conditionsSupported ? (
+            <div style={{ display: 'grid', gap: '1rem' }}>
+              {pendingConditions.map((cond) => {
+                const routeRef = state.routes.find((r) => r.id === cond.routeId);
+                const isOfficial = cond.sourceType === 'official_restriction';
+                return (
+                  <article key={cond.id} className="panel" style={{ display: 'grid', gap: '0.7rem' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+                        <span className="tag-chip" style={{ color: isOfficial ? 'var(--danger)' : 'var(--course)' }}>
+                          {isOfficial ? 'Official restriction' : 'Community observation'}
+                        </span>
+                        <span className="tag-chip">{CONDITION_SEVERITY_LABELS[cond.severity]}</span>
+                        <span className="tag-chip">{CONDITION_CATEGORY_LABELS[cond.category]}</span>
+                        <span className="tabular" style={{ fontSize: '0.78rem', color: 'var(--ink-dim)' }}>
+                          {formatConditionAge(cond.reportedAt)} · {formatConditionExpiry(cond.expiresAt)}
+                        </span>
+                      </div>
+                      <Link to={`/routes/${cond.routeId}`} className="btn btn-ghost btn-sm">
+                        {routeRef ? routeRef.shortTitle || routeRef.title : `Route ${cond.routeId.slice(0, 8)}`}
+                      </Link>
+                    </div>
+
+                    <div style={{ fontWeight: 700, fontSize: '1rem' }}>{cond.summary}</div>
+                    {cond.details && (
+                      <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)', whiteSpace: 'pre-wrap' }}>
+                        {cond.details}
+                      </p>
+                    )}
+
+                    <div className="tabular" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem 0.9rem', fontSize: '0.8rem', color: 'var(--ink-dim)' }}>
+                      <span>
+                        <MapPin size={12} style={{ verticalAlign: '-1px', marginRight: 2 }} aria-hidden="true" />
+                        {formatCoord({ lat: cond.lat, lng: cond.lng })}
+                      </span>
+                      {cond.sourceRef && <span>Source: {cond.sourceRef}</span>}
+                      {cond.sourceUrl && (
+                        <a
+                          href={cond.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ color: 'var(--course)', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}
+                        >
+                          Source link <ExternalLink size={12} aria-hidden="true" />
+                        </a>
+                      )}
+                      {cond.supersedesId && (
+                        <span>Correction for report {cond.supersedesId.slice(0, 8)}</span>
+                      )}
+                    </div>
+
+                    {cond.photoUrls.length > 0 && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                        {cond.photoUrls.map((url, idx) => (
+                          <ConditionPhotoPreview
+                            key={`${cond.id}-photo-${idx}`}
+                            url={url}
+                            label={`Pending condition photo ${idx + 1} for ${cond.summary}`}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {cond.moderationNote && (
+                      <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
+                        <strong>Previous reviewer note:</strong> {cond.moderationNote}
+                      </p>
+                    )}
+
+                    <div style={{ display: 'grid', gap: '0.55rem', borderTop: '1px solid var(--line)', paddingTop: '0.75rem' }}>
+                      <input
+                        type="text"
+                        className="input"
+                        placeholder="Optional private reviewer note"
+                        value={conditionNotes[cond.id] ?? ''}
+                        onChange={(e) => setConditionNotes((prev) => ({ ...prev, [cond.id]: e.target.value }))}
+                        disabled={busyConditionId === cond.id}
+                        aria-label={`Reviewer note for condition ${cond.id}`}
+                        maxLength={400}
+                      />
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => void handleModerateCondition(cond, 'approve')}
+                          disabled={busyConditionId !== null}
+                        >
+                          <Check size={14} aria-hidden="true" />
+                          Approve
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          onClick={() => void handleModerateCondition(cond, 'reject')}
+                          disabled={busyConditionId !== null}
+                        >
+                          <X size={14} aria-hidden="true" />
+                          Reject
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => void handleModerateCondition(cond, 'expire')}
+                          disabled={busyConditionId !== null}
+                        >
+                          Expire
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : null}
+        </section>
       )}
     </div>
   );

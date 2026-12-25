@@ -2,7 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
 import { db, invalidConfig } from '../lib/backend';
-import { isSearchRoute } from '../lib/explore';
+import { isRouteDetailRoute, isSearchRoute } from '../lib/explore';
+import { isHomeRoute } from '../lib/homeScope';
+import { isLeaderboardsRoute } from '../lib/leaderboardScope';
+import { isPersonalScopedRoute } from '../lib/personalScope';
 import { checked, loadMinimalState, loadState } from '../lib/repository';
 import type { AppState } from '../types';
 
@@ -66,7 +69,14 @@ export function Session({ children }: { children: (session?: SessionInit) => Rea
   useEffect(() => {
     if (!db || user === undefined) return;
     let current = true;
-    const scope: SessionScope = isSearchRoute(pathnameRef.current) ? 'minimal' : 'full';
+    const scope: SessionScope =
+      isSearchRoute(pathnameRef.current) ||
+      isRouteDetailRoute(pathnameRef.current) ||
+      isHomeRoute(pathnameRef.current) ||
+      isPersonalScopedRoute(pathnameRef.current) ||
+      isLeaderboardsRoute(pathnameRef.current)
+        ? 'minimal'
+        : 'full';
     setError('');
     const loader = scope === 'minimal' ? loadMinimalState(db, user) : loadState(db, user);
     loader

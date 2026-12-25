@@ -1,11 +1,12 @@
 // RocketMoto v2 production service worker.
 // Cleans up retired v1 caches, never unregisters itself, and uses a
 // network-first navigation strategy with a static offline fallback only.
-// No runtime HTML, API, Supabase, auth, map, photo, redirect, or rider data caching.
-const OFFLINE_CACHE = 'rocketmoto-offline-v1';
+// No runtime HTML, API, Supabase, auth, OSM raster tile, photo, redirect, or rider data caching.
+const OFFLINE_CACHE = 'rocketmoto-offline-v2';
 const OFFLINE_URL = '/offline.html';
 const LEGACY_CACHE_RE = /^rocketmoto-(static-)?v\d+$/;
 const OLD_OFFLINE_CACHE_RE = /^rocketmoto-offline-/;
+const PACK_CACHE_PREFIX = 'rocketmoto-pack-';
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -32,6 +33,51 @@ self.addEventListener('activate', (event) => {
     );
     await self.clients.claim();
   })());
+});
+
+self.addEventListener('message', (event) => {
+  const data = event && event.data;
+  if (!data || typeof data.type !== 'string') {
+    return;
+  }
+
+  if (data.type === 'CLEAR_OFFLINE_PACKS') {
+    const clearPromise = (async () => {
+      const names = await caches.keys();
+      await Promise.all(
+        names
+          .filter((name) => name.startsWith(PACK_CACHE_PREFIX))
+          .map((name) => caches.delete(name)),
+      );
+      if (event.source && typeof event.source.postMessage === 'function') {
+        event.source.postMessage({ type: 'OFFLINE_PACKS_CLEARED' });
+      }
+    })();
+    if (typeof event.waitUntil === 'function') {
+      event.waitUntil(clearPromise);
+    }
+    return;
+  }
+
+  if (data.type === 'GET_OFFLINE_STATUS') {
+    const statusPromise = (async () => {
+      const cache = await caches.open(OFFLINE_CACHE);
+      const fallback = await cache.match(OFFLINE_URL);
+      const names = await caches.keys();
+      const packCaches = names.filter((name) => name.startsWith(PACK_CACHE_PREFIX));
+      if (event.source && typeof event.source.postMessage === 'function') {
+        event.source.postMessage({
+          type: 'OFFLINE_STATUS',
+          ready: Boolean(fallback),
+          cacheName: OFFLINE_CACHE,
+          packCacheCount: packCaches.length,
+        });
+      }
+    })();
+    if (typeof event.waitUntil === 'function') {
+      event.waitUntil(statusPromise);
+    }
+  }
 });
 
 self.addEventListener('fetch', (event) => {

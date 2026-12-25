@@ -1,0 +1,437 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  MAX_PRESERVED_TRACK_POINTS,
+  assessRouteConfidence,
+  detectNavigationDeviations,
+  extractRouteProvenance,
+  formatCorrectionReportDetails,
+  isLoopTrack,
+  parseGpxXml,
+  sampleShapingWaypoints,
+} from '../src/lib/routeConfidence.ts';
+import { buildRideBriefing } from '../src/lib/rideBriefing.ts';
+import { readRoute } from '../src/lib/legacy.ts';
+import type { LatLng } from '../src/types.ts';
+
+function linePoints(count: number, latStep = 0.01, lngStep = 0): LatLng[] {
+  return Array.from({ length: count }, (_, i) => ({
+    lat: Number((34.0 + i * latStep).toFixed(6)),
+    lng: Number((-112.0 + i * lngStep).toFixed(6)),
+  }));
+}
+
+function squareLoop(): LatLng[] {
+  // ~4.5 km x ~4.5 km closed loop returning to start
+  return [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.02, lng: -112.0 },
+    { lat: 34.04, lng: -112.0 },
+    { lat: 34.04, lng: -111.96 },
+    { lat: 34.02, lng: -111.96 },
+    { lat: 34.0, lng: -111.96 },
+    { lat: 34.0, lng: -112.0 },
+  ];
+}
+
+test('assessRouteConfidence never infers verification from a cached road path alone', () => {
+  const cachedRoad = linePoints(6);
+
+  // Paved route with cached OSRM path but trailVerified unset -> calculated_route, NOT verified
+  const pavedCached = assessRouteConfidence(
+    {
+      surface: 'paved',
+      tags: ['curves'],
+      difficulty: 'Moderate',
+      trailVerified: false,
+      waypoints: [cachedRoad[0], cachedRoad[5]],
+      createdAt: '2025-01-01T00:00:00Z',
+    },
+    cachedRoad,
+  );
+  assert.equal(pavedCached.tier, 'calculated_route');
+  assert.equal(pavedCached.isExplicitlyVerified, false);
+  assert.equal(pavedCached.verifiedAt, null);
+
+  // Paved route with trailVerified=true AND matched geometry AND NO verifiedAt date -> NOT verified
+  const pavedMissingDate = assessRouteConfidence(
+    {
+      surface: 'paved',
+      tags: ['curves'],
+      difficulty: 'Moderate',
+      trailVerified: true,
+      waypoints: [cachedRoad[0], cachedRoad[5]],
+      createdAt: '2025-01-01T00:00:00Z',
+    },
+    cachedRoad,
+    {},
+  );
+  assert.equal(pavedMissingDate.tier, 'calculated_route');
+  assert.equal(pavedMissingDate.isExplicitlyVerified, false);
+
+  // Paved route with trailVerified=true AND matched geometry AND invalid verifiedAt -> NOT verified
+  const pavedInvalidDate = assessRouteConfidence(
+    {
+      surface: 'paved',
+      tags: ['curves'],
+      difficulty: 'Moderate',
+      trailVerified: true,
+      waypoints: [cachedRoad[0], cachedRoad[5]],
+      createdAt: '2025-01-01T00:00:00Z',
+    },
+    cachedRoad,
+    { verifiedAt: 'not-a-date' },
+  );
+  assert.equal(pavedInvalidDate.tier, 'calculated_route');
+  assert.equal(pavedInvalidDate.isExplicitlyVerified, false);
+  assert.equal(pavedInvalidDate.verifiedAt, null);
+
+  // Trail route with trailVerified=true AND loaded matching geometry -> verified_track
+  const trailVerified = assessRouteConfidence(
+    {
+      surface: 'gravel',
+      tags: ['dirt'],
+      difficulty: 'Backcountry',
+      trailVerified: true,
+      waypoints: [cachedRoad[0], cachedRoad[5]],
+      createdAt: '2025-01-01T00:00:00Z',
+    },
+    cachedRoad,
+    { verifiedAt: '2025-11-15T12:00:00Z', provenanceSource: 'USFS MVUM' },
+  );
+  assert.equal(trailVerified.tier, 'verified_track');
+  assert.equal(trailVerified.isExplicitlyVerified, true);
+  assert.equal(trailVerified.verifiedAt, '2025-11-15T12:00:00.000Z');
+  assert.equal(trailVerified.sourceLabel, 'USFS MVUM');
+
+  // Trail route with trailVerified=true BUT no loaded geometry -> insufficient_evidence
+  const trailNoGeom = assessRouteConfidence(
+    {
+      surface: 'gravel',
+      tags: ['dirt'],
+      difficulty: 'Backcountry',
+      trailVerified: true,
+      waypoints: [cachedRoad[0], cachedRoad[5]],
+      createdAt: '2025-01-01T00:00:00Z',
+    },
+    null,
+  );
+  assert.equal(trailNoGeom.tier, 'insufficient_evidence');
+  assert.equal(trailNoGeom.isExplicitlyVerified, false);
+});
+
+test('extractRouteProvenance rejects invalid URLs, invalid dates, and bad surface breakdown sums', () => {
+  const clean = extractRouteProvenance({
+    verifiedAt: 'not-a-date',
+    provenanceUrl: 'javascript:alert(1)',
+    provenanceSource: 'Field GPS',
+    surfaceBreakdown: { paved: 60, gravel: 10 }, // sums to 70, invalid
+    technicalSections: [{ label: '' }, { label: 'Rocky shelf', milepost: 'MP 4.2' }],
+  });
+  assert.equal(clean.verifiedAt, null);
+  assert.equal(clean.provenanceUrl, null);
+  assert.equal(clean.provenanceSource, 'Field GPS');
+  assert.equal(clean.surfaceBreakdown, null);
+  assert.equal(clean.technicalSections?.length, 1);
+  assert.equal(clean.technicalSections?.[0].label, 'Rocky shelf');
+});
+
+test('parseGpxXml preserves ordered track points, loop closure, XML entities, and elevation profile', () => {
+  const gpx = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Test">
+  <metadata><name>Rim &amp; Creek Loop</name><desc>Forest loop &lt;ADV&gt;</desc></metadata>
+  <trk><name>Rim &amp; Creek Loop</name><trkseg>
+    <trkpt lat="34.0000" lon="-112.0000"><ele>1000</ele></trkpt>
+    <trkpt lat="34.0200" lon="-112.0000"><ele>1200</ele></trkpt>
+    <trkpt lat="34.0200" lon="-111.9800"><ele>1350</ele></trkpt>
+    <trkpt lat="34.0000" lon="-111.9800"><ele>1100</ele></trkpt>
+    <trkpt lat="34.0000" lon="-112.0000"><ele>1000</ele></trkpt>
+  </trkseg></trk>
+</gpx>`;
+
+  const parsed = parseGpxXml(gpx);
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+
+  assert.equal(parsed.name, 'Rim & Creek Loop');
+  assert.equal(parsed.description, 'Forest loop <ADV>');
+  assert.equal(parsed.trackPoints.length, 5);
+  assert.equal(parsed.isLoop, true);
+  assert.equal(parsed.hasElevationData, true);
+  assert.ok(parsed.elevationGainFt > 1000);
+  assert.ok(parsed.peakElevationFt > 4400);
+  assert.equal(parsed.elevationProfile.length, 5);
+  // First and last points preserved identically
+  assert.deepEqual(parsed.shapingWaypoints[0], parsed.trackPoints[0]);
+  assert.deepEqual(parsed.shapingWaypoints[parsed.shapingWaypoints.length - 1], parsed.trackPoints[4]);
+
+  // Empty and malformed GPX fail cleanly
+  assert.equal(parseGpxXml('').ok, false);
+  assert.equal(parseGpxXml('<xml></xml>').ok, false);
+  assert.equal(parseGpxXml('<gpx><trkpt lat="34" lon="-112"/></gpx>').ok, false);
+});
+
+test('detectNavigationDeviations catches a trail bypass with matching endpoints', () => {
+  const referenceTrail = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.02, lng: -112.01 },
+    { lat: 34.04, lng: -112.02 },
+    { lat: 34.06, lng: -112.01 },
+    { lat: 34.08, lng: -112.0 },
+  ];
+  // Candidate starts and ends at exact same points, but bypasses west onto a straight highway
+  const bypassedHighway = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.02, lng: -112.05 },
+    { lat: 34.04, lng: -112.06 },
+    { lat: 34.06, lng: -112.05 },
+    { lat: 34.08, lng: -112.0 },
+  ];
+
+  const report = detectNavigationDeviations(referenceTrail, bypassedHighway);
+  assert.equal(report.hasDeviation, true);
+  assert.equal(report.bypassDetected, true);
+  assert.equal(report.loopDetected, false);
+  assert.ok(report.maxDeviationKm > 2.0, `Expected >2 km deviation, got ${report.maxDeviationKm}`);
+  assert.ok(report.segments.length >= 1);
+  assert.match(report.summary, /Trail bypass detected/i);
+});
+
+test('detectNavigationDeviations handles loops cleanly and flags a dropped loop leg', () => {
+  const fullLoop = squareLoop();
+  assert.equal(isLoopTrack(fullLoop), true);
+
+  // Comparing a loop against itself reports zero deviation
+  const aligned = detectNavigationDeviations(fullLoop, fullLoop);
+  assert.equal(aligned.loopDetected, true);
+  assert.equal(aligned.hasDeviation, false);
+  assert.equal(aligned.bypassDetected, false);
+
+  // Candidate starts and ends at start/finish of loop, skipping the entire eastern leg
+  const truncatedLoop = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.02, lng: -112.0 },
+    { lat: 34.04, lng: -112.0 },
+    { lat: 34.0, lng: -112.0 },
+  ];
+  const bypassReport = detectNavigationDeviations(fullLoop, truncatedLoop);
+  assert.equal(bypassReport.loopDetected, true);
+  assert.equal(bypassReport.hasDeviation, true);
+  assert.equal(bypassReport.bypassDetected, true);
+  assert.ok(bypassReport.maxDeviationKm > 3.0);
+  assert.match(bypassReport.summary, /Loop \/ trail bypass detected/i);
+});
+
+test('sampleShapingWaypoints preserves endpoints and formatCorrectionReportDetails summarizes pins', () => {
+  const dense = linePoints(40, 0.005);
+  const sampled = sampleShapingWaypoints(dense, 10);
+  assert.equal(sampled.length, 10);
+  assert.deepEqual(sampled[0], dense[0]);
+  assert.deepEqual(sampled[9], dense[39]);
+
+  const text = formatCorrectionReportDetails({
+    note: 'Route actually stays on dirt east of ridge.',
+    proposedPoints: sampled.slice(0, 3),
+    deviation: detectNavigationDeviations(dense, sampled.slice(0, 3)),
+  });
+  assert.match(text, /Map-based track correction proposal/);
+  assert.match(text, /Proposed points \(3\)/);
+  assert.match(text, /Deviation check:/);
+});
+
+test('parseGpxXml rejects 5000+ point imports, track breaks, and invalid coordinates without silent truncation', () => {
+  const makeTrkPt = (i: number) =>
+    `<trkpt lat="${(34 + i * 0.0001).toFixed(6)}" lon="${(-112 - i * 0.0001).toFixed(6)}"><ele>${1000 + (i % 50)}</ele></trkpt>`;
+
+  // Exactly MAX_PRESERVED_TRACK_POINTS (5000) succeeds with zero truncation
+  const maxPtsBody = Array.from({ length: MAX_PRESERVED_TRACK_POINTS }, (_, i) => makeTrkPt(i)).join('');
+  const exactMaxXml = `<gpx version="1.1"><trk><trkseg>${maxPtsBody}</trkseg></trk></gpx>`;
+  const exactRes = parseGpxXml(exactMaxXml);
+  assert.equal(exactRes.ok, true);
+  if (exactRes.ok) {
+    assert.equal(exactRes.trackPoints.length, MAX_PRESERVED_TRACK_POINTS);
+    assert.equal(exactRes.sourcePointCount, MAX_PRESERVED_TRACK_POINTS);
+  }
+
+  // MAX_PRESERVED_TRACK_POINTS + 1 (5001) is rejected clearly instead of truncated
+  const overMaxBody = `${maxPtsBody}${makeTrkPt(MAX_PRESERVED_TRACK_POINTS)}`;
+  const overMaxRes = parseGpxXml(`<gpx version="1.1"><trk><trkseg>${overMaxBody}</trkseg></trk></gpx>`);
+  assert.equal(overMaxRes.ok, false);
+  if (!overMaxRes.ok) {
+    assert.match(overMaxRes.error, /5,001/);
+    assert.match(overMaxRes.error, /not silently truncated/i);
+  }
+
+  // Multiple non-empty <trkseg> blocks rejected (track break)
+  const multiSeg = `<gpx version="1.1"><trk><trkseg>
+    <trkpt lat="34.0" lon="-112.0"/><trkpt lat="34.01" lon="-112.0"/>
+  </trkseg><trkseg>
+    <trkpt lat="34.05" lon="-112.05"/><trkpt lat="34.06" lon="-112.05"/>
+  </trkseg></trk></gpx>`;
+  const multiSegRes = parseGpxXml(multiSeg);
+  assert.equal(multiSegRes.ok, false);
+  if (!multiSegRes.ok) {
+    assert.match(multiSegRes.error, /2 separate track segments/i);
+  }
+
+  // Multiple non-empty <trk> blocks rejected
+  const multiTrk = `<gpx version="1.1">
+    <trk><trkseg><trkpt lat="34.0" lon="-112.0"/><trkpt lat="34.01" lon="-112.0"/></trkseg></trk>
+    <trk><trkseg><trkpt lat="34.05" lon="-112.05"/><trkpt lat="34.06" lon="-112.05"/></trkseg></trk>
+  </gpx>`;
+  const multiTrkRes = parseGpxXml(multiTrk);
+  assert.equal(multiTrkRes.ok, false);
+  if (!multiTrkRes.ok) {
+    assert.match(multiTrkRes.error, /2 separate tracks/i);
+  }
+
+  // Multiple non-empty <rte> blocks rejected when no <trk> is present
+  const multiRte = `<gpx version="1.1">
+    <rte><rtept lat="34.0" lon="-112.0"/><rtept lat="34.01" lon="-112.0"/></rte>
+    <rte><rtept lat="34.05" lon="-112.05"/><rtept lat="34.06" lon="-112.05"/></rte>
+  </gpx>`;
+  const multiRteRes = parseGpxXml(multiRte);
+  assert.equal(multiRteRes.ok, false);
+  if (!multiRteRes.ok) {
+    assert.match(multiRteRes.error, /2 separate <rte> routes/i);
+  }
+
+  // Self-closing empty <trkseg /> before a single valid <trkseg> does not false-positive
+  const emptySelfClosing = `<gpx version="1.1"><trk><trkseg /><trkseg>
+    <trkpt lat="34.0" lon="-112.0"/><trkpt lat="34.02" lon="-112.0"/>
+  </trkseg></trk></gpx>`;
+  assert.equal(parseGpxXml(emptySelfClosing).ok, true);
+
+  // Invalid coordinate inside track rejected instead of silently dropped
+  const badCoord = `<gpx version="1.1"><trk><trkseg>
+    <trkpt lat="34.0" lon="-112.0"/>
+    <trkpt lat="999" lon="-112.0"/>
+    <trkpt lat="34.02" lon="-112.0"/>
+  </trkseg></trk></gpx>`;
+  const badCoordRes = parseGpxXml(badCoord);
+  assert.equal(badCoordRes.ok, false);
+  if (!badCoordRes.ok) {
+    assert.match(badCoordRes.error, /1 invalid or unreadable <trkpt>/i);
+  }
+
+  // Unrelated POI <wpt> tags must not replace track endpoints in shapingWaypoints
+  const poiGpx = `<gpx version="1.1">
+    <wpt lat="35.0" lon="-111.0"><name>Water Cache</name></wpt>
+    <wpt lat="35.1" lon="-111.1"><name>Camp</name></wpt>
+    <trk><trkseg>
+      <trkpt lat="34.0" lon="-112.0"/>
+      <trkpt lat="34.02" lon="-112.0"/>
+      <trkpt lat="34.04" lon="-112.0"/>
+    </trkseg></trk>
+  </gpx>`;
+  const poiRes = parseGpxXml(poiGpx);
+  assert.equal(poiRes.ok, true);
+  if (poiRes.ok) {
+    assert.deepEqual(poiRes.shapingWaypoints[0], { lat: 34.0, lng: -112.0 });
+    assert.deepEqual(poiRes.shapingWaypoints[poiRes.shapingWaypoints.length - 1], { lat: 34.04, lng: -112.0 });
+  }
+});
+
+test('route provenance and briefing metadata survive save_stage save+reload round-trip and RouteEditor guards GPX errors', () => {
+  const track = squareLoop();
+  const shaping = sampleShapingWaypoints(track, 6);
+  const savePayload = {
+    title: 'Preserved Loop',
+    description: 'Full metadata round-trip test.',
+    tags: ['dirt', 'scenic'],
+    distanceKm: 18.2,
+    durationMinutes: 45,
+    startPoint: shaping[0],
+    endPoint: shaping[shaping.length - 1],
+    waypoints: shaping,
+    shortTitle: 'Preserved Loop',
+    subtitle: 'Tested loop',
+    region: 'Yavapai County',
+    roadNotes: 'Check closures.',
+    surface: 'gravel' as const,
+    difficulty: 'Backcountry' as const,
+    elevationGainFt: 1450,
+    peakElevationFt: 5600,
+    heroImage: '/yarnell.webp',
+    hasCustomArtwork: false,
+    heroObjectPosition: '60% 40%',
+    trailVerified: true,
+    verifiedAt: '2026-11-15T12:00:00Z',
+    verificationNote: 'Matched USFS field track',
+    provenanceSource: 'USFS MVUM',
+    provenanceUrl: 'https://www.fs.usda.gov/example',
+    importedFromGpx: true,
+    importedAt: '2026-11-14T08:30:00Z',
+    originalFilename: 'preserved-loop.gpx',
+    preservedTrack: track,
+    elevationProfile: [
+      { distanceKm: 0, elevationFt: 4200 },
+      { distanceKm: 9, elevationFt: 5600 },
+      { distanceKm: 18.2, elevationFt: 4200 },
+    ],
+    surfaceBreakdown: { gravel: 70, dirt: 30 },
+    direction: 'loop' as const,
+    technicalSections: [{ id: 'sec-1', label: 'Basalt shelf', milepost: 'MP 4.5' }],
+  };
+
+  // Mirror save_stage strip expression from 20261222000100_v2_stages.sql
+  const {
+    title,
+    description,
+    tags,
+    distanceKm,
+    durationMinutes,
+    startPoint,
+    endPoint,
+    ...detailsJson
+  } = savePayload;
+  const serializedDetails = JSON.parse(JSON.stringify(detailsJson)) as Record<string, unknown>;
+
+  const dbRow = {
+    id: 'route-roundtrip',
+    title,
+    description,
+    created_by: 'u-author',
+    created_at: '2026-11-14T08:30:00Z',
+    start_point: { type: 'Point', coordinates: [startPoint.lng, startPoint.lat] },
+    end_point: { type: 'Point', coordinates: [endPoint.lng, endPoint.lat] },
+    distance: distanceKm,
+    duration: `00:${durationMinutes}:00`,
+    upvotes: 0,
+    downvotes: 0,
+    route_tags: tags.map((tag) => ({ tag })),
+  };
+
+  const reloadedRoute = readRoute(dbRow, 0, serializedDetails);
+  const reloadedMeta = extractRouteProvenance(serializedDetails);
+  const briefing = buildRideBriefing(reloadedRoute, { provenance: reloadedMeta });
+  const confidence = assessRouteConfidence(reloadedRoute, track, reloadedMeta);
+
+  assert.equal(reloadedRoute.trailVerified, true);
+  assert.equal(reloadedRoute.elevationGainFt, 1450);
+  assert.equal(reloadedRoute.peakElevationFt, 5600);
+  assert.equal(reloadedMeta.verifiedAt, '2026-11-15T12:00:00.000Z');
+  assert.equal(reloadedMeta.verificationNote, 'Matched USFS field track');
+  assert.equal(reloadedMeta.provenanceSource, 'USFS MVUM');
+  assert.equal(reloadedMeta.provenanceUrl, 'https://www.fs.usda.gov/example');
+  assert.equal(reloadedMeta.importedFromGpx, true);
+  assert.equal(reloadedMeta.importedAt, '2026-11-14T08:30:00.000Z');
+  assert.equal(reloadedMeta.originalFilename, 'preserved-loop.gpx');
+  assert.deepEqual(reloadedMeta.preservedTrack, track);
+  assert.equal(reloadedMeta.elevationProfile?.length, 3);
+  assert.deepEqual(reloadedMeta.surfaceBreakdown, { gravel: 70, dirt: 30 });
+  assert.equal(reloadedMeta.direction, 'loop');
+  assert.equal(reloadedMeta.technicalSections?.[0].label, 'Basalt shelf');
+  assert.equal(briefing.coverage.presentCount, 10);
+  assert.equal(confidence.tier, 'verified_track');
+
+  // Verify RouteEditor enforces GPX error save guard and preserves verificationNote / heroObjectPosition
+  const editor = readFileSync('src/pages/RouteEditor.tsx', 'utf8');
+  assert.match(editor, /if \(gpxError\)/);
+  assert.match(editor, /file\.size > MAX_GPX_BYTES/);
+  assert.match(editor, /loadedProvenance\.verificationNote/);
+  assert.match(editor, /existing\?\.heroObjectPosition \|\| '75% 60%'/);
+  assert.match(editor, /Route was not modified\./);
+  assert.match(editor, /Dismiss/);
+});

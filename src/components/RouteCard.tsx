@@ -5,16 +5,29 @@ import { RouteImage } from './RouteImage';
 import { formatDistance, formatDuration, formatElevation } from '../lib/geo';
 import { formatSurfaceDifficulty, normalizeDisplayText } from '../lib/artwork';
 import { formatActivityLabel } from '../lib/nearby';
-import type { ComputedRouteStats, RouteActivityInfo, RouteItem } from '../types';
+import { reconcileBriefingMetrics } from '../lib/rideBriefing';
+import { assessRouteConfidence } from '../lib/routeConfidence';
+import type { ConditionSummary } from '../lib/routeConditions';
+import type { ComputedRouteStats, LatLng, RouteActivityInfo, RouteItem } from '../types';
+import '../styles/ride-briefing.css';
 
 interface RouteCardProps {
   route: RouteItem;
   showEdit?: boolean;
   activity?: RouteActivityInfo;
   statsOverride?: ComputedRouteStats;
+  roadGeometry?: LatLng[] | null;
+  conditionSummary?: ConditionSummary | null;
 }
 
-export function RouteCard({ route, showEdit = false, activity, statsOverride }: RouteCardProps) {
+export function RouteCard({
+  route,
+  showEdit = false,
+  activity,
+  statsOverride,
+  roadGeometry = null,
+  conditionSummary = null,
+}: RouteCardProps) {
   const { distanceUnit, getRouteStats, activeUser } = useApp();
   const stats = statsOverride ?? getRouteStats(route);
   const isAuthor = activeUser?.id === route.createdBy;
@@ -23,6 +36,20 @@ export function RouteCard({ route, showEdit = false, activity, statsOverride }: 
   const displayTitle = normalizeDisplayText(route.title);
   const displaySubtitle = normalizeDisplayText(route.subtitle);
   const displayRegion = normalizeDisplayText(route.region);
+  const metrics = reconcileBriefingMetrics(route, null, stats.distanceFromUserKm);
+  const confidence = assessRouteConfidence(route, roadGeometry);
+  const confMod =
+    confidence.tier === 'verified_track'
+      ? 'verified'
+      : confidence.tier === 'calculated_route'
+        ? 'calc'
+        : 'low';
+  const confShortLabel =
+    confidence.tier === 'verified_track'
+      ? 'Verified track'
+      : confidence.tier === 'calculated_route'
+        ? 'Calculated'
+        : 'Unverified';
 
   return (
     <article className="route-card">
@@ -59,16 +86,30 @@ export function RouteCard({ route, showEdit = false, activity, statsOverride }: 
           </div>
         )}
 
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+          <span className={`rm-conf-card-badge rm-conf-card-badge--${confMod}`}>
+            {confShortLabel}
+          </span>
+          {conditionSummary && conditionSummary.overallStatus === 'official_restriction' && (
+            <span className="rm-cond-pill rm-cond-pill--official">Official alert</span>
+          )}
+          {conditionSummary && conditionSummary.overallStatus === 'community_observation' && (
+            <span className="rm-cond-pill rm-cond-pill--community">
+              {conditionSummary.freshCount} report{conditionSummary.freshCount === 1 ? '' : 's'}
+            </span>
+          )}
+        </div>
+
         <div className="route-card-stats">
-          <span>{formatDistance(route.distanceKm, distanceUnit)}</span>
-          <span>{formatDuration(route.durationMinutes)}</span>
+          <span>{formatDistance(metrics.rideDistanceKm, distanceUnit)}</span>
+          <span>{formatDuration(metrics.rideDurationMinutes)}</span>
           {route.elevationGainFt > 0 && (
             <span>+{formatElevation(route.elevationGainFt, distanceUnit)}</span>
           )}
-          {stats.distanceFromUserKm !== null && (
+          {metrics.travelToStartKm !== null && (
             <span style={{ color: 'var(--course)', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
               <Navigation size={12} aria-hidden="true" />
-              {formatDistance(stats.distanceFromUserKm, distanceUnit, 0)} away
+              {formatDistance(metrics.travelToStartKm, distanceUnit, 0)} to start
             </span>
           )}
         </div>

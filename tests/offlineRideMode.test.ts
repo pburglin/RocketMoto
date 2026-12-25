@@ -1,0 +1,471 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { runInNewContext } from 'node:vm';
+
+const OFFLINE_HTML_PATH = path.resolve(process.cwd(), 'public/offline.html');
+const SW_PATH = path.resolve(process.cwd(), 'public/sw.js');
+const HEADERS_PATH = path.resolve(process.cwd(), 'public/_headers');
+
+class FakeElement {
+  tagName: string;
+  id = '';
+  className = '';
+  hidden = false;
+  disabled = false;
+  type = '';
+  textContent = '';
+  style: Record<string, string> = {};
+  attributes = new Map<string, string>();
+  children: FakeElement[] = [];
+  listeners = new Map<string, Array<(e?: unknown) => void>>();
+  href = '';
+  download = '';
+
+  constructor(tagName: string) {
+    this.tagName = tagName.toLowerCase();
+  }
+
+  get firstChild(): FakeElement | null {
+    return this.children[0] ?? null;
+  }
+
+  appendChild(child: FakeElement): FakeElement {
+    this.children.push(child);
+    return child;
+  }
+
+  removeChild(child: FakeElement): FakeElement {
+    const idx = this.children.indexOf(child);
+    if (idx >= 0) this.children.splice(idx, 1);
+    return child;
+  }
+
+  remove(): void {}
+  click(): void {
+    this.dispatch('click');
+  }
+  scrollIntoView(): void {}
+
+  setAttribute(name: string, value: string): void {
+    this.attributes.set(name, value);
+    if (name === 'id') this.id = value;
+    if (name === 'class') this.className = value;
+  }
+
+  getAttribute(name: string): string | null {
+    return this.attributes.get(name) ?? null;
+  }
+
+  addEventListener(type: string, fn: (e?: unknown) => void): void {
+    const list = this.listeners.get(type) ?? [];
+    list.push(fn);
+    this.listeners.set(type, list);
+  }
+
+  dispatch(type: string, event?: unknown): void {
+    const list = this.listeners.get(type) ?? [];
+    for (const fn of list) fn(event);
+  }
+
+  allText(): string {
+    return [this.textContent, ...this.children.map((c) => c.allText())].join(' ').trim();
+  }
+
+  findButtons(label: string): FakeElement[] {
+    const found: FakeElement[] = [];
+    if (this.tagName === 'button' && this.textContent === label) {
+      found.push(this);
+    }
+    for (const child of this.children) {
+      found.push(...child.findButtons(label));
+    }
+    return found;
+  }
+}
+
+function createOfflineHarness(initialStorage: Record<string, string>, initialNowMs: number) {
+  const html = fs.readFileSync(OFFLINE_HTML_PATH, 'utf8');
+  const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/i);
+  assert.ok(scriptMatch, 'offline.html must contain an inline script block');
+
+  const elementsById = new Map<string, FakeElement>();
+  const idRe = /<([a-z0-9]+)\b[^>]*\bid="([^"]+)"[^>]*>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = idRe.exec(html)) !== null) {
+    const el = new FakeElement(m[1]);
+    el.id = m[2];
+    if (/\bhidden\b/i.test(m[0])) el.hidden = true;
+    elementsById.set(el.id, el);
+  }
+
+  const body = new FakeElement('body');
+  const storageMap = new Map<string, string>(Object.entries(initialStorage));
+  const readKeys: string[] = [];
+  const removedKeys: string[] = [];
+  const swMessages: unknown[] = [];
+
+  let nowMs = initialNowMs;
+  let nextWatchId = 1;
+  let activeWatchId: number | null = null;
+  let clearedWatches = 0;
+  let watchCount = 0;
+  let onSuccess: ((pos: unknown) => void) | null = null;
+  let onError: ((err: unknown) => void) | null = null;
+  let intervalFn: (() => void) | null = null;
+
+  class FakeDate extends Date {
+    constructor(value?: string | number | Date) {
+      if (arguments.length === 0) {
+        super(nowMs);
+      } else {
+        super(value as string | number | Date);
+      }
+    }
+    static override now(): number {
+      return nowMs;
+    }
+  }
+
+  const windowListeners = new Map<string, Array<() => void>>();
+
+  const context = {
+    window: {
+      location: { reload: () => {} },
+      localStorage: {
+        getItem: (key: string) => {
+          readKeys.push(key);
+          return storageMap.get(key) ?? null;
+        },
+        setItem: (key: string, val: string) => {
+          storageMap.set(key, val);
+        },
+        removeItem: (key: string) => {
+          removedKeys.push(key);
+          storageMap.delete(key);
+        },
+      },
+      addEventListener: (type: string, fn: () => void) => {
+        const list = windowListeners.get(type) ?? [];
+        list.push(fn);
+        windowListeners.set(type, list);
+      },
+    },
+    document: {
+      body,
+      getElementById: (id: string) => elementsById.get(id) ?? null,
+      createElement: (tag: string) => new FakeElement(tag),
+      createElementNS: (_ns: string, tag: string) => new FakeElement(tag),
+    },
+    navigator: {
+      geolocation: {
+        watchPosition: (succ: (pos: unknown) => void, err: (e: unknown) => void) => {
+          watchCount += 1;
+          activeWatchId = nextWatchId++;
+          onSuccess = succ;
+          onError = err;
+          return activeWatchId;
+        },
+        clearWatch: (id: number) => {
+          if (id === activeWatchId) {
+            clearedWatches += 1;
+            activeWatchId = null;
+          }
+        },
+      },
+      serviceWorker: {
+        controller: {
+          postMessage: (msg: unknown) => {
+            swMessages.push(msg);
+          },
+        },
+      },
+    },
+    Date: FakeDate,
+    Blob,
+    URL: {
+      createObjectURL: () => 'blob:synthetic',
+      revokeObjectURL: () => {},
+    },
+    setTimeout: (_fn: () => void) => 1,
+    setInterval: (fn: () => void) => {
+      intervalFn = fn;
+      return 99;
+    },
+    clearInterval: () => {
+      intervalFn = null;
+    },
+  };
+
+  runInNewContext(scriptMatch[1], context);
+
+  return {
+    elementsById,
+    storageMap,
+    readKeys,
+    removedKeys,
+    swMessages,
+    getWatchCount: () => watchCount,
+    getClearedWatches: () => clearedWatches,
+    setNowMs: (v: number) => { nowMs = v; },
+    emitFix: (lat: number, lng: number, accuracy: number, timestamp: number) => {
+      assert.ok(onSuccess, 'GPS watch must be active before emitting a fix');
+      onSuccess({ coords: { latitude: lat, longitude: lng, accuracy }, timestamp });
+    },
+    emitGpsError: (code: number) => {
+      assert.ok(onError, 'GPS watch must be active before emitting an error');
+      onError({ code });
+    },
+    tickStaleTimer: () => {
+      if (intervalFn) intervalFn();
+    },
+  };
+}
+
+const SAMPLE_PACK = {
+  schemaVersion: 1,
+  routeId: 'yarnell-hill',
+  title: 'Yarnell Hill (AZ-89)',
+  region: 'Yavapai County',
+  surface: 'paved',
+  difficulty: 'Technical',
+  distanceKm: 44.2,
+  durationMinutes: 46,
+  pathStatus: 'verified',
+  trackPoints: [
+    { lat: 34.0, lng: -112.8 },
+    { lat: 34.1, lng: -112.8 },
+    { lat: 34.2, lng: -112.8 },
+  ],
+  waypoints: [
+    { lat: 34.0, lng: -112.8 },
+    { lat: 34.1, lng: -112.8 },
+    { lat: 34.2, lng: -112.8 },
+  ],
+  gpxXml: '<gpx version="1.1"></gpx>',
+  stops: [
+    {
+      id: 'fuel-1',
+      layer: 'fuel',
+      name: 'Wickenburg Fuel Stop',
+      lat: 34.01,
+      lng: -112.8,
+      distanceAlongKm: 2.1,
+      offsetFromRouteKm: 0.2,
+      fetchedAt: '2026-12-24T12:00:00Z',
+    },
+  ],
+  conditions: [
+    {
+      id: 'cond-official',
+      label: 'Closure advisory',
+      details: 'Expect flaggers near mile 12.',
+      source: 'official',
+      reportedAt: '2026-12-24T10:00:00Z',
+      expiresAt: '2026-12-25T10:00:00Z',
+    },
+    {
+      id: 'cond-expired',
+      label: 'Old dust notice',
+      details: 'Previous wind warning.',
+      source: 'community',
+      reportedAt: '2026-12-20T10:00:00Z',
+      expiresAt: '2026-12-22T10:00:00Z',
+    },
+  ],
+  licenseNotice: 'OpenStreetMap data © OpenStreetMap contributors (ODbL).',
+  downloadedAt: '2026-12-24T16:00:00Z',
+  sizeBytes: 2048,
+};
+
+test('RM-301: offline.html satisfies CSP and security hygiene without private reads', () => {
+  const html = fs.readFileSync(OFFLINE_HTML_PATH, 'utf8');
+  const headers = fs.readFileSync(HEADERS_PATH, 'utf8');
+
+  assert.ok(headers.includes("base-uri 'self'; object-src 'none'; frame-ancestors 'self'"));
+  assert.ok(headers.includes('geolocation=(self)'));
+
+  // No unsafe HTML sinks or dynamic code evaluation
+  for (const forbidden of [
+    'innerHTML',
+    'outerHTML',
+    'insertAdjacentHTML',
+    'document.write',
+    'eval(',
+    'new Function',
+    'fetch(',
+    'localStorage.clear',
+    'localStorage.key(',
+    'sb-auth-token',
+    'rocketmoto-notes',
+  ]) {
+    assert.equal(html.includes(forbidden), false, `offline.html must not contain ${forbidden}`);
+  }
+
+  // No inline event handler attributes (e.g. onclick="...")
+  assert.equal(/\son[a-z]+\s*=/i.test(html), false, 'offline.html must not use inline event handler attributes');
+
+  // No external resources loaded over network
+  assert.equal(/<script[^>]+src=/i.test(html), false);
+  assert.equal(/<link[^>]+href=/i.test(html), false);
+  assert.equal(/<img[^>]+src=/i.test(html), false);
+});
+
+test('RM-301: sw.js upgrades offline cache to v2, evicts v1 and preserves pack caches', async () => {
+  const handlers: Record<string, (e: unknown) => void> = {};
+  const deletedCaches: string[] = [];
+  const postedMessages: unknown[] = [];
+  const cached = new Map<string, unknown>();
+
+  runInNewContext(fs.readFileSync(SW_PATH, 'utf8'), {
+    self: {
+      location: { origin: 'https://rocketmoto.us' },
+      addEventListener: (name: string, fn: (e: unknown) => void) => { handlers[name] = fn; },
+      skipWaiting: async () => {},
+      clients: { claim: async () => {} },
+    },
+    caches: {
+      open: async (name: string) => ({
+        put: async (key: string, val: unknown) => { cached.set(`${name}:${key}`, val); },
+        match: async (key: string) => cached.get(`${name}:${key}`),
+      }),
+      keys: async () => [
+        'rocketmoto-offline-v1',
+        'rocketmoto-offline-v2',
+        'rocketmoto-static-v1',
+        'rocketmoto-pack-yarnell',
+      ],
+      delete: async (name: string) => { deletedCaches.push(name); return true; },
+    },
+    fetch: async () => ({ ok: true, redirected: false, body: 'UPDATED_OFFLINE_HTML' }),
+    URL,
+    Response,
+  });
+
+  let pending: Promise<void> | undefined;
+  handlers.install({ waitUntil: (p: Promise<void>) => { pending = p; } });
+  await pending;
+  assert.ok(cached.has('rocketmoto-offline-v2:/offline.html'));
+
+  pending = undefined;
+  handlers.activate({ waitUntil: (p: Promise<void>) => { pending = p; } });
+  await pending;
+  assert.deepEqual(deletedCaches.sort(), ['rocketmoto-offline-v1', 'rocketmoto-static-v1']);
+
+  pending = undefined;
+  handlers.message({
+    data: { type: 'GET_OFFLINE_STATUS' },
+    source: { postMessage: (msg: unknown) => postedMessages.push(structuredClone(msg)) },
+    waitUntil: (p: Promise<void>) => { pending = p; },
+  });
+  await pending;
+  assert.deepEqual(postedMessages, [{
+    type: 'OFFLINE_STATUS',
+    ready: true,
+    cacheName: 'rocketmoto-offline-v2',
+    packCacheCount: 1,
+  }]);
+});
+
+test('RM-301: offline Ride Mode supports opt-in GPS, deviation, stale/weak handling, stops, conditions and deletion', () => {
+  const now = Date.parse('2026-12-24T17:00:00Z');
+  const h = createOfflineHarness(
+    {
+      'rocketmoto-offline-packs-index-v1': JSON.stringify([{ routeId: 'yarnell-hill' }]),
+      'rocketmoto-offline-pack-v1:yarnell-hill': JSON.stringify(SAMPLE_PACK),
+      'sb-private-auth-token': 'SECRET-DO-NOT-READ',
+    },
+    now,
+  );
+
+  // GPS must be strictly opt-in (not started on page load)
+  assert.equal(h.getWatchCount(), 0);
+  // Private keys must never be read
+  assert.equal(h.readKeys.includes('sb-private-auth-token'), false);
+
+  const packsContainer = h.elementsById.get('offline-packs-container')!;
+  const openBtn = packsContainer.findButtons('Open Ride Mode')[0];
+  assert.ok(openBtn, 'Expected Open Ride Mode button');
+  openBtn.click();
+
+  assert.equal(h.elementsById.get('ride-mode-panel')!.hidden, false);
+  assert.equal(h.getWatchCount(), 0, 'Opening Ride Mode alone must not start GPS');
+
+  // Stops and ALL dated conditions rendered with expiry distinction
+  const stopsText = h.elementsById.get('ride-stops-container')!.allText();
+  assert.ok(stopsText.includes('Wickenburg Fuel Stop'));
+  assert.ok(stopsText.includes('fuel'));
+
+  const condText = h.elementsById.get('ride-conditions-container')!.allText();
+  assert.ok(condText.includes('Official notice'));
+  assert.ok(condText.includes('Expect flaggers near mile 12.'));
+  assert.ok(condText.includes('Community report'));
+  assert.ok(condText.includes('Expired'));
+
+  // Start opt-in GPS
+  h.elementsById.get('gps-toggle-btn')!.click();
+  assert.equal(h.getWatchCount(), 1);
+  assert.equal(h.elementsById.get('gps-toggle-btn')!.getAttribute('aria-pressed'), 'true');
+
+  // On-course fix
+  h.emitFix(34.05, -112.8, 8, now - 1000);
+  assert.ok(h.elementsById.get('ride-status-title')!.textContent.includes('On course'));
+
+  // Off-course fix east of track -> return bearing W (~270°)
+  h.emitFix(34.05, -112.795, 10, now - 1000);
+  assert.ok(h.elementsById.get('ride-status-title')!.textContent.includes('OFF COURSE'));
+  assert.equal(h.elementsById.get('ride-status-banner')!.getAttribute('role'), 'alert');
+  assert.ok(h.elementsById.get('metric-bearing')!.textContent.startsWith('W ('));
+
+  // Weak accuracy warning
+  h.emitFix(34.05, -112.8, 220, now - 1000);
+  assert.ok(h.elementsById.get('ride-status-title')!.textContent.includes('Weak GPS accuracy'));
+
+  // Stale fix (>30 s old) suppresses off-course alert even if coordinates are off track
+  h.emitFix(34.05, -112.795, 10, now - 1000);
+  assert.ok(h.elementsById.get('ride-status-title')!.textContent.includes('OFF COURSE'));
+  h.setNowMs(now + 45_000);
+  h.tickStaleTimer();
+  assert.ok(h.elementsById.get('ride-status-title')!.textContent.includes('stale'));
+  assert.equal(h.elementsById.get('ride-status-title')!.textContent.includes('OFF COURSE'), false);
+
+  // Retry GPS restarts watch cleanly
+  h.elementsById.get('gps-retry-btn')!.click();
+  assert.equal(h.getWatchCount(), 2);
+  assert.equal(h.getClearedWatches(), 1);
+
+  // GPS error surfaces recovery guidance
+  h.emitGpsError(1);
+  assert.ok(h.elementsById.get('ride-status-detail')!.textContent.includes('Location permission denied'));
+
+  // Two-step delete removes only this package, stops GPS, preserves unrelated keys
+  h.elementsById.get('ride-delete-btn')!.click();
+  assert.equal(h.elementsById.get('ride-delete-confirm')!.hidden, false);
+  h.elementsById.get('ride-delete-yes')!.click();
+
+  assert.equal(h.elementsById.get('ride-mode-panel')!.hidden, true);
+  assert.equal(h.storageMap.has('rocketmoto-offline-pack-v1:yarnell-hill'), false);
+  assert.equal(h.storageMap.get('sb-private-auth-token'), 'SECRET-DO-NOT-READ');
+  assert.deepEqual(JSON.parse(h.storageMap.get('rocketmoto-offline-packs-index-v1')!), []);
+});
+
+test('RM-301: Delete all clears only offline pack keys and notifies service worker', () => {
+  const h = createOfflineHarness(
+    {
+      'rocketmoto-offline-packs-index-v1': JSON.stringify([{ routeId: 'yarnell-hill' }]),
+      'rocketmoto-offline-pack-v1:yarnell-hill': JSON.stringify(SAMPLE_PACK),
+      'unrelated-user-key': 'keep-me',
+    },
+    Date.parse('2026-12-24T17:00:00Z'),
+  );
+
+  h.elementsById.get('clear-all-btn')!.click();
+  assert.equal(h.elementsById.get('clear-all-confirm')!.hidden, false);
+  h.elementsById.get('clear-all-yes')!.click();
+
+  assert.equal(h.storageMap.has('rocketmoto-offline-packs-index-v1'), false);
+  assert.equal(h.storageMap.has('rocketmoto-offline-pack-v1:yarnell-hill'), false);
+  assert.equal(h.storageMap.get('unrelated-user-key'), 'keep-me');
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(h.swMessages)), [{ type: 'CLEAR_OFFLINE_PACKS' }]);
+});

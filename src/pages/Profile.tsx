@@ -1,12 +1,17 @@
 import { Account } from '../components/Account';
 import { live } from '../lib/backend';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Moon, Sun, Trash2 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
+import { useRideQueue } from '../context/RideQueueContext';
 import { RouteCard } from '../components/RouteCard';
+import { GaragePanel } from '../components/GaragePanel';
+import { SavedRideDigestPanel } from '../components/SavedRideDigestPanel';
 import { InstallRocketMotoButton } from '../components/InstallRocketMoto';
 import { formatDateShort, formatDistance, lookupLocalPlace } from '../lib/geo';
+import { Passport } from './Passport';
+import '../components/RiderExperience.css';
 
 export function Profile() {
   const {
@@ -21,13 +26,35 @@ export function Profile() {
     updateProfile,
     removeCompletion,
     resetDemoData,
+    personalScope,
+    retryPersonalLoad,
+    hydratePersonalRouteIds,
   } = useApp();
+  const { queue } = useRideQueue();
 
   const [editing, setEditing] = useState(false);
   const [displayName, setDisplayName] = useState(activeUser?.displayName ?? '');
   const [bike, setBike] = useState(activeUser?.bike ?? '');
   const [homeBase, setHomeBase] = useState(activeUser?.homeBase ?? '');
   const [bio, setBio] = useState(activeUser?.bio ?? '');
+
+  // Forward queued route IDs so SavedRideDigestPanel on scoped Profile has titles/metadata.
+  const queueRouteKey = useMemo(
+    () => queue.items.map((item) => item.routeId).join('|'),
+    [queue.items],
+  );
+  useEffect(() => {
+    if (!personalScope.active || !activeUser?.id || !queueRouteKey) return;
+    void hydratePersonalRouteIds(queueRouteKey.split('|'));
+  }, [personalScope.active, activeUser?.id, queueRouteKey, hydratePersonalRouteIds]);
+
+  useEffect(() => {
+    setEditing(false);
+    setDisplayName(activeUser?.displayName ?? '');
+    setBike(activeUser?.bike ?? '');
+    setHomeBase(activeUser?.homeBase ?? '');
+    setBio(activeUser?.bio ?? '');
+  }, [activeUser?.id]);
 
   if (live && !activeUser) {
     return (
@@ -95,6 +122,25 @@ export function Profile() {
           </button>
         )}
       </div>
+
+      {personalScope.active && personalScope.error && (
+        <div
+          role="alert"
+          className="notice notice-warn"
+          style={{ marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}
+        >
+          <span>Could not load all profile history: {personalScope.error}</span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={retryPersonalLoad}>
+            Retry
+          </button>
+        </div>
+      )}
+
+      {personalScope.active && personalScope.truncated && (
+        <div className="notice" style={{ marginBottom: '1rem' }}>
+          Showing the first batch cap of your ride history, saves, and created routes. Older items beyond the batch limit are omitted here.
+        </div>
+      )}
 
       <div className="detail-grid" style={{ alignItems: 'start' }}>
         <div className="panel" style={{ display: 'grid', gap: '1rem', minWidth: 0 }}>
@@ -286,6 +332,10 @@ export function Profile() {
                 );
               })}
             </div>
+          ) : personalScope.active && personalScope.loading ? (
+            <p role="status" style={{ margin: 0, color: 'var(--ink-dim)', fontSize: '0.9rem' }}>
+              Loading ride history…
+            </p>
           ) : (
             <p style={{ margin: 0, color: 'var(--ink-dim)', fontSize: '0.9rem' }}>
               You have not logged any completed routes yet.
@@ -293,6 +343,15 @@ export function Profile() {
           )}
         </div>
       </div>
+
+      <div className="profile-modules-grid">
+        <GaragePanel />
+        <SavedRideDigestPanel />
+      </div>
+
+      <section style={{ marginTop: '2rem' }}>
+        <Passport />
+      </section>
 
       <section style={{ marginTop: '2.5rem' }}>
         <div className="section-header">
@@ -307,6 +366,10 @@ export function Profile() {
             {myRoutes.map((route) => (
               <RouteCard key={route.id} route={route} showEdit />
             ))}
+          </div>
+        ) : personalScope.active && personalScope.loading ? (
+          <div className="panel" role="status" style={{ textAlign: 'center', padding: '2rem', color: 'var(--ink-muted)' }}>
+            Loading your created routes…
           </div>
         ) : (
           <div className="panel" style={{ textAlign: 'center', padding: '2rem' }}>

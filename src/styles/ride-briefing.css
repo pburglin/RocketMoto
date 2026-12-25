@@ -1,0 +1,530 @@
+/* Dedicated styles for RM-101 (Confidence), RM-107 (Briefing), RM-108 (Conditions) */
+/* Uses theme.css custom properties for full dark/light theme parity without editing theme.css. */
+
+/* --- Confidence / Provenance Badges --- */
+.rm-conf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.rm-conf-badge--verified_track {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: rgba(62, 166, 107, 0.12);
+}
+
+.rm-conf-badge--calculated_route {
+  border-color: var(--course);
+  color: var(--course);
+  background: var(--course-soft);
+}
+
+.rm-conf-badge--insufficient_evidence {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: rgba(224, 159, 45, 0.12);
+}
+
+.rm-conf-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.14rem 0.42rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+}
+
+.rm-conf-card-badge--verified {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.rm-conf-card-badge--calc {
+  border-color: var(--course);
+  color: var(--course);
+}
+
+.rm-conf-card-badge--low {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.rm-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.rm-meta-item {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.rm-meta-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-dim);
+}
+
+.rm-meta-value {
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* --- Deviation warning & correction drawer --- */
+.rm-deviation-box {
+  border: 1px solid var(--warn);
+  border-left: 3px solid var(--warn);
+  background: rgba(224, 159, 45, 0.08);
+  padding: 0.75rem 0.9rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+}
+
+.rm-deviation-box--ok {
+  border-color: var(--ok);
+  border-left-color: var(--ok);
+  background: rgba(62, 166, 107, 0.08);
+}
+
+.rm-correction-box {
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+/* --- Ride Briefing (RM-107) --- */
+.rm-briefing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.rm-briefing-stat {
+  min-width: 0;
+}
+
+.rm-briefing-stat-value {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.rm-briefing-stat-value--compact {
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.rm-travel-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--course);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+}
+
+.rm-travel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--course);
+}
+
+/* Surface breakdown stacked bar */
+.rm-surface-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.rm-surface-seg--paved {
+  background: #3ea66b;
+}
+
+.rm-surface-seg--mixed {
+  background: #e8b83a;
+}
+
+.rm-surface-seg--gravel {
+  background: #c86d3b;
+}
+
+.rm-surface-seg--dirt {
+  background: #df3d1c;
+}
+
+.rm-surface-seg--unknown {
+  background: var(--ink-dim);
+}
+
+.rm-surface-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.rm-surface-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.3rem;
+}
+
+/* Elevation SVG profile */
+.rm-elev-card {
+  display: grid;
+  gap: 0.45rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+}
+
+.rm-elev-svg {
+  width: 100%;
+  height: 112px;
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.rm-elev-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Technical sections list */
+.rm-tech-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rm-tech-item {
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  padding: 0.6rem 0.75rem;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.84rem;
+}
+
+.rm-tech-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+/* Coverage meter */
+.rm-coverage-wrap {
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.rm-coverage-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+
+.rm-coverage-fill {
+  height: 100%;
+  background: var(--course);
+}
+
+.rm-coverage-fill--ok {
+  background: var(--ok);
+}
+
+.rm-coverage-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.rm-cov-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+}
+
+.rm-cov-pill--ok {
+  border-color: rgba(62, 166, 107, 0.5);
+  color: var(--ok);
+}
+
+/* Persistent actions bar on RouteDetails */
+.rm-actions-sticky {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .rm-actions-sticky {
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+    padding: 0.6rem 0.75rem;
+    margin-inline: -1.25rem;
+    margin-bottom: -1.25rem;
+    background: var(--bg-card);
+    border-top: 1px solid var(--line-strong);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* --- Current Conditions (RM-108) --- */
+.rm-cond-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+.rm-cond-summary--official_restriction {
+  border-left: 4px solid var(--danger);
+  border-color: var(--danger);
+}
+
+.rm-cond-summary--community_observation {
+  border-left: 4px solid var(--course);
+}
+
+.rm-cond-summary--unknown {
+  border-left: 4px solid var(--ink-dim);
+}
+
+.rm-cond-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.46rem;
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.rm-cond-pill--official {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(226, 76, 59, 0.12);
+}
+
+.rm-cond-pill--community {
+  border-color: var(--course);
+  color: var(--course);
+  background: var(--course-soft);
+}
+
+.rm-cond-pill--closure {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.rm-cond-pill--hazard {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.rm-cond-pill--clear {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.rm-cond-pill--pending {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: rgba(224, 159, 45, 0.1);
+}
+
+.rm-cond-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.rm-cond-card {
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  padding: 0.85rem 0.95rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rm-cond-card--official {
+  border-left: 3px solid var(--danger);
+}
+
+.rm-cond-card--community {
+  border-left: 3px solid var(--course);
+}
+
+.rm-cond-card--history {
+  opacity: 0.78;
+}
+
+.rm-cond-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.rm-cond-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rm-cond-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rm-cond-photo-thumb {
+  width: 96px;
+  height: 68px;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  display: block;
+}
+
+.rm-cond-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.76rem;
+  color: var(--ink-dim);
+}
+
+.rm-cond-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  padding-top: 0.25rem;
+}
+
+.rm-cond-form {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  padding: 0.95rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.rm-cond-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+
+/* Map condition pin icons */
+.rm-map-cond-badge {
+  background: transparent;
+  border: none;
+}
+
+.rm-cond-pin {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  color: #fff;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transform: rotate(45deg);
+}
+
+.rm-cond-pin > span {
+  transform: rotate(-45deg);
+  display: block;
+}
+
+/* GPX Import card inside RouteEditor */
+.rm-gpx-box {
+  border: 1px dashed var(--line-strong);
+  background: var(--bg-elevated);
+  padding: 0.75rem 0.9rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Keep sticky sidebar briefing on desktop without breaking mobile stack */
+@media (min-width: 1024px) {
+  .rm-briefing-sticky {
+    position: sticky;
+    top: 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-cond-pin,
+  .rm-conf-badge {
+    transition: none;
+  }
+}

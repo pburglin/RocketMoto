@@ -1,0 +1,538 @@
+import { haversineKm } from './geo.ts';
+import { decodePolyline5 } from './polyline.ts';
+import { buildGpxTrackXml, isUnverifiedTrailEstimate } from './trailFidelity.ts';
+import type { PathStatus, StorageLike } from './ridePlanner.ts';
+import { resolvePathStatus } from './ridePlanner.ts';
+import type { RouteStop } from './stopsWeather.ts';
+import type { LatLng, RouteItem } from '../types.ts';
+
+export interface OfflineConditionItem {
+  id: string;
+  label: string;
+  details: string;
+  source: 'official' | 'community' | 'route_note';
+  reportedAt: string;
+  expiresAt?: string;
+}
+
+export interface OfflineRoutePackage {
+  schemaVersion: 1;
+  routeId: string;
+  title: string;
+  region: string;
+  surface: RouteItem['surface'];
+  difficulty: RouteItem['difficulty'];
+  distanceKm: number;
+  durationMinutes: number;
+  elevationGainFt: number;
+  peakElevationFt: number;
+  roadNotes: string;
+  pathStatus: PathStatus;
+  trackPoints: LatLng[];
+  waypoints: LatLng[];
+  gpxXml: string;
+  stops: RouteStop[];
+  conditions: OfflineConditionItem[];
+  licenseNotice: string;
+  downloadedAt: string;
+  sizeBytes: number;
+}
+
+export interface OfflineStorageSummary {
+  count: number;
+  totalBytes: number;
+  quotaBytes: number;
+  percentUsed: number;
+}
+
+export interface SaveOfflinePackResult {
+  ok: boolean;
+  pack?: OfflineRoutePackage;
+  error?: string;
+  summary: OfflineStorageSummary;
+}
+
+export type GpsHealthStatus = 'idle' | 'ok' | 'weak_accuracy' | 'stale' | 'lost';
+
+export interface RideProgressEstimate {
+  gpsStatus: GpsHealthStatus;
+  isOffCourse: boolean;
+  crossTrackKm: number | null;
+  crossTrackMeters: number | null;
+  nearestTrackPoint: LatLng | null;
+  bearingToTrackDeg: number | null;
+  cardinalDirection: string | null;
+  nextWaypointIndex: number;
+  distanceToNextWaypointKm: number | null;
+  progressPercent: number;
+  recoveryHint: string | null;
+}
+
+export const OFFLINE_PACKS_INDEX_KEY = 'rocketmoto-offline-packs-index-v1';
+export const OFFLINE_PACK_KEY_PREFIX = 'rocketmoto-offline-pack-v1:';
+export const OFFLINE_QUOTA_BYTES = 4 * 1024 * 1024; // 4 MB safe localStorage soft cap
+export const MAX_SINGLE_PACK_BYTES = 1 * 1024 * 1024; // 1 MB per route package
+export const DEFAULT_OFF_COURSE_METERS = 120;
+export const GPS_STALE_MS = 30_000;
+export const GPS_WEAK_ACCURACY_METERS = 150;
+
+export const OFFLINE_LICENSE_NOTICE =
+  'Packaged vector track, waypoints, GPX, stops, and dated public conditions. OpenStreetMap data © OpenStreetMap contributors (ODbL). Bulk raster tile caching from tile.openstreetmap.org is intentionally disabled to comply with OSM tile usage policy. Private rider notes and account credentials are never stored in offline packages.';
+
+export const OFFLINE_PLATFORM_LIMITS: readonly string[] = [
+  'Vector schematic map only — RocketMoto does not bulk-cache raster tiles from tile.openstreetmap.org.',
+  'Browser storage is best-effort: iOS Safari may evict site data after extended inactivity or low storage.',
+  'Background GPS tracking is throttled when the screen locks or the app is backgrounded in mobile browsers.',
+  'Screen Wake Lock is optional and depends on OS/browser support and battery-saver mode.',
+  'Always export the GPX track to a dedicated GPS app/device and verify official closures before remote rides.',
+];
+
+function utf8Bytes(text: string): number {
+  if (typeof TextEncoder !== 'undefined') {
+    return new TextEncoder().encode(text).length;
+  }
+  return text.length;
+}
+
+export function buildOfflineRoutePackage(params: {
+  route: RouteItem;
+  trackPoints?: LatLng[] | null;
+  stops?: readonly RouteStop[];
+  conditions?: readonly OfflineConditionItem[];
+  downloadedAt?: string;
+}): OfflineRoutePackage {
+  const { route, stops = [], conditions = [] } = params;
+  const downloadedAt = params.downloadedAt ?? new Date().toISOString();
+
+  let resolvedTrack: LatLng[] = [];
+  if (Array.isArray(params.trackPoints) && params.trackPoints.length >= 2) {
+    resolvedTrack = params.trackPoints.map((p) => ({ lat: p.lat, lng: p.lng }));
+  } else if (route.roadCache?.polyline) {
+    const decoded = decodePolyline5(route.roadCache.polyline);
+    if (decoded.length >= 2) {
+      resolvedTrack = decoded;
+    }
+  }
+  if (resolvedTrack.length < 2) {
+    resolvedTrack = route.waypoints.length >= 2
+      ? route.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }))
+      : [route.startPoint, route.endPoint];
+  }
+
+  const waypoints = route.waypoints.length > 0
+    ? route.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }))
+    : [route.startPoint, route.endPoint];
+
+  const isEstimate = isUnverifiedTrailEstimate(route, resolvedTrack);
+  const pathStatus = resolvePathStatus(route);
+
+  const gpxXml = buildGpxTrackXml(route, resolvedTrack, waypoints, { isEstimate });
+
+  // Strip any unexpected fields from public stops/conditions to prevent leaking private data.
+  const sanitizedStops: RouteStop[] = stops.map((s) => ({
+    id: String(s.id),
+    layer: s.layer,
+    name: String(s.name).slice(0, 120),
+    lat: s.lat,
+    lng: s.lng,
+    distanceAlongKm: s.distanceAlongKm,
+    offsetFromRouteKm: s.offsetFromRouteKm,
+    etaMinutes: s.etaMinutes,
+    source: 'openstreetmap',
+    fetchedAt: s.fetchedAt,
+    ...(s.brand ? { brand: String(s.brand).slice(0, 80) } : {}),
+    ...(s.openingHours ? { openingHours: String(s.openingHours).slice(0, 120) } : {}),
+  }));
+
+  const sanitizedConditions: OfflineConditionItem[] = [
+    ...(route.roadNotes?.trim()
+      ? [{
+          id: `note-${route.id}`,
+          label: 'Route guidance notice',
+          details: route.roadNotes.trim().slice(0, 600),
+          source: 'route_note' as const,
+          reportedAt: route.updatedAt ?? route.createdAt ?? downloadedAt,
+        }]
+      : []),
+    ...conditions.map((c) => ({
+      id: String(c.id),
+      label: String(c.label).slice(0, 100),
+      details: String(c.details).slice(0, 500),
+      source: c.source,
+      reportedAt: c.reportedAt,
+      ...(c.expiresAt ? { expiresAt: c.expiresAt } : {}),
+    })),
+  ];
+
+  const basePack: OfflineRoutePackage = {
+    schemaVersion: 1,
+    routeId: route.id,
+    title: route.title,
+    region: route.region,
+    surface: route.surface,
+    difficulty: route.difficulty,
+    distanceKm: route.distanceKm,
+    durationMinutes: route.durationMinutes,
+    elevationGainFt: route.elevationGainFt,
+    peakElevationFt: route.peakElevationFt,
+    roadNotes: route.roadNotes,
+    pathStatus,
+    trackPoints: resolvedTrack,
+    waypoints,
+    gpxXml,
+    stops: sanitizedStops,
+    conditions: sanitizedConditions,
+    licenseNotice: OFFLINE_LICENSE_NOTICE,
+    downloadedAt,
+    sizeBytes: 0,
+  };
+
+  basePack.sizeBytes = utf8Bytes(JSON.stringify(basePack));
+  return basePack;
+}
+
+interface PackIndexEntry {
+  routeId: string;
+  title: string;
+  region: string;
+  distanceKm: number;
+  durationMinutes: number;
+  pathStatus: PathStatus;
+  downloadedAt: string;
+  sizeBytes: number;
+}
+
+function readIndex(storage?: StorageLike): PackIndexEntry[] {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target) return [];
+  try {
+    const raw = target.getItem(OFFLINE_PACKS_INDEX_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((e): e is PackIndexEntry => Boolean(e && typeof e === 'object' && typeof (e as PackIndexEntry).routeId === 'string'));
+  } catch {
+    return [];
+  }
+}
+
+function writeIndex(entries: PackIndexEntry[], storage?: StorageLike): void {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target) return;
+  target.setItem(OFFLINE_PACKS_INDEX_KEY, JSON.stringify(entries));
+}
+
+export function listOfflinePacks(storage?: StorageLike): OfflineRoutePackage[] {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target) return [];
+  const index = readIndex(target);
+  const packs: OfflineRoutePackage[] = [];
+  for (const entry of index) {
+    const pack = getOfflinePack(entry.routeId, target);
+    if (pack) packs.push(pack);
+  }
+  return packs;
+}
+
+export function getOfflinePack(routeId: string, storage?: StorageLike): OfflineRoutePackage | null {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target || !routeId) return null;
+  try {
+    const raw = target.getItem(`${OFFLINE_PACK_KEY_PREFIX}${routeId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<OfflineRoutePackage>;
+    if (parsed.schemaVersion !== 1 || parsed.routeId !== routeId || !Array.isArray(parsed.trackPoints)) {
+      return null;
+    }
+    return parsed as OfflineRoutePackage;
+  } catch {
+    return null;
+  }
+}
+
+export function getOfflineStorageSummary(storage?: StorageLike): OfflineStorageSummary {
+  const index = readIndex(storage);
+  const totalBytes = index.reduce((sum, e) => sum + (Number.isFinite(e.sizeBytes) ? e.sizeBytes : 0), 0);
+  return {
+    count: index.length,
+    totalBytes,
+    quotaBytes: OFFLINE_QUOTA_BYTES,
+    percentUsed: Math.min(100, Math.round((totalBytes / OFFLINE_QUOTA_BYTES) * 100)),
+  };
+}
+
+export function saveOfflinePack(pack: OfflineRoutePackage, storage?: StorageLike): SaveOfflinePackResult {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target) {
+    return {
+      ok: false,
+      error: 'Device storage is unavailable in this environment.',
+      summary: getOfflineStorageSummary(target),
+    };
+  }
+
+  const serialized = JSON.stringify(pack);
+  const byteSize = utf8Bytes(serialized);
+  if (byteSize > MAX_SINGLE_PACK_BYTES) {
+    return {
+      ok: false,
+      error: `Offline package (${formatBytes(byteSize)}) exceeds the ${formatBytes(MAX_SINGLE_PACK_BYTES)} per-route safety cap.`,
+      summary: getOfflineStorageSummary(target),
+    };
+  }
+
+  const existingIndex = readIndex(target).filter((e) => e.routeId !== pack.routeId);
+  const existingBytes = existingIndex.reduce((sum, e) => sum + e.sizeBytes, 0);
+  if (existingBytes + byteSize > OFFLINE_QUOTA_BYTES) {
+    return {
+      ok: false,
+      error: `Not enough offline storage (${formatBytes(existingBytes + byteSize)} needed of ${formatBytes(OFFLINE_QUOTA_BYTES)} cap). Delete older packs first.`,
+      summary: getOfflineStorageSummary(target),
+    };
+  }
+
+  const storedPack: OfflineRoutePackage = { ...pack, sizeBytes: byteSize };
+  const nextEntry: PackIndexEntry = {
+    routeId: pack.routeId,
+    title: pack.title,
+    region: pack.region,
+    distanceKm: pack.distanceKm,
+    durationMinutes: pack.durationMinutes,
+    pathStatus: pack.pathStatus,
+    downloadedAt: pack.downloadedAt,
+    sizeBytes: byteSize,
+  };
+
+  try {
+    target.setItem(`${OFFLINE_PACK_KEY_PREFIX}${pack.routeId}`, JSON.stringify(storedPack));
+    writeIndex([nextEntry, ...existingIndex], target);
+    return {
+      ok: true,
+      pack: storedPack,
+      summary: getOfflineStorageSummary(target),
+    };
+  } catch {
+    return {
+      ok: false,
+      error: 'Device storage quota exceeded. Remove saved packages and try again.',
+      summary: getOfflineStorageSummary(target),
+    };
+  }
+}
+
+export function deleteOfflinePack(routeId: string, storage?: StorageLike): OfflineStorageSummary {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target) return getOfflineStorageSummary(target);
+  try {
+    target.removeItem(`${OFFLINE_PACK_KEY_PREFIX}${routeId}`);
+    const next = readIndex(target).filter((e) => e.routeId !== routeId);
+    writeIndex(next, target);
+  } catch {
+    // Ignore storage removal errors.
+  }
+  return getOfflineStorageSummary(target);
+}
+
+export function clearAllOfflinePacks(storage?: StorageLike): OfflineStorageSummary {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target) return getOfflineStorageSummary(target);
+  const index = readIndex(target);
+  for (const entry of index) {
+    try {
+      target.removeItem(`${OFFLINE_PACK_KEY_PREFIX}${entry.routeId}`);
+    } catch {
+      // Ignore individual errors.
+    }
+  }
+  try {
+    target.removeItem(OFFLINE_PACKS_INDEX_KEY);
+  } catch {
+    // Ignore.
+  }
+  // Best-effort clear explicit service-worker pack cache if present.
+  if (typeof navigator !== 'undefined' && navigator.serviceWorker?.controller) {
+    try {
+      navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_OFFLINE_PACKS' });
+    } catch {
+      // Ignore messaging failures.
+    }
+  }
+  return getOfflineStorageSummary(target);
+}
+
+export async function estimateNavigatorStorage(): Promise<{ usageBytes: number; quotaBytes: number } | null> {
+  if (typeof navigator === 'undefined' || !navigator.storage?.estimate) return null;
+  try {
+    const est = await navigator.storage.estimate();
+    return {
+      usageBytes: typeof est.usage === 'number' ? est.usage : 0,
+      quotaBytes: typeof est.quota === 'number' ? est.quota : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function formatBytes(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  if (bytes < 1024) return `${Math.round(bytes)} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+export function bearingDegrees(from: LatLng, to: LatLng): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const toDeg = (rad: number) => (rad * 180) / Math.PI;
+  const lat1 = toRad(from.lat);
+  const lat2 = toRad(to.lat);
+  const dLng = toRad(to.lng - from.lng);
+  const y = Math.sin(dLng) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+  return (toDeg(Math.atan2(y, x)) + 360) % 360;
+}
+
+export function compassHeadingLabel(deg: number): string {
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const norm = ((deg % 360) + 360) % 360;
+  return dirs[Math.round(norm / 45) % 8];
+}
+
+export function closestPointOnSegment(point: LatLng, a: LatLng, b: LatLng): { nearest: LatLng; distanceKm: number } {
+  const meanLatRad = ((a.lat + b.lat + point.lat) / 3) * (Math.PI / 180);
+  const cosLat = Math.max(0.01, Math.cos(meanLatRad));
+  const ax = a.lng * cosLat;
+  const ay = a.lat;
+  const bx = b.lng * cosLat;
+  const by = b.lat;
+  const px = point.lng * cosLat;
+  const py = point.lat;
+
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq <= 1e-12) {
+    return { nearest: a, distanceKm: haversineKm(point, a) };
+  }
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+  const nearest: LatLng = {
+    lat: a.lat + (b.lat - a.lat) * t,
+    lng: a.lng + (b.lng - a.lng) * t,
+  };
+  return { nearest, distanceKm: haversineKm(point, nearest) };
+}
+
+export function evaluateRideProgress(params: {
+  position: LatLng | null;
+  accuracyMeters?: number | null;
+  fixTimestampMs?: number | null;
+  nowMs?: number;
+  trackPoints: readonly LatLng[];
+  waypoints: readonly LatLng[];
+  offCourseThresholdMeters?: number;
+}): RideProgressEstimate {
+  const {
+    position,
+    accuracyMeters = null,
+    fixTimestampMs = null,
+    nowMs = Date.now(),
+    trackPoints,
+    waypoints,
+    offCourseThresholdMeters = DEFAULT_OFF_COURSE_METERS,
+  } = params;
+
+  const activeWaypoints = waypoints.length > 0 ? waypoints : trackPoints;
+
+  if (!position || !Number.isFinite(position.lat) || !Number.isFinite(position.lng)) {
+    return {
+      gpsStatus: 'lost',
+      isOffCourse: false,
+      crossTrackKm: null,
+      crossTrackMeters: null,
+      nearestTrackPoint: null,
+      bearingToTrackDeg: null,
+      cardinalDirection: null,
+      nextWaypointIndex: 0,
+      distanceToNextWaypointKm: null,
+      progressPercent: 0,
+      recoveryHint: 'GPS signal unavailable. Stay stopped in a safe spot, check Location permissions, or follow your downloaded GPX/landmarks.',
+    };
+  }
+
+  let gpsStatus: GpsHealthStatus = 'ok';
+  let recoveryHint: string | null = null;
+  if (typeof fixTimestampMs === 'number' && Number.isFinite(fixTimestampMs) && nowMs - fixTimestampMs > GPS_STALE_MS) {
+    gpsStatus = 'stale';
+    recoveryHint = 'GPS fix is over 30 seconds old — position may lag. Move to clearer sky view or tap Retry GPS.';
+  } else if (typeof accuracyMeters === 'number' && Number.isFinite(accuracyMeters) && accuracyMeters > GPS_WEAK_ACCURACY_METERS) {
+    gpsStatus = 'weak_accuracy';
+    recoveryHint = `GPS accuracy is wide (±${Math.round(accuracyMeters)} m). Off-course cues may be noisy in canyons or tree cover.`;
+  }
+
+  if (trackPoints.length === 0) {
+    return {
+      gpsStatus,
+      isOffCourse: false,
+      crossTrackKm: null,
+      crossTrackMeters: null,
+      nearestTrackPoint: null,
+      bearingToTrackDeg: null,
+      cardinalDirection: null,
+      nextWaypointIndex: 0,
+      distanceToNextWaypointKm: null,
+      progressPercent: 0,
+      recoveryHint: recoveryHint ?? 'No track points loaded for this ride.',
+    };
+  }
+
+  let bestNearest: LatLng = trackPoints[0];
+  let bestDistKm = haversineKm(position, trackPoints[0]);
+  let bestSegIdx = 0;
+
+  for (let i = 1; i < trackPoints.length; i += 1) {
+    const res = closestPointOnSegment(position, trackPoints[i - 1], trackPoints[i]);
+    if (res.distanceKm < bestDistKm) {
+      bestDistKm = res.distanceKm;
+      bestNearest = res.nearest;
+      bestSegIdx = i;
+    }
+  }
+
+  const crossTrackMeters = Math.round(bestDistKm * 1000);
+  // Only flag off-course when GPS fix is fresh enough to trust.
+  const isOffCourse = gpsStatus !== 'stale' && crossTrackMeters > offCourseThresholdMeters;
+  const bearingToTrackDeg = Math.round(bearingDegrees(position, bestNearest));
+  const cardinalDirection = compassHeadingLabel(bearingToTrackDeg);
+
+  // Progress along track by segment index
+  const progressPercent = trackPoints.length > 1
+    ? Math.max(0, Math.min(100, Math.round((bestSegIdx / (trackPoints.length - 1)) * 100)))
+    : 0;
+
+  // Pick next waypoint ahead of current progress
+  let nextWaypointIndex = 0;
+  let nearestWpDist = Number.POSITIVE_INFINITY;
+  for (let i = 0; i < activeWaypoints.length; i += 1) {
+    const d = haversineKm(position, activeWaypoints[i]);
+    if (d < nearestWpDist) {
+      nearestWpDist = d;
+      nextWaypointIndex = Math.min(activeWaypoints.length - 1, i + 1);
+    }
+  }
+  const distanceToNextWaypointKm = activeWaypoints[nextWaypointIndex]
+    ? Math.round(haversineKm(position, activeWaypoints[nextWaypointIndex]) * 10) / 10
+    : null;
+
+  return {
+    gpsStatus,
+    isOffCourse,
+    crossTrackKm: Math.round(bestDistKm * 100) / 100,
+    crossTrackMeters,
+    nearestTrackPoint: bestNearest,
+    bearingToTrackDeg,
+    cardinalDirection,
+    nextWaypointIndex,
+    distanceToNextWaypointKm,
+    progressPercent,
+    recoveryHint,
+  };
+}

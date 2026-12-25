@@ -3,20 +3,63 @@ import { useLocation } from 'react-router-dom';
 import { Session } from '../components/Account';
 import type { User } from '@supabase/supabase-js';
 import { db } from '../lib/backend';
-import { isSearchRoute } from '../lib/explore';
+import { getRouteDetailId, isRouteDetailRoute, isSearchRoute } from '../lib/explore';
 import {
   DEFAULT_MODERATION_STATUS,
   loadModerationStatus,
   submitPendingContribution,
   type ModerationStatus,
 } from '../lib/moderation';
-import { checked, coverPhotoFor, loadOwnProfile, loadState, photosFor, routeExistsById, saveProfile } from '../lib/repository';
+import {
+  checked,
+  coverPhotoFor,
+  loadHomeNearbyRoutes,
+  loadOwnHomeCollections,
+  loadOwnPersonalCollections,
+  loadOwnProfile,
+  loadOwnTripRouteIds,
+  loadRouteDetailState,
+  loadRoutesByIds,
+  loadRoutesByIdsBatched,
+  loadScopedRouteActivity,
+  loadState,
+  mergeRouteDetailState,
+  photosFor,
+  routeExistsById,
+  saveProfile,
+} from '../lib/repository';
+import {
+  createEmptyHomeRouteBuckets,
+  collectMissingHomeRouteIds,
+  HOME_COLLECTION_MAX_IDS,
+  HOME_NEARBY_LIMIT,
+  INITIAL_HOME_SCOPE_STATUS,
+  isHomeRoute,
+  makeHomeOriginKey,
+  mergeHomeCollectionRoutes,
+  mergeHomeNearbyState,
+  mergeHomeOwnCollections,
+  type HomeRouteBuckets,
+  type HomeScopeStatus,
+} from '../lib/homeScope';
+import { isLeaderboardsRoute } from '../lib/leaderboardScope';
+import {
+  collectMissingPersonalRouteIds,
+  getPersonalScopeKind,
+  INITIAL_PERSONAL_SCOPE_STATUS,
+  isPersonalScopedRoute,
+  mergeOwnPersonalCollections,
+  mergePersonalRoutes,
+  PERSONAL_ROUTE_MAX_IDS,
+  type PersonalScopeKind,
+  type PersonalScopeStatus,
+} from '../lib/personalScope';
 import type { EnsureRouteResult } from '../lib/routeRefresh';
 import { createSeedState } from '../data/seed';
 import { haversineKm, lookupLocalPlace, nextStageNumber } from '../lib/geo';
 import { normalizePhotoSource } from '../lib/artwork';
 import { isYouTubeUrl, normalizeMediaSource } from '../lib/video';
-import { buildRouteActivityMap, resolveEffectiveOrigin, type ActiveLocation } from '../lib/nearby';
+import { buildRouteActivityMap, HOME_RADIUS_KM, resolveEffectiveOrigin, type ActiveLocation } from '../lib/nearby';
 import {
   invalidateCoverPhoto,
   loadCoverPhotoBounded,
@@ -80,6 +123,12 @@ interface AppContextValue {
   loadRouteCover: (routeId: string) => Promise<CoverPhotoEntry | null>;
   ensureRouteLoaded: (routeId: string) => Promise<EnsureRouteResult>;
   refreshState: () => Promise<void>;
+  homeScope: HomeScopeStatus;
+  retryHomeLoad: () => void;
+  hydrateHomeRouteIds: (routeIds: string[]) => Promise<void>;
+  personalScope: PersonalScopeStatus;
+  retryPersonalLoad: () => void;
+  hydratePersonalRouteIds: (routeIds: string[]) => Promise<void>;
   moderation: ModerationStatus;
   refreshModerationStatus: () => Promise<void>;
   getRouteStats: (route: RouteItem) => ComputedRouteStats;
@@ -135,10 +184,58 @@ function Store({
   const fullLoadedRef = useRef<boolean>(!db || initialScope === 'full');
   const needsFullReloadRef = useRef<boolean>(false);
   const refreshTokenRef = useRef(0);
+  const inFlightFullLoadRef = useRef<{
+    userId: string | null;
+    token: number;
+    promise: Promise<AppState>;
+  } | null>(null);
+  const inFlightDetailLoadsRef = useRef<
+    Map<string, { token: number; promise: Promise<EnsureRouteResult> }>
+  >(new Map());
   const [hydrating, setHydrating] = useState<boolean>(false);
   const [hydrateError, setHydrateError] = useState<string>('');
   const [hydrateRetry, setHydrateRetry] = useState<number>(0);
   const [moderation, setModeration] = useState<ModerationStatus>(DEFAULT_MODERATION_STATUS);
+  const [homeScopeStatus, setHomeScopeStatus] = useState<HomeScopeStatus>(() => ({
+    ...INITIAL_HOME_SCOPE_STATUS,
+    active: Boolean(db && initialScope === 'minimal'),
+  }));
+  const [homeRetryTick, setHomeRetryTick] = useState<number>(0);
+  const [personalScopeStatus, setPersonalScopeStatus] = useState<PersonalScopeStatus>(() => ({
+    ...INITIAL_PERSONAL_SCOPE_STATUS,
+    active: Boolean(db && initialScope === 'minimal'),
+  }));
+  const [personalRetryTick, setPersonalRetryTick] = useState<number>(0);
+  const homeBucketsRef = useRef<HomeRouteBuckets>(createEmptyHomeRouteBuckets());
+  const stateRoutesRef = useRef<RouteItem[]>(state.routes);
+  stateRoutesRef.current = state.routes;
+  const homeNearbyGuardRef = useRef(0);
+  const homeNearbyLoadedOriginRef = useRef<string | null>(null);
+  const homeCollectionsGuardRef = useRef(0);
+  const homeCollectionsLoadedRef = useRef(false);
+  const homeCollectionHydrationInFlightRef = useRef<Set<string>>(new Set());
+  const personalCollectionsGuardRef = useRef(0);
+  const personalLoadedFlagsRef = useRef<{ collections: boolean; ownRoutes: boolean; tripRouteIds: boolean }>({
+    collections: false,
+    ownRoutes: false,
+    tripRouteIds: false,
+  });
+  const personalRouteHydrationInFlightRef = useRef<Set<string>>(new Set());
+  const hydratedDetailIdsRef = useRef<Set<string>>(new Set());
+  const attemptedDetailIdsRef = useRef<Set<string>>(new Set());
+  const homeHydrationTokenRef = useRef(0);
+  const personalHydrationTokenRef = useRef(0);
+
+  useEffect(() => {
+    return () => {
+      refreshTokenRef.current += 1;
+      homeHydrationTokenRef.current += 1;
+      homeNearbyGuardRef.current += 1;
+      homeCollectionsGuardRef.current += 1;
+      personalHydrationTokenRef.current += 1;
+      personalCollectionsGuardRef.current += 1;
+    };
+  }, []);
 
   const notify = useCallback((message: string) => {
     const id = Date.now();
@@ -678,6 +775,285 @@ function Store({
     // No-op in memory-only demo mode; overridden below when Supabase is live.
   }, []);
 
+  const retryHomeLoad = useCallback(() => {
+    homeNearbyLoadedOriginRef.current = null;
+    homeCollectionsLoadedRef.current = false;
+    setHomeRetryTick((n) => n + 1);
+  }, []);
+
+  const retryPersonalLoad = useCallback(() => {
+    personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+    setPersonalRetryTick((n) => n + 1);
+  }, []);
+
+  const hydratePersonalRouteIds = useCallback(async (routeIds: string[]): Promise<void> => {
+    if (!db || fullLoadedRef.current || !activeUser?.id) return;
+    const client = db;
+    const expectedUserId = activeUser.id;
+    const existingIds = new Set<string>(stateRoutesRef.current.map((r) => r.id));
+    for (const id of personalRouteHydrationInFlightRef.current) existingIds.add(id);
+    const missing = collectMissingPersonalRouteIds(routeIds, existingIds, PERSONAL_ROUTE_MAX_IDS);
+    if (missing.length === 0) return;
+
+    for (const id of missing) personalRouteHydrationInFlightRef.current.add(id);
+    const token = personalHydrationTokenRef.current;
+
+    try {
+      const activeSession = (await client.auth.getSession()).data.session;
+      if (token !== personalHydrationTokenRef.current || (activeSession?.user.id ?? null) !== expectedUserId) {
+        return;
+      }
+      const res = await loadRoutesByIdsBatched(client, missing, { maxIds: PERSONAL_ROUTE_MAX_IDS });
+      if (token !== personalHydrationTokenRef.current || fullLoadedRef.current) return;
+      const postSession = (await client.auth.getSession()).data.session;
+      if (token !== personalHydrationTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
+        return;
+      }
+      if (res.routes.length > 0) {
+        setState((prev) => {
+          if (fullLoadedRef.current || prev.activeUserId !== expectedUserId) return prev;
+          return mergePersonalRoutes(prev, res.routes, homeBucketsRef.current.detailIds);
+        });
+      }
+      if (res.truncated) {
+        setPersonalScopeStatus((prev) => ({ ...prev, truncated: true }));
+      }
+    } catch {
+      // Non-fatal: individual views gracefully indicate unavailable/retryable routes.
+    } finally {
+      for (const id of missing) personalRouteHydrationInFlightRef.current.delete(id);
+    }
+  }, [activeUser?.id]);
+
+  const refreshPersonalCollections = useCallback(
+    async (expectedUserId: string, kind: PersonalScopeKind, signal?: AbortSignal) => {
+      if (!db || fullLoadedRef.current) return;
+      const client = db;
+      const seq = ++personalCollectionsGuardRef.current;
+      const token = personalHydrationTokenRef.current;
+      const includeOwnRoutes = kind === 'profile';
+      const includeTripRouteIds = kind === 'my-list';
+
+      setPersonalScopeStatus({
+        active: true,
+        loading: true,
+        error: null,
+        truncated: false,
+      });
+
+      try {
+        const activeSession = (await client.auth.getSession()).data.session;
+        if (signal?.aborted || seq !== personalCollectionsGuardRef.current || token !== personalHydrationTokenRef.current) {
+          return;
+        }
+        if ((activeSession?.user.id ?? null) !== expectedUserId) return;
+
+        const [collections, tripIdsRes] = await Promise.all([
+          loadOwnPersonalCollections(client, expectedUserId, {
+            includeOwnRoutes,
+            signal,
+          }),
+          includeTripRouteIds
+            ? loadOwnTripRouteIds(client, expectedUserId, { signal })
+            : Promise.resolve({ routeIds: [] as string[], truncated: false }),
+        ]);
+
+        if (signal?.aborted || seq !== personalCollectionsGuardRef.current || token !== personalHydrationTokenRef.current) {
+          return;
+        }
+        const postSession = (await client.auth.getSession()).data.session;
+        if (
+          signal?.aborted ||
+          fullLoadedRef.current ||
+          seq !== personalCollectionsGuardRef.current ||
+          (postSession?.user.id ?? null) !== expectedUserId
+        ) {
+          return;
+        }
+
+        setState((prev) =>
+          fullLoadedRef.current
+            ? prev
+            : mergeOwnPersonalCollections(
+                prev,
+                collections,
+                expectedUserId,
+                homeBucketsRef.current.detailIds,
+                { includeOwnRoutes },
+              ),
+        );
+
+        // Determine which route IDs must be fetched in bounded batches for this view.
+        const routeIdsToHydrate: string[] = [];
+        if (kind === 'favorites') {
+          routeIdsToHydrate.push(...collections.bookmarkIds);
+        } else if (kind === 'profile') {
+          routeIdsToHydrate.push(
+            ...collections.completions.map((c) => c.routeId),
+            ...collections.bookmarkIds,
+          );
+        } else if (kind === 'my-list') {
+          routeIdsToHydrate.push(...tripIdsRes.routeIds);
+        }
+
+        let routesTruncated = false;
+        if (routeIdsToHydrate.length > 0) {
+          const existingIds = new Set<string>(stateRoutesRef.current.map((r) => r.id));
+          for (const r of collections.ownRoutes) existingIds.add(r.id);
+          const missing = collectMissingPersonalRouteIds(routeIdsToHydrate, existingIds, PERSONAL_ROUTE_MAX_IDS);
+          if (missing.length > 0) {
+            const batchRes = await loadRoutesByIdsBatched(client, missing, {
+              maxIds: PERSONAL_ROUTE_MAX_IDS,
+              signal,
+            });
+            if (signal?.aborted || seq !== personalCollectionsGuardRef.current || token !== personalHydrationTokenRef.current) {
+              return;
+            }
+            const afterBatchSession = (await client.auth.getSession()).data.session;
+            if (
+              signal?.aborted ||
+              fullLoadedRef.current ||
+              seq !== personalCollectionsGuardRef.current ||
+              (afterBatchSession?.user.id ?? null) !== expectedUserId
+            ) {
+              return;
+            }
+            routesTruncated = batchRes.truncated;
+            if (batchRes.routes.length > 0) {
+              setState((prev) => {
+                if (fullLoadedRef.current || prev.activeUserId !== expectedUserId) return prev;
+                return mergePersonalRoutes(prev, batchRes.routes, homeBucketsRef.current.detailIds);
+              });
+            }
+          }
+        }
+
+        personalLoadedFlagsRef.current = {
+          collections: true,
+          ownRoutes: personalLoadedFlagsRef.current.ownRoutes || includeOwnRoutes,
+          tripRouteIds: personalLoadedFlagsRef.current.tripRouteIds || includeTripRouteIds,
+        };
+
+        setPersonalScopeStatus({
+          active: true,
+          loading: false,
+          error: null,
+          truncated: collections.truncated || tripIdsRes.truncated || routesTruncated,
+        });
+      } catch (e) {
+        if (signal?.aborted || seq !== personalCollectionsGuardRef.current || token !== personalHydrationTokenRef.current) {
+          return;
+        }
+        setPersonalScopeStatus({
+          active: true,
+          loading: false,
+          error: e instanceof Error ? e.message : 'Unable to load your saved data',
+          truncated: false,
+        });
+      }
+    },
+    [],
+  );
+
+  const hydrateHomeRouteIds = useCallback(async (routeIds: string[]): Promise<void> => {
+    if (!db || fullLoadedRef.current || !activeUser?.id) return;
+    const client = db;
+    const expectedUserId = activeUser.id;
+    const existingIds = new Set<string>(stateRoutesRef.current.map((r) => r.id));
+    for (const id of homeCollectionHydrationInFlightRef.current) existingIds.add(id);
+    const missing = collectMissingHomeRouteIds(routeIds, existingIds, HOME_COLLECTION_MAX_IDS);
+    if (missing.length === 0) return;
+
+    for (const id of missing) homeCollectionHydrationInFlightRef.current.add(id);
+    const token = homeHydrationTokenRef.current;
+
+    try {
+      const activeSession = (await client.auth.getSession()).data.session;
+      if (token !== homeHydrationTokenRef.current || (activeSession?.user.id ?? null) !== expectedUserId) {
+        return;
+      }
+      const fetched = await loadRoutesByIds(client, missing, { maxIds: HOME_COLLECTION_MAX_IDS });
+      if (token !== homeHydrationTokenRef.current || fullLoadedRef.current) return;
+      const postSession = (await client.auth.getSession()).data.session;
+      if (token !== homeHydrationTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
+        return;
+      }
+      if (fetched.length > 0) {
+        setState((prev) => {
+          if (fullLoadedRef.current || prev.activeUserId !== expectedUserId) return prev;
+          const merged = mergeHomeCollectionRoutes(prev, homeBucketsRef.current, fetched);
+          homeBucketsRef.current = merged.buckets;
+          return merged.state;
+        });
+      }
+    } catch {
+      // Non-fatal: resume/recommendations gracefully omit unavailable routes.
+    } finally {
+      for (const id of missing) homeCollectionHydrationInFlightRef.current.delete(id);
+    }
+  }, [activeUser?.id]);
+
+  const refreshHomeCollections = useCallback(async (expectedUserId: string, signal?: AbortSignal) => {
+    if (!db || fullLoadedRef.current) return;
+    const client = db;
+    const seq = ++homeCollectionsGuardRef.current;
+    const token = homeHydrationTokenRef.current;
+
+    setHomeScopeStatus((prev) => ({
+      ...prev,
+      active: true,
+      collectionsLoading: true,
+      collectionsError: null,
+    }));
+
+    try {
+      const activeSession = (await client.auth.getSession()).data.session;
+      if (signal?.aborted || seq !== homeCollectionsGuardRef.current || token !== homeHydrationTokenRef.current) {
+        return;
+      }
+      if ((activeSession?.user.id ?? null) !== expectedUserId) return;
+
+      const collections = await loadOwnHomeCollections(client, expectedUserId, {
+        maxIds: HOME_COLLECTION_MAX_IDS,
+        signal,
+      });
+      if (signal?.aborted || seq !== homeCollectionsGuardRef.current || token !== homeHydrationTokenRef.current) {
+        return;
+      }
+      const postSession = (await client.auth.getSession()).data.session;
+      if (
+        signal?.aborted ||
+        fullLoadedRef.current ||
+        seq !== homeCollectionsGuardRef.current ||
+        (postSession?.user.id ?? null) !== expectedUserId
+      ) {
+        return;
+      }
+
+      homeCollectionsLoadedRef.current = true;
+      setState((prev) => (fullLoadedRef.current ? prev : mergeHomeOwnCollections(prev, collections, expectedUserId)));
+      setHomeScopeStatus((prev) => ({
+        ...prev,
+        collectionsLoading: false,
+        collectionsError: null,
+        collectionsTruncated: collections.truncated,
+      }));
+
+      if (collections.bookmarkIds.length > 0) {
+        void hydrateHomeRouteIds(collections.bookmarkIds);
+      }
+    } catch (e) {
+      if (signal?.aborted || seq !== homeCollectionsGuardRef.current || token !== homeHydrationTokenRef.current) {
+        return;
+      }
+      setHomeScopeStatus((prev) => ({
+        ...prev,
+        collectionsLoading: false,
+        collectionsError: e instanceof Error ? e.message : 'Unable to load saved collections',
+      }));
+    }
+  }, [hydrateHomeRouteIds]);
+
   const moderationTokenRef = useRef(0);
   const refreshModerationStatus = useCallback(async () => {
     const token = ++moderationTokenRef.current;
@@ -745,6 +1121,12 @@ function Store({
     loadRouteCover,
     ensureRouteLoaded,
     refreshState,
+    homeScope: homeScopeStatus,
+    retryHomeLoad,
+    hydrateHomeRouteIds,
+    personalScope: personalScopeStatus,
+    retryPersonalLoad,
+    hydratePersonalRouteIds,
     moderation,
     refreshModerationStatus,
     getRouteStats,
@@ -766,23 +1148,239 @@ function Store({
   const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
   const onSearch = isSearchRoute(pathname);
+  const onRouteDetail = isRouteDetailRoute(pathname);
+  const onHome = isHomeRoute(pathname);
+  const personalKind = getPersonalScopeKind(pathname);
+  const onPersonal = personalKind !== null;
+  const onLeaderboards = isLeaderboardsRoute(pathname);
+  const onScopedRoute = onSearch || onRouteDetail || onHome || onPersonal || onLeaderboards;
+  const originKey = makeHomeOriginKey(activeLocation?.coords ?? null);
+
+  // Scoped Personal Views (Favorites, My List, Profile): load only the signed-in rider's
+  // own collections, own routes, and referenced route summaries in bounded batches.
+  // Guests on /my-list?trip=<token> (or /favorites, /profile) make zero rider/global queries.
+  useEffect(() => {
+    if (!db || !onPersonal || !personalKind || fullLoadedRef.current) {
+      setPersonalScopeStatus((prev) => (prev.active ? INITIAL_PERSONAL_SCOPE_STATUS : prev));
+      return;
+    }
+    const expectedUserId = activeUser?.id ?? null;
+    if (!expectedUserId) {
+      setPersonalScopeStatus({
+        active: true,
+        loading: false,
+        error: null,
+        truncated: false,
+      });
+      return;
+    }
+    const flags = personalLoadedFlagsRef.current;
+    const needsCollections = !flags.collections;
+    const needsOwnRoutes = personalKind === 'profile' && !flags.ownRoutes;
+    const needsTripRouteIds = personalKind === 'my-list' && !flags.tripRouteIds;
+    if (!needsCollections && !needsOwnRoutes && !needsTripRouteIds) {
+      setPersonalScopeStatus((prev) => (prev.active ? prev : { ...prev, active: true }));
+      return;
+    }
+    const controller = new AbortController();
+    void refreshPersonalCollections(expectedUserId, personalKind, controller.signal);
+    return () => {
+      controller.abort();
+    };
+  }, [onPersonal, personalKind, activeUser?.id, personalRetryTick, refreshPersonalCollections]);
+
+  // Scoped Home: load signed-in rider's own bookmarks, completions, and ratings in capped batches.
+  useEffect(() => {
+    if (!db || !onHome || fullLoadedRef.current) return;
+    const expectedUserId = activeUser?.id ?? null;
+    if (!expectedUserId) {
+      setHomeScopeStatus((prev) => ({
+        ...prev,
+        active: true,
+        collectionsLoading: false,
+        collectionsError: null,
+        collectionsTruncated: false,
+      }));
+      return;
+    }
+    if (homeCollectionsLoadedRef.current) return;
+    const controller = new AbortController();
+    void refreshHomeCollections(expectedUserId, controller.signal);
+    return () => {
+      controller.abort();
+    };
+  }, [onHome, activeUser?.id, homeRetryTick, refreshHomeCollections]);
+
+  // Scoped Home: load bounded nearby route summaries via Explore RPC and scoped activity timestamps.
+  useEffect(() => {
+    if (!db || !onHome || fullLoadedRef.current) {
+      setHomeScopeStatus((prev) => (prev.active ? { ...prev, active: false } : prev));
+      return;
+    }
+    const client = db;
+    const expectedUserId = activeUser?.id ?? null;
+    const coords = activeLocation?.coords ?? null;
+    if (!coords || !originKey) {
+      homeNearbyGuardRef.current += 1;
+      homeNearbyLoadedOriginRef.current = null;
+      setState((prev) => {
+        if (prev.routes.length === 0 && !prev.serverActivity) return prev;
+        const merged = mergeHomeNearbyState(prev, homeBucketsRef.current, [], {});
+        homeBucketsRef.current = merged.buckets;
+        return merged.state;
+      });
+      setHomeScopeStatus((prev) => ({
+        ...prev,
+        active: true,
+        nearbyLoading: false,
+        nearbyError: null,
+        nearbyOriginKey: '',
+        nearbyTotal: 0,
+        nearbyTruncated: false,
+        nearbySource: null,
+      }));
+      return;
+    }
+
+    if (homeNearbyLoadedOriginRef.current === originKey) {
+      setHomeScopeStatus((prev) => (prev.active ? prev : { ...prev, active: true }));
+      return;
+    }
+
+    const controller = new AbortController();
+    const seq = ++homeNearbyGuardRef.current;
+    const token = homeHydrationTokenRef.current;
+
+    setHomeScopeStatus((prev) => ({
+      ...prev,
+      active: true,
+      nearbyLoading: true,
+      nearbyError: null,
+      nearbyOriginKey: originKey,
+    }));
+
+    (async () => {
+      try {
+        const nearby = await loadHomeNearbyRoutes(client, {
+          origin: coords,
+          radiusKm: HOME_RADIUS_KM,
+          limit: HOME_NEARBY_LIMIT,
+          signal: controller.signal,
+        });
+        if (
+          controller.signal.aborted ||
+          seq !== homeNearbyGuardRef.current ||
+          token !== homeHydrationTokenRef.current
+        ) {
+          return;
+        }
+        const postSession = (await client.auth.getSession()).data.session;
+        if (
+          controller.signal.aborted ||
+          seq !== homeNearbyGuardRef.current ||
+          (postSession?.user.id ?? null) !== expectedUserId
+        ) {
+          return;
+        }
+
+        const nearbyIds = nearby.routes.map((r) => r.id);
+        const scopedActivity =
+          nearbyIds.length > 0
+            ? await loadScopedRouteActivity(client, nearbyIds, { signal: controller.signal })
+            : {};
+
+        if (
+          controller.signal.aborted ||
+          seq !== homeNearbyGuardRef.current ||
+          token !== homeHydrationTokenRef.current
+        ) {
+          return;
+        }
+        const finalSession = (await client.auth.getSession()).data.session;
+        if (
+          controller.signal.aborted ||
+          fullLoadedRef.current ||
+          seq !== homeNearbyGuardRef.current ||
+          (finalSession?.user.id ?? null) !== expectedUserId
+        ) {
+          return;
+        }
+
+        homeNearbyLoadedOriginRef.current = originKey;
+        setState((prev) => {
+          if (fullLoadedRef.current) return prev;
+          const merged = mergeHomeNearbyState(prev, homeBucketsRef.current, nearby.routes, scopedActivity);
+          homeBucketsRef.current = merged.buckets;
+          return merged.state;
+        });
+        setHomeScopeStatus((prev) => ({
+          ...prev,
+          active: true,
+          nearbyLoading: false,
+          nearbyError: null,
+          nearbyOriginKey: originKey,
+          nearbyTotal: nearby.total,
+          nearbyTruncated: nearby.truncated,
+          nearbySource: nearby.source,
+        }));
+      } catch (e) {
+        if (
+          controller.signal.aborted ||
+          seq !== homeNearbyGuardRef.current ||
+          token !== homeHydrationTokenRef.current
+        ) {
+          return;
+        }
+        setHomeScopeStatus((prev) => ({
+          ...prev,
+          active: true,
+          nearbyLoading: false,
+          nearbyError: e instanceof Error ? e.message : 'Unable to load nearby routes',
+          nearbyOriginKey: originKey,
+        }));
+      }
+    })();
+
+    return () => {
+      controller.abort();
+    };
+  }, [onHome, originKey, activeUser?.id, homeRetryTick]);
 
   useEffect(() => {
-    if (!db || onSearch) return;
+    if (!db || onScopedRoute) return;
     if (fullLoadedRef.current && !needsFullReloadRef.current) return;
     const client = db;
     const token = ++refreshTokenRef.current;
+    const expectedUserId = sessionUser?.id ?? null;
     let current = true;
     setHydrating(true);
     setHydrateError('');
     (async () => {
       try {
         const activeSession = (await client.auth.getSession()).data.session;
-        const targetUser = activeSession?.user ?? sessionUser;
-        const fresh = await loadState(client, targetUser);
         if (!current || token !== refreshTokenRef.current) return;
+        const targetUser = activeSession?.user ?? null;
+        const targetUserId = targetUser?.id ?? null;
+        if (targetUserId !== expectedUserId) return;
+        const loadPromise = loadState(client, targetUser);
+        inFlightFullLoadRef.current = { userId: targetUserId, token, promise: loadPromise };
+        let fresh: AppState;
+        try {
+          fresh = await loadPromise;
+        } finally {
+          if (inFlightFullLoadRef.current?.token === token) {
+            inFlightFullLoadRef.current = null;
+          }
+        }
+        if (!current || token !== refreshTokenRef.current) return;
+        const postSession = (await client.auth.getSession()).data.session;
+        if (!current || token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
+          return;
+        }
         fullLoadedRef.current = true;
         needsFullReloadRef.current = false;
+        setHomeScopeStatus(INITIAL_HOME_SCOPE_STATUS);
+        setPersonalScopeStatus(INITIAL_PERSONAL_SCOPE_STATUS);
         setState((s) => ({
           ...fresh,
           manualLocation: s.manualLocation,
@@ -798,11 +1396,12 @@ function Store({
     return () => {
       current = false;
     };
-  }, [onSearch, sessionUser, hydrateRetry]);
+  }, [onScopedRoute, sessionUser, hydrateRetry]);
 
-  const photoId = pathname.match(/^\/routes\/([^/]+)\/?$/)?.[1];
+  const photoId = getRouteDetailId(pathname);
+  const hasPhotoRoute = Boolean(photoId && state.routes.some(r => r.id === photoId));
   useEffect(() => {
-    if (!db || !photoId || !state.routes.some(r => r.id === photoId)) return;
+    if (!db || !photoId || !hasPhotoRoute) return;
     let current = true;
     photosFor(db, photoId).then(photos => {
       if (current) {
@@ -813,43 +1412,94 @@ function Store({
       }
     }).catch(() => { if (current) notify('Could not load photos'); });
     return () => { current = false; };
-  }, [photoId, state.routes, notify]);
+  }, [photoId, hasPhotoRoute, activeUser?.id, notify]);
 
   const currentEnsureRouteLoaded = useCallback(async (routeId: string): Promise<EnsureRouteResult> => {
     if (!db) return 'not_found';
     const client = db;
-    const token = ++refreshTokenRef.current;
     const expectedUserId = activeUser?.id ?? null;
 
-    // 1. Check indexed primary key first so bad links never refetch the full catalog.
-    const exists = await routeExistsById(client, routeId);
-    if (token !== refreshTokenRef.current) return 'stale';
-    if (!exists) return 'not_found';
-
-    // 2. Route exists remotely: hydrate full state once so nearby/bookmarks/stats stay complete.
-    const activeSession = (await client.auth.getSession()).data.session;
-    if (token !== refreshTokenRef.current) return 'stale';
-    const targetUser = activeSession?.user ?? null;
-    if ((targetUser?.id ?? null) !== expectedUserId) return 'stale';
-
-    const fresh = await loadState(client, targetUser);
-    if (token !== refreshTokenRef.current) return 'stale';
-
-    const postSession = (await client.auth.getSession()).data.session;
-    if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
-      return 'stale';
+    // 0. Reuse an already in-flight full hydration for this rider so transitions
+    // from Home never trigger duplicate global reads.
+    const inFlight = inFlightFullLoadRef.current;
+    if (inFlight && inFlight.userId === expectedUserId) {
+      const inFlightToken = inFlight.token;
+      const fresh = await inFlight.promise;
+      if (inFlightToken !== refreshTokenRef.current) return 'stale';
+      const postSession = (await client.auth.getSession()).data.session;
+      if (inFlightToken !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
+        return 'stale';
+      }
+      return fresh.routes.some((r) => r.id === routeId) ? 'found' : 'not_found';
     }
 
-    fullLoadedRef.current = true;
-    needsFullReloadRef.current = false;
-    setState((s) => ({
-      ...fresh,
-      manualLocation: s.manualLocation,
-      photos: s.photos.length > 0 ? s.photos : fresh.photos,
-    }));
+    // 0b. Deduplicate concurrent scoped detail loads for the same (rider, route).
+    const detailKey = `${expectedUserId ?? 'guest'}:${routeId}`;
+    const existingDetail = inFlightDetailLoadsRef.current.get(detailKey);
+    if (existingDetail && existingDetail.token === refreshTokenRef.current) {
+      return existingDetail.promise;
+    }
 
-    return fresh.routes.some((r) => r.id === routeId) ? 'found' : 'not_found';
+    const token = ++refreshTokenRef.current;
+    const task = (async (): Promise<EnsureRouteResult> => {
+      try {
+        // 1. Check indexed primary key first so bad links never trigger extra reads.
+        const exists = await routeExistsById(client, routeId);
+        if (token !== refreshTokenRef.current) return 'stale';
+        if (!exists) return 'not_found';
+
+        // 2. Load strictly this route's detail slice (stable rank count, scoped interactions, public author names).
+        const activeSession = (await client.auth.getSession()).data.session;
+        if (token !== refreshTokenRef.current) return 'stale';
+        const targetUser = activeSession?.user ?? null;
+        if ((targetUser?.id ?? null) !== expectedUserId) return 'stale';
+
+        const slice = await loadRouteDetailState(client, targetUser, routeId);
+        if (token !== refreshTokenRef.current) return 'stale';
+
+        const postSession = (await client.auth.getSession()).data.session;
+        if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
+          return 'stale';
+        }
+        if (!slice) return 'not_found';
+
+        homeBucketsRef.current.detailIds.add(routeId);
+        hydratedDetailIdsRef.current.add(routeId);
+        setState((s) => ({
+          ...mergeRouteDetailState(s, slice, expectedUserId),
+          manualLocation: s.manualLocation,
+        }));
+
+        return 'found';
+      } finally {
+        if (inFlightDetailLoadsRef.current.get(detailKey)?.token === token) {
+          inFlightDetailLoadsRef.current.delete(detailKey);
+        }
+      }
+    })();
+
+    inFlightDetailLoadsRef.current.set(detailKey, { token, promise: task });
+    return task;
   }, [activeUser?.id]);
+
+  // When navigating from a scoped Home summary card to /routes/:id, hydrate the full
+  // route detail slice once (comments, authors, completions, reports, full stage details).
+  useEffect(() => {
+    if (!db || !photoId || fullLoadedRef.current || !hasPhotoRoute) return;
+    if (hydratedDetailIdsRef.current.has(photoId) || attemptedDetailIdsRef.current.has(photoId)) {
+      return;
+    }
+    const idForEffect = photoId;
+    attemptedDetailIdsRef.current.add(idForEffect);
+    void currentEnsureRouteLoaded(idForEffect).catch(() => {
+      // Leave summary intact; RouteDetails allows retry on reload.
+    });
+    return () => {
+      if (!hydratedDetailIdsRef.current.has(idForEffect)) {
+        attemptedDetailIdsRef.current.delete(idForEffect);
+      }
+    };
+  }, [photoId, hasPhotoRoute, currentEnsureRouteLoaded]);
 
   const currentRefreshState = useCallback(async () => {
     if (!db) return;
@@ -859,12 +1509,101 @@ function Store({
     const activeSession = (await client.auth.getSession()).data.session;
     const targetUser = activeSession?.user ?? null;
     if (token !== refreshTokenRef.current || (targetUser?.id ?? null) !== expectedUserId) return;
+    // Stay strictly scoped on Explore (/search) so refreshes never trigger global table reads.
+    if (isSearchRoute(pathnameRef.current)) {
+      needsFullReloadRef.current = true;
+      homeCollectionsLoadedRef.current = false;
+      personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+      if (!targetUser) return;
+      const updatedProfile = await loadOwnProfile(client, targetUser);
+      if (token !== refreshTokenRef.current) return;
+      const postSession = (await client.auth.getSession()).data.session;
+      if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
+      setState((s) => {
+        const exists = s.users.some((u) => u.id === updatedProfile.id);
+        return {
+          ...s,
+          users: exists
+            ? s.users.map((u) => (u.id === updatedProfile.id ? updatedProfile : u))
+            : [updatedProfile, ...s.users],
+        };
+      });
+      return;
+    }
+    // Stay strictly scoped on Home (/) when full catalog has not been loaded.
+    if (isHomeRoute(pathnameRef.current) && !fullLoadedRef.current) {
+      needsFullReloadRef.current = true;
+      homeNearbyLoadedOriginRef.current = null;
+      homeCollectionsLoadedRef.current = false;
+      personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+      if (targetUser) {
+        const updatedProfile = await loadOwnProfile(client, targetUser);
+        if (token !== refreshTokenRef.current) return;
+        const postSession = (await client.auth.getSession()).data.session;
+        if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
+        setState((s) => {
+          const exists = s.users.some((u) => u.id === updatedProfile.id);
+          return {
+            ...s,
+            users: exists
+              ? s.users.map((u) => (u.id === updatedProfile.id ? updatedProfile : u))
+              : [updatedProfile, ...s.users],
+          };
+        });
+      }
+      setHomeRetryTick((n) => n + 1);
+      return;
+    }
+    // Stay strictly scoped on Favorites, My List, and Profile when full catalog has not been loaded.
+    const currentPersonalKind = getPersonalScopeKind(pathnameRef.current);
+    if (currentPersonalKind && !fullLoadedRef.current) {
+      needsFullReloadRef.current = true;
+      homeCollectionsLoadedRef.current = false;
+      personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+      if (targetUser) {
+        const updatedProfile = await loadOwnProfile(client, targetUser);
+        if (token !== refreshTokenRef.current) return;
+        const postSession = (await client.auth.getSession()).data.session;
+        if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
+        setState((s) => {
+          const exists = s.users.some((u) => u.id === updatedProfile.id);
+          return {
+            ...s,
+            users: exists
+              ? s.users.map((u) => (u.id === updatedProfile.id ? updatedProfile : u))
+              : [updatedProfile, ...s.users],
+          };
+        });
+      }
+      setPersonalRetryTick((n) => n + 1);
+      return;
+    }
+    // Stay scoped on route details when full catalog has not been loaded.
+    const detailId = getRouteDetailId(pathnameRef.current);
+    if (detailId && !fullLoadedRef.current) {
+      needsFullReloadRef.current = true;
+      homeCollectionsLoadedRef.current = false;
+      personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+      const slice = await loadRouteDetailState(client, targetUser, detailId);
+      if (token !== refreshTokenRef.current) return;
+      const postSession = (await client.auth.getSession()).data.session;
+      if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
+      if (!slice) return;
+      setState((s) => ({
+        ...mergeRouteDetailState(s, slice, expectedUserId),
+        manualLocation: s.manualLocation,
+        photos: s.photos,
+      }));
+      return;
+    }
     const fresh = await loadState(client, targetUser);
     if (token !== refreshTokenRef.current) return;
     const postSession = (await client.auth.getSession()).data.session;
     if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
     fullLoadedRef.current = true;
     needsFullReloadRef.current = false;
+    setHomeScopeStatus(INITIAL_HOME_SCOPE_STATUS);
+    setPersonalScopeStatus(INITIAL_PERSONAL_SCOPE_STATUS);
     setState((s) => ({
       ...fresh,
       manualLocation: s.manualLocation,
@@ -881,7 +1620,7 @@ function Store({
       operation: (id: string) => Promise<unknown>,
       message: string,
       after?: () => void,
-      options?: { profileOnly?: boolean },
+      options?: { profileOnly?: boolean; deletedRouteId?: string },
     ) {
       if (!userId) { notify('Sign in from the rider menu first'); return false; }
       if (busy.current) { notify('Please wait for the previous save'); return false; }
@@ -895,11 +1634,17 @@ function Store({
         after?.();
         const current = (await client.auth.getSession()).data.session;
         if (current?.user.id !== userId) return false;
+        const writeToken = ++refreshTokenRef.current;
+        const detailId = getRouteDetailId(pathnameRef.current);
         if (isSearchRoute(pathnameRef.current)) {
           if (!options?.profileOnly) {
             needsFullReloadRef.current = true;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
           }
           const updatedProfile = await loadOwnProfile(client, current.user);
+          const postSession = (await client.auth.getSession()).data.session;
+          if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
           setState(s => {
             const exists = s.users.some(u => u.id === updatedProfile.id);
             return {
@@ -909,10 +1654,127 @@ function Store({
                 : [updatedProfile, ...s.users],
             };
           });
+        } else if (isHomeRoute(pathnameRef.current) && !fullLoadedRef.current) {
+          if (options?.profileOnly) {
+            const updatedProfile = await loadOwnProfile(client, current.user);
+            const postSession = (await client.auth.getSession()).data.session;
+            if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
+            setState(s => {
+              const exists = s.users.some(u => u.id === updatedProfile.id);
+              return {
+                ...s,
+                users: exists
+                  ? s.users.map(u => (u.id === updatedProfile.id ? updatedProfile : u))
+                  : [updatedProfile, ...s.users],
+              };
+            });
+          } else {
+            needsFullReloadRef.current = true;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            await refreshHomeCollections(userId);
+          }
+        } else if (isPersonalScopedRoute(pathnameRef.current) && !fullLoadedRef.current) {
+          const activePersonalKind = getPersonalScopeKind(pathnameRef.current)!;
+          if (options?.profileOnly) {
+            const updatedProfile = await loadOwnProfile(client, current.user);
+            const postSession = (await client.auth.getSession()).data.session;
+            if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
+            setState(s => {
+              const exists = s.users.some(u => u.id === updatedProfile.id);
+              return {
+                ...s,
+                users: exists
+                  ? s.users.map(u => (u.id === updatedProfile.id ? updatedProfile : u))
+                  : [updatedProfile, ...s.users],
+              };
+            });
+          } else if (options?.deletedRouteId) {
+            const removedId = options.deletedRouteId;
+            needsFullReloadRef.current = true;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            homeBucketsRef.current.detailIds.delete(removedId);
+            homeBucketsRef.current.nearbyIds.delete(removedId);
+            homeBucketsRef.current.collectionIds.delete(removedId);
+            hydratedDetailIdsRef.current.delete(removedId);
+            attemptedDetailIdsRef.current.delete(removedId);
+            setState(s => ({
+              ...s,
+              routes: s.routes.filter(r => r.id !== removedId),
+              comments: s.comments.filter(c => c.routeId !== removedId),
+              photos: s.photos.filter(p => p.routeId !== removedId),
+              ratings: s.ratings.filter(r => r.routeId !== removedId),
+              completions: s.completions.filter(c => c.routeId !== removedId),
+              reports: s.reports.filter(rep => rep.routeId !== removedId),
+              bookmarks: Object.fromEntries(
+                Object.entries(s.bookmarks).map(([uid, ids]) => [uid, ids.filter(id => id !== removedId)]),
+              ),
+            }));
+          } else {
+            needsFullReloadRef.current = true;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            await refreshPersonalCollections(userId, activePersonalKind);
+          }
+        } else if (detailId && !fullLoadedRef.current) {
+          if (options?.profileOnly) {
+            const updatedProfile = await loadOwnProfile(client, current.user);
+            const postSession = (await client.auth.getSession()).data.session;
+            if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
+            setState(s => {
+              const exists = s.users.some(u => u.id === updatedProfile.id);
+              return {
+                ...s,
+                users: exists
+                  ? s.users.map(u => (u.id === updatedProfile.id ? updatedProfile : u))
+                  : [updatedProfile, ...s.users],
+              };
+            });
+          } else if (options?.deletedRouteId === detailId) {
+            needsFullReloadRef.current = true;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            homeBucketsRef.current.detailIds.delete(detailId);
+            homeBucketsRef.current.nearbyIds.delete(detailId);
+            homeBucketsRef.current.collectionIds.delete(detailId);
+            hydratedDetailIdsRef.current.delete(detailId);
+            attemptedDetailIdsRef.current.delete(detailId);
+            setState(s => ({
+              ...s,
+              routes: s.routes.filter(r => r.id !== detailId),
+              comments: s.comments.filter(c => c.routeId !== detailId),
+              photos: s.photos.filter(p => p.routeId !== detailId),
+              ratings: s.ratings.filter(r => r.routeId !== detailId),
+              completions: s.completions.filter(c => c.routeId !== detailId),
+              reports: s.reports.filter(rep => rep.routeId !== detailId),
+              bookmarks: Object.fromEntries(
+                Object.entries(s.bookmarks).map(([uid, ids]) => [uid, ids.filter(id => id !== detailId)]),
+              ),
+            }));
+          } else {
+            needsFullReloadRef.current = true;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            const slice = await loadRouteDetailState(client, current.user, detailId);
+            const postSession = (await client.auth.getSession()).data.session;
+            if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
+            if (slice) {
+              setState(s => ({
+                ...mergeRouteDetailState(s, slice, userId),
+                manualLocation: s.manualLocation,
+                photos: s.photos,
+              }));
+            }
+          }
         } else {
           const fresh = await loadState(client, current.user);
+          const postSession = (await client.auth.getSession()).data.session;
+          if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
           fullLoadedRef.current = true;
           needsFullReloadRef.current = false;
+          setHomeScopeStatus(INITIAL_HOME_SCOPE_STATUS);
+          setPersonalScopeStatus(INITIAL_PERSONAL_SCOPE_STATUS);
           setState(s => ({ ...fresh, manualLocation: s.manualLocation, photos: s.photos }));
         }
         notify(message);
@@ -1042,10 +1904,10 @@ function Store({
       }
       return write(() => checked(client.rpc('save_stage', { p_id: id, p_data: stamped })), 'Route updated');
     };
-    value.deleteRoute = id => write(() => checked(client.rpc('delete_stage', { p_id: id })), 'Route deleted', () => invalidateCoverPhoto(id));
+    value.deleteRoute = id => write(() => checked(client.rpc('delete_stage', { p_id: id })), 'Route deleted', () => invalidateCoverPhoto(id), { deletedRouteId: id });
   }
 
-  const needsBlockingHydrate = Boolean(db && !onSearch && (!fullLoadedRef.current || needsFullReloadRef.current));
+  const needsBlockingHydrate = Boolean(db && !onScopedRoute && (!fullLoadedRef.current || needsFullReloadRef.current));
 
   if (needsBlockingHydrate) {
     return (

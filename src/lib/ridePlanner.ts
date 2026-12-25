@@ -1,0 +1,1309 @@
+import { haversineKm } from './geo.ts';
+import { decodePolyline5 } from './polyline.ts';
+import { fetchRoadRoute } from './routing.ts';
+import { buildGpxTrackXml, isTrailRoute } from './trailFidelity.ts';
+import type { LatLng, RouteItem } from '../types.ts';
+
+export interface ActiveBikeLike {
+  name: string;
+  rangeKm: number;
+  terrain: readonly string[];
+  skill: string;
+}
+
+export type TerrainPreference = 'any' | 'paved' | 'mixed' | 'gravel';
+export type RoadPreference = 'any' | 'scenic' | 'curves' | 'backcountry' | 'touring';
+export type PathStatus = 'verified_track' | 'saved_road' | 'approximate_corridor';
+export type ConnectorStatus = 'not_needed' | 'routed' | 'estimated';
+export type RoutingStatus = 'not_run' | 'not_needed' | 'routed' | 'partial' | 'unavailable';
+
+export interface ConnectorLeg {
+  status: ConnectorStatus;
+  distanceKm: number;
+  durationMinutes: number;
+  geometry: LatLng[];
+  provider: 'OSRM' | 'straight_line_estimate' | 'none';
+  error?: string;
+}
+
+export interface PlannedGpxReadiness {
+  ready: boolean;
+  reasons: string[];
+}
+
+export type ReadyGpxResult =
+  | { ok: true; gpxXml: string; filenameHint: string }
+  | { ok: false; reasons: string[] };
+
+export interface PlanRoutingOptions {
+  fetchImpl?: typeof fetch;
+  timeoutMs?: number;
+  signal?: AbortSignal;
+  maxRoutedCandidates?: number;
+  nowIso?: string;
+}
+
+export interface RidePlanRequest {
+  origin: LatLng;
+  originLabel?: string;
+  timeBudgetMinutes: number;
+  activeBike: ActiveBikeLike | null;
+  terrainPreference: TerrainPreference;
+  roadPreference: RoadPreference;
+  existingRoutes: readonly RouteItem[];
+  excludeRouteIds?: readonly string[];
+  variantOffset?: number;
+  maxResults?: number;
+}
+
+export interface PlannedRideLoop {
+  id: string;
+  routeId: string;
+  title: string;
+  region: string;
+  surface: RouteItem['surface'];
+  difficulty: RouteItem['difficulty'];
+  tags: RouteItem['tags'];
+  origin: LatLng;
+  originLabel: string;
+  startPoint: LatLng;
+  endPoint: LatLng;
+  isClosedLoop: boolean;
+  returnMode: 'closed_loop' | 'connector_loop';
+  outboundKm: number;
+  routeDistanceKm: number;
+  returnKm: number;
+  totalDistanceKm: number;
+  outboundMinutes: number;
+  routeDurationMinutes: number;
+  returnMinutes: number;
+  totalMinutes: number;
+  pathStatus: PathStatus;
+  reusesVerifiedPath: boolean;
+  connectorsVerified: boolean;
+  outboundConnectorStatus: ConnectorStatus;
+  returnConnectorStatus: ConnectorStatus;
+  connectorProvider: 'OSRM' | 'straight_line_estimate' | 'none' | 'mixed';
+  outboundGeometry: LatLng[];
+  returnGeometry: LatLng[];
+  routeTrack: LatLng[];
+  gpxReady: boolean;
+  gpxBlockedReasons: string[];
+  compatibilityNotes: string[];
+  warnings: string[];
+  rangeStatus: 'no_bike' | 'ok' | 'refuel_needed';
+  score: number;
+  waypoints: LatLng[];
+  generatedAt: string;
+}
+
+export interface RidePlanResult {
+  plans: PlannedRideLoop[];
+  eligibleCount: number;
+  exhaustedVariations: boolean;
+  noMatchReason: string | null;
+  closestOption: {
+    title: string;
+    totalMinutes: number;
+    totalDistanceKm: number;
+    reason: string;
+  } | null;
+  routingStatus: RoutingStatus;
+  routingMessage: string | null;
+  routedAt: string | null;
+  aborted?: boolean;
+}
+
+export interface SavedRidePlan {
+  id: string;
+  routeId: string;
+  title: string;
+  region: string;
+  originLabel: string;
+  totalDistanceKm: number;
+  totalMinutes: number;
+  outboundKm: number;
+  returnKm: number;
+  pathStatus: PathStatus;
+  connectorsVerified?: boolean;
+  outboundConnectorStatus?: ConnectorStatus;
+  returnConnectorStatus?: ConnectorStatus;
+  gpxReady?: boolean;
+  surface: RouteItem['surface'];
+  difficulty: RouteItem['difficulty'];
+  rangeStatus: PlannedRideLoop['rangeStatus'];
+  savedAt: string;
+}
+
+export interface StorageLike {
+  getItem: (key: string) => string | null;
+  setItem: (key: string, value: string) => void;
+  removeItem: (key: string) => void;
+}
+
+const ROAD_WINDING_FACTOR = 1.22;
+const CONNECTOR_AVG_KMH = 65;
+const CLOSED_LOOP_THRESHOLD_KM = 5;
+const CONNECTOR_NOT_NEEDED_KM = 0.2;
+const BIKE_SAFE_RANGE_FACTOR = 0.85;
+const DEFAULT_MAX_ROUTED_CANDIDATES = 6;
+const SAVED_PLANS_STORAGE_KEY_PREFIX = 'rocketmoto-saved-ride-plans-v1';
+const MAX_SAVED_PLANS = 20;
+
+const SKILL_LEVEL_RANK: Record<string, number> = {
+  beginner: 1,
+  novice: 1,
+  casual: 1,
+  intermediate: 2,
+  moderate: 2,
+  advanced: 3,
+  expert: 3,
+  pro: 3,
+};
+
+const DIFFICULTY_RANK: Record<RouteItem['difficulty'], number> = {
+  Moderate: 1,
+  Unknown: 1,
+  Technical: 2,
+  Backcountry: 3,
+};
+
+function decodeValidRoadCacheTrack(route: Pick<RouteItem, 'roadCache'>): LatLng[] | null {
+  const cache = route.roadCache;
+  if (
+    !cache ||
+    typeof cache.polyline !== 'string' ||
+    cache.polyline.length === 0 ||
+    !Array.isArray(cache.waypoints) ||
+    cache.waypoints.length < 2
+  ) {
+    return null;
+  }
+  const decoded = decodePolyline5(cache.polyline);
+  return decoded.length >= 2 ? decoded : null;
+}
+
+export function resolvePathStatus(route: Pick<RouteItem, 'surface' | 'tags' | 'difficulty' | 'trailVerified' | 'roadCache'>): PathStatus {
+  const hasRoadCache = decodeValidRoadCacheTrack(route) !== null;
+  if (isTrailRoute(route)) {
+    // Never infer trail verification from a cached path alone.
+    return route.trailVerified === true && hasRoadCache ? 'verified_track' : 'approximate_corridor';
+  }
+  return hasRoadCache ? 'saved_road' : 'approximate_corridor';
+}
+
+function resolveRouteTrack(route: Pick<RouteItem, 'roadCache' | 'waypoints' | 'startPoint' | 'endPoint'>): LatLng[] {
+  const decoded = decodeValidRoadCacheTrack(route);
+  if (decoded && decoded.length >= 2) return decoded;
+  if (route.waypoints.length >= 2) {
+    return route.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }));
+  }
+  return [
+    { lat: route.startPoint.lat, lng: route.startPoint.lng },
+    { lat: route.endPoint.lat, lng: route.endPoint.lng },
+  ];
+}
+
+function estimateConnector(from: LatLng, to: LatLng, error?: string): ConnectorLeg {
+  const airKm = haversineKm(from, to);
+  if (!Number.isFinite(airKm) || airKm < CONNECTOR_NOT_NEEDED_KM) {
+    return {
+      status: 'not_needed',
+      distanceKm: 0,
+      durationMinutes: 0,
+      geometry: [{ lat: from.lat, lng: from.lng }],
+      provider: 'none',
+    };
+  }
+  const roadKm = Math.round(airKm * ROAD_WINDING_FACTOR * 10) / 10;
+  const minutes = Math.max(2, Math.round((roadKm / CONNECTOR_AVG_KMH) * 60));
+  return {
+    status: 'estimated',
+    distanceKm: roadKm,
+    durationMinutes: minutes,
+    geometry: [
+      { lat: from.lat, lng: from.lng },
+      { lat: to.lat, lng: to.lng },
+    ],
+    provider: 'straight_line_estimate',
+    ...(error ? { error } : {}),
+  };
+}
+
+function resolveConnectorProvider(
+  outbound: ConnectorStatus,
+  back: ConnectorStatus,
+): PlannedRideLoop['connectorProvider'] {
+  const hasRouted = outbound === 'routed' || back === 'routed';
+  const hasEst = outbound === 'estimated' || back === 'estimated';
+  if (hasRouted && hasEst) return 'mixed';
+  if (hasRouted) return 'OSRM';
+  if (hasEst) return 'straight_line_estimate';
+  return 'none';
+}
+
+export function checkPlannedLoopGpxReadiness(
+  plan: Pick<
+    PlannedRideLoop,
+    | 'surface'
+    | 'tags'
+    | 'difficulty'
+    | 'pathStatus'
+    | 'outboundConnectorStatus'
+    | 'returnConnectorStatus'
+    | 'outboundGeometry'
+    | 'returnGeometry'
+    | 'routeTrack'
+  >,
+): PlannedGpxReadiness {
+  const reasons: string[] = [];
+
+  if (isTrailRoute(plan)) {
+    if (plan.pathStatus !== 'verified_track') {
+      reasons.push('Trail route is not verified — unverified trails are rejected from ready GPX.');
+    }
+  } else if (plan.pathStatus !== 'saved_road') {
+    reasons.push('Route lacks saved road geometry (approximate corridor only) — rejected from ready GPX.');
+  }
+
+  if (!Array.isArray(plan.routeTrack) || plan.routeTrack.length < 2) {
+    reasons.push('Route track geometry is missing.');
+  }
+
+  if (plan.outboundConnectorStatus === 'estimated') {
+    reasons.push('Outbound connector is a straight-line estimate — road routing is required for ready GPX.');
+  } else if (plan.outboundConnectorStatus === 'routed' && plan.outboundGeometry.length < 2) {
+    reasons.push('Outbound road connector geometry is missing.');
+  }
+
+  if (plan.returnConnectorStatus === 'estimated') {
+    reasons.push('Return connector is a straight-line estimate — road routing is required for ready GPX.');
+  } else if (plan.returnConnectorStatus === 'routed' && plan.returnGeometry.length < 2) {
+    reasons.push('Return road connector geometry is missing.');
+  }
+
+  return {
+    ready: reasons.length === 0,
+    reasons,
+  };
+}
+
+function appendDeduplicatedPoints(target: LatLng[], points: readonly LatLng[]): void {
+  for (const pt of points) {
+    const prev = target[target.length - 1];
+    if (prev && Math.abs(prev.lat - pt.lat) < 1e-6 && Math.abs(prev.lng - pt.lng) < 1e-6) {
+      continue;
+    }
+    target.push({ lat: pt.lat, lng: pt.lng });
+  }
+}
+
+function assembleLoopTrack(plan: PlannedRideLoop): LatLng[] {
+  const track: LatLng[] = [];
+
+  if (plan.outboundConnectorStatus === 'routed' && plan.outboundGeometry.length >= 2) {
+    appendDeduplicatedPoints(track, plan.outboundGeometry);
+  } else if (plan.outboundConnectorStatus === 'estimated') {
+    appendDeduplicatedPoints(track, [plan.origin, plan.startPoint]);
+  }
+
+  const baseTrack = plan.routeTrack.length >= 2 ? plan.routeTrack : plan.waypoints;
+  appendDeduplicatedPoints(track, baseTrack);
+
+  if (plan.returnConnectorStatus === 'routed' && plan.returnGeometry.length >= 2) {
+    appendDeduplicatedPoints(track, plan.returnGeometry);
+  } else if (plan.returnConnectorStatus === 'estimated') {
+    appendDeduplicatedPoints(track, [plan.endPoint, plan.origin]);
+  }
+
+  return track;
+}
+
+function bikeSupportsSurface(bike: ActiveBikeLike, surface: RouteItem['surface']): boolean {
+  const terrainTokens = bike.terrain.map((t) => String(t).trim().toLowerCase()).filter(Boolean);
+  if (terrainTokens.length === 0) return true;
+
+  const allowsDirt = terrainTokens.some((t) =>
+    t.includes('dirt') || t.includes('gravel') || t.includes('trail') || t.includes('adv') || t.includes('dual') || t.includes('off'),
+  );
+  const allowsMixed = allowsDirt || terrainTokens.some((t) => t.includes('mixed') || t.includes('tour'));
+  const allowsPaved = terrainTokens.some((t) =>
+    t.includes('paved') || t.includes('street') || t.includes('road') || t.includes('sport') || t.includes('cruis') || t.includes('tour') || t.includes('adv') || t.includes('dual'),
+  );
+
+  if (surface === 'gravel') return allowsDirt;
+  if (surface === 'mixed') return allowsMixed;
+  if (surface === 'paved') return allowsPaved;
+  return true;
+}
+
+function matchesTerrainPreference(route: RouteItem, pref: TerrainPreference): boolean {
+  if (pref === 'any') return true;
+  if (pref === 'paved') return route.surface === 'paved';
+  if (pref === 'mixed') return route.surface === 'mixed' || route.surface === 'paved' && route.tags.includes('dirt');
+  return route.surface === 'gravel' || (route.surface === 'mixed' && route.tags.includes('dirt'));
+}
+
+function matchesRoadPreference(route: RouteItem, pref: RoadPreference): boolean {
+  if (pref === 'any') return true;
+  if (pref === 'backcountry') {
+    return route.difficulty === 'Backcountry' || route.tags.includes('dirt') || route.surface === 'gravel';
+  }
+  return route.tags.includes(pref);
+}
+
+function bearingSector(origin: LatLng, target: LatLng): number {
+  const dLng = target.lng - origin.lng;
+  const dLat = target.lat - origin.lat;
+  const angleDeg = ((Math.atan2(dLng, dLat) * 180) / Math.PI + 360) % 360;
+  return Math.floor(angleDeg / 60); // 6 compass sectors for loop diversity
+}
+
+function getBikeSkillRank(skill: string): number | null {
+  const key = skill.trim().toLowerCase();
+  if (!key) return null;
+  for (const [token, rank] of Object.entries(SKILL_LEVEL_RANK)) {
+    if (key.includes(token)) return rank;
+  }
+  return null;
+}
+
+function sanitizeLabel(label?: string): string {
+  const trimmed = (label ?? '').trim();
+  return trimmed.slice(0, 80) || 'Selected start';
+}
+
+function isValidCoord(pt: LatLng | null | undefined): pt is LatLng {
+  return Boolean(
+    pt &&
+    typeof pt.lat === 'number' &&
+    typeof pt.lng === 'number' &&
+    Number.isFinite(pt.lat) &&
+    Number.isFinite(pt.lng) &&
+    pt.lat >= -90 &&
+    pt.lat <= 90 &&
+    pt.lng >= -180 &&
+    pt.lng <= 180,
+  );
+}
+
+interface ScoredCandidate {
+  plan: PlannedRideLoop;
+  sector: number;
+  endKey: string;
+}
+
+interface ClosestRejected {
+  title: string;
+  totalMinutes: number;
+  totalDistanceKm: number;
+  reason: string;
+  gapScore: number;
+}
+
+function buildScoredCandidate(params: {
+  route: RouteItem;
+  origin: LatLng;
+  originLabel: string;
+  safeBudget: number;
+  activeBike: ActiveBikeLike | null;
+  roadPreference: RoadPreference;
+  bikeSkillRank: number | null;
+  outbound: ConnectorLeg;
+  back: ConnectorLeg;
+  nowIso: string;
+}): { ok: true; candidate: ScoredCandidate } | { ok: false; rejected: ClosestRejected } {
+  const {
+    route,
+    origin,
+    originLabel,
+    safeBudget,
+    activeBike,
+    roadPreference,
+    bikeSkillRank,
+    outbound,
+    back,
+    nowIso,
+  } = params;
+
+  const totalDistanceKm = Math.round((outbound.distanceKm + route.distanceKm + back.distanceKm) * 10) / 10;
+  const totalMinutes = outbound.durationMinutes + Math.round(route.durationMinutes) + back.durationMinutes;
+
+  const connectorsVerified =
+    outbound.status !== 'estimated' && back.status !== 'estimated';
+
+  if (totalMinutes > safeBudget) {
+    const gap = totalMinutes - safeBudget;
+    const connectorDesc = connectorsVerified
+      ? 'routed'
+      : outbound.status === 'routed' || back.status === 'routed'
+        ? 'mixed routed/estimated'
+        : 'estimated';
+    return {
+      ok: false,
+      rejected: {
+        title: route.title,
+        totalMinutes,
+        totalDistanceKm,
+        reason: `Needs ${totalMinutes} min including ${connectorDesc} outbound and return travel (${gap} min over your ${safeBudget} min budget).`,
+        gapScore: gap,
+      },
+    };
+  }
+
+  const pathStatus = resolvePathStatus(route);
+  const reusesVerifiedPath = pathStatus === 'verified_track' || pathStatus === 'saved_road';
+  const isClosedLoop = haversineKm(route.startPoint, route.endPoint) <= CLOSED_LOOP_THRESHOLD_KM;
+  const roadPrefMatched = matchesRoadPreference(route, roadPreference);
+  const routeTrack = resolveRouteTrack(route);
+
+  const gpxReadiness = checkPlannedLoopGpxReadiness({
+    surface: route.surface,
+    tags: route.tags,
+    difficulty: route.difficulty,
+    pathStatus,
+    outboundConnectorStatus: outbound.status,
+    returnConnectorStatus: back.status,
+    outboundGeometry: outbound.geometry,
+    returnGeometry: back.geometry,
+    routeTrack,
+  });
+
+  const compatibilityNotes: string[] = [];
+  const warnings: string[] = [];
+  let score = 0;
+
+  // Prefer verified / saved road paths for the base route segment
+  if (pathStatus === 'verified_track') {
+    score += 35;
+    compatibilityNotes.push('Base trail route reuses verified track geometry (confirm current openness before riding)');
+  } else if (pathStatus === 'saved_road') {
+    score += 24;
+    compatibilityNotes.push('Base route reuses saved road geometry');
+  } else {
+    warnings.push(
+      isTrailRoute(route)
+        ? 'Unverified trail corridor — not confirmed open and blocked from ready GPX'
+        : 'Uses approximate waypoint corridor — verify path and blocked from ready GPX',
+    );
+  }
+
+  // Honest connector verification status
+  if (outbound.status === 'not_needed' && back.status === 'not_needed') {
+    score += 12;
+    compatibilityNotes.push('Origin matches route start and finish — no connectors needed');
+  } else if (connectorsVerified) {
+    score += 12;
+    compatibilityNotes.push('Outbound and return connectors routed on roads via OSRM (does not confirm trail openness)');
+  } else {
+    const estLegs: string[] = [];
+    if (outbound.status === 'estimated') estLegs.push('outbound');
+    if (back.status === 'estimated') estLegs.push('return');
+    const detailError = outbound.error || back.error;
+    warnings.push(
+      `${estLegs.join(' and ')} connector${estLegs.length > 1 ? 's are' : ' is a'} straight-line estimate (not verified${detailError ? `: ${detailError}` : ' — road routing not yet run'}).`,
+    );
+  }
+
+  // Road preference boost (soft preference so riders still get matches when rare tags are sparse)
+  if (roadPreference !== 'any') {
+    if (roadPrefMatched) {
+      score += 25;
+      compatibilityNotes.push(`Matches ${roadPreference} preference`);
+    } else {
+      score -= 10;
+      warnings.push(`Does not carry the "${roadPreference}" tag`);
+    }
+  }
+
+  // Ideal budget utilization (target 55%–98% of time budget)
+  const util = totalMinutes / safeBudget;
+  if (util >= 0.55 && util <= 0.98) {
+    score += 20;
+    compatibilityNotes.push(`Uses ${Math.round(util * 100)}% of your ${safeBudget} min budget`);
+  } else if (util >= 0.35) {
+    score += 10;
+  } else {
+    score += 2;
+  }
+
+  // Favor true loops and shorter connector ratios
+  if (isClosedLoop) {
+    score += 12;
+    compatibilityNotes.push('Closed loop near route start');
+  }
+  const connectorShare = totalDistanceKm > 0 ? (outbound.distanceKm + back.distanceKm) / totalDistanceKm : 0;
+  score += Math.round((1 - Math.min(1, connectorShare)) * 15);
+
+  // Bike range and skill checks
+  let rangeStatus: PlannedRideLoop['rangeStatus'] = 'no_bike';
+  if (activeBike && Number.isFinite(activeBike.rangeKm) && activeBike.rangeKm > 0) {
+    const safeRangeKm = activeBike.rangeKm * BIKE_SAFE_RANGE_FACTOR;
+    if (totalDistanceKm <= safeRangeKm) {
+      rangeStatus = 'ok';
+      score += 10;
+      compatibilityNotes.push(`Within ${activeBike.name} safe range (${Math.round(safeRangeKm)} km reserve-adjusted)`);
+    } else {
+      rangeStatus = 'refuel_needed';
+      score -= 6;
+      warnings.push(
+        `Total loop (${totalDistanceKm.toFixed(1)} km) exceeds 85% reserve range (${Math.round(safeRangeKm)} km) for ${activeBike.name} — plan fuel stop`,
+      );
+    }
+
+    if (bikeSkillRank !== null) {
+      const diffRank = DIFFICULTY_RANK[route.difficulty] ?? 1;
+      if (diffRank > bikeSkillRank) {
+        score -= 12;
+        warnings.push(`${route.difficulty} rating may exceed ${activeBike.skill} skill profile`);
+      } else {
+        score += 6;
+      }
+    }
+  }
+
+  // Light tie-break from community score
+  const netVotes = route.baseUpvotes - route.baseDownvotes;
+  score += Math.max(-5, Math.min(10, Math.round(netVotes / 10)));
+
+  const plan: PlannedRideLoop = {
+    id: `plan-${route.id}-${safeBudget}`,
+    routeId: route.id,
+    title: route.title,
+    region: route.region,
+    surface: route.surface,
+    difficulty: route.difficulty,
+    tags: [...route.tags],
+    origin: { lat: origin.lat, lng: origin.lng },
+    originLabel,
+    startPoint: { lat: route.startPoint.lat, lng: route.startPoint.lng },
+    endPoint: { lat: route.endPoint.lat, lng: route.endPoint.lng },
+    isClosedLoop,
+    returnMode: isClosedLoop ? 'closed_loop' : 'connector_loop',
+    outboundKm: outbound.distanceKm,
+    routeDistanceKm: Math.round(route.distanceKm * 10) / 10,
+    returnKm: back.distanceKm,
+    totalDistanceKm,
+    outboundMinutes: outbound.durationMinutes,
+    routeDurationMinutes: Math.round(route.durationMinutes),
+    returnMinutes: back.durationMinutes,
+    totalMinutes,
+    pathStatus,
+    reusesVerifiedPath,
+    connectorsVerified,
+    outboundConnectorStatus: outbound.status,
+    returnConnectorStatus: back.status,
+    connectorProvider: resolveConnectorProvider(outbound.status, back.status),
+    outboundGeometry: outbound.geometry.map((p) => ({ lat: p.lat, lng: p.lng })),
+    returnGeometry: back.geometry.map((p) => ({ lat: p.lat, lng: p.lng })),
+    routeTrack: routeTrack.map((p) => ({ lat: p.lat, lng: p.lng })),
+    gpxReady: gpxReadiness.ready,
+    gpxBlockedReasons: gpxReadiness.reasons,
+    compatibilityNotes,
+    warnings,
+    rangeStatus,
+    score,
+    waypoints: route.waypoints.length > 0 ? route.waypoints.map((p) => ({ lat: p.lat, lng: p.lng })) : [route.startPoint, route.endPoint],
+    generatedAt: nowIso,
+  };
+
+  return {
+    ok: true,
+    candidate: {
+      plan,
+      sector: bearingSector(origin, route.startPoint),
+      endKey: `${route.endPoint.lat.toFixed(2)},${route.endPoint.lng.toFixed(2)}`,
+    },
+  };
+}
+
+function selectDiversePlans(
+  eligible: ScoredCandidate[],
+  excludeRouteIds: readonly string[],
+  variantOffset: number,
+  limit: number,
+): { plans: PlannedRideLoop[]; exhaustedVariations: boolean } {
+  eligible.sort(
+    (a, b) =>
+      b.plan.score - a.plan.score ||
+      Number(b.plan.gpxReady) - Number(a.plan.gpxReady) ||
+      Number(b.plan.reusesVerifiedPath) - Number(a.plan.reusesVerifiedPath) ||
+      a.plan.totalMinutes - b.plan.totalMinutes ||
+      a.plan.routeId.localeCompare(b.plan.routeId),
+  );
+
+  const excludedSet = new Set(excludeRouteIds);
+  const freshPool = eligible.filter((item) => !excludedSet.has(item.plan.routeId));
+  const exhaustedVariations = freshPool.length === 0 && excludedSet.size > 0;
+  const activePool = freshPool.length > 0 ? freshPool : eligible;
+
+  const safeOffset = Math.max(0, Math.trunc(variantOffset)) % activePool.length;
+  const rotated = [...activePool.slice(safeOffset), ...activePool.slice(0, safeOffset)];
+
+  const picked: ScoredCandidate[] = [];
+  const usedRouteIds = new Set<string>();
+  const usedSectors = new Set<number>();
+  const usedEndKeys = new Set<string>();
+
+  for (const item of rotated) {
+    if (picked.length >= limit) break;
+    if (usedRouteIds.has(item.plan.routeId)) continue;
+    if (!usedSectors.has(item.sector) && !usedEndKeys.has(item.endKey)) {
+      picked.push(item);
+      usedRouteIds.add(item.plan.routeId);
+      usedSectors.add(item.sector);
+      usedEndKeys.add(item.endKey);
+    }
+  }
+
+  for (const item of rotated) {
+    if (picked.length >= limit) break;
+    if (usedRouteIds.has(item.plan.routeId)) continue;
+    picked.push(item);
+    usedRouteIds.add(item.plan.routeId);
+  }
+
+  return {
+    plans: picked.map((p) => p.plan),
+    exhaustedVariations,
+  };
+}
+
+function buildNoMatchResult(params: {
+  terrainPreference: TerrainPreference;
+  terrainRejectedCount: number;
+  totalRoutes: number;
+  activeBike: ActiveBikeLike | null;
+  bikeRejectedCount: number;
+  timeRejectedCount: number;
+  safeBudget: number;
+  originLabel: string;
+  closestRejected: ClosestRejected | null;
+  routingStatus: RoutingStatus;
+  routingMessage: string | null;
+  routedAt: string | null;
+}): RidePlanResult {
+  const {
+    terrainPreference,
+    terrainRejectedCount,
+    totalRoutes,
+    activeBike,
+    bikeRejectedCount,
+    timeRejectedCount,
+    safeBudget,
+    originLabel,
+    closestRejected,
+    routingStatus,
+    routingMessage,
+    routedAt,
+  } = params;
+
+  let noMatchReason = 'No catalog routes fit all of your selected ride criteria.';
+  if (terrainPreference !== 'any' && terrainRejectedCount === totalRoutes) {
+    noMatchReason = `No ${terrainPreference} routes exist in the loaded catalog right now. Try "Any" terrain or a broader search.`;
+  } else if (activeBike && bikeRejectedCount > 0 && timeRejectedCount === 0) {
+    noMatchReason = `No routes matched ${activeBike.name} terrain preferences within ${safeBudget} min. Adjust terrain preference or switch bikes.`;
+  } else if (timeRejectedCount > 0) {
+    noMatchReason = `No matching loops fit inside ${safeBudget} min once outbound and return travel from ${originLabel} are included. Increase your time budget or move the start point closer.`;
+  }
+
+  return {
+    plans: [],
+    eligibleCount: 0,
+    exhaustedVariations: false,
+    noMatchReason,
+    closestOption: closestRejected
+      ? {
+          title: closestRejected.title,
+          totalMinutes: closestRejected.totalMinutes,
+          totalDistanceKm: closestRejected.totalDistanceKm,
+          reason: closestRejected.reason,
+        }
+      : null,
+    routingStatus,
+    routingMessage,
+    routedAt,
+  };
+}
+
+export function planMyRide(request: RidePlanRequest): RidePlanResult {
+  const {
+    origin,
+    timeBudgetMinutes,
+    activeBike,
+    terrainPreference,
+    roadPreference,
+    existingRoutes,
+    excludeRouteIds = [],
+    variantOffset = 0,
+    maxResults = 3,
+  } = request;
+
+  const limit = Math.max(1, Math.min(3, Math.trunc(maxResults) || 3));
+  const originLabel = sanitizeLabel(request.originLabel);
+  const safeBudget = Number.isFinite(timeBudgetMinutes) ? Math.max(15, Math.min(1440, Math.round(timeBudgetMinutes))) : 0;
+
+  if (!isValidCoord(origin) || safeBudget <= 0 || existingRoutes.length === 0) {
+    return {
+      plans: [],
+      eligibleCount: 0,
+      exhaustedVariations: false,
+      noMatchReason: 'Set a valid starting location and time budget to plan loops from the catalog.',
+      closestOption: null,
+      routingStatus: 'not_run',
+      routingMessage: null,
+      routedAt: null,
+    };
+  }
+
+  const bikeSkillRank = activeBike ? getBikeSkillRank(activeBike.skill) : null;
+  const nowIso = new Date().toISOString();
+
+  const eligible: ScoredCandidate[] = [];
+  let closestRejected: ClosestRejected | null = null;
+  let terrainRejectedCount = 0;
+  let timeRejectedCount = 0;
+  let bikeRejectedCount = 0;
+
+  for (const route of existingRoutes) {
+    if (!route || !route.id || !isValidCoord(route.startPoint) || !isValidCoord(route.endPoint)) continue;
+    if (route.distanceKm <= 0 || route.durationMinutes <= 0) continue;
+
+    const terrainOk = matchesTerrainPreference(route, terrainPreference);
+    if (!terrainOk) {
+      terrainRejectedCount += 1;
+      continue;
+    }
+
+    const bikeTerrainOk = activeBike ? bikeSupportsSurface(activeBike, route.surface) : true;
+    if (!bikeTerrainOk) {
+      bikeRejectedCount += 1;
+      continue;
+    }
+
+    const outbound = estimateConnector(origin, route.startPoint);
+    const back = estimateConnector(route.endPoint, origin);
+    const built = buildScoredCandidate({
+      route,
+      origin,
+      originLabel,
+      safeBudget,
+      activeBike,
+      roadPreference,
+      bikeSkillRank,
+      outbound,
+      back,
+      nowIso,
+    });
+
+    if (!built.ok) {
+      timeRejectedCount += 1;
+      if (!closestRejected || built.rejected.gapScore < closestRejected.gapScore) {
+        closestRejected = built.rejected;
+      }
+      continue;
+    }
+
+    eligible.push(built.candidate);
+  }
+
+  if (eligible.length === 0) {
+    return buildNoMatchResult({
+      terrainPreference,
+      terrainRejectedCount,
+      totalRoutes: existingRoutes.length,
+      activeBike,
+      bikeRejectedCount,
+      timeRejectedCount,
+      safeBudget,
+      originLabel,
+      closestRejected,
+      routingStatus: 'not_run',
+      routingMessage: 'Connectors were estimated straight-line (road routing not run).',
+      routedAt: null,
+    });
+  }
+
+  const { plans, exhaustedVariations } = selectDiversePlans(eligible, excludeRouteIds, variantOffset, limit);
+  const allNotNeeded = plans.every((p) => p.connectorsVerified);
+
+  return {
+    plans,
+    eligibleCount: eligible.length,
+    exhaustedVariations,
+    noMatchReason: null,
+    closestOption: null,
+    routingStatus: allNotNeeded ? 'not_needed' : 'not_run',
+    routingMessage: allNotNeeded
+      ? 'Origin matches route start and finish — no connectors needed.'
+      : 'Connectors are straight-line estimates (not verified) — run road routing before exporting ready GPX.',
+    routedAt: null,
+  };
+}
+
+async function resolveConnectorWithRouting(
+  from: LatLng,
+  to: LatLng,
+  options: PlanRoutingOptions,
+): Promise<{ leg: ConnectorLeg; attempted: boolean; aborted?: boolean }> {
+  const airKm = haversineKm(from, to);
+  if (!Number.isFinite(airKm) || airKm < CONNECTOR_NOT_NEEDED_KM) {
+    return {
+      attempted: false,
+      leg: {
+        status: 'not_needed',
+        distanceKm: 0,
+        durationMinutes: 0,
+        geometry: [{ lat: from.lat, lng: from.lng }],
+        provider: 'none',
+      },
+    };
+  }
+
+  const outcome = await fetchRoadRoute([from, to], {
+    fetchImpl: options.fetchImpl,
+    timeoutMs: options.timeoutMs,
+    signal: options.signal,
+  });
+
+  if (outcome.ok) {
+    return {
+      attempted: true,
+      leg: {
+        status: 'routed',
+        distanceKm: Math.round(outcome.route.distanceKm * 10) / 10,
+        durationMinutes: outcome.route.durationMinutes,
+        geometry: outcome.route.geometry,
+        provider: 'OSRM',
+      },
+    };
+  }
+
+  if (outcome.aborted) {
+    return {
+      attempted: true,
+      aborted: true,
+      leg: estimateConnector(from, to, outcome.error),
+    };
+  }
+
+  return {
+    attempted: true,
+    leg: estimateConnector(from, to, outcome.error),
+  };
+}
+
+/**
+ * Plans loops using the existing OSRM road routing service for outbound and return
+ * connectors. Re-checks the real time budget and bike range against routed distances
+ * and durations, never calls straight-line fallbacks verified, and stays honest when
+ * routing is partial or unavailable.
+ */
+export async function planMyRideWithRouting(
+  request: RidePlanRequest,
+  options: PlanRoutingOptions = {},
+): Promise<RidePlanResult> {
+  const {
+    origin,
+    timeBudgetMinutes,
+    activeBike,
+    terrainPreference,
+    roadPreference,
+    existingRoutes,
+    excludeRouteIds = [],
+    variantOffset = 0,
+    maxResults = 3,
+  } = request;
+
+  const limit = Math.max(1, Math.min(3, Math.trunc(maxResults) || 3));
+  const originLabel = sanitizeLabel(request.originLabel);
+  const safeBudget = Number.isFinite(timeBudgetMinutes) ? Math.max(15, Math.min(1440, Math.round(timeBudgetMinutes))) : 0;
+  const maxRouted = Math.max(limit, Math.min(9, Math.trunc(options.maxRoutedCandidates ?? DEFAULT_MAX_ROUTED_CANDIDATES) || DEFAULT_MAX_ROUTED_CANDIDATES));
+  const nowIso = options.nowIso ?? new Date().toISOString();
+
+  if (options.signal?.aborted) {
+    return {
+      plans: [],
+      eligibleCount: 0,
+      exhaustedVariations: false,
+      noMatchReason: null,
+      closestOption: null,
+      routingStatus: 'unavailable',
+      routingMessage: 'Road routing was cancelled before starting.',
+      routedAt: nowIso,
+      aborted: true,
+    };
+  }
+
+  if (!isValidCoord(origin) || safeBudget <= 0 || existingRoutes.length === 0) {
+    return {
+      plans: [],
+      eligibleCount: 0,
+      exhaustedVariations: false,
+      noMatchReason: 'Set a valid starting location and time budget to plan loops from the catalog.',
+      closestOption: null,
+      routingStatus: 'not_needed',
+      routingMessage: null,
+      routedAt: nowIso,
+    };
+  }
+
+  // First screen catalog candidates synchronously so we don't overload OSRM.
+  const routeById = new Map<string, RouteItem>();
+  const bikeSkillRank = activeBike ? getBikeSkillRank(activeBike.skill) : null;
+  const preEligible: ScoredCandidate[] = [];
+  let closestRejected: ClosestRejected | null = null;
+  let terrainRejectedCount = 0;
+  let timeRejectedCount = 0;
+  let bikeRejectedCount = 0;
+
+  for (const route of existingRoutes) {
+    if (!route || !route.id || !isValidCoord(route.startPoint) || !isValidCoord(route.endPoint)) continue;
+    if (route.distanceKm <= 0 || route.durationMinutes <= 0) continue;
+
+    if (!matchesTerrainPreference(route, terrainPreference)) {
+      terrainRejectedCount += 1;
+      continue;
+    }
+    if (activeBike && !bikeSupportsSurface(activeBike, route.surface)) {
+      bikeRejectedCount += 1;
+      continue;
+    }
+
+    const estOut = estimateConnector(origin, route.startPoint);
+    const estBack = estimateConnector(route.endPoint, origin);
+    const built = buildScoredCandidate({
+      route,
+      origin,
+      originLabel,
+      safeBudget,
+      activeBike,
+      roadPreference,
+      bikeSkillRank,
+      outbound: estOut,
+      back: estBack,
+      nowIso,
+    });
+
+    if (!built.ok) {
+      timeRejectedCount += 1;
+      if (!closestRejected || built.rejected.gapScore < closestRejected.gapScore) {
+        closestRejected = built.rejected;
+      }
+      continue;
+    }
+
+    routeById.set(route.id, route);
+    preEligible.push(built.candidate);
+  }
+
+  if (preEligible.length === 0) {
+    return buildNoMatchResult({
+      terrainPreference,
+      terrainRejectedCount,
+      totalRoutes: existingRoutes.length,
+      activeBike,
+      bikeRejectedCount,
+      timeRejectedCount,
+      safeBudget,
+      originLabel,
+      closestRejected,
+      routingStatus: 'not_needed',
+      routingMessage: 'No candidate routes fit before road routing.',
+      routedAt: nowIso,
+    });
+  }
+
+  // Respect regeneration exclusions and offset before selecting the bounded set to route.
+  preEligible.sort(
+    (a, b) =>
+      b.plan.score - a.plan.score ||
+      Number(b.plan.reusesVerifiedPath) - Number(a.plan.reusesVerifiedPath) ||
+      a.plan.totalMinutes - b.plan.totalMinutes ||
+      a.plan.routeId.localeCompare(b.plan.routeId),
+  );
+
+  const excludedSet = new Set(excludeRouteIds);
+  const freshPool = preEligible.filter((item) => !excludedSet.has(item.plan.routeId));
+  const exhaustedVariations = freshPool.length === 0 && excludedSet.size > 0;
+  const activePool = freshPool.length > 0 ? freshPool : preEligible;
+  const safeOffset = Math.max(0, Math.trunc(variantOffset)) % activePool.length;
+  const rotated = [...activePool.slice(safeOffset), ...activePool.slice(0, safeOffset)];
+  const toRoute = rotated.slice(0, maxRouted);
+
+  const routedEligible: ScoredCandidate[] = [];
+  let attempts = 0;
+  let successes = 0;
+  let failures = 0;
+  let lastError: string | null = null;
+
+  for (const item of toRoute) {
+    const route = routeById.get(item.plan.routeId);
+    if (!route) continue;
+
+    const outboundRes = await resolveConnectorWithRouting(origin, route.startPoint, options);
+    if (outboundRes.aborted || options.signal?.aborted) {
+      return {
+        plans: [],
+        eligibleCount: 0,
+        exhaustedVariations: false,
+        noMatchReason: null,
+        closestOption: null,
+        routingStatus: 'unavailable',
+        routingMessage: 'Road routing was cancelled before completion.',
+        routedAt: nowIso,
+        aborted: true,
+      };
+    }
+
+    const backRes = await resolveConnectorWithRouting(route.endPoint, origin, options);
+    if (backRes.aborted || options.signal?.aborted) {
+      return {
+        plans: [],
+        eligibleCount: 0,
+        exhaustedVariations: false,
+        noMatchReason: null,
+        closestOption: null,
+        routingStatus: 'unavailable',
+        routingMessage: 'Road routing was cancelled before completion.',
+        routedAt: nowIso,
+        aborted: true,
+      };
+    }
+
+    for (const res of [outboundRes, backRes]) {
+      if (!res.attempted) continue;
+      attempts += 1;
+      if (res.leg.status === 'routed') {
+        successes += 1;
+      } else {
+        failures += 1;
+        if (res.leg.error) lastError = res.leg.error;
+      }
+    }
+
+    const built = buildScoredCandidate({
+      route,
+      origin,
+      originLabel,
+      safeBudget,
+      activeBike,
+      roadPreference,
+      bikeSkillRank,
+      outbound: outboundRes.leg,
+      back: backRes.leg,
+      nowIso,
+    });
+
+    if (!built.ok) {
+      timeRejectedCount += 1;
+      if (!closestRejected || built.rejected.gapScore < closestRejected.gapScore) {
+        closestRejected = built.rejected;
+      }
+      continue;
+    }
+
+    routedEligible.push(built.candidate);
+  }
+
+  let routingStatus: RoutingStatus = 'not_needed';
+  let routingMessage: string | null = 'Origin matches route start and finish — no connectors needed.';
+
+  if (attempts > 0) {
+    if (failures === 0) {
+      routingStatus = 'routed';
+      routingMessage = 'Outbound and return connectors routed on roads via OSRM. Road routing does not confirm trail openness or current closures.';
+    } else if (successes > 0) {
+      routingStatus = 'partial';
+      routingMessage = `Road routing was partial (${successes}/${attempts} connector legs routed). Straight-line fallback legs are labeled and blocked from ready GPX.${lastError ? ` ${lastError}` : ''}`;
+    } else {
+      routingStatus = 'unavailable';
+      routingMessage = `OSRM road routing unavailable — connectors fell back to straight-line estimates and are blocked from ready GPX.${lastError ? ` ${lastError}` : ''}`;
+    }
+  }
+
+  if (routedEligible.length === 0) {
+    return buildNoMatchResult({
+      terrainPreference,
+      terrainRejectedCount,
+      totalRoutes: existingRoutes.length,
+      activeBike,
+      bikeRejectedCount,
+      timeRejectedCount,
+      safeBudget,
+      originLabel,
+      closestRejected,
+      routingStatus,
+      routingMessage,
+      routedAt: nowIso,
+    });
+  }
+
+  const { plans } = selectDiversePlans(routedEligible, [], 0, limit);
+
+  return {
+    plans,
+    eligibleCount: preEligible.length,
+    exhaustedVariations,
+    noMatchReason: null,
+    closestOption: null,
+    routingStatus,
+    routingMessage,
+    routedAt: nowIso,
+  };
+}
+
+/**
+ * Generates a draft/preview GPX for a planned loop. Never labels unverified trails
+ * or straight-line connector estimates as verified. For ride-ready exports, use
+ * `buildReadyPlannedLoopGpx`.
+ */
+export function buildPlannedLoopGpx(plan: PlannedRideLoop): string {
+  const fullTrack = assembleLoopTrack(plan);
+  const hasEstimatedConnectors =
+    plan.outboundConnectorStatus === 'estimated' ||
+    plan.returnConnectorStatus === 'estimated';
+  const connectorNote = hasEstimatedConnectors
+    ? 'Connectors are straight-line estimates; verify live roads before riding.'
+    : plan.connectorProvider === 'OSRM'
+      ? 'Outbound and return connectors routed via OSRM (trail openness not confirmed by routing).'
+      : 'Origin matches route start and finish (no connectors needed).';
+
+  const shapingWaypoints =
+    plan.outboundConnectorStatus === 'not_needed' && plan.returnConnectorStatus === 'not_needed'
+      ? [plan.startPoint, plan.endPoint]
+      : [plan.origin, plan.startPoint, plan.endPoint, plan.origin];
+
+  return buildGpxTrackXml(
+    {
+      title: `${plan.title} Loop from ${plan.originLabel}`,
+      description: `Outbound (${plan.outboundKm.toFixed(1)} km) + route (${plan.routeDistanceKm.toFixed(1)} km) + return (${plan.returnKm.toFixed(1)} km). ${connectorNote}`,
+      surface: plan.surface,
+      tags: plan.tags,
+    },
+    fullTrack,
+    shapingWaypoints,
+    { isEstimate: !plan.reusesVerifiedPath || hasEstimatedConnectors },
+  );
+}
+
+/**
+ * Strict ready-GPX export: rejects unverified trails, approximate corridors,
+ * missing geometry, and straight-line/estimated connectors.
+ */
+export function buildReadyPlannedLoopGpx(plan: PlannedRideLoop): ReadyGpxResult {
+  const readiness = checkPlannedLoopGpxReadiness(plan);
+  if (!readiness.ready) {
+    return {
+      ok: false,
+      reasons: readiness.reasons,
+    };
+  }
+  return {
+    ok: true,
+    gpxXml: buildPlannedLoopGpx(plan),
+    filenameHint: `${plan.title}-loop`,
+  };
+}
+
+function getStorageKey(scopeId: string): string {
+  const clean = scopeId.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48) || 'guest';
+  return `${SAVED_PLANS_STORAGE_KEY_PREFIX}:${clean}`;
+}
+
+export function toSavedRidePlan(plan: PlannedRideLoop): SavedRidePlan {
+  return {
+    id: `${plan.id}-${Date.now()}`,
+    routeId: plan.routeId,
+    title: plan.title,
+    region: plan.region,
+    originLabel: plan.originLabel,
+    totalDistanceKm: plan.totalDistanceKm,
+    totalMinutes: plan.totalMinutes,
+    outboundKm: plan.outboundKm,
+    returnKm: plan.returnKm,
+    pathStatus: plan.pathStatus,
+    connectorsVerified: plan.connectorsVerified,
+    outboundConnectorStatus: plan.outboundConnectorStatus,
+    returnConnectorStatus: plan.returnConnectorStatus,
+    gpxReady: plan.gpxReady,
+    surface: plan.surface,
+    difficulty: plan.difficulty,
+    rangeStatus: plan.rangeStatus,
+    savedAt: new Date().toISOString(),
+  };
+}
+
+export function deserializeSavedRidePlans(raw: string | null): SavedRidePlan[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((item): item is SavedRidePlan => {
+        if (!item || typeof item !== 'object') return false;
+        const p = item as Partial<SavedRidePlan>;
+        return (
+          typeof p.id === 'string' &&
+          typeof p.routeId === 'string' &&
+          typeof p.title === 'string' &&
+          typeof p.totalDistanceKm === 'number' &&
+          Number.isFinite(p.totalDistanceKm) &&
+          typeof p.totalMinutes === 'number' &&
+          Number.isFinite(p.totalMinutes)
+        );
+      })
+      .slice(0, MAX_SAVED_PLANS);
+  } catch {
+    return [];
+  }
+}
+
+export function loadSavedRidePlans(scopeId = 'guest', storage?: StorageLike): SavedRidePlan[] {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target) return [];
+  try {
+    return deserializeSavedRidePlans(target.getItem(getStorageKey(scopeId)));
+  } catch {
+    return [];
+  }
+}
+
+export function saveRidePlan(plan: PlannedRideLoop, scopeId = 'guest', storage?: StorageLike): SavedRidePlan[] {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  const entry = toSavedRidePlan(plan);
+  const existing = loadSavedRidePlans(scopeId, target);
+  const deduped = existing.filter((p) => !(p.routeId === entry.routeId && p.originLabel === entry.originLabel && Math.abs(p.totalMinutes - entry.totalMinutes) <= 5));
+  const next = [entry, ...deduped].slice(0, MAX_SAVED_PLANS);
+  if (target) {
+    try {
+      target.setItem(getStorageKey(scopeId), JSON.stringify(next));
+    } catch {
+      // Ignore storage quota failures; return updated in-memory list.
+    }
+  }
+  return next;
+}
+
+export function removeSavedRidePlan(planId: string, scopeId = 'guest', storage?: StorageLike): SavedRidePlan[] {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  const next = loadSavedRidePlans(scopeId, target).filter((p) => p.id !== planId);
+  if (target) {
+    try {
+      target.setItem(getStorageKey(scopeId), JSON.stringify(next));
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+  return next;
+}
+
+export function clearSavedRidePlans(scopeId = 'guest', storage?: StorageLike): void {
+  const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
+  if (!target) return;
+  try {
+    target.removeItem(getStorageKey(scopeId));
+  } catch {
+    // Ignore storage errors.
+  }
+}

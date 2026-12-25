@@ -3,37 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d0c0b" />
-    <title>Offline — RocketMoto</title>
+    <meta name="theme-color" content="#000000" />
+    <title>Offline Ride Mode — RocketMoto</title>
     <style>
       :root {
         color-scheme: dark;
-        --bg: #0d0c0b;
-        --card: #1a1714;
-        --line: #2e2923;
-        --ink: #f4ece1;
-        --muted: #b8ac9c;
+        --bg: #000000;
+        --card: #12100e;
+        --surface: #090807;
+        --line: #494138;
+        --ink: #ffffff;
+        --muted: #ded5c8;
         --accent: #df3d1c;
-        --course: #e8b83a;
+        --course: #ffe14d;
+        --ok: #30d158;
+        --warn: #ff9f0a;
+        --alert: #ff453a;
+        --info: #64d2ff;
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
       body {
         margin: 0;
         min-height: 100vh;
         display: grid;
-        place-items: center;
-        padding: 1.5rem;
+        justify-items: center;
+        align-content: start;
+        padding: 1rem;
         background: var(--bg);
         color: var(--ink);
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        line-height: 1.5;
+        font-size: 16px;
+        line-height: 1.45;
       }
       main {
-        width: min(460px, 100%);
+        width: min(640px, 100%);
         background: var(--card);
-        border: 1px solid var(--line);
-        padding: 1.75rem;
-        text-align: center;
+        border: 2px solid var(--course);
+        padding: 1.25rem;
+        display: grid;
+        gap: 1.1rem;
+      }
+      header {
+        display: grid;
+        gap: 0.45rem;
       }
       .brand {
         font-weight: 900;
@@ -41,43 +54,1636 @@
         text-transform: uppercase;
         color: var(--course);
         font-size: 0.85rem;
-        margin-bottom: 0.75rem;
       }
       h1 {
-        margin: 0 0 0.65rem;
-        font-size: 1.6rem;
+        margin: 0;
+        font-size: 1.75rem;
         line-height: 1.15;
       }
+      h2 {
+        margin: 0;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--course);
+      }
+      h3 {
+        margin: 0;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--ink);
+      }
       p {
-        margin: 0 0 1.25rem;
+        margin: 0;
         color: var(--muted);
         font-size: 0.95rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
       }
       button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 42px;
-        padding: 0 1.25rem;
-        border: 1px solid var(--accent);
+        min-height: 54px;
+        min-width: 120px;
+        padding: 0.65rem 1.2rem;
+        border: 2px solid var(--accent);
         background: var(--accent);
         color: #fff8f2;
         font: inherit;
-        font-weight: 700;
+        font-size: 1rem;
+        font-weight: 800;
+        line-height: 1.2;
         cursor: pointer;
+        border-radius: 4px;
+      }
+      button.primary-course {
+        background: var(--course);
+        border-color: var(--course);
+        color: #000000;
+      }
+      button.secondary {
+        background: #1d1a16;
+        border-color: var(--course);
+        color: var(--course);
+      }
+      button.danger {
+        background: #2b0f0d;
+        border-color: var(--alert);
+        color: #ffd7d5;
+      }
+      button.ghost {
+        background: #151310;
+        border-color: var(--line);
+        color: var(--ink);
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
       }
       button:focus-visible {
-        outline: 2px solid var(--course);
-        outline-offset: 2px;
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .storage-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        padding: 0.75rem;
+        border-radius: 4px;
+      }
+      .storage-text {
+        font-size: 0.9rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .storage-meter {
+        width: 100%;
+        height: 8px;
+        background: #231f1b;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .storage-fill {
+        height: 100%;
+        background: var(--course);
+        width: 0%;
+      }
+      .packs {
+        border-top: 2px solid var(--line);
+        padding-top: 1rem;
+        display: grid;
+        gap: 0.85rem;
+      }
+      .packs-list {
+        display: grid;
+        gap: 0.85rem;
+      }
+      .pack-card {
+        border: 2px solid var(--line);
+        background: var(--surface);
+        padding: 0.95rem;
+        display: grid;
+        gap: 0.65rem;
+        border-radius: 4px;
+      }
+      .pack-card.active {
+        border-color: var(--course);
+      }
+      .pack-title {
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .pack-meta {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.55rem;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #1a1714;
+        color: var(--ink);
+      }
+      .badge.ok { border-color: var(--ok); color: var(--ok); }
+      .badge.warn { border-color: var(--warn); color: var(--warn); }
+      .badge.alert { border-color: var(--alert); color: #ffb3ae; }
+      .badge.info { border-color: var(--info); color: var(--info); }
+      .badge.course { border-color: var(--course); color: var(--course); }
+      .pack-svg {
+        width: 100%;
+        height: 160px;
+        background: #000000;
+        border: 2px solid var(--line);
+        display: block;
+        border-radius: 4px;
+      }
+      .ride-svg {
+        height: 220px;
+      }
+      .ride-mode {
+        border: 3px solid var(--course);
+        background: #060504;
+        padding: 1rem;
+        display: grid;
+        gap: 0.9rem;
+        border-radius: 4px;
+      }
+      .ride-header {
+        display: grid;
+        gap: 0.35rem;
+      }
+      .status-banner {
+        border: 2px solid var(--line);
+        background: #14120f;
+        padding: 0.85rem;
+        border-radius: 4px;
+        display: grid;
+        gap: 0.35rem;
+      }
+      .status-banner.ok {
+        border-color: var(--ok);
+        background: #0a1f10;
+      }
+      .status-banner.warn {
+        border-color: var(--warn);
+        background: #241905;
+      }
+      .status-banner.alert {
+        border-color: var(--alert);
+        background: #2b0c0a;
+      }
+      .status-banner.lost {
+        border-color: var(--info);
+        background: #091d24;
+      }
+      .status-title {
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .status-detail {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 0.65rem;
+        margin: 0;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        background: var(--card);
+        padding: 0.65rem 0.75rem;
+        border-radius: 4px;
+      }
+      .metric dt {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .metric dd {
+        margin: 0.2rem 0 0;
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .detail-section {
+        border-top: 1px solid var(--line);
+        padding-top: 0.75rem;
+        display: grid;
+        gap: 0.55rem;
+      }
+      .item-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.55rem;
+      }
+      .item-card {
+        border: 1px solid var(--line);
+        background: var(--card);
+        padding: 0.7rem;
+        border-radius: 4px;
+        display: grid;
+        gap: 0.25rem;
+      }
+      .item-title {
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .confirm-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        align-items: center;
+        border: 2px solid var(--alert);
+        background: #220b09;
+        padding: 0.65rem;
+        border-radius: 4px;
+      }
+      .confirm-row span {
+        flex: 1 1 180px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #ffd7d5;
+      }
+      .note {
+        font-size: 0.85rem;
+        color: var(--muted);
+        border-left: 4px solid var(--warn);
+        padding-left: 0.75rem;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
     </style>
   </head>
   <body>
     <main>
-      <div class="brand">RocketMoto</div>
-      <h1>You are offline</h1>
-      <p>Check your internet connection and try again to load the latest routes and rider updates.</p>
-      <button type="button" onclick="window.location.reload()">Try again</button>
+      <header>
+        <div class="brand">RocketMoto · Airplane Mode</div>
+        <h1>You are offline</h1>
+        <p>Check your internet connection and try again to load the latest routes and rider updates. Saved route packages below work offline with high-contrast Ride Mode, opt-in GPS, stops, dated conditions, and GPX export.</p>
+        <div class="actions">
+          <button id="retry-connection-btn" type="button">Try again</button>
+        </div>
+      </header>
+
+      <div id="live-status" class="sr-only" aria-live="polite" role="status"></div>
+
+      <section id="ride-mode-panel" class="ride-mode" aria-label="Active offline Ride Mode" hidden>
+        <div class="ride-header">
+          <div class="brand">Active Offline Ride Mode</div>
+          <h2 id="ride-route-title">Route</h2>
+          <p id="ride-route-meta" class="pack-meta"></p>
+          <div id="ride-route-badges" class="badge-row"></div>
+        </div>
+
+        <div id="ride-status-banner" class="status-banner" role="status" aria-live="polite">
+          <div id="ride-status-title" class="status-title">GPS is off (opt-in)</div>
+          <div id="ride-status-detail" class="status-detail">Tap Start GPS to compare your device position with the nearest saved track segment.</div>
+        </div>
+
+        <div class="actions">
+          <button id="gps-toggle-btn" type="button" class="primary-course" aria-pressed="false">Start GPS</button>
+          <button id="gps-retry-btn" type="button" class="secondary">Retry GPS</button>
+          <button id="wakelock-btn" type="button" class="ghost" aria-pressed="false">Keep screen on</button>
+          <button id="ride-gpx-btn" type="button" class="secondary">Download GPX</button>
+          <button id="ride-close-btn" type="button" class="ghost">Close Ride Mode</button>
+        </div>
+
+        <div id="ride-map-container" aria-label="Offline vector schematic track map"></div>
+
+        <dl class="metrics-grid" aria-label="Live ride telemetry">
+          <div class="metric">
+            <dt>Off track</dt>
+            <dd id="metric-cross-track">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Return bearing</dt>
+            <dd id="metric-bearing">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Track progress</dt>
+            <dd id="metric-progress">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Next waypoint</dt>
+            <dd id="metric-next-wp">—</dd>
+          </div>
+          <div class="metric">
+            <dt>GPS accuracy</dt>
+            <dd id="metric-accuracy">—</dd>
+          </div>
+          <div class="metric">
+            <dt>Fix age</dt>
+            <dd id="metric-fix-age">—</dd>
+          </div>
+        </dl>
+
+        <div class="detail-section">
+          <h3>Saved stops</h3>
+          <div id="ride-stops-container"></div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Dated conditions &amp; notices</h3>
+          <div id="ride-conditions-container"></div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Package recovery &amp; storage</h3>
+          <div class="actions">
+            <button id="ride-delete-btn" type="button" class="danger">Delete this package</button>
+          </div>
+          <div id="ride-delete-confirm" class="confirm-row" hidden>
+            <span>Delete this offline route package from this device?</span>
+            <button id="ride-delete-yes" type="button" class="danger">Confirm delete</button>
+            <button id="ride-delete-no" type="button" class="ghost">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="packs" aria-label="Saved offline route packages">
+        <h2>Saved offline packages</h2>
+        <div id="storage-bar" class="storage-bar" hidden>
+          <span id="storage-summary" class="storage-text"></span>
+          <button id="clear-all-btn" type="button" class="danger">Delete all</button>
+          <div class="storage-meter" aria-hidden="true">
+            <div id="storage-fill" class="storage-fill"></div>
+          </div>
+        </div>
+        <div id="clear-all-confirm" class="confirm-row" hidden>
+          <span>Remove all saved offline route packages from this device?</span>
+          <button id="clear-all-yes" type="button" class="danger">Confirm delete all</button>
+          <button id="clear-all-no" type="button" class="ghost">Cancel</button>
+        </div>
+        <div id="offline-packs-container" class="packs-list pack-meta">Checking device storage…</div>
+      </section>
+
+      <p class="note">
+        Offline mode renders vector schematic tracks only (no cached raster map tiles). Browser storage is best-effort and may be cleared by your OS. GPS is strictly opt-in and only runs while Ride Mode is active. Always verify official closures and carry a backup GPS app/device before remote rides.
+      </p>
     </main>
+    <script>
+      (function () {
+        var INDEX_KEY = 'rocketmoto-offline-packs-index-v1';
+        var PREFIX = 'rocketmoto-offline-pack-v1:';
+        var QUOTA_BYTES = 4 * 1024 * 1024;
+        var OFF_COURSE_METERS = 120;
+        var GPS_STALE_MS = 30000;
+        var GPS_WEAK_ACCURACY_METERS = 150;
+        var EARTH_RADIUS_KM = 6371;
+        var SVG_NS = 'http://www.w3.org/2000/svg';
+
+        var retryConnectionBtn = document.getElementById('retry-connection-btn');
+        var liveStatusEl = document.getElementById('live-status');
+        var container = document.getElementById('offline-packs-container');
+        var storageBar = document.getElementById('storage-bar');
+        var storageSummaryEl = document.getElementById('storage-summary');
+        var storageFillEl = document.getElementById('storage-fill');
+        var clearAllBtn = document.getElementById('clear-all-btn');
+        var clearAllConfirm = document.getElementById('clear-all-confirm');
+        var clearAllYes = document.getElementById('clear-all-yes');
+        var clearAllNo = document.getElementById('clear-all-no');
+
+        var ridePanel = document.getElementById('ride-mode-panel');
+        var rideTitleEl = document.getElementById('ride-route-title');
+        var rideMetaEl = document.getElementById('ride-route-meta');
+        var rideBadgesEl = document.getElementById('ride-route-badges');
+        var rideBanner = document.getElementById('ride-status-banner');
+        var rideStatusTitle = document.getElementById('ride-status-title');
+        var rideStatusDetail = document.getElementById('ride-status-detail');
+        var gpsToggleBtn = document.getElementById('gps-toggle-btn');
+        var gpsRetryBtn = document.getElementById('gps-retry-btn');
+        var wakelockBtn = document.getElementById('wakelock-btn');
+        var rideGpxBtn = document.getElementById('ride-gpx-btn');
+        var rideCloseBtn = document.getElementById('ride-close-btn');
+        var rideMapContainer = document.getElementById('ride-map-container');
+        var rideStopsContainer = document.getElementById('ride-stops-container');
+        var rideConditionsContainer = document.getElementById('ride-conditions-container');
+        var rideDeleteBtn = document.getElementById('ride-delete-btn');
+        var rideDeleteConfirm = document.getElementById('ride-delete-confirm');
+        var rideDeleteYes = document.getElementById('ride-delete-yes');
+        var rideDeleteNo = document.getElementById('ride-delete-no');
+
+        var metricCrossTrack = document.getElementById('metric-cross-track');
+        var metricBearing = document.getElementById('metric-bearing');
+        var metricProgress = document.getElementById('metric-progress');
+        var metricNextWp = document.getElementById('metric-next-wp');
+        var metricAccuracy = document.getElementById('metric-accuracy');
+        var metricFixAge = document.getElementById('metric-fix-age');
+
+        if (!container) return;
+
+        var state = {
+          packs: [],
+          activePack: null,
+          watchId: null,
+          staleTimerId: null,
+          gpsActive: false,
+          gpsError: null,
+          lastFix: null,
+          wakeLock: null,
+          pendingDeleteId: null,
+        };
+
+        function announce(msg) {
+          if (liveStatusEl) {
+            liveStatusEl.textContent = msg;
+          }
+        }
+
+        function clearChildren(el) {
+          if (!el) return;
+          while (el.firstChild) el.removeChild(el.firstChild);
+        }
+
+        function isValidCoord(pt) {
+          return Boolean(
+            pt &&
+            typeof pt === 'object' &&
+            typeof pt.lat === 'number' && Number.isFinite(pt.lat) && pt.lat >= -90 && pt.lat <= 90 &&
+            typeof pt.lng === 'number' && Number.isFinite(pt.lng) && pt.lng >= -180 && pt.lng <= 180
+          );
+        }
+
+        function formatBytes(bytes) {
+          if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+          if (bytes < 1024) return Math.round(bytes) + ' B';
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+          return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function formatDateLabel(iso) {
+          if (!iso || typeof iso !== 'string') return 'Date unknown';
+          var d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return 'Date unknown';
+          try {
+            return d.toLocaleDateString();
+          } catch (e) {
+            return iso.slice(0, 10);
+          }
+        }
+
+        function formatDuration(minutes) {
+          if (!Number.isFinite(minutes) || minutes <= 0) return '';
+          var h = Math.floor(minutes / 60);
+          var m = Math.round(minutes % 60);
+          if (h <= 0) return m + 'm';
+          if (m === 0) return h + 'h';
+          return h + 'h ' + m + 'm';
+        }
+
+        function formatDistancePair(km) {
+          var safeKm = Number.isFinite(km) && km >= 0 ? km : 0;
+          var mi = safeKm * 0.621371;
+          return safeKm.toFixed(1) + ' km (' + mi.toFixed(1) + ' mi)';
+        }
+
+        function isConditionExpired(cond, nowMs) {
+          if (!cond || !cond.expiresAt) return false;
+          var exp = new Date(cond.expiresAt).getTime();
+          return Number.isFinite(exp) && exp < nowMs;
+        }
+
+        function haversineKm(a, b) {
+          var toRad = function (deg) { return (deg * Math.PI) / 180; };
+          var dLat = toRad(b.lat - a.lat);
+          var dLng = toRad(b.lng - a.lng);
+          var sinLat = Math.sin(dLat / 2);
+          var sinLng = Math.sin(dLng / 2);
+          var h = sinLat * sinLat + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sinLng * sinLng;
+          return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
+        }
+
+        function bearingDegrees(from, to) {
+          var toRad = function (deg) { return (deg * Math.PI) / 180; };
+          var toDeg = function (rad) { return (rad * 180) / Math.PI; };
+          var lat1 = toRad(from.lat);
+          var lat2 = toRad(to.lat);
+          var dLng = toRad(to.lng - from.lng);
+          var y = Math.sin(dLng) * Math.cos(lat2);
+          var x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+          return (toDeg(Math.atan2(y, x)) + 360) % 360;
+        }
+
+        function compassHeadingLabel(deg) {
+          var dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+          var norm = ((deg % 360) + 360) % 360;
+          return dirs[Math.round(norm / 45) % 8];
+        }
+
+        function closestPointOnSegment(point, a, b) {
+          var meanLatRad = ((a.lat + b.lat + point.lat) / 3) * (Math.PI / 180);
+          var cosLat = Math.max(0.01, Math.cos(meanLatRad));
+          var ax = a.lng * cosLat;
+          var ay = a.lat;
+          var bx = b.lng * cosLat;
+          var by = b.lat;
+          var px = point.lng * cosLat;
+          var py = point.lat;
+          var dx = bx - ax;
+          var dy = by - ay;
+          var lenSq = dx * dx + dy * dy;
+          if (lenSq <= 1e-12) {
+            return { nearest: a, distanceKm: haversineKm(point, a) };
+          }
+          var t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+          var nearest = {
+            lat: a.lat + (b.lat - a.lat) * t,
+            lng: a.lng + (b.lng - a.lng) * t,
+          };
+          return { nearest: nearest, distanceKm: haversineKm(point, nearest) };
+        }
+
+        function evaluateRideProgress(params) {
+          var position = params.position;
+          var accuracyMeters = typeof params.accuracyMeters === 'number' ? params.accuracyMeters : null;
+          var fixTimestampMs = typeof params.fixTimestampMs === 'number' ? params.fixTimestampMs : null;
+          var nowMs = typeof params.nowMs === 'number' ? params.nowMs : Date.now();
+          var trackPoints = Array.isArray(params.trackPoints) ? params.trackPoints : [];
+          var waypoints = Array.isArray(params.waypoints) && params.waypoints.length > 0 ? params.waypoints : trackPoints;
+          var threshold = typeof params.offCourseThresholdMeters === 'number' ? params.offCourseThresholdMeters : OFF_COURSE_METERS;
+
+          if (!isValidCoord(position)) {
+            return {
+              gpsStatus: 'lost',
+              isOffCourse: false,
+              crossTrackKm: null,
+              crossTrackMeters: null,
+              nearestTrackPoint: null,
+              bearingToTrackDeg: null,
+              cardinalDirection: null,
+              nextWaypointIndex: 0,
+              distanceToNextWaypointKm: null,
+              progressPercent: 0,
+              fixAgeSeconds: null,
+              recoveryHint: 'GPS signal unavailable. Stay stopped in a safe spot, check Location permissions, or follow your downloaded GPX/landmarks.',
+            };
+          }
+
+          var fixAgeMs = (fixTimestampMs !== null && Number.isFinite(fixTimestampMs)) ? Math.max(0, nowMs - fixTimestampMs) : null;
+          var gpsStatus = 'ok';
+          var recoveryHint = null;
+
+          if (fixAgeMs !== null && fixAgeMs > GPS_STALE_MS) {
+            gpsStatus = 'stale';
+            recoveryHint = 'GPS fix is over 30 seconds old — position may lag. Move to clearer sky view or tap Retry GPS.';
+          } else if (accuracyMeters !== null && Number.isFinite(accuracyMeters) && accuracyMeters > GPS_WEAK_ACCURACY_METERS) {
+            gpsStatus = 'weak_accuracy';
+            recoveryHint = 'GPS accuracy is wide (±' + Math.round(accuracyMeters) + ' m). Off-course cues may be noisy in canyons or tree cover.';
+          }
+
+          if (trackPoints.length === 0) {
+            return {
+              gpsStatus: gpsStatus,
+              isOffCourse: false,
+              crossTrackKm: null,
+              crossTrackMeters: null,
+              nearestTrackPoint: null,
+              bearingToTrackDeg: null,
+              cardinalDirection: null,
+              nextWaypointIndex: 0,
+              distanceToNextWaypointKm: null,
+              progressPercent: 0,
+              fixAgeSeconds: fixAgeMs !== null ? Math.round(fixAgeMs / 1000) : null,
+              recoveryHint: recoveryHint || 'No track points loaded for this ride.',
+            };
+          }
+
+          var bestNearest = trackPoints[0];
+          var bestDistKm = haversineKm(position, trackPoints[0]);
+          var bestSegIdx = 0;
+
+          for (var i = 1; i < trackPoints.length; i++) {
+            var res = closestPointOnSegment(position, trackPoints[i - 1], trackPoints[i]);
+            if (res.distanceKm < bestDistKm) {
+              bestDistKm = res.distanceKm;
+              bestNearest = res.nearest;
+              bestSegIdx = i;
+            }
+          }
+
+          var crossTrackMeters = Math.round(bestDistKm * 1000);
+          var isOffCourse = gpsStatus !== 'stale' && crossTrackMeters > threshold;
+          var bearingToTrackDeg = Math.round(bearingDegrees(position, bestNearest));
+          var cardinalDirection = compassHeadingLabel(bearingToTrackDeg);
+          var progressPercent = trackPoints.length > 1
+            ? Math.max(0, Math.min(100, Math.round((bestSegIdx / (trackPoints.length - 1)) * 100)))
+            : 0;
+
+          var nextWaypointIndex = 0;
+          var nearestWpDist = Infinity;
+          for (var j = 0; j < waypoints.length; j++) {
+            var d = haversineKm(position, waypoints[j]);
+            if (d < nearestWpDist) {
+              nearestWpDist = d;
+              nextWaypointIndex = Math.min(waypoints.length - 1, j + 1);
+            }
+          }
+          var distanceToNextWaypointKm = waypoints[nextWaypointIndex]
+            ? Math.round(haversineKm(position, waypoints[nextWaypointIndex]) * 10) / 10
+            : null;
+
+          return {
+            gpsStatus: gpsStatus,
+            isOffCourse: isOffCourse,
+            crossTrackKm: Math.round(bestDistKm * 100) / 100,
+            crossTrackMeters: crossTrackMeters,
+            nearestTrackPoint: bestNearest,
+            bearingToTrackDeg: bearingToTrackDeg,
+            cardinalDirection: cardinalDirection,
+            nextWaypointIndex: nextWaypointIndex,
+            distanceToNextWaypointKm: distanceToNextWaypointKm,
+            progressPercent: progressPercent,
+            fixAgeSeconds: fixAgeMs !== null ? Math.round(fixAgeMs / 1000) : null,
+            recoveryHint: recoveryHint,
+          };
+        }
+
+        function sanitizePack(raw, expectedRouteId) {
+          if (!raw || typeof raw !== 'object') return null;
+          if (raw.schemaVersion !== 1 || typeof raw.routeId !== 'string') return null;
+          if (expectedRouteId && raw.routeId !== expectedRouteId) return null;
+
+          var trackPoints = Array.isArray(raw.trackPoints)
+            ? raw.trackPoints.filter(isValidCoord).map(function (p) { return { lat: p.lat, lng: p.lng }; })
+            : [];
+          var waypoints = Array.isArray(raw.waypoints)
+            ? raw.waypoints.filter(isValidCoord).map(function (p) { return { lat: p.lat, lng: p.lng }; })
+            : [];
+          var stops = Array.isArray(raw.stops)
+            ? raw.stops.filter(function (s) {
+                return s && typeof s === 'object' && typeof s.name === 'string';
+              }).map(function (s) {
+                return {
+                  id: String(s.id || ''),
+                  layer: typeof s.layer === 'string' ? s.layer : 'stop',
+                  name: String(s.name).slice(0, 120),
+                  lat: isValidCoord(s) ? s.lat : null,
+                  lng: isValidCoord(s) ? s.lng : null,
+                  distanceAlongKm: typeof s.distanceAlongKm === 'number' && Number.isFinite(s.distanceAlongKm) ? s.distanceAlongKm : null,
+                  offsetFromRouteKm: typeof s.offsetFromRouteKm === 'number' && Number.isFinite(s.offsetFromRouteKm) ? s.offsetFromRouteKm : null,
+                  brand: typeof s.brand === 'string' ? s.brand.slice(0, 80) : '',
+                  openingHours: typeof s.openingHours === 'string' ? s.openingHours.slice(0, 120) : '',
+                  fetchedAt: typeof s.fetchedAt === 'string' ? s.fetchedAt : '',
+                };
+              })
+            : [];
+          var conditions = Array.isArray(raw.conditions)
+            ? raw.conditions.filter(function (c) {
+                return c && typeof c === 'object' && typeof c.details === 'string';
+              }).map(function (c) {
+                return {
+                  id: String(c.id || ''),
+                  label: typeof c.label === 'string' ? c.label.slice(0, 100) : 'Condition notice',
+                  details: String(c.details).slice(0, 600),
+                  source: (c.source === 'official' || c.source === 'community' || c.source === 'route_note') ? c.source : 'route_note',
+                  reportedAt: typeof c.reportedAt === 'string' ? c.reportedAt : '',
+                  expiresAt: typeof c.expiresAt === 'string' ? c.expiresAt : '',
+                };
+              })
+            : [];
+
+          return {
+            schemaVersion: 1,
+            routeId: raw.routeId,
+            title: typeof raw.title === 'string' ? raw.title.slice(0, 160) : 'Saved route',
+            region: typeof raw.region === 'string' ? raw.region.slice(0, 100) : '',
+            surface: typeof raw.surface === 'string' ? raw.surface.slice(0, 32) : '',
+            difficulty: typeof raw.difficulty === 'string' ? raw.difficulty.slice(0, 40) : '',
+            distanceKm: typeof raw.distanceKm === 'number' && Number.isFinite(raw.distanceKm) ? raw.distanceKm : 0,
+            durationMinutes: typeof raw.durationMinutes === 'number' && Number.isFinite(raw.durationMinutes) ? raw.durationMinutes : 0,
+            pathStatus: typeof raw.pathStatus === 'string' ? raw.pathStatus.slice(0, 40) : '',
+            trackPoints: trackPoints,
+            waypoints: waypoints,
+            gpxXml: typeof raw.gpxXml === 'string' ? raw.gpxXml : '',
+            stops: stops,
+            conditions: conditions,
+            licenseNotice: typeof raw.licenseNotice === 'string' ? raw.licenseNotice.slice(0, 500) : '',
+            downloadedAt: typeof raw.downloadedAt === 'string' ? raw.downloadedAt : '',
+            sizeBytes: typeof raw.sizeBytes === 'number' && Number.isFinite(raw.sizeBytes) ? raw.sizeBytes : 0,
+          };
+        }
+
+        function readIndex() {
+          try {
+            var rawIndex = window.localStorage.getItem(INDEX_KEY);
+            if (!rawIndex) return [];
+            var parsed = JSON.parse(rawIndex);
+            if (!Array.isArray(parsed)) return [];
+            return parsed.filter(function (entry) {
+              return Boolean(entry && typeof entry === 'object' && typeof entry.routeId === 'string' && entry.routeId.length > 0);
+            });
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function loadPacksFromStorage() {
+          var index = readIndex();
+          var packs = [];
+          for (var i = 0; i < index.length; i++) {
+            var routeId = index[i].routeId;
+            try {
+              var rawPack = window.localStorage.getItem(PREFIX + routeId);
+              if (!rawPack) continue;
+              var parsed = JSON.parse(rawPack);
+              var clean = sanitizePack(parsed, routeId);
+              if (clean) packs.push(clean);
+            } catch (e) {
+              // Skip unreadable entry without touching unrelated storage keys.
+            }
+          }
+          return packs;
+        }
+
+        function deletePackById(routeId) {
+          try {
+            window.localStorage.removeItem(PREFIX + routeId);
+            var next = readIndex().filter(function (e) { return e.routeId !== routeId; });
+            window.localStorage.setItem(INDEX_KEY, JSON.stringify(next));
+          } catch (e) {
+            // Ignore storage removal errors.
+          }
+          if (state.activePack && state.activePack.routeId === routeId) {
+            closeRideMode();
+          }
+          state.pendingDeleteId = null;
+          refreshPacks();
+          announce('Offline route package deleted from this device.');
+        }
+
+        function clearAllPacks() {
+          var index = readIndex();
+          for (var i = 0; i < index.length; i++) {
+            try {
+              window.localStorage.removeItem(PREFIX + index[i].routeId);
+            } catch (e) {
+              // Ignore individual errors.
+            }
+          }
+          try {
+            window.localStorage.removeItem(INDEX_KEY);
+          } catch (e) {
+            // Ignore.
+          }
+          if (navigator && navigator.serviceWorker && navigator.serviceWorker.controller) {
+            try {
+              navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_OFFLINE_PACKS' });
+            } catch (e) {
+              // Ignore messaging errors.
+            }
+          }
+          if (state.activePack) {
+            closeRideMode();
+          }
+          if (clearAllConfirm) clearAllConfirm.hidden = true;
+          refreshPacks();
+          announce('All offline route packages deleted from this device.');
+        }
+
+        function downloadGpx(title, xml) {
+          if (!xml) return;
+          var blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = String(title || 'route').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48) + '.gpx';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        }
+
+        function buildSvg(points, options) {
+          var opts = options || {};
+          var width = opts.width || 320;
+          var height = opts.height || 160;
+          var pad = opts.pad || 18;
+          var svg = document.createElementNS(SVG_NS, 'svg');
+          svg.setAttribute('class', opts.large ? 'pack-svg ride-svg' : 'pack-svg');
+          svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+          svg.setAttribute('role', 'img');
+          svg.setAttribute('aria-label', opts.ariaLabel || 'Saved vector track preview');
+
+          var boundsPts = points.slice();
+          if (opts.position && isValidCoord(opts.position)) {
+            boundsPts.push(opts.position);
+          }
+
+          var minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+          for (var i = 0; i < boundsPts.length; i++) {
+            var p = boundsPts[i];
+            if (p.lat < minLat) minLat = p.lat;
+            if (p.lat > maxLat) maxLat = p.lat;
+            if (p.lng < minLng) minLng = p.lng;
+            if (p.lng > maxLng) maxLng = p.lng;
+          }
+          var latSpan = Math.max(0.005, maxLat - minLat);
+          var lngSpan = Math.max(0.005, maxLng - minLng);
+          var scale = Math.min((width - pad * 2) / lngSpan, (height - pad * 2) / latSpan);
+          var ox = (width - lngSpan * scale) / 2;
+          var oy = (height - latSpan * scale) / 2;
+
+          var toXY = function (pt) {
+            return {
+              x: ox + (pt.lng - minLng) * scale,
+              y: height - (oy + (pt.lat - minLat) * scale),
+            };
+          };
+
+          var coords = [];
+          for (var j = 0; j < points.length; j++) {
+            var xy = toXY(points[j]);
+            coords.push(xy.x.toFixed(1) + ',' + xy.y.toFixed(1));
+          }
+          var line = document.createElementNS(SVG_NS, 'polyline');
+          line.setAttribute('points', coords.join(' '));
+          line.setAttribute('fill', 'none');
+          line.setAttribute('stroke', '#ffe14d');
+          line.setAttribute('stroke-width', opts.large ? '4' : '3.5');
+          line.setAttribute('stroke-linecap', 'round');
+          line.setAttribute('stroke-linejoin', 'round');
+          svg.appendChild(line);
+
+          // Start and end markers
+          if (points.length >= 2) {
+            var startXY = toXY(points[0]);
+            var startDot = document.createElementNS(SVG_NS, 'circle');
+            startDot.setAttribute('cx', startXY.x.toFixed(1));
+            startDot.setAttribute('cy', startXY.y.toFixed(1));
+            startDot.setAttribute('r', opts.large ? '5' : '4');
+            startDot.setAttribute('fill', '#30d158');
+            startDot.setAttribute('stroke', '#000000');
+            startDot.setAttribute('stroke-width', '1.5');
+            svg.appendChild(startDot);
+
+            var endXY = toXY(points[points.length - 1]);
+            var endDot = document.createElementNS(SVG_NS, 'circle');
+            endDot.setAttribute('cx', endXY.x.toFixed(1));
+            endDot.setAttribute('cy', endXY.y.toFixed(1));
+            endDot.setAttribute('r', opts.large ? '5' : '4');
+            endDot.setAttribute('fill', '#df3d1c');
+            endDot.setAttribute('stroke', '#000000');
+            endDot.setAttribute('stroke-width', '1.5');
+            svg.appendChild(endDot);
+          }
+
+          // Saved stop markers
+          if (Array.isArray(opts.stops)) {
+            for (var s = 0; s < opts.stops.length; s++) {
+              var stop = opts.stops[s];
+              if (typeof stop.lat !== 'number' || typeof stop.lng !== 'number') continue;
+              var sXY = toXY({ lat: stop.lat, lng: stop.lng });
+              var sDot = document.createElementNS(SVG_NS, 'circle');
+              sDot.setAttribute('cx', sXY.x.toFixed(1));
+              sDot.setAttribute('cy', sXY.y.toFixed(1));
+              sDot.setAttribute('r', '3.5');
+              sDot.setAttribute('fill', '#64d2ff');
+              sDot.setAttribute('stroke', '#000000');
+              sDot.setAttribute('stroke-width', '1');
+              svg.appendChild(sDot);
+            }
+          }
+
+          // Live GPS dot and recovery line to nearest segment point
+          if (opts.position && isValidCoord(opts.position)) {
+            var posXY = toXY(opts.position);
+            if (opts.nearest && isValidCoord(opts.nearest) && opts.isOffCourse) {
+              var nearXY = toXY(opts.nearest);
+              var recLine = document.createElementNS(SVG_NS, 'line');
+              recLine.setAttribute('x1', posXY.x.toFixed(1));
+              recLine.setAttribute('y1', posXY.y.toFixed(1));
+              recLine.setAttribute('x2', nearXY.x.toFixed(1));
+              recLine.setAttribute('y2', nearXY.y.toFixed(1));
+              recLine.setAttribute('stroke', '#ff453a');
+              recLine.setAttribute('stroke-width', '2.5');
+              recLine.setAttribute('stroke-dasharray', '5,4');
+              svg.appendChild(recLine);
+
+              var nearDot = document.createElementNS(SVG_NS, 'circle');
+              nearDot.setAttribute('cx', nearXY.x.toFixed(1));
+              nearDot.setAttribute('cy', nearXY.y.toFixed(1));
+              nearDot.setAttribute('r', '4.5');
+              nearDot.setAttribute('fill', '#ffe14d');
+              nearDot.setAttribute('stroke', '#000000');
+              nearDot.setAttribute('stroke-width', '1.5');
+              svg.appendChild(nearDot);
+            }
+
+            var riderDot = document.createElementNS(SVG_NS, 'circle');
+            riderDot.setAttribute('cx', posXY.x.toFixed(1));
+            riderDot.setAttribute('cy', posXY.y.toFixed(1));
+            riderDot.setAttribute('r', '7');
+            riderDot.setAttribute('fill', opts.isOffCourse ? '#ff453a' : '#30d158');
+            riderDot.setAttribute('stroke', '#ffffff');
+            riderDot.setAttribute('stroke-width', '2.5');
+            svg.appendChild(riderDot);
+          }
+
+          return svg;
+        }
+
+        function pathStatusBadgeLabel(status) {
+          if (status === 'verified') return 'Verified track';
+          if (status === 'calculated') return 'Calculated route';
+          if (status === 'estimated') return 'Estimated path';
+          return status ? status.replace(/[_-]+/g, ' ') : 'Saved track';
+        }
+
+        function conditionSourceLabel(source) {
+          if (source === 'official') return { text: 'Official notice', cls: 'alert' };
+          if (source === 'community') return { text: 'Community report', cls: 'info' };
+          return { text: 'Route guidance', cls: 'course' };
+        }
+
+        function renderStops(pack) {
+          clearChildren(rideStopsContainer);
+          if (!pack.stops || pack.stops.length === 0) {
+            var empty = document.createElement('p');
+            empty.className = 'pack-meta';
+            empty.textContent = 'No stops were saved in this offline package.';
+            rideStopsContainer.appendChild(empty);
+            return;
+          }
+          var list = document.createElement('ul');
+          list.className = 'item-list';
+          pack.stops.forEach(function (stop) {
+            var li = document.createElement('li');
+            li.className = 'item-card';
+
+            var row = document.createElement('div');
+            row.className = 'badge-row';
+            var layerBadge = document.createElement('span');
+            layerBadge.className = 'badge info';
+            layerBadge.textContent = stop.layer || 'stop';
+            row.appendChild(layerBadge);
+            li.appendChild(row);
+
+            var title = document.createElement('div');
+            title.className = 'item-title';
+            title.textContent = stop.name + (stop.brand ? ' (' + stop.brand + ')' : '');
+            li.appendChild(title);
+
+            var metaParts = [];
+            if (typeof stop.distanceAlongKm === 'number') {
+              metaParts.push('Km ' + stop.distanceAlongKm.toFixed(1) + ' along route');
+            }
+            if (typeof stop.offsetFromRouteKm === 'number') {
+              metaParts.push(stop.offsetFromRouteKm.toFixed(1) + ' km off track');
+            }
+            if (stop.openingHours) {
+              metaParts.push('Hours: ' + stop.openingHours);
+            }
+            if (stop.fetchedAt) {
+              metaParts.push('Saved ' + formatDateLabel(stop.fetchedAt));
+            }
+            if (metaParts.length > 0) {
+              var meta = document.createElement('div');
+              meta.className = 'pack-meta';
+              meta.textContent = metaParts.join(' · ');
+              li.appendChild(meta);
+            }
+            list.appendChild(li);
+          });
+          rideStopsContainer.appendChild(list);
+        }
+
+        function renderConditions(pack) {
+          clearChildren(rideConditionsContainer);
+          if (!pack.conditions || pack.conditions.length === 0) {
+            var empty = document.createElement('p');
+            empty.className = 'pack-meta';
+            empty.textContent = 'No dated condition notices were saved with this package. Verify official closures before riding.';
+            rideConditionsContainer.appendChild(empty);
+            return;
+          }
+          var nowMs = Date.now();
+          var list = document.createElement('ul');
+          list.className = 'item-list';
+          pack.conditions.forEach(function (cond) {
+            var expired = isConditionExpired(cond, nowMs);
+            var src = conditionSourceLabel(cond.source);
+            var li = document.createElement('li');
+            li.className = 'item-card';
+
+            var row = document.createElement('div');
+            row.className = 'badge-row';
+            var srcBadge = document.createElement('span');
+            srcBadge.className = 'badge ' + src.cls;
+            srcBadge.textContent = src.text;
+            row.appendChild(srcBadge);
+
+            if (cond.reportedAt) {
+              var dateBadge = document.createElement('span');
+              dateBadge.className = 'badge';
+              dateBadge.textContent = 'Reported ' + formatDateLabel(cond.reportedAt);
+              row.appendChild(dateBadge);
+            }
+            if (cond.expiresAt) {
+              var expBadge = document.createElement('span');
+              expBadge.className = 'badge ' + (expired ? 'warn' : 'ok');
+              expBadge.textContent = (expired ? 'Expired ' : 'Expires ') + formatDateLabel(cond.expiresAt);
+              row.appendChild(expBadge);
+            }
+            li.appendChild(row);
+
+            var title = document.createElement('div');
+            title.className = 'item-title';
+            title.textContent = cond.label || 'Condition notice';
+            li.appendChild(title);
+
+            var detail = document.createElement('div');
+            detail.className = 'pack-meta';
+            detail.textContent = cond.details;
+            li.appendChild(detail);
+
+            list.appendChild(li);
+          });
+          rideConditionsContainer.appendChild(list);
+        }
+
+        function setBanner(kind, title, detail, roleName) {
+          rideBanner.className = 'status-banner' + (kind ? ' ' + kind : '');
+          rideBanner.setAttribute('role', roleName || 'status');
+          rideStatusTitle.textContent = title;
+          rideStatusDetail.textContent = detail;
+        }
+
+        function resetMetrics() {
+          metricCrossTrack.textContent = '—';
+          metricBearing.textContent = '—';
+          metricProgress.textContent = '—';
+          metricNextWp.textContent = '—';
+          metricAccuracy.textContent = '—';
+          metricFixAge.textContent = '—';
+        }
+
+        function updateRideTelemetry() {
+          var pack = state.activePack;
+          if (!pack) return;
+
+          if (!state.gpsActive) {
+            if (state.gpsError) {
+              setBanner('lost', 'GPS signal unavailable', state.gpsError, 'alert');
+            } else {
+              setBanner('', 'GPS is off (opt-in)', 'Tap Start GPS to compare your device position with the nearest saved track segment.', 'status');
+            }
+            resetMetrics();
+            clearChildren(rideMapContainer);
+            if (pack.trackPoints.length >= 2) {
+              rideMapContainer.appendChild(buildSvg(pack.trackPoints, {
+                large: true,
+                width: 480,
+                height: 220,
+                stops: pack.stops,
+                ariaLabel: 'Offline vector track for ' + pack.title,
+              }));
+            }
+            return;
+          }
+
+          if (state.gpsError && !state.lastFix) {
+            setBanner('lost', 'GPS signal lost', state.gpsError, 'alert');
+            resetMetrics();
+            clearChildren(rideMapContainer);
+            if (pack.trackPoints.length >= 2) {
+              rideMapContainer.appendChild(buildSvg(pack.trackPoints, {
+                large: true,
+                width: 480,
+                height: 220,
+                stops: pack.stops,
+                ariaLabel: 'Offline vector track for ' + pack.title,
+              }));
+            }
+            return;
+          }
+
+          if (!state.lastFix) {
+            setBanner('lost', 'Waiting for GPS fix…', 'Stay stopped in a safe spot with a clear view of the sky, or tap Retry GPS.', 'status');
+            resetMetrics();
+            return;
+          }
+
+          var nowMs = Date.now();
+          var est = evaluateRideProgress({
+            position: { lat: state.lastFix.lat, lng: state.lastFix.lng },
+            accuracyMeters: state.lastFix.accuracy,
+            fixTimestampMs: state.lastFix.timestamp,
+            nowMs: nowMs,
+            trackPoints: pack.trackPoints,
+            waypoints: pack.waypoints,
+          });
+
+          if (est.crossTrackMeters !== null) {
+            metricCrossTrack.textContent = est.crossTrackMeters >= 1000
+              ? (est.crossTrackMeters / 1000).toFixed(2) + ' km'
+              : est.crossTrackMeters + ' m';
+          } else {
+            metricCrossTrack.textContent = '—';
+          }
+          metricBearing.textContent = (est.cardinalDirection && est.bearingToTrackDeg !== null)
+            ? est.cardinalDirection + ' (' + est.bearingToTrackDeg + '°)'
+            : '—';
+          metricProgress.textContent = est.progressPercent + '%';
+          metricNextWp.textContent = est.distanceToNextWaypointKm !== null
+            ? est.distanceToNextWaypointKm.toFixed(1) + ' km'
+            : '—';
+          metricAccuracy.textContent = (typeof state.lastFix.accuracy === 'number' && Number.isFinite(state.lastFix.accuracy))
+            ? '±' + Math.round(state.lastFix.accuracy) + ' m'
+            : '—';
+          metricFixAge.textContent = est.fixAgeSeconds !== null
+            ? est.fixAgeSeconds + 's'
+            : '—';
+
+          if (est.gpsStatus === 'lost') {
+            setBanner('lost', 'GPS signal lost', est.recoveryHint || 'GPS unavailable. Stay stopped in a safe spot.', 'alert');
+          } else if (est.gpsStatus === 'stale') {
+            setBanner('warn', 'GPS fix is stale (' + (est.fixAgeSeconds || 30) + 's old)', est.recoveryHint || 'Move to clearer sky view or tap Retry GPS.', 'status');
+          } else if (est.isOffCourse) {
+            setBanner(
+              'alert',
+              'OFF COURSE · ' + est.crossTrackMeters + ' m from track',
+              'Head ' + est.cardinalDirection + ' (' + est.bearingToTrackDeg + '°) toward the nearest saved track segment.' + (est.recoveryHint ? ' ' + est.recoveryHint : ''),
+              'alert'
+            );
+          } else if (est.gpsStatus === 'weak_accuracy') {
+            setBanner('warn', 'Weak GPS accuracy', est.recoveryHint || 'GPS accuracy is wide. Off-course cues may be noisy.', 'status');
+          } else {
+            setBanner(
+              'ok',
+              'On course · ' + (est.crossTrackMeters !== null ? est.crossTrackMeters + ' m from track' : 'tracking'),
+              'Fresh GPS fix. Keep eyes on the road and verify closures ahead.',
+              'status'
+            );
+          }
+
+          clearChildren(rideMapContainer);
+          if (pack.trackPoints.length >= 2) {
+            rideMapContainer.appendChild(buildSvg(pack.trackPoints, {
+              large: true,
+              width: 480,
+              height: 220,
+              stops: pack.stops,
+              position: { lat: state.lastFix.lat, lng: state.lastFix.lng },
+              nearest: est.nearestTrackPoint,
+              isOffCourse: est.isOffCourse,
+              ariaLabel: 'Offline Ride Mode schematic map for ' + pack.title,
+            }));
+          }
+        }
+
+        function stopWakeLock() {
+          if (state.wakeLock && typeof state.wakeLock.release === 'function') {
+            try {
+              state.wakeLock.release().catch(function () {});
+            } catch (e) {
+              // Ignore release errors.
+            }
+          }
+          state.wakeLock = null;
+          if (wakelockBtn) {
+            wakelockBtn.setAttribute('aria-pressed', 'false');
+            wakelockBtn.textContent = 'Keep screen on';
+          }
+        }
+
+        function toggleWakeLock() {
+          if (state.wakeLock) {
+            stopWakeLock();
+            return;
+          }
+          if (!navigator || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') {
+            wakelockBtn.textContent = 'Wake Lock unavailable';
+            wakelockBtn.disabled = true;
+            return;
+          }
+          navigator.wakeLock.request('screen').then(function (lock) {
+            state.wakeLock = lock;
+            wakelockBtn.setAttribute('aria-pressed', 'true');
+            wakelockBtn.textContent = 'Screen lock on';
+            if (lock && typeof lock.addEventListener === 'function') {
+              lock.addEventListener('release', function () {
+                if (state.wakeLock === lock) {
+                  state.wakeLock = null;
+                  wakelockBtn.setAttribute('aria-pressed', 'false');
+                  wakelockBtn.textContent = 'Keep screen on';
+                }
+              });
+            }
+          }).catch(function () {
+            wakelockBtn.setAttribute('aria-pressed', 'false');
+            wakelockBtn.textContent = 'Keep screen on';
+          });
+        }
+
+        function stopGpsWatch(keepError) {
+          if (state.watchId !== null && navigator && navigator.geolocation && typeof navigator.geolocation.clearWatch === 'function') {
+            try {
+              navigator.geolocation.clearWatch(state.watchId);
+            } catch (e) {
+              // Ignore.
+            }
+          }
+          state.watchId = null;
+          if (state.staleTimerId !== null) {
+            clearInterval(state.staleTimerId);
+            state.staleTimerId = null;
+          }
+          state.gpsActive = false;
+          if (!keepError) {
+            state.gpsError = null;
+          }
+          gpsToggleBtn.setAttribute('aria-pressed', 'false');
+          gpsToggleBtn.textContent = 'Start GPS';
+        }
+
+        function startGpsWatch() {
+          if (!state.activePack) return;
+          stopGpsWatch(false);
+
+          if (!navigator || !navigator.geolocation || typeof navigator.geolocation.watchPosition !== 'function') {
+            state.gpsError = 'Location services are not available in this browser context. Follow the downloaded GPX/landmarks.';
+            updateRideTelemetry();
+            return;
+          }
+
+          state.gpsActive = true;
+          state.gpsError = null;
+          gpsToggleBtn.setAttribute('aria-pressed', 'true');
+          gpsToggleBtn.textContent = 'Stop GPS';
+
+          state.staleTimerId = setInterval(function () {
+            if (state.gpsActive && state.activePack) {
+              updateRideTelemetry();
+            }
+          }, 5000);
+
+          try {
+            state.watchId = navigator.geolocation.watchPosition(
+              function (pos) {
+                if (!pos || !pos.coords) return;
+                state.gpsError = null;
+                state.lastFix = {
+                  lat: pos.coords.latitude,
+                  lng: pos.coords.longitude,
+                  accuracy: typeof pos.coords.accuracy === 'number' ? pos.coords.accuracy : null,
+                  timestamp: typeof pos.timestamp === 'number' && Number.isFinite(pos.timestamp) ? pos.timestamp : Date.now(),
+                };
+                updateRideTelemetry();
+              },
+              function (err) {
+                var code = err && typeof err.code === 'number' ? err.code : 0;
+                if (code === 1) {
+                  state.gpsError = 'Location permission denied. Enable Location access for this site in device settings, or follow your downloaded GPX/landmarks.';
+                } else if (code === 3) {
+                  state.gpsError = 'GPS timed out waiting for a fix. Move to clearer sky view and tap Retry GPS.';
+                } else {
+                  state.gpsError = 'GPS position unavailable. Stay stopped in a safe spot or tap Retry GPS.';
+                }
+                if (!state.lastFix) {
+                  updateRideTelemetry();
+                } else {
+                  setBanner('lost', 'GPS signal interrupted', state.gpsError, 'alert');
+                }
+              },
+              { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+            );
+          } catch (e) {
+            state.gpsError = 'Unable to start GPS tracking in this browser context.';
+            stopGpsWatch(true);
+          }
+
+          updateRideTelemetry();
+        }
+
+        function openRideMode(pack) {
+          if (state.activePack && state.activePack.routeId !== pack.routeId) {
+            stopGpsWatch(false);
+            state.lastFix = null;
+          }
+          state.activePack = pack;
+          rideDeleteConfirm.hidden = true;
+          ridePanel.hidden = false;
+          rideTitleEl.textContent = pack.title;
+
+          var metaParts = [];
+          if (pack.region) metaParts.push(pack.region);
+          metaParts.push(formatDistancePair(pack.distanceKm));
+          var dur = formatDuration(pack.durationMinutes);
+          if (dur) metaParts.push(dur);
+          if (pack.downloadedAt) metaParts.push('Saved ' + formatDateLabel(pack.downloadedAt));
+          rideMetaEl.textContent = metaParts.join(' · ');
+
+          clearChildren(rideBadgesEl);
+          var statusBadge = document.createElement('span');
+          statusBadge.className = 'badge ' + (pack.pathStatus === 'verified' ? 'ok' : 'warn');
+          statusBadge.textContent = pathStatusBadgeLabel(pack.pathStatus);
+          rideBadgesEl.appendChild(statusBadge);
+          if (pack.surface) {
+            var surfBadge = document.createElement('span');
+            surfBadge.className = 'badge';
+            surfBadge.textContent = pack.surface;
+            rideBadgesEl.appendChild(surfBadge);
+          }
+          if (pack.difficulty) {
+            var diffBadge = document.createElement('span');
+            diffBadge.className = 'badge';
+            diffBadge.textContent = pack.difficulty;
+            rideBadgesEl.appendChild(diffBadge);
+          }
+
+          rideGpxBtn.hidden = !pack.gpxXml;
+          renderStops(pack);
+          renderConditions(pack);
+          updateRideTelemetry();
+          refreshPacks();
+
+          if (typeof ridePanel.scrollIntoView === 'function') {
+            ridePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          announce('Opened offline Ride Mode for ' + pack.title + '. GPS is off until you start it.');
+        }
+
+        function closeRideMode() {
+          stopGpsWatch(false);
+          stopWakeLock();
+          state.activePack = null;
+          state.lastFix = null;
+          rideDeleteConfirm.hidden = true;
+          ridePanel.hidden = true;
+          refreshPacks();
+        }
+
+        function renderStorageSummary(packs) {
+          if (!storageBar || !storageSummaryEl || !storageFillEl) return;
+          if (packs.length === 0) {
+            storageBar.hidden = true;
+            if (clearAllConfirm) clearAllConfirm.hidden = true;
+            return;
+          }
+          var totalBytes = 0;
+          for (var i = 0; i < packs.length; i++) {
+            totalBytes += packs[i].sizeBytes || 0;
+          }
+          var pct = Math.min(100, Math.round((totalBytes / QUOTA_BYTES) * 100));
+          storageBar.hidden = false;
+          storageSummaryEl.textContent = packs.length + (packs.length === 1 ? ' package' : ' packages') + ' · ' + formatBytes(totalBytes) + ' of ' + formatBytes(QUOTA_BYTES) + ' cap (' + pct + '%)';
+          storageFillEl.style.width = pct + '%';
+        }
+
+        function renderPacksList(packs) {
+          clearChildren(container);
+          if (packs.length === 0) {
+            var empty = document.createElement('p');
+            empty.className = 'pack-meta';
+            empty.textContent = 'No offline route packages saved on this device yet. Open a route while online and use Offline & Ride Mode to download one.';
+            container.appendChild(empty);
+            return;
+          }
+
+          packs.forEach(function (pack) {
+            var card = document.createElement('article');
+            var isActive = Boolean(state.activePack && state.activePack.routeId === pack.routeId);
+            card.className = 'pack-card' + (isActive ? ' active' : '');
+
+            var title = document.createElement('div');
+            title.className = 'pack-title';
+            title.textContent = pack.title || 'Saved route';
+            card.appendChild(title);
+
+            var metaParts = [];
+            if (pack.region) metaParts.push(pack.region);
+            metaParts.push(Math.round(pack.distanceKm || 0) + ' km');
+            if (pack.downloadedAt) metaParts.push('Saved ' + formatDateLabel(pack.downloadedAt));
+            if (pack.sizeBytes > 0) metaParts.push(formatBytes(pack.sizeBytes));
+            var meta = document.createElement('div');
+            meta.className = 'pack-meta';
+            meta.textContent = metaParts.join(' · ');
+            card.appendChild(meta);
+
+            var badges = document.createElement('div');
+            badges.className = 'badge-row';
+            var pBadge = document.createElement('span');
+            pBadge.className = 'badge ' + (pack.pathStatus === 'verified' ? 'ok' : 'warn');
+            pBadge.textContent = pathStatusBadgeLabel(pack.pathStatus);
+            badges.appendChild(pBadge);
+            if (pack.stops && pack.stops.length > 0) {
+              var stBadge = document.createElement('span');
+              stBadge.className = 'badge info';
+              stBadge.textContent = pack.stops.length + (pack.stops.length === 1 ? ' stop' : ' stops');
+              badges.appendChild(stBadge);
+            }
+            if (pack.conditions && pack.conditions.length > 0) {
+              var coBadge = document.createElement('span');
+              coBadge.className = 'badge course';
+              coBadge.textContent = pack.conditions.length + (pack.conditions.length === 1 ? ' notice' : ' notices');
+              badges.appendChild(coBadge);
+            }
+            card.appendChild(badges);
+
+            if (pack.trackPoints.length >= 2) {
+              card.appendChild(buildSvg(pack.trackPoints, {
+                stops: pack.stops,
+                ariaLabel: 'Saved vector track preview for ' + pack.title,
+              }));
+            }
+
+            if (pack.conditions && pack.conditions.length > 0) {
+              var latest = pack.conditions[0];
+              var cond = document.createElement('div');
+              cond.className = 'pack-meta';
+              cond.textContent = 'Notice (' + formatDateLabel(latest.reportedAt) + '): ' + latest.details;
+              card.appendChild(cond);
+            }
+
+            var actions = document.createElement('div');
+            actions.className = 'actions';
+
+            var rideBtn = document.createElement('button');
+            rideBtn.type = 'button';
+            rideBtn.className = 'primary-course';
+            rideBtn.textContent = isActive ? 'Active in Ride Mode' : 'Open Ride Mode';
+            rideBtn.addEventListener('click', function () {
+              openRideMode(pack);
+            });
+            actions.appendChild(rideBtn);
+
+            if (pack.gpxXml) {
+              var gpxBtn = document.createElement('button');
+              gpxBtn.type = 'button';
+              gpxBtn.className = 'secondary';
+              gpxBtn.textContent = 'Download GPX';
+              gpxBtn.addEventListener('click', function () {
+                downloadGpx(pack.title, pack.gpxXml);
+              });
+              actions.appendChild(gpxBtn);
+            }
+
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'danger';
+            delBtn.textContent = 'Delete';
+            delBtn.addEventListener('click', function () {
+              state.pendingDeleteId = pack.routeId;
+              renderPacksList(state.packs);
+            });
+            actions.appendChild(delBtn);
+
+            card.appendChild(actions);
+
+            if (state.pendingDeleteId === pack.routeId) {
+              var confirmRow = document.createElement('div');
+              confirmRow.className = 'confirm-row';
+              var confirmLabel = document.createElement('span');
+              confirmLabel.textContent = 'Delete "' + pack.title + '" from this device?';
+              confirmRow.appendChild(confirmLabel);
+
+              var yesBtn = document.createElement('button');
+              yesBtn.type = 'button';
+              yesBtn.className = 'danger';
+              yesBtn.textContent = 'Confirm delete';
+              yesBtn.addEventListener('click', function () {
+                deletePackById(pack.routeId);
+              });
+              confirmRow.appendChild(yesBtn);
+
+              var noBtn = document.createElement('button');
+              noBtn.type = 'button';
+              noBtn.className = 'ghost';
+              noBtn.textContent = 'Cancel';
+              noBtn.addEventListener('click', function () {
+                state.pendingDeleteId = null;
+                renderPacksList(state.packs);
+              });
+              confirmRow.appendChild(noBtn);
+
+              card.appendChild(confirmRow);
+            }
+
+            container.appendChild(card);
+          });
+        }
+
+        function refreshPacks() {
+          try {
+            state.packs = loadPacksFromStorage();
+            renderStorageSummary(state.packs);
+            renderPacksList(state.packs);
+          } catch (err) {
+            container.textContent = 'Unable to read device offline storage in this browser context.';
+          }
+        }
+
+        if (retryConnectionBtn) {
+          retryConnectionBtn.addEventListener('click', function () {
+            window.location.reload();
+          });
+        }
+        if (gpsToggleBtn) {
+          gpsToggleBtn.addEventListener('click', function () {
+            if (state.gpsActive) {
+              stopGpsWatch(false);
+              updateRideTelemetry();
+            } else {
+              startGpsWatch();
+            }
+          });
+        }
+        if (gpsRetryBtn) {
+          gpsRetryBtn.addEventListener('click', function () {
+            state.lastFix = null;
+            startGpsWatch();
+          });
+        }
+        if (wakelockBtn) {
+          wakelockBtn.addEventListener('click', toggleWakeLock);
+        }
+        if (rideGpxBtn) {
+          rideGpxBtn.addEventListener('click', function () {
+            if (state.activePack && state.activePack.gpxXml) {
+              downloadGpx(state.activePack.title, state.activePack.gpxXml);
+            }
+          });
+        }
+        if (rideCloseBtn) {
+          rideCloseBtn.addEventListener('click', closeRideMode);
+        }
+        if (rideDeleteBtn) {
+          rideDeleteBtn.addEventListener('click', function () {
+            rideDeleteConfirm.hidden = false;
+          });
+        }
+        if (rideDeleteNo) {
+          rideDeleteNo.addEventListener('click', function () {
+            rideDeleteConfirm.hidden = true;
+          });
+        }
+        if (rideDeleteYes) {
+          rideDeleteYes.addEventListener('click', function () {
+            if (state.activePack) {
+              deletePackById(state.activePack.routeId);
+            }
+          });
+        }
+        if (clearAllBtn) {
+          clearAllBtn.addEventListener('click', function () {
+            clearAllConfirm.hidden = false;
+          });
+        }
+        if (clearAllNo) {
+          clearAllNo.addEventListener('click', function () {
+            clearAllConfirm.hidden = true;
+          });
+        }
+        if (clearAllYes) {
+          clearAllYes.addEventListener('click', clearAllPacks);
+        }
+
+        if (typeof window.addEventListener === 'function') {
+          window.addEventListener('beforeunload', function () {
+            stopGpsWatch(false);
+            stopWakeLock();
+          });
+        }
+
+        refreshPacks();
+      })();
+    </script>
   </body>
 </html>

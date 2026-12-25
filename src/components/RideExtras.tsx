@@ -1,0 +1,1628 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  Bike,
+  CloudSun,
+  Compass,
+  Download,
+  ExternalLink,
+  Fuel,
+  HardDrive,
+  MapPin,
+  Navigation,
+  RefreshCw,
+  Save,
+  ShieldAlert,
+  Trash2,
+  Volume2,
+  VolumeX,
+  WifiOff,
+  X,
+} from 'lucide-react';
+import { useApp } from '../context/AppStore';
+import { db, live } from '../lib/backend';
+import { useGarage } from '../lib/useGarage';
+import { formatDistance, formatDuration, haversineKm, lookupLocalPlace } from '../lib/geo';
+import { normalizeDisplayText } from '../lib/artwork';
+import {
+  hydrateRouteRoadCaches,
+  loadLocalAlternativeRoutes,
+  MAX_HYDRATED_ROAD_CACHE_CANDIDATES,
+  type LocalAlternativesResult,
+} from '../lib/repository';
+import { loadRouteRoadCache } from '../lib/roadCache';
+import { isTrailRoute, sanitizeGpxFilename } from '../lib/trailFidelity';
+import {
+  buildReadyPlannedLoopGpx,
+  clearSavedRidePlans,
+  loadSavedRidePlans,
+  planMyRideWithRouting,
+  removeSavedRidePlan,
+  saveRidePlan,
+  type PlannedRideLoop,
+  type RidePlanResult,
+  type RoadPreference,
+  type SavedRidePlan,
+  type TerrainPreference,
+} from '../lib/ridePlanner';
+import {
+  analyzeFuelGaps,
+  buildFuelSearchFallbackUrl,
+  fetchRouteStops,
+  fetchRouteWeather,
+  formatTemperature,
+  formatWindSpeed,
+  STOP_LAYER_META,
+  type RouteStop,
+  type RouteWeatherResult,
+  type StopLayer,
+  type StopsFetchResult,
+} from '../lib/stopsWeather';
+import {
+  buildOfflineRoutePackage,
+  clearAllOfflinePacks,
+  DEFAULT_OFF_COURSE_METERS,
+  deleteOfflinePack,
+  estimateNavigatorStorage,
+  evaluateRideProgress,
+  formatBytes,
+  getOfflineStorageSummary,
+  listOfflinePacks,
+  OFFLINE_LICENSE_NOTICE,
+  OFFLINE_PLATFORM_LIMITS,
+  saveOfflinePack,
+  type OfflineRoutePackage,
+  type OfflineStorageSummary,
+} from '../lib/offlinePacks';
+import type { LatLng, RouteItem } from '../types';
+import '../styles/rideExtras.css';
+
+export interface RideExtrasProps {
+  route: RouteItem;
+}
+
+type ExtrasTab = 'planner' | 'stops' | 'offline';
+
+const ORIGIN_PRESETS: Array<{ value: string; label: string }> = [
+  { value: 'active', label: 'Active location' },
+  { value: 'route-start', label: 'This route start' },
+  { value: 'Peoria, AZ', label: 'Peoria, AZ' },
+  { value: 'Phoenix, AZ', label: 'Phoenix, AZ' },
+  { value: 'Cave Creek, AZ', label: 'Cave Creek, AZ' },
+  { value: 'Prescott, AZ', label: 'Prescott, AZ' },
+  { value: 'Tucson, AZ', label: 'Tucson, AZ' },
+  { value: 'custom', label: 'Custom city / lat,lng' },
+];
+
+const STOP_LAYERS: StopLayer[] = ['fuel', 'rest', 'services', 'viewpoints'];
+
+const PLANNER_ALTERNATIVES_LIMIT = 40;
+const PLANNER_ROAD_WINDING_FACTOR = 1.22;
+const PLANNER_CONNECTOR_AVG_KMH = 65;
+
+function computePlannerSearchRadiusKm(timeBudgetMinutes: number): number {
+  const safeMinutes = Number.isFinite(timeBudgetMinutes) ? Math.max(30, timeBudgetMinutes) : 240;
+  // Rough max one-way travel if the ride itself takes minimal time (~half budget each way at ~75 km/h).
+  const estimatedOneWayKm = Math.round(((safeMinutes / 2) / 60) * 75);
+  return Math.min(250, Math.max(50, estimatedOneWayKm));
+}
+
+function matchesPlannerTerrain(route: RouteItem, pref: TerrainPreference): boolean {
+  if (pref === 'any') return true;
+  if (pref === 'paved') return route.surface === 'paved';
+  if (pref === 'mixed') return route.surface === 'mixed' || (route.surface === 'paved' && route.tags.includes('dirt'));
+  return route.surface === 'gravel' || (route.surface === 'mixed' && route.tags.includes('dirt'));
+}
+
+function bikeAllowsPlannerSurface(
+  bike: { terrain: readonly string[] } | null,
+  surface: RouteItem['surface'],
+): boolean {
+  if (!bike) return true;
+  const tokens = bike.terrain.map((t) => String(t).trim().toLowerCase()).filter(Boolean);
+  if (tokens.length === 0) return true;
+  const allowsDirt = tokens.some((t) =>
+    t.includes('dirt') || t.includes('gravel') || t.includes('trail') || t.includes('adv') || t.includes('dual') || t.includes('off'),
+  );
+  const allowsMixed = allowsDirt || tokens.some((t) => t.includes('mixed') || t.includes('tour'));
+  const allowsPaved = tokens.some((t) =>
+    t.includes('paved') || t.includes('street') || t.includes('road') || t.includes('sport') || t.includes('cruis') || t.includes('tour') || t.includes('adv') || t.includes('dual'),
+  );
+  if (surface === 'gravel') return allowsDirt;
+  if (surface === 'mixed') return allowsMixed;
+  if (surface === 'paved') return allowsPaved;
+  return true;
+}
+
+function estimateLegMinutes(from: LatLng, to: LatLng): number {
+  const airKm = haversineKm(from, to);
+  if (!Number.isFinite(airKm) || airKm < 0.2) return 0;
+  const roadKm = Math.round(airKm * PLANNER_ROAD_WINDING_FACTOR * 10) / 10;
+  return Math.max(2, Math.round((roadKm / PLANNER_CONNECTOR_AVG_KMH) * 60));
+}
+
+function mergeRoutesById(primary: readonly RouteItem[], secondary: readonly RouteItem[]): RouteItem[] {
+  const byId = new Map<string, RouteItem>();
+  for (const item of [...primary, ...secondary]) {
+    if (!item?.id) continue;
+    const prev = byId.get(item.id);
+    if (!prev) {
+      byId.set(item.id, item);
+      continue;
+    }
+    if (!prev.roadCache && item.roadCache) {
+      byId.set(item.id, { ...prev, roadCache: item.roadCache });
+    }
+  }
+  return Array.from(byId.values());
+}
+
+function selectPlannerCandidatesForHydration(params: {
+  routes: readonly RouteItem[];
+  origin: LatLng;
+  timeBudgetMinutes: number;
+  activeBike: { terrain: readonly string[] } | null;
+  terrainPreference: TerrainPreference;
+  roadPreference: RoadPreference;
+  excludeRouteIds: readonly string[];
+  variantOffset: number;
+  maxCandidates: number;
+}): RouteItem[] {
+  const safeBudget = Number.isFinite(params.timeBudgetMinutes)
+    ? Math.max(15, Math.min(1440, Math.round(params.timeBudgetMinutes)))
+    : 0;
+  if (safeBudget <= 0) return [];
+
+  const matched = params.routes.filter((candidate) => {
+    if (!candidate?.id || candidate.distanceKm <= 0 || candidate.durationMinutes <= 0) return false;
+    if (!matchesPlannerTerrain(candidate, params.terrainPreference)) return false;
+    if (!bikeAllowsPlannerSurface(params.activeBike, candidate.surface)) return false;
+    const estTotal =
+      estimateLegMinutes(params.origin, candidate.startPoint) +
+      Math.round(candidate.durationMinutes) +
+      estimateLegMinutes(candidate.endPoint, params.origin);
+    return estTotal <= safeBudget;
+  });
+  if (matched.length === 0) return [];
+
+  const scoreCandidate = (candidate: RouteItem): number => {
+    let score = 0;
+    if (candidate.trailVerified === true) score += 20;
+    if (params.roadPreference !== 'any') {
+      const hit = params.roadPreference === 'backcountry'
+        ? candidate.difficulty === 'Backcountry' || candidate.tags.includes('dirt') || candidate.surface === 'gravel'
+        : candidate.tags.includes(params.roadPreference);
+      score += hit ? 25 : -10;
+    }
+    score += Math.max(-5, Math.min(10, Math.round((candidate.baseUpvotes - candidate.baseDownvotes) / 10)));
+    return score;
+  };
+
+  matched.sort(
+    (a, b) =>
+      scoreCandidate(b) - scoreCandidate(a) ||
+      haversineKm(params.origin, a.startPoint) - haversineKm(params.origin, b.startPoint) ||
+      a.id.localeCompare(b.id),
+  );
+
+  const excludedSet = new Set(params.excludeRouteIds);
+  const freshPool = matched.filter((r) => !excludedSet.has(r.id));
+  const activePool = freshPool.length > 0 ? freshPool : matched;
+  const safeOffset = Math.max(0, Math.trunc(params.variantOffset)) % activePool.length;
+  const rotated = [...activePool.slice(safeOffset), ...activePool.slice(0, safeOffset)];
+  return rotated.slice(0, params.maxCandidates);
+}
+
+function downloadTextFile(filename: string, content: string, mimeType: string): void {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function defaultDepartureLocalValue(): string {
+  const d = new Date(Date.now() + 60 * 60_000);
+  d.setMinutes(0, 0, 0);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:00`;
+}
+
+function playOffCourseTone(): void {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.value = 660;
+    gain.gain.value = 0.08;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.18);
+    window.setTimeout(() => {
+      void ctx.close().catch(() => {});
+    }, 300);
+  } catch {
+    // Ignore audio errors on restricted devices.
+  }
+}
+
+interface VectorTrackMapProps {
+  trackPoints: LatLng[];
+  waypoints: LatLng[];
+  stops: RouteStop[];
+  userPos: LatLng | null;
+  nearestPoint: LatLng | null;
+}
+
+function VectorTrackMap({ trackPoints, waypoints, stops, userPos, nearestPoint }: VectorTrackMapProps) {
+  const allPts = [...trackPoints, ...waypoints, ...(userPos ? [userPos] : [])];
+  if (allPts.length === 0) {
+    return <p className="re-meta-muted">No vector coordinates available for this route.</p>;
+  }
+
+  let minLat = 90;
+  let maxLat = -90;
+  let minLng = 180;
+  let maxLng = -180;
+  for (const p of allPts) {
+    if (p.lat < minLat) minLat = p.lat;
+    if (p.lat > maxLat) maxLat = p.lat;
+    if (p.lng < minLng) minLng = p.lng;
+    if (p.lng > maxLng) maxLng = p.lng;
+  }
+
+  const latSpan = Math.max(0.005, maxLat - minLat);
+  const lngSpan = Math.max(0.005, maxLng - minLng);
+  const pad = 28;
+  const width = 600;
+  const height = 280;
+  const scaleX = (width - pad * 2) / lngSpan;
+  const scaleY = (height - pad * 2) / latSpan;
+  const scale = Math.min(scaleX, scaleY);
+  const offsetX = (width - lngSpan * scale) / 2;
+  const offsetY = (height - latSpan * scale) / 2;
+
+  const project = (p: LatLng) => ({
+    x: offsetX + (p.lng - minLng) * scale,
+    y: height - (offsetY + (p.lat - minLat) * scale),
+  });
+
+  const polyline = trackPoints
+    .map((p) => {
+      const { x, y } = project(p);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+
+  const startPt = waypoints[0] ? project(waypoints[0]) : null;
+  const endPt = waypoints.length > 1 ? project(waypoints[waypoints.length - 1]) : null;
+  const riderPt = userPos ? project(userPos) : null;
+  const targetPt = nearestPoint ? project(nearestPoint) : null;
+
+  return (
+    <svg
+      className="rm-ride-map-svg"
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label="Offline vector route map (no external map tiles)"
+    >
+      <rect x="0" y="0" width={width} height={height} fill="#0a0a0a" />
+      <text x="14" y="22" fill="#d4d4d4" fontSize="12" fontWeight="700">
+        N ↑ · VECTOR TRACK (OFFLINE SAFE)
+      </text>
+      {polyline && (
+        <polyline
+          points={polyline}
+          fill="none"
+          stroke="#ffe14d"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+      {stops.map((s) => {
+        const pt = project({ lat: s.lat, lng: s.lng });
+        const fill = s.layer === 'fuel' ? '#ff9f0a' : '#64d2ff';
+        return (
+          <circle key={s.id} cx={pt.x} cy={pt.y} r="5" fill={fill} stroke="#000" strokeWidth="1.5">
+            <title>{s.name}</title>
+          </circle>
+        );
+      })}
+      {startPt && (
+        <circle cx={startPt.x} cy={startPt.y} r="8" fill="#30d158" stroke="#ffffff" strokeWidth="2">
+          <title>Start</title>
+        </circle>
+      )}
+      {endPt && (
+        <circle cx={endPt.x} cy={endPt.y} r="8" fill="#ff453a" stroke="#ffffff" strokeWidth="2">
+          <title>Finish</title>
+        </circle>
+      )}
+      {riderPt && targetPt && (
+        <line
+          x1={riderPt.x}
+          y1={riderPt.y}
+          x2={targetPt.x}
+          y2={targetPt.y}
+          stroke="#ff453a"
+          strokeWidth="2.5"
+          strokeDasharray="6 4"
+        />
+      )}
+      {riderPt && (
+        <circle cx={riderPt.x} cy={riderPt.y} r="9" fill="#0a84ff" stroke="#ffffff" strokeWidth="3">
+          <title>Your GPS position</title>
+        </circle>
+      )}
+    </svg>
+  );
+}
+
+export function RideExtras({ route }: RideExtrasProps) {
+  const { state, activeLocation, distanceUnit, activeUser, notify } = useApp();
+  const garage = useGarage();
+  const activeBike = garage?.activeBike ?? null;
+  const planScopeId = activeUser?.id ?? 'guest';
+
+  const [activeTab, setActiveTab] = useState<ExtrasTab>('planner');
+  const [cachedGeometry, setCachedGeometry] = useState<LatLng[] | null>(null);
+
+  // RM-202 state
+  const [originPreset, setOriginPreset] = useState<string>('Peoria, AZ');
+  const [customOriginQuery, setCustomOriginQuery] = useState<string>('');
+  const [timeBudgetMinutes, setTimeBudgetMinutes] = useState<number>(240);
+  const [terrainPref, setTerrainPref] = useState<TerrainPreference>('any');
+  const [roadPref, setRoadPref] = useState<RoadPreference>('any');
+  const [variantOffset, setVariantOffset] = useState<number>(0);
+  const [excludedPlanIds, setExcludedPlanIds] = useState<string[]>([]);
+  const [planResult, setPlanResult] = useState<RidePlanResult | null>(null);
+  const [planNotice, setPlanNotice] = useState<string | null>(null);
+  const [planLoading, setPlanLoading] = useState<boolean>(false);
+  const planAbortRef = useRef<AbortController | null>(null);
+  const alternativesCacheRef = useRef<Map<string, LocalAlternativesResult>>(new Map());
+  const [savedPlans, setSavedPlans] = useState<SavedRidePlan[]>(() => loadSavedRidePlans(planScopeId));
+
+  // RM-203 state
+  const [selectedLayers, setSelectedLayers] = useState<StopLayer[]>(['fuel', 'rest']);
+  const [stopsResult, setStopsResult] = useState<StopsFetchResult | null>(null);
+  const [stopsLoading, setStopsLoading] = useState<boolean>(false);
+  const [manualRangeKm, setManualRangeKm] = useState<string>('');
+  const [departureLocal, setDepartureLocal] = useState<string>(() => defaultDepartureLocalValue());
+  const [weatherResult, setWeatherResult] = useState<RouteWeatherResult | null>(null);
+  const [weatherLoading, setWeatherLoading] = useState<boolean>(false);
+
+  // RM-301 state
+  const [savedPacks, setSavedPacks] = useState<OfflineRoutePackage[]>(() => listOfflinePacks());
+  const [storageSummary, setStorageSummary] = useState<OfflineStorageSummary>(() => getOfflineStorageSummary());
+  const [browserEstimate, setBrowserEstimate] = useState<{ usageBytes: number; quotaBytes: number } | null>(null);
+  const [offlineError, setOfflineError] = useState<string | null>(null);
+  const [rideModeOpen, setRideModeOpen] = useState<boolean>(false);
+  const [gpsActive, setGpsActive] = useState<boolean>(false);
+  const [gpsPos, setGpsPos] = useState<LatLng | null>(null);
+  const [gpsAccuracy, setGpsAccuracy] = useState<number | null>(null);
+  const [gpsTimestamp, setGpsTimestamp] = useState<number | null>(null);
+  const [gpsError, setGpsError] = useState<string | null>(null);
+  const [audioCues, setAudioCues] = useState<boolean>(false);
+  const [wakeLockActive, setWakeLockActive] = useState<boolean>(false);
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
+  const watchIdRef = useRef<number | null>(null);
+  const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
+  const lastAlertMsRef = useRef<number>(0);
+
+  useEffect(() => {
+    planAbortRef.current?.abort();
+    planAbortRef.current = null;
+    alternativesCacheRef.current.clear();
+    setPlanResult(null);
+    setPlanNotice(null);
+    setVariantOffset(0);
+    setExcludedPlanIds([]);
+    setPlanLoading(false);
+    setSavedPlans(loadSavedRidePlans(planScopeId));
+  }, [planScopeId]);
+
+  useEffect(() => {
+    return () => {
+      planAbortRef.current?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    setStopsResult(null);
+    setWeatherResult(null);
+    setCachedGeometry(null);
+    setOfflineError(null);
+    if (route.id && route.waypoints.length >= 2) {
+      const controller = new AbortController();
+      loadRouteRoadCache(route.id, route.waypoints, { signal: controller.signal })
+        .then((cached) => {
+          if (!controller.signal.aborted && cached?.geometry?.length) {
+            setCachedGeometry(cached.geometry);
+          }
+        })
+        .catch(() => {
+          // Ignore cache miss cleanly.
+        });
+      return () => controller.abort();
+    }
+    return undefined;
+  }, [route.id, route.waypoints]);
+
+  useEffect(() => {
+    void estimateNavigatorStorage().then((est) => {
+      if (est) setBrowserEstimate(est);
+    });
+  }, [storageSummary.count]);
+
+  const effectiveTrackPoints = useMemo<LatLng[]>(() => {
+    if (cachedGeometry && cachedGeometry.length >= 2) return cachedGeometry;
+    if (route.waypoints.length >= 2) return route.waypoints;
+    return [route.startPoint, route.endPoint];
+  }, [cachedGeometry, route.waypoints, route.startPoint, route.endPoint]);
+
+  const resolvedOrigin = useMemo<{ label: string; coords: LatLng } | null>(() => {
+    if (originPreset === 'active') {
+      return activeLocation ? { label: activeLocation.label, coords: activeLocation.coords } : { label: 'Peoria, AZ', coords: { lat: 33.5806, lng: -112.2374 } };
+    }
+    if (originPreset === 'route-start') {
+      return { label: `${normalizeDisplayText(route.shortTitle || route.title)} start`, coords: route.startPoint };
+    }
+    if (originPreset === 'custom') {
+      return lookupLocalPlace(customOriginQuery);
+    }
+    return lookupLocalPlace(originPreset);
+  }, [originPreset, activeLocation, route.shortTitle, route.title, route.startPoint, customOriginQuery]);
+
+  const handlePlanRide = useCallback(
+    async (regenerate = false) => {
+      if (!resolvedOrigin) {
+        notify('Enter a valid city, Arizona ZIP code, or lat,lng starting point.');
+        return;
+      }
+      planAbortRef.current?.abort();
+      const controller = new AbortController();
+      planAbortRef.current = controller;
+
+      const nextOffset = regenerate ? variantOffset + 1 : 0;
+      const nextExcluded = regenerate && planResult
+        ? [...new Set([...excludedPlanIds, ...planResult.plans.map((p) => p.routeId)])]
+        : [];
+
+      setPlanLoading(true);
+      setPlanNotice(null);
+      try {
+        let candidatePool: RouteItem[] = [];
+        let notice: string | null = null;
+
+        if (live && db) {
+          const client = db;
+          const radiusKm = computePlannerSearchRadiusKm(timeBudgetMinutes);
+          // Only push `paved` into the RPC because `mixed`/`gravel` can match `dirt`-tagged routes of another surface.
+          const rpcSurface = terrainPref === 'paved' ? 'paved' : 'all';
+          const cacheKey = `${resolvedOrigin.coords.lat.toFixed(3)},${resolvedOrigin.coords.lng.toFixed(3)}:${radiusKm}:${rpcSurface}`;
+
+          let localResult = alternativesCacheRef.current.get(cacheKey);
+          if (!localResult) {
+            try {
+              localResult = await loadLocalAlternativeRoutes(client, {
+                origin: resolvedOrigin.coords,
+                radiusKm,
+                surface: rpcSurface,
+                limit: PLANNER_ALTERNATIVES_LIMIT,
+                signal: controller.signal,
+              });
+              if (controller.signal.aborted) return;
+              if (localResult.source !== 'unavailable') {
+                alternativesCacheRef.current.set(cacheKey, localResult);
+              }
+            } catch {
+              if (controller.signal.aborted) return;
+              localResult = { routes: [], source: 'unavailable', total: 0, truncated: false };
+              notice = 'Could not load nearby catalog alternatives right now — planning from this route only.';
+            }
+          }
+
+          if (localResult.source === 'unavailable' && !notice) {
+            notice = 'Nearby route search is unavailable on this backend — planning from this route only.';
+          } else if (localResult.truncated) {
+            notice = `Showing matches from the closest ${localResult.routes.length} of ${localResult.total} routes within ${formatDistance(radiusKm, distanceUnit, 0)}.`;
+          }
+
+          // Never rely on scoped `state.routes` as catalog in live mode.
+          candidatePool = mergeRoutesById([route], localResult.routes);
+
+          const toHydrate = selectPlannerCandidatesForHydration({
+            routes: candidatePool,
+            origin: resolvedOrigin.coords,
+            timeBudgetMinutes,
+            activeBike,
+            terrainPreference: terrainPref,
+            roadPreference: roadPref,
+            excludeRouteIds: nextExcluded,
+            variantOffset: nextOffset,
+            maxCandidates: MAX_HYDRATED_ROAD_CACHE_CANDIDATES,
+          });
+
+          if (toHydrate.length > 0) {
+            const hydrated = await hydrateRouteRoadCaches(client, toHydrate, {
+              maxCandidates: MAX_HYDRATED_ROAD_CACHE_CANDIDATES,
+              signal: controller.signal,
+            });
+            if (controller.signal.aborted) return;
+            const hydratedById = new Map(hydrated.map((item) => [item.id, item]));
+            candidatePool = candidatePool.map((item) => hydratedById.get(item.id) ?? item);
+
+            // Persist hydrated road caches in the origin cache so Regenerate skips redundant queries.
+            if (localResult.source !== 'unavailable') {
+              alternativesCacheRef.current.set(cacheKey, {
+                ...localResult,
+                routes: localResult.routes.map((item) => hydratedById.get(item.id) ?? item),
+              });
+            }
+          }
+        } else {
+          candidatePool = state.routes;
+        }
+
+        const result = await planMyRideWithRouting(
+          {
+            origin: resolvedOrigin.coords,
+            originLabel: resolvedOrigin.label,
+            timeBudgetMinutes,
+            activeBike,
+            terrainPreference: terrainPref,
+            roadPreference: roadPref,
+            existingRoutes: candidatePool,
+            excludeRouteIds: nextExcluded,
+            variantOffset: nextOffset,
+            maxResults: 3,
+          },
+          { signal: controller.signal },
+        );
+        if (controller.signal.aborted || result.aborted) return;
+        setVariantOffset(nextOffset);
+        setExcludedPlanIds(result.exhaustedVariations ? [] : nextExcluded);
+        setPlanNotice(notice);
+        setPlanResult(result);
+      } finally {
+        if (planAbortRef.current === controller) {
+          planAbortRef.current = null;
+          setPlanLoading(false);
+        }
+      }
+    },
+    [resolvedOrigin, variantOffset, planResult, excludedPlanIds, timeBudgetMinutes, activeBike, terrainPref, roadPref, route, state.routes, distanceUnit, notify],
+  );
+
+  const handleExportReadyGpx = (plan: PlannedRideLoop) => {
+    const exported = buildReadyPlannedLoopGpx(plan);
+    if (!exported.ok) {
+      notify(exported.reasons[0] ?? 'This loop is not verified for ready GPX export.');
+      return;
+    }
+    downloadTextFile(
+      sanitizeGpxFilename(exported.filenameHint),
+      exported.gpxXml,
+      'application/gpx+xml;charset=utf-8',
+    );
+  };
+
+  const handleSavePlannedLoop = (plan: PlannedRideLoop) => {
+    const next = saveRidePlan(plan, planScopeId);
+    setSavedPlans(next);
+    notify(`Saved "${plan.title}" loop plan to this device.`);
+  };
+
+  const handleDeleteSavedPlan = (planId: string) => {
+    setSavedPlans(removeSavedRidePlan(planId, planScopeId));
+  };
+
+  const handleClearSavedPlans = () => {
+    clearSavedRidePlans(planScopeId);
+    setSavedPlans([]);
+    notify('Cleared saved ride plans on this device.');
+  };
+
+  const toggleStopLayer = (layer: StopLayer) => {
+    setSelectedLayers((prev) =>
+      prev.includes(layer) ? prev.filter((item) => item !== layer) : [...prev, layer],
+    );
+  };
+
+  const handleLoadStops = async () => {
+    setStopsLoading(true);
+    try {
+      const res = await fetchRouteStops(
+        effectiveTrackPoints,
+        selectedLayers,
+        route.distanceKm,
+        route.durationMinutes,
+      );
+      setStopsResult(res);
+    } finally {
+      setStopsLoading(false);
+    }
+  };
+
+  const effectiveBikeRangeKm = useMemo<number | null>(() => {
+    const parsedManual = Number.parseFloat(manualRangeKm);
+    if (Number.isFinite(parsedManual) && parsedManual > 0) return parsedManual;
+    if (activeBike && Number.isFinite(activeBike.rangeKm) && activeBike.rangeKm > 0) return activeBike.rangeKm;
+    return null;
+  }, [manualRangeKm, activeBike]);
+
+  const fuelAnalysis = useMemo(
+    () =>
+      analyzeFuelGaps({
+        routeDistanceKm: route.distanceKm,
+        stops: stopsResult?.stops ?? [],
+        fuelStopsLoaded: Boolean(stopsResult && stopsResult.layersRequested.includes('fuel') && stopsResult.status !== 'unavailable'),
+        bikeRangeKm: effectiveBikeRangeKm,
+        bikeName: activeBike?.name ?? (manualRangeKm ? 'custom tank range' : null),
+      }),
+    [route.distanceKm, stopsResult, effectiveBikeRangeKm, activeBike?.name, manualRangeKm],
+  );
+
+  const handleLoadWeather = async () => {
+    setWeatherLoading(true);
+    try {
+      const parsedDeparture = new Date(departureLocal);
+      const departureIso = Number.isFinite(parsedDeparture.getTime())
+        ? parsedDeparture.toISOString()
+        : new Date(Date.now() + 3600_000).toISOString();
+      const res = await fetchRouteWeather(
+        effectiveTrackPoints,
+        route.distanceKm,
+        route.durationMinutes,
+        departureIso,
+      );
+      setWeatherResult(res);
+    } finally {
+      setWeatherLoading(false);
+    }
+  };
+
+  const handleDownloadOfflinePack = () => {
+    setOfflineError(null);
+    const pack = buildOfflineRoutePackage({
+      route,
+      trackPoints: effectiveTrackPoints,
+      stops: stopsResult?.stops ?? [],
+    });
+    const saved = saveOfflinePack(pack);
+    setStorageSummary(saved.summary);
+    if (!saved.ok) {
+      setOfflineError(saved.error ?? 'Could not save offline package.');
+      return;
+    }
+    setSavedPacks(listOfflinePacks());
+    notify(`Saved offline package for ${normalizeDisplayText(route.shortTitle || route.title)} (${formatBytes(saved.pack?.sizeBytes ?? 0)}).`);
+  };
+
+  const handleDeletePack = (routeId: string) => {
+    const summary = deleteOfflinePack(routeId);
+    setStorageSummary(summary);
+    setSavedPacks(listOfflinePacks());
+  };
+
+  const handleClearAllPacks = () => {
+    const summary = clearAllOfflinePacks();
+    setStorageSummary(summary);
+    setSavedPacks([]);
+    notify('Cleared all offline route packages from this device.');
+  };
+
+  const currentSavedPack = useMemo(
+    () => savedPacks.find((p) => p.routeId === route.id) ?? null,
+    [savedPacks, route.id],
+  );
+
+  const stopGpsWatch = useCallback(() => {
+    if (watchIdRef.current !== null && typeof navigator !== 'undefined' && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchIdRef.current);
+      watchIdRef.current = null;
+    }
+    setGpsActive(false);
+  }, []);
+
+  const releaseWakeLock = useCallback(async () => {
+    if (wakeLockRef.current) {
+      try {
+        await wakeLockRef.current.release();
+      } catch {
+        // Ignore release errors.
+      }
+      wakeLockRef.current = null;
+    }
+    setWakeLockActive(false);
+  }, []);
+
+  const startGpsWatch = useCallback(() => {
+    setGpsError(null);
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setGpsError('Geolocation is not supported on this device/browser.');
+      setGpsActive(false);
+      return;
+    }
+    stopGpsWatch();
+    setGpsActive(true);
+    watchIdRef.current = navigator.geolocation.watchPosition(
+      (pos) => {
+        setGpsPos({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setGpsAccuracy(Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : null);
+        setGpsTimestamp(Date.now());
+        setGpsError(null);
+      },
+      (err) => {
+        setGpsError(
+          err.code === 1
+            ? 'Location permission denied. Enable location access in browser settings or use the downloaded GPX.'
+            : 'GPS signal unavailable. Move to clearer sky view and tap Retry GPS.',
+        );
+      },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 },
+    );
+  }, [stopGpsWatch]);
+
+  const toggleWakeLock = async () => {
+    if (wakeLockActive) {
+      await releaseWakeLock();
+      return;
+    }
+    const nav = navigator as Navigator & {
+      wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+    };
+    if (!nav.wakeLock?.request) {
+      notify('Screen Wake Lock is not supported in this browser.');
+      return;
+    }
+    try {
+      wakeLockRef.current = await nav.wakeLock.request('screen');
+      setWakeLockActive(true);
+    } catch {
+      notify('Could not acquire Screen Wake Lock (check battery saver mode).');
+    }
+  };
+
+  useEffect(() => {
+    if (!rideModeOpen) {
+      stopGpsWatch();
+      void releaseWakeLock();
+      return;
+    }
+    const timer = window.setInterval(() => setNowTick(Date.now()), 5000);
+    return () => {
+      window.clearInterval(timer);
+      stopGpsWatch();
+      void releaseWakeLock();
+    };
+  }, [rideModeOpen, stopGpsWatch, releaseWakeLock]);
+
+  const rideTrack = currentSavedPack?.trackPoints ?? effectiveTrackPoints;
+  const rideWaypoints = currentSavedPack?.waypoints ?? route.waypoints;
+  const rideStops = currentSavedPack?.stops ?? stopsResult?.stops ?? [];
+
+  const rideProgress = useMemo(
+    () =>
+      evaluateRideProgress({
+        position: gpsPos,
+        accuracyMeters: gpsAccuracy,
+        fixTimestampMs: gpsTimestamp,
+        nowMs: nowTick,
+        trackPoints: rideTrack,
+        waypoints: rideWaypoints,
+        offCourseThresholdMeters: DEFAULT_OFF_COURSE_METERS,
+      }),
+    [gpsPos, gpsAccuracy, gpsTimestamp, nowTick, rideTrack, rideWaypoints],
+  );
+
+  useEffect(() => {
+    if (!rideModeOpen || !audioCues || !rideProgress.isOffCourse) return;
+    const now = Date.now();
+    if (now - lastAlertMsRef.current < 15_000) return;
+    lastAlertMsRef.current = now;
+    playOffCourseTone();
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try {
+        navigator.vibrate([180, 90, 180]);
+      } catch {
+        // Ignore vibrate failures.
+      }
+    }
+  }, [rideModeOpen, audioCues, rideProgress.isOffCourse]);
+
+  return (
+    <section className="panel re-root" aria-label="Ride planning, stops, weather, and offline tools">
+      <div className="re-header">
+        <div className="re-title-group">
+          <span className="re-eyebrow">Rider Toolkit</span>
+          <h2 className="re-title">Plan, Fuel &amp; Offline Ride</h2>
+        </div>
+        <div className="re-bike-pill" title="Active motorcycle from Garage">
+          <Bike size={14} aria-hidden="true" />
+          {activeBike ? (
+            <span>
+              <strong>{activeBike.name}</strong> · {formatDistance(activeBike.rangeKm, distanceUnit, 0)} range · {activeBike.skill}
+            </span>
+          ) : (
+            <span>No active bike — usable without a garage</span>
+          )}
+        </div>
+      </div>
+
+      <div className="re-tabs" role="tablist" aria-label="Ride toolkit sections">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'planner'}
+          className={`re-tab${activeTab === 'planner' ? ' active' : ''}`}
+          onClick={() => setActiveTab('planner')}
+        >
+          <Compass size={15} aria-hidden="true" />
+          Plan my ride
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'stops'}
+          className={`re-tab${activeTab === 'stops' ? ' active' : ''}`}
+          onClick={() => setActiveTab('stops')}
+        >
+          <Fuel size={15} aria-hidden="true" />
+          Fuel, stops &amp; weather
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'offline'}
+          className={`re-tab${activeTab === 'offline' ? ' active' : ''}`}
+          onClick={() => setActiveTab('offline')}
+        >
+          <WifiOff size={15} aria-hidden="true" />
+          Offline &amp; Ride Mode
+        </button>
+      </div>
+
+      {/* RM-202: Plan my ride */}
+      {activeTab === 'planner' && (
+        <div className="re-panel-body" role="tabpanel" aria-label="Plan my ride">
+          <div className="re-form-grid">
+            <div className="field">
+              <label htmlFor="re-origin-select">Start location</label>
+              <select
+                id="re-origin-select"
+                className="select"
+                value={originPreset}
+                onChange={(e) => setOriginPreset(e.target.value)}
+              >
+                {ORIGIN_PRESETS.map((p) => (
+                  <option key={p.value} value={p.value}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {originPreset === 'custom' && (
+              <div className="field">
+                <label htmlFor="re-origin-custom">AZ city, ZIP, or lat,lng</label>
+                <input
+                  id="re-origin-custom"
+                  type="text"
+                  className="input"
+                  value={customOriginQuery}
+                  onChange={(e) => setCustomOriginQuery(e.target.value)}
+                  placeholder="Peoria, AZ or 33.58,-112.24"
+                />
+              </div>
+            )}
+            <div className="field">
+              <label htmlFor="re-time-budget">Time budget</label>
+              <select
+                id="re-time-budget"
+                className="select"
+                value={timeBudgetMinutes}
+                onChange={(e) => setTimeBudgetMinutes(Number(e.target.value))}
+              >
+                <option value={60}>1 hour</option>
+                <option value={120}>2 hours</option>
+                <option value={180}>3 hours</option>
+                <option value={240}>4 hours</option>
+                <option value={360}>6 hours</option>
+                <option value={480}>8 hours</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="re-terrain-pref">Terrain</label>
+              <select
+                id="re-terrain-pref"
+                className="select"
+                value={terrainPref}
+                onChange={(e) => setTerrainPref(e.target.value as TerrainPreference)}
+              >
+                <option value="any">Any terrain</option>
+                <option value="paved">Paved only</option>
+                <option value="mixed">Mixed</option>
+                <option value="gravel">Gravel / dirt</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="re-road-pref">Road preference</label>
+              <select
+                id="re-road-pref"
+                className="select"
+                value={roadPref}
+                onChange={(e) => setRoadPref(e.target.value as RoadPreference)}
+              >
+                <option value="any">Any style</option>
+                <option value="scenic">Scenic</option>
+                <option value="curves">Curves</option>
+                <option value="backcountry">Backcountry</option>
+                <option value="touring">Touring</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="re-actions-row">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              disabled={planLoading}
+              onClick={() => void handlePlanRide(false)}
+            >
+              <Compass size={14} aria-hidden="true" />
+              {planLoading ? 'Routing connectors…' : 'Suggest up to 3 loops'}
+            </button>
+            {planResult && planResult.eligibleCount > 1 && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={planLoading}
+                onClick={() => void handlePlanRide(true)}
+              >
+                <RefreshCw size={14} aria-hidden="true" />
+                Regenerate
+              </button>
+            )}
+            <span className="re-meta-muted">
+              Routes outbound &amp; return connectors via OSRM when available. Straight-line fallbacks are never marked verified or exported as ready GPX.
+            </span>
+          </div>
+
+          {planNotice && (
+            <div className="re-timestamp" role="status">
+              {planNotice}
+            </div>
+          )}
+
+          {planResult && planResult.routingMessage && (
+            planResult.routingStatus === 'unavailable' || planResult.routingStatus === 'partial' || planResult.routingStatus === 'not_run' ? (
+              <div className="notice notice-warn" role="status">
+                <strong>
+                  {planResult.routingStatus === 'partial'
+                    ? 'Partial road routing:'
+                    : 'Road routing unavailable:'}
+                </strong>{' '}
+                {planResult.routingMessage}
+              </div>
+            ) : (
+              <div className="re-timestamp" role="status">
+                {planResult.routingMessage}
+                {planResult.routedAt ? ` · Checked ${new Date(planResult.routedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : ''}
+              </div>
+            )
+          )}
+
+          {planResult && planResult.noMatchReason && (
+            <div className="notice notice-warn" role="status">
+              <strong style={{ display: 'block', color: 'var(--ink)' }}>No matching loops found</strong>
+              <span>{planResult.noMatchReason}</span>
+              {planResult.closestOption && (
+                <div style={{ marginTop: '0.35rem', fontSize: '0.8rem' }}>
+                  Closest route: <strong>{planResult.closestOption.title}</strong> ({formatDuration(planResult.closestOption.totalMinutes)} · {formatDistance(planResult.closestOption.totalDistanceKm, distanceUnit)}) — {planResult.closestOption.reason}
+                </div>
+              )}
+            </div>
+          )}
+
+          {planResult && planResult.exhaustedVariations && (
+            <p className="re-meta-muted" role="status">
+              You have cycled through all {planResult.eligibleCount} matching loop(s) — showing top picks again.
+            </p>
+          )}
+
+          {planResult && planResult.plans.length > 0 && (
+            <div className="re-card-grid">
+              {planResult.plans.map((plan) => (
+                <article key={plan.id} className="re-card">
+                  <div className="re-card-head">
+                    <div>
+                      <h3 className="re-card-title">{normalizeDisplayText(plan.title)}</h3>
+                      <div className="re-card-sub">
+                        {normalizeDisplayText(plan.region)} · {plan.surface} · {plan.difficulty}
+                      </div>
+                    </div>
+                    <span
+                      className={`re-badge ${
+                        plan.gpxReady ? 're-badge-ok' : 're-badge-warn'
+                      }`}
+                    >
+                      {plan.gpxReady
+                        ? plan.pathStatus === 'verified_track'
+                          ? 'Verified + routed'
+                          : 'Road + routed'
+                        : plan.pathStatus === 'verified_track' || plan.pathStatus === 'saved_road'
+                          ? 'Est. connectors'
+                          : isTrailRoute(plan)
+                            ? 'Unverified trail'
+                            : 'Approx corridor'}
+                    </span>
+                  </div>
+
+                  <div className="re-metrics">
+                    <div>
+                      <div className="re-metric-label">Total time</div>
+                      <div className="re-metric-val">{formatDuration(plan.totalMinutes)}</div>
+                    </div>
+                    <div>
+                      <div className="re-metric-label">Total dist</div>
+                      <div className="re-metric-val">{formatDistance(plan.totalDistanceKm, distanceUnit, 0)}</div>
+                    </div>
+                    <div>
+                      <div className="re-metric-label">
+                        {plan.connectorProvider === 'OSRM'
+                          ? 'Connectors (OSRM)'
+                          : plan.connectorProvider === 'none'
+                            ? 'Connectors'
+                            : plan.connectorProvider === 'mixed'
+                              ? 'Connectors (mixed)'
+                              : 'Connectors (est.)'}
+                      </div>
+                      <div className="re-metric-val">{formatDistance(plan.outboundKm + plan.returnKm, distanceUnit, 0)}</div>
+                    </div>
+                  </div>
+
+                  <div className="re-meta-muted tabular">
+                    Out: {formatDistance(plan.outboundKm, distanceUnit)} ({formatDuration(plan.outboundMinutes)}, {plan.outboundConnectorStatus === 'routed' ? 'OSRM' : plan.outboundConnectorStatus === 'not_needed' ? 'none' : 'est.'}) · Ride: {formatDistance(plan.routeDistanceKm, distanceUnit)} ({formatDuration(plan.routeDurationMinutes)}) · Back: {formatDistance(plan.returnKm, distanceUnit)} ({formatDuration(plan.returnMinutes)}, {plan.returnConnectorStatus === 'routed' ? 'OSRM' : plan.returnConnectorStatus === 'not_needed' ? 'none' : 'est.'})
+                  </div>
+
+                  {plan.compatibilityNotes.length > 0 && (
+                    <ul className="re-notes-list">
+                      {plan.compatibilityNotes.map((note, idx) => (
+                        <li key={idx}>{note}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {plan.warnings.length > 0 && (
+                    <ul className="re-notes-list warn">
+                      {plan.warnings.map((w, idx) => (
+                        <li key={idx}>{w}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="re-actions-row">
+                    <button type="button" className="btn btn-primary btn-sm" onClick={() => handleSavePlannedLoop(plan)}>
+                      <Save size={14} aria-hidden="true" />
+                      Save plan
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={!plan.gpxReady}
+                      title={
+                        plan.gpxReady
+                          ? 'Export ready GPX with routed connectors and verified/saved route geometry'
+                          : plan.gpxBlockedReasons.join(' ')
+                      }
+                      onClick={() => handleExportReadyGpx(plan)}
+                    >
+                      <Download size={14} aria-hidden="true" />
+                      {plan.gpxReady ? 'Ready GPX' : 'GPX blocked'}
+                    </button>
+                  </div>
+                  {!plan.gpxReady && plan.gpxBlockedReasons.length > 0 && (
+                    <p className="re-meta-muted">
+                      Ready GPX blocked: {plan.gpxBlockedReasons[0]}
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+
+          {savedPlans.length > 0 && (
+            <div className="re-subsection">
+              <div className="re-actions-row" style={{ justifyContent: 'space-between' }}>
+                <h3 className="re-subtitle">Saved loop plans ({savedPlans.length})</h3>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={handleClearSavedPlans}>
+                  Clear saved plans
+                </button>
+              </div>
+              {savedPlans.map((sp) => (
+                <div key={sp.id} className="re-saved-row">
+                  <div>
+                    <strong>{normalizeDisplayText(sp.title)}</strong>{' '}
+                    <span className="re-meta-muted">
+                      from {sp.originLabel} · {formatDuration(sp.totalMinutes)} · {formatDistance(sp.totalDistanceKm, distanceUnit)}
+                      {sp.gpxReady === true
+                        ? ' · routed'
+                        : sp.connectorsVerified === false
+                          ? ' · est. connectors'
+                          : ''}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => handleDeleteSavedPlan(sp.id)}
+                    aria-label={`Remove saved plan ${sp.title}`}
+                  >
+                    <Trash2 size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* RM-203: Fuel, stops & weather */}
+      {activeTab === 'stops' && (
+        <div className="re-panel-body" role="tabpanel" aria-label="Fuel, stops and weather">
+          <div className="re-subsection" style={{ borderTop: 'none', paddingTop: 0 }}>
+            <h3 className="re-subtitle">
+              <MapPin size={15} aria-hidden="true" />
+              Optional corridor layers
+            </h3>
+            <div className="re-layer-toggles">
+              {STOP_LAYERS.map((layer) => {
+                const active = selectedLayers.includes(layer);
+                return (
+                  <button
+                    key={layer}
+                    type="button"
+                    className={`re-layer-chip${active ? ' active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => toggleStopLayer(layer)}
+                  >
+                    {STOP_LAYER_META[layer].label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="re-actions-row">
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                disabled={stopsLoading || selectedLayers.length === 0}
+                onClick={() => void handleLoadStops()}
+              >
+                {stopsLoading ? 'Loading stops…' : 'Load selected stops'}
+              </button>
+              <a
+                href={buildFuelSearchFallbackUrl(effectiveTrackPoints)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary btn-sm"
+              >
+                <ExternalLink size={14} aria-hidden="true" />
+                Fuel map fallback
+              </a>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                <label htmlFor="re-manual-range" className="re-meta-muted">
+                  Override range (km):
+                </label>
+                <input
+                  id="re-manual-range"
+                  type="number"
+                  min={20}
+                  max={1200}
+                  className="input"
+                  style={{ width: 96, padding: '0.35rem 0.5rem' }}
+                  value={manualRangeKm}
+                  onChange={(e) => setManualRangeKm(e.target.value)}
+                  placeholder={activeBike ? String(Math.round(activeBike.rangeKm)) : 'e.g. 240'}
+                />
+              </div>
+            </div>
+
+            {stopsResult && (
+              <div className="re-timestamp">
+                Stop data fetched: {new Date(stopsResult.fetchedAt).toLocaleString()} · Source: OpenStreetMap Overpass API
+              </div>
+            )}
+
+            {stopsResult?.status === 'unavailable' && (
+              <div className="notice notice-warn" role="status">
+                <strong>Stop data unavailable:</strong> {stopsResult.error}
+              </div>
+            )}
+
+            {stopsResult && stopsResult.stops.length > 0 && (
+              <div className="re-stops-list">
+                {stopsResult.stops.map((stop) => (
+                  <div key={stop.id} className="re-stop-row">
+                    <div>
+                      <span className="tag-chip" style={{ marginRight: '0.45rem' }}>
+                        {STOP_LAYER_META[stop.layer].label}
+                      </span>
+                      <strong>{stop.name}</strong>
+                    </div>
+                    <span className="re-meta-muted tabular">
+                      {formatDistance(stop.distanceAlongKm, distanceUnit)} along · +{formatDistance(stop.offsetFromRouteKm, distanceUnit)} off · ETA +{formatDuration(stop.etaMinutes)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {stopsResult?.status === 'empty' && (
+              <p className="re-meta-muted" role="status">
+                No mapped stops returned within 15 km of this corridor for the selected layers.
+              </p>
+            )}
+          </div>
+
+          <div className="re-subsection">
+            <h3 className="re-subtitle">
+              <Fuel size={15} aria-hidden="true" />
+              Fuel range gap check
+            </h3>
+            {fuelAnalysis.status === 'no_range' ? (
+              <p className="notice">{fuelAnalysis.suggestions[0]}</p>
+            ) : (
+              <>
+                <div className="re-meta-muted tabular">
+                  Nominal range: {formatDistance(fuelAnalysis.nominalRangeKm ?? 0, distanceUnit, 0)} · Usable (80% reserve): {formatDistance(fuelAnalysis.usableRangeKm ?? 0, distanceUnit, 0)} · Max gap: {formatDistance(fuelAnalysis.maxGapKm, distanceUnit, 1)}
+                </div>
+                <ul className="re-segment-list">
+                  {fuelAnalysis.segments.map((seg, idx) => (
+                    <li key={idx} className={`re-segment-row ${seg.status}`}>
+                      <span>
+                        <strong>{seg.fromLabel}</strong> → <strong>{seg.toLabel}</strong>
+                      </span>
+                      <span className="tabular">{seg.message}</span>
+                    </li>
+                  ))}
+                </ul>
+                {fuelAnalysis.suggestions.length > 0 && (
+                  <ul className="re-notes-list">
+                    {fuelAnalysis.suggestions.map((s, idx) => (
+                      <li key={idx}>{s}</li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+          </div>
+
+          <div className="re-subsection">
+            <h3 className="re-subtitle">
+              <CloudSun size={15} aria-hidden="true" />
+              Weather along ride (at ETA)
+            </h3>
+            <div className="re-actions-row">
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <label htmlFor="re-departure" className="re-meta-muted">
+                  Departure:
+                </label>
+                <input
+                  id="re-departure"
+                  type="datetime-local"
+                  className="input"
+                  style={{ width: 'auto', padding: '0.35rem 0.5rem' }}
+                  value={departureLocal}
+                  onChange={(e) => setDepartureLocal(e.target.value)}
+                />
+              </div>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                disabled={weatherLoading}
+                onClick={() => void handleLoadWeather()}
+              >
+                {weatherLoading ? 'Loading forecast…' : 'Load forecast along ride'}
+              </button>
+            </div>
+
+            {weatherResult && (
+              <>
+                <div className="re-timestamp">
+                  Forecast fetched: {new Date(weatherResult.fetchedAt).toLocaleString()} · {weatherResult.sourceLabel}
+                </div>
+                {weatherResult.error && (
+                  <div className="notice notice-warn" role="status">
+                    {weatherResult.error}
+                  </div>
+                )}
+                {!weatherResult.error && weatherResult.status === 'partial' && (
+                  <div className="notice notice-warn" role="status">
+                    Some checkpoints could not be loaded — check individual cards below.
+                  </div>
+                )}
+                <div className="re-weather-grid">
+                  {weatherResult.checkpoints.map((cp) => (
+                    <div key={cp.index} className="re-weather-card">
+                      <strong>{cp.label}</strong>
+                      <div className="re-timestamp">
+                        ETA: {new Date(cp.etaIso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · {formatDistance(cp.distanceAlongKm, distanceUnit)}
+                      </div>
+                      {cp.status === 'ok' ? (
+                        <>
+                          <div className="re-weather-temp">{formatTemperature(cp.temperatureC, distanceUnit)}</div>
+                          <div>{cp.summary}</div>
+                          <div className="re-meta-muted tabular">
+                            Wind: {formatWindSpeed(cp.windSpeedKmh, distanceUnit)} (gusts {formatWindSpeed(cp.windGustKmh, distanceUnit)}) · Precip: {cp.precipProbability ?? '—'}%
+                          </div>
+                          {cp.forecastTime && (
+                            <div className="re-timestamp">Slot: {new Date(cp.forecastTime).toLocaleString()}</div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="re-meta-muted">
+                          Unavailable ({cp.reason ?? cp.summary})
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* RM-301: Offline downloads & Ride Mode */}
+      {activeTab === 'offline' && (
+        <div className="re-panel-body" role="tabpanel" aria-label="Offline downloads and Ride Mode">
+          <div className="re-actions-row">
+            <button type="button" className="btn btn-primary btn-sm" onClick={handleDownloadOfflinePack}>
+              <Download size={14} aria-hidden="true" />
+              {currentSavedPack ? 'Update offline package' : 'Download offline package'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setRideModeOpen(true)}
+            >
+              <Navigation size={14} aria-hidden="true" />
+              Enter Ride Mode
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                const pack = currentSavedPack ?? buildOfflineRoutePackage({
+                  route,
+                  trackPoints: effectiveTrackPoints,
+                  stops: stopsResult?.stops ?? [],
+                });
+                downloadTextFile(sanitizeGpxFilename(route.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8');
+              }}
+            >
+              <Download size={14} aria-hidden="true" />
+              Export GPX
+            </button>
+          </div>
+
+          {offlineError && (
+            <div className="notice notice-warn" role="alert">
+              {offlineError}
+            </div>
+          )}
+
+          <div className="re-subsection">
+            <div className="re-actions-row" style={{ justifyContent: 'space-between' }}>
+              <h3 className="re-subtitle">
+                <HardDrive size={15} aria-hidden="true" />
+                Offline storage ({storageSummary.count} pack{storageSummary.count === 1 ? '' : 's'})
+              </h3>
+              {storageSummary.count > 0 && (
+                <button type="button" className="btn btn-danger btn-sm" onClick={handleClearAllPacks}>
+                  Clear all packs
+                </button>
+              )}
+            </div>
+            <div className="re-storage-bar-wrap" aria-label="Offline storage usage">
+              <div className="re-storage-bar-fill" style={{ width: `${storageSummary.percentUsed}%` }} />
+            </div>
+            <div className="re-timestamp">
+              App pack storage: {formatBytes(storageSummary.totalBytes)} / {formatBytes(storageSummary.quotaBytes)} ({storageSummary.percentUsed}%)
+              {browserEstimate && browserEstimate.quotaBytes > 0 && (
+                <> · Device browser estimate: {formatBytes(browserEstimate.usageBytes)} / {formatBytes(browserEstimate.quotaBytes)}</>
+              )}
+            </div>
+
+            {savedPacks.length > 0 ? (
+              <ul className="re-pack-list">
+                {savedPacks.map((pack) => (
+                  <li key={pack.routeId} className="re-pack-row">
+                    <div>
+                      <strong>{normalizeDisplayText(pack.title)}</strong>
+                      <div className="re-timestamp">
+                        Saved {new Date(pack.downloadedAt).toLocaleString()} · {formatBytes(pack.sizeBytes)} · {pack.trackPoints.length} track pts · {pack.stops.length} stops · {pack.conditions.length} dated notice(s)
+                      </div>
+                    </div>
+                    <div className="re-actions-row">
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => downloadTextFile(sanitizeGpxFilename(pack.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8')}
+                      >
+                        GPX
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm"
+                        onClick={() => handleDeletePack(pack.routeId)}
+                        aria-label={`Delete offline package for ${pack.title}`}
+                      >
+                        <Trash2 size={14} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="re-meta-muted">
+                No routes saved offline on this device yet. Packages include vector track geometry, GPX, loaded stops, and dated public route notices.
+              </p>
+            )}
+          </div>
+
+          <div className="notice" style={{ display: 'grid', gap: '0.45rem' }}>
+            <strong style={{ color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <ShieldAlert size={15} aria-hidden="true" />
+              Licensing &amp; platform limits
+            </strong>
+            <p className="re-meta-muted">{OFFLINE_LICENSE_NOTICE}</p>
+            <ul className="re-notes-list">
+              {OFFLINE_PLATFORM_LIMITS.map((limit, idx) => (
+                <li key={idx}>{limit}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      {/* Full-screen High-Contrast Ride Mode Overlay */}
+      {rideModeOpen && (
+        <div className="rm-ride-overlay" role="dialog" aria-modal="true" aria-label={`Ride Mode: ${route.title}`}>
+          <div className="rm-ride-topbar">
+            <div>
+              <h2 className="rm-ride-title">{normalizeDisplayText(route.title)}</h2>
+              <div style={{ fontSize: '0.82rem', color: '#d4d4d4' }}>
+                {currentSavedPack ? `Offline pack saved ${new Date(currentSavedPack.downloadedAt).toLocaleDateString()}` : 'Live track (download offline pack before losing signal)'}
+              </div>
+            </div>
+            <button type="button" className="rm-ride-btn danger" onClick={() => setRideModeOpen(false)}>
+              <X size={18} aria-hidden="true" />
+              Exit Ride Mode
+            </button>
+          </div>
+
+          <div
+            className={`rm-ride-banner ${
+              rideProgress.isOffCourse
+                ? 'offcourse'
+                : rideProgress.gpsStatus === 'lost' || rideProgress.gpsStatus === 'stale' || rideProgress.gpsStatus === 'weak_accuracy' || gpsError
+                  ? 'lost'
+                  : 'oncourse'
+            }`}
+            role="status"
+            aria-live="assertive"
+          >
+            {gpsError ? (
+              <>
+                <AlertTriangle size={18} aria-hidden="true" style={{ marginRight: 8, verticalAlign: 'middle' }} />
+                {gpsError}
+              </>
+            ) : rideProgress.isOffCourse ? (
+              <>
+                <AlertTriangle size={18} aria-hidden="true" style={{ marginRight: 8, verticalAlign: 'middle' }} />
+                OFF COURSE · {rideProgress.crossTrackMeters} m from track · Head {rideProgress.cardinalDirection} ({rideProgress.bearingToTrackDeg}°)
+              </>
+            ) : rideProgress.gpsStatus === 'lost' ? (
+              gpsActive ? 'Waiting for GPS fix — stay stopped safely until signal locks.' : 'GPS paused — tap Start GPS to begin live off-course cues.'
+            ) : rideProgress.gpsStatus === 'stale' || rideProgress.gpsStatus === 'weak_accuracy' ? (
+              rideProgress.recoveryHint
+            ) : (
+              `ON COURSE · ${rideProgress.crossTrackMeters ?? 0} m from track`
+            )}
+          </div>
+
+          <div className="rm-ride-stats">
+            <div className="rm-ride-stat">
+              <div className="rm-ride-stat-label">Off-track</div>
+              <div className="rm-ride-stat-value">
+                {rideProgress.crossTrackMeters !== null ? `${rideProgress.crossTrackMeters} m` : '—'}
+              </div>
+            </div>
+            <div className="rm-ride-stat">
+              <div className="rm-ride-stat-label">Return bearing</div>
+              <div className="rm-ride-stat-value">
+                {rideProgress.cardinalDirection ? `${rideProgress.cardinalDirection} ${rideProgress.bearingToTrackDeg}°` : '—'}
+              </div>
+            </div>
+            <div className="rm-ride-stat">
+              <div className="rm-ride-stat-label">Next waypoint</div>
+              <div className="rm-ride-stat-value">
+                {rideProgress.distanceToNextWaypointKm !== null ? formatDistance(rideProgress.distanceToNextWaypointKm, distanceUnit, 1) : '—'}
+              </div>
+            </div>
+            <div className="rm-ride-stat">
+              <div className="rm-ride-stat-label">GPS health</div>
+              <div className="rm-ride-stat-value">
+                {gpsAccuracy !== null ? `±${Math.round(gpsAccuracy)}m` : rideProgress.gpsStatus.toUpperCase()}
+              </div>
+            </div>
+          </div>
+
+          <div className="rm-ride-map-wrap">
+            <VectorTrackMap
+              trackPoints={rideTrack}
+              waypoints={rideWaypoints}
+              stops={rideStops}
+              userPos={gpsPos}
+              nearestPoint={rideProgress.isOffCourse ? rideProgress.nearestTrackPoint : null}
+            />
+          </div>
+
+          <div className="rm-ride-controls">
+            <button
+              type="button"
+              className="rm-ride-btn primary"
+              onClick={gpsActive ? stopGpsWatch : startGpsWatch}
+            >
+              <Navigation size={18} aria-hidden="true" />
+              {gpsActive ? 'Pause GPS' : 'Start / Retry GPS'}
+            </button>
+            <button
+              type="button"
+              className="rm-ride-btn"
+              aria-pressed={audioCues}
+              onClick={() => setAudioCues((prev) => !prev)}
+            >
+              {audioCues ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
+              Audio cues: {audioCues ? 'ON' : 'OFF'}
+            </button>
+            <button
+              type="button"
+              className="rm-ride-btn"
+              aria-pressed={wakeLockActive}
+              onClick={() => void toggleWakeLock()}
+            >
+              Screen lock: {wakeLockActive ? 'AWAKE' : 'AUTO'}
+            </button>
+            <button
+              type="button"
+              className="rm-ride-btn"
+              onClick={() => {
+                const pack = currentSavedPack ?? buildOfflineRoutePackage({
+                  route,
+                  trackPoints: rideTrack,
+                  stops: rideStops,
+                });
+                downloadTextFile(sanitizeGpxFilename(route.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8');
+              }}
+            >
+              <Download size={18} aria-hidden="true" />
+              Export GPX
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

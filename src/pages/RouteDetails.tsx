@@ -7,15 +7,12 @@ import {
   Bookmark,
   Camera,
   Check,
-  Download,
   Edit3,
-  ExternalLink,
   Flag,
   ImageOff,
   ListOrdered,
   Maximize2,
   MessageSquare,
-  Navigation,
   Play,
   ThumbsDown,
   ThumbsUp,
@@ -24,16 +21,18 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { useRideQueue } from '../context/RideQueueContext';
-import { RouteMap } from '../components/RouteMap';
+import { RouteMap, type MapConditionPin } from '../components/RouteMap';
 import { RouteImage } from '../components/RouteImage';
 import { PhotoLightbox, type LightboxPhoto } from '../components/PhotoLightbox';
+import { RouteConfidencePanel } from '../components/RouteConfidencePanel';
+import { RideBriefingPanel } from '../components/RideBriefingPanel';
+import { RouteConditionsPanel } from '../components/RouteConditionsPanel';
+import { RideExtras } from '../components/RideExtras';
 import {
   buildGoogleDirectionsUrl,
-  formatCoord,
   formatDateShort,
   formatDistance,
   formatDuration,
-  formatElevation,
 } from '../lib/geo';
 import {
   formatDifficultyLabel,
@@ -47,6 +46,21 @@ import {
   type NearbyRouteOverlay,
 } from '../lib/routeProximity';
 import { loadRouteRoadCache } from '../lib/roadCache';
+import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
+import { assessRouteConfidence, type RouteProvenanceMeta } from '../lib/routeConfidence';
+import { buildRideBriefing } from '../lib/rideBriefing';
+import {
+  formatConditionAge,
+  partitionConditions,
+  type ConditionDraftInput,
+  type RouteCondition,
+} from '../lib/routeConditions';
+import {
+  loadRouteConditions,
+  moderateRouteConditionById,
+  resolveRouteConditionById,
+  submitRouteCondition,
+} from '../lib/routeConditionsBackend';
 import {
   buildGoogleMapsSegments,
   buildGpxTrackXml,
@@ -63,7 +77,8 @@ import {
   type MissingRouteLookupStatus,
 } from '../lib/routeRefresh';
 import type { RoadRouteResult } from '../lib/routing';
-import type { RouteReport } from '../types';
+import type { LatLng, RouteReport } from '../types';
+import '../styles/ride-briefing.css';
 
 export function RouteDetails() {
   const { id } = useParams<{ id: string }>();
@@ -106,6 +121,15 @@ export function RouteDetails() {
   const [reportDetails, setReportDetails] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [calculatedRoad, setCalculatedRoad] = useState<RoadRouteResult | null>(null);
+  const [provenance, setProvenance] = useState<RouteProvenanceMeta>({});
+  const [conditions, setConditions] = useState<RouteCondition[]>([]);
+  const [conditionsLoading, setConditionsLoading] = useState(false);
+  const [conditionsSupported, setConditionsSupported] = useState(true);
+  const [conditionsError, setConditionsError] = useState<string | null>(null);
+  const [pickingCorrection, setPickingCorrection] = useState(false);
+  const [correctionPoints, setCorrectionPoints] = useState<LatLng[]>([]);
+  const [pickingConditionPin, setPickingConditionPin] = useState(false);
+  const [draftConditionPin, setDraftConditionPin] = useState<LatLng | null>(null);
   const [brokenGallery, setBrokenGallery] = useState<Record<string, true>>({});
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [lookupState, setLookupState] = useState<{ key: string; status: MissingRouteLookupStatus } | null>(null);
@@ -145,6 +169,13 @@ export function RouteDetails() {
   // Reset state when route changes.
   useEffect(() => {
     setCalculatedRoad(null);
+    setProvenance({});
+    setConditions([]);
+    setConditionsError(null);
+    setPickingCorrection(false);
+    setCorrectionPoints([]);
+    setPickingConditionPin(false);
+    setDraftConditionPin(null);
     setBrokenGallery({});
     setLightboxIndex(null);
     setCommentText('');
@@ -210,6 +241,61 @@ export function RouteDetails() {
       controller.abort();
     };
   }, [route?.id, waypointsKey]);
+
+  // Lazily load provenance & briefing metadata (RM-101 / RM-107).
+  useEffect(() => {
+    if (!route?.id) return;
+    const controller = new AbortController();
+    let cancelled = false;
+    loadRouteProvenanceMeta(route.id, { signal: controller.signal, localFallback: route })
+      .then((meta) => {
+        if (!cancelled && !controller.signal.aborted) {
+          setProvenance(meta);
+        }
+      })
+      .catch(() => {
+        // Keep empty provenance safely on read error.
+      });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [route?.id, route]);
+
+  const refreshConditions = useCallback(async (routeId: string, signal?: AbortSignal) => {
+    setConditionsLoading(true);
+    setConditionsError(null);
+    const res = await loadRouteConditions(routeId, { signal });
+    if (signal?.aborted) return;
+    setConditions(res.conditions);
+    setConditionsSupported(res.supported);
+    setConditionsError(res.error);
+    setConditionsLoading(false);
+  }, []);
+
+  // Lazily load route conditions (RM-108).
+  useEffect(() => {
+    if (!route?.id) return;
+    const controller = new AbortController();
+    void refreshConditions(route.id, controller.signal);
+    return () => {
+      controller.abort();
+    };
+  }, [route?.id, activeUser?.id, refreshConditions]);
+
+  const conditionPins: MapConditionPin[] = useMemo(() => {
+    const { fresh } = partitionConditions(conditions, Date.now(), activeUser?.id ?? null, moderation.isAdmin);
+    return fresh.map((c) => ({
+      id: c.id,
+      lat: c.lat,
+      lng: c.lng,
+      label: `${c.sourceType === 'official_restriction' ? 'Official restriction' : 'Community observation'}: ${c.summary}`,
+      severity: c.severity,
+      sourceType: c.sourceType,
+      summary: c.summary,
+      reportedLabel: formatConditionAge(c.reportedAt),
+    }));
+  }, [conditions, activeUser?.id, moderation.isAdmin]);
 
   const photos = useMemo(() => {
     if (!route) return [];
@@ -322,14 +408,26 @@ export function RouteDetails() {
   const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
   const isVerifiedTrail = isVerifiedTrailTrack(route, calculatedRoad?.geometry);
   const isTrailEstimate = isUnverifiedTrailEstimate(route, calculatedRoad?.geometry);
+  const hasPreservedGpx = Boolean(provenance.preservedTrack && provenance.preservedTrack.length >= 2);
+  const confidenceAssessment = assessRouteConfidence(route, calculatedRoad?.geometry, provenance);
+  const briefing = buildRideBriefing(route, {
+    road: calculatedRoad,
+    distanceFromUserKm: stats.distanceFromUserKm,
+    provenance,
+  });
   const googleToStartUrl = activeLocation
     ? buildGoogleDirectionsUrl([route.startPoint], activeLocation.coords)
     : `https://www.google.com/maps/dir/?api=1&destination=${route.startPoint.lat},${route.startPoint.lng}&travelmode=driving`;
 
   const handleDownloadGpx = () => {
-    const trackPoints = hasSavedRoadTrack ? calculatedRoad!.geometry : route.waypoints;
+    // Preserve exact imported GPX track geometry whenever present.
+    const trackPoints = hasPreservedGpx
+      ? provenance.preservedTrack!
+      : hasSavedRoadTrack
+        ? calculatedRoad!.geometry
+        : route.waypoints;
     const xml = buildGpxTrackXml(route, trackPoints, route.waypoints, {
-      isEstimate: isTrailEstimate,
+      isEstimate: isTrailEstimate && !hasPreservedGpx,
     });
     const blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -340,6 +438,49 @@ export function RouteDetails() {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handleMapClick = (pt: LatLng) => {
+    if (pickingCorrection) {
+      setCorrectionPoints((prev) => [...prev, pt]);
+    } else if (pickingConditionPin) {
+      setDraftConditionPin(pt);
+    }
+  };
+
+  const handleSubmitCorrection = async (detailsText: string): Promise<boolean> => {
+    const res = await addReport(route.id, 'inaccurate', detailsText);
+    return res !== false;
+  };
+
+  const handleSubmitCondition = async (draft: ConditionDraftInput) => {
+    if (!activeUser) return { ok: false, error: 'Sign in to report conditions.' };
+    const res = await submitRouteCondition(draft, { userId: activeUser.id, moderation });
+    if (res.ok) {
+      await refreshConditions(route.id);
+    }
+    return res;
+  };
+
+  const handleResolveCondition = async (conditionId: string) => {
+    if (!activeUser) return;
+    setConditionsError(null);
+    const res = await resolveRouteConditionById(conditionId, route.id, activeUser.id);
+    if (res.ok) {
+      await refreshConditions(route.id);
+    } else {
+      setConditionsError(res.error ?? 'Unable to resolve condition report.');
+    }
+  };
+
+  const handleModerateCondition = async (conditionId: string, decision: 'approve' | 'reject' | 'expire') => {
+    setConditionsError(null);
+    const res = await moderateRouteConditionById(conditionId, route.id, decision);
+    if (res.ok) {
+      await refreshConditions(route.id);
+    } else {
+      setConditionsError(res.error ?? 'Unable to moderate condition report.');
+    }
   };
 
   const handleCommentSubmit = async (e: React.FormEvent) => {
@@ -491,7 +632,7 @@ export function RouteDetails() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+              <div className="rm-actions-sticky" role="group" aria-label="Route actions">
                 <button
                   type="button"
                   className={`btn ${stats.userVote === 1 ? 'btn-primary' : 'btn-secondary'} btn-sm`}
@@ -577,9 +718,21 @@ export function RouteDetails() {
                 key={route.id}
                 waypoints={route.waypoints}
                 roadGeometry={calculatedRoad?.geometry ?? null}
+                referenceTrack={provenance.preservedTrack ?? null}
+                correctionPoints={correctionPoints}
+                conditionPins={conditionPins}
+                draftPin={pickingConditionPin ? draftConditionPin : null}
                 userLocation={activeLocation?.coords ?? null}
                 nearbyRoutes={nearbyMapOverlays}
                 onSelectNearbyRoute={handleSelectNearbyRoute}
+                onMapClick={pickingCorrection || pickingConditionPin ? handleMapClick : undefined}
+                pickingHint={
+                  pickingCorrection
+                    ? 'Correction mode active: click the map to add proposed track pins.'
+                    : pickingConditionPin
+                      ? 'Condition pin mode active: click the map to place the report location.'
+                      : null
+                }
                 theme={theme}
                 height={430}
                 label={`Interactive map for ${normalizeDisplayText(route.title)}`}
@@ -591,9 +744,66 @@ export function RouteDetails() {
                     : isAuthor
                       ? 'Showing approximate waypoint corridor. Use Edit to calculate and save road geometry.'
                       : 'Showing approximate waypoint corridor. Road geometry is calculated when the route owner creates or edits this route.'}
+                  {' '}Use Download GPX track for offline fidelity — Google Maps may reroute onto faster paved roads.
                 </span>
               </div>
+              {isVerifiedTrail && (
+                <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ok)', fontWeight: 600 }}>
+                  Verified trail track — matches saved shaping points and cached geometry.
+                </p>
+              )}
+              {isTrailEstimate && (
+                <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--course)', fontWeight: 600 }}>
+                  Estimated trail corridor — path is unverified. Download the GPX and verify local forest/BLM maps before riding.
+                </p>
+              )}
             </div>
+
+            <RouteConfidencePanel
+              assessment={confidenceAssessment}
+              provenance={provenance}
+              referenceTrack={hasSavedRoadTrack ? calculatedRoad!.geometry : route.waypoints}
+              candidateTrack={calculatedRoad?.geometry ?? null}
+              canProposeCorrection={Boolean(activeUser)}
+              isLive={live}
+              isAuthor={isAuthor}
+              pickingCorrectionPoints={pickingCorrection}
+              correctionPoints={correctionPoints}
+              onTogglePickMode={(next) => {
+                setPickingCorrection(next);
+                if (next) setPickingConditionPin(false);
+              }}
+              onUndoCorrectionPoint={() => setCorrectionPoints((prev) => prev.slice(0, -1))}
+              onClearCorrectionPoints={() => setCorrectionPoints([])}
+              onSubmitCorrection={handleSubmitCorrection}
+            />
+
+            <RouteConditionsPanel
+              routeId={route.id}
+              waypoints={route.waypoints}
+              conditions={conditions}
+              loading={conditionsLoading}
+              supported={conditionsSupported}
+              loadError={conditionsError}
+              isLive={live}
+              activeUserId={activeUser?.id ?? null}
+              moderation={moderation}
+              pickedLocation={draftConditionPin}
+              pickingLocation={pickingConditionPin}
+              onTogglePickLocation={(next) => {
+                setPickingConditionPin(next);
+                if (next) setPickingCorrection(false);
+              }}
+              onSelectMapLocation={(pt) => {
+                setDraftConditionPin(pt);
+                setPickingConditionPin(false);
+              }}
+              onSubmitCondition={handleSubmitCondition}
+              onResolveCondition={handleResolveCondition}
+              onModerateCondition={handleModerateCondition}
+            />
+
+            <RideExtras route={route} />
 
             <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
               <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: 0 }}>
@@ -700,128 +910,20 @@ export function RouteDetails() {
           </div>
 
           <aside style={{ display: 'grid', gap: '1.25rem', minWidth: 0 }}>
-            <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
-              <h2 className="panel-title" style={{ marginBottom: 0 }}>Route telemetry</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.85rem' }}>
-                <div>
-                  <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Distance</div>
-                  <div className="font-display tabular" style={{ fontSize: '1.65rem', fontWeight: 800 }}>
-                    {formatDistance(route.distanceKm, distanceUnit)}
-                  </div>
-                </div>
-                <div>
-                  <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Est. ride time</div>
-                  <div className="font-display tabular" style={{ fontSize: '1.65rem', fontWeight: 800 }}>
-                    {formatDuration(route.durationMinutes)}
-                  </div>
-                </div>
-                <div>
-                  <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Elevation gain</div>
-                  <div className="font-display tabular" style={{ fontSize: '1.45rem', fontWeight: 800 }}>
-                    {route.elevationGainFt > 0 ? `+${formatElevation(route.elevationGainFt, distanceUnit)}` : '—'}
-                  </div>
-                </div>
-                <div>
-                  <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Peak elevation</div>
-                  <div className="font-display tabular" style={{ fontSize: '1.45rem', fontWeight: 800 }}>
-                    {route.peakElevationFt > 0 ? formatElevation(route.peakElevationFt, distanceUnit) : '—'}
-                  </div>
-                </div>
-                {surfaceLabel && (
-                  <div>
-                    <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Surface</div>
-                    <div className="font-display" style={{ fontSize: '1.35rem', fontWeight: 800, textTransform: 'uppercase' }}>
-                      {surfaceLabel}
-                    </div>
-                  </div>
-                )}
-                {difficultyLabel && (
-                  <div>
-                    <div className="telemetry-label" style={{ color: 'var(--ink-dim)' }}>Difficulty</div>
-                    <div className="font-display" style={{ fontSize: '1.35rem', fontWeight: 800, textTransform: 'uppercase' }}>
-                      {difficultyLabel}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {stats.distanceFromUserKm !== null && (
-                <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.75rem', fontSize: '0.88rem', color: 'var(--course)', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <Navigation size={14} aria-hidden="true" />
-                  <span className="tabular">
-                    {formatDistance(stats.distanceFromUserKm, distanceUnit, 1)} from {activeLocation?.label}
-                  </span>
-                </div>
-              )}
-
-              <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem', display: 'grid', gap: '0.5rem' }}>
-                {isVerifiedTrail && (
-                  <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ok)', fontWeight: 600 }}>
-                    Verified trail track — matches saved shaping points and cached geometry.
-                  </p>
-                )}
-                {isTrailEstimate && (
-                  <p role="note" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--course)', fontWeight: 600 }}>
-                    Estimated trail corridor — path is unverified. Download the GPX and verify local forest/BLM maps before riding.
-                  </p>
-                )}
-
-                {mapsSegments.length === 1 ? (
-                  <a href={mapsSegments[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                    <ExternalLink size={15} aria-hidden="true" />
-                    Open route in Google Maps
-                  </a>
-                ) : (
-                  <div style={{ display: 'grid', gap: '0.4rem' }}>
-                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--ink-muted)' }}>
-                      Segmented Google Maps ({mapsSegments.length} legs · preserves all {route.waypoints.length} stops)
-                    </div>
-                    {mapsSegments.map((seg) => (
-                      <a
-                        key={seg.index}
-                        href={seg.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={seg.index === 0 ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm'}
-                      >
-                        <ExternalLink size={14} aria-hidden="true" />
-                        {seg.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={handleDownloadGpx}
-                >
-                  <Download size={15} aria-hidden="true" />
-                  Download GPX track
-                </button>
-
-                <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--ink-dim)', lineHeight: 1.4 }}>
-                  Google Maps may reroute onto faster paved roads. Use the GPX track for precise route following.
-                </p>
-
-                <a href={googleToStartUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                  <Navigation size={15} aria-hidden="true" />
-                  Directions to start point
-                </a>
-              </div>
-
-              <div style={{ borderTop: '1px solid var(--line)', paddingTop: '0.85rem', fontSize: '0.8rem', color: 'var(--ink-muted)', display: 'grid', gap: '0.35rem' }} className="tabular">
-                <div><strong>Start:</strong> {formatCoord(route.startPoint)}</div>
-                <div><strong>End:</strong> {formatCoord(route.endPoint)}</div>
-                <div><strong>Stats:</strong> {!live && <>{stats.bookmarkCount} saved · </>}{stats.completionCount} completed</div>
-                {creator && (
-                  <div>
-                    <strong>Shared by:</strong> {creator.displayName}
-                    {creator.bike ? ` (${creator.bike})` : ''}
-                  </div>
-                )}
-              </div>
-            </div>
+            <RideBriefingPanel
+              route={route}
+              briefing={briefing}
+              distanceUnit={distanceUnit}
+              activeLocationLabel={activeLocation?.label ?? null}
+              mapsSegments={mapsSegments}
+              googleToStartUrl={googleToStartUrl}
+              onDownloadGpx={handleDownloadGpx}
+              creatorName={creator?.displayName}
+              creatorBike={creator?.bike || undefined}
+              showBookmarkCount={!live}
+              bookmarkCount={stats.bookmarkCount}
+              completionCount={stats.completionCount}
+            />
 
             <div className="panel" style={{ display: 'grid', gap: '0.85rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>

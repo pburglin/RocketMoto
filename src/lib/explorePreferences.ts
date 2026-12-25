@@ -1,5 +1,13 @@
 import type { LatLng, RouteTag } from '../types.ts';
 import type { ExploreSortOption, ExploreSurfaceFilter } from './explore.ts';
+import {
+  clampZoom,
+  isValidBounds,
+  isValidLatLng,
+  parseBoundsParam,
+  type ExploreBounds,
+  type ExploreViewMode,
+} from './exploreMap.ts';
 
 export const EXPLORE_PREFS_VERSION = 1;
 export const EXPLORE_PREFS_KEY_PREFIX = 'rocketmoto:explore-prefs:v1:';
@@ -20,6 +28,7 @@ export const EXPLORE_ALLOWED_TAGS: readonly RouteTag[] = [
 const ALLOWED_TAG_SET = new Set<string>(EXPLORE_ALLOWED_TAGS);
 const ALLOWED_SURFACES = new Set<ExploreSurfaceFilter>(['all', 'paved', 'mixed', 'gravel']);
 const ALLOWED_SORTS = new Set<ExploreSortOption>(['distance', 'routeDistance', 'popularity', 'newest']);
+const ALLOWED_VIEW_MODES = new Set<ExploreViewMode>(['split', 'list', 'map']);
 
 export type ExploreOriginPref =
   | { mode: 'manual'; label: string; coords: LatLng }
@@ -36,6 +45,10 @@ export interface PersistedExplorePrefs {
   sortBy: ExploreSortOption;
   hideCompleted: boolean;
   origin: ExploreOriginPref;
+  bounds?: ExploreBounds | null;
+  mapCenter?: LatLng | null;
+  mapZoom?: number | null;
+  viewMode?: ExploreViewMode;
 }
 
 export interface StorageLike {
@@ -55,6 +68,10 @@ export function defaultExplorePrefs(): PersistedExplorePrefs {
     sortBy: 'distance',
     hideCompleted: false,
     origin: null,
+    bounds: null,
+    mapCenter: null,
+    mapZoom: null,
+    viewMode: 'split',
   };
 }
 
@@ -140,6 +157,29 @@ export function validateExplorePrefs(raw: unknown): PersistedExplorePrefs | null
       ? (obj.sortBy as ExploreSortOption)
       : 'distance';
 
+  const bounds = isValidBounds(obj.bounds)
+    ? {
+        south: obj.bounds.south,
+        west: obj.bounds.west,
+        north: obj.bounds.north,
+        east: obj.bounds.east,
+      }
+    : null;
+
+  const mapCenter = isValidLatLng(obj.mapCenter)
+    ? { lat: obj.mapCenter.lat, lng: obj.mapCenter.lng }
+    : null;
+
+  const mapZoom =
+    typeof obj.mapZoom === 'number' && Number.isFinite(obj.mapZoom)
+      ? clampZoom(obj.mapZoom)
+      : null;
+
+  const viewMode =
+    typeof obj.viewMode === 'string' && ALLOWED_VIEW_MODES.has(obj.viewMode as ExploreViewMode)
+      ? (obj.viewMode as ExploreViewMode)
+      : 'split';
+
   return {
     version: EXPLORE_PREFS_VERSION,
     query,
@@ -150,6 +190,10 @@ export function validateExplorePrefs(raw: unknown): PersistedExplorePrefs | null
     sortBy,
     hideCompleted: Boolean(obj.hideCompleted),
     origin: sanitizeOrigin(obj.origin),
+    bounds,
+    mapCenter,
+    mapZoom,
+    viewMode,
   };
 }
 
@@ -206,7 +250,9 @@ export function hasExplicitExploreUrlParams(searchParams: URLSearchParams): bool
     searchParams.has('radius') ||
     searchParams.has('maxLen') ||
     searchParams.has('sort') ||
-    searchParams.has('hideDone')
+    searchParams.has('hideDone') ||
+    searchParams.has('bbox') ||
+    searchParams.has('view')
   );
 }
 
@@ -276,6 +322,15 @@ export function resolveInitialExplorePrefs(
   }
   if (searchParams.has('hideDone')) {
     next.hideCompleted = searchParams.get('hideDone') === '1';
+  }
+  if (searchParams.has('bbox')) {
+    next.bounds = parseBoundsParam(searchParams.get('bbox'));
+  }
+  if (searchParams.has('view')) {
+    const rawView = searchParams.get('view') as ExploreViewMode | null;
+    if (rawView && ALLOWED_VIEW_MODES.has(rawView)) {
+      next.viewMode = rawView;
+    }
   }
 
   return next;

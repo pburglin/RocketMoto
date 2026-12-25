@@ -1,0 +1,323 @@
+import { formatDifficultyLabel, formatSurfaceLabel } from './artwork.ts';
+import { estimateDurationMinutes, polylineDistanceKm } from './geo.ts';
+import {
+  isLoopTrack,
+  type RouteProvenanceMeta,
+  type SurfaceBreakdown,
+  type TechnicalSection,
+} from './routeConfidence.ts';
+import type { LatLng, RouteItem } from '../types.ts';
+
+export type RouteDirection = 'one_way' | 'out_and_back' | 'loop' | 'either';
+
+export interface ReconciledMetrics {
+  rideDistanceKm: number;
+  rideDurationMinutes: number;
+  source: 'cached_road' | 'route_record';
+  hasDistanceDiscrepancy: boolean;
+  hasDurationDiscrepancy: boolean;
+  storedDistanceKm: number;
+  storedDurationMinutes: number;
+  roadDistanceKm: number | null;
+  roadDurationMinutes: number | null;
+  travelToStartKm: number | null;
+  travelToStartEstMinutes: number | null;
+}
+
+export interface ElevationStats {
+  points: Array<{ distanceKm: number; elevationFt: number }>;
+  minFt: number;
+  maxFt: number;
+  gainFt: number;
+  lossFt: number;
+  totalDistanceKm: number;
+}
+
+export interface BriefingCoverageItem {
+  key:
+    | 'distance'
+    | 'duration'
+    | 'surface'
+    | 'difficulty'
+    | 'elevationGain'
+    | 'peakElevation'
+    | 'elevationProfile'
+    | 'direction'
+    | 'surfaceBreakdown'
+    | 'technicalSections';
+  label: string;
+  present: boolean;
+}
+
+export interface BriefingCoverageReport {
+  items: BriefingCoverageItem[];
+  presentCount: number;
+  totalCount: number;
+  percent: number;
+  meetsTarget: boolean;
+  targetPercent: number;
+}
+
+export interface RideBriefing {
+  metrics: ReconciledMetrics;
+  surfaceLabel: string | null;
+  difficultyLabel: string | null;
+  surfaceBreakdown: Array<{ key: string; label: string; percent: number }> | null;
+  elevationGainFt: number | null;
+  peakElevationFt: number | null;
+  elevationProfile: ElevationStats | null;
+  direction: RouteDirection | null;
+  directionLabel: string | null;
+  technicalSections: TechnicalSection[] | null;
+  coverage: BriefingCoverageReport;
+}
+
+export const BRIEFING_COVERAGE_TARGET_PERCENT = 95;
+
+const SURFACE_DISPLAY_ORDER: Array<{ key: keyof SurfaceBreakdown; label: string }> = [
+  { key: 'paved', label: 'Paved' },
+  { key: 'mixed', label: 'Mixed' },
+  { key: 'gravel', label: 'Gravel' },
+  { key: 'dirt', label: 'Dirt' },
+  { key: 'unknown', label: 'Unspecified' },
+];
+
+export function formatDirectionLabel(dir: RouteDirection | null): string | null {
+  switch (dir) {
+    case 'loop':
+      return 'Loop';
+    case 'out_and_back':
+      return 'Out & back';
+    case 'one_way':
+      return 'One-way';
+    case 'either':
+      return 'Either direction';
+    default:
+      return null;
+  }
+}
+
+/**
+ * Canonical reconciliation of ride distance & duration shared by RouteCard and
+ * RouteDetails. Separates travel-to-start from ride telemetry and flags
+ * discrepancies whenever cached road geometry disagrees materially with stored values.
+ */
+export function reconcileBriefingMetrics(
+  route: Pick<RouteItem, 'distanceKm' | 'durationMinutes' | 'surface' | 'waypoints'>,
+  road: { geometry: LatLng[]; distanceKm: number; durationMinutes: number } | null | undefined,
+  distanceFromUserKm: number | null,
+): ReconciledMetrics {
+  const storedDistanceKm = Number.isFinite(route.distanceKm) && route.distanceKm > 0 ? route.distanceKm : 0;
+  const storedDurationMinutes =
+    Number.isFinite(route.durationMinutes) && route.durationMinutes > 0 ? route.durationMinutes : 0;
+
+  const hasValidRoad =
+    Boolean(road) &&
+    Array.isArray(road?.geometry) &&
+    road!.geometry.length >= 2 &&
+    Number.isFinite(road!.distanceKm) &&
+    road!.distanceKm > 0 &&
+    Number.isFinite(road!.durationMinutes) &&
+    road!.durationMinutes > 0;
+
+  const roadDistanceKm = hasValidRoad ? Number(road!.distanceKm.toFixed(1)) : null;
+  const roadDurationMinutes = hasValidRoad ? Math.max(1, Math.round(road!.durationMinutes)) : null;
+
+  const distDelta = roadDistanceKm !== null ? Math.abs(roadDistanceKm - storedDistanceKm) : 0;
+  const distRel = storedDistanceKm > 0 ? distDelta / storedDistanceKm : 0;
+  const hasDistanceDiscrepancy =
+    roadDistanceKm !== null && storedDistanceKm > 0 && distDelta > 1.0 && distRel > 0.1;
+
+  const durDelta = roadDurationMinutes !== null ? Math.abs(roadDurationMinutes - storedDurationMinutes) : 0;
+  const durRel = storedDurationMinutes > 0 ? durDelta / storedDurationMinutes : 0;
+  const hasDurationDiscrepancy =
+    roadDurationMinutes !== null && storedDurationMinutes > 0 && durDelta > 10 && durRel > 0.15;
+
+  const rideDistanceKm = storedDistanceKm > 0
+    ? storedDistanceKm
+    : roadDistanceKm ?? Number(polylineDistanceKm(route.waypoints).toFixed(1));
+  const rideDurationMinutes = storedDurationMinutes > 0
+    ? storedDurationMinutes
+    : roadDurationMinutes ?? estimateDurationMinutes(rideDistanceKm, route.surface);
+
+  const travelToStartKm =
+    distanceFromUserKm !== null && Number.isFinite(distanceFromUserKm) && distanceFromUserKm >= 0
+      ? distanceFromUserKm
+      : null;
+  // Rough highway connector estimate (~75 km/h avg) labeled clearly as travel estimate.
+  const travelToStartEstMinutes =
+    travelToStartKm !== null && travelToStartKm >= 0.5
+      ? Math.max(2, Math.round((travelToStartKm / 75) * 60))
+      : null;
+
+  return {
+    rideDistanceKm,
+    rideDurationMinutes,
+    source: hasValidRoad && storedDistanceKm === 0 ? 'cached_road' : 'route_record',
+    hasDistanceDiscrepancy,
+    hasDurationDiscrepancy,
+    storedDistanceKm,
+    storedDurationMinutes,
+    roadDistanceKm,
+    roadDurationMinutes,
+    travelToStartKm,
+    travelToStartEstMinutes,
+  };
+}
+
+export function buildElevationStats(
+  rawProfile: Array<{ distanceKm: number; elevationFt: number }> | null | undefined,
+): ElevationStats | null {
+  if (!Array.isArray(rawProfile) || rawProfile.length < 2) return null;
+  const clean = rawProfile
+    .filter(
+      (pt) =>
+        pt &&
+        typeof pt.distanceKm === 'number' &&
+        typeof pt.elevationFt === 'number' &&
+        Number.isFinite(pt.distanceKm) &&
+        Number.isFinite(pt.elevationFt) &&
+        pt.distanceKm >= 0,
+    )
+    .sort((a, b) => a.distanceKm - b.distanceKm);
+
+  if (clean.length < 2) return null;
+
+  let minFt = clean[0].elevationFt;
+  let maxFt = clean[0].elevationFt;
+  let gainFt = 0;
+  let lossFt = 0;
+  for (let i = 1; i < clean.length; i += 1) {
+    const ele = clean[i].elevationFt;
+    if (ele < minFt) minFt = ele;
+    if (ele > maxFt) maxFt = ele;
+    const delta = ele - clean[i - 1].elevationFt;
+    if (delta >= 3) gainFt += delta;
+    else if (delta <= -3) lossFt += Math.abs(delta);
+  }
+  const totalDistanceKm = clean[clean.length - 1].distanceKm;
+  if (totalDistanceKm <= 0) return null;
+
+  return {
+    points: clean,
+    minFt: Math.round(minFt),
+    maxFt: Math.round(maxFt),
+    gainFt: Math.round(gainFt),
+    lossFt: Math.round(lossFt),
+    totalDistanceKm,
+  };
+}
+
+export function formatSurfaceBreakdownList(
+  raw: SurfaceBreakdown | null | undefined,
+): Array<{ key: string; label: string; percent: number }> | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const list: Array<{ key: string; label: string; percent: number }> = [];
+  let sum = 0;
+  for (const entry of SURFACE_DISPLAY_ORDER) {
+    const value = raw[entry.key];
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0 && value <= 100) {
+      const pct = Math.round(value);
+      list.push({ key: entry.key, label: entry.label, percent: pct });
+      sum += value;
+    }
+  }
+  if (list.length === 0 || sum < 95 || sum > 105) return null;
+  return list;
+}
+
+export function resolveRouteDirection(
+  points: LatLng[],
+  documented: RouteDirection | null | undefined,
+): RouteDirection | null {
+  if (documented) return documented;
+  // Derive ONLY 'loop' when geometry strongly closes back onto the start.
+  // Never guess 'one_way' vs 'out_and_back' without explicit metadata.
+  if (isLoopTrack(points)) return 'loop';
+  return null;
+}
+
+/**
+ * Builds an evidence-only ride briefing. Unsupported fields are returned as null
+ * so the UI suppresses them instead of fabricating values.
+ */
+export function buildRideBriefing(
+  route: Pick<
+    RouteItem,
+    'distanceKm' | 'durationMinutes' | 'surface' | 'difficulty' | 'elevationGainFt' | 'peakElevationFt' | 'waypoints'
+  >,
+  options: {
+    road?: { geometry: LatLng[]; distanceKm: number; durationMinutes: number } | null;
+    distanceFromUserKm?: number | null;
+    provenance?: RouteProvenanceMeta;
+  } = {},
+): RideBriefing {
+  const provenance = options.provenance ?? {};
+  const metrics = reconcileBriefingMetrics(
+    route,
+    options.road ?? null,
+    options.distanceFromUserKm ?? null,
+  );
+  const surfaceLabel = formatSurfaceLabel(route.surface);
+  const difficultyLabel = formatDifficultyLabel(route.difficulty);
+  const surfaceBreakdown = formatSurfaceBreakdownList(provenance.surfaceBreakdown);
+  const elevationProfile = buildElevationStats(provenance.elevationProfile);
+  const elevationGainFt = route.elevationGainFt > 0
+    ? Math.round(route.elevationGainFt)
+    : elevationProfile && elevationProfile.gainFt > 0
+      ? elevationProfile.gainFt
+      : null;
+  const peakElevationFt = route.peakElevationFt > 0
+    ? Math.round(route.peakElevationFt)
+    : elevationProfile && elevationProfile.maxFt > 0
+      ? elevationProfile.maxFt
+      : null;
+
+  const activePoints = options.road?.geometry?.length
+    ? options.road.geometry
+    : route.waypoints;
+  const direction = resolveRouteDirection(activePoints, provenance.direction);
+  const directionLabel = formatDirectionLabel(direction);
+  const technicalSections =
+    provenance.technicalSections && provenance.technicalSections.length > 0
+      ? provenance.technicalSections
+      : null;
+
+  const items: BriefingCoverageItem[] = [
+    { key: 'distance', label: 'Distance', present: metrics.rideDistanceKm > 0 },
+    { key: 'duration', label: 'Est. ride time', present: metrics.rideDurationMinutes > 0 },
+    { key: 'surface', label: 'Surface', present: Boolean(surfaceLabel) },
+    { key: 'difficulty', label: 'Difficulty', present: Boolean(difficultyLabel) },
+    { key: 'elevationGain', label: 'Elevation gain', present: elevationGainFt !== null },
+    { key: 'peakElevation', label: 'Peak elevation', present: peakElevationFt !== null },
+    { key: 'elevationProfile', label: 'Elevation profile', present: elevationProfile !== null },
+    { key: 'direction', label: 'Direction', present: direction !== null },
+    { key: 'surfaceBreakdown', label: 'Surface breakdown', present: surfaceBreakdown !== null },
+    { key: 'technicalSections', label: 'Technical sections', present: technicalSections !== null },
+  ];
+
+  const presentCount = items.filter((i) => i.present).length;
+  const totalCount = items.length;
+  const percent = Math.round((presentCount / totalCount) * 100);
+
+  return {
+    metrics,
+    surfaceLabel,
+    difficultyLabel,
+    surfaceBreakdown,
+    elevationGainFt,
+    peakElevationFt,
+    elevationProfile,
+    direction,
+    directionLabel,
+    technicalSections,
+    coverage: {
+      items,
+      presentCount,
+      totalCount,
+      percent,
+      meetsTarget: percent >= BRIEFING_COVERAGE_TARGET_PERCENT,
+      targetPercent: BRIEFING_COVERAGE_TARGET_PERCENT,
+    },
+  };
+}

@@ -312,6 +312,12 @@ test('loadMinimalState avoids global routes, route_stages, activity, and all-use
     },
     rpc(name: string) {
       touched.push(`rpc:${name}`);
+      if (name === 'current_rider_profile') {
+        return Promise.resolve({
+          data: [{ id: 'u-1', username: 'maya', created_at: '2025-01-01T00:00:00Z', avatar_url: null, location: null, theme: 'dark', distance_unit: 'mi' }],
+          error: null,
+        });
+      }
       return Promise.resolve({ data: [], error: null });
     },
   };
@@ -322,10 +328,29 @@ test('loadMinimalState avoids global routes, route_stages, activity, and all-use
   assert.equal(guest.routes.length, 0);
 
   const authed = await loadMinimalState(fakeClient as never, { id: 'u-1', created_at: '2025-01-01T00:00:00Z', user_metadata: {} } as never);
-  assert.deepEqual(touched, ['users']);
+  assert.deepEqual(touched, ['rpc:current_rider_profile']);
   assert.equal(authed.activeUserId, 'u-1');
   assert.equal(authed.users.length, 1);
   assert.equal(authed.routes.length, 0);
+
+  // Missing current_rider_profile RPC falls back to owner row on public.users.
+  const fallbackTouched: string[] = [];
+  const legacyClient = {
+    ...fakeClient,
+    from(table: string) {
+      fallbackTouched.push(table);
+      return fakeClient.from(table);
+    },
+    rpc(name: string) {
+      fallbackTouched.push(`rpc:${name}`);
+      return Promise.resolve({ data: null, error: { code: 'PGRST202', message: 'Missing function' } });
+    },
+  };
+  const fallback = await loadMinimalState(legacyClient as never, { id: 'u-1', created_at: '2025-01-01T00:00:00Z', user_metadata: {} } as never);
+  assert.deepEqual(fallbackTouched, ['rpc:current_rider_profile', 'users']);
+  assert.equal(fallback.activeUserId, 'u-1');
+  assert.equal(fallback.users.length, 1);
+  assert.equal(fallback.routes.length, 0);
 });
 
 test('mid-flight filter reset discards stale append, clears loadingMore, and allows retry after error', async () => {

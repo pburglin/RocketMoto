@@ -1,7 +1,7 @@
 import { live } from '../lib/backend';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertTriangle, MapPin, RefreshCw, Route, Trash2, Undo2 } from 'lucide-react';
+import { AlertTriangle, MapPin, RefreshCw, Route, Trash2, Undo2, Upload } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteMap } from '../components/RouteMap';
 import {
@@ -15,6 +15,16 @@ import {
 import { ART_OPTIONS, pickRouteIllustration } from '../lib/artwork';
 import { buildRoadCachePayload } from '../lib/polyline';
 import { loadRouteRoadCache } from '../lib/roadCache';
+import { loadRouteProvenanceMeta } from '../lib/routeExtrasLoader';
+import {
+  MAX_GPX_BYTES,
+  detectNavigationDeviations,
+  parseGpxXml,
+  sanitizeHttpsUrl,
+  type RouteProvenanceMeta,
+  type SurfaceBreakdown,
+  type TechnicalSection,
+} from '../lib/routeConfidence';
 import { isTrailRoute, shouldPreserveVerifiedTrail } from '../lib/trailFidelity';
 import {
   fetchRoadRoute,
@@ -24,6 +34,7 @@ import {
   type RoadRouteResult,
 } from '../lib/routing';
 import type { LatLng, RouteItem, RouteTag, SurfaceType } from '../types';
+import '../styles/ride-briefing.css';
 
 const ALL_TAGS: RouteTag[] = [
   'curves',
@@ -75,6 +86,27 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const [endQuery, setEndQuery] = useState('');
   const [geoMsg, setGeoMsg] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  // RM-101 & RM-107 provenance / GPX preservation / briefing metadata
+  const [gpxMsg, setGpxMsg] = useState<string | null>(null);
+  const [gpxError, setGpxError] = useState<string | null>(null);
+  const [importedFromGpx, setImportedFromGpx] = useState(false);
+  const [importedAt, setImportedAt] = useState<string | null>(null);
+  const [originalFilename, setOriginalFilename] = useState<string | null>(null);
+  const [preservedTrack, setPreservedTrack] = useState<LatLng[] | null>(null);
+  const [elevationProfile, setElevationProfile] = useState<Array<{ distanceKm: number; elevationFt: number }> | null>(null);
+  const [provenanceSource, setProvenanceSource] = useState('');
+  const [provenanceUrl, setProvenanceUrl] = useState('');
+  const [direction, setDirection] = useState<'' | 'one_way' | 'out_and_back' | 'loop' | 'either'>('');
+  const [pavedPct, setPavedPct] = useState('');
+  const [mixedPct, setMixedPct] = useState('');
+  const [gravelPct, setGravelPct] = useState('');
+  const [dirtPct, setDirtPct] = useState('');
+  const [unknownPct, setUnknownPct] = useState('');
+  const [technicalSections, setTechnicalSections] = useState<TechnicalSection[]>([]);
+  const [newTechLabel, setNewTechLabel] = useState('');
+  const [newTechMilepost, setNewTechMilepost] = useState('');
+  const [newTechDesc, setNewTechDesc] = useState('');
+  const [loadedProvenance, setLoadedProvenance] = useState<RouteProvenanceMeta>({});
 
   const routingAbortRef = useRef<AbortController | null>(null);
   const cacheAbortRef = useRef<AbortController | null>(null);
@@ -156,6 +188,28 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
             setCacheLoading(false);
           }
         });
+      loadRouteProvenanceMeta(existing.id, { signal: controller.signal, localFallback: existing })
+        .then((meta) => {
+          if (cancelled || controller.signal.aborted) return;
+          setLoadedProvenance(meta);
+          setImportedFromGpx(Boolean(meta.importedFromGpx));
+          setImportedAt(meta.importedAt ?? null);
+          setOriginalFilename(meta.originalFilename ?? null);
+          setPreservedTrack(meta.preservedTrack ?? null);
+          setElevationProfile(meta.elevationProfile ?? null);
+          setProvenanceSource(meta.provenanceSource ?? '');
+          setProvenanceUrl(meta.provenanceUrl ?? '');
+          setDirection(meta.direction ?? '');
+          setPavedPct(meta.surfaceBreakdown?.paved !== undefined ? String(meta.surfaceBreakdown.paved) : '');
+          setMixedPct(meta.surfaceBreakdown?.mixed !== undefined ? String(meta.surfaceBreakdown.mixed) : '');
+          setGravelPct(meta.surfaceBreakdown?.gravel !== undefined ? String(meta.surfaceBreakdown.gravel) : '');
+          setDirtPct(meta.surfaceBreakdown?.dirt !== undefined ? String(meta.surfaceBreakdown.dirt) : '');
+          setUnknownPct(meta.surfaceBreakdown?.unknown !== undefined ? String(meta.surfaceBreakdown.unknown) : '');
+          setTechnicalSections(meta.technicalSections ?? []);
+        })
+        .catch(() => {
+          // Ignore provenance read failures on edit load.
+        });
       return () => {
         cancelled = true;
         controller.abort();
@@ -209,6 +263,13 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     () => estimateDurationMinutes(previewDistanceKm, surface),
     [previewDistanceKm, surface],
   );
+
+  const gpxDeviation = useMemo(() => {
+    if (!preservedTrack || preservedTrack.length < 2) return null;
+    const candidate = activeCalculatedRoad?.geometry ?? waypoints;
+    if (candidate.length < 2) return null;
+    return detectNavigationDeviations(preservedTrack, candidate);
+  }, [preservedTrack, activeCalculatedRoad, waypoints]);
 
   if (live && !state.stageSupport) {
     return (
@@ -275,6 +336,84 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     setGeoMsg(`Placed start (${startMatch.label}) and end (${endMatch.label}). Click the map to refine intermediate waypoints.`);
   };
 
+  const handleGpxFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const input = e.target;
+    const file = input.files?.[0];
+    setGpxMsg(null);
+    setGpxError(null);
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.gpx') && !file.type.includes('gpx') && !file.type.includes('xml')) {
+      input.value = '';
+      setGpxError('Select a valid .gpx file. Route was not modified.');
+      return;
+    }
+    if (file.size > MAX_GPX_BYTES) {
+      input.value = '';
+      setGpxError('GPX file exceeds the 5 MB safety limit. Route was not modified.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      input.value = '';
+      if (typeof reader.result !== 'string') {
+        setGpxError('Could not read GPX file contents. Route was not modified.');
+        return;
+      }
+      const parsed = parseGpxXml(reader.result);
+      if (!parsed.ok) {
+        setGpxError(`${parsed.error} Route was not modified.`);
+        return;
+      }
+      updateWaypoints(() => parsed.shapingWaypoints);
+      setPreservedTrack(parsed.trackPoints);
+      setImportedFromGpx(true);
+      setImportedAt(new Date().toISOString());
+      setOriginalFilename(file.name.slice(0, 120));
+      if (!provenanceSource.trim()) {
+        setProvenanceSource(`Imported GPX (${file.name.slice(0, 80)})`);
+      }
+      if (!title.trim() && parsed.name) {
+        setTitle(parsed.name);
+      }
+      if (!description.trim() && parsed.description) {
+        setDescription(parsed.description);
+      }
+      if (parsed.isLoop && !direction) {
+        setDirection('loop');
+      }
+      if (parsed.hasElevationData) {
+        setElevationProfile(parsed.elevationProfile);
+        setElevationGainFt(String(parsed.elevationGainFt));
+        setPeakElevationFt(String(parsed.peakElevationFt));
+      }
+      setGpxMsg(
+        `Preserved ${parsed.trackPoints.length} GPX track points (${parsed.distanceKm.toFixed(1)} km${parsed.isLoop ? ', loop detected' : ''}${parsed.hasElevationData ? ', elevation profile extracted' : ', no elevation data in file'}). Saving keeps verification off until reviewed.`,
+      );
+    };
+    reader.onerror = () => {
+      input.value = '';
+      setGpxError('Failed to read the selected GPX file. Route was not modified.');
+    };
+    reader.readAsText(file);
+  };
+
+  const handleAddTechnicalSection = () => {
+    const label = newTechLabel.trim();
+    if (!label) return;
+    setTechnicalSections((prev) => [
+      ...prev,
+      {
+        id: `tech-${Date.now()}-${prev.length + 1}`,
+        label: label.slice(0, 100),
+        milepost: newTechMilepost.trim() ? newTechMilepost.trim().slice(0, 40) : undefined,
+        description: newTechDesc.trim() ? newTechDesc.trim().slice(0, 240) : undefined,
+      },
+    ]);
+    setNewTechLabel('');
+    setNewTechMilepost('');
+    setNewTechDesc('');
+  };
+
   const handleCalculateRoad = async () => {
     cancelRouting();
     const seq = routingSeqRef.current;
@@ -304,6 +443,10 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const persistRoute = async (opts: { allowApproximate?: boolean } = {}) => {
     setFormError(null);
 
+    if (gpxError) {
+      setFormError('Resolve or dismiss the rejected GPX import error before saving.');
+      return;
+    }
     if (!title.trim()) {
       setFormError('Enter a route title.');
       return;
@@ -381,6 +524,51 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     });
 
     const chosenArtwork = hasCustomArtwork ? heroImage : recommendedArtwork;
+    const rawProvenanceUrl = provenanceUrl.trim();
+    const safeProvenanceUrl = rawProvenanceUrl ? sanitizeHttpsUrl(rawProvenanceUrl) : null;
+    if (rawProvenanceUrl && !safeProvenanceUrl) {
+      setFormError('Provenance source URL must start with https://.');
+      return;
+    }
+
+    const sbCandidate: SurfaceBreakdown = {};
+    let sbEntered = false;
+    for (const [key, raw] of [
+      ['paved', pavedPct],
+      ['mixed', mixedPct],
+      ['gravel', gravelPct],
+      ['dirt', dirtPct],
+    ] as const) {
+      if (raw.trim() !== '') {
+        sbEntered = true;
+        const val = Number(raw);
+        if (!Number.isFinite(val) || val < 0 || val > 100) {
+          setFormError('Surface breakdown percentages must be between 0 and 100.');
+          return;
+        }
+        if (val > 0) sbCandidate[key] = val;
+      }
+    }
+    if (sbEntered && unknownPct.trim() !== '') {
+      const val = Number(unknownPct);
+      const enteredSum = Object.values(sbCandidate).reduce((acc, v) => acc + (v ?? 0), 0);
+      if (Number.isFinite(val) && val > 0 && val <= 100 && enteredSum < 95) {
+        sbCandidate.unknown = val;
+      }
+    }
+    let surfaceBreakdown: SurfaceBreakdown | null = null;
+    if (sbEntered) {
+      const sum = Object.values(sbCandidate).reduce((acc, v) => acc + (v ?? 0), 0);
+      if (sum < 95 || sum > 105) {
+        setFormError(`Surface breakdown must total ~100% (currently ${sum}%). Leave blank if unknown.`);
+        return;
+      }
+      surfaceBreakdown = sbCandidate;
+    }
+
+    const preserveVerified =
+      mode === 'edit' && existing?.trailVerified === true && waypointsUnchanged && !hasManualCalculation;
+
     const payload = {
       title: title.trim(),
       shortTitle: shortTitle.trim() || title.trim().slice(0, 28),
@@ -399,13 +587,25 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       endPoint: waypoints[waypoints.length - 1],
       heroImage: chosenArtwork,
       hasCustomArtwork,
-      heroObjectPosition: '75% 60%',
+      heroObjectPosition: existing?.heroObjectPosition || '75% 60%',
       tags: Array.from(tags),
       // Never allow arbitrary client creation of trailVerified=true; preserve only when
       // editing metadata on an already-verified route with unchanged waypoints.
       ...(mode === 'edit' && existing?.trailVerified === true && waypointsUnchanged && !hasManualCalculation
         ? { trailVerified: true }
         : { trailVerified: false }),
+      ...(preserveVerified && loadedProvenance.verifiedAt ? { verifiedAt: loadedProvenance.verifiedAt } : {}),
+      ...(preserveVerified && loadedProvenance.verificationNote ? { verificationNote: loadedProvenance.verificationNote } : {}),
+      ...(provenanceSource.trim() ? { provenanceSource: provenanceSource.trim().slice(0, 160) } : {}),
+      ...(safeProvenanceUrl ? { provenanceUrl: safeProvenanceUrl } : {}),
+      ...(importedFromGpx ? { importedFromGpx: true } : {}),
+      ...(importedAt ? { importedAt } : {}),
+      ...(originalFilename ? { originalFilename } : {}),
+      ...(preservedTrack && preservedTrack.length >= 2 ? { preservedTrack } : {}),
+      ...(elevationProfile && elevationProfile.length >= 2 ? { elevationProfile } : {}),
+      ...(surfaceBreakdown ? { surfaceBreakdown } : {}),
+      ...(direction ? { direction } : {}),
+      ...(technicalSections.length > 0 ? { technicalSections } : {}),
       ...(roadCachePayload !== undefined ? { roadCache: roadCachePayload } : {}),
     };
 
@@ -503,15 +703,66 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
               Address lookup runs only on click via OpenStreetMap Nominatim (no autocomplete). Road geometry is calculated once on create or waypoint edit (sending ordered waypoints to router.project-osrm.org) and cached for all riders so viewing routes never calls OSRM.
             </p>
 
+            <div className="rm-gpx-box">
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                <strong style={{ fontSize: '0.86rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Upload size={14} aria-hidden="true" />
+                  Import GPX track (preserves original geometry)
+                </strong>
+                {preservedTrack && preservedTrack.length >= 2 && (
+                  <span className="rm-conf-badge rm-conf-badge--calculated_route">
+                    GPX preserved · {preservedTrack.length} pts
+                  </span>
+                )}
+              </div>
+              <input
+                id="route-gpx-file"
+                type="file"
+                accept=".gpx,application/gpx+xml,text/xml"
+                onChange={handleGpxFileUpload}
+                aria-label="Import GPX track file"
+              />
+              {gpxMsg && <p role="status" style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ok)' }}>{gpxMsg}</p>}
+              {gpxError && (
+                <div role="alert" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                  <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--danger)', flex: '1 1 200px' }}>{gpxError}</p>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setGpxError(null)}
+                  >
+                    Dismiss
+                  </button>
+                </div>
+              )}
+            </div>
+
             <RouteMap
               waypoints={waypoints}
               roadGeometry={activeCalculatedRoad?.geometry ?? null}
+              referenceTrack={preservedTrack}
               interactive
               theme={theme}
               height={390}
               onMapClick={(pt) => updateWaypoints((prev) => [...prev, pt])}
               label="Interactive route builder map"
             />
+
+            {gpxDeviation && (
+              <div
+                className={`rm-deviation-box${gpxDeviation.hasDeviation ? '' : ' rm-deviation-box--ok'}`}
+                role={gpxDeviation.hasDeviation ? 'alert' : 'note'}
+              >
+                <strong>
+                  {gpxDeviation.bypassDetected
+                    ? 'Bypass / deviation vs preserved GPX'
+                    : gpxDeviation.hasDeviation
+                      ? 'Deviation vs preserved GPX'
+                      : 'Matches preserved GPX track'}
+                </strong>
+                <span style={{ color: 'var(--ink-muted)' }}>{gpxDeviation.summary}</span>
+              </div>
+            )}
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
               <div className="tabular" style={{ fontSize: '0.9rem', color: 'var(--ink-muted)' }}>
@@ -730,6 +981,90 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
                 onChange={(e) => setPeakElevationFt(e.target.value)}
               />
             </div>
+          </div>
+
+          <div className="field">
+            <label htmlFor="route-direction">Direction (optional)</label>
+            <select
+              id="route-direction"
+              className="select"
+              value={direction}
+              onChange={(e) => setDirection(e.target.value as '' | 'one_way' | 'out_and_back' | 'loop' | 'either')}
+            >
+              <option value="">Not specified</option>
+              <option value="one_way">One-way</option>
+              <option value="out_and_back">Out &amp; back</option>
+              <option value="loop">Loop</option>
+              <option value="either">Either direction</option>
+            </select>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.65rem' }}>
+            <div className="field">
+              <label htmlFor="route-prov-source">Provenance source (optional)</label>
+              <input
+                id="route-prov-source"
+                type="text"
+                className="input"
+                value={provenanceSource}
+                onChange={(e) => setProvenanceSource(e.target.value)}
+                placeholder="e.g. USFS MVUM / Rider GPX"
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="route-prov-url">Source URL (HTTPS, optional)</label>
+              <input
+                id="route-prov-url"
+                type="url"
+                className="input"
+                value={provenanceUrl}
+                onChange={(e) => setProvenanceUrl(e.target.value)}
+                placeholder="https://..."
+              />
+            </div>
+          </div>
+
+          <div className="field">
+            <label>Documented surface breakdown % (optional, must total ~100%)</label>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '0.45rem' }}>
+              <input type="number" min="0" max="100" className="input" placeholder="Paved" aria-label="Paved percentage" value={pavedPct} onChange={(e) => setPavedPct(e.target.value)} />
+              <input type="number" min="0" max="100" className="input" placeholder="Mixed" aria-label="Mixed percentage" value={mixedPct} onChange={(e) => setMixedPct(e.target.value)} />
+              <input type="number" min="0" max="100" className="input" placeholder="Gravel" aria-label="Gravel percentage" value={gravelPct} onChange={(e) => setGravelPct(e.target.value)} />
+              <input type="number" min="0" max="100" className="input" placeholder="Dirt" aria-label="Dirt percentage" value={dirtPct} onChange={(e) => setDirtPct(e.target.value)} />
+            </div>
+          </div>
+
+          <div className="field">
+            <label>Technical sections (optional, evidence-only)</label>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 110px', gap: '0.45rem' }}>
+              <input type="text" className="input" placeholder="Section label (e.g. Creek crossing)" value={newTechLabel} onChange={(e) => setNewTechLabel(e.target.value)} />
+              <input type="text" className="input" placeholder="Milepost" value={newTechMilepost} onChange={(e) => setNewTechMilepost(e.target.value)} />
+            </div>
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+              <input type="text" className="input" style={{ flex: '1 1 200px' }} placeholder="Short guidance note (optional)" value={newTechDesc} onChange={(e) => setNewTechDesc(e.target.value)} />
+              <button type="button" className="btn btn-secondary btn-sm" onClick={handleAddTechnicalSection} disabled={!newTechLabel.trim()}>
+                Add section
+              </button>
+            </div>
+            {technicalSections.length > 0 && (
+              <ul className="rm-tech-list">
+                {technicalSections.map((sec) => (
+                  <li key={sec.id} className="rm-tech-item">
+                    <div className="rm-tech-head">
+                      <strong>{sec.label}{sec.milepost ? ` (${sec.milepost})` : ''}</strong>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => setTechnicalSections((prev) => prev.filter((item) => item.id !== sec.id))}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                    {sec.description && <span style={{ color: 'var(--ink-muted)' }}>{sec.description}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className="field">

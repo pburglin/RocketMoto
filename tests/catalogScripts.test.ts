@@ -1,0 +1,487 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  RM107_COVERAGE_FIELDS,
+  RM107_COVERAGE_TARGET_PERCENT,
+  buildSafePublicLiveIndex,
+  computeRm107CoverageSummary,
+  evaluateRm107RouteCoverage,
+  findDuplicateGroups,
+  hasValidSurfaceBreakdown,
+  hasValidTechnicalSections,
+  isLoopTrack,
+  reconcileEntriesAgainstCatalog,
+} from '../scripts/catalog-reconcile.mjs';
+import {
+  buildExistingIndex,
+  evaluateCandidateOffline,
+  extractLiveIndexFromData,
+  parseBaselineCsvRows,
+  parseSqlDraftRows,
+} from '../scripts/catalog-validate-candidates.mjs';
+import {
+  BRIEFING_COVERAGE_TARGET_PERCENT,
+  buildRideBriefing,
+} from '../src/lib/rideBriefing.ts';
+
+const SYNTH_START = { lat: 34.1000, lng: -112.1000 };
+const SYNTH_END = { lat: 34.4000, lng: -112.3000 };
+const SYNTH_LOOP = [
+  { lat: 34.1000, lng: -112.1000 },
+  { lat: 34.1150, lng: -112.1000 },
+  { lat: 34.1150, lng: -112.0850 },
+  { lat: 34.1005, lng: -112.0995 },
+];
+
+function makeCandidate(overrides = {}) {
+  return {
+    state: 'AZ',
+    title: 'Synthetic Canyon Loop',
+    start: { ...SYNTH_START },
+    end: { ...SYNTH_END },
+    via: [],
+    waypoints: [],
+    sources: ['https://motorcycleroads.com/synthetic-canyon'],
+    photos: [
+      'https://commons.wikimedia.org/wiki/File:Synthetic_1.jpg',
+      'https://commons.wikimedia.org/wiki/File:Synthetic_2.jpg',
+    ],
+    commonsPages: [],
+    ...overrides,
+  };
+}
+
+test('buildSafePublicLiveIndex derives strictly allowlisted public live rows and excludes private/raw fields', () => {
+  const index = buildSafePublicLiveIndex(
+    [
+      {
+        id: 'route-b',
+        title: 'Synthetic Ridge\nPass',
+        state: 'az',
+        start: { lat: 34.2, lng: -111.5 },
+        end: { lat: 34.5, lng: -111.8 },
+        effectiveWaypoints: [
+          { lat: 34.2, lng: -111.5 },
+          { lat: 34.3, lng: -111.6 },
+          { lat: 34.5, lng: -111.8 },
+        ],
+        surface: 'Paved',
+        difficulty: 'moderate',
+        distanceKm: 52.346,
+        durationMinutes: 64.6,
+        hasStageRow: true,
+        stageAligned: true,
+        hasCache: true,
+        cacheAligned: true,
+        photoCount: 2,
+        sources: ['https://motorcycleroads.com/synthetic-ridge'],
+        trailVerified: false,
+        tags: ['Curves', 'curves', ' scenic\t '],
+        // Poison fields that must never enter the safe public live index:
+        created_by: '00000000-0000-0000-0000-000000000001',
+        uploaded_by: '00000000-0000-0000-0000-000000000002',
+        email: 'rider@example.invalid',
+        description: 'Private-ish free text rider@example.invalid',
+        roadNotes: 'User note',
+        photoUrls: ['https://example.invalid/photo.jpg?token=abc'],
+        polyline: 'encoded_polyline_blob',
+        comments: ['secret comment'],
+        reports: ['report detail'],
+      },
+      {
+        id: 'route-a',
+        title: 'Synthetic Desert Run',
+        state: 'UT',
+        start: { lat: 38.1, lng: -110.2 },
+        end: { lat: 38.4, lng: -110.5 },
+        waypointCount: 2,
+        surface: 'invalid-surface',
+        difficulty: 'unknown-diff',
+        distanceKm: -5,
+        durationMinutes: 0,
+        hasStageRow: false,
+        stageAligned: false,
+        hasCache: false,
+        cacheAligned: false,
+        photoCount: 0,
+        hasRiderSource: false,
+        trailVerified: false,
+        tags: [],
+      },
+    ],
+    {
+      baselineIds: new Set(['route-a']),
+      generatedAt: '2026-12-24T00:00:00.000Z',
+      complete: true,
+    },
+  );
+
+  assert.equal(index.schemaVersion, 1);
+  assert.equal(index.source, 'public_get_routes');
+  assert.equal(index.complete, true);
+  assert.equal(index.routeCount, 2);
+  assert.equal(index.uniqueIdCount, 2);
+  assert.equal(index.duplicateIdCount, 0);
+  assert.equal(index.skippedInvalidCount, 0);
+
+  // Deterministically sorted by id.
+  assert.equal(index.routes[0].id, 'route-a');
+  assert.equal(index.routes[0].isBaseline, true);
+  assert.equal(index.routes[0].surface, 'unknown');
+  assert.equal(index.routes[0].difficulty, 'Unknown');
+  assert.equal(index.routes[0].distanceKm, 0);
+  assert.equal(index.routes[0].durationMinutes, null);
+
+  const ridge = index.routes[1];
+  assert.equal(ridge.id, 'route-b');
+  assert.equal(ridge.title, 'Synthetic Ridge Pass');
+  assert.equal(ridge.state, 'AZ');
+  assert.equal(ridge.waypointCount, 3);
+  assert.equal(ridge.surface, 'paved');
+  assert.equal(ridge.difficulty, 'Moderate');
+  assert.equal(ridge.distanceKm, 52.35);
+  assert.equal(ridge.durationMinutes, 65);
+  assert.equal(ridge.hasRiderSource, true);
+  assert.equal(ridge.isBaseline, false);
+  assert.deepEqual(ridge.tags, ['curves', 'scenic']);
+
+  const serialized = JSON.stringify(index);
+  for (const forbidden of [
+    'created_by',
+    'uploaded_by',
+    'rider@example.invalid',
+    'description',
+    'roadNotes',
+    'photoUrls',
+    'polyline',
+    'sources',
+    'comments',
+    'reports',
+    'token=abc',
+  ]) {
+    assert.equal(serialized.includes(forbidden), false, `index leaked ${forbidden}`);
+  }
+});
+
+test('buildSafePublicLiveIndex flags duplicate IDs and invalid rows as incomplete', () => {
+  const index = buildSafePublicLiveIndex(
+    [
+      { id: 'dup-1', title: 'Alpha Road' },
+      { id: 'dup-1', title: 'Alpha Road Duplicate' },
+      { id: '', title: 'Missing ID Row' },
+    ],
+    { complete: true },
+  );
+
+  assert.equal(index.complete, false);
+  assert.equal(index.routeCount, 2);
+  assert.equal(index.uniqueIdCount, 1);
+  assert.equal(index.duplicateIdCount, 1);
+  assert.deepEqual(index.duplicateIds, ['dup-1']);
+  assert.equal(index.skippedInvalidCount, 1);
+});
+
+test('validator separates historical SQL draft hits from production duplicate IDs', () => {
+  const sqlText = `
+    DECLARE
+      v_payload jsonb := $pkg$
+      [
+        {
+          "title": "SQL Draft Only Route",
+          "state": "AZ",
+          "start": { "lat": 34.1000, "lng": -112.1000 },
+          "end": { "lat": 34.4000, "lng": -112.3000 }
+        },
+        {
+          "title": "In Both SQL And Prod",
+          "state": "AZ",
+          "start": { "lat": 35.1000, "lng": -111.1000 },
+          "end": { "lat": 35.2000, "lng": -111.2000 }
+        }
+      ]
+      $pkg$::jsonb;
+  `;
+  const sqlRows = parseSqlDraftRows(sqlText, 'package_synth.sql');
+  assert.equal(sqlRows.length, 2);
+  assert.equal(sqlRows[0].id, null);
+
+  const csvRows = parseBaselineCsvRows(
+    [
+      'route_id,title,waypoints',
+      'base-only-1,Baseline Only Route,"[{""lat"":33.1,""lng"":-110.1},{""lat"":33.2,""lng"":-110.2}]"',
+    ].join('\n'),
+    'rm151.csv',
+  );
+
+  const liveIndex = buildSafePublicLiveIndex(
+    [
+      {
+        id: 'prod-id-1',
+        title: 'In Both SQL And Prod',
+        state: 'AZ',
+        start: { lat: 35.1000, lng: -111.1000 },
+        end: { lat: 35.2000, lng: -111.2000 },
+      },
+      {
+        id: 'prod-dup-a',
+        title: 'Prod Duplicate Title Route',
+        state: 'AZ',
+        start: { lat: 36.1000, lng: -112.1000 },
+        end: { lat: 36.2000, lng: -112.2000 },
+      },
+      {
+        id: 'prod-dup-b',
+        title: 'Prod Duplicate Title Route',
+        state: 'AZ',
+        start: { lat: 36.1000, lng: -112.1000 },
+        end: { lat: 36.2000, lng: -112.2000 },
+      },
+    ],
+    { complete: true },
+  );
+
+  const extracted = extractLiveIndexFromData({ liveIndex }, 'reconcile-synth.json');
+  assert.equal(extracted.complete, true);
+  assert.equal(extracted.rows.length, 3);
+
+  const existing = buildExistingIndex({
+    liveRows: extracted.rows,
+    baselineRows: csvRows,
+    sqlDraftRows: sqlRows,
+    hasCompleteLiveIndex: extracted.complete,
+    liveIndexMeta: extracted.meta,
+  });
+
+  // 1. SQL draft only MUST NOT be classified as duplicate_already_live.
+  const sqlOnlyRes = evaluateCandidateOffline(
+    makeCandidate({ title: 'SQL Draft Only Route' }),
+    existing,
+  );
+  assert.equal(sqlOnlyRes.status, 'needs_review');
+  assert.equal(sqlOnlyRes.matchClassification, 'historical_sql_draft_only');
+  assert.deepEqual(sqlOnlyRes.productionDuplicateIds, []);
+  assert.equal(sqlOnlyRes.hasHistoricalSqlDraftHit, true);
+  assert.equal(sqlOnlyRes.historicalSqlMatches.exact.length, 1);
+  assert.equal(sqlOnlyRes.historicalSqlMatches.exact[0].id, null);
+  assert.ok(sqlOnlyRes.warnings.some((w) => w.startsWith('historical_sql_draft_exact:package_synth.sql:')));
+  assert.equal(sqlOnlyRes.warnings.some((w) => w.startsWith('production_duplicate_exact:')), false);
+  assert.equal(sqlOnlyRes.warnings.some((w) => w.startsWith('already_exists_exact:')), false);
+
+  // 2. Both SQL draft AND production ID keeps both pools populated and returns prod ID.
+  const bothRes = evaluateCandidateOffline(
+    makeCandidate({
+      title: 'In Both SQL And Prod',
+      start: { lat: 35.1000, lng: -111.1000 },
+      end: { lat: 35.2000, lng: -111.2000 },
+    }),
+    existing,
+  );
+  assert.equal(bothRes.status, 'duplicate_already_live');
+  assert.equal(bothRes.matchClassification, 'production_duplicate');
+  assert.deepEqual(bothRes.productionDuplicateIds, ['prod-id-1']);
+  assert.equal(bothRes.hasHistoricalSqlDraftHit, true);
+  assert.equal(bothRes.historicalSqlMatches.exact.length, 1);
+
+  // 3. Multiple duplicate IDs in production are all reported.
+  const multiDupRes = evaluateCandidateOffline(
+    makeCandidate({
+      title: 'Prod Duplicate Title Route',
+      start: { lat: 36.1000, lng: -112.1000 },
+      end: { lat: 36.2000, lng: -112.2000 },
+    }),
+    existing,
+  );
+  assert.equal(multiDupRes.status, 'duplicate_already_live');
+  assert.deepEqual(multiDupRes.productionDuplicateIds, ['prod-dup-a', 'prod-dup-b']);
+
+  // 4. Baseline-only route is separated from live production IDs.
+  const baseOnlyRes = evaluateCandidateOffline(
+    makeCandidate({
+      title: 'Baseline Only Route',
+      start: { lat: 33.1, lng: -110.1 },
+      end: { lat: 33.2, lng: -110.2 },
+    }),
+    existing,
+  );
+  assert.equal(baseOnlyRes.status, 'needs_review');
+  assert.equal(baseOnlyRes.matchClassification, 'historical_baseline_only');
+  assert.deepEqual(baseOnlyRes.productionDuplicateIds, []);
+  assert.equal(baseOnlyRes.hasHistoricalBaselineHit, true);
+
+  // 5. Truly new route with complete live index is ready.
+  const freshRes = evaluateCandidateOffline(
+    makeCandidate({
+      title: 'Brand New Synthetic Twisties',
+      start: { lat: 37.1, lng: -113.1 },
+      end: { lat: 37.4, lng: -113.4 },
+    }),
+    existing,
+  );
+  assert.equal(freshRes.status, 'ready');
+  assert.equal(freshRes.matchClassification, 'no_existing_match');
+  assert.deepEqual(freshRes.warnings, []);
+});
+
+test('legacy partial reconcile fallback dedupes repeated IDs across pools and marks index incomplete', () => {
+  const extracted = extractLiveIndexFromData(
+    {
+      liveSummary: {
+        staleCache: [{ id: 'r-1', title: 'Repeated Route', state: 'AZ' }],
+        watchRoutes: [
+          {
+            id: 'r-1',
+            title: 'Repeated Route',
+            state: 'AZ',
+            waypoints: [SYNTH_START, SYNTH_END],
+          },
+        ],
+      },
+    },
+    'legacy-report.json',
+  );
+
+  assert.equal(extracted.complete, false);
+  assert.equal(extracted.rows.length, 1);
+  assert.deepEqual(extracted.rows[0].start, SYNTH_START);
+  assert.deepEqual(extracted.rows[0].end, SYNTH_END);
+
+  const existing = buildExistingIndex({
+    liveRows: extracted.rows,
+    hasCompleteLiveIndex: extracted.complete,
+    liveIndexMeta: extracted.meta,
+  });
+  assert.equal(existing.production.duplicateIds.size, 0);
+
+  const freshRes = evaluateCandidateOffline(
+    makeCandidate({
+      title: 'Unmatched While Index Incomplete',
+      start: { lat: 39.1, lng: -114.1 },
+      end: { lat: 39.4, lng: -114.4 },
+    }),
+    existing,
+  );
+  assert.equal(freshRes.status, 'needs_review');
+  assert.ok(freshRes.warnings.includes('live_index_incomplete'));
+});
+
+test('reconciler duplicate group and SQL reconciliation surface duplicate production IDs', () => {
+  const catalog = [
+    { id: 'id-1', title: 'Same Title', state: 'AZ', start: SYNTH_START, end: SYNTH_END },
+    { id: 'id-2', title: 'Same Title', state: 'AZ', start: SYNTH_START, end: SYNTH_END },
+    { id: 'id-1', title: 'Same Title', state: 'AZ', start: SYNTH_START, end: SYNTH_END },
+  ];
+  const groups = findDuplicateGroups(catalog);
+  assert.equal(groups.idDupes.length, 1);
+  assert.equal(groups.idDupes[0].id, 'id-1');
+  assert.equal(groups.titleDupes.length, 1);
+
+  const rec = reconcileEntriesAgainstCatalog(
+    [{ source: 'pkg.sql', title: 'Same Title', state: 'AZ', start: SYNTH_START, end: SYNTH_END }],
+    catalog.slice(0, 2),
+  );
+  assert.equal(rec.matchedByTitleCount, 1);
+  assert.deepEqual(rec.matchedByTitle[0].allLiveIds, ['id-1', 'id-2']);
+});
+
+test('RM-107 coverage summary matches src/lib/rideBriefing.ts contract and target', () => {
+  assert.equal(RM107_COVERAGE_TARGET_PERCENT, BRIEFING_COVERAGE_TARGET_PERCENT);
+
+  const sampleBriefing = buildRideBriefing({
+    distanceKm: 50,
+    durationMinutes: 60,
+    surface: 'paved',
+    difficulty: 'Moderate',
+    elevationGainFt: 1200,
+    peakElevationFt: 5400,
+    waypoints: [SYNTH_START, SYNTH_END],
+  });
+  const briefingKeys = sampleBriefing.coverage.items.map((item) => item.key);
+  const scriptKeys = RM107_COVERAGE_FIELDS.map((field) => field.key);
+  assert.deepEqual(scriptKeys, briefingKeys);
+
+  assert.equal(isLoopTrack(SYNTH_LOOP), true);
+  assert.equal(isLoopTrack([SYNTH_START, SYNTH_END]), false);
+  assert.equal(hasValidSurfaceBreakdown({ paved: 70, gravel: 30 }), true);
+  assert.equal(hasValidSurfaceBreakdown({ paved: 60, gravel: 20 }), false);
+  assert.equal(hasValidSurfaceBreakdown({ paved: 100, dirt: -5 }), false);
+  assert.equal(hasValidTechnicalSections([{ id: 't1', label: 'Switchbacks' }]), true);
+  assert.equal(hasValidTechnicalSections([{ id: 't1', label: '   ' }]), false);
+
+  const completeRoute = {
+    id: 'full-1',
+    distanceKm: 45,
+    durationMinutes: 60,
+    surface: 'mixed',
+    difficulty: 'Technical',
+    elevationGainFt: 0,
+    peakElevationFt: 0,
+    elevationProfile: [
+      { distanceKm: 0, elevationFt: 3000 },
+      { distanceKm: 20, elevationFt: 4500 },
+      { distanceKm: 45, elevationFt: 3200 },
+    ],
+    surfaceBreakdown: { paved: 60, gravel: 40 },
+    direction: null, // derived as 'loop' from SYNTH_LOOP
+    effectiveWaypoints: SYNTH_LOOP,
+    technicalSections: [{ id: 's1', label: 'Loose wash' }],
+  };
+
+  const fullEval = evaluateRm107RouteCoverage(completeRoute);
+  assert.equal(fullEval.presentCount, 10);
+  assert.equal(fullEval.totalCount, 10);
+  assert.equal(fullEval.percent, 100);
+  assert.equal(fullEval.meetsTarget, true);
+
+  const sparseRoute = {
+    id: 'sparse-1',
+    distanceKm: 0,
+    durationMinutes: 0,
+    surface: 'unknown',
+    difficulty: 'Unknown',
+    elevationGainFt: 0,
+    peakElevationFt: 0,
+    elevationProfile: [{ distanceKm: 0, elevationFt: 1000 }, { distanceKm: 0, elevationFt: 1000 }],
+    surfaceBreakdown: { paved: 80 },
+    direction: null,
+    effectiveWaypoints: [SYNTH_START, SYNTH_END],
+    technicalSections: [],
+  };
+  const sparseEval = evaluateRm107RouteCoverage(sparseRoute);
+  assert.equal(sparseEval.presentCount, 0);
+  assert.equal(sparseEval.meetsTarget, false);
+
+  const summary = computeRm107CoverageSummary([completeRoute, sparseRoute], {
+    baselineIds: new Set(['sparse-1']),
+  });
+  assert.equal(summary.totalRoutes, 2);
+  assert.equal(summary.targetPercent, 95);
+  assert.equal(summary.allFieldsMeetTarget, false);
+  assert.equal(summary.fieldsMeetingTargetCount, 0);
+  assert.equal(summary.fieldsBelowTarget.length, 10);
+  assert.equal(summary.routesMeetingTargetCount, 1);
+  assert.equal(summary.routesMeetingTargetPercent, 50);
+  assert.equal(summary.fields.distance.percent, 50);
+  assert.equal(summary.fields.direction.presentCount, 1);
+  assert.equal(summary.byCohort.baseline.routesMeetingTargetCount, 0);
+  assert.equal(summary.byCohort.additions.routesMeetingTargetCount, 1);
+});
+
+test('RM-107 flat elevation profile satisfies elevationProfile and peakElevation without fabricating gain', () => {
+  const flat = evaluateRm107RouteCoverage({
+    distanceKm: 10,
+    durationMinutes: 15,
+    surface: 'paved',
+    difficulty: 'Moderate',
+    elevationGainFt: 0,
+    peakElevationFt: 0,
+    elevationProfile: [
+      { distanceKm: 0, elevationFt: 1200 },
+      { distanceKm: 10, elevationFt: 1200 },
+    ],
+    effectiveWaypoints: [SYNTH_START, SYNTH_END],
+  });
+  assert.equal(flat.fields.elevationProfile, true);
+  assert.equal(flat.fields.peakElevation, true);
+  assert.equal(flat.fields.elevationGain, false);
+  assert.equal(flat.fields.direction, false);
+});

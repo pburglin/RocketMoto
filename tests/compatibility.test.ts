@@ -48,6 +48,20 @@ function mock(authenticated: boolean) {
           assert.deepEqual(JSON.parse(String(init.body)), { theme: 'dark', distance_unit: 'mi', location: '33.000000, -112.000000' });
           return Response.json({ id: 'owner' });
         }
+        if (url.pathname.includes('/rpc/current_rider_profile')) {
+          if (!authenticated) {
+            return Response.json({ code: 'PGRST202', message: 'Missing function' }, { status: 404 });
+          }
+          return Response.json([{
+            id: 'owner',
+            username: 'Pat',
+            created_at: '2025-02-01T00:00:00Z',
+            avatar_url: null,
+            location: '33.0, -112.0',
+            distance_unit: 'km',
+            theme: 'light',
+          }]);
+        }
         if (url.pathname.includes('/rpc/route_activity_timestamps')) {
           return authenticated
             ? Response.json([{ route_id: ride.id, last_activity_at: ride.created_at, last_activity_kind: 'created', has_photos: true }])
@@ -74,11 +88,12 @@ test('guest with original schema reads rides without account queries or demo see
   assert.equal(s.stageSupport, false);
   assert.equal(s.users.length, 2);
   assert.deepEqual(s.routes.map(r => r.id), [ride.id]);
-  assert.ok(!requests.some(t => ['route_bookmarks', 'route_reports', 'route_photos', 'route_ratings'].includes(t)));
+  assert.ok(!requests.some(t => ['route_bookmarks', 'route_reports', 'route_photos', 'route_ratings', 'current_rider_profile'].includes(t)));
 });
 test('authenticated Supabase queries respect rider scope, profile settings and v1 photo formats', async () => {
-  const { client } = mock(true);
+  const { client, requests } = mock(true);
   const s = await loadState(client, { id: 'owner', user_metadata: {} });
+  assert.ok(requests.includes('current_rider_profile'));
   assert.equal(s.stageSupport, true);
   assert.deepEqual(s.users[0].homeCoords, { lat: 33, lng: -112 });
   assert.equal(s.users[1].homeCoords, null);

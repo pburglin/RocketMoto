@@ -49,6 +49,16 @@ npm run preview    # serves dist/ on http://127.0.0.1:4187
 
 ## Supabase and Netlify rollout
 
+For the full reproducible self-hosting guide (including the offline fresh-database SQL generator `scripts/bootstrap-fresh.mjs`, all v2 migrations in dependency order, first-reviewer setup, optional settings, demo builds, and backup/rollback), see [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
+
+For a **completely empty** Supabase database only, generate a single-transaction bootstrap SQL file offline:
+
+```bash
+node scripts/bootstrap-fresh.mjs --out /tmp/rocketmoto-fresh.sql
+```
+
+This guards against non-empty databases before any mutations, verifies Supabase auth/roles/extensions (`postgis`, `uuid-ossp`, `search_path = public, extensions`), preserves historical migration files, transforms invalid `DROP POLICY` syntax in `steep_shadow`/`dusty_bonus` only, skips superseded `stark_pond` and unused `add_leaderboard_functions`, and dynamically picks up new migrations (including `20261224000500_leaderboard_pages.sql` if present).
+
 Use this checkout as the repository root. Use Node 24 and npm ci. Existing v1 browser variables VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY activate Supabase and the existing sb-auth-token session key. Never use a service key. In development omit both variables for the local demo. A compiled offline demo requires VITE_LOCAL_DEMO=true and both values absent. VITE_GEOCODER_URL remains optional.
 
 1. Restore a recent backup into a separate staging project. Check the v1 tables, PostGIS, photo_blob text, user locations, interval durations and rating_type. Confirm the three v1 vote counter functions exist and update_route_rating_counts_trigger is absent. Do not replay old migrations on an existing database.

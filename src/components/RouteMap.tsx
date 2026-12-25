@@ -8,14 +8,31 @@ import {
   type NearbyRouteOverlay,
 } from '../lib/routeProximity';
 import type { LatLng } from '../types';
+import '../styles/ride-briefing.css';
+
+export interface MapConditionPin {
+  id: string;
+  lat: number;
+  lng: number;
+  label: string;
+  severity: 'closure' | 'hazard' | 'caution' | 'clear' | 'info';
+  sourceType: 'official_restriction' | 'community_observation';
+  summary: string;
+  reportedLabel: string;
+}
 
 interface RouteMapProps {
   waypoints: LatLng[];
   roadGeometry?: LatLng[] | null;
+  referenceTrack?: LatLng[] | null;
+  correctionPoints?: LatLng[];
+  conditionPins?: MapConditionPin[];
+  draftPin?: LatLng | null;
   userLocation?: LatLng | null;
   nearbyRoutes?: NearbyRouteOverlay[];
   onSelectNearbyRoute?: (routeId: string) => void;
   interactive?: boolean;
+  pickingHint?: string | null;
   theme?: 'dark' | 'light';
   onMapClick?: (point: LatLng) => void;
   height?: number;
@@ -50,15 +67,49 @@ function makeNearbyBadgeIcon(rank: number, color: string, label: string): L.DivI
   });
 }
 
+function makeConditionIcon(pin: MapConditionPin): L.DivIcon {
+  const bg =
+    pin.severity === 'closure'
+      ? '#c83316'
+      : pin.severity === 'hazard'
+        ? '#e09f2d'
+        : pin.severity === 'clear'
+          ? '#3ea66b'
+          : '#0284c7';
+  const symbol =
+    pin.severity === 'closure'
+      ? '✕'
+      : pin.severity === 'hazard'
+        ? '!'
+        : pin.severity === 'clear'
+          ? '✓'
+          : 'i';
+  const border = pin.sourceType === 'official_restriction' ? '#ffffff' : '#f4ece1';
+  const safeLabel = escapeHtml(pin.label);
+  return L.divIcon({
+    className: 'rm-map-cond-badge',
+    html: `<span class="rm-cond-pin" style="background:${bg};border-color:${border};" role="img" aria-label="${safeLabel}"><span>${symbol}</span></span>`,
+    iconSize: [24, 24],
+    iconAnchor: [12, 12],
+  });
+}
+
 const EMPTY_NEARBY_ROUTES: NearbyRouteOverlay[] = [];
+const EMPTY_CONDITION_PINS: MapConditionPin[] = [];
+const EMPTY_CORRECTION_POINTS: LatLng[] = [];
 
 export function RouteMap({
   waypoints,
   roadGeometry = null,
+  referenceTrack = null,
+  correctionPoints = EMPTY_CORRECTION_POINTS,
+  conditionPins = EMPTY_CONDITION_PINS,
+  draftPin = null,
   userLocation = null,
   nearbyRoutes = EMPTY_NEARBY_ROUTES,
   onSelectNearbyRoute,
   interactive = false,
+  pickingHint = null,
   theme = 'dark',
   onMapClick,
   height = 430,
@@ -69,6 +120,7 @@ export function RouteMap({
   const tileRef = useRef<L.TileLayer | null>(null);
   const nearbyLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
+  const overlaysLayerGroupRef = useRef<L.LayerGroup | null>(null);
   const onClickRef = useRef(onMapClick);
   onClickRef.current = onMapClick;
   const onSelectNearbyRef = useRef(onSelectNearbyRoute);
@@ -113,9 +165,11 @@ export function RouteMap({
     // Nearby layer group added FIRST so the primary route always renders above it.
     const nearbyGroup = L.layerGroup().addTo(map);
     const group = L.layerGroup().addTo(map);
+    const overlaysGroup = L.layerGroup().addTo(map);
     mapRef.current = map;
     nearbyLayerGroupRef.current = nearbyGroup;
     layerGroupRef.current = group;
+    overlaysLayerGroupRef.current = overlaysGroup;
 
     const mapClickHandler = (e: L.LeafletMouseEvent) => {
       if (onClickRef.current) {
@@ -129,6 +183,7 @@ export function RouteMap({
       tileRef.current = null;
       nearbyLayerGroupRef.current = null;
       layerGroupRef.current = null;
+      overlaysLayerGroupRef.current = null;
       map.off('click', mapClickHandler);
       try {
         map.stop();
@@ -138,6 +193,7 @@ export function RouteMap({
       try {
         nearbyGroup.clearLayers();
         group.clearLayers();
+        overlaysGroup.clearLayers();
         map.remove();
       } catch {
         // Ignore late Leaflet pane errors during rapid unmount/navigation.
@@ -352,6 +408,84 @@ export function RouteMap({
     }
   }, [waypoints, roadGeometry, userLocation, interactive]);
 
+  // Draw reference GPX track, proposed correction path, condition pins, and draft pin
+  useEffect(() => {
+    const map = mapRef.current;
+    const overlays = overlaysLayerGroupRef.current;
+    if (!map || !overlays) return;
+
+    overlays.clearLayers();
+
+    if (referenceTrack && referenceTrack.length >= 2) {
+      L.polyline(
+        referenceTrack.map((p) => [p.lat, p.lng] as [number, number]),
+        {
+          color: '#3ea66b',
+          weight: 3,
+          opacity: 0.85,
+          dashArray: '5 6',
+          lineJoin: 'round',
+        },
+      )
+        .bindTooltip('Preserved GPX reference track', { sticky: true })
+        .addTo(overlays);
+    }
+
+    if (correctionPoints.length >= 2) {
+      L.polyline(
+        correctionPoints.map((p) => [p.lat, p.lng] as [number, number]),
+        {
+          color: '#0284c7',
+          weight: 4,
+          opacity: 0.92,
+          dashArray: '7 5',
+          lineJoin: 'round',
+        },
+      )
+        .bindTooltip('Proposed map correction', { sticky: true })
+        .addTo(overlays);
+    }
+
+    correctionPoints.forEach((pt, idx) => {
+      L.marker([pt.lat, pt.lng], {
+        icon: makeBadgeIcon(`C${idx + 1}`, '#0284c7', '#ffffff'),
+        zIndexOffset: 750,
+      })
+        .bindPopup(`<strong>Correction pin ${idx + 1}</strong><br/>${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)}`)
+        .addTo(overlays);
+    });
+
+    conditionPins.forEach((pin) => {
+      const sourceLabel = pin.sourceType === 'official_restriction' ? 'Official restriction' : 'Community observation';
+      const popupHtml = `<strong>${escapeHtml(pin.summary)}</strong><br/><span>${escapeHtml(sourceLabel)} · ${escapeHtml(pin.reportedLabel)}</span><br/><small>${pin.lat.toFixed(4)}, ${pin.lng.toFixed(4)}</small>`;
+      L.marker([pin.lat, pin.lng], {
+        icon: makeConditionIcon(pin),
+        title: pin.summary,
+        alt: pin.label,
+        zIndexOffset: 800,
+      })
+        .bindPopup(popupHtml)
+        .addTo(overlays);
+    });
+
+    if (draftPin) {
+      L.circleMarker([draftPin.lat, draftPin.lng], {
+        radius: 8,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: '#0284c7',
+        fillOpacity: 0.95,
+      })
+        .bindPopup(`<strong>Selected condition pin</strong><br/>${draftPin.lat.toFixed(5)}, ${draftPin.lng.toFixed(5)}`)
+        .addTo(overlays)
+        .bringToFront();
+    }
+
+    return () => {
+      overlays.clearLayers();
+    };
+  }, [referenceTrack, correctionPoints, conditionPins, draftPin]);
+
   // Fit bounds: preserve primary zoom by default; expand to include nearby when toggled.
   useEffect(() => {
     const map = mapRef.current;
@@ -396,12 +530,19 @@ export function RouteMap({
       </div>
       <div className="map-note">
         <span>
-          {roadGeometry && roadGeometry.length >= 2
-            ? 'Road geometry calculated via OSRM public driving API (OpenStreetMap data). Verify closures before riding.'
-            : interactive
-              ? 'Click anywhere on the map to append a waypoint. Dashed yellow line shows straight-line segment preview.'
-              : 'Yellow corridor connects illustrative route waypoints. Verify live roads before departing.'}
-          {nearbyRoutes.length > 0 && hasApproxNearby && (
+          {pickingHint ? (
+            <strong style={{ color: 'var(--course)' }}>{pickingHint}</strong>
+          ) : roadGeometry && roadGeometry.length >= 2 ? (
+            'Road geometry calculated via OSRM public driving API (OpenStreetMap data). Verify closures before riding.'
+          ) : interactive ? (
+            'Click anywhere on the map to append a waypoint. Dashed yellow line shows straight-line segment preview.'
+          ) : (
+            'Yellow corridor connects illustrative route waypoints. Verify live roads before departing.'
+          )}
+          {!pickingHint && conditionPins.length > 0 && (
+            <> Diamond pins show {conditionPins.length} fresh condition report{conditionPins.length === 1 ? '' : 's'}.</>
+          )}
+          {!pickingHint && nearbyRoutes.length > 0 && hasApproxNearby && (
             <> Numbered dashed lines show approximate waypoint corridors for nearby routes.</>
           )}
         </span>
