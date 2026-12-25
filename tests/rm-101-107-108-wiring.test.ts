@@ -7,7 +7,10 @@ test('RouteDetails wires RM-101, RM-107, RM-108, dedicated CSS, and RideExtras e
   assert.match(src, /import \{ RideExtras \} from '\.\.\/components\/RideExtras'/);
   const rideExtras = src.match(/<RideExtras\b[^>]*\/>/)?.[0];
   assert.ok(rideExtras);
-  for (const prop of ['route', 'calculatedRoad', 'provenance', 'conditions', 'conditionsSupported', 'conditionsLoading', 'conditionsError']) {
+  assert.ok(rideExtras.includes('route={activeRoute}'));
+  assert.ok(rideExtras.includes('calculatedRoad={displayRoad}'));
+  assert.ok(rideExtras.includes('provenance={displayProvenance}'));
+  for (const prop of ['reversed', 'conditions', 'conditionsSupported', 'conditionsLoading', 'conditionsError']) {
     assert.match(rideExtras, new RegExp(`\\s${prop}=\\{${prop}\\}`));
   }
   assert.match(src, /RouteConfidencePanel/);

@@ -16,6 +16,7 @@ import {
   Maximize2,
   MessageSquare,
   Play,
+  RefreshCw,
   ThumbsDown,
   ThumbsUp,
   Trash2,
@@ -35,6 +36,7 @@ import {
   formatDateShort,
   formatDistance,
   formatDuration,
+  haversineKm,
 } from '../lib/geo';
 import {
   formatDifficultyLabel,
@@ -143,12 +145,19 @@ export function RouteDetails() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [lookupState, setLookupState] = useState<{ key: string; status: MissingRouteLookupStatus } | null>(null);
   const [lookupRetryCount, setLookupRetryCount] = useState(0);
+  const [reversedScopeKey, setReversedScopeKey] = useState<string | null>(null);
 
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const lookupManagerRef = useRef(createMissingRouteLookupManager());
   const conditionsReqIdRef = useRef(0);
   const navKey = location.key || 'default';
   const currentLookupKey = id ? makeRouteRefreshKey(navKey, id) : '';
+  const directionScopeKey = `${navKey}::${id ?? ''}::${waypointsKey}`;
+  const reversed = Boolean(route && reversedScopeKey === directionScopeKey);
+
+  const toggleReversed = useCallback(() => {
+    setReversedScopeKey((prev) => (prev === directionScopeKey ? null : directionScopeKey));
+  }, [directionScopeKey]);
 
   // On missing valid route ID in live mode, check existence via indexed query and
   // hydrate full state only if present. Shares in-flight promises across StrictMode
@@ -198,6 +207,7 @@ export function RouteDetails() {
     setReportReason('surface');
     setReportDetails('');
     setConfirmDelete(false);
+    setReversedScopeKey(null);
     window.scrollTo?.({ top: 0, behavior: 'auto' });
   }, [id]);
 
@@ -207,6 +217,7 @@ export function RouteDetails() {
     setCorrectionPoints([]);
     setPickingConditionPin(false);
     setDraftConditionPin(null);
+    setReversedScopeKey(null);
   }, [waypointsKey]);
 
   const handleSelectNearbyRoute = useCallback(
@@ -330,6 +341,35 @@ export function RouteDetails() {
     }));
   }, [photos, route]);
 
+  const displayRoute = useMemo(() => {
+    if (!route || !reversed) return route;
+    const reversedWaypoints = [...route.waypoints].reverse();
+    return {
+      ...route,
+      waypoints: reversedWaypoints,
+      startPoint: reversedWaypoints[0] ?? route.endPoint,
+      endPoint: reversedWaypoints[reversedWaypoints.length - 1] ?? route.startPoint,
+    };
+  }, [route, reversed]);
+
+  const displayRoad = useMemo<RoadRouteResult | null>(() => {
+    if (!calculatedRoad || !reversed) return calculatedRoad;
+    return {
+      ...calculatedRoad,
+      geometry: [...calculatedRoad.geometry].reverse(),
+    };
+  }, [calculatedRoad, reversed]);
+
+  const displayProvenance = useMemo<RouteProvenanceMeta>(() => {
+    if (!reversed || !provenance.preservedTrack || provenance.preservedTrack.length < 2) {
+      return provenance;
+    }
+    return {
+      ...provenance,
+      preservedTrack: [...provenance.preservedTrack].reverse(),
+    };
+  }, [provenance, reversed]);
+
   if (!route) {
     const trackedStatus = live && isValidRouteId(id)
       ? lookupManagerRef.current.getStatus(navKey, id)
@@ -407,30 +447,66 @@ export function RouteDetails() {
   const difficultyLabel = formatDifficultyLabel(route.difficulty);
   const metaLine = formatRouteMeta([normalizeDisplayText(route.region), surfaceLabel, difficultyLabel]);
 
-  const mapsSegments = buildGoogleMapsSegments(route.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
+  const activeRoute = displayRoute ?? route;
+  const isOneWayRoute = (provenance.direction ?? route.direction) === 'one_way';
+  const reversedWarningText = isOneWayRoute
+    ? 'This route is marked one-way. Reversed one-way roads and access are not verified. Elevation and climb data remain from the original direction.'
+    : 'Reversed view: one-way roads and access are not verified. Elevation and climb data remain from the original direction.';
+  const effectiveDistanceFromUserKm = reversed && activeLocation
+    ? haversineKm(activeLocation.coords, activeRoute.startPoint)
+    : stats.distanceFromUserKm;
+
+  const mapsSegments = buildGoogleMapsSegments(activeRoute.waypoints, GOOGLE_MAPS_MAX_INTERMEDIATE);
   const hasSavedRoadTrack = Boolean(calculatedRoad?.geometry && calculatedRoad.geometry.length >= 2);
   const hasPreservedGpx = Boolean(provenance.preservedTrack && provenance.preservedTrack.length >= 2);
   const confidenceAssessment = assessRouteConfidence(route, calculatedRoad?.geometry, provenance, distanceUnit);
   const isVerifiedTrail = confidenceAssessment.isExplicitlyVerified && isVerifiedTrailTrack(route, calculatedRoad?.geometry);
   const isTrailEstimate = confidenceAssessment.isTrail && !isVerifiedTrail;
-  const briefing = buildRideBriefing(route, {
-    road: calculatedRoad,
-    distanceFromUserKm: stats.distanceFromUserKm,
-    provenance,
+  const briefing = buildRideBriefing(activeRoute, {
+    road: displayRoad,
+    distanceFromUserKm: effectiveDistanceFromUserKm,
+    provenance: displayProvenance,
   });
   const googleToStartUrl = activeLocation
-    ? buildGoogleDirectionsUrl([route.startPoint], activeLocation.coords)
-    : `https://www.google.com/maps/dir/?api=1&destination=${route.startPoint.lat},${route.startPoint.lng}&travelmode=driving`;
+    ? buildGoogleDirectionsUrl([activeRoute.startPoint], activeLocation.coords)
+    : `https://www.google.com/maps/dir/?api=1&destination=${activeRoute.startPoint.lat},${activeRoute.startPoint.lng}&travelmode=driving`;
+
+  const baseNavigationWarning = confidenceAssessment.trackWarning
+    ? `${confidenceAssessment.trackWarning} Google Maps calculates directions from waypoints and may take a different road. ${hasPreservedGpx
+      ? 'The GPX download preserves the original import.'
+      : 'The GPX download keeps the mismatched path.'}`
+    : !hasPreservedGpx && !hasSavedRoadTrack
+      ? 'The GPX is an estimate. Straight lines connect the waypoints.'
+      : undefined;
+  const navigationWarning = reversed
+    ? [reversedWarningText, baseNavigationWarning].filter(Boolean).join(' ')
+    : baseNavigationWarning;
 
   const handleDownloadGpx = () => {
     if (!trackReady) return;
     // Preserve exact imported GPX track geometry whenever present.
-    const xml = buildRouteDownload(route, calculatedRoad?.geometry, provenance.preservedTrack, confidenceAssessment, provenance);
+    const gpxRoute = reversed
+      ? {
+          ...activeRoute,
+          title: `${activeRoute.title} (reversed)`,
+          description: [reversedWarningText, activeRoute.description].filter(Boolean).join(' '),
+        }
+      : route;
+    const gpxAssessment = reversed
+      ? assessRouteConfidence(activeRoute, displayRoad?.geometry, displayProvenance, distanceUnit)
+      : confidenceAssessment;
+    const xml = buildRouteDownload(
+      gpxRoute,
+      displayRoad?.geometry,
+      displayProvenance.preservedTrack,
+      gpxAssessment,
+      displayProvenance,
+    );
     const blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = sanitizeGpxFilename(route.title);
+    link.download = sanitizeGpxFilename(reversed ? `${route.title}-reversed` : route.title);
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -723,11 +799,32 @@ export function RouteDetails() {
             </div>
 
             <div style={{ display: 'grid', gap: '0.6rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  className={`btn ${reversed ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                  onClick={toggleReversed}
+                  aria-pressed={reversed}
+                  aria-label="Reverse direction for map, navigation, GPX export, and ride planner"
+                >
+                  <RefreshCw size={14} aria-hidden="true" />
+                  <span>{reversed ? 'Reversed direction' : 'Reverse direction'}</span>
+                </button>
+                <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }} role="status" aria-live="polite">
+                  {reversed ? 'Viewing start-to-end reversed' : 'Viewing original direction'}
+                </span>
+              </div>
+              {reversed && (
+                <div className="notice notice-warn" role="note" style={{ display: 'flex', gap: '0.55rem', alignItems: 'flex-start' }}>
+                  <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
+                  <span style={{ fontSize: '0.82rem' }}>{reversedWarningText}</span>
+                </div>
+              )}
               <RouteMap
                 key={route.id}
-                waypoints={route.waypoints}
-                roadGeometry={calculatedRoad?.geometry ?? null}
-                referenceTrack={provenance.preservedTrack ?? null}
+                waypoints={activeRoute.waypoints}
+                roadGeometry={displayRoad?.geometry ?? null}
+                referenceTrack={displayProvenance.preservedTrack ?? null}
                 correctionPoints={correctionPoints}
                 conditionPins={conditionPins}
                 draftPin={pickingConditionPin ? draftConditionPin : null}
@@ -744,7 +841,7 @@ export function RouteDetails() {
                 }
                 theme={theme}
                 height={430}
-                label={`Interactive map for ${normalizeDisplayText(route.title)}`}
+                label={`Interactive map for ${normalizeDisplayText(route.title)}${reversed ? ' (reversed direction)' : ''}`}
               />
               {trackReady && (
                 <>
@@ -823,19 +920,43 @@ export function RouteDetails() {
               onModerateCondition={handleModerateCondition}
             />
 
-            {trackReady ? (
-              <RideExtras
-                route={route}
-                calculatedRoad={calculatedRoad}
-                provenance={provenance}
-                conditions={conditions}
-                conditionsSupported={conditionsSupported}
-                conditionsLoading={conditionsLoading}
-                conditionsError={conditionsError}
-              />
-            ) : (
-              <p className="panel">Loading ride tools…</p>
-            )}
+            <div style={{ display: 'grid', gap: '0.6rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  className={`btn ${reversed ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                  onClick={toggleReversed}
+                  aria-pressed={reversed}
+                  aria-label="Reverse direction for ride planner, stops, weather, and map"
+                >
+                  <RefreshCw size={14} aria-hidden="true" />
+                  <span>{reversed ? 'Reversed direction' : 'Reverse direction'}</span>
+                </button>
+                <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                  {reversed ? 'Planner using reversed track' : 'Planner using original track'}
+                </span>
+              </div>
+              {reversed && (
+                <div className="notice notice-warn" role="note" style={{ display: 'flex', gap: '0.55rem', alignItems: 'flex-start' }}>
+                  <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
+                  <span style={{ fontSize: '0.82rem' }}>{reversedWarningText}</span>
+                </div>
+              )}
+              {trackReady ? (
+                <RideExtras
+                  route={activeRoute}
+                  calculatedRoad={displayRoad}
+                  provenance={displayProvenance}
+                  reversed={reversed}
+                  conditions={conditions}
+                  conditionsSupported={conditionsSupported}
+                  conditionsLoading={conditionsLoading}
+                  conditionsError={conditionsError}
+                />
+              ) : (
+                <p className="panel">Loading ride tools…</p>
+              )}
+            </div>
 
             <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
               <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: 0 }}>
@@ -944,18 +1065,12 @@ export function RouteDetails() {
           <aside style={{ display: 'grid', gap: '1.25rem', minWidth: 0 }}>
             {trackReady ? (
               <RideBriefingPanel
-                route={route}
+                route={activeRoute}
                 briefing={briefing}
                 distanceUnit={distanceUnit}
                 activeLocationLabel={activeLocation?.label ?? null}
                 mapsSegments={mapsSegments}
-                navigationWarning={confidenceAssessment.trackWarning
-                  ? `${confidenceAssessment.trackWarning} Google Maps calculates directions from waypoints and may take a different road. ${hasPreservedGpx
-                    ? 'The GPX download preserves the original import.'
-                    : 'The GPX download keeps the mismatched path.'}`
-                  : !hasPreservedGpx && !hasSavedRoadTrack
-                    ? 'The GPX is an estimate. Straight lines connect the waypoints.'
-                    : undefined}
+                navigationWarning={navigationWarning}
                 googleToStartUrl={googleToStartUrl}
                 onDownloadGpx={handleDownloadGpx}
                 creatorName={creator?.displayName}

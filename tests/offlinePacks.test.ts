@@ -440,6 +440,107 @@ test('RM-003: Peak to Peak Highway guidance requires exact id and title and warn
   assert.doesNotMatch(note.details, /https?:/);
 });
 
+test('RM-003/301: Wheeler Peak Scenic Drive guidance requires exact id and title and is preserved in offline packs', () => {
+  const route = Object.freeze({
+    ...SAMPLE_ROUTE,
+    id: '7ff8e544-a103-467c-89b8-60b2852fe3ae',
+    title: 'Wheeler Peak Scenic Drive',
+  });
+  for (const other of [
+    { ...route, id: 'different-id' },
+    { ...route, title: 'Wheeler Peak Scenic Drive (copy)' },
+  ]) {
+    assert.equal(reviewedRoadGuidance(other), null);
+    const plain = buildOfflineRoutePackage({ route: other });
+    assert.equal(plain.roadNotes, route.roadNotes);
+    assert.equal(plain.conditions.length, 1);
+  }
+
+  const guidance = reviewedRoadGuidance(route);
+  assert.ok(guidance);
+  assert.equal(guidance.reviewedAt, '2026-12-25T08:10:45Z');
+  assert.deepEqual(guidance.sources, [
+    {
+      label: 'National Park Service road conditions',
+      url: 'https://www.nps.gov/grba/planyourvisit/conditions.htm?fullweb=1',
+    },
+  ]);
+
+  const pack = buildOfflineRoutePackage({ route, downloadedAt: '2026-12-26T16:00:00Z' });
+  assert.ok(pack.roadNotes.startsWith(route.roadNotes));
+  assert.ok(pack.roadNotes.includes(guidance.text));
+  assert.equal(pack.conditions[0].details, route.roadNotes);
+  const note = pack.conditions[1];
+  assert.equal(note.source, 'route_note');
+  assert.equal(note.reportedAt, guidance.reviewedAt);
+  assert.equal(note.details, guidance.text);
+  assert.match(note.details, /October 8, 2026.*winter closure at Upper Lehman Creek Campground/);
+  assert.match(note.details, /Recheck.*before riding/);
+  assert.match(note.details, /middle waypoint is off track.*verify it before starting external navigation/);
+  assert.doesNotMatch(note.details, /https?:|\b\d+(?:\.\d+)?\s*(?:km|mi|m|ft|miles?|meters?|feet)\b/i);
+});
+
+test('RM-003/301: Trail Ridge Road and Angeles Crest Highway guidance is scoped by id and title and saved in offline packs', () => {
+  const cases = [
+    {
+      id: 'c05f9639-5b52-41e2-950d-e4f54573359a',
+      title: 'Trail Ridge Road',
+      source: {
+        label: 'NPS Rocky Mountain road status',
+        url: 'https://www.nps.gov/romo/planyourvisit/road_status.htm',
+      },
+      detailPattern: /NPS reports a seasonal closure to through travel between Many Parks Curve and Colorado River Trailhead/,
+      forbiddenPattern: /Caltrans|Islip Saddle|Newcomb/,
+    },
+    {
+      id: '5ccc3c8a-aabe-486f-b328-c85568d77df2',
+      title: 'Angeles Crest Highway',
+      source: {
+        label: 'Caltrans SR 2 road conditions',
+        url: 'https://roads.dot.ca.gov/roadscell.php?roadnumber=SR-2',
+      },
+      detailPattern: /Caltrans reported on December 23, 2026 an SR 2 emergency repair closure east of Newcomb’s Ranch to Islip Saddle/,
+      forbiddenPattern: /Many Parks Curve|Colorado River Trailhead/,
+    },
+  ];
+
+  const storage = makeMemoryStorage();
+  for (const tc of cases) {
+    const route = Object.freeze({ ...SAMPLE_ROUTE, id: tc.id, title: tc.title });
+    for (const other of [
+      { ...route, id: 'different-id' },
+      { ...route, title: `${tc.title} (copy)` },
+    ]) {
+      assert.equal(reviewedRoadGuidance(other), null);
+      const plain = buildOfflineRoutePackage({ route: other });
+      assert.equal(plain.roadNotes, route.roadNotes);
+      assert.equal(plain.conditions.length, 1);
+    }
+
+    const guidance = reviewedRoadGuidance(route);
+    assert.ok(guidance);
+    assert.equal(guidance.reviewedAt, '2026-12-25T08:12:27Z');
+    assert.deepEqual(guidance.sources, [tc.source]);
+
+    const pack = buildOfflineRoutePackage({ route, downloadedAt: '2026-12-26T16:00:00Z' });
+    assert.equal(saveOfflinePack(pack, storage).ok, true);
+    const saved = getOfflinePack(route.id, storage);
+    assert.ok(saved);
+    assert.ok(saved.roadNotes.startsWith(route.roadNotes));
+    assert.ok(saved.roadNotes.includes(guidance.text));
+    assert.equal(saved.conditions[0].details, route.roadNotes);
+    const note = saved.conditions[1];
+    assert.equal(note.source, 'route_note');
+    assert.equal(note.reportedAt, guidance.reviewedAt);
+    assert.equal(note.details, guidance.text);
+    assert.match(note.details, /^Reviewed December 25, 2026 \(UTC\)\./);
+    assert.match(note.details, tc.detailPattern);
+    assert.match(note.details, /over 20%.*confirm distance, fuel, and current access before riding/);
+    assert.doesNotMatch(note.details, tc.forbiddenPattern);
+    assert.doesNotMatch(note.details, /https?:|\b\d+(?:\.\d+)?\s*(?:km|mi|m|ft|miles?|meters?|feet)\b/i);
+  }
+});
+
 test('RM-301/107: one-way direction prepends route_note and warns in GPX description', () => {
   const fromRoute = buildOfflineRoutePackage({
     route: { ...SAMPLE_ROUTE, direction: 'one_way' },

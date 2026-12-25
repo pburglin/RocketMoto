@@ -1,0 +1,615 @@
+/* Dedicated styles for RM-203 CorridorMap */
+/* Uses theme.css custom properties for full dark/light parity. */
+
+.rm-corridor {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+/* --- Legend bar --- */
+.rm-corridor-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  font-size: 0.78rem;
+}
+
+.rm-corridor-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.85rem;
+  min-width: 0;
+}
+
+.rm-corridor-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.rm-corridor-legend-count {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-corridor-swatch-line {
+  display: inline-block;
+  width: 16px;
+  height: 4px;
+  background: #e8b83a;
+  border: 1px solid #0d0c0b;
+  flex-shrink: 0;
+}
+
+.rm-corridor-swatch-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  border: 1.5px solid #f4ece1;
+  flex-shrink: 0;
+}
+
+.rm-corridor-swatch-badge--start {
+  background: #3ea66b;
+}
+
+.rm-corridor-swatch-badge--end {
+  background: #df3d1c;
+}
+
+.rm-corridor-swatch-badge--fuel {
+  background: #d97706;
+  border-radius: 999px;
+}
+
+.rm-corridor-swatch-badge--rest {
+  background: #0284c7;
+  border-radius: 4px;
+}
+
+.rm-corridor-swatch-badge--services {
+  background: #7c3aed;
+  transform: rotate(45deg) scale(0.82);
+}
+
+.rm-corridor-swatch-badge--services > svg {
+  transform: rotate(-45deg);
+}
+
+.rm-corridor-swatch-badge--viewpoints {
+  background: #059669;
+  border-radius: 2px;
+}
+
+.rm-corridor-swatch-badge--recommended {
+  background: #df3d1c;
+  border: 2px solid #e8b83a;
+  border-radius: 999px;
+}
+
+.rm-corridor-swatch-badge--itinerary {
+  background: var(--ink-muted);
+  border: 2px solid #f4ece1;
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(13, 12, 11, 0.7);
+}
+
+.rm-corridor-swatch-dashed {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.rm-corridor-fit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  white-space: nowrap;
+}
+
+/* --- Inline Leaflet map shell --- */
+.rm-corridor-map-shell {
+  width: 100%;
+  height: 360px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  position: relative;
+  overflow: hidden;
+}
+
+.rm-corridor-map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Leaflet divIcon markers (pure DOM, no unsafe HTML) --- */
+.rm-corridor-icon-host {
+  background: transparent;
+  border: none;
+}
+
+.rm-corridor-track-pin {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #f4ece1;
+  color: #fff;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.rm-corridor-track-pin--start {
+  background: #3ea66b;
+}
+
+.rm-corridor-track-pin--end {
+  background: #df3d1c;
+}
+
+.rm-corridor-pin {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: #fff;
+  border: 2px solid #f4ece1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.rm-corridor-pin:hover,
+.rm-corridor-pin:focus-visible {
+  transform: scale(1.16);
+  outline: 2px solid var(--course);
+  outline-offset: 2px;
+}
+
+.rm-corridor-pin--fuel {
+  background: #d97706;
+  border-color: #fef3c7;
+  border-radius: 999px;
+}
+
+.rm-corridor-pin--rest {
+  background: #0284c7;
+  border-color: #e0f2fe;
+  border-radius: 5px;
+}
+
+.rm-corridor-pin--services {
+  background: #7c3aed;
+  border-color: #ede9fe;
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.rm-corridor-pin--services:hover,
+.rm-corridor-pin--services:focus-visible {
+  transform: rotate(45deg) scale(1.16);
+}
+
+.rm-corridor-pin--services > svg,
+.rm-corridor-pin--services > .rm-corridor-pin-num {
+  transform: rotate(-45deg);
+}
+
+.rm-corridor-pin-num {
+  display: inline-block;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rm-corridor-pin--viewpoints {
+  background: #059669;
+  border-color: #d1fae5;
+  border-radius: 2px;
+}
+
+.rm-corridor-pin--recommended {
+  width: 30px;
+  height: 30px;
+  background: #df3d1c;
+  border: 2.5px solid #e8b83a;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(13, 12, 11, 0.85), 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.rm-corridor-pin--itinerary {
+  width: 30px;
+  height: 30px;
+  border: 2.5px solid #f4ece1;
+  box-shadow: 0 0 0 2px rgba(13, 12, 11, 0.88), 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.rm-corridor-pin--itinerary.rm-corridor-pin--fuel {
+  background: #d97706;
+}
+
+.rm-corridor-pin--itinerary.rm-corridor-pin--rest {
+  background: #0284c7;
+}
+
+.rm-corridor-pin--itinerary.rm-corridor-pin--services {
+  background: #7c3aed;
+}
+
+.rm-corridor-pin--itinerary.rm-corridor-pin--viewpoints {
+  background: #059669;
+}
+
+/* Keep recommended fuel highlight ring distinct even when added to itinerary */
+.rm-corridor-pin--itinerary.rm-corridor-pin--recommended {
+  border-color: #e8b83a;
+  box-shadow: 0 0 0 2.5px #df3d1c, 0 0 0 4.5px rgba(13, 12, 11, 0.9), 0 5px 14px rgba(0, 0, 0, 0.65);
+}
+
+.rm-corridor-pin--selected {
+  box-shadow: 0 0 0 3px #e8b83a, 0 0 0 5px rgba(13, 12, 11, 0.92), 0 6px 16px rgba(0, 0, 0, 0.65);
+  transform: scale(1.22);
+}
+
+.rm-corridor-pin--services.rm-corridor-pin--selected {
+  transform: rotate(45deg) scale(1.22);
+}
+
+/* Safe DOM tooltip content */
+.rm-corridor-tooltip {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.rm-corridor-tooltip-title {
+  font-weight: 700;
+}
+
+.rm-corridor-tooltip-sub {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+/* --- Status & Google Maps fallback bar --- */
+.rm-corridor-status {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--course);
+  background: var(--bg-elevated);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.rm-corridor-status--unavailable {
+  border-left-color: var(--warn);
+}
+
+.rm-corridor-fallback-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.rm-corridor-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rm-corridor-fallback-link:hover {
+  border-color: var(--course);
+  color: var(--course);
+}
+
+/* --- Overlapping stops accessible native select --- */
+.rm-corridor-overlap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  font-size: 0.8rem;
+}
+
+.rm-corridor-overlap-label {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rm-corridor-overlap-select {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+/* --- Selected stop info card below map --- */
+.rm-corridor-info {
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--course);
+  background: var(--bg-card);
+  padding: 0.85rem 0.95rem;
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.rm-corridor-info-empty {
+  border: 1px dashed var(--line-strong);
+  background: var(--bg-elevated);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+.rm-corridor-info-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rm-corridor-info-title-group {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.rm-corridor-info-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.rm-corridor-info-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rm-corridor-layer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+.rm-corridor-layer-pill--fuel {
+  border-color: #d97706;
+  color: #f59e0b;
+}
+
+.rm-corridor-layer-pill--rest {
+  border-color: #0284c7;
+  color: #38bdf8;
+}
+
+.rm-corridor-layer-pill--services {
+  border-color: #7c3aed;
+  color: #a78bfa;
+}
+
+.rm-corridor-layer-pill--viewpoints {
+  border-color: #059669;
+  color: #34d399;
+}
+
+[data-theme='light'] .rm-corridor-layer-pill--fuel {
+  color: #b45309;
+}
+
+[data-theme='light'] .rm-corridor-layer-pill--rest {
+  color: #0369a1;
+}
+
+[data-theme='light'] .rm-corridor-layer-pill--services {
+  color: #6d28d9;
+}
+
+[data-theme='light'] .rm-corridor-layer-pill--viewpoints {
+  color: #047857;
+}
+
+.rm-corridor-trip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.48rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.rm-corridor-trip-pill--fuel {
+  background: #d97706;
+}
+
+.rm-corridor-trip-pill--rest {
+  background: #0284c7;
+}
+
+.rm-corridor-trip-pill--services {
+  background: #7c3aed;
+}
+
+.rm-corridor-trip-pill--viewpoints {
+  background: #059669;
+}
+
+.rm-corridor-rec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.14rem 0.48rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid #e8b83a;
+  background: rgba(223, 61, 28, 0.18);
+  color: var(--ink);
+}
+
+.rm-corridor-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.55rem 0.85rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+.rm-corridor-stat {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.rm-corridor-stat-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-dim);
+}
+
+.rm-corridor-stat-value {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.rm-corridor-info-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.rm-corridor-info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.75rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.55rem;
+}
+
+.rm-corridor-info-actions-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.rm-corridor-trip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  white-space: nowrap;
+}
+
+.rm-corridor-trip-btn--remove {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.rm-corridor-maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--course);
+  text-decoration: none;
+}
+
+.rm-corridor-maps-link:hover {
+  text-decoration: underline;
+}
+
+/* --- Responsive tweaks --- */
+@media (max-width: 640px) {
+  .rm-corridor-map-shell {
+    height: 300px;
+  }
+
+  .rm-corridor-legend {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .rm-corridor-info {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .rm-corridor-info-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-corridor-pin {
+    transition: none;
+  }
+}

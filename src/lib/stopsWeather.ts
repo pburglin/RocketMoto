@@ -1,4 +1,5 @@
-import { formatDistance, haversineKm, kmToMiles } from './geo.ts';
+import { formatDistance, haversineKm, kmToMiles, polylineDistanceKm } from './geo.ts';
+import type { OfflineTrackSourceKind } from './offlinePackInputs.ts';
 import { isValidLatLng } from './routeConfidence.ts';
 import type { DistanceUnit, LatLng } from '../types.ts';
 
@@ -43,6 +44,51 @@ export interface FuelGapAnalysis {
   maxGapKm: number;
   segments: FuelGapSegment[];
   suggestions: string[];
+}
+
+export interface FuelDistanceDiscrepancy {
+  storedDistanceKm: number;
+  trackDistanceKm: number;
+  deltaKm: number;
+  relativeDiff: number;
+}
+
+/**
+ * Compares positive stored route distance against the polyline distance of a
+ * saved road or preserved GPX track. Never flags waypoint fallbacks. Uses the
+ * same thresholds as ride briefing: difference exceeds both 1 km and 10% of
+ * the stored distance.
+ */
+export function checkFuelTrackDistanceDiscrepancy(params: {
+  storedDistanceKm: number;
+  trackPoints: readonly LatLng[];
+  trackSource: OfflineTrackSourceKind;
+}): FuelDistanceDiscrepancy | null {
+  const { storedDistanceKm, trackPoints, trackSource } = params;
+  if (trackSource !== 'saved_road' && trackSource !== 'preserved_gpx') {
+    return null;
+  }
+  if (!Number.isFinite(storedDistanceKm) || storedDistanceKm <= 0) {
+    return null;
+  }
+  if (!Array.isArray(trackPoints) || trackPoints.length < 2) {
+    return null;
+  }
+  const trackDistanceKm = polylineDistanceKm([...trackPoints]);
+  if (!Number.isFinite(trackDistanceKm) || trackDistanceKm <= 0) {
+    return null;
+  }
+  const deltaKm = Math.abs(trackDistanceKm - storedDistanceKm);
+  const relativeDiff = deltaKm / storedDistanceKm;
+  if (deltaKm > 1.0 && relativeDiff > 0.1) {
+    return {
+      storedDistanceKm,
+      trackDistanceKm,
+      deltaKm,
+      relativeDiff,
+    };
+  }
+  return null;
 }
 
 export interface WeatherCheckpointInput {
@@ -114,41 +160,50 @@ export function describeWeatherCode(code: number | null): string {
   return WEATHER_CODE_LABELS[code] ?? `Weather code ${code}`;
 }
 
-function computeBoundingBox(points: readonly LatLng[], padDeg = 0.12): { south: number; west: number; north: number; east: number } | null {
+function computeBoundingBox(points: readonly LatLng[], padKm = MAX_CORRIDOR_OFFSET_KM): { south: number; west: number; north: number; east: number } | null {
   if (points.length === 0) return null;
   let south = 90;
   let north = -90;
   let west = 180;
   let east = -180;
   for (const p of points) {
-    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng)) continue;
+    if (!isValidLatLng(p)) continue;
     if (p.lat < south) south = p.lat;
     if (p.lat > north) north = p.lat;
     if (p.lng < west) west = p.lng;
     if (p.lng > east) east = p.lng;
   }
   if (south > north || west > east) return null;
-  // Cap bbox span so requests stay polite and bounded.
-  const clampedSouth = Math.max(-89, south - padDeg);
-  const clampedNorth = Math.min(89, north + padDeg);
-  const clampedWest = Math.max(-179, west - padDeg);
-  const clampedEast = Math.min(179, east + padDeg);
+  const safePadKm = Number.isFinite(padKm) && padKm > 0 ? padKm : 0;
+  const kmPerDegLat = (Math.PI * 6371) / 180;
+  const padLat = safePadKm / kmPerDegLat;
+  const clampedSouth = Math.max(-90, south - padLat);
+  const clampedNorth = Math.min(90, north + padLat);
+  // Longitude degrees shrink by cos(latitude); pad using the highest absolute
+  // latitude in the padded box so every corridor point keeps at least padKm.
+  const maxAbsLat = Math.min(Math.max(Math.abs(clampedSouth), Math.abs(clampedNorth)), 89);
+  const cosLat = Math.cos((maxAbsLat * Math.PI) / 180);
+  const padLng = cosLat > 1e-6 ? safePadKm / (kmPerDegLat * cosLat) : 180;
+  const clampedWest = Math.max(-180, west - padLng);
+  const clampedEast = Math.min(180, east + padLng);
   return {
-    south: Number(clampedSouth.toFixed(4)),
-    west: Number(clampedWest.toFixed(4)),
-    north: Number(clampedNorth.toFixed(4)),
-    east: Number(clampedEast.toFixed(4)),
+    south: Number(Math.max(-90, Math.floor(clampedSouth * 10000) / 10000).toFixed(4)),
+    west: Number(Math.max(-180, Math.floor(clampedWest * 10000) / 10000).toFixed(4)),
+    north: Number(Math.min(90, Math.ceil(clampedNorth * 10000) / 10000).toFixed(4)),
+    east: Number(Math.min(180, Math.ceil(clampedEast * 10000) / 10000).toFixed(4)),
   };
 }
 
 export function buildOverpassQuery(points: readonly LatLng[], layers: readonly StopLayer[]): string | null {
-  if (layers.length === 0) return null;
+  const uniqueLayers = [...new Set(layers)];
+  if (uniqueLayers.length === 0) return null;
   const bbox = computeBoundingBox(points);
   if (!bbox) return null;
   const bb = `${bbox.south},${bbox.west},${bbox.north},${bbox.east}`;
-  const clauses: string[] = [];
+  const blocks: string[] = [];
 
-  for (const layer of layers) {
+  for (const layer of uniqueLayers) {
+    const clauses: string[] = [];
     if (layer === 'fuel') {
       clauses.push(`node["amenity"="fuel"](${bb});`);
       clauses.push(`way["amenity"="fuel"](${bb});`);
@@ -168,10 +223,14 @@ export function buildOverpassQuery(points: readonly LatLng[], layers: readonly S
       clauses.push(`node["tourism"="viewpoint"](${bb});`);
       clauses.push(`node["natural"="peak"](${bb});`);
     }
+    if (clauses.length > 0) {
+      // Independent union + limit per layer so dense layers cannot crowd out fuel.
+      blocks.push(`(${clauses.join('')});out center 120;`);
+    }
   }
 
-  if (clauses.length === 0) return null;
-  return `[out:json][timeout:12];(${clauses.join('')});out center 120;`;
+  if (blocks.length === 0) return null;
+  return `[out:json][timeout:12];${blocks.join('')}`;
 }
 
 function classifyOsmTags(tags: Record<string, string | undefined>): StopLayer | null {
@@ -183,13 +242,24 @@ function classifyOsmTags(tags: Record<string, string | undefined>): StopLayer | 
 }
 
 function defaultStopName(layer: StopLayer, tags: Record<string, string | undefined>): string {
-  if (tags.name && tags.name.trim()) return tags.name.trim();
-  if (tags.brand && tags.brand.trim()) return `${tags.brand.trim()} (${STOP_LAYER_META[layer].label})`;
+  const name = tags.name?.trim();
+  if (name) return name;
+  const brand = tags.brand?.trim();
+  if (brand) return `${brand} (${STOP_LAYER_META[layer].label})`;
+  const operator = tags.operator?.trim();
+  if (operator) return `${operator} (${STOP_LAYER_META[layer].label})`;
+  if (layer === 'fuel') return 'Fuel station';
+  if (tags.highway === 'rest_area') return 'Rest area';
   if (tags.amenity === 'drinking_water') return 'Drinking water';
   if (tags.amenity === 'toilets') return 'Restroom';
   if (tags.tourism === 'picnic_site') return 'Picnic / rest area';
-  if (tags.shop === 'motorcycle' || tags.shop === 'motorcycle_repair') return 'Motorcycle shop';
+  if (tags.shop === 'motorcycle_repair') return 'Motorcycle repair';
+  if (tags.shop === 'motorcycle') return 'Motorcycle shop';
+  if (tags.amenity === 'cafe') return 'Café';
+  if (tags.amenity === 'restaurant') return 'Restaurant';
   if (tags.amenity === 'hospital') return 'Medical / hospital';
+  if (tags.amenity === 'pharmacy') return 'Pharmacy';
+  if (tags.tourism === 'viewpoint') return 'Scenic viewpoint';
   if (tags.natural === 'peak') return 'Summit / peak';
   return STOP_LAYER_META[layer].label;
 }
@@ -332,7 +402,7 @@ export async function fetchRouteStops(
         stops: [],
         fetchedAt,
         layersRequested,
-        error: `Stop data service reported an error (${payload.remark.trim().slice(0, 120)}). Try again later or use the fuel map fallback.`,
+        error: `Stop data service reported an error (${payload.remark.trim().slice(0, 120)}). Try again later or check Google Maps.`,
       };
     }
     if (!Array.isArray(payload.elements)) {
@@ -341,7 +411,7 @@ export async function fetchRouteStops(
         stops: [],
         fetchedAt,
         layersRequested,
-        error: 'Stop data service returned an unexpected response. Try again later or use the fuel map fallback.',
+        error: 'Stop data service returned an unexpected response. Try again later or check Google Maps.',
       };
     }
     const elements = payload.elements;
@@ -357,10 +427,14 @@ export async function fetchRouteStops(
 
       if (layer === 'fuel') {
         const restricted = ['access', 'motorcycle', 'motor_vehicle', 'vehicle']
-          .some((key) => /^(no|private)$/i.test(tags[key]?.trim() ?? ''));
-        const inactive = ['disused', 'abandoned'].some((key) =>
-          /^(yes|true|1|fuel)$/i.test(tags[key]?.trim() ?? '') ||
-          tags[`${key}:amenity`]?.trim().toLowerCase() === 'fuel');
+          .some((key) => /^(no|private|permit|military)$/i.test(tags[key]?.trim() ?? ''));
+        const inactive = ['disused', 'abandoned', 'closed', 'ruins', 'razed', 'demolished', 'proposed', 'construction']
+          .some((key) =>
+            /^(yes|true|1|fuel)$/i.test(tags[key]?.trim() ?? '') ||
+            tags[`${key}:amenity`]?.trim().toLowerCase() === 'fuel') ||
+          tags['was:amenity']?.trim().toLowerCase() === 'fuel' ||
+          /^(closed|non_operational|abandoned|disused)$/i.test(tags.operational_status?.trim() ?? '') ||
+          /^(closed|off)$/i.test(tags.opening_hours?.trim() ?? '');
         if (restricted || inactive) continue;
       }
 
@@ -375,6 +449,7 @@ export async function fetchRouteStops(
       const proj = projectStopOntoRoute({ lat, lng }, routePoints, routeDistanceKm, routeDurationMinutes);
       if (proj.offsetFromRouteKm > maxOffsetKm) continue;
 
+      const brand = tags.brand?.trim() || tags.operator?.trim() || undefined;
       stops.push({
         id,
         layer,
@@ -386,7 +461,7 @@ export async function fetchRouteStops(
         etaMinutes: proj.etaMinutes,
         source: 'openstreetmap',
         fetchedAt,
-        brand: tags.brand,
+        brand,
         openingHours: tags.opening_hours,
       });
     }

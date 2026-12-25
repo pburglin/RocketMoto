@@ -15,6 +15,7 @@
 import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { evaluateExtremeDetour } from './catalog-detour.mjs';
 
 const DEFAULT_OUT = '/tmp/rm24-catalog-reconcile.json';
 const DEFAULT_RM151_PATH = '/tmp/rm151.csv';
@@ -581,22 +582,22 @@ function countDuplicateKeys(rows, keyFn) {
 
 function analyzeRouteGeometry(route) {
   const flags = [];
-  const wps = route.effectiveWaypoints;
-  const declaredKm = route.distanceKm;
-  const cacheKm = route.cacheDistanceKm ?? 0;
-  const decodedKm = route.decodedKm ?? 0;
-  const isTrail = isTrailRoute(route);
+  const wps = Array.isArray(route?.effectiveWaypoints) ? route.effectiveWaypoints : [];
+  const declaredKm = Number(route?.distanceKm ?? 0);
+  const cacheKm = Number(route?.cacheDistanceKm ?? 0);
+  const decodedKm = Number(route?.decodedKm ?? 0);
+  const isTrail = isTrailRoute(route ?? {});
 
   let straightLineKm = null;
   let isLoop = false;
   let detourRatio = null;
 
-  if (!route.hasCache) flags.push('missing_polyline');
-  else if (route.decodedPoints < 2) flags.push('invalid_polyline');
+  if (!route?.hasCache) flags.push('missing_polyline');
+  else if ((route?.decodedPoints ?? 0) < 2) flags.push('invalid_polyline');
 
   if (wps.length < 2) {
     flags.push('fewer_than_2_waypoints');
-  } else {
+  } else if (isValidLatLng(wps[0]) && isValidLatLng(wps[wps.length - 1])) {
     straightLineKm = haversineMeters(wps[0], wps[wps.length - 1]) / 1000;
     isLoop = straightLineKm < 0.5;
     if (isLoop && wps.length <= 2) {
@@ -608,6 +609,11 @@ function analyzeRouteGeometry(route) {
         flags.push(`high_detour_ratio:${detourRatio.toFixed(2)}x`);
       }
     }
+  }
+
+  const extremeDetour = evaluateExtremeDetour(wps, decodedKm * 1000, haversineMeters);
+  if (extremeDetour.flag) {
+    flags.push(extremeDetour.flag);
   }
 
   if (declaredKm > 0 && decodedKm > 0) {
@@ -622,7 +628,7 @@ function analyzeRouteGeometry(route) {
       flags.push(`decoded_vs_cache_mismatch:${(diffRatio * 100).toFixed(1)}%`);
     }
   }
-  if (isTrail && route.trailVerified !== true) {
+  if (isTrail && route?.trailVerified !== true) {
     flags.push('trail_unverified');
   }
   if (
@@ -637,6 +643,12 @@ function analyzeRouteGeometry(route) {
     straightLineKm: straightLineKm !== null ? Number(straightLineKm.toFixed(2)) : null,
     isLoop,
     detourRatio: detourRatio !== null ? Number(detourRatio.toFixed(2)) : null,
+    straightLineChainKm:
+      extremeDetour.straightLineChainMeters > 0
+        ? Number((extremeDetour.straightLineChainMeters / 1000).toFixed(2))
+        : null,
+    orderedChainDetourRatio:
+      extremeDetour.ratio !== null ? Number(extremeDetour.ratio.toFixed(2)) : null,
     flags,
   };
 }
@@ -2273,6 +2285,8 @@ async function main() {
           decodedKm: r.decodedKm,
           decodedPoints: r.decodedPoints,
           detourRatio: r.geometry.detourRatio,
+          straightLineChainKm: r.geometry.straightLineChainKm,
+          orderedChainDetourRatio: r.geometry.orderedChainDetourRatio,
           flags: r.geometry.flags,
         });
       }
@@ -2507,6 +2521,7 @@ async function main() {
       geometryAudit: {
         decodedCount: live.routes.filter((r) => r.decodedPoints >= 2).length,
         invalidPolylineCount: live.routes.filter((r) => r.hasCache && r.decodedPoints < 2).length,
+        extremeDetourCount: geometryFlagCounts.extreme_detour_review ?? 0,
         flaggedCount: geometryFlagged.length,
         flagCounts: geometryFlagCounts,
         flagged: geometryFlagged,
@@ -2553,6 +2568,7 @@ export {
   PATH_AUDIT_MISS_METERS,
   RM107_COVERAGE_FIELDS,
   RM107_COVERAGE_TARGET_PERCENT,
+  analyzeRouteGeometry,
   auditDecodedPath,
   buildSafePublicLiveIndex,
   classifyEndpointMatch,

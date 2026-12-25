@@ -62,10 +62,46 @@ const peakToPeak: RoadGuidance = {
   ],
 };
 
+const wheelerPeak: RoadGuidance = {
+  reviewedAt: '2026-12-25T08:10:45Z',
+  text: 'Reviewed December 25, 2026 (UTC). A National Park Service alert posted October 8, 2026 reported a winter closure at Upper Lehman Creek Campground. Recheck current road conditions before riding. The saved middle waypoint is off track, so verify it before starting external navigation.',
+  sources: [
+    {
+      label: 'National Park Service road conditions',
+      url: 'https://www.nps.gov/grba/planyourvisit/conditions.htm?fullweb=1',
+    },
+  ],
+};
+
+const trailRidgeRoad: RoadGuidance = {
+  reviewedAt: '2026-12-25T08:12:27Z',
+  text: 'Reviewed December 25, 2026 (UTC). NPS reports a seasonal closure to through travel between Many Parks Curve and Colorado River Trailhead. The stored route distance differs from the saved track by over 20%. Please confirm distance, fuel, and current access before riding.',
+  sources: [
+    {
+      label: 'NPS Rocky Mountain road status',
+      url: 'https://www.nps.gov/romo/planyourvisit/road_status.htm',
+    },
+  ],
+};
+
+const angelesCrestHighway: RoadGuidance = {
+  reviewedAt: '2026-12-25T08:12:27Z',
+  text: 'Reviewed December 25, 2026 (UTC). Caltrans reported on December 23, 2026 an SR 2 emergency repair closure east of Newcomb’s Ranch to Islip Saddle. The stored route distance differs from the saved track by over 20%. Please confirm distance, fuel, and current access before riding.',
+  sources: [
+    {
+      label: 'Caltrans SR 2 road conditions',
+      url: 'https://roads.dot.ca.gov/roadscell.php?roadnumber=SR-2',
+    },
+  ],
+};
+
 export function reviewedRoadGuidance(route: Pick<RouteItem, 'id' | 'title'>): RoadGuidance | null {
   if (route.id === 'ed55d92b-6c39-4930-9d28-e45805a50836' && route.title === 'Moki Dugway') return mokiDugway;
   if (route.id === '4f2af487-c445-41b5-9c79-90ba19aa19e1' && route.title === 'Grand Canyon North Rim (AZ-67)') return northRim;
   if (route.id === '2045e686-04fb-4856-97f2-3c8fb12c82ac' && route.title === 'Swift Trail (Mount Graham)') return swiftTrail;
   if (route.id === '21d06f60-6266-42ab-b9a7-8e223efc6568' && route.title === 'Peak to Peak Highway') return peakToPeak;
+  if (route.id === '7ff8e544-a103-467c-89b8-60b2852fe3ae' && route.title === 'Wheeler Peak Scenic Drive') return wheelerPeak;
+  if (route.id === 'c05f9639-5b52-41e2-950d-e4f54573359a' && route.title === 'Trail Ridge Road') return trailRidgeRoad;
+  if (route.id === '5ccc3c8a-aabe-486f-b328-c85568d77df2' && route.title === 'Angeles Crest Highway') return angelesCrestHighway;
   return null;
 }

@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Direction and corridor planning · 01:26 Arizona
+
+RM-203, RM-107, RM-301. Reverse direction for the current route view, preserve selections, re-evaluate fuel and export ordered segments or labeled KML. Selected stops include estimated return detours. Confirm one-way restrictions separately. 657 tests, typecheck, build and Chrome at 390 and 1366 passed including stale responses, failure fallback, reversal twice, removal and export. Rim Road preview used earlier public stop data after Overpass capacity errors. Verified three road notices and paused conflicting distance estimates. No schema change.
+
+RM-003. Screened 359 published routes for extreme detours, none above both thresholds. 29 still have stop offsets over 250 m. Keep Lamoille Canyon and Wheeler Peak stops unchanged pending intent review. 62 staged candidates validated in 33 batches. Publication still needs catalog owner.
+
 ### Senator Highway · 01:09 Arizona
 
 RM-001, RM-003. [Senator Highway](catalog/research/senator-highway.md) failed live routing. OSRM returned 330.18 km and backtracking at the second via point. The new catalog check flags this as a 7× detour. It requests review when both the ordered waypoint distance is exceeded by more than 10 km and the route is over four times that distance. This heuristic leaves all 62 staged tracks below the threshold (highest ratio 2.49). Gemini ran 623 tests, typecheck and build successfully. No import. Resolve the 75 m Forest Service geometry break and temporary restrictions before reconsidering.

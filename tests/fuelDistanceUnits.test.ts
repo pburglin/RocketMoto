@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatDistance } from '../src/lib/geo.ts';
+import { formatDistance, polylineDistanceKm } from '../src/lib/geo.ts';
 import {
   analyzeFuelGaps,
+  checkFuelTrackDistanceDiscrepancy,
   type RouteStop,
 } from '../src/lib/stopsWeather.ts';
 import {
@@ -343,4 +344,127 @@ test('checkPlannedLoopGpxReadiness converts alignment distance message in mi mod
   assert.equal(reformattedMi.gpxBlockedReasons.some((r) => r.includes('250 m')), false);
   assert.ok(reformattedMi.warnings.some((r) => r.includes('820 ft')));
   assert.equal(reformattedMi.warnings.some((r) => r.includes('250 m')), false);
+});
+
+function trackOfLengthKm(lengthKm: number): Array<{ lat: number; lng: number }> {
+  // Using EARTH_RADIUS_KM = 6371 from geo.ts, compute exact north-south arc angle in degrees.
+  const deg = (lengthKm / 6371) * (180 / Math.PI);
+  return [
+    { lat: 0, lng: 0 },
+    { lat: deg, lng: 0 },
+  ];
+}
+
+test('checkFuelTrackDistanceDiscrepancy flags Trail Ridge and Angeles Crest mismatches', () => {
+  // Trail Ridge: stored 65 km vs saved track 78.17 km
+  const trailRidgeTrack = trackOfLengthKm(78.17);
+  assert.ok(Math.abs(polylineDistanceKm(trailRidgeTrack) - 78.17) < 1e-6);
+
+  const trailRidgeSaved = checkFuelTrackDistanceDiscrepancy({
+    storedDistanceKm: 65,
+    trackPoints: trailRidgeTrack,
+    trackSource: 'saved_road',
+  });
+  assert.ok(trailRidgeSaved);
+  assert.equal(trailRidgeSaved.storedDistanceKm, 65);
+  assert.ok(Math.abs(trailRidgeSaved.trackDistanceKm - 78.17) < 1e-6);
+  assert.ok(Math.abs(trailRidgeSaved.deltaKm - 13.17) < 1e-6);
+  assert.ok(trailRidgeSaved.relativeDiff > 0.1);
+
+  const trailRidgeGpx = checkFuelTrackDistanceDiscrepancy({
+    storedDistanceKm: 65,
+    trackPoints: trailRidgeTrack,
+    trackSource: 'preserved_gpx',
+  });
+  assert.ok(trailRidgeGpx);
+  assert.equal(trailRidgeGpx.storedDistanceKm, 65);
+
+  // Angeles Crest: stored 117 km vs saved track 92.89 km
+  const angelesCrestTrack = trackOfLengthKm(92.89);
+  assert.ok(Math.abs(polylineDistanceKm(angelesCrestTrack) - 92.89) < 1e-6);
+
+  const angelesCrestSaved = checkFuelTrackDistanceDiscrepancy({
+    storedDistanceKm: 117,
+    trackPoints: angelesCrestTrack,
+    trackSource: 'saved_road',
+  });
+  assert.ok(angelesCrestSaved);
+  assert.equal(angelesCrestSaved.storedDistanceKm, 117);
+  assert.ok(Math.abs(angelesCrestSaved.trackDistanceKm - 92.89) < 1e-6);
+  assert.ok(Math.abs(angelesCrestSaved.deltaKm - 24.11) < 1e-6);
+  assert.ok(angelesCrestSaved.relativeDiff > 0.1);
+});
+
+test('checkFuelTrackDistanceDiscrepancy enforces 1 km and 10% boundaries and ignores fallbacks', () => {
+  // Never flags waypoint fallback even with large discrepancy.
+  assert.equal(
+    checkFuelTrackDistanceDiscrepancy({
+      storedDistanceKm: 65,
+      trackPoints: trackOfLengthKm(78.17),
+      trackSource: 'waypoints_fallback',
+    }),
+    null,
+  );
+
+  // Under/at 1.0 km delta with >10% relative diff must NOT flag (must exceed 1 km).
+  assert.equal(
+    checkFuelTrackDistanceDiscrepancy({
+      storedDistanceKm: 5,
+      trackPoints: trackOfLengthKm(5.99),
+      trackSource: 'saved_road',
+    }),
+    null,
+  );
+
+  // Under/at 10% relative diff with >1 km delta must NOT flag (must exceed 10%).
+  assert.equal(
+    checkFuelTrackDistanceDiscrepancy({
+      storedDistanceKm: 50,
+      trackPoints: trackOfLengthKm(54.99),
+      trackSource: 'saved_road',
+    }),
+    null,
+  );
+
+  // Just over both thresholds flags.
+  assert.ok(
+    checkFuelTrackDistanceDiscrepancy({
+      storedDistanceKm: 5,
+      trackPoints: trackOfLengthKm(6.01),
+      trackSource: 'saved_road',
+    }),
+  );
+  assert.ok(
+    checkFuelTrackDistanceDiscrepancy({
+      storedDistanceKm: 50,
+      trackPoints: trackOfLengthKm(55.01),
+      trackSource: 'preserved_gpx',
+    }),
+  );
+
+  // Non-positive or missing stored distance and degenerate tracks return null.
+  assert.equal(
+    checkFuelTrackDistanceDiscrepancy({
+      storedDistanceKm: 0,
+      trackPoints: trackOfLengthKm(78.17),
+      trackSource: 'saved_road',
+    }),
+    null,
+  );
+  assert.equal(
+    checkFuelTrackDistanceDiscrepancy({
+      storedDistanceKm: -10,
+      trackPoints: trackOfLengthKm(78.17),
+      trackSource: 'preserved_gpx',
+    }),
+    null,
+  );
+  assert.equal(
+    checkFuelTrackDistanceDiscrepancy({
+      storedDistanceKm: 65,
+      trackPoints: [{ lat: 0, lng: 0 }],
+      trackSource: 'saved_road',
+    }),
+    null,
+  );
 });

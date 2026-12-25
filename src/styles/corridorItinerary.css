@@ -1,0 +1,665 @@
+/* Scoped styles for RM-203 CorridorItineraryPanel */
+/* Uses theme.css tokens for full dark/light theme parity. */
+
+.ci-root {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.ci-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ci-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.ci-title-group {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.ci-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--course);
+}
+
+.ci-title {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.ci-subtitle {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ci-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Buttons */
+.ci-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.ci-btn:hover:not(:disabled) {
+  border-color: var(--course);
+  color: var(--ink);
+}
+
+.ci-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ci-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ci-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.ci-btn-secondary {
+  background: var(--bg-card);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.ci-btn-add {
+  min-height: 34px;
+  padding: 0 0.65rem;
+  background: var(--course-soft);
+  border-color: var(--course);
+  color: var(--course);
+}
+
+.ci-btn-add:hover:not(:disabled) {
+  background: var(--course);
+  color: #14120f;
+}
+
+.ci-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.ci-icon-btn:hover {
+  border-color: var(--course);
+  color: var(--ink);
+}
+
+.ci-icon-btn-danger:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.ci-action-text {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .ci-action-text {
+    display: inline;
+  }
+}
+
+/* Callouts */
+.ci-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-left-width: 3px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+}
+
+.ci-callout strong {
+  color: var(--ink);
+}
+
+.ci-callout-icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.ci-callout-warn {
+  border-color: var(--course);
+  background: var(--course-soft);
+  color: var(--ink);
+}
+
+.ci-callout-warn .ci-callout-icon {
+  color: var(--course);
+}
+
+.ci-callout-muted {
+  border-left-color: var(--warn);
+}
+
+.ci-callout-muted .ci-callout-icon {
+  color: var(--warn);
+}
+
+.ci-callout-danger {
+  border-color: var(--danger);
+  background: rgba(226, 76, 59, 0.1);
+  color: var(--danger);
+}
+
+/* Your stops table */
+.ci-table-wrap {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  min-width: 0;
+}
+
+.ci-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.ci-table thead th {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  white-space: nowrap;
+}
+
+.ci-table th.ci-col-dist,
+.ci-table td.ci-col-dist {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ci-table th.ci-col-actions,
+.ci-table td.ci-col-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ci-table tbody td {
+  padding: 0.6rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.ci-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ci-row-anchor {
+  background: var(--bg-elevated);
+}
+
+.ci-row-empty td {
+  padding: 0.9rem 0.75rem;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.ci-col-num {
+  width: 44px;
+}
+
+.ci-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+.ci-marker-start {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.ci-marker-finish {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ci-marker-visit {
+  border-color: var(--course);
+  background: var(--course-soft);
+  color: var(--course);
+}
+
+.ci-stop-main {
+  display: grid;
+  gap: 0.16rem;
+  min-width: 0;
+}
+
+.ci-stop-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.ci-stop-name {
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.ci-stop-meta {
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+  overflow-wrap: anywhere;
+}
+
+.ci-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ci-muted-dash {
+  color: var(--ink-dim);
+}
+
+/* Mobile stacked rows */
+@media (max-width: 639px) {
+  .ci-table thead {
+    display: none;
+  }
+
+  .ci-table,
+  .ci-table tbody,
+  .ci-table tr,
+  .ci-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ci-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'num stop actions'
+      'num leg total';
+    gap: 0.35rem 0.6rem;
+    padding: 0.65rem 0.7rem;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .ci-row:last-child {
+    border-bottom: none;
+  }
+
+  .ci-row-empty {
+    display: block;
+    padding: 0;
+  }
+
+  .ci-table tbody td {
+    padding: 0;
+    border-bottom: none;
+    text-align: left;
+  }
+
+  .ci-table td.ci-col-num {
+    grid-area: num;
+    width: auto;
+    padding-top: 0.08rem;
+  }
+
+  .ci-table td.ci-col-stop {
+    grid-area: stop;
+  }
+
+  .ci-table td.ci-col-actions {
+    grid-area: actions;
+    text-align: right;
+  }
+
+  .ci-table td.ci-col-dist:nth-of-type(3) {
+    grid-area: leg;
+    text-align: left;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .ci-table td.ci-col-dist:nth-of-type(4) {
+    grid-area: total;
+    text-align: right;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .ci-table td.ci-col-dist::before {
+    content: attr(data-label) ': ';
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+}
+
+/* Badges */
+.ci-layer-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.38rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ci-layer-badge--fuel {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ci-layer-badge--rest {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.ci-layer-badge--services {
+  border-color: var(--course);
+  color: var(--course);
+}
+
+.ci-layer-badge--viewpoints {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.ci-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--course);
+  background: var(--course-soft);
+  color: var(--course);
+  white-space: nowrap;
+}
+
+/* Disclaimer */
+.ci-disclaimer {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-dim);
+}
+
+.ci-disclaimer-icon {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+}
+
+/* Export box */
+.ci-export-box {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+.ci-export-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ci-export-group {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.ci-export-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ci-export-kml-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+.ci-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--course);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ci-inline-link:hover {
+  color: var(--ink);
+}
+
+.ci-export-note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.ci-export-success {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ok);
+}
+
+/* Suggestions section */
+.ci-suggestions {
+  display: grid;
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.ci-suggestions-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.ci-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ci-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.ci-filter-chip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.ci-filter-chip.active {
+  border-color: var(--course);
+  background: var(--course-soft);
+  color: var(--course);
+}
+
+.ci-suggestion-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ci-suggestion-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  min-width: 0;
+}
+
+.ci-suggestion-row.is-recommended {
+  border-left: 3px solid var(--course);
+}
+
+.ci-suggestion-info {
+  display: grid;
+  gap: 0.14rem;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.ci-suggestion-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.ci-suggestion-meta {
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+}
+
+.ci-suggestion-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.ci-empty-suggestions {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px dashed var(--line-strong);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.ci-more-row {
+  display: flex;
+  justify-content: center;
+}

@@ -193,24 +193,44 @@ function fromKmLimit(km, unit, precision = 2) {
 
       await rangeInput.fill(String(overrideMi));
       const assertFuelState = async (unit) => {
+        const expectedRoute = formatDistance(yarnellKm, unit, 1);
         const expectedNominal = formatDistance(overrideKm, unit, 0);
         const expectedUsable = formatDistance(usableKm, unit, 0);
-        const expectedUsablePrecise = formatDistance(usableKm, unit, 1);
-        const expectedGap = formatDistance(yarnellKm, unit, 1);
+        const expectedReserve = formatDistance(overrideKm - usableKm, unit, 0);
+        const expectedMargin = formatDistance(usableKm - yarnellKm, unit, 1);
         const expectedOverride = formatRangeInput(overrideKm, unit);
-        const expectedGapMsg = `Route fits within ${expectedUsablePrecise} usable range if starting with a full tank. Load Fuel stops to confirm.`;
 
         assert.equal((await rangeLabel.innerText()).trim(), `Override range (${unit}):`);
         assert.equal(await rangeInput.inputValue(), expectedOverride);
 
-        const panelText = await fuelPanel.innerText();
+        const fuelPlanPanel = fuelPanel.locator('.fuel-plan-panel');
+        await fuelPlanPanel.waitFor();
+
+        const telemetry = await fuelPlanPanel
+          .locator('.fuel-plan-telemetry')
+          .evaluate((dl) => {
+            const out = {};
+            for (const row of dl.querySelectorAll(':scope > div')) {
+              const dt = row.querySelector('dt')?.textContent?.trim();
+              const dd = row.querySelector('dd')?.textContent?.trim();
+              if (dt && dd) out[dt] = dd;
+            }
+            return out;
+          });
+
+        assert.equal(telemetry.Route, expectedRoute, `Unexpected Route telemetry in ${unit}: ${JSON.stringify(telemetry)}`);
+        assert.equal(telemetry['Full tank'], expectedNominal, `Unexpected Full tank in ${unit}: ${JSON.stringify(telemetry)}`);
+        assert.equal(telemetry['Usable (80%)'], expectedUsable, `Unexpected Usable (80%) in ${unit}: ${JSON.stringify(telemetry)}`);
+        assert.equal(telemetry['Reserve (20%)'], expectedReserve, `Unexpected Reserve (20%) in ${unit}: ${JSON.stringify(telemetry)}`);
+
+        const panelText = await fuelPlanPanel.innerText();
         assert.ok(
-          panelText.includes(`Nominal range: ${expectedNominal} · Usable (20% reserve): ${expectedUsable} · Max gap: ${expectedGap}`),
-          `Unexpected fuel summary in ${unit}: ${panelText}`,
+          panelText.includes('No fuel stop expected with a full tank'),
+          `Expected direct verdict in ${unit}: ${panelText}`,
         );
         assert.ok(
-          panelText.includes(expectedGapMsg),
-          `Expected gap message "${expectedGapMsg}" in ${unit}: ${panelText}`,
+          panelText.includes(`Finish in ${expectedRoute} with ${expectedMargin} remaining above your 20% reserve`),
+          `Expected finish margin copy in ${unit}: ${panelText}`,
         );
         assert.ok((await bikePill.innerText()).includes(`${formatDistance(bikeRangeKm, unit, 0)} range`));
         assert.ok((await briefing.innerText()).includes(formatDistance(yarnellKm, unit, 1)));

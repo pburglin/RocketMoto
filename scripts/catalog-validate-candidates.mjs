@@ -21,6 +21,7 @@ import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeExtMetadata, parseCommonsUploadUrl } from './commons-credits.mjs';
 import { decodePolyline5 } from './catalog-corridors.mjs';
+import { evaluateExtremeDetour } from './catalog-detour.mjs';
 import { PATH_AUDIT_EXCESSIVE_GAP_KM, projectPointToSegment } from './catalog-reconcile.mjs';
 
 const DEFAULT_INPUT = '/tmp/rm24-catalog-research-queue.json';
@@ -1179,16 +1180,9 @@ async function checkOsrmRoute(waypoints, state, highway, fetchImpl) {
   if (highwayCoverage && (missingRefs.size || !(highwayCoverage.share >= 0.75))) {
     issues.push(`highway_coverage_review:${highwayCoverage.ref}`);
   }
-  let straightLineChainMeters = 0;
-  for (let i = 1; i < waypoints.length; i++) {
-    straightLineChainMeters += haversineMeters(waypoints[i - 1], waypoints[i]);
-  }
-  if (
-    straightLineChainMeters > 0 &&
-    route.distance > straightLineChainMeters * 4 &&
-    route.distance > straightLineChainMeters + 10_000
-  ) {
-    issues.push(`extreme_detour_review:${Math.round(route.distance / straightLineChainMeters)}x`);
+  const extremeDetour = evaluateExtremeDetour(waypoints, route.distance, haversineMeters);
+  if (extremeDetour.flag) {
+    issues.push(extremeDetour.flag);
   }
   // OSRM may start a new leg without marking a U-turn at the via point.
   for (let i = 1; i < route.legs.length; i++) {

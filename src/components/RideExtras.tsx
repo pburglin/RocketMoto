@@ -24,7 +24,7 @@ import { offlineMapAreaUrl } from '../lib/offlineMapArea';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
 import { useGarage } from '../lib/useGarage';
-import { formatDistance, formatDuration, haversineKm, KM_PER_MILE, lookupLocalPlace } from '../lib/geo';
+import { formatDistance, formatDuration, haversineKm, KM_PER_MILE, lookupLocalPlace, polylineDistanceKm } from '../lib/geo';
 import { normalizeDisplayText } from '../lib/artwork';
 import {
   hydrateRouteRoadCaches,
@@ -49,8 +49,7 @@ import {
   type TerrainPreference,
 } from '../lib/ridePlanner';
 import {
-  analyzeFuelGaps,
-  buildFuelSearchFallbackUrl,
+  checkFuelTrackDistanceDiscrepancy,
   fetchRouteStops,
   fetchRouteWeather,
   parseLocalDeparture,
@@ -62,6 +61,12 @@ import {
   type StopLayer,
   type StopsFetchResult,
 } from '../lib/stopsWeather';
+import { buildCorridorItinerary, type CorridorItinerary } from '../lib/corridorItinerary';
+import type { FuelPlan } from '../lib/fuelPlan';
+import { planItineraryFuel } from '../lib/itineraryFuel';
+import { CorridorItineraryPanel } from './CorridorItineraryPanel';
+import { CorridorMap } from './CorridorMap';
+import { FuelPlanPanel } from './FuelPlanPanel';
 import {
   buildOfflineRoutePackage,
   clearAllOfflinePacks,
@@ -116,12 +121,85 @@ function formatShortDistance(meters: number, unit: DistanceUnit): string {
 
 export interface RideExtrasProps {
   route: RouteItem;
+  reversed?: boolean;
   calculatedRoad?: RoadRouteResult | null;
   provenance?: RouteProvenanceMeta | null;
   conditions?: readonly RouteCondition[];
   conditionsSupported?: boolean;
   conditionsLoading?: boolean;
   conditionsError?: string | null;
+}
+
+function mirrorStop(
+  stop: RouteStop,
+  routeDistanceKm: number,
+  routeDurationMinutes: number,
+): RouteStop {
+  const safeDist = Number.isFinite(routeDistanceKm) && routeDistanceKm > 0 ? routeDistanceKm : 0;
+  const safeDur = Number.isFinite(routeDurationMinutes) && routeDurationMinutes > 0 ? routeDurationMinutes : 0;
+  const nextDist = safeDist > 0
+    ? Math.max(0, Math.min(safeDist, safeDist - stop.distanceAlongKm))
+    : Math.max(0, stop.distanceAlongKm);
+  const nextEta = safeDur > 0
+    ? Math.max(0, Math.min(Math.round(safeDur), Math.round(safeDur - stop.etaMinutes)))
+    : Math.max(0, stop.etaMinutes);
+  return {
+    ...stop,
+    distanceAlongKm: nextDist,
+    etaMinutes: nextEta,
+  };
+}
+
+function mirrorStopsResult(
+  result: StopsFetchResult,
+  routeDistanceKm: number,
+  routeDurationMinutes: number,
+): StopsFetchResult {
+  const mirroredStops = result.stops
+    .map((s) => mirrorStop(s, routeDistanceKm, routeDurationMinutes))
+    .sort((a, b) => a.distanceAlongKm - b.distanceAlongKm || a.offsetFromRouteKm - b.offsetFromRouteKm);
+  return {
+    ...result,
+    stops: mirroredStops,
+  };
+}
+
+function coordsMatch(a: LatLng | undefined, b: LatLng | undefined, toleranceDeg = 1e-5): boolean {
+  if (!a || !b) return false;
+  return Math.abs(a.lat - b.lat) <= toleranceDeg && Math.abs(a.lng - b.lng) <= toleranceDeg;
+}
+
+function isPackReversedRelativeToCurrent(
+  pack: OfflineRoutePackage,
+  currentWaypoints: readonly LatLng[],
+  currentTrack: readonly LatLng[],
+): boolean {
+  const packPts = pack.trackPoints.length >= 2 ? pack.trackPoints : pack.waypoints;
+  const currPts = currentTrack.length >= 2 ? currentTrack : currentWaypoints;
+  if (packPts.length < 2 || currPts.length < 2) return false;
+
+  const packStart = packPts[0];
+  const packEnd = packPts[packPts.length - 1];
+  const currStart = currPts[0];
+  const currEnd = currPts[currPts.length - 1];
+
+  if (coordsMatch(currStart, currEnd)) {
+    const n = Math.min(packPts.length, currPts.length);
+    for (let i = 1; i < n - 1; i += 1) {
+      if (!coordsMatch(currPts[i], currPts[currPts.length - 1 - i])) {
+        const matchesForward = coordsMatch(packPts[i], currPts[i]);
+        const matchesReverse = coordsMatch(packPts[i], currPts[currPts.length - 1 - i]);
+        return matchesReverse && !matchesForward;
+      }
+    }
+    return false;
+  }
+
+  const startMatchesEnd = coordsMatch(packStart, currEnd, 5e-4);
+  const endMatchesStart = coordsMatch(packEnd, currStart, 5e-4);
+  const startMatchesStart = coordsMatch(packStart, currStart, 5e-4);
+  const endMatchesEnd = coordsMatch(packEnd, currEnd, 5e-4);
+  return startMatchesEnd && endMatchesStart && !(startMatchesStart && endMatchesEnd);
 }
 
 const offlineStatusText: Record<OfflineReadiness, string> = {
@@ -422,6 +500,7 @@ function VectorTrackMap({ trackPoints, waypoints, stops, userPos, nearestPoint }
 
 export function RideExtras({
   route,
+  reversed = false,
   calculatedRoad,
   provenance,
   conditions,
@@ -434,13 +513,22 @@ export function RideExtras({
   const activeBike = garage?.activeBike ?? null;
   const planScopeId = activeUser?.id ?? 'guest';
 
+  const forwardWaypoints = useMemo(
+    () => (reversed ? [...route.waypoints].reverse() : route.waypoints),
+    [route.waypoints, reversed],
+  );
   const waypointsKey = route.waypoints
     .map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`)
     .join(';');
+  const baseWaypointsKey = forwardWaypoints
+    .map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`)
+    .join(';');
+  const routeBaseKey = `${route.id}::${baseWaypointsKey}`;
   const routeKey = `${route.id}::${waypointsKey}`;
+  const rideKey = JSON.stringify([planScopeId, routeBaseKey]);
   const hasExternalRoadProp = calculatedRoad !== undefined;
-  const waypointsRef = useRef(route.waypoints);
-  waypointsRef.current = route.waypoints;
+  const forwardWaypointsRef = useRef(forwardWaypoints);
+  forwardWaypointsRef.current = forwardWaypoints;
 
   const [activeTab, setActiveTab] = useState<ExtrasTab>('planner');
   const [cachedGeometry, setCachedGeometry] = useState<LatLng[] | null>(null);
@@ -462,9 +550,36 @@ export function RideExtras({
 
   // RM-203 state
   const [selectedLayers, setSelectedLayers] = useState<StopLayer[]>(['fuel', 'rest']);
+  const [corridorMapOpen, setCorridorMapOpen] = useState<boolean>(false);
+  const [selectedStopId, setSelectedStopId] = useState<string | null>(null);
+  const [addedStopState, setAddedStopState] = useState<{
+    key: string;
+    ids: string[];
+    layers: Record<string, StopLayer>;
+  }>(() => ({ key: rideKey, ids: [], layers: {} }));
+  const [dismissedStopState, setDismissedStopState] = useState<{
+    key: string;
+    ids: string[];
+  }>(() => ({ key: rideKey, ids: [] }));
+  const corridorMapRef = useRef<HTMLDivElement | null>(null);
+  const stopsDebounceRef = useRef<number | null>(null);
   const stopsGeneration = useRef(0);
   const weatherGeneration = useRef(0);
-  const [stopsResult, setStopsResult] = useState<StopsFetchResult | null>(null);
+  const [stopsState, setStopsState] = useState<{
+    result: StopsFetchResult;
+    reversed: boolean;
+    distanceKm: number;
+    durationMinutes: number;
+  } | null>(null);
+  const stopsResult = useMemo<StopsFetchResult | null>(() => {
+    if (!stopsState) return null;
+    if (stopsState.reversed === reversed) return stopsState.result;
+    return mirrorStopsResult(
+      stopsState.result,
+      stopsState.distanceKm,
+      stopsState.durationMinutes,
+    );
+  }, [stopsState, reversed]);
   const [stopsLoading, setStopsLoading] = useState<boolean>(false);
   const [manualRangeKm, setManualRangeKm] = useState<number | null>(null);
   const [manualRangeInput, setManualRangeInput] = useState<string>('');
@@ -479,7 +594,6 @@ export function RideExtras({
   const [storageSummary, setStorageSummary] = useState<OfflineStorageSummary>(() => getOfflineStorageSummary());
   const [browserEstimate, setBrowserEstimate] = useState<{ usageBytes: number; quotaBytes: number } | null>(null);
   const [offlineError, setOfflineError] = useState<string | null>(null);
-  const rideKey = JSON.stringify([planScopeId, routeKey]);
   const [openRideKey, setOpenRideKey] = useState<string | null>(null);
   const rideModeOpen = openRideKey === rideKey;
   const [gpsActive, setGpsActive] = useState<boolean>(false);
@@ -525,11 +639,27 @@ export function RideExtras({
     };
   }, []);
 
-  const resetStops = useCallback(() => {
-    stopsGeneration.current++;
-    setStopsResult(null);
-    setStopsLoading(false);
+  const clearStopsDebounce = useCallback(() => {
+    if (stopsDebounceRef.current !== null) {
+      window.clearTimeout(stopsDebounceRef.current);
+      stopsDebounceRef.current = null;
+    }
   }, []);
+
+  const resetStops = useCallback(() => {
+    clearStopsDebounce();
+    stopsGeneration.current++;
+    setStopsState(null);
+    setStopsLoading(false);
+    setSelectedStopId(null);
+  }, [clearStopsDebounce]);
+
+  useEffect(() => clearStopsDebounce, [clearStopsDebounce]);
+
+  useLayoutEffect(() => {
+    setAddedStopState({ key: rideKey, ids: [], layers: {} });
+    setDismissedStopState({ key: rideKey, ids: [] });
+  }, [rideKey]);
 
   const resetWeather = useCallback(() => {
     weatherGeneration.current++;
@@ -544,9 +674,9 @@ export function RideExtras({
     if (hasExternalRoadProp) {
       return undefined;
     }
-    if (route.id && waypointsRef.current.length >= 2) {
+    if (route.id && forwardWaypointsRef.current.length >= 2) {
       const controller = new AbortController();
-      loadRouteRoadCache(route.id, waypointsRef.current, { signal: controller.signal })
+      loadRouteRoadCache(route.id, forwardWaypointsRef.current, { signal: controller.signal })
         .then((cached) => {
           if (!controller.signal.aborted && cached?.geometry?.length) {
             setCachedGeometry(cached.geometry);
@@ -558,7 +688,7 @@ export function RideExtras({
       return () => controller.abort();
     }
     return undefined;
-  }, [route.id, waypointsKey, hasExternalRoadProp]);
+  }, [route.id, baseWaypointsKey, hasExternalRoadProp]);
 
   useEffect(() => {
     void estimateNavigatorStorage().then((est) => {
@@ -566,27 +696,40 @@ export function RideExtras({
     });
   }, [storageSummary.count]);
 
+  const orientedCachedGeometry = useMemo(
+    () => (reversed && cachedGeometry ? [...cachedGeometry].reverse() : cachedGeometry),
+    [reversed, cachedGeometry],
+  );
+
   const resolvedTrack = useMemo(
     () =>
       resolveOfflineTrackSource({
         route,
         provenance,
         calculatedRoad: hasExternalRoadProp ? calculatedRoad : null,
-        cachedGeometry: hasExternalRoadProp ? null : cachedGeometry,
+        cachedGeometry: hasExternalRoadProp ? null : orientedCachedGeometry,
       }),
-    [route, provenance, hasExternalRoadProp, calculatedRoad, cachedGeometry],
+    [route, provenance, hasExternalRoadProp, calculatedRoad, orientedCachedGeometry],
   );
 
   const effectiveTrackPoints = resolvedTrack.trackPoints;
   const trackKey = useMemo(() => JSON.stringify(effectiveTrackPoints), [effectiveTrackPoints]);
+  const baseTrackKey = useMemo(
+    () => JSON.stringify(reversed ? [...effectiveTrackPoints].reverse() : effectiveTrackPoints),
+    [effectiveTrackPoints, reversed],
+  );
   useLayoutEffect(() => {
     resetStops();
-    resetWeather();
     return () => {
       stopsGeneration.current++;
+    };
+  }, [routeBaseKey, baseTrackKey, route.distanceKm, route.durationMinutes, resetStops]);
+  useLayoutEffect(() => {
+    resetWeather();
+    return () => {
       weatherGeneration.current++;
     };
-  }, [routeKey, trackKey, route.distanceKm, route.durationMinutes, resetStops, resetWeather]);
+  }, [routeKey, trackKey, route.distanceKm, route.durationMinutes, reversed, resetWeather]);
 
   const publicPackConditions = useMemo(
     () => filterPublicConditionsForOfflinePack(conditions),
@@ -768,31 +911,124 @@ export function RideExtras({
     notify('Cleared saved ride plans on this device.');
   };
 
+  const loadStopsForLayers = useCallback(
+    async (layers: StopLayer[]) => {
+      clearStopsDebounce();
+      const generation = ++stopsGeneration.current;
+      if (layers.length === 0) {
+        setStopsState(null);
+        setStopsLoading(false);
+        return;
+      }
+      const fetchReversed = reversed;
+      const fetchDistanceKm = route.distanceKm > 0 ? route.distanceKm : polylineDistanceKm(effectiveTrackPoints);
+      const fetchDurationMinutes = route.durationMinutes;
+      setStopsLoading(true);
+      try {
+        const res = await fetchRouteStops(
+          effectiveTrackPoints,
+          layers,
+          route.distanceKm,
+          route.durationMinutes,
+        );
+        if (stopsGeneration.current === generation) {
+          setStopsState({
+            result: res,
+            reversed: fetchReversed,
+            distanceKm: fetchDistanceKm,
+            durationMinutes: fetchDurationMinutes,
+          });
+        }
+      } catch {
+        if (stopsGeneration.current === generation) {
+          setStopsState({
+            result: {
+              status: 'unavailable',
+              stops: [],
+              fetchedAt: new Date().toISOString(),
+              layersRequested: layers,
+              error: 'Could not reach OpenStreetMap stop data right now.',
+            },
+            reversed: fetchReversed,
+            distanceKm: fetchDistanceKm,
+            durationMinutes: fetchDurationMinutes,
+          });
+        }
+      } finally {
+        if (stopsGeneration.current === generation) {
+          setStopsLoading(false);
+        }
+      }
+    },
+    [clearStopsDebounce, effectiveTrackPoints, route.distanceKm, route.durationMinutes, reversed],
+  );
+
   const toggleStopLayer = (layer: StopLayer) => {
-    resetStops();
-    setSelectedLayers((prev) =>
-      prev.includes(layer) ? prev.filter((item) => item !== layer) : [...prev, layer],
-    );
+    const nextLayers = selectedLayers.includes(layer)
+      ? selectedLayers.filter((item) => item !== layer)
+      : [...selectedLayers, layer];
+    setSelectedLayers(nextLayers);
+    setSelectedStopId(null);
+    clearStopsDebounce();
+    stopsGeneration.current++;
+
+    if (nextLayers.length === 0) {
+      setStopsState(null);
+      setStopsLoading(false);
+      return;
+    }
+
+    if (corridorMapOpen) {
+      setStopsLoading(false);
+      stopsDebounceRef.current = window.setTimeout(() => {
+        stopsDebounceRef.current = null;
+        void loadStopsForLayers(nextLayers);
+      }, 250);
+    } else {
+      setStopsState(null);
+      setStopsLoading(false);
+    }
   };
 
   const handleLoadStops = async () => {
-    const generation = ++stopsGeneration.current;
-    setStopsLoading(true);
-    try {
-      const res = await fetchRouteStops(
-        effectiveTrackPoints,
-        selectedLayers,
-        route.distanceKm,
-        route.durationMinutes,
-      );
-      if (stopsGeneration.current === generation) {
-        setStopsResult(res);
-      }
-    } finally {
-      if (stopsGeneration.current === generation) {
-        setStopsLoading(false);
-      }
+    await loadStopsForLayers(selectedLayers);
+  };
+
+  const layersAlreadyLoaded = (layers: readonly StopLayer[]): boolean => {
+    if (layers.length === 0) return true;
+    if (!stopsResult || stopsResult.status === 'unavailable') return false;
+    return layers.every((layer) => stopsResult.layersRequested.includes(layer));
+  };
+
+  const handleToggleCorridorMap = () => {
+    if (corridorMapOpen) {
+      clearStopsDebounce();
+      setCorridorMapOpen(false);
+      return;
     }
+    setCorridorMapOpen(true);
+    if (selectedLayers.length > 0 && !stopsLoading && !layersAlreadyLoaded(selectedLayers)) {
+      void loadStopsForLayers(selectedLayers);
+    }
+  };
+
+  const handleShowStopOnMap = (id: string) => {
+    setCorridorMapOpen(true);
+    setSelectedStopId(id);
+    window.setTimeout(() => {
+      corridorMapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 0);
+  };
+
+  const handleLoadFuel = () => {
+    const nextLayers: StopLayer[] = selectedLayers.includes('fuel')
+      ? selectedLayers
+      : ['fuel', ...selectedLayers];
+    if (!selectedLayers.includes('fuel')) {
+      setSelectedStopId(null);
+      setSelectedLayers(nextLayers);
+    }
+    void loadStopsForLayers(nextLayers);
   };
 
   const manualRangeMinDisplay = distanceUnit === 'mi'
@@ -871,18 +1107,279 @@ export function RideExtras({
     return null;
   }, [hasManualRangeEntry, manualRangeKm, activeBike]);
 
-  const fuelAnalysis = useMemo(
+  const fuelDistanceDiscrepancy = useMemo(
     () =>
-      analyzeFuelGaps({
-        routeDistanceKm: route.distanceKm,
-        stops: stopsResult?.stops ?? [],
-        fuelStopsLoaded: Boolean(stopsResult && stopsResult.layersRequested.includes('fuel') && stopsResult.status !== 'unavailable'),
-        bikeRangeKm: effectiveBikeRangeKm,
-        bikeName: hasManualRangeEntry ? 'custom tank range' : activeBike?.name ?? null,
-        distanceUnit,
+      checkFuelTrackDistanceDiscrepancy({
+        storedDistanceKm: route.distanceKm,
+        trackPoints: effectiveTrackPoints,
+        trackSource: resolvedTrack.source,
       }),
-    [route.distanceKm, stopsResult, effectiveBikeRangeKm, activeBike?.name, hasManualRangeEntry, distanceUnit],
+    [route.distanceKm, effectiveTrackPoints, resolvedTrack.source],
   );
+
+  const addedStopIds = useMemo<string[]>(
+    () => (addedStopState.key === rideKey ? addedStopState.ids : []),
+    [addedStopState, rideKey],
+  );
+  const addedStopLayers = useMemo<Record<string, StopLayer>>(
+    () => (addedStopState.key === rideKey ? addedStopState.layers : {}),
+    [addedStopState, rideKey],
+  );
+  const dismissedStopIds = useMemo<string[]>(
+    () => (dismissedStopState.key === rideKey ? dismissedStopState.ids : []),
+    [dismissedStopState, rideKey],
+  );
+
+  const enabledStops = useMemo<RouteStop[]>(() => {
+    if (!stopsResult || stopsResult.stops.length === 0) return [];
+    const active = new Set(selectedLayers);
+    return stopsResult.stops.filter((s) => active.has(s.layer));
+  }, [stopsResult, selectedLayers]);
+
+  const dismissedStopIdSet = useMemo(() => new Set(dismissedStopIds), [dismissedStopIds]);
+
+  const visibleStops = useMemo<RouteStop[]>(() => {
+    if (enabledStops.length === 0) return [];
+    return enabledStops.filter((s) => !dismissedStopIdSet.has(s.id));
+  }, [enabledStops, dismissedStopIdSet]);
+
+  const hiddenCount = useMemo<number>(() => {
+    if (enabledStops.length === 0 || dismissedStopIdSet.size === 0) return 0;
+    return enabledStops.filter((s) => dismissedStopIdSet.has(s.id)).length;
+  }, [enabledStops, dismissedStopIdSet]);
+
+  const selectedStops = useMemo<RouteStop[]>(() => {
+    if (addedStopIds.length === 0 || visibleStops.length === 0) return [];
+    const byId = new Map(visibleStops.map((s) => [s.id, s]));
+    const picked: RouteStop[] = [];
+    const seen = new Set<string>();
+    for (const id of addedStopIds) {
+      if (seen.has(id)) continue;
+      const stop = byId.get(id);
+      if (stop) {
+        seen.add(id);
+        picked.push(stop);
+      }
+    }
+    return picked;
+  }, [addedStopIds, visibleStops]);
+
+  const itinerary = useMemo<CorridorItinerary>(
+    () => buildCorridorItinerary(effectiveTrackPoints, route.waypoints, route.distanceKm, selectedStops),
+    [effectiveTrackPoints, route.waypoints, route.distanceKm, selectedStops],
+  );
+
+  const itineraryIds = useMemo<string[]>(
+    () => itinerary.rows.map((row) => row.stop.id),
+    [itinerary.rows],
+  );
+
+  const availableStops = useMemo<RouteStop[]>(() => {
+    if (visibleStops.length === 0) return [];
+    const chosen = new Set(itineraryIds);
+    return visibleStops.filter((s) => !chosen.has(s.id));
+  }, [visibleStops, itineraryIds]);
+
+  const { suspendedSelectedCount, suspendedLayerNames, missingSelectedIds } = useMemo(() => {
+    const activeLayers = new Set(selectedLayers);
+    const enabledById = new Map(enabledStops.map((s) => [s.id, s]));
+    const suspendedLayers = new Set<StopLayer>();
+    let suspendedCount = 0;
+    const missing: string[] = [];
+
+    for (const id of addedStopIds) {
+      const knownLayer = addedStopLayers[id] ?? enabledById.get(id)?.layer;
+      if (knownLayer && !activeLayers.has(knownLayer)) {
+        suspendedCount += 1;
+        suspendedLayers.add(knownLayer);
+        continue;
+      }
+      if (
+        !stopsLoading &&
+        stopsResult &&
+        (stopsResult.status === 'ok' || stopsResult.status === 'empty') &&
+        knownLayer &&
+        stopsResult.layersRequested.includes(knownLayer) &&
+        !enabledById.has(id)
+      ) {
+        missing.push(id);
+      }
+    }
+
+    return {
+      suspendedSelectedCount: suspendedCount,
+      suspendedLayerNames: Array.from(suspendedLayers).map((layer) => STOP_LAYER_META[layer].label),
+      missingSelectedIds: missing,
+    };
+  }, [addedStopIds, addedStopLayers, selectedLayers, enabledStops, stopsLoading, stopsResult]);
+
+  const hasValidTrack = useMemo(() => {
+    if (effectiveTrackPoints.length < 2) return false;
+    return effectiveTrackPoints.every(
+      (p) =>
+        p &&
+        typeof p.lat === 'number' &&
+        typeof p.lng === 'number' &&
+        Number.isFinite(p.lat) &&
+        Number.isFinite(p.lng) &&
+        Math.abs(p.lat) <= 90 &&
+        Math.abs(p.lng) <= 180,
+    );
+  }, [effectiveTrackPoints]);
+
+  const canExportItinerary =
+    !stopsLoading &&
+    missingSelectedIds.length === 0 &&
+    hasValidTrack &&
+    !fuelDistanceDiscrepancy;
+
+  const handleAddStop = useCallback(
+    (id: string) => {
+      const stop = visibleStops.find((s) => s.id === id) ?? stopsResult?.stops.find((s) => s.id === id);
+      setAddedStopState((prev) => {
+        const baseIds = prev.key === rideKey ? prev.ids : [];
+        const baseLayers = prev.key === rideKey ? prev.layers : {};
+        const nextIds = baseIds.includes(id) ? baseIds : [...baseIds, id];
+        const nextLayers = stop ? { ...baseLayers, [id]: stop.layer } : baseLayers;
+        return { key: rideKey, ids: nextIds, layers: nextLayers };
+      });
+      setDismissedStopState((prev) => {
+        const baseIds = prev.key === rideKey ? prev.ids : [];
+        if (!baseIds.includes(id)) return prev.key === rideKey ? prev : { key: rideKey, ids: [] };
+        return { key: rideKey, ids: baseIds.filter((item) => item !== id) };
+      });
+    },
+    [rideKey, visibleStops, stopsResult],
+  );
+
+  const handleRemoveStop = useCallback(
+    (id: string) => {
+      setAddedStopState((prev) => {
+        const baseIds = prev.key === rideKey ? prev.ids : [];
+        const baseLayers = prev.key === rideKey ? prev.layers : {};
+        const nextLayers = { ...baseLayers };
+        delete nextLayers[id];
+        return { key: rideKey, ids: baseIds.filter((item) => item !== id), layers: nextLayers };
+      });
+      setDismissedStopState((prev) => {
+        const baseIds = prev.key === rideKey ? prev.ids : [];
+        return { key: rideKey, ids: baseIds.includes(id) ? baseIds : [...baseIds, id] };
+      });
+      setSelectedStopId((prev) => (prev === id ? null : prev));
+    },
+    [rideKey],
+  );
+
+  const handleDismissStop = useCallback(
+    (id: string) => {
+      setAddedStopState((prev) => {
+        const baseIds = prev.key === rideKey ? prev.ids : [];
+        if (!baseIds.includes(id)) return prev.key === rideKey ? prev : { key: rideKey, ids: [], layers: {} };
+        const baseLayers = prev.key === rideKey ? prev.layers : {};
+        const nextLayers = { ...baseLayers };
+        delete nextLayers[id];
+        return { key: rideKey, ids: baseIds.filter((item) => item !== id), layers: nextLayers };
+      });
+      setDismissedStopState((prev) => {
+        const baseIds = prev.key === rideKey ? prev.ids : [];
+        return { key: rideKey, ids: baseIds.includes(id) ? baseIds : [...baseIds, id] };
+      });
+      setSelectedStopId((prev) => (prev === id ? null : prev));
+    },
+    [rideKey],
+  );
+
+  const handleRestoreStops = useCallback(() => {
+    setDismissedStopState({ key: rideKey, ids: [] });
+  }, [rideKey]);
+
+  const handleClearItinerary = useCallback(() => {
+    setAddedStopState({ key: rideKey, ids: [], layers: {} });
+  }, [rideKey]);
+
+  const handleAddAllStops = useCallback(() => {
+    if (availableStops.length === 0) return;
+    setAddedStopState((prev) => {
+      const baseIds = prev.key === rideKey ? prev.ids : [];
+      const baseLayers = prev.key === rideKey ? prev.layers : {};
+      const nextIds = [...baseIds];
+      const seen = new Set(baseIds);
+      const nextLayers = { ...baseLayers };
+      for (const stop of availableStops) {
+        if (!seen.has(stop.id)) {
+          seen.add(stop.id);
+          nextIds.push(stop.id);
+        }
+        nextLayers[stop.id] = stop.layer;
+      }
+      return { key: rideKey, ids: nextIds, layers: nextLayers };
+    });
+  }, [rideKey, availableStops]);
+
+  const fuelLoaded = Boolean(
+    selectedLayers.includes('fuel') &&
+    stopsResult &&
+    stopsResult.layersRequested.includes('fuel') &&
+    (stopsResult.status === 'ok' || stopsResult.status === 'empty'),
+  );
+
+  const fuelPlan = useMemo<FuelPlan>(
+    () => planItineraryFuel(route.distanceKm, effectiveBikeRangeKm, visibleStops, fuelLoaded, itinerary),
+    [route.distanceKm, effectiveBikeRangeKm, visibleStops, fuelLoaded, itinerary],
+  );
+
+  const recommendedStopIds = useMemo<string[]>(() => {
+    if (fuelDistanceDiscrepancy || manualRangeValidationError) return [];
+    if (fuelPlan.status !== 'refuel') return [];
+    return fuelPlan.legs
+      .map((leg) => leg.stop?.id)
+      .filter((id): id is string => typeof id === 'string' && id.length > 0);
+  }, [fuelDistanceDiscrepancy, manualRangeValidationError, fuelPlan]);
+
+  const missingRecommendedStopIds = useMemo<string[]>(() => {
+    if (recommendedStopIds.length === 0) return [];
+    const chosen = new Set(itineraryIds);
+    const visibleIds = new Set(visibleStops.map((s) => s.id));
+    const seen = new Set<string>();
+    const missing: string[] = [];
+    for (const id of recommendedStopIds) {
+      if (chosen.has(id) || seen.has(id) || !visibleIds.has(id)) continue;
+      seen.add(id);
+      missing.push(id);
+    }
+    return missing;
+  }, [recommendedStopIds, itineraryIds, visibleStops]);
+
+  const handleAddRecommendedFuel = useCallback(() => {
+    if (missingRecommendedStopIds.length === 0) return;
+    const stopById = new Map(visibleStops.map((s) => [s.id, s]));
+    setAddedStopState((prev) => {
+      const baseIds = prev.key === rideKey ? prev.ids : [];
+      const baseLayers = prev.key === rideKey ? prev.layers : {};
+      const nextIds = [...baseIds];
+      const seen = new Set(baseIds);
+      const nextLayers = { ...baseLayers };
+      for (const id of missingRecommendedStopIds) {
+        if (!seen.has(id)) {
+          seen.add(id);
+          nextIds.push(id);
+        }
+        const stop = stopById.get(id);
+        if (stop) {
+          nextLayers[id] = stop.layer;
+        }
+      }
+      return { key: rideKey, ids: nextIds, layers: nextLayers };
+    });
+    setDismissedStopState((prev) => {
+      const baseIds = prev.key === rideKey ? prev.ids : [];
+      const toAdd = new Set(missingRecommendedStopIds);
+      if (!baseIds.some((id) => toAdd.has(id))) {
+        return prev.key === rideKey ? prev : { key: rideKey, ids: [] };
+      }
+      return { key: rideKey, ids: baseIds.filter((id) => !toAdd.has(id)) };
+    });
+  }, [rideKey, missingRecommendedStopIds, visibleStops]);
 
   const departureIso = parseLocalDeparture(departureLocal);
   const handleLoadWeather = async () => {
@@ -942,7 +1439,7 @@ export function RideExtras({
       provenance,
       trackPoints: effectiveTrackPoints,
       trackSource: resolvedTrack.source,
-      stops: stopsResult?.stops ?? [],
+      stops: visibleStops,
       conditions: publicPackConditions,
       conditionsStatus: packConditionsMeta.status,
       conditionsNote: packConditionsMeta.note,
@@ -955,7 +1452,7 @@ export function RideExtras({
     }
     setSavedPacks(listOfflinePacks());
     refreshReadiness();
-    notify(`Saved offline package for ${normalizeDisplayText(route.shortTitle || route.title)} (${formatBytes(saved.pack?.sizeBytes ?? 0)}).`);
+    notify(`Saved offline package for ${normalizeDisplayText(route.shortTitle || route.title)}${reversed ? ' (reversed)' : ''} (${formatBytes(saved.pack?.sizeBytes ?? 0)}).`);
   };
 
   const handleDeletePack = (routeId: string) => {
@@ -975,6 +1472,16 @@ export function RideExtras({
     () => savedPacks.find((p) => p.routeId === route.id) ?? null,
     [savedPacks, route.id],
   );
+
+  const packDirectionMismatch = useMemo(
+    () =>
+      currentSavedPack
+        ? isPackReversedRelativeToCurrent(currentSavedPack, route.waypoints, effectiveTrackPoints)
+        : false,
+    [currentSavedPack, route.waypoints, effectiveTrackPoints],
+  );
+
+  const useSavedPack = Boolean(currentSavedPack && !packDirectionMismatch);
 
   const googleMapsAreaUrl = useMemo(
     () => (currentSavedPack ? offlineMapAreaUrl(currentSavedPack.trackPoints) : null),
@@ -1095,10 +1602,10 @@ export function RideExtras({
     };
   }, [rideModeOpen, stopGpsWatch, releaseWakeLock]);
 
-  const rideTrack = currentSavedPack?.trackPoints ?? effectiveTrackPoints;
-  const rideWarning = currentSavedPack ? currentSavedPack.trackWarning : resolvedTrack.trackWarning;
-  const rideWaypoints = currentSavedPack?.waypoints ?? route.waypoints;
-  const rideStops = currentSavedPack?.stops ?? stopsResult?.stops ?? [];
+  const rideTrack = useSavedPack && currentSavedPack ? currentSavedPack.trackPoints : effectiveTrackPoints;
+  const rideWarning = useSavedPack && currentSavedPack ? currentSavedPack.trackWarning : resolvedTrack.trackWarning;
+  const rideWaypoints = useSavedPack && currentSavedPack ? currentSavedPack.waypoints : route.waypoints;
+  const rideStops = useSavedPack && currentSavedPack ? currentSavedPack.stops : visibleStops;
 
   const rideProgress = useMemo(
     () =>
@@ -1502,15 +2009,15 @@ export function RideExtras({
               >
                 {stopsLoading ? 'Loading stops…' : 'Load selected stops'}
               </button>
-              <a
-                href={buildFuelSearchFallbackUrl(effectiveTrackPoints)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 className="btn btn-secondary btn-sm"
+                aria-expanded={corridorMapOpen}
+                onClick={handleToggleCorridorMap}
               >
-                <ExternalLink size={14} aria-hidden="true" />
-                Fuel map fallback
-              </a>
+                <MapPin size={14} aria-hidden="true" />
+                {corridorMapOpen ? 'Hide corridor map' : 'Show corridor map'}
+              </button>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
                 <label htmlFor="re-manual-range" className="re-meta-muted">
                   Override range ({distanceUnit}):
@@ -1548,69 +2055,125 @@ export function RideExtras({
               </div>
             )}
 
-            {stopsResult && stopsResult.stops.length > 0 && (
-              <div className="re-stops-list">
-                {stopsResult.stops.map((stop) => (
-                  <div key={stop.id} className="re-stop-row">
-                    <div>
-                      <span className="tag-chip" style={{ marginRight: '0.45rem' }}>
-                        {STOP_LAYER_META[stop.layer].label}
-                      </span>
-                      <strong>{stop.name}</strong>
-                    </div>
-                    <span className="re-meta-muted tabular">
-                      {formatDistance(stop.distanceAlongKm, distanceUnit)} along · +{formatDistance(stop.offsetFromRouteKm, distanceUnit)} off track · ETA on track +{formatDuration(stop.etaMinutes)}
-                    </span>
-                  </div>
-                ))}
+            {corridorMapOpen && (
+              <div ref={corridorMapRef}>
+                <CorridorMap
+                  track={effectiveTrackPoints}
+                  stops={visibleStops}
+                  layers={selectedLayers}
+                  unit={distanceUnit}
+                  selectedId={selectedStopId}
+                  onSelect={setSelectedStopId}
+                  recommendedIds={recommendedStopIds}
+                  itineraryIds={itineraryIds}
+                  onAdd={handleAddStop}
+                  onRemove={handleRemoveStop}
+                  loading={stopsLoading}
+                  unavailable={stopsResult?.status === 'unavailable'}
+                />
               </div>
-            )}
-
-            {stopsResult?.status === 'empty' && (
-              <p className="re-meta-muted" role="status">
-                No mapped stops returned within {formatDistance(15, distanceUnit, 0)} of this corridor for the selected layers.
-              </p>
             )}
           </div>
 
           <div className="re-subsection">
-            <h3 className="re-subtitle">
-              <Fuel size={15} aria-hidden="true" />
-              Fuel range gap check
-            </h3>
-            <p className="re-meta-muted">
-              Each gap includes the straight-line distance back to the track and out to the next station.
-              Actual detours may be longer. Station access and hours are unconfirmed.
-            </p>
-            {manualRangeValidationError ? (
+            {fuelDistanceDiscrepancy ? (
+              <div className="notice notice-warn" role="alert">
+                <strong>Fuel plan paused:</strong> Stored route distance (
+                {formatDistance(fuelDistanceDiscrepancy.storedDistanceKm, distanceUnit, 1)}) does not match the{' '}
+                {resolvedTrack.source === 'preserved_gpx' ? 'preserved GPX track' : 'saved road track'} (
+                {formatDistance(fuelDistanceDiscrepancy.trackDistanceKm, distanceUnit, 1)}). Verify the actual track
+                and confirm fuel stops and range before riding.
+              </div>
+            ) : manualRangeValidationError ? (
               <p className="notice notice-warn" role="alert">{manualRangeValidationError}</p>
-            ) : fuelAnalysis.status === 'no_range' ? (
-              <p className="notice">{fuelAnalysis.suggestions[0]}</p>
             ) : (
               <>
-                <div className="re-meta-muted tabular">
-                  Nominal range: {formatDistance(fuelAnalysis.nominalRangeKm ?? 0, distanceUnit, 0)} · Usable (20% reserve): {formatDistance(fuelAnalysis.usableRangeKm ?? 0, distanceUnit, 0)} · Max gap: {formatDistance(fuelAnalysis.maxGapKm, distanceUnit, 1)}
-                </div>
-                <ul className="re-segment-list">
-                  {fuelAnalysis.segments.map((seg, idx) => (
-                    <li key={idx} className={`re-segment-row ${seg.status}`}>
-                      <span>
-                        <strong>{seg.fromLabel}</strong> → <strong>{seg.toLabel}</strong>
-                      </span>
-                      <span className="tabular">{seg.message}</span>
-                    </li>
-                  ))}
-                </ul>
-                {fuelAnalysis.suggestions.length > 0 && (
-                  <ul className="re-notes-list">
-                    {fuelAnalysis.suggestions.map((s, idx) => (
-                      <li key={idx}>{s}</li>
-                    ))}
-                  </ul>
+                {itinerary.rows.length > 0 && (
+                  <p className="re-meta-muted" role="status">
+                    Includes {itinerary.rows.length} selected detour stop{itinerary.rows.length === 1 ? '' : 's'} (estimated total{' '}
+                    {formatDistance(itinerary.totalKm, distanceUnit, 1)} with straight-line offsets).
+                  </p>
                 )}
+                <FuelPlanPanel
+                  plan={fuelPlan}
+                  distanceKm={itinerary.totalKm}
+                  rangeKm={effectiveBikeRangeKm}
+                  unit={distanceUnit}
+                  stops={itinerary.rows.length ? [] : visibleStops}
+                  loaded={fuelLoaded}
+                  loading={stopsLoading}
+                  onShowStop={handleShowStopOnMap}
+                  onLoadFuel={handleLoadFuel}
+                />
               </>
             )}
           </div>
+
+          {suspendedSelectedCount > 0 && (
+            <div className="notice notice-warn" role="status">
+              <strong>{suspendedSelectedCount} chosen stop{suspendedSelectedCount === 1 ? '' : 's'} suspended:</strong>{' '}
+              Disabled layer{suspendedLayerNames.length === 1 ? '' : 's'} ({suspendedLayerNames.join(', ')}) are hidden and excluded from the trip. Re-enable to include.
+            </div>
+          )}
+
+          {missingSelectedIds.length > 0 && !stopsLoading && (
+            <div className="notice notice-warn" role="alert">
+              <strong>{missingSelectedIds.length} previously selected stop{missingSelectedIds.length === 1 ? '' : 's'} missing:</strong>{' '}
+              Not returned by the latest enabled stop refresh. Export is paused until you remove or clear them.
+            </div>
+          )}
+
+          {(visibleStops.length > 0 || itinerary.rows.length > 0 || hiddenCount > 0) && (
+            <div className="re-subsection">
+              {missingRecommendedStopIds.length > 0 && (
+                <div
+                  className="notice notice-warn re-actions-row"
+                  role="status"
+                  style={{ justifyContent: 'space-between', marginBottom: '0.75rem' }}
+                >
+                  <span>
+                    <strong>
+                      {missingRecommendedStopIds.length} recommended fuel stop{missingRecommendedStopIds.length === 1 ? '' : 's'} not in itinerary.
+                    </strong>{' '}
+                    Add {missingRecommendedStopIds.length === 1 ? 'it' : 'them'} to include fuel stops in your Google Maps links and KML export.
+                  </span>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={handleAddRecommendedFuel}
+                  >
+                    <Fuel size={14} aria-hidden="true" />
+                    {missingRecommendedStopIds.length === 1
+                      ? 'Add recommended fuel stop'
+                      : `Add ${missingRecommendedStopIds.length} recommended fuel stops`}
+                  </button>
+                </div>
+              )}
+              <CorridorItineraryPanel
+                title={normalizeDisplayText(route.title)}
+                track={effectiveTrackPoints}
+                itinerary={itinerary}
+                unit={distanceUnit}
+                available={availableStops}
+                hiddenCount={hiddenCount}
+                onAdd={handleAddStop}
+                onRemove={handleRemoveStop}
+                onDismiss={handleDismissStop}
+                onRestore={handleRestoreStops}
+                onClear={handleClearItinerary}
+                onShow={handleShowStopOnMap}
+                onAddAll={handleAddAllStops}
+                recommendedIds={recommendedStopIds}
+                canExport={canExportItinerary}
+              />
+            </div>
+          )}
+
+          {stopsResult?.status === 'empty' && selectedLayers.length > 0 && (
+            <p className="re-meta-muted" role="status">
+              No mapped stops returned within {formatDistance(15, distanceUnit, 0)} of this corridor for the selected layers.
+            </p>
+          )}
 
           <div className="re-subsection">
             <h3 className="re-subtitle">
@@ -1703,7 +2266,11 @@ export function RideExtras({
           <div className="re-actions-row">
             <button type="button" className="btn btn-primary btn-sm" onClick={handleDownloadOfflinePack}>
               <Download size={14} aria-hidden="true" />
-              {currentSavedPack ? 'Update offline package' : 'Download offline package'}
+              {currentSavedPack
+                ? packDirectionMismatch
+                  ? 'Update offline package (current direction)'
+                  : 'Update offline package'
+                : 'Download offline package'}
             </button>
             {currentSavedPack && googleMapsAreaUrl && (
               <a
@@ -1729,16 +2296,18 @@ export function RideExtras({
               type="button"
               className="btn btn-ghost btn-sm"
               onClick={() => {
-                const pack = currentSavedPack ?? buildOfflineRoutePackage({
-                  route,
-                  provenance,
-                  trackPoints: effectiveTrackPoints,
-                  trackSource: resolvedTrack.source,
-                  stops: stopsResult?.stops ?? [],
-                  conditions: publicPackConditions,
-                  conditionsStatus: packConditionsMeta.status,
-                  conditionsNote: packConditionsMeta.note,
-                });
+                const pack = useSavedPack && currentSavedPack
+                  ? currentSavedPack
+                  : buildOfflineRoutePackage({
+                      route,
+                      provenance,
+                      trackPoints: effectiveTrackPoints,
+                      trackSource: resolvedTrack.source,
+                      stops: visibleStops,
+                      conditions: publicPackConditions,
+                      conditionsStatus: packConditionsMeta.status,
+                      conditionsNote: packConditionsMeta.note,
+                    });
                 downloadTextFile(sanitizeGpxFilename(route.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8');
               }}
             >
@@ -1746,6 +2315,15 @@ export function RideExtras({
               Export GPX
             </button>
           </div>
+
+          {packDirectionMismatch && (
+            <div className="notice notice-warn" role="status">
+              <strong>Saved offline pack direction mismatch:</strong> The package saved on this device is oriented for the{' '}
+              {reversed ? 'forward' : 'reversed'} direction, while you are viewing the{' '}
+              {reversed ? 'reversed' : 'forward'} route. Ride Mode and GPX export use the current{' '}
+              {reversed ? 'reversed' : 'forward'} direction — update the offline package to save this direction.
+            </div>
+          )}
 
           {currentSavedPack && googleMapsAreaUrl && (
             <div
@@ -1832,6 +2410,9 @@ export function RideExtras({
                       <strong>{normalizeDisplayText(pack.title)}</strong>
                       <div className="re-timestamp">
                         Saved {new Date(pack.downloadedAt).toLocaleString()} · {formatBytes(pack.sizeBytes)} · {pack.trackPoints.length} track pts ({pack.pathStatus.replace('_', ' ')}) · {pack.stops.length} stops · {pack.conditions.length} dated notice(s)
+                        {pack.routeId === route.id && packDirectionMismatch && (
+                          <span> · opposite direction ({reversed ? 'forward' : 'reversed'} saved)</span>
+                        )}
                         {pack.trackWarning && <div className="notice notice-warn">{pack.trackWarning}</div>}
                         {pack.conditionsStatus === 'unavailable' && ' · public conditions unavailable'}
                         {pack.conditionsStatus === 'loading' && ' · public conditions were still loading'}
@@ -1887,7 +2468,11 @@ export function RideExtras({
             <div>
               <h2 className="rm-ride-title">{normalizeDisplayText(route.title)}</h2>
               <div style={{ fontSize: '0.82rem', color: '#d4d4d4' }}>
-                {currentSavedPack ? `Offline pack saved ${new Date(currentSavedPack.downloadedAt).toLocaleDateString()}` : 'Live track (download offline pack before losing signal)'}
+                {useSavedPack && currentSavedPack
+                  ? `Offline pack saved ${new Date(currentSavedPack.downloadedAt).toLocaleDateString()}`
+                  : packDirectionMismatch
+                    ? `Current ${reversed ? 'reversed' : 'forward'} direction (saved pack is opposite direction)`
+                    : 'Live track (download offline pack before losing signal)'}
               </div>
             </div>
             <button type="button" className="rm-ride-btn danger" onClick={() => setOpenRideKey(null)}>
@@ -1994,16 +2579,18 @@ export function RideExtras({
               type="button"
               className="rm-ride-btn"
               onClick={() => {
-                const pack = currentSavedPack ?? buildOfflineRoutePackage({
-                  route,
-                  provenance,
-                  trackPoints: rideTrack,
-                  trackSource: resolvedTrack.source,
-                  stops: rideStops,
-                  conditions: publicPackConditions,
-                  conditionsStatus: packConditionsMeta.status,
-                  conditionsNote: packConditionsMeta.note,
-                });
+                const pack = useSavedPack && currentSavedPack
+                  ? currentSavedPack
+                  : buildOfflineRoutePackage({
+                      route,
+                      provenance,
+                      trackPoints: effectiveTrackPoints,
+                      trackSource: resolvedTrack.source,
+                      stops: visibleStops,
+                      conditions: publicPackConditions,
+                      conditionsStatus: packConditionsMeta.status,
+                      conditionsNote: packConditionsMeta.note,
+                    });
                 downloadTextFile(sanitizeGpxFilename(route.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8');
               }}
             >

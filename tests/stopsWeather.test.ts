@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { haversineKm } from '../src/lib/geo.ts';
 import {
   analyzeFuelGaps,
   buildOverpassQuery,
@@ -303,4 +304,127 @@ test('RM-203: blank or invalid local departure never falls back to a different f
     assert.equal(parseLocalDeparture(invalid), null);
   }
   assert.equal(parseLocalDeparture('2028-02-29T12:34'), new Date(2028, 1, 29, 12, 34).toISOString());
+});
+
+test('RM-203: buildOverpassQuery uses independent per-layer 120 quotas in one request', () => {
+  const query = buildOverpassQuery(SAMPLE_POINTS, ['fuel', 'viewpoints', 'fuel']);
+  assert.ok(query);
+  assert.ok(query.startsWith('[out:json][timeout:12];'));
+
+  // One independent union + out center 120 per unique requested layer
+  const matches = query.match(/out center 120;/g) ?? [];
+  assert.equal(matches.length, 2);
+
+  // Fuel union includes both node and way elements
+  const blocks = query.split('out center 120;').filter((s) => s.includes('('));
+  assert.equal(blocks.length, 2);
+  assert.ok(blocks[0].includes('node["amenity"="fuel"]'));
+  assert.ok(blocks[0].includes('way["amenity"="fuel"]'));
+  assert.equal(blocks[0].includes('tourism"="viewpoint'), false);
+
+  assert.ok(blocks[1].includes('node["tourism"="viewpoint"]'));
+  assert.ok(blocks[1].includes('node["natural"="peak"]'));
+  assert.equal(blocks[1].includes('amenity"="fuel'), false);
+});
+
+test('RM-203: buildOverpassQuery pads bbox by 15 km at high latitude and caps world edges', () => {
+  const highLatPoint = { lat: 60.0, lng: 10.0 };
+  const query = buildOverpassQuery([highLatPoint], ['fuel']);
+  assert.ok(query);
+  const bbMatch = query.match(/\((-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)/);
+  assert.ok(bbMatch);
+  const [, sStr, wStr, nStr, eStr] = bbMatch;
+  const south = Number(sStr);
+  const west = Number(wStr);
+  const north = Number(nStr);
+  const east = Number(eStr);
+
+  // Every edge is at least 15 km from the route point
+  assert.ok(haversineKm(highLatPoint, { lat: south, lng: highLatPoint.lng }) >= 15);
+  assert.ok(haversineKm(highLatPoint, { lat: north, lng: highLatPoint.lng }) >= 15);
+  assert.ok(haversineKm(highLatPoint, { lat: highLatPoint.lat, lng: west }) >= 15);
+  assert.ok(haversineKm(highLatPoint, { lat: highLatPoint.lat, lng: east }) >= 15);
+
+  // World edges are capped at [-90, 90] and [-180, 180]
+  const edgeQuery = buildOverpassQuery([{ lat: 89.95, lng: 179.95 }, { lat: -89.95, lng: -179.95 }], ['fuel']);
+  assert.ok(edgeQuery);
+  assert.ok(edgeQuery.includes('(-90,-180,90,180)'));
+});
+
+test('RM-203: fetchRouteStops improves brand/operator and descriptive labels and rejects private/closed fuel', async () => {
+  const fixedNow = '2026-12-25T08:00:00.000Z';
+  const fetchImpl = async () =>
+    new Response(
+      JSON.stringify({
+        elements: [
+          { type: 'node', id: 1, lat: 34.16, lon: -112.85, tags: { amenity: 'fuel', brand: 'Shell' } },
+          { type: 'way', id: 2, center: { lat: 34.162, lon: -112.851 }, tags: { amenity: 'fuel', operator: 'Desert Co-op' } },
+          { type: 'node', id: 3, lat: 34.163, lon: -112.852, tags: { amenity: 'fuel' } },
+          // Should be rejected: private/restricted or closed/inactive fuel
+          { type: 'node', id: 4, lat: 34.164, lon: -112.853, tags: { amenity: 'fuel', access: 'private', name: 'Fleet Only' } },
+          { type: 'node', id: 5, lat: 34.165, lon: -112.854, tags: { amenity: 'fuel', motorcycle: 'no', name: 'No Moto' } },
+          { type: 'node', id: 6, lat: 34.166, lon: -112.855, tags: { amenity: 'fuel', disused: 'yes', name: 'Old Gas' } },
+          { type: 'node', id: 7, lat: 34.167, lon: -112.856, tags: { amenity: 'fuel', 'closed:amenity': 'fuel', name: 'Closed Gas' } },
+          { type: 'node', id: 8, lat: 34.168, lon: -112.857, tags: { amenity: 'fuel', operational_status: 'closed', name: 'Shut Gas' } },
+          { type: 'node', id: 9, lat: 34.169, lon: -112.858, tags: { amenity: 'fuel', opening_hours: 'closed', name: 'Off Gas' } },
+          // Descriptive rest/services/viewpoints labels
+          { type: 'node', id: 10, lat: 34.17, lon: -112.85, tags: { highway: 'rest_area' } },
+          { type: 'node', id: 11, lat: 34.171, lon: -112.85, tags: { shop: 'motorcycle_repair' } },
+          { type: 'node', id: 12, lat: 34.172, lon: -112.85, tags: { amenity: 'cafe' } },
+          { type: 'node', id: 13, lat: 34.173, lon: -112.85, tags: { amenity: 'restaurant' } },
+          { type: 'node', id: 14, lat: 34.174, lon: -112.85, tags: { amenity: 'pharmacy' } },
+          { type: 'node', id: 15, lat: 34.175, lon: -112.85, tags: { tourism: 'viewpoint' } },
+        ],
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    );
+
+  const res = await fetchRouteStops(SAMPLE_POINTS, ['fuel', 'rest', 'services', 'viewpoints'], 60, 70, {
+    fetchImpl: fetchImpl as typeof fetch,
+    nowIso: fixedNow,
+  });
+
+  assert.equal(res.status, 'ok');
+  const names = res.stops.map((s) => s.name);
+  assert.ok(names.includes('Shell (Fuel)'));
+  assert.ok(names.includes('Desert Co-op (Fuel)'));
+  assert.ok(names.includes('Fuel station'));
+  assert.ok(names.includes('Rest area'));
+  assert.ok(names.includes('Motorcycle repair'));
+  assert.ok(names.includes('Café'));
+  assert.ok(names.includes('Restaurant'));
+  assert.ok(names.includes('Pharmacy'));
+  assert.ok(names.includes('Scenic viewpoint'));
+
+  const operatorFuel = res.stops.find((s) => s.id === 'way-2');
+  assert.equal(operatorFuel?.brand, 'Desert Co-op');
+
+  for (const rejected of ['Fleet Only', 'No Moto', 'Old Gas', 'Closed Gas', 'Shut Gas', 'Off Gas']) {
+    assert.equal(names.includes(rejected), false, `expected ${rejected} to be rejected`);
+  }
+});
+
+test('RM-203: Overpass error messages do not reference obsolete fuel map fallback wording', async () => {
+  const fixedNow = '2026-12-25T08:00:00.000Z';
+  const remarkRes = await fetchRouteStops(SAMPLE_POINTS, ['fuel'], 60, 70, {
+    fetchImpl: (async () =>
+      new Response(JSON.stringify({ remark: 'runtime error: memory limit', elements: [] }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })) as typeof fetch,
+    nowIso: fixedNow,
+  });
+  assert.equal(remarkRes.status, 'unavailable');
+  assert.equal(/fuel map fallback/i.test(remarkRes.error ?? ''), false);
+
+  const malformedRes = await fetchRouteStops(SAMPLE_POINTS, ['fuel'], 60, 70, {
+    fetchImpl: (async () =>
+      new Response(JSON.stringify({ unexpected: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })) as typeof fetch,
+    nowIso: fixedNow,
+  });
+  assert.equal(malformedRes.status, 'unavailable');
+  assert.equal(/fuel map fallback/i.test(malformedRes.error ?? ''), false);
 });

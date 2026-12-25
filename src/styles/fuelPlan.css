@@ -1,0 +1,473 @@
+.fuel-plan-panel {
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  padding: 0.9rem;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.fuel-plan-panel.tone-ok {
+  border-top-color: var(--ok);
+}
+
+.fuel-plan-panel.tone-warn {
+  border-top-color: var(--warn);
+}
+
+.fuel-plan-panel.tone-danger {
+  border-top-color: var(--danger);
+}
+
+.fuel-plan-panel.tone-neutral {
+  border-top-color: var(--course);
+}
+
+.fuel-plan-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.fuel-plan-heading-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.fuel-plan-heading-icon {
+  color: var(--course);
+  flex-shrink: 0;
+}
+
+.fuel-plan-heading {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+}
+
+.fuel-plan-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.fuel-plan-badge.tone-ok {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, var(--bg-elevated));
+}
+
+.fuel-plan-badge.tone-warn {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 55%, transparent);
+  background: color-mix(in srgb, var(--warn) 12%, var(--bg-elevated));
+}
+
+.fuel-plan-badge.tone-danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: color-mix(in srgb, var(--danger) 12%, var(--bg-elevated));
+}
+
+.fuel-plan-badge.tone-neutral {
+  color: var(--course);
+  border-color: color-mix(in srgb, var(--course) 50%, transparent);
+  background: var(--course-soft);
+}
+
+.fuel-plan-telemetry {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.fuel-plan-telemetry > div {
+  padding: 0.55rem 0.65rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.fuel-plan-telemetry > div:nth-child(2n) {
+  border-right: none;
+}
+
+.fuel-plan-telemetry > div:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.fuel-plan-telemetry dt,
+.fuel-plan-gap-grid dt,
+.fuel-plan-stop-metrics dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  line-height: 1.25;
+}
+
+.fuel-plan-telemetry dd,
+.fuel-plan-gap-grid dd,
+.fuel-plan-stop-metrics dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.fuel-plan-body {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.fuel-plan-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  background: var(--bg-elevated);
+}
+
+.fuel-plan-callout svg {
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.fuel-plan-callout.tone-ok {
+  border-left-color: var(--ok);
+}
+
+.fuel-plan-callout.tone-ok svg {
+  color: var(--ok);
+}
+
+.fuel-plan-callout.tone-warn {
+  border-left-color: var(--warn);
+}
+
+.fuel-plan-callout.tone-warn svg {
+  color: var(--warn);
+}
+
+.fuel-plan-callout.tone-danger {
+  border-left-color: var(--danger);
+}
+
+.fuel-plan-callout.tone-danger svg {
+  color: var(--danger);
+}
+
+.fuel-plan-callout.tone-neutral {
+  border-left-color: var(--course);
+}
+
+.fuel-plan-callout.tone-neutral svg {
+  color: var(--course);
+}
+
+.fuel-plan-verdict {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.fuel-plan-copy {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.fuel-plan-summary {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.fuel-plan-summary strong {
+  color: var(--ink);
+}
+
+.fuel-plan-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fuel-plan-backup {
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  padding: 0.7rem 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.fuel-plan-backup-head {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.fuel-plan-backup-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.fuel-plan-backup-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.fuel-plan-backup-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.fuel-plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.fuel-plan-stop {
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.fuel-plan-stop.is-partial {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--danger) 50%, var(--line));
+}
+
+.fuel-plan-stop-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.fuel-plan-step {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.fuel-plan-stop.is-partial .fuel-plan-step {
+  background: var(--danger);
+}
+
+.fuel-plan-stop-title-wrap {
+  min-width: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.fuel-plan-stop-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.fuel-plan-stop-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-dim);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.fuel-plan-stop-metrics {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.fuel-plan-pos {
+  color: var(--ok);
+}
+
+.fuel-plan-neg {
+  color: var(--danger);
+}
+
+.fuel-plan-instruction {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.fuel-plan-stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.fuel-plan-stop-actions .btn {
+  min-height: 40px;
+}
+
+.fuel-plan-finish {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  min-width: 0;
+}
+
+.fuel-plan-finish svg {
+  color: var(--ok);
+  flex-shrink: 0;
+}
+
+.fuel-plan-gap-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.fuel-plan-partial {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.fuel-plan-partial-heading {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--danger);
+}
+
+.fuel-plan-notes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: start;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-dim);
+}
+
+.fuel-plan-notes svg {
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.fuel-plan-notes p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.fuel-plan-spin {
+  animation: fuel-plan-rotate 0.9s linear infinite;
+}
+
+@keyframes fuel-plan-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 600px) {
+  .fuel-plan-panel {
+    padding: 1.1rem;
+  }
+
+  .fuel-plan-telemetry {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .fuel-plan-telemetry > div {
+    border-bottom: none;
+  }
+
+  .fuel-plan-telemetry > div:nth-child(2n) {
+    border-right: 1px solid var(--line);
+  }
+
+  .fuel-plan-telemetry > div:last-child {
+    border-right: none;
+  }
+
+  .fuel-plan-stop-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fuel-plan-gap-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  }
+}
