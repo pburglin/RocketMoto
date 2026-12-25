@@ -412,15 +412,17 @@ test('mergeRouteDetailState preserves unrelated routes, active rider profile, an
 
 test('Account, AppStore, and SearchResults wire scoped cold and transition detail loading', () => {
   const account = readFileSync('src/components/Account.tsx', 'utf8');
-  assert.match(account, /isRouteDetailRoute/);
-  assert.match(account, /loadMinimalState/);
+  assert.match(account, /loadMinimalState\(db,\s*user\)/);
+  assert.match(account, /scope:\s*'minimal'/);
+  assert.doesNotMatch(account, /\bloadState\b/);
+  assert.doesNotMatch(account, /\bisRouteDetailRoute\b/);
 
   const store = readFileSync('src/context/AppStore.tsx', 'utf8');
   assert.match(store, /loadRouteDetailState/);
   assert.match(store, /mergeRouteDetailState/);
   assert.match(store, /inFlightDetailLoadsRef/);
   assert.match(store, /deletedRouteId/);
-  assert.match(store, /onScopedRoute/);
+  assert.doesNotMatch(store, /\bonScopedRoute\b|\bneedsBlockingHydrate\b|\binFlightFullLoadRef\b/);
 
   const search = readFileSync('src/pages/SearchResults.tsx', 'utf8');
   assert.match(

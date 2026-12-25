@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, type ReactNode } from 'react';
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppStore';
 import { PwaProvider } from './context/PwaContext';
@@ -139,7 +139,7 @@ function AppShell() {
               <Route path="/leaderboards" element={<Leaderboards />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/terms" element={<Terms />} />
-              <Route path="*" element={<Home />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
         </RouteErrorBoundary>

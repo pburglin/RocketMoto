@@ -1,9 +1,15 @@
-import { live } from '../lib/backend';
+import { db, live } from '../lib/backend';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AlertTriangle, MapPin, RefreshCw, Route, Trash2, Undo2, Upload } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 import { RouteMap } from '../components/RouteMap';
+import {
+  createMissingRouteLookupManager,
+  isValidRouteId,
+  makeRouteRefreshKey,
+  type MissingRouteLookupStatus,
+} from '../lib/routeRefresh';
 import {
   estimateDurationMinutes,
   formatCoord,
@@ -72,12 +78,286 @@ const ALL_TAGS: RouteTag[] = [
   'water',
 ];
 
+const MISSING_STAGE_TABLE_CODES = new Set(['42P01', 'PGRST205']);
+
+type StageProbeStatus = 'loading' | 'supported' | 'unsupported' | 'error';
+
+/**
+ * Bounded 1-row probe against `public.route_stages` to determine v2 schema
+ * support when starting from minimal state where `state.stageSupport` is unknown.
+ */
+async function probeRouteStageSupport(signal?: AbortSignal): Promise<'supported' | 'unsupported' | 'error'> {
+  if (!live || !db) return 'supported';
+  if (signal?.aborted) return 'error';
+  try {
+    const { error } = await db.from('route_stages').select('route_id').limit(1);
+    if (signal?.aborted) return 'error';
+    if (!error) return 'supported';
+    if (MISSING_STAGE_TABLE_CODES.has(error.code ?? '')) return 'unsupported';
+    return 'error';
+  } catch {
+    return 'error';
+  }
+}
+
 export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
+  const { state, activeUser, ensureRouteLoaded } = useApp();
+
+  const activeUserId = activeUser?.id ?? null;
+  const navKey = location.key || 'default';
+  const editRouteId = mode === 'edit' ? (id ?? '') : '';
+  const detailScopeKey = `${navKey}:${activeUserId ?? 'guest'}`;
+  const currentDetailKey =
+    mode === 'edit' && editRouteId ? makeRouteRefreshKey(detailScopeKey, editRouteId) : '';
+  const currentProbeKey = activeUserId ?? 'guest';
+
+  const lookupManagerRef = useRef(createMissingRouteLookupManager());
+  const [detailState, setDetailState] = useState<{
+    key: string;
+    status: MissingRouteLookupStatus;
+  } | null>(null);
+  const [detailRetryCount, setDetailRetryCount] = useState(0);
+
+  const [probeState, setProbeState] = useState<{
+    key: string;
+    status: StageProbeStatus;
+  } | null>(null);
+  const [probeRetryCount, setProbeRetryCount] = useState(0);
+
+  const existing = mode === 'edit' ? state.routes.find((r) => r.id === editRouteId) : undefined;
+  const knownStageSupport = state.stageSupport;
+
+  // In live edit mode, require one full requested detail fetch via ensureRouteLoaded
+  // before mounting the form (even if a card summary is already in state.routes).
+  const shouldLoadDetail =
+    live && Boolean(activeUserId) && mode === 'edit' && knownStageSupport !== false;
+
+  useEffect(() => {
+    if (!shouldLoadDetail) {
+      setDetailState(null);
+      return;
+    }
+    if (!isValidRouteId(editRouteId)) {
+      setDetailState(currentDetailKey ? { key: currentDetailKey, status: 'not_found' } : null);
+      return;
+    }
+
+    const keyForRun = currentDetailKey;
+    const unsubscribe = lookupManagerRef.current.run(
+      detailScopeKey,
+      editRouteId,
+      () => ensureRouteLoaded(editRouteId),
+      (nextStatus) => {
+        setDetailState({ key: keyForRun, status: nextStatus });
+      },
+    );
+
+    return unsubscribe;
+  }, [shouldLoadDetail, detailScopeKey, editRouteId, currentDetailKey, detailRetryCount, ensureRouteLoaded]);
+
+  const activeDetailStatus: MissingRouteLookupStatus = !shouldLoadDetail
+    ? 'found'
+    : !isValidRouteId(editRouteId)
+      ? 'not_found'
+      : detailState?.key === currentDetailKey
+        ? detailState.status
+        : 'loading';
+
+  // Probe route_stages only when live, signed in, and stageSupport is unknown.
+  // In edit mode, wait until detail settles 'found' and ownership matches so
+  // missing or unauthorized routes avoid an extra probe.
+  const needsStageProbe =
+    live &&
+    Boolean(activeUserId) &&
+    typeof knownStageSupport !== 'boolean' &&
+    (mode === 'create' ||
+      (activeDetailStatus === 'found' && Boolean(existing) && existing!.createdBy === activeUserId));
+
+  useEffect(() => {
+    if (!needsStageProbe) {
+      setProbeState((prev) => (prev && prev.key !== currentProbeKey ? null : prev));
+      return;
+    }
+    let cancelled = false;
+    const controller = new AbortController();
+    const keyForRun = currentProbeKey;
+    setProbeState({ key: keyForRun, status: 'loading' });
+
+    probeRouteStageSupport(controller.signal).then((result) => {
+      if (cancelled || controller.signal.aborted) return;
+      setProbeState({ key: keyForRun, status: result });
+    });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [needsStageProbe, currentProbeKey, probeRetryCount]);
+
+  const stageStatus: StageProbeStatus = !live
+    ? 'supported'
+    : typeof knownStageSupport === 'boolean'
+      ? knownStageSupport
+        ? 'supported'
+        : 'unsupported'
+      : probeState?.key === currentProbeKey
+        ? probeState.status
+        : 'loading';
+
+  if (!activeUser) {
+    return (
+      <div className="container section">
+        <div className="panel" style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center' }}>
+          <h1 className="panel-title">Sign in to manage routes</h1>
+          <p style={{ color: 'var(--ink-muted)' }}>
+            Open the rider menu to continue.
+          </p>
+          <Link to="/" className="btn btn-primary">
+            Back to routes
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (live && knownStageSupport === false) {
+    return (
+      <p className="container section">
+        Route editing requires the v2 database migration. Existing routes are still available.
+      </p>
+    );
+  }
+
+  if (mode === 'edit' && activeDetailStatus === 'loading') {
+    return (
+      <div className="container section">
+        <div
+          className="panel"
+          style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center', display: 'grid', gap: '0.85rem' }}
+        >
+          <h1 className="panel-title">Loading route...</h1>
+          <p role="status" style={{ color: 'var(--ink-muted)', margin: 0, fontSize: '0.9rem' }}>
+            Loading full route details before opening the editor.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'edit' && activeDetailStatus === 'error') {
+    return (
+      <div className="container section">
+        <div
+          className="panel"
+          style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center', display: 'grid', gap: '0.85rem' }}
+        >
+          <h1 className="panel-title">Could not load route</h1>
+          <p role="alert" style={{ color: 'var(--danger)', margin: 0 }}>
+            Check your connection and try again.
+          </p>
+          <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                if (editRouteId) {
+                  lookupManagerRef.current.clear(detailScopeKey, editRouteId);
+                }
+                setDetailRetryCount((n) => n + 1);
+              }}
+            >
+              <RefreshCw size={14} aria-hidden="true" />
+              Retry
+            </button>
+            <Link to="/search" className="btn btn-ghost">
+              Explore routes
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'edit' && (activeDetailStatus === 'not_found' || !existing || existing.createdBy !== activeUser.id)) {
+    return (
+      <div className="container section">
+        <div className="panel" style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center' }}>
+          <h1 className="panel-title">Author-only edit</h1>
+          <p style={{ color: 'var(--ink-muted)' }}>
+            {existing && activeDetailStatus !== 'not_found'
+              ? 'Only the rider who created this route can edit or delete it.'
+              : 'Route not found.'}
+          </p>
+          <Link to={existing && activeDetailStatus !== 'not_found' ? `/routes/${existing.id}` : '/search'} className="btn btn-primary">
+            {existing && activeDetailStatus !== 'not_found' ? 'Return to route' : 'Explore routes'}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (live && stageStatus === 'loading') {
+    return (
+      <div className="container section">
+        <div
+          className="panel"
+          style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center', display: 'grid', gap: '0.85rem' }}
+        >
+          <h1 className="panel-title">Checking route editor...</h1>
+          <p role="status" style={{ color: 'var(--ink-muted)', margin: 0, fontSize: '0.9rem' }}>
+            Verifying route editing support before opening the form.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (live && stageStatus === 'error') {
+    return (
+      <div className="container section">
+        <div
+          className="panel"
+          style={{ maxWidth: 560, margin: '2rem auto', textAlign: 'center', display: 'grid', gap: '0.85rem' }}
+        >
+          <h1 className="panel-title">Could not verify editor availability</h1>
+          <p role="alert" style={{ color: 'var(--danger)', margin: 0 }}>
+            Check your connection and try again.
+          </p>
+          <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => setProbeRetryCount((n) => n + 1)}
+            >
+              <RefreshCw size={14} aria-hidden="true" />
+              Retry
+            </button>
+            <Link to={existing ? `/routes/${existing.id}` : '/search'} className="btn btn-ghost">
+              {existing ? 'Return to route' : 'Explore routes'}
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (live && stageStatus === 'unsupported') {
+    return (
+      <p className="container section">
+        Route editing requires the v2 database migration. Existing routes are still available.
+      </p>
+    );
+  }
+
+  const formKey = `${mode}:${activeUser.id}:${existing?.id ?? 'new'}:${navKey}`;
+  return <RouteEditorForm key={formKey} mode={mode} existing={existing} />;
+}
+
+function RouteEditorForm({ mode, existing }: { mode: 'create' | 'edit'; existing?: RouteItem }) {
   const navigate = useNavigate();
   const { state, activeUser, moderation, distanceUnit, theme, createRoute, updateRoute, deleteRoute } = useApp();
-
-  const existing = mode === 'edit' ? state.routes.find((r) => r.id === id) : undefined;
 
   const [title, setTitle] = useState(existing?.title ?? '');
   const [shortTitle, setShortTitle] = useState(existing?.shortTitle ?? '');
@@ -460,7 +740,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     return detectNavigationDeviations(preservedTrack, candidate, { unit: distanceUnit });
   }, [preservedTrack, activeCalculatedRoad, waypoints, distanceUnit]);
 
-  if (live && !state.stageSupport) {
+  if (live && state.stageSupport === false) {
     return (
       <p className="container section">
         Route editing requires the v2 database migration. Existing routes are still available.

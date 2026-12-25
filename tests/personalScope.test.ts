@@ -475,12 +475,15 @@ test('loadOwnRoutes returns empty when aborted before starting', async () => {
   assert.equal(queries.length, 0);
 });
 
-test('Account.tsx and AppStore.tsx wire personal routes through minimal scoped startup', () => {
+test('Account.tsx and AppStore.tsx boot minimally with no global startup path', () => {
   const accountSrc = readFileSync(new URL('../src/components/Account.tsx', import.meta.url), 'utf8');
-  assert.match(accountSrc, /isPersonalScopedRoute\(pathnameRef\.current\)/);
+  assert.match(accountSrc, /loadMinimalState\(db,\s*user\)/);
+  assert.match(accountSrc, /scope:\s*'minimal'/);
+  assert.doesNotMatch(accountSrc, /\bloadState\b/);
+  assert.doesNotMatch(accountSrc, /\bisPersonalScopedRoute\b/);
 
   const storeSrc = readFileSync(new URL('../src/context/AppStore.tsx', import.meta.url), 'utf8');
-  assert.match(storeSrc, /onScopedRoute\s*=\s*onSearch\s*\|\|\s*onRouteDetail\s*\|\|\s*onHome\s*\|\|\s*onPersonal/);
+  assert.doesNotMatch(storeSrc, /\bonScopedRoute\b|\bneedsBlockingHydrate\b|\binFlightFullLoadRef\b/);
   assert.match(storeSrc, /loadOwnPersonalCollections\(/);
   assert.match(storeSrc, /loadOwnTripRouteIds\(/);
   assert.match(storeSrc, /loadRoutesByIdsBatched\(/);
@@ -497,7 +500,7 @@ test('Account.tsx and AppStore.tsx wire personal routes through minimal scoped s
   );
   // Full-load transitions in refresh/write clear personalScopeStatus as well as homeScopeStatus.
   const clearMatches = storeSrc.match(/setPersonalScopeStatus\(INITIAL_PERSONAL_SCOPE_STATUS\);/g) ?? [];
-  assert.ok(clearMatches.length >= 3, `expected >= 3 INITIAL_PERSONAL_SCOPE_STATUS resets, got ${clearMatches.length}`);
+  assert.ok(clearMatches.length >= 2, `expected >= 2 INITIAL_PERSONAL_SCOPE_STATUS resets, got ${clearMatches.length}`);
   // Non-profile writes/refreshes across scoped views invalidate both home and personal caches.
   const personalFlagResets = storeSrc.match(
     /personalLoadedFlagsRef\.current = \{ collections: false, ownRoutes: false, tripRouteIds: false \};/g,

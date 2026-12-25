@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
+  getAncillaryScopeKind,
+  getRouteEditId,
+  isAncillaryScopedRoute,
+  isKnownAppRoute,
+  isModerationAdminRoute,
+  isModerationRoute,
+  isRouteCreateRoute,
+  isRouteEditRoute,
+  isStaticRoute,
+  isSubmissionsRoute,
+  removeRouteFromAppState,
+} from '../src/lib/ancillaryScope.ts';
+import {
   buildScopedActivityMap,
   clampHomeCollectionMaxIds,
   clampHomeNearbyLimit,
@@ -448,29 +461,126 @@ test('merge helpers preserve collections/details across origin changes and block
   assert.equal(ownMerged.ratings.length, 1);
 });
 
-test('Account, AppStore, and Home wire cold Home scoping without breaking Search or detail scopes', () => {
+test('Account, AppStore, and Home boot minimally with no global startup path', () => {
   const account = readFileSync('src/components/Account.tsx', 'utf8');
-  assert.match(account, /isHomeRoute\(pathnameRef\.current\)/);
-  assert.match(account, /isSearchRoute\(pathnameRef\.current\)/);
-  assert.match(account, /isRouteDetailRoute\(pathnameRef\.current\)/);
-  assert.match(account, /isPersonalScopedRoute\(pathnameRef\.current\)/);
-  assert.match(account, /isLeaderboardsRoute\(pathnameRef\.current\)/);
+  assert.match(account, /loadMinimalState\(db,\s*user\)/);
+  assert.match(account, /scope:\s*'minimal'/);
+  assert.doesNotMatch(account, /\bloadState\b/);
+  assert.doesNotMatch(account, /useLocation|pathnameRef/);
+
+  const app = readFileSync('src/App.tsx', 'utf8');
+  assert.match(app, /<Route path="\*" element=\{<Navigate to="\/" replace \/>\} \/>/);
 
   const appStore = readFileSync('src/context/AppStore.tsx', 'utf8');
-  assert.match(appStore, /const onScopedRoute = onSearch \|\| onRouteDetail \|\| onHome \|\| onPersonal \|\| onLeaderboards;/);
+  assert.doesNotMatch(appStore, /\bonScopedRoute\b/);
+  assert.doesNotMatch(appStore, /\bneedsBlockingHydrate\b/);
+  assert.doesNotMatch(appStore, /\binFlightFullLoadRef\b/);
+  assert.doesNotMatch(appStore, /Restoring full route catalog/);
   assert.match(appStore, /loadHomeNearbyRoutes/);
   assert.match(appStore, /loadScopedRouteActivity/);
   assert.match(appStore, /loadOwnHomeCollections/);
   assert.match(appStore, /loadRoutesByIds/);
   assert.match(appStore, /if \(isHomeRoute\(pathnameRef\.current\) && !fullLoadedRef\.current\)/);
   assert.match(appStore, /hydratedDetailIdsRef/);
+  assert.match(appStore, /invalidateDetailCache/);
+  assert.match(appStore, /getRouteEditId\(pathnameRef\.current\)/);
+  assert.match(appStore, /removeRouteFromAppState/);
+  assert.match(appStore, /editedRouteId: id/);
+  assert.match(appStore, /deletedRouteId: id/);
   // Existing RM-102 Explore invariant remains intact.
   assert.match(appStore, /const currentRefreshState[\s\S]*isSearchRoute\(pathnameRef\.current\)[\s\S]*loadOwnProfile/);
-  assert.match(appStore, /inFlightFullLoadRef/);
 
   const home = readFileSync('src/pages/Home.tsx', 'utf8');
   assert.match(home, /useRideQueue/);
   assert.match(home, /hydrateHomeRouteIds/);
   assert.match(home, /retryHomeLoad/);
   assert.match(home, /HomePersonalization/);
+});
+
+test('ancillaryScope classifies static, moderation, submissions, create/edit, and unknown paths', () => {
+  assert.equal(isStaticRoute('/faq'), true);
+  assert.equal(isStaticRoute('/faq/'), true);
+  assert.equal(isStaticRoute('/terms'), true);
+  assert.equal(isStaticRoute('/search'), false);
+
+  assert.equal(isSubmissionsRoute('/submissions'), true);
+  assert.equal(isSubmissionsRoute('/submissions/'), true);
+  assert.equal(isModerationAdminRoute('/admin/moderation'), true);
+  assert.equal(isModerationRoute('/submissions'), true);
+  assert.equal(isModerationRoute('/admin/moderation'), true);
+  assert.equal(isModerationRoute('/faq'), false);
+
+  assert.equal(isRouteCreateRoute('/routes/new'), true);
+  assert.equal(isRouteCreateRoute('/create'), true);
+  assert.equal(isRouteCreateRoute('/routes/123/edit'), false);
+
+  assert.equal(getRouteEditId('/routes/abc-123/edit'), 'abc-123');
+  assert.equal(getRouteEditId('/routes/route%2042/edit/'), 'route 42');
+  assert.equal(getRouteEditId('/routes/new/edit'), null);
+  assert.equal(getRouteEditId('/routes/abc-123'), null);
+  assert.equal(isRouteEditRoute('/routes/abc-123/edit'), true);
+  assert.equal(isRouteEditRoute('/routes/new/edit'), false);
+
+  assert.equal(getAncillaryScopeKind('/faq'), 'static');
+  assert.equal(getAncillaryScopeKind('/terms'), 'static');
+  assert.equal(getAncillaryScopeKind('/submissions'), 'submissions');
+  assert.equal(getAncillaryScopeKind('/admin/moderation'), 'moderation');
+  assert.equal(getAncillaryScopeKind('/routes/new'), 'route-create');
+  assert.equal(getAncillaryScopeKind('/create'), 'route-create');
+  assert.equal(getAncillaryScopeKind('/routes/r1/edit'), 'route-edit');
+  assert.equal(getAncillaryScopeKind('/'), null);
+  assert.equal(getAncillaryScopeKind('/unknown/path'), null);
+
+  assert.equal(isAncillaryScopedRoute('/faq'), true);
+  assert.equal(isAncillaryScopedRoute('/routes/r1/edit'), true);
+  assert.equal(isAncillaryScopedRoute('/'), false);
+
+  // Known vs unknown paths.
+  for (const known of ['/', '/search', '/routes/r1', '/favorites', '/bookmarks', '/my-list', '/profile', '/leaderboards', '/faq', '/terms', '/submissions', '/admin/moderation', '/routes/new', '/create', '/routes/r1/edit']) {
+    assert.equal(isKnownAppRoute(known), true, `expected known: ${known}`);
+  }
+  assert.equal(isKnownAppRoute('/does-not-exist'), false);
+  assert.equal(isKnownAppRoute('/routes/new/edit'), false);
+});
+
+test('removeRouteFromAppState purges target route and all linked records without touching others', () => {
+  const r1 = makeRoute('r1', PHOENIX.lat, PHOENIX.lng);
+  const r2 = makeRoute('r2', TUCSON.lat, TUCSON.lng);
+  const state: AppState = {
+    ...makeEmptyState('user-a'),
+    routes: [r1, r2],
+    comments: [
+      { id: 'c1', routeId: 'r1', userId: 'user-a', content: 'rm', createdAt: '2025-01-01T00:00:00Z' },
+      { id: 'c2', routeId: 'r2', userId: 'user-a', content: 'keep', createdAt: '2025-01-01T00:00:00Z' },
+    ],
+    photos: [
+      { id: 'p1', routeId: 'r1', url: 'https://example.com/1.jpg', caption: '', uploadedBy: 'user-a', createdAt: '2025-01-01T00:00:00Z' },
+      { id: 'p2', routeId: 'r2', url: 'https://example.com/2.jpg', caption: '', uploadedBy: 'user-a', createdAt: '2025-01-01T00:00:00Z' },
+    ],
+    ratings: [
+      { routeId: 'r1', userId: 'user-a', value: 1 },
+      { routeId: 'r2', userId: 'user-a', value: -1 },
+    ],
+    completions: [
+      { id: 'comp1', routeId: 'r1', userId: 'user-a', completedAt: '2025-01-01T00:00:00Z' },
+      { id: 'comp2', routeId: 'r2', userId: 'user-a', completedAt: '2025-01-01T00:00:00Z' },
+    ],
+    reports: [
+      { id: 'rep1', routeId: 'r1', userId: 'user-a', reason: 'safety', details: 'x', createdAt: '2025-01-01T00:00:00Z' },
+      { id: 'rep2', routeId: 'r2', userId: 'user-a', reason: 'safety', details: 'y', createdAt: '2025-01-01T00:00:00Z' },
+    ],
+    bookmarks: {
+      'user-a': ['r1', 'r2'],
+      'user-b': ['r1'],
+    },
+  };
+
+  const next = removeRouteFromAppState(state, 'r1');
+  assert.deepEqual(next.routes.map((r) => r.id), ['r2']);
+  assert.deepEqual(next.comments.map((c) => c.id), ['c2']);
+  assert.deepEqual(next.photos.map((p) => p.id), ['p2']);
+  assert.deepEqual(next.ratings.map((r) => r.routeId), ['r2']);
+  assert.deepEqual(next.completions.map((c) => c.id), ['comp2']);
+  assert.deepEqual(next.reports.map((rep) => rep.id), ['rep2']);
+  assert.deepEqual(next.bookmarks, { 'user-a': ['r2'], 'user-b': [] });
 });

@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { AlertOctagon, Check, Clock, ExternalLink, Eye, Map as MapIcon, MapPin, Shield, X } from 'lucide-react';
 import { Account } from '../components/Account';
 import { RouteMap } from '../components/RouteMap';
@@ -234,10 +235,118 @@ function ConditionPhotoPreview({ url, label }: { url: string; label: string }) {
   );
 }
 
+const MODERATION_META_CHUNK_SIZE = 50;
+const MODERATION_META_MAX_IDS = 200;
+const PUBLIC_USER_LABEL_COLUMNS = 'id,username';
+const PUBLIC_ROUTE_LABEL_COLUMNS = 'id,title';
+const PUBLIC_STAGE_LABEL_COLUMNS = 'route_id,short_title:details->shortTitle';
+
+function collectUniqueIds(
+  rawIds: readonly (string | null | undefined)[],
+  maxIds = MODERATION_META_MAX_IDS,
+): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of rawIds) {
+    if (out.length >= maxIds) break;
+    if (typeof raw !== 'string') continue;
+    const id = raw.trim();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out;
+}
+
+async function resolvePublicAuthorLabels(
+  client: SupabaseClient,
+  rawAuthorIds: readonly string[],
+): Promise<{ labels: Record<string, string>; failed: boolean }> {
+  const ids = collectUniqueIds(rawAuthorIds);
+  if (ids.length === 0) return { labels: {}, failed: false };
+  const labels: Record<string, string> = {};
+  let failed = false;
+  for (let i = 0; i < ids.length; i += MODERATION_META_CHUNK_SIZE) {
+    const chunk = ids.slice(i, i + MODERATION_META_CHUNK_SIZE);
+    try {
+      const { data, error } = await client
+        .from('users')
+        .select(PUBLIC_USER_LABEL_COLUMNS)
+        .in('id', chunk);
+      if (error) {
+        failed = true;
+        continue;
+      }
+      for (const row of ((data as Record<string, unknown>[] | null) ?? [])) {
+        if (typeof row?.id === 'string' && typeof row?.username === 'string' && row.username.trim()) {
+          labels[row.id] = row.username.trim();
+        }
+      }
+    } catch {
+      failed = true;
+    }
+  }
+  return { labels, failed };
+}
+
+async function resolveRouteLabels(
+  client: SupabaseClient,
+  rawRouteIds: readonly string[],
+): Promise<{ labels: Record<string, string>; failed: boolean }> {
+  const ids = collectUniqueIds(rawRouteIds);
+  if (ids.length === 0) return { labels: {}, failed: false };
+  const labels: Record<string, string> = {};
+  let failed = false;
+  for (let i = 0; i < ids.length; i += MODERATION_META_CHUNK_SIZE) {
+    const chunk = ids.slice(i, i + MODERATION_META_CHUNK_SIZE);
+    try {
+      const { data, error } = await client
+        .from('routes')
+        .select(PUBLIC_ROUTE_LABEL_COLUMNS)
+        .in('id', chunk);
+      if (error) {
+        failed = true;
+      } else {
+        for (const row of ((data as Record<string, unknown>[] | null) ?? [])) {
+          if (typeof row?.id === 'string' && typeof row?.title === 'string' && row.title.trim()) {
+            labels[row.id] = row.title.trim();
+          }
+        }
+      }
+    } catch {
+      failed = true;
+    }
+
+    try {
+      const { data, error } = await client
+        .from('route_stages')
+        .select(PUBLIC_STAGE_LABEL_COLUMNS)
+        .in('route_id', chunk);
+      if (!error) {
+        for (const row of ((data as Record<string, unknown>[] | null) ?? [])) {
+          const id = typeof row?.route_id === 'string' ? row.route_id : '';
+          const shortTitle = typeof row?.short_title === 'string' ? row.short_title.trim() : '';
+          if (id && shortTitle) {
+            labels[id] = shortTitle;
+          }
+        }
+      } else if (!['42P01', 'PGRST205'].includes(error.code ?? '')) {
+        failed = true;
+      }
+    } catch {
+      // Optional shortTitle projection failed; keep route title fallback.
+    }
+  }
+  return { labels, failed };
+}
+
 export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
   const { state, activeUser, moderation, notify, refreshState, refreshModerationStatus } = useApp();
   const [items, setItems] = useState<PendingSubmission[]>([]);
   const [pendingConditions, setPendingConditions] = useState<RouteCondition[]>([]);
+  const [authorLabels, setAuthorLabels] = useState<Record<string, string>>({});
+  const [routeLabels, setRouteLabels] = useState<Record<string, string>>({});
+  const [metadataWarning, setMetadataWarning] = useState<string | null>(null);
   const [conditionsSupported, setConditionsSupported] = useState(true);
   const [conditionsError, setConditionsError] = useState<string | null>(null);
   const [conditionNotes, setConditionNotes] = useState<Record<string, string>>({});
@@ -246,47 +355,164 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
   const [error, setError] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
+  const mountedRef = useRef(true);
+  const loadTokenRef = useRef(0);
+  const activeUserId = activeUser?.id ?? null;
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      loadTokenRef.current += 1;
+    };
+  }, []);
+
+  const clearQueueState = useCallback(() => {
+    setItems([]);
+    setPendingConditions([]);
+    setAuthorLabels({});
+    setRouteLabels({});
+    setMetadataWarning(null);
+  }, []);
 
   const load = useCallback(async () => {
-    if (!db || !activeUser) {
-      setItems([]);
-      setPendingConditions([]);
+    const token = ++loadTokenRef.current;
+    const isCurrent = () => mountedRef.current && token === loadTokenRef.current;
+
+    if (!live || !db || !activeUserId) {
+      clearQueueState();
+      setError(null);
+      setConditionsError(null);
       setLoading(false);
       return;
     }
     if (mode === 'admin' && !moderation.isAdmin) {
-      setItems([]);
-      setPendingConditions([]);
+      clearQueueState();
+      setError(null);
+      setConditionsError(null);
       setLoading(false);
       return;
     }
+
+    const client = db;
+    const expectedUserId = activeUserId;
+    clearQueueState();
     setLoading(true);
     setError(null);
     setConditionsError(null);
+
     try {
+      const preSession = (await client.auth.getSession()).data.session;
+      if (!isCurrent()) return;
+      if ((preSession?.user.id ?? null) !== expectedUserId) {
+        clearQueueState();
+        setError('Your session changed or expired. Sign in again to continue.');
+        setLoading(false);
+        return;
+      }
+
       if (mode === 'admin') {
-        const [list, condRes] = await Promise.all([
-          loadAdminPendingQueue(db),
+        const [queueResult, condResult] = await Promise.allSettled([
+          loadAdminPendingQueue(client),
           loadPendingRouteConditions(),
         ]);
-        setItems(list);
-        setPendingConditions(condRes.conditions);
-        setConditionsSupported(condRes.supported);
-        setConditionsError(condRes.error);
+        if (!isCurrent()) return;
+
+        const postQueueSession = (await client.auth.getSession()).data.session;
+        if (!isCurrent()) return;
+        if ((postQueueSession?.user.id ?? null) !== expectedUserId) {
+          clearQueueState();
+          setError('Your session changed or expired. Sign in again to continue.');
+          setLoading(false);
+          return;
+        }
+
+        const nextItems = queueResult.status === 'fulfilled' ? queueResult.value : [];
+        if (queueResult.status === 'rejected') {
+          setError(
+            queueResult.reason instanceof Error
+              ? queueResult.reason.message
+              : 'Unable to load submissions.',
+          );
+        }
+
+        const nextConditions =
+          condResult.status === 'fulfilled' ? condResult.value.conditions : [];
+        if (condResult.status === 'fulfilled') {
+          setConditionsSupported(condResult.value.supported);
+          setConditionsError(condResult.value.error);
+        } else {
+          setConditionsError(
+            condResult.reason instanceof Error
+              ? condResult.reason.message
+              : 'Unable to load pending condition reports.',
+          );
+        }
+
+        setItems(nextItems);
+        setPendingConditions(nextConditions);
+
+        const authorIdsToResolve = nextItems
+          .map((item) => item.authorId)
+          .filter((id) => id && id !== expectedUserId);
+        const routeIdsToResolve = nextConditions.map((cond) => cond.routeId);
+
+        if (authorIdsToResolve.length > 0 || routeIdsToResolve.length > 0) {
+          const [authorRes, routeRes] = await Promise.all([
+            resolvePublicAuthorLabels(client, authorIdsToResolve),
+            resolveRouteLabels(client, routeIdsToResolve),
+          ]);
+          if (!isCurrent()) return;
+
+          const postMetaSession = (await client.auth.getSession()).data.session;
+          if (!isCurrent()) return;
+          if ((postMetaSession?.user.id ?? null) !== expectedUserId) {
+            clearQueueState();
+            setError('Your session changed or expired. Sign in again to continue.');
+            setLoading(false);
+            return;
+          }
+
+          setAuthorLabels(authorRes.labels);
+          setRouteLabels(routeRes.labels);
+          if (authorRes.failed || routeRes.failed) {
+            setMetadataWarning(
+              'Some author or route labels could not be loaded. Showing short IDs where unavailable.',
+            );
+          }
+        }
       } else {
-        const list = await loadMySubmissions(db, activeUser.id);
+        const list = await loadMySubmissions(client, expectedUserId);
+        if (!isCurrent()) return;
+
+        const postSession = (await client.auth.getSession()).data.session;
+        if (!isCurrent()) return;
+        if ((postSession?.user.id ?? null) !== expectedUserId) {
+          clearQueueState();
+          setError('Your session changed or expired. Sign in again to continue.');
+          setLoading(false);
+          return;
+        }
+
         setItems(list);
         setPendingConditions([]);
       }
     } catch (e) {
+      if (!isCurrent()) return;
+      clearQueueState();
       setError(e instanceof Error ? e.message : 'Unable to load submissions.');
     } finally {
-      setLoading(false);
+      if (isCurrent()) {
+        setLoading(false);
+      }
     }
-  }, [activeUser, mode, moderation.isAdmin]);
+  }, [activeUserId, clearQueueState, mode, moderation.isAdmin]);
 
   useEffect(() => {
     void load();
+    return () => {
+      loadTokenRef.current += 1;
+    };
   }, [load]);
 
   if (live && !activeUser) {
@@ -329,11 +555,34 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
   }
 
   const handleReview = async (id: string, decision: 'approve' | 'reject') => {
-    if (!db || busyId) return;
+    if (!live || !db || !activeUserId || busyId) return;
+    const client = db;
+    const expectedUserId = activeUserId;
+    const actionToken = loadTokenRef.current;
+    const isStillValid = () => mountedRef.current && loadTokenRef.current === actionToken;
+
     setBusyId(id);
     setError(null);
     try {
-      const res = await reviewPendingSubmission(db, id, decision, notes[id] ?? '');
+      const preSession = (await client.auth.getSession()).data.session;
+      if (!isStillValid()) return;
+      if ((preSession?.user.id ?? null) !== expectedUserId) {
+        clearQueueState();
+        setError('Your session changed or expired. Sign in again to continue.');
+        return;
+      }
+
+      const res = await reviewPendingSubmission(client, id, decision, notes[id] ?? '');
+      if (!isStillValid()) return;
+
+      const postSession = (await client.auth.getSession()).data.session;
+      if (!isStillValid()) return;
+      if ((postSession?.user.id ?? null) !== expectedUserId) {
+        clearQueueState();
+        setError('Your session changed or expired. Sign in again to continue.');
+        return;
+      }
+
       notify(
         res.status === 'approved'
           ? 'Approved and published. Account is now trusted for future submissions.'
@@ -342,13 +591,17 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
       setItems((prev) => prev.filter((item) => item.id !== id));
       if (res.status === 'approved') {
         await refreshState();
+        if (!isStillValid()) return;
         await refreshModerationStatus();
       }
     } catch (e) {
+      if (!isStillValid()) return;
       setError(e instanceof Error ? e.message : 'Review failed. Reloading queue.');
       void load();
     } finally {
-      setBusyId(null);
+      if (mountedRef.current) {
+        setBusyId(null);
+      }
     }
   };
 
@@ -356,16 +609,39 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
     cond: RouteCondition,
     decision: 'approve' | 'reject' | 'expire',
   ) => {
-    if (!db || busyConditionId) return;
+    if (!live || !db || !activeUserId || busyConditionId) return;
+    const client = db;
+    const expectedUserId = activeUserId;
+    const actionToken = loadTokenRef.current;
+    const isStillValid = () => mountedRef.current && loadTokenRef.current === actionToken;
+
     setBusyConditionId(cond.id);
     setConditionsError(null);
     try {
+      const preSession = (await client.auth.getSession()).data.session;
+      if (!isStillValid()) return;
+      if ((preSession?.user.id ?? null) !== expectedUserId) {
+        clearQueueState();
+        setConditionsError('Your session changed or expired. Sign in again to continue.');
+        return;
+      }
+
       const res = await moderateRouteConditionById(
         cond.id,
         cond.routeId,
         decision,
         conditionNotes[cond.id] ?? '',
       );
+      if (!isStillValid()) return;
+
+      const postSession = (await client.auth.getSession()).data.session;
+      if (!isStillValid()) return;
+      if ((postSession?.user.id ?? null) !== expectedUserId) {
+        clearQueueState();
+        setConditionsError('Your session changed or expired. Sign in again to continue.');
+        return;
+      }
+
       if (!res.ok) {
         setConditionsError(res.error ?? 'Condition review failed. Reloading queue.');
         void load();
@@ -380,7 +656,9 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
       );
       setPendingConditions((prev) => prev.filter((item) => item.id !== cond.id));
     } finally {
-      setBusyConditionId(null);
+      if (mountedRef.current) {
+        setBusyConditionId(null);
+      }
     }
   };
 
@@ -411,6 +689,12 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
         </div>
       )}
 
+      {metadataWarning && (
+        <div role="status" className="notice" style={{ marginBottom: '1rem' }}>
+          {metadataWarning}
+        </div>
+      )}
+
       {loading ? (
         <div className="panel" role="status" style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--ink-muted)' }}>
           Loading…
@@ -422,7 +706,11 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
       ) : (
         <div style={{ display: 'grid', gap: '1rem' }}>
           {items.map((item) => {
-            const author = state.users.find((u) => u.id === item.authorId);
+            const authorLabel =
+              authorLabels[item.authorId] ??
+              (item.authorId === activeUser?.id ? activeUser.displayName : undefined) ??
+              state.users.find((u) => u.id === item.authorId)?.displayName ??
+              item.authorId.slice(0, 8);
             const routeRefId = item.publishedId || item.targetRouteId;
             return (
               <article key={item.id} className="panel" style={{ display: 'grid', gap: '0.75rem' }}>
@@ -442,7 +730,7 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
                     </span>
                     {mode === 'admin' && (
                       <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-                        by {author?.displayName ?? item.authorId.slice(0, 8)}
+                        by {authorLabel}
                       </span>
                     )}
                   </div>
@@ -536,6 +824,10 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
             <div style={{ display: 'grid', gap: '1rem' }}>
               {pendingConditions.map((cond) => {
                 const routeRef = state.routes.find((r) => r.id === cond.routeId);
+                const routeLabel =
+                  routeLabels[cond.routeId] ??
+                  (routeRef ? routeRef.shortTitle || routeRef.title : undefined) ??
+                  `Route ${cond.routeId.slice(0, 8)}`;
                 const isOfficial = cond.sourceType === 'official_restriction';
                 return (
                   <article key={cond.id} className="panel" style={{ display: 'grid', gap: '0.7rem' }}>
@@ -551,7 +843,7 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
                         </span>
                       </div>
                       <Link to={`/routes/${cond.routeId}`} className="btn btn-ghost btn-sm">
-                        {routeRef ? routeRef.shortTitle || routeRef.title : `Route ${cond.routeId.slice(0, 8)}`}
+                        {routeLabel}
                       </Link>
                     </div>
 

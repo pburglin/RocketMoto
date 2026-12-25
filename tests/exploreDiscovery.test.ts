@@ -791,5 +791,5 @@ test('migration, rollback, and Explore map discovery wiring satisfy RM-102/RM-10
 
   const appStore = readFileSync('src/context/AppStore.tsx', 'utf8');
   assert.match(appStore, /const currentRefreshState[\s\S]*isSearchRoute\(pathnameRef\.current\)[\s\S]*loadOwnProfile/);
-  assert.match(appStore, /inFlightFullLoadRef/);
+  assert.doesNotMatch(appStore, /inFlightFullLoadRef|needsBlockingHydrate/);
 });

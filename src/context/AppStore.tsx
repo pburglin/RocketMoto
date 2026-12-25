@@ -4,7 +4,13 @@ import { useLocation } from 'react-router-dom';
 import { Session } from '../components/Account';
 import type { User } from '@supabase/supabase-js';
 import { db } from '../lib/backend';
-import { getRouteDetailId, isRouteDetailRoute, isSearchRoute } from '../lib/explore';
+import {
+  getRouteEditId,
+  isAncillaryScopedRoute,
+  isKnownAppRoute,
+  removeRouteFromAppState,
+} from '../lib/ancillaryScope';
+import { getRouteDetailId, isSearchRoute } from '../lib/explore';
 import {
   DEFAULT_MODERATION_STATUS,
   loadModerationStatus,
@@ -207,17 +213,9 @@ function Store({
   const fullLoadedRef = useRef<boolean>(!db || initialScope === 'full');
   const needsFullReloadRef = useRef<boolean>(false);
   const refreshTokenRef = useRef(0);
-  const inFlightFullLoadRef = useRef<{
-    userId: string | null;
-    token: number;
-    promise: Promise<AppState>;
-  } | null>(null);
   const inFlightDetailLoadsRef = useRef<
     Map<string, { token: number; promise: Promise<EnsureRouteResult> }>
   >(new Map());
-  const [hydrating, setHydrating] = useState<boolean>(false);
-  const [hydrateError, setHydrateError] = useState<string>('');
-  const [hydrateRetry, setHydrateRetry] = useState<number>(0);
   const [moderation, setModeration] = useState<ModerationStatus>(DEFAULT_MODERATION_STATUS);
   const [homeScopeStatus, setHomeScopeStatus] = useState<HomeScopeStatus>(() => ({
     ...INITIAL_HOME_SCOPE_STATUS,
@@ -831,6 +829,18 @@ function Store({
     setPersonalRetryTick((n) => n + 1);
   }, []);
 
+  const invalidateDetailCache = useCallback((routeId?: string | null) => {
+    if (routeId) {
+      homeBucketsRef.current.detailIds.delete(routeId);
+      hydratedDetailIdsRef.current.delete(routeId);
+      attemptedDetailIdsRef.current.delete(routeId);
+      return;
+    }
+    homeBucketsRef.current.detailIds.clear();
+    hydratedDetailIdsRef.current.clear();
+    attemptedDetailIdsRef.current.clear();
+  }, []);
+
   const hydratePersonalRouteIds = useCallback(async (routeIds: string[]): Promise<void> => {
     if (!db || fullLoadedRef.current || !activeUser?.id) return;
     const client = db;
@@ -1192,13 +1202,9 @@ function Store({
   const { pathname } = useLocation();
   const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
-  const onSearch = isSearchRoute(pathname);
-  const onRouteDetail = isRouteDetailRoute(pathname);
   const onHome = isHomeRoute(pathname);
   const personalKind = getPersonalScopeKind(pathname);
   const onPersonal = personalKind !== null;
-  const onLeaderboards = isLeaderboardsRoute(pathname);
-  const onScopedRoute = onSearch || onRouteDetail || onHome || onPersonal || onLeaderboards;
   const originKey = makeHomeOriginKey(activeLocation?.coords ?? null);
 
   // Scoped Personal Views (Favorites, My List, Profile): load only the signed-in rider's
@@ -1391,58 +1397,6 @@ function Store({
     };
   }, [onHome, originKey, activeUser?.id, homeRetryTick]);
 
-  useEffect(() => {
-    if (!db || onScopedRoute) return;
-    if (fullLoadedRef.current && !needsFullReloadRef.current) return;
-    const client = db;
-    const token = ++refreshTokenRef.current;
-    const expectedUserId = sessionUser?.id ?? null;
-    let current = true;
-    setHydrating(true);
-    setHydrateError('');
-    (async () => {
-      try {
-        const activeSession = (await client.auth.getSession()).data.session;
-        if (!current || token !== refreshTokenRef.current) return;
-        const targetUser = activeSession?.user ?? null;
-        const targetUserId = targetUser?.id ?? null;
-        if (targetUserId !== expectedUserId) return;
-        const loadPromise = loadState(client, targetUser);
-        inFlightFullLoadRef.current = { userId: targetUserId, token, promise: loadPromise };
-        let fresh: AppState;
-        try {
-          fresh = await loadPromise;
-        } finally {
-          if (inFlightFullLoadRef.current?.token === token) {
-            inFlightFullLoadRef.current = null;
-          }
-        }
-        if (!current || token !== refreshTokenRef.current) return;
-        const postSession = (await client.auth.getSession()).data.session;
-        if (!current || token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
-          return;
-        }
-        fullLoadedRef.current = true;
-        needsFullReloadRef.current = false;
-        setHomeScopeStatus(INITIAL_HOME_SCOPE_STATUS);
-        setPersonalScopeStatus(INITIAL_PERSONAL_SCOPE_STATUS);
-        setState((s) => ({
-          ...fresh,
-          manualLocation: s.activeUserId === fresh.activeUserId ? s.manualLocation : null,
-          photos: s.photos.length > 0 ? s.photos : fresh.photos,
-        }));
-      } catch (e) {
-        if (!current || token !== refreshTokenRef.current) return;
-        setHydrateError(e instanceof Error ? e.message : 'Unable to load routes');
-      } finally {
-        if (current && token === refreshTokenRef.current) setHydrating(false);
-      }
-    })();
-    return () => {
-      current = false;
-    };
-  }, [onScopedRoute, sessionUser, hydrateRetry]);
-
   const photoId = getRouteDetailId(pathname);
   const hasPhotoRoute = Boolean(photoId && state.routes.some(r => r.id === photoId));
   useEffect(() => {
@@ -1464,21 +1418,7 @@ function Store({
     const client = db;
     const expectedUserId = activeUser?.id ?? null;
 
-    // 0. Reuse an already in-flight full hydration for this rider so transitions
-    // from Home never trigger duplicate global reads.
-    const inFlight = inFlightFullLoadRef.current;
-    if (inFlight && inFlight.userId === expectedUserId) {
-      const inFlightToken = inFlight.token;
-      const fresh = await inFlight.promise;
-      if (inFlightToken !== refreshTokenRef.current) return 'stale';
-      const postSession = (await client.auth.getSession()).data.session;
-      if (inFlightToken !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) {
-        return 'stale';
-      }
-      return fresh.routes.some((r) => r.id === routeId) ? 'found' : 'not_found';
-    }
-
-    // 0b. Deduplicate concurrent scoped detail loads for the same (rider, route).
+    // Deduplicate concurrent scoped detail loads for the same (rider, route).
     const detailKey = `${expectedUserId ?? 'guest'}:${routeId}`;
     const existingDetail = inFlightDetailLoadsRef.current.get(detailKey);
     if (existingDetail && existingDetail.token === refreshTokenRef.current) {
@@ -1627,18 +1567,72 @@ function Store({
     const detailId = getRouteDetailId(pathnameRef.current);
     if (detailId && !fullLoadedRef.current) {
       needsFullReloadRef.current = true;
+      homeNearbyLoadedOriginRef.current = null;
       homeCollectionsLoadedRef.current = false;
       personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+      invalidateDetailCache(detailId);
       const slice = await loadRouteDetailState(client, targetUser, detailId);
       if (token !== refreshTokenRef.current) return;
       const postSession = (await client.auth.getSession()).data.session;
       if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
       if (!slice) return;
+      homeBucketsRef.current.detailIds.add(detailId);
+      hydratedDetailIdsRef.current.add(detailId);
       setState((s) => ({
         ...mergeRouteDetailState(s, slice, expectedUserId),
         manualLocation: s.manualLocation,
         photos: s.photos,
       }));
+      return;
+    }
+    // Stay strictly scoped on ancillary paths (static, moderation, submissions,
+    // create/edit), leaderboards, and unknown paths (which redirect home) when
+    // the full catalog has not been loaded.
+    const routeEditId = getRouteEditId(pathnameRef.current);
+    if (
+      !fullLoadedRef.current &&
+      (routeEditId ||
+        isAncillaryScopedRoute(pathnameRef.current) ||
+        isLeaderboardsRoute(pathnameRef.current) ||
+        !isKnownAppRoute(pathnameRef.current))
+    ) {
+      needsFullReloadRef.current = true;
+      homeNearbyLoadedOriginRef.current = null;
+      homeCollectionsLoadedRef.current = false;
+      personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+      if (routeEditId) {
+        invalidateDetailCache(routeEditId);
+        const slice = await loadRouteDetailState(client, targetUser, routeEditId);
+        if (token !== refreshTokenRef.current) return;
+        const postSession = (await client.auth.getSession()).data.session;
+        if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
+        if (slice) {
+          homeBucketsRef.current.detailIds.add(routeEditId);
+          hydratedDetailIdsRef.current.add(routeEditId);
+          setState((s) => ({
+            ...mergeRouteDetailState(s, slice, expectedUserId),
+            manualLocation: s.manualLocation,
+            photos: s.photos,
+          }));
+        }
+        return;
+      }
+      invalidateDetailCache();
+      if (targetUser) {
+        const updatedProfile = await loadOwnProfile(client, targetUser);
+        if (token !== refreshTokenRef.current) return;
+        const postSession = (await client.auth.getSession()).data.session;
+        if (token !== refreshTokenRef.current || (postSession?.user.id ?? null) !== expectedUserId) return;
+        setState((s) => {
+          const exists = s.users.some((u) => u.id === updatedProfile.id);
+          return {
+            ...s,
+            users: exists
+              ? s.users.map((u) => (u.id === updatedProfile.id ? updatedProfile : u))
+              : [updatedProfile, ...s.users],
+          };
+        });
+      }
       return;
     }
     const fresh = await loadState(client, targetUser);
@@ -1654,7 +1648,7 @@ function Store({
       manualLocation: s.activeUserId === fresh.activeUserId ? s.manualLocation : null,
       photos: s.photos.length > 0 ? s.photos : fresh.photos,
     }));
-  }, [activeUser?.id]);
+  }, [activeUser?.id, invalidateDetailCache]);
 
   if (db) {
     const client = db;
@@ -1665,7 +1659,7 @@ function Store({
       operation: (id: string) => Promise<unknown>,
       message: string,
       after?: () => void,
-      options?: { profileOnly?: boolean; deletedRouteId?: string },
+      options?: { profileOnly?: boolean; deletedRouteId?: string; editedRouteId?: string },
     ) {
       if (!userId) { notify('Sign in from the rider menu first'); return false; }
       if (busy.current) { notify('Please wait for the previous save'); return false; }
@@ -1686,6 +1680,17 @@ function Store({
             needsFullReloadRef.current = true;
             homeCollectionsLoadedRef.current = false;
             personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            if (options?.deletedRouteId) {
+              const removedId = options.deletedRouteId;
+              homeNearbyLoadedOriginRef.current = null;
+              invalidateDetailCache(removedId);
+              homeBucketsRef.current.nearbyIds.delete(removedId);
+              homeBucketsRef.current.collectionIds.delete(removedId);
+              setState(s => removeRouteFromAppState(s, removedId));
+            } else if (options?.editedRouteId) {
+              homeNearbyLoadedOriginRef.current = null;
+              invalidateDetailCache(options.editedRouteId);
+            }
           }
           const updatedProfile = await loadOwnProfile(client, current.user);
           const postSession = (await client.auth.getSession()).data.session;
@@ -1717,6 +1722,17 @@ function Store({
             needsFullReloadRef.current = true;
             homeCollectionsLoadedRef.current = false;
             personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            if (options?.deletedRouteId) {
+              const removedId = options.deletedRouteId;
+              homeNearbyLoadedOriginRef.current = null;
+              invalidateDetailCache(removedId);
+              homeBucketsRef.current.nearbyIds.delete(removedId);
+              homeBucketsRef.current.collectionIds.delete(removedId);
+              setState(s => removeRouteFromAppState(s, removedId));
+            } else if (options?.editedRouteId) {
+              homeNearbyLoadedOriginRef.current = null;
+              invalidateDetailCache(options.editedRouteId);
+            }
             await refreshHomeCollections(userId);
           }
         } else if (isPersonalScopedRoute(pathnameRef.current) && !fullLoadedRef.current) {
@@ -1737,29 +1753,21 @@ function Store({
           } else if (options?.deletedRouteId) {
             const removedId = options.deletedRouteId;
             needsFullReloadRef.current = true;
+            homeNearbyLoadedOriginRef.current = null;
             homeCollectionsLoadedRef.current = false;
             personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
-            homeBucketsRef.current.detailIds.delete(removedId);
+            invalidateDetailCache(removedId);
             homeBucketsRef.current.nearbyIds.delete(removedId);
             homeBucketsRef.current.collectionIds.delete(removedId);
-            hydratedDetailIdsRef.current.delete(removedId);
-            attemptedDetailIdsRef.current.delete(removedId);
-            setState(s => ({
-              ...s,
-              routes: s.routes.filter(r => r.id !== removedId),
-              comments: s.comments.filter(c => c.routeId !== removedId),
-              photos: s.photos.filter(p => p.routeId !== removedId),
-              ratings: s.ratings.filter(r => r.routeId !== removedId),
-              completions: s.completions.filter(c => c.routeId !== removedId),
-              reports: s.reports.filter(rep => rep.routeId !== removedId),
-              bookmarks: Object.fromEntries(
-                Object.entries(s.bookmarks).map(([uid, ids]) => [uid, ids.filter(id => id !== removedId)]),
-              ),
-            }));
+            setState(s => removeRouteFromAppState(s, removedId));
           } else {
             needsFullReloadRef.current = true;
             homeCollectionsLoadedRef.current = false;
             personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            if (options?.editedRouteId) {
+              homeNearbyLoadedOriginRef.current = null;
+              invalidateDetailCache(options.editedRouteId);
+            }
             await refreshPersonalCollections(userId, activePersonalKind);
           }
         } else if (detailId && !fullLoadedRef.current) {
@@ -1778,33 +1786,25 @@ function Store({
             });
           } else if (options?.deletedRouteId === detailId) {
             needsFullReloadRef.current = true;
+            homeNearbyLoadedOriginRef.current = null;
             homeCollectionsLoadedRef.current = false;
             personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
-            homeBucketsRef.current.detailIds.delete(detailId);
+            invalidateDetailCache(detailId);
             homeBucketsRef.current.nearbyIds.delete(detailId);
             homeBucketsRef.current.collectionIds.delete(detailId);
-            hydratedDetailIdsRef.current.delete(detailId);
-            attemptedDetailIdsRef.current.delete(detailId);
-            setState(s => ({
-              ...s,
-              routes: s.routes.filter(r => r.id !== detailId),
-              comments: s.comments.filter(c => c.routeId !== detailId),
-              photos: s.photos.filter(p => p.routeId !== detailId),
-              ratings: s.ratings.filter(r => r.routeId !== detailId),
-              completions: s.completions.filter(c => c.routeId !== detailId),
-              reports: s.reports.filter(rep => rep.routeId !== detailId),
-              bookmarks: Object.fromEntries(
-                Object.entries(s.bookmarks).map(([uid, ids]) => [uid, ids.filter(id => id !== detailId)]),
-              ),
-            }));
+            setState(s => removeRouteFromAppState(s, detailId));
           } else {
             needsFullReloadRef.current = true;
+            homeNearbyLoadedOriginRef.current = null;
             homeCollectionsLoadedRef.current = false;
             personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            invalidateDetailCache(options?.editedRouteId ?? detailId);
             const slice = await loadRouteDetailState(client, current.user, detailId);
             const postSession = (await client.auth.getSession()).data.session;
             if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
             if (slice) {
+              homeBucketsRef.current.detailIds.add(detailId);
+              hydratedDetailIdsRef.current.add(detailId);
               setState(s => ({
                 ...mergeRouteDetailState(s, slice, userId),
                 manualLocation: s.manualLocation,
@@ -1812,7 +1812,79 @@ function Store({
               }));
             }
           }
+        } else if (
+          !fullLoadedRef.current &&
+          (isAncillaryScopedRoute(pathnameRef.current) ||
+            isLeaderboardsRoute(pathnameRef.current) ||
+            !isKnownAppRoute(pathnameRef.current))
+        ) {
+          if (options?.profileOnly) {
+            const updatedProfile = await loadOwnProfile(client, current.user);
+            const postSession = (await client.auth.getSession()).data.session;
+            if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
+            setState(s => {
+              const exists = s.users.some(u => u.id === updatedProfile.id);
+              return {
+                ...s,
+                users: exists
+                  ? s.users.map(u => (u.id === updatedProfile.id ? updatedProfile : u))
+                  : [updatedProfile, ...s.users],
+              };
+            });
+          } else if (options?.deletedRouteId) {
+            const removedId = options.deletedRouteId;
+            needsFullReloadRef.current = true;
+            homeNearbyLoadedOriginRef.current = null;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            invalidateDetailCache(removedId);
+            homeBucketsRef.current.nearbyIds.delete(removedId);
+            homeBucketsRef.current.collectionIds.delete(removedId);
+            setState(s => removeRouteFromAppState(s, removedId));
+          } else if (options?.editedRouteId) {
+            const editedId = options.editedRouteId;
+            needsFullReloadRef.current = true;
+            homeNearbyLoadedOriginRef.current = null;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            invalidateDetailCache(editedId);
+            const slice = await loadRouteDetailState(client, current.user, editedId);
+            const postSession = (await client.auth.getSession()).data.session;
+            if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
+            if (slice) {
+              homeBucketsRef.current.detailIds.add(editedId);
+              hydratedDetailIdsRef.current.add(editedId);
+              setState(s => ({
+                ...mergeRouteDetailState(s, slice, userId),
+                manualLocation: s.manualLocation,
+                photos: s.photos,
+              }));
+            }
+          } else {
+            needsFullReloadRef.current = true;
+            homeNearbyLoadedOriginRef.current = null;
+            homeCollectionsLoadedRef.current = false;
+            personalLoadedFlagsRef.current = { collections: false, ownRoutes: false, tripRouteIds: false };
+            invalidateDetailCache();
+            const updatedProfile = await loadOwnProfile(client, current.user);
+            const postSession = (await client.auth.getSession()).data.session;
+            if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
+            setState(s => {
+              const exists = s.users.some(u => u.id === updatedProfile.id);
+              return {
+                ...s,
+                users: exists
+                  ? s.users.map(u => (u.id === updatedProfile.id ? updatedProfile : u))
+                  : [updatedProfile, ...s.users],
+              };
+            });
+          }
         } else {
+          if (options?.deletedRouteId) {
+            invalidateDetailCache(options.deletedRouteId);
+          } else if (options?.editedRouteId) {
+            invalidateDetailCache(options.editedRouteId);
+          }
           const fresh = await loadState(client, current.user);
           const postSession = (await client.auth.getSession()).data.session;
           if (writeToken !== refreshTokenRef.current || postSession?.user.id !== userId) return false;
@@ -1963,36 +2035,9 @@ function Store({
           { profileOnly: true },
         );
       }
-      return write(() => checked(client.rpc('save_stage', { p_id: id, p_data: stamped })), 'Route updated');
+      return write(() => checked(client.rpc('save_stage', { p_id: id, p_data: stamped })), 'Route updated', undefined, { editedRouteId: id });
     };
     value.deleteRoute = id => write(() => checked(client.rpc('delete_stage', { p_id: id })), 'Route deleted', () => invalidateCoverPhoto(id), { deletedRouteId: id });
-  }
-
-  const needsBlockingHydrate = Boolean(db && !onScopedRoute && (!fullLoadedRef.current || needsFullReloadRef.current));
-
-  if (needsBlockingHydrate) {
-    return (
-      <AppContext.Provider value={value}>
-        <main className="container section">
-          <div className="panel" role="status" aria-live="polite">
-            {hydrateError ? (
-              <>
-                <p role="alert" style={{ marginTop: 0 }}>Could not load RocketMoto. {hydrateError}</p>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  onClick={() => setHydrateRetry((n) => n + 1)}
-                >
-                  Retry
-                </button>
-              </>
-            ) : (
-              hydrating ? 'Restoring full route catalog…' : 'Loading rides…'
-            )}
-          </div>
-        </main>
-      </AppContext.Provider>
-    );
   }
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

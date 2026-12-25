@@ -154,6 +154,24 @@ async function runViewportCheck(browser, width, origin, riderA, riderB, nonce) {
   try {
     // 1. Rider A signs in via actual app UI and establishes query + bounds in Explore.
     await signInViaProfile(pageA, origin, riderA);
+    const unbounded = [];
+    const watchReads = request => {
+      const url = new URL(request.url());
+      if (url.origin !== LOCAL_SUPABASE_URL || !url.pathname.startsWith('/rest/v1/')) return;
+      const table = url.pathname.split('/').pop();
+      if (['routes', 'users', 'route_stages'].includes(table) &&
+          !['id','route_id','limit','author_id'].some(k => url.searchParams.has(k))) unbounded.push(table);
+    };
+    pageA.on('request', watchReads);
+    for (const path of ['/faq','/terms','/submissions','/create','/routes/new','/routes/11111111-1111-4111-8111-111111111111/edit']) {
+      await pageA.goto(origin + path);
+      if (path.endsWith('/edit')) await pageA.getByText(/route not found|could not find|no longer available/i).first().waitFor({timeout:8000});
+      else if (path === '/create' || path.endsWith('/new')) await pageA.getByRole('heading',{name:'Add Route',exact:true}).waitFor({timeout:8000});
+      else await pageA.waitForLoadState('networkidle');
+      assert.deepEqual(unbounded, [], path + ' made an unbounded read');
+    }
+    pageA.off('request',watchReads);
+    console.log('PASS ancillary startup',width);
     await pageA.goto(`${origin}/search`);
     await waitForExploreSettled(pageA);
     const bboxA = await applyQueryAndBounds(pageA, queryA);

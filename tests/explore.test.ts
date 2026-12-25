@@ -438,13 +438,16 @@ test('isSearchRoute, Account, AppStore, and SearchResults wire scoped loading an
   assert.equal(isSearchRoute('/routes/123'), false);
 
   const account = readFileSync('src/components/Account.tsx', 'utf8');
-  assert.match(account, /loadMinimalState/);
-  assert.match(account, /isSearchRoute/);
+  assert.match(account, /loadMinimalState\(db,\s*user\)/);
+  assert.match(account, /scope:\s*'minimal'/);
+  assert.doesNotMatch(account, /\bloadState\b/);
+  assert.doesNotMatch(account, /\bisSearchRoute\b/);
 
   const store = readFileSync('src/context/AppStore.tsx', 'utf8');
   assert.match(store, /loadOwnProfile/);
   assert.match(store, /isSearchRoute\(pathnameRef\.current\)/);
   assert.match(store, /manualLocation: s\.manualLocation/);
+  assert.doesNotMatch(store, /\bonScopedRoute\b|\bneedsBlockingHydrate\b|\binFlightFullLoadRef\b/);
 
   const search = readFileSync('src/pages/SearchResults.tsx', 'utf8');
   assert.match(search, /IntersectionObserver/);

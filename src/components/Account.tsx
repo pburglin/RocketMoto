@@ -1,13 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { db, invalidConfig } from '../lib/backend';
 import { getPreferredGuestOrRegionalUnit } from '../lib/distancePreference';
-import { isRouteDetailRoute, isSearchRoute } from '../lib/explore';
-import { isHomeRoute } from '../lib/homeScope';
-import { isLeaderboardsRoute } from '../lib/leaderboardScope';
-import { isPersonalScopedRoute } from '../lib/personalScope';
-import { checked, loadMinimalState, loadState } from '../lib/repository';
+import { checked, loadMinimalState } from '../lib/repository';
 import type { AppState } from '../types';
 
 export type SessionScope = 'minimal' | 'full';
@@ -46,10 +41,6 @@ export function Account() {
 }
 
 export function Session({ children }: { children: (session?: SessionInit) => ReactNode }) {
-  const { pathname } = useLocation();
-  const pathnameRef = useRef(pathname);
-  pathnameRef.current = pathname;
-
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [sessionInit, setSessionInit] = useState<SessionInit>();
   const [error, setError] = useState('');
@@ -70,18 +61,9 @@ export function Session({ children }: { children: (session?: SessionInit) => Rea
   useEffect(() => {
     if (!db || user === undefined) return;
     let current = true;
-    const scope: SessionScope =
-      isSearchRoute(pathnameRef.current) ||
-      isRouteDetailRoute(pathnameRef.current) ||
-      isHomeRoute(pathnameRef.current) ||
-      isPersonalScopedRoute(pathnameRef.current) ||
-      isLeaderboardsRoute(pathnameRef.current)
-        ? 'minimal'
-        : 'full';
     setError('');
-    const loader = scope === 'minimal' ? loadMinimalState(db, user) : loadState(db, user);
-    loader
-      .then(state => { if (current) setSessionInit({ state, scope, user }) })
+    loadMinimalState(db, user)
+      .then(state => { if (current) setSessionInit({ state, scope: 'minimal', user }) })
       .catch(e => { if (current) setError(e.message || 'Connection failed') });
     return () => { current = false };
   }, [user, retry]);
