@@ -473,9 +473,14 @@ function sanitizeLicenseUrl(rawUrl) {
   return parsed.toString();
 }
 
+// Imported Wikipedia credits can end with paired account controls. Require
+// both labels and the same Wikimedia host and username before removing them.
+const ARTIST_ACTIONS = /\(<a\s+href=["']((?:https:)?\/\/(?:[a-z0-9-]+\.wikipedia\.org|commons\.wikimedia\.org)\/wiki\/)User_talk:([^"'<>/?#]+)["'][^<>]*>talk<\/a>\)\s*\(<a\s+href=["']\1Special:ListFiles\/\2["'][^<>]*>Uploads<\/a>\)\s*$/;
+
 function extractMetaText(extmetadata, field) {
   const raw = extmetadata?.[field]?.value;
-  return stripHtmlToPlainText(typeof raw === 'string' ? raw : '');
+  if (typeof raw !== 'string') return '';
+  return stripHtmlToPlainText(field === 'Artist' ? raw.replace(ARTIST_ACTIONS, '') : raw);
 }
 
 function isCc0License(licenseText, licenseCode, licenseUrl) {

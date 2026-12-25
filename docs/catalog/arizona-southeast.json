@@ -1,0 +1,240 @@
+[
+  {
+    "state": "AZ",
+    "title": "Bisbee to Douglas on SR 80",
+    "highway": "AZ-80",
+    "description": "Follow SR 80 southeast from Bisbee through the Lowell area, then cross the open country toward Douglas. The ride ends on the west side of downtown Douglas.",
+    "accessNote": "Check AZ 511 for closures, work zones and weather before departure. Pull off only in designated areas.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 31.440978,
+      "lng": -109.915621
+    },
+    "via": [
+      {
+        "lat": 31.432114,
+        "lng": -109.894264
+      },
+      {
+        "lat": 31.443343,
+        "lng": -109.834574
+      },
+      {
+        "lat": 31.385822,
+        "lng": -109.758573
+      },
+      {
+        "lat": 31.360699,
+        "lng": -109.664714
+      }
+    ],
+    "end": {
+      "lat": 31.35063,
+      "lng": -109.56063
+    },
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/nogales-to-douglas",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Bisbee panorama 2009.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bisbee_panorama_2009.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Bisbee_panorama_2009.JPG",
+        "attribution": "TransporterMan",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Bisbee panorama — TransporterMan, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "El Paso and Southwestern Railroad Passenger Depot.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/El_Paso_and_Southwestern_Railroad_Passenger_Depot.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:El_Paso_and_Southwestern_Railroad_Passenger_Depot.JPG",
+        "attribution": "Jeff Henley",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Historic railroad passenger station in Douglas — Jeff Henley, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 38.53,
+    "durationMinutes": 31,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 38.53,
+      "durationMinutes": 31,
+      "polyline": "ey{~Dr{z}SEoAEgBDaAAyA?cB@g@BUB]D]Lm@Lg@Xy@Zu@HWHYBSBY@SBY@y@Bo@DyABqAH_AJk@HYZ}@d@{@f@u@`@a@f@_@f@[`@U^OTKh@UVQXURSTWNST_@PYPe@HWPu@He@VwAVoA^qBLk@Pm@l@cCNy@Da@Fi@FcAHmAJ{AHwA@WL_EBi@H_BHeAZqDJeAF_@FYNi@HUTa@NU`@c@ZYdCgBlAy@NITIRG~@Ib@IXGPITKVU\\_@LQX]~@eAFG\\c@v@u@POXOb@U|Ay@`@M`@YXMZKb@ERCh@GNAVEXCTEd@GZIPCL?LB\\TZN\\@XEVQT]H[@[C]Oa@KMGEGWEW?M?IBUFQL[Vi@Nc@Vq@DKRo@XaAP}@N{@LkAHeAFiA@eAAoAGmAQoBe@mFmAeLc@sDMuAIy@OuAy@gIOsA}@wJS{Bc@uEEe@u@sIY}DOqCAWIeBK_DKcDGsESyGYaGMuBG}@Eq@k@oGc@eFQeCQsCIoA?SEm@KwCKgECmAEiAS_GK{BMaBYeE[iDa@iEkAqLCU{@yI]cD}@eJEc@KcA[qCSkBSoA[wAYgA]_AKY[u@o@mAu@kAg@m@k@o@w@s@_As@_Am@{@c@oAi@y@WSGmDeAqEoAaCs@kCy@kAe@o@Y}@i@m@a@u@m@i@i@k@i@e@m@e@q@o@eAaAsBa@cAY}@So@GUUaAQ}@SmAK}@MiAGeAGsAAiA?gA@sAFmAF}@RmBJu@Lw@No@Nq@Rw@b@yAd@mAhBeEvAeD\\w@r@_B`CuF`AyB@Aj@qA|AmDfAeC\\u@b@y@h@cAv@oAf@s@t@cAv@_AtCoD|CuDlCeDJK|BoCjLmNHMhKeMNSzIoKFIzQyTnFqGrTaXFIrHeJFGpH_JdLeNRWpJiL~HqJnLqNFIdMiOHMvDsEJM`DyDFI|NkQfMkOp@{@xKyMr@y@fHuINQfHwIvAcBpCgDxJsL`PwRJMnH}I~@iAzHkJ|@gARW`@k@LQR[`@q@r@oAZk@^y@d@eA`@aA~@aCb@gADKbCkGxAsDrAkDbBiE~BcGvBqF`CgGdDmIzC{HtDqJzB{F`DeIzByFf@oAdWwo@pOq`@pFeNh@sA|@eCVu@Rw@Ps@RcAToANeAJcAH}@F{@JeBLiC@YDg@vAaYz@wPXwFPeCRcEz@eQ^wHf@aKNsCX{FzDmu@tBab@r@iNvD{t@FgAFiA?MlBy^t@cO@Cv@eOv@qOlAcUv@aPRyDp@wMt@{N|@}PZaGZaGtBsa@~Byc@VoEJ{Bd@uIz@yPhB_]DcBf@sJfAwSBg@@_@`A_Qh@mLTaEPoDPeDHgBDiBDuEDgHHgOFmKFkCBq@D}@`@cINoCNmCPkDPiDb@aIB]Do@h@mL`@qHN{CNgD|@kP`@gID{@Du@NwCb@mJ\\wHPeDRoENoDD_@@]LyCLqC`@gJTcFD{@FkAHiBFoAJiBGy@Bc@PgDBm@B]HqB@YFaC@_EB}C"
+    },
+    "details": {
+      "shortTitle": "Bisbee to Douglas on SR 80",
+      "subtitle": "AZ-80 — Bisbee to Douglas",
+      "region": "Cochise County, Arizona",
+      "highway": "AZ-80",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check AZ 511 for closures, work zones and weather before departure. Pull off only in designated areas.",
+      "waypoints": [
+        {
+          "lat": 31.440978,
+          "lng": -109.915621
+        },
+        {
+          "lat": 31.432114,
+          "lng": -109.894264
+        },
+        {
+          "lat": 31.443343,
+          "lng": -109.834574
+        },
+        {
+          "lat": 31.385822,
+          "lng": -109.758573
+        },
+        {
+          "lat": 31.360699,
+          "lng": -109.664714
+        },
+        {
+          "lat": 31.35063,
+          "lng": -109.56063
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/nogales-to-douglas",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Bisbee",
+      "endName": "Douglas"
+    }
+  },
+  {
+    "state": "AZ",
+    "title": "Sonoita to the Tombstone junction via Fairbank",
+    "highway": "AZ-82",
+    "description": "Ride east from Sonoita through the grasslands and cross SR 90 near Whetstone. Pass the Fairbank Historic Townsite and continue to the junction with SR 80.",
+    "accessNote": "Check AZ 511 for closures, work zones and weather before departure. Pull off only in designated areas.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 31.678499,
+      "lng": -110.66106
+    },
+    "via": [
+      {
+        "lat": 31.709047,
+        "lng": -110.576413
+      },
+      {
+        "lat": 31.723995,
+        "lng": -110.507735
+      },
+      {
+        "lat": 31.693752,
+        "lng": -110.314708
+      },
+      {
+        "lat": 31.722664,
+        "lng": -110.186186
+      }
+    ],
+    "end": {
+      "lat": 31.74876,
+      "lng": -110.09739
+    },
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/nogales-to-douglas",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/",
+      "https://www.blm.gov/visit/fairbank-historic-townsite"
+    ],
+    "photos": [
+      {
+        "title": "Sonoita Inn (3443972630).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Sonoita_Inn_%283443972630%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sonoita_Inn_(3443972630).jpg",
+        "attribution": "Ken Lund from Reno, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Sonoita Inn beside the highway — Ken Lund from Reno, Nevada, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "West entrance to schoolhouse at Fairbank Historic Townsite (54813032827).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/West_entrance_to_schoolhouse_at_Fairbank_Historic_Townsite_%2854813032827%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:West_entrance_to_schoolhouse_at_Fairbank_Historic_Townsite_(54813032827).jpg",
+        "attribution": "BLMArizona",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Schoolhouse at Fairbank Historic Townsite — BLMArizona, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:West_entrance_to_schoolhouse_at_Fairbank_Historic_Townsite_(54813032827).jpg"
+      }
+    ],
+    "distanceKm": 57.03,
+    "durationMinutes": 44,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 57.03,
+      "durationMinutes": 44,
+      "polyline": "qej`ErnlbTw@qFIy@QgB_@_FGmASaDC]QsCAOAIUmDOwBIeAQoCaDyf@{AoU{@kMwCad@mBcZk@iIs@yG{@aGoAoHwAcGiA_EaAgDEK[}@aAqCEIi^uy@aYko@kJcT[u@w@oB_CkFcDmHO[m@qAgHiPeAgC}EyKeAeC}MsZgJyS_J{SyB{EsB}ECGiAiDSq@g@wBm@eDg@wDg@cH]eKy@uR_@cEw@oFg@iCa@yAu@eCaBiEuBcEwD_GuA{BuAqCkAwCq@iCYqAg@{CWiCIuAIoCKkEEsAOaDSmB]}Bo@}Ce@mBaAoD_J{[kLgb@cF{QoAoF_BeImAyI{@cJ]qGOcEEoBAqAA_@?QCaY?wz@?wQ?iZ?wP?}I@aL@yWCaI?mC@}D?oFD_CLwBXmCd@wC`A{Dz@qCfHmTRm@~Kg]fFgPxDsLlAyDjAuExEySfFgU|F{VjIu^p@kChFqUt@aD|AwFxCcI~k@ewAnJkUpOq_@`BwElAsEpAcG|@gGvJsu@vCgUdA}I^}DRkDBmAH{B@kE?{@GcKIiKEaFEiF?s@IwOWs`@CoBGgIGwNCsBKkL?_FE}DOeSOwYGeDGgGCmE?wE?e@EmICuDG}GE_DIwHCsD?cD?ECoCCsJM}I@k@GwEEkKCkBAqEC{AAwBCkBGcJCaEEyH?gBE{EEgFA}AC_EI_PIaK{@qvACkAIaBMoBWqBCQa@}Bw@_EcCcMaAaFkCmNm@eCq@mCs@qBu@oBmWup@}j@{xA]mAs@aDg@qDuDm[iGsh@kCeTkBeOqFyd@aAwIgAaIy@cEuAqEaBuEiE_NsHeUuEqNcAiDw@_DWiBOyAM_BMiDUmJcAe^eAw]WwKSqHeBkl@]iMsA_SqAkQeAeOw@gLw@uK{@uK[sBc@yCS_BEmAC}@Bo@@m@LeAJo@Lk@\\sAl@qBjA{D~@aD^oAXgATwANgADg@Di@Bw@B_BE{BS_CU_Ba@eB_@oA[y@EKmAwBcBmCmEgHgOyUoAoCi@{A]kA[sAgBcLc@iBm@kBg@eAw@qA_AgA_@c@gD{DwEyF{B_CaDiCaHoFwAyAeA_BaB_DkQg\\qBkEuRkj@}BsG[eA_@_B]gCmByOYwCEyBAi@BkCj@}FBSdCiTV_DDgA@_@AiCKwBQuBk@kGkB}Q{B}Uo@uGwBoTsDc`@{@mJwAqNe@}E[eDUaCKw@Gw@?OGy@GiAGkAEoAEoAAmAAuA?yA?qBD}MBgO?s@@oD@yP@qDA}@Cm@Gc@I_@M]MWW]a@m@QU"
+    },
+    "details": {
+      "shortTitle": "Sonoita to the Tombstone junction via Fairbank",
+      "subtitle": "AZ-82 — Sonoita to SR 80 junction north of Tombstone",
+      "region": "Santa Cruz and Cochise counties, Arizona",
+      "highway": "AZ-82",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check AZ 511 for closures, work zones and weather before departure. Pull off only in designated areas.",
+      "waypoints": [
+        {
+          "lat": 31.678499,
+          "lng": -110.66106
+        },
+        {
+          "lat": 31.709047,
+          "lng": -110.576413
+        },
+        {
+          "lat": 31.723995,
+          "lng": -110.507735
+        },
+        {
+          "lat": 31.693752,
+          "lng": -110.314708
+        },
+        {
+          "lat": 31.722664,
+          "lng": -110.186186
+        },
+        {
+          "lat": 31.74876,
+          "lng": -110.09739
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/nogales-to-douglas",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/",
+        "https://www.blm.gov/visit/fairbank-historic-townsite"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Sonoita",
+      "endName": "SR 80 junction north of Tombstone"
+    }
+  }
+]

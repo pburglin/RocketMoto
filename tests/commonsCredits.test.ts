@@ -347,3 +347,32 @@ test('parseArgs enforces CLI contract and defaults issues path', () => {
   assert.throws(() => parseArgs(['--out', 'credits.json']), /--input/);
   assert.throws(() => parseArgs(['--input', 'urls.json', '--out', 'credits.json', '--extra']), /Unknown/);
 });
+
+test('Artist removes only the paired trailing Wikimedia talk and uploads controls', () => {
+  const wiki = 'https://en.wikipedia.org/wiki/';
+  const name = `<a href="${wiki}User:TransporterMan" class="extiw" title="w:User:TransporterMan">TransporterMan</a>`;
+  const actions = `(<a href="${wiki}User_talk:TransporterMan" class="extiw" title="w:User talk:TransporterMan">talk</a>) (<a href="${wiki}Special:ListFiles/TransporterMan" class="extiw" title="w:Special:ListFiles/TransporterMan">Uploads</a>)`;
+  const sourceUrl = 'https://commons.wikimedia.org/wiki/File:Bisbee_panorama_2009.JPG';
+  const licenseUrl = 'https://creativecommons.org/licenses/by-sa/3.0';
+  const credit = (artist: string) => normalizeExtMetadata('Bisbee_panorama_2009.JPG', {
+    extmetadata: {
+      Artist: { value: artist },
+      LicenseShortName: { value: 'CC BY-SA 3.0' },
+      LicenseUrl: { value: licenseUrl },
+    },
+  }, sourceUrl).credit;
+  assert.deepEqual(credit(`${name} ${actions}`), {
+    author: 'TransporterMan', license: 'CC BY-SA 3.0', licenseUrl, sourceUrl,
+  });
+  assert.equal(credit(`Alice &amp; ${name} ${actions}`)?.author, 'Alice & TransporterMan');
+  for (const suffix of [
+    '(talk) (Uploads)',
+    actions.replaceAll('en.wikipedia.org', 'commons.wikimedia.org.example.org'),
+    actions.replace('ListFiles/TransporterMan', 'ListFiles/Alice'),
+    actions.replace('>talk<', '>Jane<'),
+    actions.replace('User_talk:', 'User:'),
+    actions + ' &amp; Bob',
+  ]) {
+    assert.equal(credit(`${name} ${suffix}`)?.author, stripHtmlToPlainText(`${name} ${suffix}`));
+  }
+});

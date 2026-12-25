@@ -166,6 +166,7 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 
 const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
+  'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
   'california-j41.json': { routes: 1, photos: 2, tags: 3 },
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
@@ -356,8 +357,12 @@ test('RM-001 and RM-002 combined reviewed catalog preserves route details and un
       assert.equal(credit.author, photo.attribution);
       assert.equal(credit.license, photo.license);
       assert.equal(credit.licenseUrl, photo.licenseUrl);
-      assert.ok(credit.licenseUrl);
-      const link = credit.licenseUrl.replace(/\/+$/, '') + '/';
+      // Public-domain files can lack a license deed. Keep their source link in the caption.
+      if (!credit.licenseUrl) {
+        assert.equal(credit.license, 'Public domain');
+        assert.match(credit.sourceUrl, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      }
+      const link = credit.licenseUrl ? credit.licenseUrl.replace(/\/+$/, '') + '/' : credit.sourceUrl;
       const suffix = ` — ${credit.author}, Wikimedia Commons • ${credit.license} ${link}`;
       assert.ok(caption.endsWith(suffix) && caption.slice(0, -suffix.length).trim(), caption);
     }
@@ -441,4 +446,20 @@ test('California J41 crosses the Inyo–Tulare pass on the way to Kennedy Meadow
   assert.ok(haversineMeters(path[0], { lat: 35.83904, lng: -117.90837 }) < 5);
   assert.ok(path.some(point => haversineMeters(point, pass) < 60));
   assert.ok(haversineMeters(path.at(-1), { lat: 36.02877, lng: -118.12781 }) < 5);
+});
+
+test('southeast Arizona routes end on the reviewed highway without the Douglas side turn', () => {
+  const batch = readBatch('arizona-southeast.json');
+  const [bisbee, sonoita] = extractPayload(buildCatalogImport(batch, owner).sql);
+  assert.equal(bisbee.details.highway, 'AZ-80');
+  assert.equal(sonoita.details.highway, 'AZ-82');
+  for (const [ride, end] of [
+    [bisbee, { lat: 31.35063, lng: -109.56063 }],
+    [sonoita, { lat: 31.74876, lng: -110.09739 }],
+  ]) {
+    assert.equal(ride.details.state, 'AZ');
+    assert.equal(ride.details.waypoints.length, 6);
+    assert.deepEqual(ride.end, end);
+    assert.ok(haversineMeters(decodePolyline5(ride.roadCache.polyline).at(-1), end) < 2);
+  }
 });

@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Southeast Arizona · 21:02 Arizona
+
+- RM-001, 003. [Two Arizona rides](catalog/README.md#southeast-arizona--december-24-2026) passed live OSRM and Commons validation, bidirectional ADOT comparison and local repeat imports. Chrome at 390 and 1366 px retained six Maps stops each, 463 and 359 GPX points and four credits. Removed paired Wikipedia account controls from author text. 448 tests, typecheck, build and offline release check passed. Five Arizona proposals among 37 staged. Recheck ownership and catalog before import. Live counts unchanged.
+
 ### Offline page readiness · 20:57 Arizona
 
 - RM-301. [Readiness and repair](SELF-HOSTING.md#verify-the-offline-release) now distinguish a saved ride from the cached page needed to reopen it. Chrome at 390 and 1366 px detected page eviction, refused mismatched replacement bytes, recovered the page on explicit retry and reopened the preserved ride with networking disabled after restart. 444 tests, typecheck, build and offline artifact comparison passed. Physical devices and production still pending.

@@ -726,7 +726,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bin_el_Ouidane_lake_From_above-Morocco.jpg"
   },
   "Bisbee_panorama_2009.JPG": {
-    "author": "TransporterMan (talk) (Uploads)",
+    "author": "TransporterMan",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bisbee_panorama_2009.JPG"
@@ -1306,6 +1306,12 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Capitan_Pass.jpg"
+  },
+  "El_Paso_and_Southwestern_Railroad_Passenger_Depot.JPG": {
+    "author": "Jeff Henley",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Paso_and_Southwestern_Railroad_Passenger_Depot.JPG"
   },
   "Essaouira_coast,_Morocco.jpg": {
     "author": "Mustang Joe",
@@ -2663,6 +2669,12 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonoita_Hills.jpg"
   },
+  "Sonoita_Inn_(3443972630).jpg": {
+    "author": "Ken Lund from Reno, Nevada, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonoita_Inn_(3443972630).jpg"
+  },
   "Sonoma_Lake_aerial_view.jpg": {
     "author": "U.S. Army Corps of Engineers, photographer not specified or unknown",
     "license": "Public domain",
@@ -3052,6 +3064,12 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Welcome_to_Rhayader_-_Gateway_to_The_Elan_Valley_Lakes_-_geograph.org.uk_-_5859636.jpg"
+  },
+  "West_entrance_to_schoolhouse_at_Fairbank_Historic_Townsite_(54813032827).jpg": {
+    "author": "BLMArizona",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_entrance_to_schoolhouse_at_Fairbank_Historic_Townsite_(54813032827).jpg"
   },
   "Williams,_Arizona.jpg": {
     "author": "Christophe Krief",
