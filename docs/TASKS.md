@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### SR 288 · 00:51 Arizona
+
+RM-001, RM-003, RM-107. [Young Highway](catalog/research/young-highway.md) staged locally. 84.81 km, estimated 59% paved and 41% gravel. Maximum offset from ADOT HPMS was 27.05 m across 4,247 track samples and 20.32 m across 4,245 reverse samples. Compared with 359 live and 60 staged tracks. Only SR 188 matched within 350 m for 0.5 km at the junction. No duplicate flagged.
+
+Both photos reviewed. Chrome at 390 and 1366 px confirmed nine stops, both credits and 2,144 GPX points. Repeat import skipped the duplicate. Total 61 local proposals, 97 photos and 183 tags. 591 tests, typecheck and build passed. Confirm owner and road access before publication.
+
 ### SR 188 · 00:48 Arizona
 
 RM-001, RM-003, RM-107. [Roosevelt Lake Bridge from US 60](catalog/arizona-sr188.json) staged locally. The 47.97 km segment ends at the northwest bridge abutment. Compared with 359 public and 59 staged tracks, only Copper Corridor Triangle matched within 350 m for 0.74 km at the start. No flagged duplicate. Both Commons images visually reviewed. All 2,400 samples were within 8.28 m of paved [ADOT HPMS](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54) records (2,339 AC, 53 PCC, 8 MBL).

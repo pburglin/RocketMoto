@@ -171,6 +171,7 @@ const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-sr188.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-sr288.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr85.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr86.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
@@ -613,6 +614,29 @@ test('SR 188 south runs from US 60 to Roosevelt Lake Bridge with 7 waypoints and
   assert.match(ride.description, /Apache Trail/);
   assert.match(ride.details.roadNotes, /legal pullout/i);
   assert.match(ride.details.roadNotes, /AZ 511/i);
+});
+
+test('SR 288 preserves mixed 59/41 sourced surface breakdown, nine anchors and endpoints', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-sr288.json'), owner).sql);
+  const start = { lat: 33.565419, lng: -110.953455 };
+  const end = { lat: 34.150984, lng: -110.916491 };
+  const hpmsUrl = 'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54';
+  const path = decodePolyline5(ride.roadCache.polyline);
+  assert.equal(ride.details.state, 'AZ');
+  assert.equal(ride.details.highway, 'AZ-288');
+  assert.equal(ride.details.surface, 'mixed');
+  assert.deepEqual(ride.details.surfaceBreakdown, { paved: 59, gravel: 41 });
+  assert.equal(ride.details.surfaceSourceUrl, hpmsUrl);
+  assert.ok(ride.details.sources.includes(hpmsUrl));
+  assert.ok(ride.details.sources.includes('https://ridebdr.com/news/bite-size-bdrs/'));
+  assert.equal(ride.details.waypoints.length, 9);
+  assert.deepEqual(ride.start, start);
+  assert.deepEqual(ride.end, end);
+  assert.deepEqual(ride.details.waypoints[0], start);
+  assert.deepEqual(ride.details.waypoints.at(-1), end);
+  assert.ok(path.length >= 2);
+  assert.ok(haversineMeters(path[0], start) <= 10);
+  assert.ok(haversineMeters(path.at(-1), end) <= 10);
 });
 
 test('SR 92 starts southbound clear of the East Busby Drive spur and ends before the Lowell junction', () => {

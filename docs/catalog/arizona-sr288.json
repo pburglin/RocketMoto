@@ -1,0 +1,147 @@
+[
+  {
+    "state": "AZ",
+    "title": "Sierra Ancha on the Globe–Young Highway",
+    "highway": "AZ-288",
+    "start": {
+      "lat": 33.565419,
+      "lng": -110.953455
+    },
+    "via": [
+      {
+        "lat": 33.672292,
+        "lng": -110.965567
+      },
+      {
+        "lat": 33.746147,
+        "lng": -110.962332
+      },
+      {
+        "lat": 33.812872,
+        "lng": -110.977676
+      },
+      {
+        "lat": 33.887548,
+        "lng": -110.970656
+      },
+      {
+        "lat": 33.960295,
+        "lng": -110.955338
+      },
+      {
+        "lat": 34.050068,
+        "lng": -110.970776
+      },
+      {
+        "lat": 34.084361,
+        "lng": -110.965323
+      }
+    ],
+    "end": {
+      "lat": 34.150984,
+      "lng": -110.916491
+    },
+    "description": "Cross the Salt River and climb through the Sierra Ancha on State Route 288. Follow the highway through the gravel section and continue on pavement through Young toward the northern end of SR 288.",
+    "accessNote": "Expect roughly 35 km of gravel in the middle of this ride. Stay on SR 288 at forest road junctions. Check AZ 511 and Tonto National Forest alerts for washouts, snow and closures before departure.",
+    "surface": "mixed",
+    "difficulty": "Unknown",
+    "sources": [
+      "https://ridebdr.com/news/bite-size-bdrs/",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
+    ],
+    "photos": [
+      {
+        "title": "Salt River Bridge State Route 288 Gila County AZ 1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Salt_River_Bridge_State_Route_288_Gila_County_AZ_1.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Salt_River_Bridge_State_Route_288_Gila_County_AZ_1.jpg",
+        "attribution": "GaryLordofTrees",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Salt River Bridge on SR 288 — GaryLordofTrees, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Gateway, Sierra Ancha, Tonto National Forest, April 2016 - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Gateway%2C_Sierra_Ancha%2C_Tonto_National_Forest%2C_April_2016_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Gateway%2C_Sierra_Ancha%2C_Tonto_National_Forest%2C_April_2016_-_panoramio.jpg",
+        "attribution": "Z Glyph",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 1,
+        "caption": "Sierra Ancha landscape about 640 m off the track — Z Glyph, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 84.81,
+    "durationMinutes": 127,
+    "tags": [
+      "gravel",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 84.81,
+      "durationMinutes": 127,
+      "polyline": "{vzkEbredTSmB[}Ai@}Au@mA}@_AkBkBwA}A}AyAcBeByAaBYYKMs@u@}@s@y@c@i@Yq@Ww@UYG[Eo@Eu@?mCBwBJqANqB\\eDr@iFbA_Ev@iDp@gB^qAR_@Dc@BuAFuB@e@Au@AwAKiBQcEk@A?}BUiCS{CIwBGwBAaAC_AEm@G}@MsAWc@Qa@OcCmAsG}CaGoCaBy@kFeCsDeBo@[sAo@s@a@q@c@gBoAoCoBiAw@aAm@q@a@s@[}@UgAWsASs@Om@QeAa@q@]e@Ye@_@g@e@}AaBmG{GmCuCeBoBsAwAuAyAw@w@k@e@o@a@u@_@cAa@eAYmEiA{DaA}DeA_AW{@Ym@[iAo@qCeBgC{AiAq@_BaAeFaDuDyB}CmB{BuAkBgAoAw@{@k@s@k@c@c@q@q@g@u@o@iAc@cA_@}@u@oBc@{AUmAIgAAgAB_C?}@Gs@Mu@Mw@Ik@Cy@A]?KAm@Ga@K[GMGKOMKGuBi@OBODEHEFIVKd@Qn@_@h@a@Z}@f@m@d@o@r@s@|@g@`AiA|Bo@pAw@jAcAbA{@x@a@f@[r@Wx@oAzEqBrHa@rAm@xAi@lAuAxCi@~@e@v@{@fAuBbCeD|DcAbAsA~@kAn@uA|@}@t@s@r@cBbBaB~Aw@n@m@^iAd@}Af@sBr@kAd@y@f@m@f@m@n@m@v@s@pAk@lAe@jAGNeAhCMZwAjDsCrGADa@bAcCbGcBxDe@dAk@`ASVo@x@oA~AuBfCuBxBMLeA`AsBlBoApAkBlBiAtAkA~Au@~@]^}@~@mA|A{@lAe@|@iApB{ArCa@p@]`@c@Rm@Fa@E]Kg@Yk@Y_@U]Ya@[c@_@YM[Ea@Dm@RwBbAyAp@uAh@{Bt@wBx@mBn@wBt@oBl@_Cx@kBl@{A`@oCz@iDbA{Br@s@VkCx@eEzAeBr@iDnA{B~@iDvAyD|AqDvAyFxBwAj@eDnA{F|B{ElBwBz@wBz@aBn@eA\\_AT}AXA?kDd@m@Nu@To@^c@Zc@b@e@l@c@l@}C`EyBxCcBxBu@dAaC~C_@j@Yp@Ut@I`@Ih@Cv@BtBJpCBvAApACv@Kt@Qz@_@jAa@|@c@l@a@d@c@^g@Zi@Xc@TsDzAeAb@sBv@q@VoA^gATgALuAH{@Js@LqBn@kAXuCx@sBl@mBd@kAXcARm@Ho@DeA?wAG{AMmFs@sEm@kBMiBEqDFeEPyBPuB^aB`@aBb@uDfA_Bh@sCp@w@VgDbAaCr@UHy@TuA^}EzAmDbAkCv@qDdAkBh@WHiAZ}A`@gANaAFcA?cAEcAMs@Ou@UcA[eAc@qBw@yAo@m@Ya@Ya@Wa@_@m@o@w@s@m@g@i@_@i@Ui@QaAU}Aa@w@Q_@MWQ[]Yc@e@gAUe@QWKMi@i@wAqAeDmCmAmAeAeAc@_@c@g@_@c@iAsAqCgCqAcAgAgAkAoAkA_A}@c@w@Ss@Ii@SYSU[Yo@WgAYoAa@_Ak@uAe@q@KQEGMc@Co@Ds@Fc@Ae@O]W[q@c@{@m@kAaAk@e@S[O_@Go@Mm@Sm@Og@Ca@@a@J]P[HSBWEYS]]Us@a@]WW]Ym@W}@i@sAa@kAQ{@Q}@Qc@WW]Qc@O[SUQW[e@i@]UWOWYSc@MUWUc@Ok@Oo@W_@W][Wq@Ws@U]]Sm@Oe@OWUU[I_@Ic@K]QQWO_@MYKMOKUG[G]KUMMWGW@_@Fm@FU?SAKIEQAUBQF]ZcAZgARu@j@mAt@wA\\s@Je@Dc@A_@Ic@Oc@O_@GWAIKe@K]SYOQWM[IQGGC[MYEU?YF]Ny@h@e@PQDI@c@E[EYB[H]RSTWV_@Vq@Vk@PgA^q@Z]^o@v@sAzAg@^c@Ji@Fo@J_@F_ATi@V_A`A_AbA{ArA{AzA}CzCoBfBoB|Ag@Z]Pm@Pi@H]Bc@@g@Dm@Ng@^Y^eCzDw@pAi@fAUr@m@hBe@vAk@lAo@z@s@p@s@^m@Hi@BMC_@Gs@Sw@g@u@o@y@u@oAkAs@_A_@o@_@oAUaAWs@OUSG]@cAFq@Rk@\\s@t@yArAy@r@e@T]ZYd@e@dAe@p@s@p@u@l@k@Z}@`@YNS\\Mf@QzAUfBU|@Yn@m@p@eAz@kBpAkAx@oAp@eBv@oDxA{CrAgAb@gB`@mBd@}Ab@qCh@{Cn@sAV}ATuAPkCRyADgECaA?_ACs@Me@Io@Wq@a@Ya@QU]g@i@w@c@k@c@Sk@Cq@Fo@Zq@j@cAt@_Ab@w@RgAL_BJwBX{AFkC@eA?o@Gw@SKCeBg@m@Ka@GeAIeABwAFYBy@De@@YC[E_@Mk@Y]UWUUWUYYQWGc@IiAGu@Cs@K}@UiA_@_@MW[]c@c@Yg@Mu@OsAQo@Ms@Ym@_@wAuAgAy@i@c@QMm@m@W]Ms@]gB[iAUc@EKY[YQ_@AYLUZQf@Ov@W~@a@jAm@lAe@fAc@z@c@n@c@b@i@^o@TeBh@eA\\e@Xa@h@Yp@q@nB]`AUb@SRg@L_AJgA@sBPoD\\uEh@gALe@H_@P_@f@Ud@w@fA]^]Pi@Fm@?k@Em@HcAXu@Vm@`@m@Xk@Fg@Eq@_@o@a@{BuBiAy@SO_Bq@s@[w@c@eAaA[]UWu@s@gBkAyAmAk@m@Ya@k@S{@EU@IF?PHXLTNd@BXMd@Sd@A@Ib@?\\Dr@Cd@GVMJUBQCQKQCSBSLU\\KZMLMDKAGIAUBY?GB]C[I]M]G[E_@GUKMMEMDGPGd@GfBKx@Kh@a@|@}@dAaAfASZ?P?DFRPNZTtAdAjA`A\\`@n@`ARb@FXLR`@^XZP^Ln@D|@AzAEjAK~@Oh@O^Mb@M`AStAC|@BfABp@Jb@Vn@\\t@L`@Hd@?b@Gx@MdAAHC\\?ZHl@RjAPhABh@C`@GZWZ_@Xk@f@e@d@QJOHo@R{@Ti@Ts@n@{AfBaA|@a@ZUH[?e@MqA_@}Bk@wB]uAYaAKeAUc@Sw@e@]YU]S[MKQEMAKCYOo@c@c@KY@]@_@GQIQMSQOYY[UYs@}@g@i@w@e@yBoAw@Wm@Ma@YeAuA}@}@wBiCeAqAc@_@sA_@mEsA}BcAwAs@u@a@KGk@k@iAuAs@s@g@Sg@Aa@N[d@k@v@KZAtAPpBPpBVnAdA`EZtAr@pCd@bA`AhAj@t@Xp@Dd@MZWXk@D_COaGy@o@We@c@cAiAeAuAi@]u@WaAOsBYyAg@y@Sk@Mg@@q@Hk@HcADiAFaBP]N[Hg@Aq@[cAk@cAa@gB{@sBs@kAg@kAk@yAa@{Bi@qAMe@B[H]N]FSAWG]U]Uo@Um@Oo@CsADsAB]Gw@Wk@]i@i@}@iAi@}@u@_Ai@g@sB_AiA[iDk@}BEaCU{@K{@UyAe@cAe@u@g@uBgBu@i@mAUiA[_Be@wASeBYw@Us@e@{EmEaAw@_A[wA]kBo@}As@iFqC}DmBaA]w@Mq@My@]m@c@}@kAcAgAk@w@q@a@_AQo@Em@Au@D{@Vm@f@k@r@eAfBi@l@a@Ns@?{@IcAO}@EuA?eAKgB@uADaBVq@Rq@`@i@\\m@RaANaA@mAGkAPq@XaBj@w@^u@XcA^w@TeADuAIyCi@kCBs@Le@P{@Pk@Dg@Mm@]gB_AaCmB}Am@wA_@eAIcAJwA^mAb@{@p@S^Mh@I`AHhBBp@Gb@MNYBUEWWwA{@o@SaAOu@Ce@Na@n@Id@Cn@I^O\\_@Xa@FiA?mBAiAB{AMqBWkAGcAHaAVmB~@m@h@a@j@e@v@e@dAs@z@k@P]DI@e@CkASUE_@C_@Hi@Tg@\\w@bA_@Za@Ly@@_AQqBc@qBm@qKsEuA_Am@c@o@Oq@EeAAeAOq@_@_@]o@Um@@u@Ha@I]_@m@q@kAeAYGWJ[Na@Ra@Di@?g@KcA[{Ba@sAU_Cm@cAWy@Yc@WWYUm@S_@_@S_AQs@Qa@?m@Jk@HU@WAYM[[Sc@Qm@Ic@O]a@Wq@Sq@Yg@Cm@H]EU[I_@@g@LgAL{A`@qBh@wBLq@?k@Kw@Gs@?q@ReARu@Jm@BWNiB@wAEq@Ke@GW_@kA[aAU}Ai@wCo@aCY_AM]WOQ@MFGRAp@Ev@Gv@Md@Sd@]j@m@v@[\\c@Ra@Fa@@g@GiAMm@Ic@Mc@c@]q@c@a@c@Y}@OeA[YM]]a@w@_@eAS}@QiAMm@[g@OYWKQ?ODQFOBQGMMOGS?QHSXUT]N_@B[GWQSk@[iASo@OMSCYFWD[EUKSQSc@Ka@SQ[Ea@Dq@FWAOIa@a@]e@Wk@Ou@Sk@a@g@i@w@k@aAgA_AwAoAo@w@a@m@M]Em@BcANwCJmBAc@E_@MKQAOL[l@a@p@[f@g@f@i@^i@Vk@Tk@L_@B]C[IWKg@Go@@w@KeBi@aAOqACcABw@D{AFe@DmACeAKy@U{@a@iCiA}Ao@iA]iAQkAGiCKkGOoEG{CKiDKwBAgAAsAEyAHA?q@Ro@^}IfHaInGkEnDoDpCoCxBsCxBqBdByD|CGDgDjCCBkCzBsAbAsA~@}@b@q@XuAj@kAv@_BvAw@|@aAnAw@jAU^I\\Cb@?d@D`@Jn@@\\E\\IXW\\a@X{@l@eAn@aAXsAb@k@He@@c@AWKUUMWI]Ci@Co@Ek@K]QU[Q_@Ge@@o@H}@To@Tg@Xa@^g@j@UR[H[Ay@Kw@Ko@Kk@CkB?aBBcCD{AF{A?u@Ck@G{@MoB]qB_@e@Oe@Sy@m@_As@y@c@iAa@wAi@aBg@i@MYCQDWR]b@y@jAs@p@q@Xu@PiAHyC@mB?{AAoAGgAMmAS_AYwAWuBQkC[sE{@wCi@}BYy@S]O]S[Y[a@Yo@Qs@ScAOy@Sg@]i@i@m@_A_AeBoB}CgDiCiCwDcEmAwAuA}AgBsB_A}@{@_As@_@y@Qc@CgACuB@mBIyAQqBe@iCu@gAa@}@e@u@m@cAy@iAmAwBwB_@[g@Wi@Ks@A}@Bu@Fe@BQFq@NyAh@eATcAVkB`@mBZoATw@Hs@?_AA_ABeALsALoADy@Bm@Cg@Ok@YqA_AqBwAyBwAcDoByB{Ao@a@{@_@{@S_AIaA?cAN{AZ}@Nq@Dw@?u@IoA[gDgAcD}@wBc@qAa@cCw@cGuB{DqAkA_@u@Qq@Ky@Cw@Dk@LgAZyBn@sAX}AZwB^eE|@uAXqBb@}@RcCd@sBd@kCd@{@Vg@Vc@\\g@j@a@v@w@lBmB|EmB~EkB~EcDpIk@rAg@fAe@n@e@b@}@n@wBtAkAv@cBt@oAZsCn@}EjAkGpA??wD|@mAP}@DiACw@Kw@KeCk@y@Og@Aa@Da@Lg@Xc@Po@RwAVeAN}@RiA`@{Bv@_Bj@qC`AgBr@_Ab@wAbAcD~BqBtA_B`AoBx@}@Ze@Hk@@g@Gs@UmAe@aBk@e@Ea@Bc@HYT[`@c@j@e@`@c@Ts@Vk@N[RW\\Sj@Sv@S\\WR_@L]JY@WEWOu@o@k@[c@Oe@Ka@?YDWP[d@kAfCSTKFQ?QIGSEc@Gc@KYOWKQCW?Y@[Ga@I[OWOOc@Wo@Wy@a@gAYwAe@k@O[CUDWTSZQZSNS@WIYUQ_@Qu@Ki@KSUQSEWB_@PUTSPUFW?UCo@Im@Ca@D_@Ja@TYZUXSJWBa@Cw@A_@Dg@NW^Il@Bz@TzATpAHl@E`@W\\m@Tw@Lq@@g@Ie@Si@Ye@U}@UkB_@cAYq@_@oAaAyA{As@u@c@[u@Si@Qc@Ue@[c@Mi@Eq@@o@Fq@PoBf@aCl@c@FYC]MWWSe@i@iAk@{AUg@UOSCQBKTSh@a@~@_@j@a@^a@Tg@Li@Fa@Am@Mi@ScAc@y@_@WKYGY@[DUL]ZUN[Fe@@qA?mAB{@F{@N[PWZQf@K|@U`CYrCMhAAv@Dl@Lp@Pp@Hf@Dh@@j@Hn@Pn@Lb@F\\@j@@dAFn@Hl@@j@E^Sf@WZ]ROBg@HyAX_APc@D[Eu@Us@Qg@Ce@@a@HYRUTQPUHS@SIUOq@m@m@g@o@[a@I]Ac@H]FYAUIi@Yc@Ma@CYBWLW\\O^KXMROFM@QGIOEUAWC_@Qa@e@s@k@u@YUYK_@?]Do@Nq@P[DY?}@M]ASFQVKXIPSHQAOGUMUC_@@_@TW\\Sf@Gf@Kf@OTa@Tm@d@[d@ADQf@OdAKz@Cz@Eb@OZQPYNsARsCb@}Bf@mAZkAh@mAz@qAnAy@x@[h@Sh@[rAWtAMl@Sd@UX[RSJ[HeANWFiAX{@`@y@h@k@j@u@~@k@~@a@d@WR[LWBWA]M_@Ye@m@w@mA{@oAa@e@]Qg@MqAMq@Ck@?c@BgBVmATq@N]T[ZQx@G~@F`AR|@@DJd@?d@G^W^[Pa@HG@c@@_@Ic@Qm@MgAA}ADmAK}Aa@eAe@aAq@cAgAiByBm@m@_Ay@{C{BkBsAyEaDcDwB}@q@yAuAqAwAo@}@_A{Aq@qAu@kBo@sByAoGy@qD_@iBQ_AOkAIsAEwBK}@Qm@Yk@[[m@Yu@SsAYo@IgAO{@Qk@Q{@]m@WuBeAuDiBaEoBq@[s@UcASy@IqBEkBBoJEeVPqCCuEA_C?cDCeAASAS?{FCgGGo@Gg@Oa@SYYQWSg@I_@EWC]Ak@?_A?uA@kKA_@@O@{E?gB?iA@aH?uB?qB@qJCkF?yE?{AC}BDuH?}D@}M?yAAuL?oS@aH?mD?mACi@Ki@]g@c@a@cBeAk@[yEmC}EmCuBgAqAc@}FmAmBi@cAQuIoB_C_@eAWsD{@{Cu@uF_BkE_Bs@e@g@c@e@c@m@Yo@QkAGaFGaDCcCIgBEaAQeBa@wBk@cGmByCs@aHmBaEeAiDaAqDeAaEuAwDsAwDsA}By@qDoAsCaAmJaBmC]gAScAYyEcBwEgBgDsAiJgDgJsD{B}@eCaAeG_Co@So@UYEeAUsD[eCSuBSiAUmAc@{CsAcCs@eC]uAIe@G"
+    },
+    "details": {
+      "surfaceBreakdown": {
+        "paved": 59,
+        "gravel": 41
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
+      "shortTitle": "Sierra Ancha on the Globe–Young Highway",
+      "subtitle": "AZ-288 — Salt River crossing to Young",
+      "region": "Gila County, Arizona",
+      "highway": "AZ-288",
+      "state": "AZ",
+      "surface": "mixed",
+      "difficulty": "Unknown",
+      "roadNotes": "Expect roughly 35 km of gravel in the middle of this ride. Stay on SR 288 at forest road junctions. Check AZ 511 and Tonto National Forest alerts for washouts, snow and closures before departure.",
+      "waypoints": [
+        {
+          "lat": 33.565419,
+          "lng": -110.953455
+        },
+        {
+          "lat": 33.672292,
+          "lng": -110.965567
+        },
+        {
+          "lat": 33.746147,
+          "lng": -110.962332
+        },
+        {
+          "lat": 33.812872,
+          "lng": -110.977676
+        },
+        {
+          "lat": 33.887548,
+          "lng": -110.970656
+        },
+        {
+          "lat": 33.960295,
+          "lng": -110.955338
+        },
+        {
+          "lat": 34.050068,
+          "lng": -110.970776
+        },
+        {
+          "lat": 34.084361,
+          "lng": -110.965323
+        },
+        {
+          "lat": 34.150984,
+          "lng": -110.916491
+        }
+      ],
+      "sources": [
+        "https://ridebdr.com/news/bite-size-bdrs/",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 288 at SR 188",
+      "endName": "Young–Heber Road north of Young"
+    }
+  }
+]
