@@ -1,6 +1,7 @@
 import { AlertTriangle, Download, ExternalLink, Mountain, Navigation } from 'lucide-react';
 import { formatCoord, formatDistance, formatDuration, formatElevation } from '../lib/geo';
 import type { ElevationStats, RideBriefing } from '../lib/rideBriefing';
+import { isTerrainEstimate } from '../lib/terrainEstimate';
 import type { GoogleMapsSegment } from '../lib/trailFidelity';
 import type { DistanceUnit, RouteItem } from '../types';
 
@@ -78,7 +79,7 @@ function ElevationProfileSvg({
               {profile.elevationSource}
             </a>
           ) : profile.elevationSource}
-          {profile.elevationSource.startsWith('Mapzen Terrain Tiles') && (
+          {isTerrainEstimate(profile.elevationSource) && (
             <> · Terrain estimates can differ from road height at bridges, tunnels and steep slopes.</>
           )}
         </small>

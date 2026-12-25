@@ -7,6 +7,12 @@ export const ELEVATION_SOURCE =
 export const ELEVATION_SOURCE_URL =
   'https://github.com/tilezen/joerd/blob/master/docs/attribution.md';
 
+export const THREE_DEP_SOURCE_TAG = '3dep';
+export const THREE_DEP_ELEVATION_SOURCE =
+  'USGS 3DEP · 1/3 arc-second terrain estimate · December 2026';
+export const THREE_DEP_ELEVATION_SOURCE_URL =
+  'https://www.usgs.gov/3d-elevation-program';
+
 const MIN_SAMPLES = 2;
 const MAX_SAMPLES = 10_000;
 const MAX_SPACING_KM = 0.251;
@@ -14,7 +20,10 @@ const MAX_GRADE_RATIO = 0.15;
 const METERS_PER_FOOT = 0.3048;
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 
-export type TerrainFallbackEntry = readonly [hash: string, elevationsFt: readonly number[]];
+export type TerrainFallbackSourceTag = typeof THREE_DEP_SOURCE_TAG;
+export type TerrainFallbackEntry =
+  | readonly [hash: string, elevationsFt: readonly number[]]
+  | readonly [hash: string, elevationsFt: readonly number[], sourceTag: TerrainFallbackSourceTag];
 export type TerrainFallbackMap = Readonly<Record<string, TerrainFallbackEntry>>;
 
 function bytesToLowerHex(buffer: ArrayBuffer): string {
@@ -49,9 +58,12 @@ export async function resolveTerrainFallback(
   if (!Object.prototype.hasOwnProperty.call(data, routeId)) return null;
 
   const entry = (data as Record<string, unknown>)[routeId];
-  if (!Array.isArray(entry) || entry.length !== 2) return null;
+  if (!Array.isArray(entry) || (entry.length !== 2 && entry.length !== 3)) return null;
 
-  const [expectedHash, samples] = entry;
+  const [expectedHash, samples, sourceTag] = entry;
+  if (entry.length === 3 && sourceTag !== THREE_DEP_SOURCE_TAG) {
+    return null;
+  }
   if (typeof expectedHash !== 'string' || !SHA256_HEX_RE.test(expectedHash)) {
     return null;
   }
@@ -109,11 +121,16 @@ export async function resolveTerrainFallback(
     elevationFt,
   }));
 
+  const elevationSource =
+    entry.length === 3 ? THREE_DEP_ELEVATION_SOURCE : ELEVATION_SOURCE;
+  const elevationSourceUrl =
+    entry.length === 3 ? THREE_DEP_ELEVATION_SOURCE_URL : ELEVATION_SOURCE_URL;
+
   return {
-    sources: [ELEVATION_SOURCE_URL],
+    sources: [elevationSourceUrl],
     elevationProfile,
-    elevationSource: ELEVATION_SOURCE,
-    elevationSourceUrl: ELEVATION_SOURCE_URL,
+    elevationSource,
+    elevationSourceUrl,
   };
 }
 

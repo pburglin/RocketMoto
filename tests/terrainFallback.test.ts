@@ -4,6 +4,9 @@ import { encodePolyline5 } from '../src/lib/polyline.ts';
 import {
   ELEVATION_SOURCE,
   ELEVATION_SOURCE_URL,
+  THREE_DEP_ELEVATION_SOURCE,
+  THREE_DEP_ELEVATION_SOURCE_URL,
+  THREE_DEP_SOURCE_TAG,
   resolveTerrainFallback,
 } from '../src/lib/terrainFallback.ts';
 import type { LatLng } from '../src/types.ts';
@@ -227,4 +230,66 @@ test('resolveTerrainFallback enforces sample bounds, integers, spacing <= 0.251 
     signal,
   );
   assert.equal(gradeTooSteep, null);
+});
+
+test('resolveTerrainFallback accepts exact 3dep source tag and returns USGS 3DEP attribution', async () => {
+  const hash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
+  const samples = [1000, 1050, 1100, 1120, 1100];
+  const distanceKm = 1.0;
+  const controller = new AbortController();
+
+  const result = await resolveTerrainFallback(
+    { 'route-3dep': [hash, samples, THREE_DEP_SOURCE_TAG] },
+    'route-3dep',
+    SAMPLE_GEOMETRY,
+    distanceKm,
+    controller.signal,
+  );
+
+  assert.ok(result);
+  assert.equal(
+    result.elevationSource,
+    'USGS 3DEP · 1/3 arc-second terrain estimate · December 2026',
+  );
+  assert.equal(result.elevationSource, THREE_DEP_ELEVATION_SOURCE);
+  assert.equal(result.elevationSourceUrl, 'https://www.usgs.gov/3d-elevation-program');
+  assert.equal(result.elevationSourceUrl, THREE_DEP_ELEVATION_SOURCE_URL);
+  assert.deepEqual(result.sources, [THREE_DEP_ELEVATION_SOURCE_URL]);
+  assert.ok(result.elevationProfile);
+  assert.deepEqual(
+    result.elevationProfile.map((pt) => pt.distanceKm),
+    [0, 0.25, 0.5, 0.75, 1.0],
+  );
+  assert.deepEqual(
+    result.elevationProfile.map((pt) => pt.elevationFt),
+    samples,
+  );
+});
+
+test('resolveTerrainFallback rejects invalid source tags and unexpected tuple lengths', async () => {
+  const hash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
+  const samples = [1000, 1020, 1040];
+  const distanceKm = 0.5;
+  const signal = new AbortController().signal;
+
+  const invalidEntries: unknown[] = [
+    [hash],
+    [hash, samples, '3DEP'],
+    [hash, samples, ' 3dep'],
+    [hash, samples, '3dep '],
+    [hash, samples, 'mapzen'],
+    [hash, samples, ''],
+    [hash, samples, undefined],
+    [hash, samples, null],
+    [hash, samples, 3],
+    [hash, samples, {}],
+    [hash, samples, THREE_DEP_SOURCE_TAG, 'extra'],
+  ];
+
+  for (const entry of invalidEntries) {
+    assert.equal(
+      await resolveTerrainFallback({ 'r': entry }, 'r', SAMPLE_GEOMETRY, distanceKm, signal),
+      null,
+    );
+  }
 });

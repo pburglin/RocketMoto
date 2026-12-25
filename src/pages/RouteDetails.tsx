@@ -60,6 +60,7 @@ import {
   type RouteProvenanceMeta,
 } from '../lib/routeConfidence';
 import { loadTerrainFallback } from '../lib/terrainFallback';
+import { isTerrainEstimate } from '../lib/terrainEstimate';
 import {
   buildDerivedTechnicalProvenance,
   formatTechnicalFallbackSections,
@@ -1337,7 +1338,8 @@ export function RouteDetails() {
                   offlineElevation={{
                     elevationGainFt: briefing.elevationGainFt ?? 0,
                     peakElevationFt: briefing.peakElevationFt ?? 0,
-                    terrainEstimate: Boolean(briefing.elevationProfile?.elevationSource?.startsWith('Mapzen Terrain Tiles')),
+                    terrainEstimate: isTerrainEstimate(briefing.elevationProfile?.elevationSource),
+                    directUsgsTerrain: briefing.elevationProfile?.elevationSource?.startsWith('USGS 3DEP') ?? false,
                   }}
                   calculatedRoad={displayRoad}
                   provenance={rideExtrasProvenance}

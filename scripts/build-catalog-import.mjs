@@ -10,6 +10,7 @@ import { decodePolyline5, haversineMeters } from './catalog-corridors.mjs';
 import { parseCommonsUploadUrl, sanitizeWikimediaFileUrl, sanitizeLicenseUrl } from './commons-credits.mjs';
 import { reviewTerrainProfile } from './catalog-terrain.mjs';
 import { buildElevationStats } from '../src/lib/rideBriefing.ts';
+import { isTerrainEstimate } from '../src/lib/terrainEstimate.ts';
 
 const PHOTO_MINIMUM = {
   AZ: 2, CA: 2, CO: 2, NV: 2, UT: 2,
@@ -147,7 +148,7 @@ export function reviewedRow(row) {
       return { distanceKm: km, elevationFt: sample.elevationFt };
     });
     check(details.elevationProfile.at(-1).distanceKm === distanceKm, 'elevation profile length');
-    if (details.elevationSource.startsWith('Mapzen Terrain Tiles')) {
+    if (isTerrainEstimate(details.elevationSource)) {
       const review = reviewTerrainProfile(details.elevationProfile, distanceKm);
       check(review.ok, 'terrain profile ' + review.reason);
       check(details.elevationSource.length <= 160, 'terrain attribution length');

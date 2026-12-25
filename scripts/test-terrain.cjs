@@ -8,16 +8,22 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     for (const [width, unit, id] of [
+      [390, 'mi', 'bcaea0c6-8a5c-4d1f-ac91-4259731839cb'],
+      [1366, 'km', 'bcaea0c6-8a5c-4d1f-ac91-4259731839cb'],
       [390, 'mi', 'ddfd0d3c-a0c8-4198-ba24-a791d51122ff'],
       [1366, 'km', '0d7c751b-8ff2-4f0d-b4c8-ba1ab6bdb39c'],
     ]) {
-      const page = await browser.newPage({ viewport: { width, height: 844 }, serviceWorkers: 'block' });
+      const page = await browser.newPage({ viewport: { width, height: 844 } });
       page.setDefaultTimeout(16000);
       await page.addInitScript(u => localStorage.setItem('rocketmoto.guestDistanceUnit.v1', u), unit);
       await page.route(/tile\.|tiles\.|tile.openstreetmap/, r => r.abort());
       await page.goto(origin + '/routes/' + id, { waitUntil: 'domcontentloaded' });
       const card = page.locator('.rm-elev-card');
-      await card.getByRole('link', { name: /Mapzen Terrain Tiles/ }).waitFor();
+      const direct = catalog[id][2] === '3dep';
+      const source = card.getByRole('link', { name: direct ? /USGS 3DEP/ : /Mapzen Terrain Tiles/ });
+      await source.waitFor();
+      if (direct) assert.equal(await source.getAttribute('href'), 'https://www.usgs.gov/3d-elevation-program');
+      assert.match(await card.innerText(), /Terrain estimates can differ from road height/);
       assert.match(await card.innerText(), unit === 'mi' ? / ft/ : / m\b/);
       assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
       const line = card.locator('svg.rm-elev-svg path').last();
@@ -36,6 +42,20 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       await toggle.click();
       await page.getByText('Planner using original track').waitFor();
       assert.deepEqual(await heights(), before);
+      const button = name => page.getByRole('button', { name, exact: true });
+      await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+      await page.getByText('Offline & Ride Mode', { exact: true }).click();
+      await button('Download offline package').click();
+      await button('Update offline package').waitFor();
+      await page.context().setOffline(true);
+      const response = await page.goto(origin + '/offline.html');
+      assert(response.fromServiceWorker());
+      const attribution = direct ? 'Terrain estimates (USGS 3DEP)' : 'Terrain estimates (Mapzen / USGS)';
+      await button('Open Ride Mode').waitFor();
+      assert.ok((await page.locator('body').innerText()).includes(attribution));
+      await button('Open Ride Mode').click();
+      await page.locator('#ride-route-meta').waitFor();
+      assert.ok((await page.locator('#ride-route-meta').innerText()).includes(attribution));
       console.log(width, before.length, 'terrain points mirrored, gain/loss swapped, original restored');
       await page.close();
     }

@@ -1157,3 +1157,20 @@ test('RM-101/107: getOfflinePack downgrades stale legacy verified_track without 
   assert.equal(loadedValid?.pathStatus, 'verified_track');
   assert.equal(loadedValid?.verifiedAt, '2026-12-20T00:00:00.000Z');
 });
+
+test('RM-107/301: offline packs retain direct USGS attribution only for terrain estimates', () => {
+  const storage = makeMemoryStorage();
+  for (const terrainEstimate of [true, false, undefined]) {
+    for (const directUsgsTerrain of [true, false, undefined]) {
+      const pack = buildOfflineRoutePackage({
+        route: SAMPLE_ROUTE, terrainEstimate, directUsgsTerrain,
+        downloadedAt: '2026-12-25T10:00:00Z',
+      });
+      assert.equal(pack.terrainEstimate, terrainEstimate || undefined);
+      const expected = terrainEstimate && directUsgsTerrain ? true : undefined;
+      assert.equal(pack.directUsgsTerrain, expected);
+      assert.equal(saveOfflinePack(pack, storage).ok, true);
+      assert.equal(getOfflinePack(SAMPLE_ROUTE.id, storage)?.directUsgsTerrain, expected);
+    }
+  }
+});

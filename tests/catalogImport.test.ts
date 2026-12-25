@@ -9,6 +9,7 @@ import { decodePolyline5, haversineMeters } from '../scripts/catalog-corridors.m
 import { isEndpointDup, projectPointToSegment } from '../scripts/catalog-reconcile.mjs';
 import { resolveCommonsCredit } from '../src/lib/commonsCredit.ts';
 import { buildElevationStats } from '../src/lib/rideBriefing.ts';
+import { isTerrainEstimate } from '../src/lib/terrainEstimate.ts';
 import { extractRouteProvenance } from '../src/lib/routeConfidence.ts';
 import { buildCatalogImport, verifyCatalogReport } from '../scripts/build-catalog-import.mjs';
 
@@ -839,6 +840,71 @@ test('Mapzen terrain imports reject implausible jumps and missing interior sampl
   assert.throws(() => buildCatalogImport([row], owner), /Invalid terrain profile/);
   samples.splice(1, 1);
   assert.throws(() => buildCatalogImport([row], owner), /Invalid terrain profile/);
+});
+
+test('RM-107 isTerrainEstimate detects Mapzen Terrain Tiles and USGS 3DEP prefixes only', () => {
+  for (const source of [
+    'Mapzen Terrain Tiles',
+    'Mapzen Terrain Tiles (USGS estimate)',
+    'USGS 3DEP',
+    'USGS 3DEP 1/3 arc-second DEM (estimate)',
+  ]) {
+    assert.equal(isTerrainEstimate(source), true, source);
+  }
+  for (const source of [
+    undefined,
+    null,
+    '',
+    'Sample terrain dataset',
+    'USGS',
+    ' Mapzen Terrain Tiles',
+    ' USGS 3DEP',
+    'usgs 3dep',
+  ]) {
+    assert.equal(isTerrainEstimate(source), false, String(source));
+  }
+});
+
+test('RM-107 direct USGS 3DEP terrain imports accept valid profiles and reject implausible ones', () => {
+  const usgsSource = 'USGS 3DEP 1/3 arc-second DEM (estimate)';
+  const usgsSourceUrl = 'https://www.usgs.gov/3d-elevation-program';
+
+  const [validRow] = readBatch('arizona-cactus-forest.json');
+  validRow.details.elevationSource = usgsSource;
+  validRow.details.elevationSourceUrl = usgsSourceUrl;
+  validRow.details.sources = [...validRow.details.sources, usgsSourceUrl];
+
+  const [ride] = extractPayload(buildCatalogImport([validRow], owner).sql);
+  const expectedStats = buildElevationStats(validRow.details.elevationProfile);
+  assert.ok(expectedStats && Number.isFinite(expectedStats.gainFt));
+  assert.equal(ride.details.elevationSource, usgsSource);
+  assert.equal(ride.details.elevationSourceUrl, usgsSourceUrl);
+  assert.deepEqual(ride.details.elevationProfile, validRow.details.elevationProfile);
+  assert.equal(ride.details.elevationGainFt, expectedStats.gainFt > 0 ? expectedStats.gainFt : undefined);
+  assert.equal(
+    ride.details.peakElevationFt,
+    Number.isFinite(expectedStats.maxFt) && expectedStats.maxFt > 0 ? expectedStats.maxFt : undefined,
+  );
+
+  const [jumpRow] = readBatch('arizona-cactus-forest.json');
+  jumpRow.details.elevationSource = usgsSource;
+  jumpRow.details.elevationSourceUrl = usgsSourceUrl;
+  jumpRow.details.sources = [...jumpRow.details.sources, usgsSourceUrl];
+  jumpRow.details.elevationProfile[1].elevationFt += 1000;
+  assert.throws(() => buildCatalogImport([jumpRow], owner), /Invalid terrain profile/);
+
+  const [gapRow] = readBatch('arizona-cactus-forest.json');
+  gapRow.details.elevationSource = usgsSource;
+  gapRow.details.elevationSourceUrl = usgsSourceUrl;
+  gapRow.details.sources = [...gapRow.details.sources, usgsSourceUrl];
+  gapRow.details.elevationProfile.splice(1, 1);
+  assert.throws(() => buildCatalogImport([gapRow], owner), /Invalid terrain profile/);
+
+  const [longSourceRow] = readBatch('arizona-cactus-forest.json');
+  longSourceRow.details.elevationSource = 'USGS 3DEP ' + 'x'.repeat(151);
+  longSourceRow.details.elevationSourceUrl = usgsSourceUrl;
+  longSourceRow.details.sources = [...longSourceRow.details.sources, usgsSourceUrl];
+  assert.throws(() => buildCatalogImport([longSourceRow], owner), /Invalid terrain attribution length/);
 });
 
 test('RM-107 import preserves sourced surfaceBreakdown and surfaceSourceUrl without inferring from labels', () => {

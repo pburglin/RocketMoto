@@ -44,6 +44,7 @@ export interface OfflineRoutePackage {
   distanceKm: number;
   durationMinutes: number;
   terrainEstimate?: boolean;
+  directUsgsTerrain?: boolean;
   elevationGainFt: number;
   peakElevationFt: number;
   roadNotes: string;
@@ -176,6 +177,7 @@ function buildTechnicalSectionNotes(
 
 export function buildOfflineRoutePackage(params: {
   terrainEstimate?: boolean;
+  directUsgsTerrain?: boolean;
   route: RouteItem;
   provenance?: RouteProvenanceMeta | null;
   trackPoints?: LatLng[] | null;
@@ -338,6 +340,7 @@ export function buildOfflineRoutePackage(params: {
     distanceKm: route.distanceKm,
     durationMinutes: route.durationMinutes,
     ...(params.terrainEstimate ? { terrainEstimate: true } : {}),
+    ...(params.terrainEstimate && params.directUsgsTerrain ? { directUsgsTerrain: true } : {}),
     elevationGainFt: route.elevationGainFt,
     peakElevationFt: route.peakElevationFt,
     roadNotes: guidance ? [route.roadNotes, guidance.text].filter(Boolean).join('\n\n') : route.roadNotes,

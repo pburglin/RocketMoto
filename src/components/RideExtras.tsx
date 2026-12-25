@@ -133,7 +133,12 @@ function formatShortDistance(meters: number, unit: DistanceUnit): string {
 }
 
 export interface RideExtrasProps {
-  offlineElevation?: { elevationGainFt: number; peakElevationFt: number; terrainEstimate: boolean };
+  offlineElevation?: {
+    elevationGainFt: number;
+    peakElevationFt: number;
+    terrainEstimate: boolean;
+    directUsgsTerrain?: boolean;
+  };
   route: RouteItem;
   preferenceWaypoints?: readonly LatLng[];
   reversed?: boolean;
@@ -1669,6 +1674,7 @@ export function RideExtras({
         peakElevationFt: offlineElevation.peakElevationFt,
       } : route,
       terrainEstimate: offlineElevation?.terrainEstimate,
+      directUsgsTerrain: offlineElevation?.directUsgsTerrain,
       provenance,
       trackPoints: effectiveTrackPoints,
       trackSource: resolvedTrack.source,

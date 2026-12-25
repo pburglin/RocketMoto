@@ -602,3 +602,13 @@ Use the [Arizona direction review](#arizona-direction-review--december-25-2026) 
 | Sierra Vista to Bisbee | S 092 | 438 | 2682 / 2679 | 10.0 / 10.1 | 10.0 / 10.1 |
 
 Keep direction unset for Echo Cliffs, SR 288, SR 86, Flagstaff to Cameron and US 191. In at least one direction each lacked mainline type 2 coverage within 20 m. Highway inventory cannot confirm temporary closures, access to stops or permission to turn around.
+
+### Direct USGS terrain review · December 25, 2026
+
+Use [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) one-third arc-second digital elevation models for the six domestic drafts and 47 aligned public tracks held after the zoom 13 review. These are ground estimates. Bridges, cuts and tunnels can differ from the terrain.
+
+1. Decode the saved polyline5 and run sampleTrack at the saved distance. For a point in the contiguous US, take the ceiling of latitude and the absolute floor of longitude (three digits) to form the northwest tile key, for example n35w112.
+2. Read the GeoTIFF via byte ranges from `https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/{key}/USGS_13_{key}.tif`. The review used geotiff 2.1.3, NAD83 geographic coordinates and area pixels. Treat WGS84 degree coordinates as approximate at this scale. Use the raster origin and signed resolution including the tile overlap. Floor each coordinate difference divided by its signed resolution to select the containing cell.
+3. Withhold missing cells and elevations outside 0–5000 m for this review. Convert metres to feet by dividing by 0.3048 and rounding once. Apply reviewTerrainProfile without smoothing. For public profiles also apply the 15% limit with exact uniform spacing. Stop on the first failure. Keep the original track SHA-256 guard and tag direct samples with `3dep`.
+
+Camp Verde to the Mogollon Rim (190 samples, peak 7090 ft), Rim Rock Drive (147, 6646 ft) and Wolf Creek Pass (272, 9475 ft) passed. Withhold Bitter Springs, Copper Corridor and Coronado Trail after maximum adjacent changes of 45.81%, 47.67% and 16.24%. Of the 47 public profiles, 19 passed with 8,142 samples, 23 failed the change limit and five encountered negative elevations outside this review's bounds. No extrapolation. The app now ships 142 guarded public terrain estimates. Draft elevation coverage is 53/65.
