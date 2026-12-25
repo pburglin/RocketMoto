@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Fuel and forecast review · 21:09 Arizona
+
+RM-203 local. Station projections and forecast checkpoints follow segment distance. Fuel gaps include straight-line approaches and returns before reserve comparisons. Restricted and inactive stations are excluded and partial Overpass errors are unavailable. Actual detours, access and hours remain unverified. `scripts/test-ride-lookups.cjs` passed with simulated delayed responses at 390 and 1366 px, including departure and layer changes. All 464 tests, typecheck, build and offline release check passed. Verify deployed lookups after database release. Supabase CLI still sees the healthy project. Production role approval remains pending.
+
 ### SR 92 · 21:05 Arizona
 
 - RM-001, 003. [Sierra Vista to Bisbee](catalog/README.md#sierra-vista-to-bisbee--december-24-2026) passed live routing, Commons, ADOT and local duplicate checks. Chrome verified 444 original GPX coordinates, six Maps stops and two credits at 390 and 1366 px. 451 tests, typecheck, build and offline comparison passed. Six Arizona proposals among 38 staged. Verify production ownership and refresh the catalog before import.

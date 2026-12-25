@@ -51,6 +51,7 @@ import {
   buildFuelSearchFallbackUrl,
   fetchRouteStops,
   fetchRouteWeather,
+  parseLocalDeparture,
   formatTemperature,
   formatWindSpeed,
   STOP_LAYER_META,
@@ -410,8 +411,6 @@ export function RideExtras({
     .map((p) => `${p.lat.toFixed(6)},${p.lng.toFixed(6)}`)
     .join(';');
   const routeKey = `${route.id}::${waypointsKey}`;
-  const routeKeyRef = useRef(routeKey);
-  routeKeyRef.current = routeKey;
   const hasExternalRoadProp = calculatedRoad !== undefined;
   const waypointsRef = useRef(route.waypoints);
   waypointsRef.current = route.waypoints;
@@ -436,6 +435,8 @@ export function RideExtras({
 
   // RM-203 state
   const [selectedLayers, setSelectedLayers] = useState<StopLayer[]>(['fuel', 'rest']);
+  const stopsGeneration = useRef(0);
+  const weatherGeneration = useRef(0);
   const [stopsResult, setStopsResult] = useState<StopsFetchResult | null>(null);
   const [stopsLoading, setStopsLoading] = useState<boolean>(false);
   const [manualRangeKm, setManualRangeKm] = useState<string>('');
@@ -481,11 +482,19 @@ export function RideExtras({
     };
   }, []);
 
-  useEffect(() => {
+  const resetStops = useCallback(() => {
+    stopsGeneration.current++;
     setStopsResult(null);
     setStopsLoading(false);
+  }, []);
+
+  const resetWeather = useCallback(() => {
+    weatherGeneration.current++;
     setWeatherResult(null);
     setWeatherLoading(false);
+  }, []);
+
+  useEffect(() => {
     setCachedGeometry(null);
     setOfflineError(null);
     // Avoid duplicate loadRouteRoadCache when RouteDetails already passes calculatedRoad.
@@ -526,6 +535,15 @@ export function RideExtras({
   );
 
   const effectiveTrackPoints = resolvedTrack.trackPoints;
+  const trackKey = useMemo(() => JSON.stringify(effectiveTrackPoints), [effectiveTrackPoints]);
+  useLayoutEffect(() => {
+    resetStops();
+    resetWeather();
+    return () => {
+      stopsGeneration.current++;
+      weatherGeneration.current++;
+    };
+  }, [routeKey, trackKey, route.distanceKm, route.durationMinutes, resetStops, resetWeather]);
 
   const publicPackConditions = useMemo(
     () => filterPublicConditionsForOfflinePack(conditions),
@@ -707,13 +725,14 @@ export function RideExtras({
   };
 
   const toggleStopLayer = (layer: StopLayer) => {
+    resetStops();
     setSelectedLayers((prev) =>
       prev.includes(layer) ? prev.filter((item) => item !== layer) : [...prev, layer],
     );
   };
 
   const handleLoadStops = async () => {
-    const reqKey = routeKeyRef.current;
+    const generation = ++stopsGeneration.current;
     setStopsLoading(true);
     try {
       const res = await fetchRouteStops(
@@ -722,11 +741,11 @@ export function RideExtras({
         route.distanceKm,
         route.durationMinutes,
       );
-      if (routeKeyRef.current === reqKey) {
+      if (stopsGeneration.current === generation) {
         setStopsResult(res);
       }
     } finally {
-      if (routeKeyRef.current === reqKey) {
+      if (stopsGeneration.current === generation) {
         setStopsLoading(false);
       }
     }
@@ -751,25 +770,23 @@ export function RideExtras({
     [route.distanceKm, stopsResult, effectiveBikeRangeKm, activeBike?.name, manualRangeKm],
   );
 
+  const departureIso = parseLocalDeparture(departureLocal);
   const handleLoadWeather = async () => {
-    const reqKey = routeKeyRef.current;
+    if (!departureIso) return;
+    const generation = ++weatherGeneration.current;
     setWeatherLoading(true);
     try {
-      const parsedDeparture = new Date(departureLocal);
-      const departureIso = Number.isFinite(parsedDeparture.getTime())
-        ? parsedDeparture.toISOString()
-        : new Date(Date.now() + 3600_000).toISOString();
       const res = await fetchRouteWeather(
         effectiveTrackPoints,
         route.distanceKm,
         route.durationMinutes,
         departureIso,
       );
-      if (routeKeyRef.current === reqKey) {
+      if (weatherGeneration.current === generation) {
         setWeatherResult(res);
       }
     } finally {
-      if (routeKeyRef.current === reqKey) {
+      if (weatherGeneration.current === generation) {
         setWeatherLoading(false);
       }
     }
@@ -1415,7 +1432,7 @@ export function RideExtras({
                       <strong>{stop.name}</strong>
                     </div>
                     <span className="re-meta-muted tabular">
-                      {formatDistance(stop.distanceAlongKm, distanceUnit)} along · +{formatDistance(stop.offsetFromRouteKm, distanceUnit)} off · ETA +{formatDuration(stop.etaMinutes)}
+                      {formatDistance(stop.distanceAlongKm, distanceUnit)} along · +{formatDistance(stop.offsetFromRouteKm, distanceUnit)} off track · ETA on track +{formatDuration(stop.etaMinutes)}
                     </span>
                   </div>
                 ))}
@@ -1434,12 +1451,16 @@ export function RideExtras({
               <Fuel size={15} aria-hidden="true" />
               Fuel range gap check
             </h3>
+            <p className="re-meta-muted">
+              Each gap includes the straight-line distance back to the track and out to the next station.
+              Actual detours may be longer. Station access and hours are unconfirmed.
+            </p>
             {fuelAnalysis.status === 'no_range' ? (
               <p className="notice">{fuelAnalysis.suggestions[0]}</p>
             ) : (
               <>
                 <div className="re-meta-muted tabular">
-                  Nominal range: {formatDistance(fuelAnalysis.nominalRangeKm ?? 0, distanceUnit, 0)} · Usable (80% reserve): {formatDistance(fuelAnalysis.usableRangeKm ?? 0, distanceUnit, 0)} · Max gap: {formatDistance(fuelAnalysis.maxGapKm, distanceUnit, 1)}
+                  Nominal range: {formatDistance(fuelAnalysis.nominalRangeKm ?? 0, distanceUnit, 0)} · Usable (20% reserve): {formatDistance(fuelAnalysis.usableRangeKm ?? 0, distanceUnit, 0)} · Max gap: {formatDistance(fuelAnalysis.maxGapKm, distanceUnit, 1)}
                 </div>
                 <ul className="re-segment-list">
                   {fuelAnalysis.segments.map((seg, idx) => (
@@ -1478,19 +1499,25 @@ export function RideExtras({
                   className="input"
                   style={{ width: 'auto', padding: '0.35rem 0.5rem' }}
                   value={departureLocal}
-                  onChange={(e) => setDepartureLocal(e.target.value)}
+                  required
+                  aria-invalid={!departureIso}
+                  onChange={(e) => {
+                    resetWeather();
+                    setDepartureLocal(e.target.value);
+                  }}
                 />
               </div>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
-                disabled={weatherLoading}
+                disabled={weatherLoading || !departureIso}
                 onClick={() => void handleLoadWeather()}
               >
                 {weatherLoading ? 'Loading forecast…' : 'Load forecast along ride'}
               </button>
             </div>
 
+            {!departureIso && <p className="re-meta-muted" role="status">Enter a valid local departure date and time.</p>}
             {weatherResult && (
               <>
                 <div className="re-timestamp">

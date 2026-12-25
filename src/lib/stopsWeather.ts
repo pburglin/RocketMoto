@@ -1,4 +1,5 @@
-import { haversineKm, polylineDistanceKm } from './geo.ts';
+import { haversineKm } from './geo.ts';
+import { isValidLatLng } from './routeConfidence.ts';
 import type { LatLng } from '../types.ts';
 
 export type StopLayer = 'fuel' | 'rest' | 'services' | 'viewpoints';
@@ -193,6 +194,34 @@ function defaultStopName(layer: StopLayer, tags: Record<string, string | undefin
   return STOP_LAYER_META[layer].label;
 }
 
+function wrapLongitude(degrees: number): number {
+  return degrees > 180 ? degrees - 360 : degrees < -180 ? degrees + 360 : degrees;
+}
+
+function interpolateSegment(a: LatLng, b: LatLng, fraction: number): LatLng {
+  if (fraction <= 0) return a;
+  if (fraction >= 1) return b;
+  return {
+    lat: a.lat + (b.lat - a.lat) * fraction,
+    lng: wrapLongitude(a.lng + wrapLongitude(b.lng - a.lng) * fraction),
+  };
+}
+
+// Use a local tangent plane for each road segment. Center longitude on the
+// segment so the nearest endpoint stays correct on either side of the dateline.
+function closestSegmentFraction(stop: LatLng, a: LatLng, b: LatLng): number {
+  const delta = wrapLongitude(b.lng - a.lng);
+  const middle = wrapLongitude(a.lng + delta / 2);
+  const scale = Math.cos((a.lat + b.lat) * Math.PI / 360);
+  const dx = delta * scale;
+  const dy = b.lat - a.lat;
+  const lengthSquared = dx * dx + dy * dy;
+  if (!lengthSquared) return 0;
+  const x = (wrapLongitude(stop.lng - middle) + delta / 2) * scale;
+  const y = stop.lat - a.lat;
+  return Math.max(0, Math.min(1, (x * dx + y * dy) / lengthSquared));
+}
+
 export function projectStopOntoRoute(
   stopPoint: LatLng,
   routePoints: readonly LatLng[],
@@ -202,35 +231,27 @@ export function projectStopOntoRoute(
   if (routePoints.length === 0) {
     return { distanceAlongKm: 0, offsetFromRouteKm: 0, etaMinutes: 0 };
   }
-  if (routePoints.length === 1) {
-    return {
-      distanceAlongKm: 0,
-      offsetFromRouteKm: Math.round(haversineKm(stopPoint, routePoints[0]) * 10) / 10,
-      etaMinutes: 0,
-    };
-  }
-
-  let bestIdx = 0;
-  let bestDistKm = Number.POSITIVE_INFINITY;
-  const cumulative: number[] = [0];
-  for (let i = 1; i < routePoints.length; i += 1) {
-    cumulative.push(cumulative[i - 1] + haversineKm(routePoints[i - 1], routePoints[i]));
-  }
-  const polyLen = cumulative[cumulative.length - 1] || 1;
-
-  for (let i = 0; i < routePoints.length; i += 1) {
-    const d = haversineKm(stopPoint, routePoints[i]);
-    if (d < bestDistKm) {
-      bestDistKm = d;
-      bestIdx = i;
+  let bestDistKm = haversineKm(stopPoint, routePoints[0]);
+  let bestAlongKm = 0;
+  let polyLen = 0;
+  for (let i = 1; i < routePoints.length; i++) {
+    const a = routePoints[i - 1];
+    const b = routePoints[i];
+    const length = haversineKm(a, b);
+    const fraction = closestSegmentFraction(stopPoint, a, b);
+    const offset = haversineKm(stopPoint, interpolateSegment(a, b, fraction));
+    if (offset < bestDistKm) {
+      bestDistKm = offset;
+      bestAlongKm = polyLen + length * fraction;
     }
+    polyLen += length;
   }
 
-  const frac = cumulative[bestIdx] / polyLen;
+  const frac = polyLen > 0 ? bestAlongKm / polyLen : 0;
   const effectiveDistKm = totalDistanceKm > 0 ? totalDistanceKm : polyLen;
   return {
-    distanceAlongKm: Math.round(frac * effectiveDistKm * 10) / 10,
-    offsetFromRouteKm: Math.round(bestDistKm * 10) / 10,
+    distanceAlongKm: frac * effectiveDistKm,
+    offsetFromRouteKm: bestDistKm,
     etaMinutes: Math.max(0, Math.round(frac * totalDurationMinutes)),
   };
 }
@@ -304,11 +325,8 @@ export async function fetchRouteStops(
     }
 
     const payload = (await res.json()) as { elements?: OverpassElement[]; remark?: string };
-    if (
-      typeof payload.remark === 'string' &&
-      payload.remark.trim().length > 0 &&
-      (!Array.isArray(payload.elements) || payload.elements.length === 0)
-    ) {
+    // Overpass may return partial elements alongside a runtime error.
+    if (typeof payload.remark === 'string' && payload.remark.trim()) {
       return {
         status: 'unavailable',
         stops: [],
@@ -331,13 +349,24 @@ export async function fetchRouteStops(
     const stops: RouteStop[] = [];
 
     for (const el of elements) {
+      if (!el || typeof el !== 'object') continue;
       const tags = el.tags ?? {};
+      if (typeof tags !== 'object' || Object.values(tags).some(value => typeof value !== 'string')) continue;
       const layer = classifyOsmTags(tags);
       if (!layer || !layersRequested.includes(layer)) continue;
 
-      const lat = typeof el.lat === 'number' ? el.lat : el.center?.lat;
-      const lng = typeof el.lon === 'number' ? el.lon : el.center?.lon;
-      if (typeof lat !== 'number' || typeof lng !== 'number' || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+      if (layer === 'fuel') {
+        const restricted = ['access', 'motorcycle', 'motor_vehicle', 'vehicle']
+          .some((key) => /^(no|private)$/i.test(tags[key]?.trim() ?? ''));
+        const inactive = ['disused', 'abandoned'].some((key) =>
+          /^(yes|true|1|fuel)$/i.test(tags[key]?.trim() ?? '') ||
+          tags[`${key}:amenity`]?.trim().toLowerCase() === 'fuel');
+        if (restricted || inactive) continue;
+      }
+
+      const { lat, lon: lng } = el.lat === undefined && el.lon === undefined && el.center ? el.center : el;
+      if (typeof lat !== 'number' || !Number.isFinite(lat) || Math.abs(lat) > 90 ||
+          typeof lng !== 'number' || !Number.isFinite(lng) || Math.abs(lng) > 180) continue;
 
       const id = `${el.type ?? 'node'}-${el.id ?? `${lat.toFixed(4)}-${lng.toFixed(4)}`}`;
       if (seen.has(id)) continue;
@@ -403,7 +432,7 @@ export function analyzeFuelGaps(params: {
   const { routeDistanceKm, stops, fuelStopsLoaded, bikeRangeKm, bikeName } = params;
   const safeDist = Math.max(0, Number.isFinite(routeDistanceKm) ? routeDistanceKm : 0);
   const validRange = typeof bikeRangeKm === 'number' && Number.isFinite(bikeRangeKm) && bikeRangeKm > 0 ? bikeRangeKm : null;
-  const usableRangeKm = validRange !== null ? Math.round(validRange * USABLE_FUEL_RANGE_FACTOR * 10) / 10 : null;
+  const usableRangeKm = validRange !== null ? validRange * USABLE_FUEL_RANGE_FACTOR : null;
   const labelBike = bikeName ? bikeName : 'your bike';
 
   if (validRange === null || usableRangeKm === null) {
@@ -421,13 +450,17 @@ export function analyzeFuelGaps(params: {
   }
 
   const fuelStops = stops
-    .filter((s) => s.layer === 'fuel')
+    .filter((s) => s?.layer === 'fuel' && isValidLatLng(s) &&
+      typeof s.name === 'string' && s.name.trim() &&
+      Number.isFinite(s.distanceAlongKm) && s.distanceAlongKm >= 0 && s.distanceAlongKm <= safeDist &&
+      Number.isFinite(s.offsetFromRouteKm) && s.offsetFromRouteKm >= 0)
     .sort((a, b) => a.distanceAlongKm - b.distanceAlongKm);
 
   if (!fuelStopsLoaded && fuelStops.length === 0) {
-    const exceedsSingleTank = safeDist > usableRangeKm;
+    const exceedsSingleTank = safeDist > validRange;
+    const exceedsUsable = safeDist > usableRangeKm;
     return {
-      status: exceedsSingleTank ? 'warning' : 'unknown_stops',
+      status: exceedsSingleTank ? 'critical' : exceedsUsable ? 'warning' : 'unknown_stops',
       nominalRangeKm: validRange,
       usableRangeKm,
       reserveFactor: USABLE_FUEL_RANGE_FACTOR,
@@ -436,14 +469,16 @@ export function analyzeFuelGaps(params: {
         {
           fromLabel: 'Start',
           toLabel: 'Finish',
-          distanceKm: Math.round(safeDist * 10) / 10,
-          status: exceedsSingleTank ? 'reserve_warning' : 'ok',
+          distanceKm: safeDist,
+          status: exceedsSingleTank ? 'gap_exceeds_range' : exceedsUsable ? 'reserve_warning' : 'ok',
           message: exceedsSingleTank
+            ? `Route exceeds the full tank range of ${labelBike}. Load the Fuel layer and confirm a refueling stop.`
+            : exceedsUsable
             ? `Route (${safeDist.toFixed(1)} km) exceeds 80% usable range (${usableRangeKm.toFixed(1)} km) on ${labelBike}. Load the Fuel layer to verify stations.`
             : `Route fits within ${usableRangeKm.toFixed(1)} km usable range if starting with a full tank. Load Fuel stops to confirm.`,
         },
       ],
-      suggestions: exceedsSingleTank
+      suggestions: exceedsUsable
         ? [
             'Enable the Fuel layer to locate gas stations along the corridor.',
             `Plan to refuel before ${usableRangeKm.toFixed(0)} km (leaves a 20% safety reserve).`,
@@ -453,12 +488,11 @@ export function analyzeFuelGaps(params: {
   }
 
   // Build ordered checkpoints: Start -> fuel stops -> Finish
-  const chain: Array<{ label: string; distKm: number }> = [{ label: 'Start', distKm: 0 }];
-  for (const s of fuelStops) {
-    const clamped = Math.max(0, Math.min(safeDist, s.distanceAlongKm));
-    chain.push({ label: s.name, distKm: clamped });
-  }
-  chain.push({ label: 'Finish', distKm: safeDist });
+  const chain = [
+    { label: 'Start', distKm: 0, offsetKm: 0 },
+    ...fuelStops.map(s => ({ label: s.name.trim(), distKm: s.distanceAlongKm, offsetKm: s.offsetFromRouteKm })),
+    { label: 'Finish', distKm: safeDist, offsetKm: 0 },
+  ];
 
   const segments: FuelGapSegment[] = [];
   let maxGapKm = 0;
@@ -466,7 +500,10 @@ export function analyzeFuelGaps(params: {
   let hasCritical = false;
 
   for (let i = 1; i < chain.length; i += 1) {
-    const gap = Math.round((chain[i].distKm - chain[i - 1].distKm) * 10) / 10;
+    // Each tank covers the return from the previous pump and the approach to the next.
+    const from = chain[i - 1];
+    const to = chain[i];
+    const gap = (to.distKm - from.distKm) + from.offsetKm + to.offsetKm;
     if (gap > maxGapKm) maxGapKm = gap;
 
     let status: FuelGapSegment['status'] = 'ok';
@@ -502,7 +539,7 @@ export function analyzeFuelGaps(params: {
   } else if (fuelStops.length === 0) {
     suggestions.push(`No fuel stations loaded inside the corridor, but total distance (${safeDist.toFixed(1)} km) fits within usable range on a full tank.`);
   } else {
-    suggestions.push(`All ${segments.length} fuel segment(s) stay inside ${labelBike}'s ${usableRangeKm.toFixed(0)} km usable range.`);
+    suggestions.push(`Estimated fuel gaps fit within ${labelBike}'s ${usableRangeKm.toFixed(0)} km usable range.`);
   }
 
   return {
@@ -516,6 +553,15 @@ export function analyzeFuelGaps(params: {
   };
 }
 
+/** Reject dates the browser would silently roll forward, including skipped DST hours. */
+export function parseLocalDeparture(value: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+  const parsed = new Date(value);
+  if (!Number.isFinite(parsed.getTime())) return null;
+  const local = new Date(parsed.getTime() - parsed.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 16) === value ? parsed.toISOString() : null;
+}
+
 export function computeCheckpoints(
   points: readonly LatLng[],
   totalDistanceKm: number,
@@ -526,20 +572,31 @@ export function computeCheckpoints(
   if (points.length === 0) return [];
   const startMs = Date.parse(departureIso);
   const baseMs = Number.isFinite(startMs) ? startMs : Date.now();
-  const count = points.length === 1 ? 1 : Math.max(2, Math.min(maxPoints, 4));
-
-  const effectiveDist = totalDistanceKm > 0 ? totalDistanceKm : polylineDistanceKm([...points]);
+  const cumulative = [0];
+  for (let i = 1; i < points.length; i++) {
+    cumulative.push(cumulative[i - 1] + haversineKm(points[i - 1], points[i]));
+  }
+  const length = cumulative[points.length - 1];
+  const count = length === 0 ? 1 : Math.max(2, Math.min(Math.trunc(maxPoints), 4));
+  const effectiveDist = totalDistanceKm > 0 ? totalDistanceKm : length;
   const effectiveDuration = Math.max(0, totalDurationMinutes);
 
   const out: WeatherCheckpointInput[] = [];
+  let end = 1;
   for (let i = 0; i < count; i += 1) {
     const frac = count === 1 ? 0 : i / (count - 1);
-    const ptIdx = Math.min(points.length - 1, Math.round(frac * (points.length - 1)));
+    let point = frac === 1 ? points[points.length - 1] : points[0];
+    if (frac > 0 && frac < 1) {
+      const target = length * frac;
+      while (cumulative[end] < target) end++;
+      const span = cumulative[end] - cumulative[end - 1];
+      point = interpolateSegment(points[end - 1], points[end], (target - cumulative[end - 1]) / span);
+    }
     const label = i === 0 ? 'Start' : i === count - 1 ? 'Finish' : `Checkpoint ${Math.round(frac * 100)}%`;
     out.push({
       index: i,
       label,
-      point: points[ptIdx],
+      point,
       distanceAlongKm: Math.round(effectiveDist * frac * 10) / 10,
       etaIso: new Date(baseMs + frac * effectiveDuration * 60_000).toISOString(),
     });
