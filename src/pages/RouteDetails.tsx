@@ -162,8 +162,13 @@ function isMissingStageTableError(err: unknown): boolean {
   return typeof code === 'string' && MISSING_STAGE_TABLE_CODES.has(code);
 }
 
+const ALTERNATIVE_PREVIEW_META = {
+  tamiami: { label: 'US 41 alternative', panelId: 'us41-preview', loadingLabel: 'Loading US 41 preview…' },
+  poudre: { label: 'CO 14 alternative', panelId: 'co14-preview', loadingLabel: 'Loading CO 14 preview…' },
+} as const;
+
 const TamiamiAlternative = lazy(() => import('../components/TamiamiAlternative').catch(() => ({
-  default: () => <p role="alert">Could not load the US 41 preview. Reload while online to try again.</p>,
+  default: () => <p role="alert">Could not load the alternative route preview. Reload while online to try again.</p>,
 })));
 
 export function RouteDetails() {
@@ -1070,18 +1075,26 @@ export function RouteDetails() {
                 </div>
               )}
 
-              {guidance?.alternative === 'tamiami' && (
+              {guidance?.alternative && (
                 <div style={{ display: 'grid', gap: '0.7rem', minWidth: 0 }}>
                   <button type="button" className="btn btn-secondary btn-sm"
                     aria-expanded={previewScope === directionScopeKey}
-                    aria-controls="us41-preview"
+                    aria-controls={ALTERNATIVE_PREVIEW_META[guidance.alternative].panelId}
                     onClick={() => setPreviewScope(current => current === directionScopeKey ? null : directionScopeKey)}>
-                    {previewScope === directionScopeKey ? 'Hide US 41 alternative' : 'Preview US 41 alternative'}
+                    {previewScope === directionScopeKey
+                      ? `Hide ${ALTERNATIVE_PREVIEW_META[guidance.alternative].label}`
+                      : `Preview ${ALTERNATIVE_PREVIEW_META[guidance.alternative].label}`}
                   </button>
-                  <div id="us41-preview" hidden={previewScope !== directionScopeKey}>
+                  <div id={ALTERNATIVE_PREVIEW_META[guidance.alternative].panelId} hidden={previewScope !== directionScopeKey}>
                     {previewScope === directionScopeKey && (
-                      <Suspense fallback={<p role="status">Loading US 41 preview…</p>}>
-                        <TamiamiAlternative distanceUnit={distanceUnit} theme={theme} reversed={reversed} onReverse={toggleReversed} />
+                      <Suspense fallback={<p role="status">{ALTERNATIVE_PREVIEW_META[guidance.alternative].loadingLabel}</p>}>
+                        <TamiamiAlternative
+                          alternative={guidance.alternative}
+                          distanceUnit={distanceUnit}
+                          theme={theme}
+                          reversed={reversed}
+                          onReverse={toggleReversed}
+                        />
                       </Suspense>
                     )}
                   </div>

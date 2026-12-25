@@ -1,6 +1,7 @@
 import { useId, useMemo } from 'react';
 import { AlertTriangle, Download, ExternalLink } from 'lucide-react';
 import { RouteMap } from './RouteMap';
+import poudreRaw from '../data/poudre.json';
 import tamiamiRaw from '../data/tamiami.json';
 import { formatDistance, formatDuration } from '../lib/geo';
 import { decodePolyline5 } from '../lib/polyline';
@@ -12,32 +13,95 @@ import {
 } from '../lib/trailFidelity';
 import type { DistanceUnit, LatLng } from '../types';
 
-interface TamiamiDirectionData {
+export type AlternativePreviewId = 'tamiami' | 'poudre';
+
+interface AlternativeDirectionData {
   waypoints: LatLng[];
   polyline: string;
   distanceKm: number;
   durationMinutes: number;
 }
 
-interface TamiamiDataset {
-  forward: TamiamiDirectionData;
-  reverse: TamiamiDirectionData;
+interface AlternativeDataset {
+  forward: AlternativeDirectionData;
+  reverse: AlternativeDirectionData;
+}
+
+interface AlternativeDirectionConfig {
+  directionLabel: string;
+  corridor: string;
+  accessNote: string;
+  gpxFilename: string;
+}
+
+interface AlternativeConfig {
+  heading: string;
+  downloadLabel: string;
+  warningLead: string;
+  advisoryTail?: string;
+  dataset: AlternativeDataset;
+  forward: AlternativeDirectionConfig;
+  reverse: AlternativeDirectionConfig;
 }
 
 export interface TamiamiAlternativeProps {
+  alternative?: AlternativePreviewId;
   distanceUnit: DistanceUnit;
   theme: 'dark' | 'light';
   reversed: boolean;
   onReverse: () => void;
 }
 
-const tamiamiData = tamiamiRaw as TamiamiDataset;
-
+const ALTERNATIVE_CONFIGS: Record<AlternativePreviewId, AlternativeConfig> = {
+  tamiami: {
+    heading: 'US 41 alternative',
+    downloadLabel: 'Download US 41 GPX',
+    warningLead:
+      'Use the US 41 download below for this alternative. The main planner and offline package still use the original route.',
+    advisoryTail: 'Verify road access, closures, and local conditions before riding.',
+    dataset: tamiamiRaw as AlternativeDataset,
+    forward: {
+      directionLabel: 'Miami → Tampa',
+      corridor: 'Big Cypress, Naples and Sarasota',
+      accessNote: 'Check the Miami approach and downtown Tampa streets before riding.',
+      gpxFilename: 'us-41-tamiami-alternative-miami-to-tampa',
+    },
+    reverse: {
+      directionLabel: 'Tampa → Miami',
+      corridor: 'Sarasota, Naples and Big Cypress',
+      accessNote: 'Check the downtown Tampa streets, Palmetto ramps and Miami approach before riding.',
+      gpxFilename: 'us-41-tamiami-alternative-tampa-to-miami',
+    },
+  },
+  poudre: {
+    heading: 'CO 14 alternative',
+    downloadLabel: 'Download CO 14 GPX',
+    warningLead:
+      'Download the CO 14 GPX below for the canyon. The main map, planner and offline package still follow the Wyoming detour.',
+    advisoryTail: 'The saved ride and offline package use a different track through Wyoming.',
+    dataset: poudreRaw as AlternativeDataset,
+    forward: {
+      directionLabel: 'US 287 junction → Walden',
+      corridor: 'Cameron Pass on CO 14 west',
+      accessNote:
+        'Starts on CO 14 just west of US 287. The Fort Collins approach is excluded. Check COtrip, weather, and winter restrictions before riding.',
+      gpxFilename: 'co-14-poudre-canyon-alternative-us-287-to-walden',
+    },
+    reverse: {
+      directionLabel: 'Walden → US 287 junction',
+      corridor: 'Cameron Pass on CO 14 east',
+      accessNote:
+        'Ends on CO 14 just west of US 287. The Fort Collins approach is excluded. Check COtrip, weather, and winter restrictions before riding.',
+      gpxFilename: 'co-14-poudre-canyon-alternative-walden-to-us-287',
+    },
+  },
+};
 
 const OSM_COPYRIGHT_URL = 'https://www.openstreetmap.org/copyright';
 const OSRM_URL = 'https://project-osrm.org/';
 
 export default function TamiamiAlternative({
+  alternative = 'tamiami',
   distanceUnit,
   theme,
   reversed,
@@ -46,9 +110,10 @@ export default function TamiamiAlternative({
   const headingId = useId();
   const segmentsHeadingId = useId();
 
-  const corridor = reversed ? 'Sarasota, Naples and Big Cypress' : 'Big Cypress, Naples and Sarasota';
-  const activeData = reversed ? tamiamiData.reverse : tamiamiData.forward;
-  const directionLabel = reversed ? 'Tampa → Miami' : 'Miami → Tampa';
+  const config = ALTERNATIVE_CONFIGS[alternative];
+  const directionConfig = reversed ? config.reverse : config.forward;
+  const { corridor, directionLabel, accessNote, gpxFilename } = directionConfig;
+  const activeData = reversed ? config.dataset.reverse : config.dataset.forward;
 
   const decodedGeometry = useMemo(
     () => decodePolyline5(activeData.polyline),
@@ -64,24 +129,23 @@ export default function TamiamiAlternative({
   const distanceText = formatDistance(activeData.distanceKm, distanceUnit);
   const durationText = formatDuration(activeData.durationMinutes);
 
-  const accessNote = reversed
-    ? 'Check the downtown Tampa streets, Palmetto ramps and Miami approach before riding.'
-    : 'Check the Miami approach and downtown Tampa streets before riding.';
   const advisoryText = [
-    `US 41 alternative (${directionLabel} via ${corridor}).`,
+    `${config.heading} (${directionLabel} via ${corridor}).`,
     'Separate planning preview only — the main route planner and offline downloads still use the original route.',
-    'Distance and duration are estimates.',
+    alternative === 'poudre' ? 'Distance is estimated. Ride time unavailable.' : 'Distance and duration are estimates.',
     accessNote,
-    'Verify road access, closures, and local conditions before riding.',
+    config.advisoryTail,
     'Google Maps calculates directions from waypoints and may reroute between stops.',
     'Map data © OpenStreetMap contributors. Routing via OSRM.',
-  ].join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const handleDownloadGpx = () => {
     const trackPoints = decodedGeometry;
     if (trackPoints.length < 2) return;
 
-    const title = `US 41 alternative (${directionLabel})`;
+    const title = `${config.heading} (${directionLabel})`;
     const xml = buildGpxTrackXml(
       {
         title,
@@ -97,9 +161,7 @@ export default function TamiamiAlternative({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = sanitizeGpxFilename(
-      reversed ? 'us-41-tamiami-alternative-tampa-to-miami' : 'us-41-tamiami-alternative-miami-to-tampa',
-    );
+    link.download = sanitizeGpxFilename(gpxFilename);
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -122,10 +184,10 @@ export default function TamiamiAlternative({
         }}
       >
         <h2 id={headingId} className="panel-title" style={{ margin: 0 }}>
-          US 41 alternative
+          {config.heading}
         </h2>
         <span className="tabular" style={{ fontSize: '0.86rem', color: 'var(--ink-muted)', fontWeight: 600 }}>
-          {distanceText} · {durationText} est.
+          {distanceText} · {alternative === 'poudre' ? 'Ride time unavailable' : `${durationText} est.`}
         </span>
       </div>
 
@@ -144,8 +206,7 @@ export default function TamiamiAlternative({
           style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }}
         />
         <p style={{ margin: 0, fontSize: '0.8rem', lineHeight: 1.45 }}>
-          Use the US 41 download below for this alternative. The main planner and offline package still use the original route.
-          {accessNote} Google Maps may reroute between pins.
+          {config.warningLead} {accessNote} Google Maps may reroute between pins.
         </p>
       </div>
 
@@ -154,12 +215,12 @@ export default function TamiamiAlternative({
       </button>
 
       <RouteMap
-        key={reversed ? 'tamiami-reverse' : 'tamiami-forward'}
+        key={`${alternative}-${reversed ? 'reverse' : 'forward'}`}
         waypoints={activeData.waypoints}
         roadGeometry={hasGeometry ? decodedGeometry : null}
         theme={theme}
         height={320}
-        label={`US 41 alternative map: ${directionLabel} via ${corridor}`}
+        label={`${config.heading} map: ${directionLabel} via ${corridor}`}
       />
 
       <div
@@ -178,7 +239,7 @@ export default function TamiamiAlternative({
           disabled={!hasGeometry}
         >
           <Download size={14} aria-hidden="true" />
-          <span>Download US 41 GPX</span>
+          <span>{config.downloadLabel}</span>
         </button>
 
         <span style={{ fontSize: '0.75rem', color: 'var(--ink-dim)' }}>

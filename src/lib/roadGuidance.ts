@@ -4,7 +4,7 @@ import { waypointsMatchExact } from './polyline.ts';
 
 export interface RoadGuidance {
   hideReviewedPins?: boolean;
-  alternative?: 'tamiami';
+  alternative?: 'tamiami' | 'poudre';
   reviewedAt: string;
   text: string;
   sources: readonly { label: string; url: string }[];
@@ -130,6 +130,22 @@ const tamiamiTrail: RoadGuidance = {
   ],
 };
 
+const poudreCanyon: RoadGuidance = {
+  alternative: 'poudre',
+  reviewedAt: '2026-12-25T19:44:00Z',
+  text: 'Reviewed December 25, 2026 (UTC). The original saved track detours through Wyoming and bypasses the CO 14 canyon. The original map, planner, and offline downloads remain unchanged and use that detour. Check COtrip, weather, and winter restrictions before riding.',
+  sources: [
+    {
+      label: 'Colorado DOT Cache la Poudre–North Park',
+      url: 'https://www.codot.gov/travel/coloradobyways/north-central/cache-la-poudre',
+    },
+    {
+      label: 'COtrip road conditions',
+      url: 'https://www.cotrip.org/',
+    },
+  ],
+};
+
 const ruckerCanyonLeslieCanyon: RoadGuidance = {
   reviewedAt: '2026-12-25T16:30:00Z',
   text: 'Reviewed December 25, 2026 (UTC). This saved track follows East Rucker Canyon Road, FR 74 Tex Canyon, AZ 80, and FR 317 Price Canyon, skipping most of FR 74 E. The Price Canyon endpoint pin misses the saved track. Confirm the intended destination and access before riding.',
@@ -177,6 +193,11 @@ const carrollSummitWaypoints: readonly LatLng[] = [
 const tamiamiTrailWaypoints: readonly LatLng[] = [
   { lat: 25.7741728, lng: -80.19362 },
   { lat: 27.9477595, lng: -82.458444 },
+];
+
+const poudreCanyonWaypoints: readonly LatLng[] = [
+  { lat: 40.5871782, lng: -105.0770113 },
+  { lat: 40.730123, lng: -106.2821135 },
 ];
 
 const ruckerCanyonLeslieCanyonWaypoints: readonly LatLng[] = [
@@ -230,6 +251,9 @@ function existingReviewedRoadGuidance(
   }
   if (route.id === 'c1f286df-c67b-4397-9029-55e8361d6580' && route.title === 'The Tamiami Trail') {
     return matchesReviewedWaypoints(route.waypoints, tamiamiTrailWaypoints) ? tamiamiTrail : null;
+  }
+  if (route.id === '09c58c63-8d4c-41d5-8320-5f1bdec02255' && route.title === 'Poudre Canyon') {
+    return matchesReviewedWaypoints(route.waypoints, poudreCanyonWaypoints) ? poudreCanyon : null;
   }
   if (route.id === 'faefa0a0-4de3-4d1a-875a-3e5e5652add2' && route.title === 'Rucker Canyon & Leslie Canyon (FR 74)') {
     return matchesReviewedWaypoints(route.waypoints, ruckerCanyonLeslieCanyonWaypoints) ? ruckerCanyonLeslieCanyon : null;

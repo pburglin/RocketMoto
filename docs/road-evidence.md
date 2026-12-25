@@ -327,3 +327,13 @@ Rechecked the 19 held tracks with alternative shaping points. The table reports 
 | Soreang to Kawah Putih (Ciwidey) | 0, 8, 1251, 1561, 1566 | 1 | 891 |
 
 Keep original destinations, geometry and GPX points. Hide the alternate link on reverse for the 17 failed previews. Preserve warnings in both directions. These tests measure track reproduction only. Google Maps can choose different roads. Destination intent, road conditions and motorcycle access remain unconfirmed.
+
+## Poudre Canyon and CO 14 · December 25, 2026
+
+[Public ride](https://rocketmoto.us/routes/09c58c63-8d4c-41d5-8320-5f1bdec02255). The existing Fort Collins–Walden road cache runs through Wyoming at 41.08661 N, 105.51349 W. The two endpoints align and there was no automated geometry flag. Its 206.783 km line therefore needs an explicit detour notice. Preserve the rider record, planner, offline copy and existing exports.
+
+[CDOT describes the canyon byway](https://www.codot.gov/travel/coloradobyways/north-central/cache-la-poudre). For the separate preview use [the two CO 14 tracks](../src/data/poudre.json). Start just west of US 287, excluding downtown Fort Collins, and finish on Sixth Street in Walden. Request each ordered set with OSRM driving, full polyline5 geometry and steps. Data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Seven pins diverted onto CR 74E, over 11 km off the highway. Two more near the eastern end left a Rustic side-road detour. Add the point near reference mile 90.204. End at 40.72782 N, 106.27918 W to avoid a turn onto Garfield Street.
+
+Filter the [CDOT inventory](https://data.colorado.gov/resource/phvc-rwei.json) to route 014B. All 779 features contained geometry. Using the [same surface comparison](catalog/research/colorado-surface.md) as for Coal Creek, all 7,094 samples per direction matched asphalt within 7.60 m. Each result followed CO 14 for 141.96 km, with 3,831 vertices, maximum snap 3.56 m, no U-turns and exact reverse geometry. Suppress OSRM's 506-minute result because its speed profile has not been verified. Google Maps can recalculate between pins. [COtrip](https://www.cotrip.org/) listed no closures matching CO 14, Poudre or Cameron Pass during review. Check again before travel.
+
+Use RM_ALTERNATIVE=poudre with scripts/test-tamiami.cjs. Run without the variable to check the original US 41 preview. Compare every GPX point and each shared segment endpoint on both widths in both directions.
