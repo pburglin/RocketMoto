@@ -59,7 +59,7 @@ test('agency CLI rejects Esri errors, truncation and unknown or conflicting coor
 });
 
 test('agency CLI rejects missing, conflicting or duplicate IDs and malformed track geometry', () => {
-  for (const attributes of [{}, { objectid: '' }, { OBJECTID: 4, objectid: 5 }, { objectid: 3 }, { OBJECTID: '3' }]) {
+  for (const attributes of [{}, { objectid: '' }, { OBJECTID: 4, objectid: 5 }, { objectid: 3 }, { OBJECTID: '3' }, { FID: '003' }, { FID: 'bad' }]) {
     const result = run({ ...agency, features: [agency.features[0], { attributes, geometry }] });
     assert.equal(result.status, 1);
     assert.equal(result.stdout, '');
@@ -69,4 +69,15 @@ test('agency CLI rejects missing, conflicting or duplicate IDs and malformed tra
   assert.equal(invalid.status, 1);
   assert.equal(invalid.stdout, '');
   assert.match(invalid.stderr, /Invalid track/);
+});
+
+test('agency CLI accepts synthetic NPS features with zero-based FIDs', () => {
+  const { status, stderr, stdout } = run({
+    ...agency,
+    features: [{ attributes: { FID: 0 }, geometry }, { attributes: { FID: 1 }, geometry }],
+  });
+  assert.equal(status, 0, stderr);
+  const summary = JSON.parse(stdout);
+  assert.deepEqual(summary.perFeature.map((f: { objectid: number }) => f.objectid), [0, 1]);
+  assert.equal(summary.trackToAgency.samples, summary.trackToAgency.within100m);
 });

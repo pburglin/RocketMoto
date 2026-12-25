@@ -70,7 +70,7 @@ export function compareAgencyPath(track, features, { spacingMeters = 100 } = {})
   if (!Array.isArray(features) || !features.length) throw new Error('Missing Esri features');
   const roads = Array.from(features, feature => {
     const paths = feature?.geometry?.paths;
-    const objectid = feature?.attributes?.objectid ?? feature?.attributes?.OBJECTID;
+    const objectid = feature?.attributes?.objectid ?? feature?.attributes?.OBJECTID ?? feature?.attributes?.FID;
     if (!Array.isArray(paths) || !paths.length || objectid == null) throw new Error('Invalid Esri feature');
     const lines = Array.from(paths, path => {
       if (!Array.isArray(path)) throw new Error('Invalid Esri path');

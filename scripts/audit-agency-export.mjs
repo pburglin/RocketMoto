@@ -19,8 +19,8 @@ function validateExport(agency) {
   const seen = new Set();
   for (const feature of agency.features) {
     if (feature?.geometry?.spatialReference !== undefined) requireWgs84(feature.geometry.spatialReference);
-    const { OBJECTID, objectid } = feature?.attributes ?? {};
-    const id = objectid ?? OBJECTID;
+    const { OBJECTID, objectid, FID } = feature?.attributes ?? {};
+    const id = objectid ?? OBJECTID ?? FID;
     if (!(Number.isSafeInteger(id) || (typeof id === 'string' && /^\d+$/.test(id))) ||
         (objectid != null && OBJECTID != null && String(objectid) !== String(OBJECTID))) {
       throw new Error('Missing or invalid Esri object ID');

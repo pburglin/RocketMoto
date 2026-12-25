@@ -66,3 +66,13 @@ test('accepts the uppercase object IDs provided by ADOT and Coconino County', ()
   assert.equal(result.perFeature[0].objectid, 25681);
   assert.equal(result.trackToAgency.within100m, result.trackToAgency.samples);
 });
+
+test('synthetic NPS FID zero is preserved and never overrides object IDs', () => {
+  const geometry = { paths: [[[0, 0], [0.01, 0]]] };
+  const result = compareAgencyPath(track, [
+    { attributes: { FID: 0 }, geometry },
+    { attributes: { OBJECTID: 2, FID: 5 }, geometry },
+    { attributes: { objectid: 3, FID: 6 }, geometry },
+  ]);
+  assert.deepEqual(result.perFeature.map(f => f.objectid), [0, 2, 3]);
+});

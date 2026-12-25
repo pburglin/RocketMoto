@@ -25,8 +25,35 @@ const mokiDugway: RoadGuidance = {
   ],
 };
 
+const arizonaWinterSources = [
+  {
+    label: 'ADOT seasonal closure schedule',
+    url: 'https://azdot.gov/news/seasonal-closures-arizona-high-country-highways-begin-soon',
+  },
+  { label: 'AZ511 road conditions', url: 'https://www.az511.gov/' },
+] as const;
+
+const northRim: RoadGuidance = {
+  reviewedAt: '2026-12-25T04:29:49Z',
+  text: 'Reviewed December 25, 2026 (UTC). The National Park Service reported the North Rim closed to vehicles for winter 2026–27, with no visitor services. ADOT scheduled the SR 67 closure south of US 89A for December 7, 2026. The tentative May 15, 2027 reopening depends on weather and infrastructure. Recheck park access and AZ511 before travel.',
+  sources: [
+    {
+      label: 'National Park Service North Rim access',
+      url: 'https://www.nps.gov/grca/planyourvisit/directions_n_rim.htm',
+    },
+    ...arizonaWinterSources,
+  ],
+};
+
+const swiftTrail: RoadGuidance = {
+  reviewedAt: '2026-12-25T04:29:49Z',
+  text: 'Reviewed December 25, 2026 (UTC). ADOT scheduled a winter closure on SR 366 for November 15, 2026. The closure covers only the unpaved section beyond the end of pavement, half a mile past Shannon Campground. Recheck AZ511 for current restrictions along the entire route before travel.',
+  sources: arizonaWinterSources,
+};
+
 export function reviewedRoadGuidance(route: Pick<RouteItem, 'id' | 'title'>): RoadGuidance | null {
-  return route.id === 'ed55d92b-6c39-4930-9d28-e45805a50836' && route.title === 'Moki Dugway'
-    ? mokiDugway
-    : null;
+  if (route.id === 'ed55d92b-6c39-4930-9d28-e45805a50836' && route.title === 'Moki Dugway') return mokiDugway;
+  if (route.id === '4f2af487-c445-41b5-9c79-90ba19aa19e1' && route.title === 'Grand Canyon North Rim (AZ-67)') return northRim;
+  if (route.id === '2045e686-04fb-4856-97f2-3c8fb12c82ac' && route.title === 'Swift Trail (Mount Graham)') return swiftTrail;
+  return null;
 }

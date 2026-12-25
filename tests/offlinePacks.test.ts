@@ -360,3 +360,41 @@ test('RM-003/107/301: Moki Dugway guidance requires both identifiers and keeps o
   assert.match(note.details, /Visit with Respect.*designated roads/);
   assert.doesNotMatch(note.details, /https?:|grade|%/i);
 });
+
+test('RM-003/107/301: Arizona winter guidance is dated, route-specific and preserved in new offline packs', () => {
+  const north = { id: '4f2af487-c445-41b5-9c79-90ba19aa19e1', title: 'Grand Canyon North Rim (AZ-67)' };
+  const swift = { id: '2045e686-04fb-4856-97f2-3c8fb12c82ac', title: 'Swift Trail (Mount Graham)' };
+  const stateUrls = [
+    'https://azdot.gov/news/seasonal-closures-arizona-high-country-highways-begin-soon',
+    'https://www.az511.gov/',
+  ];
+  for (const identity of [north, swift]) {
+    const route = Object.freeze({ ...SAMPLE_ROUTE, ...identity });
+    assert.equal(reviewedRoadGuidance({ ...identity, id: 'copy' }), null);
+    assert.equal(reviewedRoadGuidance({ ...identity, title: 'Alternate ride' }), null);
+    const guidance = reviewedRoadGuidance(route);
+    assert.ok(guidance);
+    const pack = buildOfflineRoutePackage({ route, downloadedAt: '2027-01-05T16:00:00Z' });
+    assert.equal(pack.conditions[0].details, route.roadNotes);
+    const note = pack.conditions[1];
+    assert.equal(note.source, 'route_note');
+    assert.equal(note.reportedAt, guidance.reviewedAt);
+    assert.match(note.reportedAt, /^2026-12-25T/);
+    assert.equal(note.details, guidance.text);
+    assert.ok(pack.roadNotes.includes(guidance.text));
+    assert.match(note.details, /Reviewed December 25, 2026.*Recheck.*AZ511.*before travel/);
+    assert.doesNotMatch(note.details, /https?:/);
+    const urls = guidance.sources.map(source => source.url);
+    if (identity === north) {
+      assert.deepEqual(urls, ['https://www.nps.gov/grca/planyourvisit/directions_n_rim.htm', ...stateUrls]);
+      assert.match(note.details, /North Rim closed to vehicles for winter 2026–27.*no visitor services/);
+      assert.match(note.details, /SR 67 closure south of US 89A for December 7, 2026/);
+      assert.match(note.details, /tentative May 15, 2027 reopening depends on weather and infrastructure/);
+    } else {
+      assert.deepEqual(urls, stateUrls);
+      assert.match(note.details, /SR 366 for November 15, 2026/);
+      assert.match(note.details, /only the unpaved section beyond the end of pavement, half a mile past Shannon Campground/);
+      assert.doesNotMatch(note.details, /North Rim|May 15/);
+    }
+  }
+});

@@ -183,6 +183,12 @@
         font-weight: 900;
         color: var(--ink);
       }
+      .pack-guidance {
+        border-left: 3px solid var(--warn);
+        padding-left: 0.75rem;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+      }
       .pack-meta {
         font-size: 0.9rem;
         color: var(--muted);
@@ -774,10 +780,10 @@
                 return c && typeof c === 'object' && typeof c.details === 'string';
               }).map(function (c) {
                 return {
-                  id: String(c.id || ''),
+                  id: typeof c.id === 'string' ? c.id : '',
                   label: typeof c.label === 'string' ? c.label.slice(0, 100) : 'Condition notice',
                   details: String(c.details).slice(0, 600),
-                  source: (c.source === 'official' || c.source === 'community' || c.source === 'route_note') ? c.source : 'route_note',
+                  source: (c.source === 'official' || c.source === 'community' || c.source === 'route_note') ? c.source : 'unknown',
                   reportedAt: typeof c.reportedAt === 'string' ? c.reportedAt : '',
                   expiresAt: typeof c.expiresAt === 'string' ? c.expiresAt : '',
                 };
@@ -1623,12 +1629,28 @@
               }));
             }
 
+            // Reviewed route guidance is independent of the public conditions snapshot.
+            var guidance = pack.conditions.find(function (item) {
+              return item.id === 'guidance-' + pack.routeId && item.source === 'route_note' &&
+                item.details.trim() && Number.isFinite(Date.parse(item.reportedAt));
+            });
+            if (guidance) {
+              var guidanceEl = document.createElement('div');
+              guidanceEl.className = 'pack-guidance';
+              var reviewDate = new Date(guidance.reportedAt).toISOString().slice(0, 10);
+              var heading = /^Reviewed [A-Za-z]+ [0-9]{1,2}, [0-9]{4} \(UTC\)\./.test(guidance.details)
+                ? 'Road guidance. ' : 'Road guidance reviewed ' + reviewDate + ' (UTC). ';
+              guidanceEl.textContent = heading + guidance.details;
+              card.appendChild(guidanceEl);
+            }
+
             if (condMeta.status === 'unavailable' || condMeta.status === 'loading' || condMeta.isExpired) {
               var condNoteEl = document.createElement('div');
               condNoteEl.className = 'pack-meta';
               condNoteEl.textContent = condMeta.note;
               card.appendChild(condNoteEl);
-            } else if (pack.conditions && pack.conditions.length > 0) {
+            } else if (pack.conditions.length && !pack.conditions[0].id.startsWith('guidance-') &&
+                (!guidance || pack.conditions[0].details !== guidance.details)) {
               var latest = pack.conditions[0];
               var cond = document.createElement('div');
               cond.className = 'pack-meta';

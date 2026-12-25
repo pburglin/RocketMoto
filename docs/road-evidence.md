@@ -221,3 +221,22 @@ The full 64.62 km track includes about 6.71 km before the SR 95 junction and 5.2
 [Utah Roads](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0) returned 103 contiguous HWY 261 segments. Sorted by DOT_F_MILE, the surface code is P (paved) from 0 to 6.96657114, I (improved) to 9.677 on object 358637, then P to 32.691. The saved notes describe gravel. Improved alone does not specify aggregate or grade. Keep the mixed classification. The UDOT network and Utah Roads use slightly different end measures. Do not interpolate exact surface boundaries from overall ride mileage.
 
 [UDOT secondary restrictions](https://connect.udot.utah.gov/wp-content/uploads/2019/11/Secondary-Highway-Restriction-map-NEW-1-1.pdf#page=2) prohibit oversize or overweight vehicles or loads at reference posts 7–10. The [BLM Cedar Mesa guide](https://www.blm.gov/sites/blm.gov/files/Utah_Cedar_Mesa_Trip_Planner.pdf) directs visitors to designated roads. Check current restrictions before riding. Exact posted grade remains unresolved.
+
+## North Rim highway and park road · December 24, 2026 Arizona
+
+The [saved North Rim ride](https://rocketmoto.us/routes/4f2af487-c445-41b5-9c79-90ba19aa19e1) has 766 points. The [ADOT highway inventory](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6) ends at the park boundary. Treating that cutoff as the destination would incorrectly flag more than 20 km. The separate [Grand Canyon National Park GIS road layer](https://services3.arcgis.com/Pc99IDInqzgX1gjY/ArcGIS/rest/services/Grand_Canyon_Backcountry_Planning_Map_WFL1/FeatureServer/26) supplies the south end. Use WGS84 and zero-based track indices.
+
+| Track section | Comparison | Spacing | Track samples and max offset | Agency samples and max offset |
+| --- | --- | ---: | ---: | ---: |
+| 0–462 | ADOT 3209 | 100 m | 498 within 63 m | 498 within 90 m |
+| 462–765 | Park FID 56 and 136 | 20 m | 1,032 within 7 m | 1,060 within 60 m |
+
+All 704 samples at 100 m on the uncut path fell within 63 m of the combined road inventory. The park layer includes the entire visitor center loop. The saved path ends partway around it. Preserve the original. Both park records have 2014 edit dates and asphalt classification. They cannot establish current access or post-fire facility status.
+
+The [park access notice](https://www.nps.gov/grca/planyourvisit/directions_n_rim.htm) reports winter 2026–27 vehicle closure and no visitor services. May 15, 2027 is tentative. The [ADOT seasonal announcement](https://azdot.gov/news/seasonal-closures-arizona-high-country-highways-begin-soon) separately places the Swift Trail closure beyond pavement near Shannon Campground. Recheck both with [AZ 511](https://www.az511.gov/). New downloads carry the dated guidance. Existing offline packs need a refresh.
+
+## Big Lake corridor review · December 24, 2026 Arizona
+
+The [Big Lake motorcycle itinerary](https://www.motorcycleroads.com/motorcycle-roads/arizona/big-lake-recreation-area?s=32) follows SR 261 south and SR 273 northwest. ADOT 3337 vertex 0 joins 3344 vertex 1560. Screening the joined alignment against 359 public and 46 staged tracks found 1 km of buffered proximity to the Pinetop–Eagar highway at the approaches. Neither highway had a sample within 250 m of the Three Forks ride. Do not add the connecting SR 260 as another ride.
+
+OSRM driving via ADOT 3337 vertices 1680, 1120, 480, 50 and 3344 vertices 1450, 930, 400, 10 returned 54.36 km with 7 m maximum snap. All 545 track and 546 agency samples were within 10 m of the other line. This is an open-ended ride between two SR 260 junctions. The ADOT schedule above lists December 31, 2026 closures with earlier restrictions possible. Hold for verified seasonal access and two licensed photos. No import or count.

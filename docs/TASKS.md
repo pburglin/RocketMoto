@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### North Rim and winter guidance · 21:32 Arizona
+
+RM-003, 107, 301. [ADOT and park GIS](road-evidence.md#north-rim-highway-and-park-road--december-24-2026-arizona) account for the full North Rim path. Added dated SR 67 and Swift Trail winter guidance. New offline packs show reviewed guidance even when public conditions are unavailable. Refresh older downloads. Chrome fixtures at 390 and 1366 px verified both notices in details, saved cards and offline Ride Mode. Cold restart and GPS recovery passed separately. 491 tests, typecheck, build and offline release check passed. RM-001 Big Lake geometry checked, awaiting access and photos. No production changes.
+
 ### White Mountains · 21:29 Arizona
 
 RM-001, 003. [Morenci–Alpine and Pinetop–Eagar](catalog/README.md#white-mountains-and-coronado-trail--december-24-2026) passed local import twice and Chrome at 390 and 1366 px with four credits, 15 Maps stops and 5,331 GPX points. Hold the Clifton bend for independent evidence. Aggregate local query matched 46 titles to 46 routes, 46 stages, 46 caches, 74 photos and 138 tags. Fourteen Arizona proposals are staged. 486 tests, typecheck, build and offline release check passed. Production unchanged.
