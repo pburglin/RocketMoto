@@ -4,7 +4,7 @@
     "title": "Veluwe via Otterlo and Elspeet",
     "highway": "N304 / N310",
     "description": "Follow the wooded approach to Hoenderloo and Otterlo. Turn north through Harskamp and continue past Garderen toward Elspeet.",
-    "accessNote": "Watch for wildlife near the forest edges. Check N310 works around Uddel before departure.",
+    "accessNote": "In Elspeet, follow Nunspeterweg northbound and Nachtegaalweg southbound. Watch for wildlife near forest edges and check N310 works before departure.",
     "surface": "paved",
     "difficulty": "Moderate",
     "start": {
@@ -29,8 +29,12 @@
         "lng": 5.701231
       },
       {
-        "lat": 52.245951,
-        "lng": 5.751929
+        "lat": 52.2455,
+        "lng": 5.74993
+      },
+      {
+        "lat": 52.29796,
+        "lng": 5.78484
       },
       {
         "lat": 52.310309,
@@ -46,7 +50,9 @@
       "https://stradamotoren.nl/blog/dwars-over-de-veluwe-motorroute/",
       "https://www.gelderland.nl/wegwerkzaamheden/n310",
       "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken"
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?bbox=5.778,52.293,5.791,52.303&limit=1000&f=json",
+      "https://www.gelderland.nl/wegwerkzaamheden/n310-uddel-groot-onderhoud-en-verbeteringen-voor-verkeersveiligheid"
     ],
     "photos": [
       {
@@ -80,7 +86,7 @@
       "state": "NL",
       "surface": "paved",
       "difficulty": "Moderate",
-      "roadNotes": "Watch for wildlife near the forest edges. Check N310 works around Uddel before departure.",
+      "roadNotes": "In Elspeet, follow Nunspeterweg northbound and Nachtegaalweg southbound. Watch for wildlife near forest edges and check N310 works before departure.",
       "waypoints": [
         {
           "lat": 52.16742,
@@ -103,8 +109,12 @@
           "lng": 5.701231
         },
         {
-          "lat": 52.245951,
-          "lng": 5.751929
+          "lat": 52.2455,
+          "lng": 5.74993
+        },
+        {
+          "lat": 52.29796,
+          "lng": 5.78484
         },
         {
           "lat": 52.310309,
@@ -120,7 +130,9 @@
         "https://stradamotoren.nl/blog/dwars-over-de-veluwe-motorroute/",
         "https://www.gelderland.nl/wegwerkzaamheden/n310",
         "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken"
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?bbox=5.778,52.293,5.791,52.303&limit=1000&f=json",
+        "https://www.gelderland.nl/wegwerkzaamheden/n310-uddel-groot-onderhoud-en-verbeteringen-voor-verkeersveiligheid"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Otterloseweg south of Apeldoorn",
@@ -337,9 +349,10 @@
         {
           "id": "elspeet-nunspeterweg",
           "label": "One-way section in Elspeet",
-          "description": "The saved track follows Nunspeterweg north from Stakenbergweg. Southbound traffic takes a different path through Elspeet. Follow posted signs and avoid tracing the reversed GPX through this section."
+          "description": "Between Stakenbergweg and the northern junction, follow Nunspeterweg northbound or Nachtegaalweg southbound. Use the track for your direction and follow posted signs."
         }
-      ]
+      ],
+      "direction": "either"
     }
   },
   {

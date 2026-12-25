@@ -1122,5 +1122,90 @@
       "distanceKm": 25.38,
       "durationMinutes": 26
     }
+  },
+  {
+    "title": "Veluwe via Otterlo and Elspeet",
+    "waypoints": [
+      {
+        "lat": 52.16742,
+        "lng": 5.90466
+      },
+      {
+        "lat": 52.138124,
+        "lng": 5.885918
+      },
+      {
+        "lat": 52.125433,
+        "lng": 5.865214
+      },
+      {
+        "lat": 52.118474,
+        "lng": 5.763489
+      },
+      {
+        "lat": 52.199538,
+        "lng": 5.701231
+      },
+      {
+        "lat": 52.2455,
+        "lng": 5.74993
+      },
+      {
+        "lat": 52.29796,
+        "lng": 5.78484
+      },
+      {
+        "lat": 52.310309,
+        "lng": 5.788079
+      },
+      {
+        "lat": 52.36498,
+        "lng": 5.7846
+      }
+    ],
+    "hash": "143398d9ae95bce4a5d46377d6b52f96e73428e4c3da8395beb31cd7990b60bb",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 52.36498,
+          "lng": 5.7846
+        },
+        {
+          "lat": 52.310309,
+          "lng": 5.788079
+        },
+        {
+          "lat": 52.29761,
+          "lng": 5.78348
+        },
+        {
+          "lat": 52.2455,
+          "lng": 5.74993
+        },
+        {
+          "lat": 52.199538,
+          "lng": 5.701231
+        },
+        {
+          "lat": 52.118474,
+          "lng": 5.763489
+        },
+        {
+          "lat": 52.125433,
+          "lng": 5.865214
+        },
+        {
+          "lat": 52.138124,
+          "lng": 5.885918
+        },
+        {
+          "lat": 52.16742,
+          "lng": 5.90466
+        }
+      ],
+      "polyline": "cpr~Hwxhb@x@[RINE`@Ov@[p@WTETG@?DCZI^MRGVGXIPEPEH?D@@FDDBBD@F@BADCDEBG@G@I?I?IBATExAWPCDA?H@F@DBDBD@BD@B@D?DABABEDGBG?KFARCP?N?NAXCL@NBVDt@Ln@Fl@AtCSnAKrBOfF]xCY`BSPEfEi@`Ca@r@M|Cu@vFuAtCq@dBa@lCk@dBa@tAMbCMpEUzCM`CMvAGdESvAGzAIpDQl@A~AGvAGp@EZ?~EYhCMlFUnESF?rFWxIa@dAE~Mm@d@AnI]jCOnCMvAGrAGxCMTAf@AnBKR?dAEhCM~AGxEQvGYh@Ap@?v@BhADj@BdCJrDNxAJj@Hj@JlEjAND`Cp@jCr@FBXFnD`AlD`AnD~@nD~@bEfAB@tCt@nD~@nD~@~Ab@lAZnD|@tFvA~A^TFx@RhBd@fAV\\HD@ZFf@Hd@FxAHr@B^Bn@D`BHfETtBL`@Bz@Dd@ZDD@DHLN^b@nAXb@jAnA`BnBhAv@LPHHP\\Mp@Mx@SvBe@|ECXiBpRC`@Cf@GzArAf@D@tChAr@VbBp@pAf@r@VRDP@P?XETGrAq@lAi@VKNCL?|@BjBJJ@D@DDFLD@~@Hl@@?t@@fAD\\Hv@RnBZtC|@~Ix@|H`@`EPfBr@dIf@bGn@fHBTr@xHbBfRv@dJz@fJfAvLf@|F@Jz@vJ\\pDf@tFp@pHBZ^vDdB~Rl@xG\\zDL~AHz@@V@Z?jA?|@?T@XBLBJDJHNDHn@p@b@l@Tb@FJHVBJRtB\\tDh@rFJdADVFr@BXBL@HBBDDLBNCb@Gb@CP?fB\\|@V`VfGxEjAvMdDRTJVjBpHPl@JVDTHRHTAL?L@JDJDFF@D?DADEDI@K@MAMH[FODURa@bB_D~BsDfBiC~GqH`YeYHIHIhUiUzDyDvL_MjAiAx@o@fBqAz@i@nB{@v@Qn@Qz@SDC@D@B@B@BB@@BB?B@B?@?BABABA@CBC@C@E@E?E?EXIDCJCvAe@JGr@O`Ds@fN{CHCfJqBxDu@xCu@ZCd@Mh@Qh@YTKd@YTSVSh@k@\\]BEZa@Xa@Zg@Zi@NYRg@Xu@JYJ[J]H[DYh@oBl@kBHU@?@@B?B?BABA@A@CNVHNDPLzA?DD^DZBXDPBNPv@XjAJ\\XhAZfA~@|C`@tAh@bBv@rCf@fBXfAXjAh@~Bh@~Bh@`Cf@`C`@nBl@vC\\`BZ`BDRj@`Dp@rD`ApF~@jFpAhHn@pD|AvI@Fd@nCb@`Cf@~BJd@H^R|@V|@T|@p@zBd@~A\\hAV|@Lb@Pj@Nh@X`AZfANd@Rh@LTPTPPNLPFRDj@D`@HTHNJTZTb@L^Jn@Fr@Bp@HxFBv@Fz@Dd@Jt@Jn@Lr@Rv@Nf@Vv@Zp@l@lAl@rAn@pAz@hBLXRb@\\t@P^Td@l@tAPn@p@~BFPFVFRDh@APGf@[nAMh@Oh@ZX|Al@ZLb@PVLZLXJNJRJb@VbBhAlAv@f@^~@d@fB^NDTHJNPLJFPDjA|@^Xl@f@fA~@hDvCfAz@p@b@XNPHb@Nb@Lz@N~Gr@pALbBLhEJpL\\j@Bj@@bBFtADL?N@|BJ|GZbAJfAVlAh@x@j@nBbB~AvARJJDFBRDD@H?HANELEPGBHDDFBF?FCDGBKBK?MNMLIJE\\KP?P?rG`@r@BnBAfDGn@EbABvE^zARrAVdCl@|Af@|Al@bChA|@f@x@h@xBvAxQhMdB`AjBz@vAl@lBr@h@Pv@`@VJ?B@F@F@FBDDDFBD?HABCBCBID?D?NBJBPDND`@PNFd@NLDLBJBLBZBX@r@Bt@?jCMb@Ed@Iv@Mt@On@QnBq@zBcAhC}ALIrBsAfAs@PMPKFGZSjAs@xAeArDoCx@q@xHeFrBiAlB{@~DgAzAS~@IjAKxZPzq@VvPLhD?v@@n@Gr@GtASx@OdAYrBw@jAi@fAm@`Am@jA{@hAcAxBaCn@u@nAcBRc@p@gAlA}BbBuDhJkS^o@`@gAX_AHWBEH@HCHKBO@QCON_@r@_BRo@`Tif@r@cBtQ_b@nIoRxBiFjAqCHQjAuC`AyBlBkDbJwOpA{Bp@iA|@}AxBgDdD_FpAaBjIuHxAuAfCgCxE_FAEEIACCERkBp@iFPkAh@{C^uDVeCl@aGDSJItAWFEDGBM@WUyL?eA?SF{ADsAJu@jAgFdAuFJUz@iAj@w@FS@IAGEQ@a@D]DQZ_@|@eAN[RaAJ_@TYf@c@|@s@rJuDb@[d@i@tAqBVSVGdBIz@AfAFd@Gf@KX?NHdA`CrAhCjBdAFDJd@d@jGj@`Hd@bFRbCFd@p@tDb@nC\\jBjBsBBC~FeGx@{@nBiBt@o@v@k@VSFCxByApAcAJIrAaAFE^]~@_AdBcBhAeAFGj@g@f@c@^Yh@]xA{@zD}BzByAvA_A`C_BhCkBdAs@fD{Bb@Yt@YdAYnBc@REnCq@vCs@xEiAbAUbA]hCaAJGbA[r@OTEdAO?Y@_K@]AuEAkICcH?{ACeIA_@CAcCqAyBgA}A{@}Ay@_@U[WYY]c@SWWc@Sa@s@oA{@gBoByDcEkIwBiEaCwE}BqEwBsEkBgEwDsIcBuDg@gAoCeGaBsDqBqEm@uAeA_C_@eAQg@Mg@Qy@Ku@Gu@Gw@Em@Cm@CeAC_AAmACuDCqDAiBAcICgI?}K?eE@eF?y@@eGBgI@cH?{AAyBAcAC{@IaCIkBS_DW{DMeBs@}KEu@_@yEKcBUsB_@iCk@iEgAkHeAcHu@cFc@oC]cCy@mGaAiIe@wDy@qHgAsJy@cHy@qH_AeIGm@q@}FQmBS{BCc@C_@Ae@Ag@CaH@uC@sAJwBPcFRmE^eKr@wQVgHXiHPgEPgEv@qQPmDJkAHcAT}BVmBTqABOb@wBZyAb@_CN{@N{@T}ANuAN_BLiCDyB?_CI{BGoAUoBY{AGSEQ[cA[w@Yg@Wc@UYk@s@YWk@m@qAqAuBuBsByB]]g@a@e@a@e@W}@e@oAe@gASy@MsAIiAMy@Gw@Gw@GcAMm@Mi@Qe@O_Ae@{@k@y@q@q@q@y@_AIISUSSSWGIeBmB_CoCsEeF_BiBcBmBo@g@k@]}@a@w@M_@I[A_CK}GYM?cPk@{Ka@kACeADe@HeARsDpAmC`AyBp@i@Fi@Bu@@m@IEAo@UwAw@kAaA{AsAyA{AgDgD_FwEMMqGgGqGgGyDuDqDkD}ByBcAaAmAyAqCuDoCwDeEyFeEuFuGaJgCgDiCqDi@u@eEuF}AyB",
+      "distanceKm": 50.18,
+      "durationMinutes": 53
+    }
   }
 ]

@@ -203,3 +203,21 @@ test('each reverse catalog entry resolves only for the matching forward route an
     assert.equal(await resolveReverseRoad(edited, road, {}), null);
   }
 });
+
+test('Elspeet pins and tracks use the correct side of the one-way pair', async () => {
+  const { default: [draft] } = await import('../docs/catalog/netherlands-veluwe-ijssel.json', { with: { type: 'json' } });
+  const route = { title: draft.title, waypoints: draft.details.waypoints };
+  const geometry = decodePolyline5(draft.roadCache.polyline);
+  const resolved = await resolveReverseRoad(route, { ...draft.roadCache, geometry, provider: 'OSRM' }, {});
+  assert.ok(resolved);
+  const nunspeterweg = { lat: 52.29796, lng: 5.78484 };
+  const nachtegaalweg = { lat: 52.29761, lng: 5.78348 };
+  for (const path of [route.waypoints, geometry]) {
+    assert.ok(path.some(p => haversineKm(p, nunspeterweg) < 0.005));
+    assert.ok(path.every(p => haversineKm(p, nachtegaalweg) > 0.05));
+  }
+  for (const path of [resolved.waypoints, resolved.road.geometry]) {
+    assert.ok(path.some(p => haversineKm(p, nachtegaalweg) < 0.005));
+    assert.ok(path.every(p => haversineKm(p, nunspeterweg) > 0.03));
+  }
+});

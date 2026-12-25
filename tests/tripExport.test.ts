@@ -467,7 +467,7 @@ const REQUIRED_REVERSE_TITLES = [
   netherlandsHighways[0].title,
   netherlandsHighways[1].title,
   netherlandsHighways[2].title,
-  netherlandsVeluweIjssel[1].title,
+  ...netherlandsVeluweIjssel.map(row => row.title),
   nevadaSr225[0].title,
   utahLittleCottonwood[0].title,
 ];
