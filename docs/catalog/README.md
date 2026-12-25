@@ -911,3 +911,13 @@ Compared all 14 Utah tracks with [UDOT ALRS](https://services.arcgis.com/pA2nEVn
 | [Moki Dugway](https://rocketmoto.us/routes/ed55d92b-6c39-4930-9d28-e45805a50836) | 0261PM / 2360 | 47.3–47.6 | 47.4258, 163.1/162.6, 8 |
 
 The Flaming Gorge and Sheep Creek tracks share the US 191 bend at 40.86425, −109.48288. Sheep Creek reaches it before SR 44. The Colorado River turn is outside the reviewed return leg. Track length and displayed distance differ by less than 80 m on each ride. Reversal uses the displayed route length.
+
+### Airline Highway from Hollister · December 25, 2026
+
+[CA 25](california-ca25.json) follows the [Pashnit motorcycle itinerary](https://www.pashnit.com/ca-highway-25) from Union Road through Tres Pinos to CA 198. The source describes pavement, rural fuel gaps and heat. [Caltrans](https://roads.dot.ca.gov/roadscell.php?roadnumber=25) reported no restrictions at review. Check conditions before departure. The ride stays on CA 25 at CA 146 and Bitterwater Road. No park entrance or unpaved side trip is included.
+
+Both OSRM directions measured 96,669 m. All 2,082 vertices agree after reversal, with no U-turns, off-highway legs or 350 m corridor flags against 441 public rides. The zoom 12 terrain profile has 388 samples and an estimated peak of 1,869 ft. Leave difficulty and surface percentages unset.
+
+The [road photo](https://commons.wikimedia.org/wiki/File:View_of_I-25_-_panoramio.jpg) is titled I-25. Its recorded location (36.647804, −121.236906) is within 4 m of the CA 25 line. The image shows a two-lane ranch road. The [Bear Valley School photograph](https://commons.wikimedia.org/wiki/File:Bear_Valley_School_-_Pinnacles_NP_California.jpg) is approximately 42 m from the line. Measured with 100 subdivisions per decoded segment. Both images passed visual review and Commons metadata checks.
+
+[Maricopa Highway](research/ojai-ca33.json) remains separate and unpublished. Caltrans reported winter equipment requirements on the mountain segment. The research file retains two reviewed highway photographs, the rider source and 365 elevation samples for recheck.
