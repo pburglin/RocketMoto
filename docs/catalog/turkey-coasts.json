@@ -118,7 +118,7 @@
     "title": "Anamur to Silifke via Aydıncık",
     "highway": "D400",
     "description": "Leave Anamur to the east and follow the coastal highway past Bozyazı and Aydıncık. Continue through the tunnels toward Silifke.",
-    "accessNote": "Check for construction diversions and tunnel restrictions. The route does not follow every old cliff road. Check KGM road notices before riding.",
+    "accessNote": "KGM reported controlled traffic near Soğuksu Tunnel between Aydıncık and Gözce on Dec 25, 2026. Follow posted signs. Recheck tunnel restrictions and KGM road notices before riding.",
     "surface": "paved",
     "difficulty": "Moderate",
     "start": {
@@ -153,7 +153,8 @@
     },
     "sources": [
       "https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride",
-      "https://yol.kgm.gov.tr/kapaliyollar/"
+      "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+      "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
     ],
     "photos": [
       {
@@ -187,7 +188,7 @@
       "state": "TR",
       "surface": "paved",
       "difficulty": "Moderate",
-      "roadNotes": "Check for construction diversions and tunnel restrictions. The route does not follow every old cliff road. Check KGM road notices before riding.",
+      "roadNotes": "KGM reported controlled traffic near Soğuksu Tunnel between Aydıncık and Gözce on Dec 25, 2026. Follow posted signs. Recheck tunnel restrictions and KGM road notices before riding.",
       "waypoints": [
         {
           "lat": 36.082267,
@@ -220,7 +221,8 @@
       ],
       "sources": [
         "https://tornanty.com/motorcycle-routes/cilician-coast/alanya-gazipasa-anamur-silifke-motorcycle-ride",
-        "https://yol.kgm.gov.tr/kapaliyollar/"
+        "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+        "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Anamur",
@@ -232,7 +234,7 @@
     "title": "Cide to Sinop via İnebolu and Ayancık",
     "highway": "D010",
     "description": "Follow D010 east through the bends of the western Black Sea coast. Pass İnebolu, Abana and Ayancık before the approach to Sinop.",
-    "accessNote": "KGM reported controlled traffic between km 38 and 41 on the İnebolu–Abana–Çatalzeytin section from October 2026. Recheck works and landslide closures. Check KGM road notices before riding.",
+    "accessNote": "KGM reported a landslide closure at km 16–17 on section 010-11 between İnebolu and Abana on Dec 25, 2026. Do not ride until KGM confirms reopening.",
     "surface": "paved",
     "difficulty": "Technical",
     "start": {
@@ -267,7 +269,8 @@
     },
     "sources": [
       "https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/",
-      "https://yol.kgm.gov.tr/kapaliyollar/",
+      "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+      "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama",
       "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollarYeni.aspx?Bolge=15"
     ],
     "photos": [
@@ -302,7 +305,7 @@
       "state": "TR",
       "surface": "paved",
       "difficulty": "Technical",
-      "roadNotes": "KGM reported controlled traffic between km 38 and 41 on the İnebolu–Abana–Çatalzeytin section from October 2026. Recheck works and landslide closures. Check KGM road notices before riding.",
+      "roadNotes": "KGM reported a landslide closure at km 16–17 on section 010-11 between İnebolu and Abana on Dec 25, 2026. Do not ride until KGM confirms reopening.",
       "waypoints": [
         {
           "lat": 41.900593,
@@ -335,7 +338,8 @@
       ],
       "sources": [
         "https://motorider.tr/rotalar/amasra-sinop-sahil-yolu/",
-        "https://yol.kgm.gov.tr/kapaliyollar/",
+        "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+        "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama",
         "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/CalismaYapilanYollarYeni.aspx?Bolge=15"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
@@ -454,7 +458,7 @@
     "title": "Gökova plain to the Fethiye approach",
     "highway": "D400",
     "description": "Follow D400 past Köyceğiz, Dalaman and Göcek to the northern approach to Fethiye. The highway alternates between lowland stretches and forested hills.",
-    "accessNote": "Check the Göcek tunnel motorcycle toll and current access. Allow for resort traffic. Check KGM road notices before riding.",
+    "accessNote": "On Dec 25, 2026, KGM reported two-way traffic on one carriageway near Ortaca. Follow posted signs if they differ from GPS directions. Check the Göcek tunnel motorcycle toll, current access and KGM road notices before riding.",
     "surface": "paved",
     "difficulty": "Moderate",
     "start": {
@@ -485,7 +489,8 @@
     },
     "sources": [
       "https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi",
-      "https://yol.kgm.gov.tr/kapaliyollar/",
+      "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+      "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama",
       "https://www.muglagazetesi.com.tr/fethiye-haberleri/fethiye-dalaman-hattini-kullananlar-dikkat-gocek-tunelinde-yeni-213803h"
     ],
     "photos": [
@@ -520,7 +525,7 @@
       "state": "TR",
       "surface": "paved",
       "difficulty": "Moderate",
-      "roadNotes": "Check the Göcek tunnel motorcycle toll and current access. Allow for resort traffic. Check KGM road notices before riding.",
+      "roadNotes": "On Dec 25, 2026, KGM reported two-way traffic on one carriageway near Ortaca. Follow posted signs if they differ from GPS directions. Check the Göcek tunnel motorcycle toll, current access and KGM road notices before riding.",
       "waypoints": [
         {
           "lat": 37.035542,
@@ -549,7 +554,8 @@
       ],
       "sources": [
         "https://dayimotor.com.tr/bolgeler/fethiye-motosiklet-servisi",
-        "https://yol.kgm.gov.tr/kapaliyollar/",
+        "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+        "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama",
         "https://www.muglagazetesi.com.tr/fethiye-haberleri/fethiye-dalaman-hattini-kullananlar-dikkat-gocek-tunelinde-yeni-213803h"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",

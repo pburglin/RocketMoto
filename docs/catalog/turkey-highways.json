@@ -534,13 +534,15 @@
       "lng": 26.310032
     },
     "description": "Follow the old İzmir–Çeşme road west past the Gülbahçe junction toward Çeşme. The route finishes inland from the harbour.",
-    "accessNote": "Stay on D300 at motorway junctions. Check navigation before departure to avoid a reroute onto O-32.",
+    "accessNote": "Stay on D300 at motorway junctions. Check navigation before departure to avoid a reroute onto O-32. Check KGM road notices before riding.",
     "surface": "paved",
     "difficulty": "Moderate",
     "sources": [
       "https://www.youtube.com/watch?v=Y5DZ36WzeOA",
       "https://www.openstreetmap.org/#map=11/38.307/26.512",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+      "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
     ],
     "photos": [
       {
@@ -574,7 +576,7 @@
       "state": "TR",
       "surface": "paved",
       "difficulty": "Moderate",
-      "roadNotes": "Stay on D300 at motorway junctions. Check navigation before departure to avoid a reroute onto O-32.",
+      "roadNotes": "Stay on D300 at motorway junctions. Check navigation before departure to avoid a reroute onto O-32. Check KGM road notices before riding.",
       "waypoints": [
         {
           "lat": 38.321673,
@@ -604,7 +606,9 @@
       "sources": [
         "https://www.youtube.com/watch?v=Y5DZ36WzeOA",
         "https://www.openstreetmap.org/#map=11/38.307/26.512",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://www.turkiye.gov.tr/karayollari-trafige-kapali-yol-sorgulama",
+        "https://www.turkiye.gov.tr/karayollari-calisma-yapilan-yol-sorgulama"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "West of Urla",

@@ -169,7 +169,7 @@ To verify a physical iPhone, save the route in a regular Safari tab. Use the sam
 
 For an airplane-mode check, stay parked. When calls and data can safely be interrupted, turn on Airplane Mode, turn off Wi-Fi and reload the same Safari tab. Open Ride Mode, check the track and restore connectivity promptly. Keep GPS off unless testing it separately. A reload does not test a cold launch after quitting Safari.
 
-Run `node scripts/test-offline-restart.cjs` with Chrome installed and Playwright on NODE_PATH to simulate an interrupted update, stop the local preview and launch a fresh browser process offline using the saved test profile. This is a desktop browser simulation. Repeat airplane-mode and GPS checks on physical supported devices.
+Run `node scripts/test-offline-restart.cjs` with Chrome installed and Playwright on NODE_PATH to simulate an interrupted update, stop the local preview and launch a fresh browser process offline using the saved test profile. Set `RM_WEBKIT=1` to run the same checks with Playwright WebKit installed. Both engines check interrupted updates, service worker recovery, GPS loss and retry at mobile and desktop widths. These tests use simulated positions. Repeat airplane-mode and GPS checks on physical supported devices.
 
 ## 7. Backup and rollback
 

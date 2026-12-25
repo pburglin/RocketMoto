@@ -1,17 +1,42 @@
-// RM-301. Run with Chrome and Playwright on NODE_PATH. Uses a disposable local demo.
-const { chromium } = require('playwright');
+// RM-301. Run with Chrome and Playwright on NODE_PATH. Set RM_WEBKIT=1 for WebKit. Uses a disposable local demo.
+const { chromium, webkit } = require('playwright');
 const { createHash } = require('node:crypto');
 const assert = require('node:assert/strict');
 const { mkdtempSync, readFileSync, rmSync } = require('node:fs');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
 
+const useWebkit = process.env.RM_WEBKIT === '1';
+
 async function launch(profile, width, offline) {
-  const ctx = await chromium.launchPersistentContext(profile, {
-    channel: 'chrome', viewport: { width, height: 844 }, offline,
-    args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],
-  });
+  const ctx = useWebkit
+    ? await webkit.launchPersistentContext(profile, {
+        viewport: { width, height: 844 },
+        offline,
+        acceptDownloads: true,
+      })
+    : await chromium.launchPersistentContext(profile, {
+        channel: 'chrome',
+        viewport: { width, height: 844 },
+        offline,
+        args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],
+      });
   ctx.setDefaultTimeout(7000);
+  if (useWebkit) {
+    // WebKit does not support Chromium's --host-resolver-rules flag; block non-local traffic explicitly.
+    await ctx.route('**/*', route => {
+      const requestUrl = route.request().url();
+      if (requestUrl.startsWith('data:') || requestUrl.startsWith('blob:')) {
+        return route.continue();
+      }
+      try {
+        if (new URL(requestUrl).hostname === '127.0.0.1') {
+          return route.continue();
+        }
+      } catch {}
+      return route.abort('failed');
+    });
+  }
   await ctx.addInitScript(() => {
     window.watches = [];
     Object.defineProperty(navigator, 'geolocation', { value: {
@@ -210,7 +235,12 @@ async function checkGps(page, offline) {
       assert.ok((xml.match(/<trkpt /g) || []).length >= 6);
       await ctx.close();
       ctx = null;
-      console.log('Offline restart and GPS recovery passed at', width);
+      console.log(
+        useWebkit
+          ? 'WebKit offline restart and GPS recovery passed at'
+          : 'Offline restart and GPS recovery passed at',
+        width,
+      );
     }
   } finally {
     await ctx?.close();
