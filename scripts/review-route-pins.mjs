@@ -195,7 +195,7 @@ function evaluateDirection(origPoints, origTotal, origFracs, expectedPins, respo
  * @param {number[]} indexes - Strictly increasing pin indexes (2..6, incl. 0 and last).
  * @param {object} forward - OSRM response object for forward pin order.
  * @param {object} reverse - OSRM response object for reverse pin order.
- * @returns {{ok: boolean, forward: {maxOffsetMeters: number, lengthRatio: number}, reverse: {maxOffsetMeters: number, lengthRatio: number}}}
+ * @returns {{ok: boolean, forward: {ok: boolean, maxOffsetMeters: number, lengthRatio: number}, reverse: {ok: boolean, maxOffsetMeters: number, lengthRatio: number}}}
  */
 export function reviewRoutePins(polyline, indexes, forward, reverse) {
   const origForward = decodeRequiredPolyline(polyline, 'polyline');
@@ -213,7 +213,7 @@ export function reviewRoutePins(polyline, indexes, forward, reverse) {
 
   return {
     ok: fwd.ok && rev.ok,
-    forward: fwd.result,
-    reverse: rev.result,
+    forward: { ...fwd.result, ok: fwd.ok },
+    reverse: { ...rev.result, ok: rev.ok },
   };
 }

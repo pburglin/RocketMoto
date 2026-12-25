@@ -249,23 +249,27 @@ export function reviewedRoadGuidance(
   if (Object.prototype.hasOwnProperty.call(reviewedRoutePins, route.id)) {
     const entry = reviewedRoutePins[route.id];
     if (route.title !== entry.title) return null;
-    if (!matchesReviewedWaypoints(route.waypoints, entry.waypoints)) {
+    const expected = entry.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }));
+    const matchesForward = Boolean(route.waypoints && waypointsMatchExact(route.waypoints, expected));
+    const matchesReversed = Boolean(route.waypoints && waypointsMatchExact(route.waypoints, [...expected].reverse()));
+    if (!matchesForward && !matchesReversed) {
       // A saved-pin edit must not suppress the broader NPS seasonal alert.
       const prior = existingReviewedRoadGuidance(route);
       return prior ? { ...prior, hideReviewedPins: true } : null;
     }
+    const hideReviewedPins = Boolean(entry.forwardOnly && !matchesForward && matchesReversed);
     const existing = existingReviewedRoadGuidance(route);
-    if (existing) {
-      return {
-        ...existing,
-        text: existing.text.includes(entry.notice) ? existing.text : `${existing.text} ${entry.notice}`,
-      };
-    }
-    return {
-      reviewedAt: REVIEWED_ROUTE_PINS_AT,
-      text: entry.notice,
-      sources: [],
-    };
+    const base: RoadGuidance = existing
+      ? {
+          ...existing,
+          text: existing.text.includes(entry.notice) ? existing.text : `${existing.text} ${entry.notice}`,
+        }
+      : {
+          reviewedAt: REVIEWED_ROUTE_PINS_AT,
+          text: entry.notice,
+          sources: [],
+        };
+    return hideReviewedPins ? { ...base, hideReviewedPins: true } : base;
   }
   return existingReviewedRoadGuidance(route);
 }

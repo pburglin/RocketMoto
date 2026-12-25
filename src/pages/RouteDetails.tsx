@@ -703,8 +703,9 @@ export function RouteDetails() {
     );
   }
 
+  const activeRoute = displayRoute ?? route;
   const stats = getRouteStats(route);
-  const guidance = reviewedRoadGuidance(route);
+  const guidance = reviewedRoadGuidance(activeRoute);
   const creator = state.users.find((u) => u.id === route.createdBy);
   const isAuthor = activeUser?.id === route.createdBy;
   const comments = state.comments.filter((c) => c.routeId === route.id);
@@ -714,7 +715,6 @@ export function RouteDetails() {
   const difficultyLabel = formatDifficultyLabel(route.difficulty);
   const metaLine = formatRouteMeta([normalizeDisplayText(route.region), surfaceLabel, difficultyLabel]);
 
-  const activeRoute = displayRoute ?? route;
   const isOneWayRoute = (provenance.direction ?? route.direction) === 'one_way';
   const reversedWarningText = isOneWayRoute
     ? 'This route is marked one-way. Reversed one-way roads and access are not verified.'

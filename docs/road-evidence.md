@@ -299,3 +299,31 @@ For the remaining 26 routes with missed waypoints, keep endpoints, take the clos
 The earlier proximity check missed a loop-order error. Although all but 13 original vertices were present on the reverse preview, the route reached the two branches in the wrong order. The maximum ordered difference was 2,299 m. Replacing the shared approach pins with vertices 1027 and 1228 corrected the loop but left a 113 m difference in town. Dropping vertex 1196 shortened the loop by about 5 km.
 
 The revised sequence is 0, 42, 1027, 1196, 1228, 1898. Split into legs of five and two points with the fifth pin shared. Reverse the full sequence before splitting for the opposite direction. Both joins matched exactly. Joined previews scored 0 m forward and 11.74 m reverse at worst, rounded up. Walker Lake and Rucker retained exact matches under the ordered screen. These results supersede the New Castle indexes in the earlier comparison.
+
+## Directional pin review · December 25, 2026
+
+Rechecked the 19 held tracks with alternative shaping points. The table reports the chosen zero-based vertices and maximum ordered offsets in meters rounded up. Each offered direction passed the same OSRM driving screen with snaps within 20 m, ordered alignment within 100 m and length within 2% of the saved track. The reverse column shows the result for the same pins in reverse order. Only Geiger Grade and Carroll Summit passed both ways.
+
+| Ride | Indexes | Forward (m) | Reverse (m) |
+|---|---|---:|---:|
+| Columbus to FDR State Park Loop | 0, 85, 216, 697, 895 | 22 | 7071 |
+| Johns Mountain to Cloudland Canyon | 0, 383, 781, 1024, 1341 | 0 | 195 |
+| Harriman State Park | 0, 377, 606, 704, 848 | 0 | 3126 |
+| Geiger Grade | 0, 17, 65, 386, 775 | 0 | 94 |
+| Carroll Summit (NV-722) | 0, 509, 512, 516, 809 | 1 | 1 |
+| Route des Cretes (Vosges Mountains) | 0, 828, 1471, 2665, 3596 | 0 | 234 |
+| Dordogne Valley Scenic Run (Sarlat to Rocamadour) | 0, 562, 1190, 1653, 2522 | 0 | 5829 |
+| Atlantic Highway (A39, Barnstaple to Bude) | 0, 392, 881, 1258, 1891 | 0 | 1647 |
+| Zeeland Bridge & Oosterschelde Causeway | 0, 180, 286, 398, 834 | 0 | 1045 |
+| Tizi n'Test Pass (Asni to Taroudant) | 0, 4609, 7305 | 0 | 367 |
+| Gallipoli Peninsula (Eceabat to Cape Helles) | 0, 377, 711, 892, 1315 | 1 | 3071 |
+| Mardin to Midyat (Mesopotamian Plains) | 0, 432, 758, 1028, 1274 | 0 | 6955 |
+| Yangshuo Li River & Ten-Mile Gallery | 0, 307, 448, 860, 1323 | 0 | 3503 |
+| Berastagi to Parapat (Simarjarunjung Ridge) | 0, 928, 1768, 3209, 4227 | 0 | 798 |
+| Lombok Mandalika & South Coast | 0, 200, 424, 579, 757 | 0 | 1172 |
+| Gorges du Tarn (Florac to Millau) | 0, 1377, 2346, 3312, 4238 | 0 | 135 |
+| Mutianyu Great Wall Run (Huairou, Beijing) | 0, 94, 177, 423, 519 | 0 | 1870 |
+| Borobudur & Menoreh Hills (Central Java) | 0, 274, 487, 883 | 0 | 2159 |
+| Soreang to Kawah Putih (Ciwidey) | 0, 8, 1251, 1561, 1566 | 1 | 891 |
+
+Keep original destinations, geometry and GPX points. Hide the alternate link on reverse for the 17 failed previews. Preserve warnings in both directions. These tests measure track reproduction only. Google Maps can choose different roads. Destination intent, road conditions and motorcycle access remain unconfirmed.

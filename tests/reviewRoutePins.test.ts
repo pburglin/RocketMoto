@@ -86,6 +86,8 @@ test('reversed direction mismatch fails when reverse response runs forward', () 
   assert.equal(res.ok, false);
   assert.ok(res.forward.maxOffsetMeters < 1);
   assert.ok(res.reverse.maxOffsetMeters > 1000);
+  assert.equal(res.forward.ok, true);
+  assert.equal(res.reverse.ok, false);
 });
 
 test('detour exceeding 100m offset or 2% length fails even with exact pins', () => {

@@ -189,14 +189,21 @@ test('reviewedRoutePins manifest entries guard road guidance by title and bidire
     const reversed = [...forward].reverse();
     const stale = forward.map((p, i) => (i === 0 ? { lat: p.lat + 0.001, lng: p.lng } : p));
 
+    const forwardOnly = entry.forwardOnly;
     const forwardGuidance = reviewedRoadGuidance({ id, title: entry.title, waypoints: forward });
     assert.ok(forwardGuidance, `expected guidance for ${id} (${entry.title})`);
     assert.ok(forwardGuidance.text.includes(entry.notice), `expected notice in guidance for ${id}`);
+    assert.equal(forwardGuidance.hideReviewedPins, undefined, `expected visible pins on forward order for ${id}`);
 
     const reverseGuidance = reviewedRoadGuidance({ id, title: entry.title, waypoints: reversed });
     assert.ok(reverseGuidance, `expected reversed guidance for ${id} (${entry.title})`);
     assert.ok(reverseGuidance.text.includes(entry.notice), `expected notice in reversed guidance for ${id}`);
-    assert.deepEqual(reverseGuidance, forwardGuidance);
+    if (forwardOnly) {
+      assert.equal(reverseGuidance.hideReviewedPins, true, `expected hidden pins on reversed forwardOnly route ${id}`);
+      assert.deepEqual(reverseGuidance, { ...forwardGuidance, hideReviewedPins: true });
+    } else {
+      assert.deepEqual(reverseGuidance, forwardGuidance);
+    }
 
     const expectedSourceUrl = existingExpectedSources.get(id);
     if (expectedSourceUrl) {
