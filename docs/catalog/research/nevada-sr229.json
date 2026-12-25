@@ -1,0 +1,666 @@
+[
+  {
+    "publicationHold": "Recheck Nevada 511 SR 229 bridge work at EL 0.35–2.37 and alternate route advice before publishing.",
+    "state": "NV",
+    "highway": "SR 229",
+    "surface": "unknown",
+    "difficulty": "Unknown",
+    "title": "Halleck to Secret Pass on SR 229",
+    "start": {
+      "lat": 40.959338,
+      "lng": -115.467006
+    },
+    "via": [
+      {
+        "lat": 40.929164,
+        "lng": -115.403147
+      },
+      {
+        "lat": 40.910413,
+        "lng": -115.329427
+      },
+      {
+        "lat": 40.863956,
+        "lng": -115.30464
+      },
+      {
+        "lat": 40.862488,
+        "lng": -115.239834
+      }
+    ],
+    "end": {
+      "lat": 40.814458,
+      "lng": -115.197825
+    },
+    "description": "Ride southeast along Nevada SR 229 from Halleck, just south of I-80 exit 321, to Secret Pass between the Ruby Mountains and the East Humboldt Range. A northbound reverse option is also available.",
+    "accessNote": "Nevada 511 listed bridge work near Halleck in both directions on December 25, 2026. Consider another route and check for traffic controls and delays before departure. The highway endpoint is a routing reference, not a safe turnaround or parking area. Check Nevada 511 (nvroads.com) and mountain weather before riding.",
+    "sources": [
+      "https://nevadarider.com/rides-secret-pass/",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://www.nvroads.com/list/events/traffic"
+    ],
+    "photos": [
+      {
+        "title": "2012-10-17 007 View southeast along Nevada State Route 229 (Secret Pass Road) 11.0 miles from Interstate 80 in Elko County, Nevada.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/2012-10-17_007_View_southeast_along_Nevada_State_Route_229_%28Secret_Pass_Road%29_11.0_miles_from_Interstate_80_in_Elko_County%2C_Nevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2012-10-17_007_View_southeast_along_Nevada_State_Route_229_(Secret_Pass_Road)_11.0_miles_from_Interstate_80_in_Elko_County%2C_Nevada.jpg",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Approaching the mountains on SR 229 — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "2012-10-17 001 View southeast along Nevada State Route 229 (Secret Pass Road) 1.2 miles from Interstate 80 in Elko County, Nevada.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/2012-10-17_001_View_southeast_along_Nevada_State_Route_229_%28Secret_Pass_Road%29_1.2_miles_from_Interstate_80_in_Elko_County%2C_Nevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2012-10-17_001_View_southeast_along_Nevada_State_Route_229_(Secret_Pass_Road)_1.2_miles_from_Interstate_80_in_Elko_County%2C_Nevada.jpg",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "SR 229 near Halleck — Famartin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 33.22,
+    "durationMinutes": 38,
+    "tags": [
+      "street",
+      "scenic",
+      "mountain"
+    ],
+    "roadCache": {
+      "polyline": "}z~xFvcw_UBOLa@NYRUTQfDu@p@O|G{AxA]x@]dAm@bA{@b@c@`@i@b@o@h@cA\\}@^oANk@P}@NcA~ByUjCcW^}DRkBLcArAaNV{BTgBXaBTgAr@cD\\}ATeAZwAfDgOXoAvFaW~Kqg@h@yBl@}B|@sC^gAfAuChBcEtBsEpAoC~AoD|CsGrCoGvBaFt@qBj@gBhD{LpByH^mATu@`AcCbAwBf@{@Xg@|G{KfIoM~AgC`LqQxEuHfAeBlB}C`DeFl@aApBcD|@gBp@uAbB{DrBoF~BcGtBqFlBaFvWyq@~AeEzHgSpAwDf@gBjAqE`AcFn@iEXwBX{Cn@aIjCk[lC_\\|KksAjBqT`@qE`AqLbAyL`@uE|AgRXyDRmDPoEvAc^d@mM@QDuB@}AByDA{BAaM@yGAmCAs^@cCHkBB[B]LkANy@Lo@XmAj@iBx@oBZi@b@o@`@k@|@aAfA}@\\U|@e@|@c@bA[~@Sj@IbAIhAAn@BnFj@~BRxFl@zMrAnBTpEf@~Cb@t@LvA\\lAb@vDbBd@P^Nt@Th@Jh@FrALj@@bA?dEOnJ]fMi@rHYtMm@jBM|Ea@|BStCY~OsAdCQdCUdGm@h@CdBQnAShB]XInC_AjBu@|@c@lH{DtAq@r@a@fDcB`CsAjAs@fDoBjJaFvBoAv@g@zAmAtAqA`AeAd@k@V]jDaFtAsBlAoBf@_Af@{@nA_CbAqBhCoFz@sBx@sBrBmFp@oBzCuJj@uBLk@Ji@JcAFcA@i@@oAE_AG}@KcASqA_@{B]cBWuAKw@WyBI}@Q_CI}AUkGKyDMeCMyAQeAQq@Wy@m@oAQ[]e@c@e@i@e@YQw@a@kA_@gB_@}Ac@w@[YQm@c@k@i@_AeAUYa@q@_@s@yCcIs@gBaDmI]u@a@s@We@}BgDo@eAw@_BcAwBgB{Dm@mA}BoFo@eBc@_B]oAWqAQiAKeAIqAUyE?YOqEY}NMwHMqDE_AAcA@aA?KBW@]Hs@Nu@FWDUHYVo@Te@Xc@l@q@`@[x@g@^On@M^Ef@IxBMzAInAOTEl@Qr@Yd@Yh@_@^_@Zc@b@y@Zu@^mAPy@LwAf@_LLqBLsAT{Ar@yCt@sCP{@RsAF{@@kAAuACi@OwAO{@}@eFKaACk@?_BDu@Fo@Ji@VeAb@oAhBaE^u@|@sBBGf@eAbI}PP]d@u@b@e@j@c@PMl@Y`@OrAYh@OfD{@nAc@v@[`@W\\[f@i@^m@Vk@Xs@V{@z@}D\\iAPe@Pa@v@sAPSb@c@~@s@lBqAtGeE`Ao@n@a@`@Wj@SXKZIZG`@GVCZCd@?h@Bd@DZFZDz@ThDx@FB`ARZB`@BfADp@Ar@Ev@M~@Un@UbAg@`Ao@x@s@j@o@Z_@hC{DnCmEdBiCLQhAwAxKoMzBiCfGkHrCcDxAsAZUdAo@r@]bAa@`AW|@OhH}@tB]`@Mn@SrAk@l@[tAeAv@s@lAuAn@_Aj@}@pBaDxDkGxBiDtBiDdHaLtCsEZe@Z_@x@aAvAwA|@w@|BiBd@_@`SuOl@g@v@m@lH{FxD}CdDgCdBuApGeFbEcD",
+      "distanceKm": 33.22,
+      "durationMinutes": 38
+    },
+    "details": {
+      "direction": "either",
+      "shortTitle": "Halleck to Secret Pass on SR 229",
+      "subtitle": "SR 229 southeast from Halleck",
+      "region": "Elko County, Nevada",
+      "highway": "SR 229",
+      "state": "NV",
+      "surface": "unknown",
+      "difficulty": "Unknown",
+      "roadNotes": "Nevada 511 listed bridge work near Halleck in both directions on December 25, 2026. Consider another route and check for traffic controls and delays before departure. The highway endpoint is a routing reference, not a safe turnaround or parking area. Check Nevada 511 (nvroads.com) and mountain weather before riding.",
+      "waypoints": [
+        {
+          "lat": 40.959338,
+          "lng": -115.467006
+        },
+        {
+          "lat": 40.929164,
+          "lng": -115.403147
+        },
+        {
+          "lat": 40.910413,
+          "lng": -115.329427
+        },
+        {
+          "lat": 40.863956,
+          "lng": -115.30464
+        },
+        {
+          "lat": 40.862488,
+          "lng": -115.239834
+        },
+        {
+          "lat": 40.814458,
+          "lng": -115.197825
+        }
+      ],
+      "sources": [
+        "https://nevadarider.com/rides-secret-pass/",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://www.nvroads.com/list/events/traffic"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Halleck south of I-80",
+      "endName": "Secret Pass",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 5283
+        },
+        {
+          "distanceKm": 0.249774,
+          "elevationFt": 5287
+        },
+        {
+          "distanceKm": 0.499549,
+          "elevationFt": 5284
+        },
+        {
+          "distanceKm": 0.749323,
+          "elevationFt": 5280
+        },
+        {
+          "distanceKm": 0.999098,
+          "elevationFt": 5268
+        },
+        {
+          "distanceKm": 1.248872,
+          "elevationFt": 5257
+        },
+        {
+          "distanceKm": 1.498647,
+          "elevationFt": 5236
+        },
+        {
+          "distanceKm": 1.748421,
+          "elevationFt": 5226
+        },
+        {
+          "distanceKm": 1.998195,
+          "elevationFt": 5224
+        },
+        {
+          "distanceKm": 2.24797,
+          "elevationFt": 5224
+        },
+        {
+          "distanceKm": 2.497744,
+          "elevationFt": 5224
+        },
+        {
+          "distanceKm": 2.747519,
+          "elevationFt": 5224
+        },
+        {
+          "distanceKm": 2.997293,
+          "elevationFt": 5233
+        },
+        {
+          "distanceKm": 3.247068,
+          "elevationFt": 5234
+        },
+        {
+          "distanceKm": 3.496842,
+          "elevationFt": 5234
+        },
+        {
+          "distanceKm": 3.746617,
+          "elevationFt": 5250
+        },
+        {
+          "distanceKm": 3.996391,
+          "elevationFt": 5257
+        },
+        {
+          "distanceKm": 4.246165,
+          "elevationFt": 5253
+        },
+        {
+          "distanceKm": 4.49594,
+          "elevationFt": 5279
+        },
+        {
+          "distanceKm": 4.745714,
+          "elevationFt": 5270
+        },
+        {
+          "distanceKm": 4.995489,
+          "elevationFt": 5268
+        },
+        {
+          "distanceKm": 5.245263,
+          "elevationFt": 5258
+        },
+        {
+          "distanceKm": 5.495038,
+          "elevationFt": 5260
+        },
+        {
+          "distanceKm": 5.744812,
+          "elevationFt": 5264
+        },
+        {
+          "distanceKm": 5.994586,
+          "elevationFt": 5265
+        },
+        {
+          "distanceKm": 6.244361,
+          "elevationFt": 5267
+        },
+        {
+          "distanceKm": 6.494135,
+          "elevationFt": 5272
+        },
+        {
+          "distanceKm": 6.74391,
+          "elevationFt": 5286
+        },
+        {
+          "distanceKm": 6.993684,
+          "elevationFt": 5287
+        },
+        {
+          "distanceKm": 7.243459,
+          "elevationFt": 5294
+        },
+        {
+          "distanceKm": 7.493233,
+          "elevationFt": 5294
+        },
+        {
+          "distanceKm": 7.743008,
+          "elevationFt": 5300
+        },
+        {
+          "distanceKm": 7.992782,
+          "elevationFt": 5305
+        },
+        {
+          "distanceKm": 8.242556,
+          "elevationFt": 5314
+        },
+        {
+          "distanceKm": 8.492331,
+          "elevationFt": 5314
+        },
+        {
+          "distanceKm": 8.742105,
+          "elevationFt": 5315
+        },
+        {
+          "distanceKm": 8.99188,
+          "elevationFt": 5322
+        },
+        {
+          "distanceKm": 9.241654,
+          "elevationFt": 5324
+        },
+        {
+          "distanceKm": 9.491429,
+          "elevationFt": 5323
+        },
+        {
+          "distanceKm": 9.741203,
+          "elevationFt": 5324
+        },
+        {
+          "distanceKm": 9.990977,
+          "elevationFt": 5331
+        },
+        {
+          "distanceKm": 10.240752,
+          "elevationFt": 5334
+        },
+        {
+          "distanceKm": 10.490526,
+          "elevationFt": 5337
+        },
+        {
+          "distanceKm": 10.740301,
+          "elevationFt": 5342
+        },
+        {
+          "distanceKm": 10.990075,
+          "elevationFt": 5344
+        },
+        {
+          "distanceKm": 11.23985,
+          "elevationFt": 5344
+        },
+        {
+          "distanceKm": 11.489624,
+          "elevationFt": 5352
+        },
+        {
+          "distanceKm": 11.739398,
+          "elevationFt": 5354
+        },
+        {
+          "distanceKm": 11.989173,
+          "elevationFt": 5354
+        },
+        {
+          "distanceKm": 12.238947,
+          "elevationFt": 5360
+        },
+        {
+          "distanceKm": 12.488722,
+          "elevationFt": 5364
+        },
+        {
+          "distanceKm": 12.738496,
+          "elevationFt": 5370
+        },
+        {
+          "distanceKm": 12.988271,
+          "elevationFt": 5376
+        },
+        {
+          "distanceKm": 13.238045,
+          "elevationFt": 5384
+        },
+        {
+          "distanceKm": 13.48782,
+          "elevationFt": 5404
+        },
+        {
+          "distanceKm": 13.737594,
+          "elevationFt": 5434
+        },
+        {
+          "distanceKm": 13.987368,
+          "elevationFt": 5440
+        },
+        {
+          "distanceKm": 14.237143,
+          "elevationFt": 5443
+        },
+        {
+          "distanceKm": 14.486917,
+          "elevationFt": 5448
+        },
+        {
+          "distanceKm": 14.736692,
+          "elevationFt": 5453
+        },
+        {
+          "distanceKm": 14.986466,
+          "elevationFt": 5459
+        },
+        {
+          "distanceKm": 15.236241,
+          "elevationFt": 5457
+        },
+        {
+          "distanceKm": 15.486015,
+          "elevationFt": 5448
+        },
+        {
+          "distanceKm": 15.735789,
+          "elevationFt": 5465
+        },
+        {
+          "distanceKm": 15.985564,
+          "elevationFt": 5483
+        },
+        {
+          "distanceKm": 16.235338,
+          "elevationFt": 5459
+        },
+        {
+          "distanceKm": 16.485113,
+          "elevationFt": 5444
+        },
+        {
+          "distanceKm": 16.734887,
+          "elevationFt": 5447
+        },
+        {
+          "distanceKm": 16.984662,
+          "elevationFt": 5448
+        },
+        {
+          "distanceKm": 17.234436,
+          "elevationFt": 5462
+        },
+        {
+          "distanceKm": 17.484211,
+          "elevationFt": 5484
+        },
+        {
+          "distanceKm": 17.733985,
+          "elevationFt": 5485
+        },
+        {
+          "distanceKm": 17.983759,
+          "elevationFt": 5484
+        },
+        {
+          "distanceKm": 18.233534,
+          "elevationFt": 5515
+        },
+        {
+          "distanceKm": 18.483308,
+          "elevationFt": 5536
+        },
+        {
+          "distanceKm": 18.733083,
+          "elevationFt": 5550
+        },
+        {
+          "distanceKm": 18.982857,
+          "elevationFt": 5556
+        },
+        {
+          "distanceKm": 19.232632,
+          "elevationFt": 5549
+        },
+        {
+          "distanceKm": 19.482406,
+          "elevationFt": 5553
+        },
+        {
+          "distanceKm": 19.73218,
+          "elevationFt": 5578
+        },
+        {
+          "distanceKm": 19.981955,
+          "elevationFt": 5588
+        },
+        {
+          "distanceKm": 20.231729,
+          "elevationFt": 5589
+        },
+        {
+          "distanceKm": 20.481504,
+          "elevationFt": 5597
+        },
+        {
+          "distanceKm": 20.731278,
+          "elevationFt": 5618
+        },
+        {
+          "distanceKm": 20.981053,
+          "elevationFt": 5651
+        },
+        {
+          "distanceKm": 21.230827,
+          "elevationFt": 5670
+        },
+        {
+          "distanceKm": 21.480602,
+          "elevationFt": 5655
+        },
+        {
+          "distanceKm": 21.730376,
+          "elevationFt": 5666
+        },
+        {
+          "distanceKm": 21.98015,
+          "elevationFt": 5665
+        },
+        {
+          "distanceKm": 22.229925,
+          "elevationFt": 5709
+        },
+        {
+          "distanceKm": 22.479699,
+          "elevationFt": 5692
+        },
+        {
+          "distanceKm": 22.729474,
+          "elevationFt": 5699
+        },
+        {
+          "distanceKm": 22.979248,
+          "elevationFt": 5737
+        },
+        {
+          "distanceKm": 23.229023,
+          "elevationFt": 5743
+        },
+        {
+          "distanceKm": 23.478797,
+          "elevationFt": 5783
+        },
+        {
+          "distanceKm": 23.728571,
+          "elevationFt": 5837
+        },
+        {
+          "distanceKm": 23.978346,
+          "elevationFt": 5844
+        },
+        {
+          "distanceKm": 24.22812,
+          "elevationFt": 5926
+        },
+        {
+          "distanceKm": 24.477895,
+          "elevationFt": 5955
+        },
+        {
+          "distanceKm": 24.727669,
+          "elevationFt": 6012
+        },
+        {
+          "distanceKm": 24.977444,
+          "elevationFt": 6044
+        },
+        {
+          "distanceKm": 25.227218,
+          "elevationFt": 6075
+        },
+        {
+          "distanceKm": 25.476992,
+          "elevationFt": 6171
+        },
+        {
+          "distanceKm": 25.726767,
+          "elevationFt": 6201
+        },
+        {
+          "distanceKm": 25.976541,
+          "elevationFt": 6206
+        },
+        {
+          "distanceKm": 26.226316,
+          "elevationFt": 6233
+        },
+        {
+          "distanceKm": 26.47609,
+          "elevationFt": 6303
+        },
+        {
+          "distanceKm": 26.725865,
+          "elevationFt": 6257
+        },
+        {
+          "distanceKm": 26.975639,
+          "elevationFt": 6291
+        },
+        {
+          "distanceKm": 27.225414,
+          "elevationFt": 6254
+        },
+        {
+          "distanceKm": 27.475188,
+          "elevationFt": 6258
+        },
+        {
+          "distanceKm": 27.724962,
+          "elevationFt": 6269
+        },
+        {
+          "distanceKm": 27.974737,
+          "elevationFt": 6242
+        },
+        {
+          "distanceKm": 28.224511,
+          "elevationFt": 6222
+        },
+        {
+          "distanceKm": 28.474286,
+          "elevationFt": 6233
+        },
+        {
+          "distanceKm": 28.72406,
+          "elevationFt": 6240
+        },
+        {
+          "distanceKm": 28.973835,
+          "elevationFt": 6238
+        },
+        {
+          "distanceKm": 29.223609,
+          "elevationFt": 6269
+        },
+        {
+          "distanceKm": 29.473383,
+          "elevationFt": 6270
+        },
+        {
+          "distanceKm": 29.723158,
+          "elevationFt": 6282
+        },
+        {
+          "distanceKm": 29.972932,
+          "elevationFt": 6327
+        },
+        {
+          "distanceKm": 30.222707,
+          "elevationFt": 6340
+        },
+        {
+          "distanceKm": 30.472481,
+          "elevationFt": 6336
+        },
+        {
+          "distanceKm": 30.722256,
+          "elevationFt": 6370
+        },
+        {
+          "distanceKm": 30.97203,
+          "elevationFt": 6403
+        },
+        {
+          "distanceKm": 31.221805,
+          "elevationFt": 6385
+        },
+        {
+          "distanceKm": 31.471579,
+          "elevationFt": 6390
+        },
+        {
+          "distanceKm": 31.721353,
+          "elevationFt": 6391
+        },
+        {
+          "distanceKm": 31.971128,
+          "elevationFt": 6399
+        },
+        {
+          "distanceKm": 32.220902,
+          "elevationFt": 6412
+        },
+        {
+          "distanceKm": 32.470677,
+          "elevationFt": 6415
+        },
+        {
+          "distanceKm": 32.720451,
+          "elevationFt": 6414
+        },
+        {
+          "distanceKm": 32.970226,
+          "elevationFt": 6444
+        },
+        {
+          "distanceKm": 33.22,
+          "elevationFt": 6461
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 12 · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  }
+]

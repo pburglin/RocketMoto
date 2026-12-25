@@ -96,6 +96,12 @@ const EXPECTED_TASKS_MD = {
   },
 };
 
+// Reviewed individual ride descriptions. Keep the hosts outside the domain list.
+const EXACT_RIDER_SOURCES = new Set([
+  // Nevada Rider Motorcycle Safety Program Secret Pass route page.
+  'https://nevadarider.com/rides-secret-pass/',
+]);
+
 const MOTORCYCLE_RIDER_DOMAINS = [
   'motorcycleroads.com',
   'pashnit.com',
@@ -446,6 +452,7 @@ function loadEnumeratedReport(paths) {
 function hasRiderSource(sources) {
   if (!Array.isArray(sources)) return false;
   return sources.some((url) => {
+    if (EXACT_RIDER_SOURCES.has(url)) return true;
     try {
       const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
       return MOTORCYCLE_RIDER_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
@@ -2702,6 +2709,7 @@ export {
   computeRm107CoverageSummary,
   evaluateRm107RouteCoverage,
   findDuplicateGroups,
+  hasRiderSource,
   hasValidSurfaceBreakdown,
   hasValidTechnicalSections,
   isEndpointDup,

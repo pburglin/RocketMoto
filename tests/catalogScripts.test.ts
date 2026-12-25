@@ -8,6 +8,7 @@ import {
   computeRm107CoverageSummary,
   evaluateRm107RouteCoverage,
   findDuplicateGroups,
+  hasRiderSource as reconcileHasRiderSource,
   hasValidSurfaceBreakdown,
   hasValidTechnicalSections,
   reconcileEntriesAgainstCatalog,
@@ -1499,5 +1500,46 @@ test('RM-001 accepts only the reviewed Motorcycle Mojo Arizona itinerary', () =>
   assert.ok(hasRiderSource([article]));
   for (const other of ['https://motorcyclemojo.com/', article + 'other', article.replace('2010', '2011')]) {
     assert.equal(hasRiderSource([other]), false);
+  }
+});
+
+test('Nevada Rider Secret Pass source qualifies only at the exact reviewed URL in validator and reconciler', () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const url = 'https://nevadarider.com/rides-secret-pass/';
+  const route = makeCandidate({ state: 'NV', sources: [url] });
+
+  assert.equal(hasRiderSource([url]), true, url);
+  assert.equal(reconcileHasRiderSource([url]), true, url);
+  assert.equal(evaluateCandidateOffline(route, existing).hasRiderSource, true, url);
+  assert.equal(evaluateCandidateOffline(route, existing).status, 'ready', url);
+
+  const index = buildSafePublicLiveIndex([{ id: 'nv-secret-pass', title: 'Secret Pass', state: 'NV', sources: [url] }], {
+    complete: true,
+  });
+  assert.equal(index.routes[0].hasRiderSource, true, url);
+
+  // Existing rider domains stay recognized in both scripts.
+  const domainUrl = 'https://motorcycleroads.com/synthetic-canyon';
+  assert.equal(hasRiderSource([domainUrl]), true, domainUrl);
+  assert.equal(reconcileHasRiderSource([domainUrl]), true, domainUrl);
+
+  for (const lookalike of [
+    'https://nevadarider.com/',
+    url.slice(0, -1),
+    url + 'extra',
+    url + '?ref=1',
+    url + '#secret-pass',
+    url + ' ',
+    ' ' + url,
+    url.toUpperCase(),
+    url.replace('https:', 'http:'),
+    url.replace('nevadarider.com', 'www.nevadarider.com'),
+    url.replace('nevadarider.com', 'nevadarider.com.example'),
+    url.replace('nevadarider.com', 'nevadarider.com:443'),
+    url.replace('https://', 'https://user@'),
+    url.replace('rides-secret-pass', 'rides-other'),
+  ]) {
+    assert.equal(hasRiderSource([lookalike]), false, `validator: ${lookalike}`);
+    assert.equal(reconcileHasRiderSource([lookalike]), false, `reconciler: ${lookalike}`);
   }
 });
