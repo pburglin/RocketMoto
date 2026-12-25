@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Production promotion · 00:17 Arizona
+
+[Release 8bcca38](https://github.com/pburglin/RocketMoto/commit/8bcca380865d31b0f8247a4281fd6dadbdcf341f) is live on [RocketMoto](https://rocketmoto.us). GitHub main and Netlify production agree. Supabase upgraded from v7 to v12 after authorized backup and rehearsal. [Release evidence and restore notes](RELEASE-REVIEW.md#production-release--december-25-2026). All 564 tests passed under Node 24, plus typecheck, build, 11 restored-database checks, 10 local Supabase checks and hosted guest/privacy probes.
+
+Live Chrome at 390 and 1366 px returned 20/359 routes, verified direct GPX and offline restart. No production catalog imports. Confirm catalog ownership, refresh candidate reports, finish the route sweep after imports, and verify signed-in production journeys with designated test accounts. Physical-device checks remain open.
+
 ### Coal Creek Canyon · 00:06 Arizona
 
 RM-001, 003. [Corrected draft 28](catalog/README.md#coal-creek-canyon--december-25-2026) cleared public validation. Two imports into local Supabase left 57 distinct rides, 89 photos, 171 tags, 57 stages and 57 road caches. Chrome at 390 and 1366 px verified seven Maps stops, both photo credits and all 1,353 GPX points. 564 tests, typecheck, build and offline release check passed. Refresh evidence before promotion. AZ 97 still needs two licensed ground photos after widening the search to 5.6 km.
