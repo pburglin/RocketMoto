@@ -551,7 +551,7 @@ For Scotland query the [trunk road inventory](https://services2.arcgis.com/fq3II
 
 ### Separate Turkish reverse tracks · December 25, 2026
 
-The six reverse holds above apply to reversing forward pins literally. [Separate return paths](../../src/data/reverseRoads.json) now supply the Route Details direction switch, its planner, map links, offline package and GPX on matching drafts. Original tracks and pins are unchanged. These paths do not verify motorcycle access. Confirm KGM notices before publication. Other consumers that simply reverse a forward line, including independent trip exports, have not been cleared by this review.
+The six reverse holds above apply to reversing forward pins literally. [Separate return paths](../../src/data/reverseRoads.json) now supply the Route Details direction switch, its planner, map links, offline package and GPX on matching drafts. Original tracks and pins are unchanged. These paths do not verify motorcycle access. Confirm KGM notices before publication. Owner multi-day GPX exports also use these return tracks and their endpoints for connectors. Shared snapshots still contain sparse waypoints.
 
 | Forward draft | Reverse pins | Reverse km | Minutes | Track points | Max ordered offset (m) |
 |---|---:|---:|---:|---:|---:|

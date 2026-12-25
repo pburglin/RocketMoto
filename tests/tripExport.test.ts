@@ -15,7 +15,10 @@ import {
   updateRidePrivateNote,
   updateTripSettings,
 } from '../src/lib/tripPlanner.ts';
-import { encodePolyline5 } from '../src/lib/polyline.ts';
+import turkeyCoasts from '../docs/catalog/turkey-coasts.json' with { type: 'json' };
+import turkeyHighways from '../docs/catalog/turkey-highways.json' with { type: 'json' };
+import reverseRoads from '../src/data/reverseRoads.json' with { type: 'json' };
+import { decodePolyline5, encodePolyline5 } from '../src/lib/polyline.ts';
 import type { RouteProvenanceMeta } from '../src/lib/routeConfidence.ts';
 import type { LatLng, RouteItem } from '../src/types.ts';
 
@@ -399,6 +402,230 @@ test('prepareOwnerTripGpxExport stops immediately when aborted or stale guard fl
     signal: controller.signal,
   });
   assert.equal(preAborted.status, 'cancelled');
+});
+
+function parseTrackPoints(trkBlock: string): LatLng[] {
+  return [...trkBlock.matchAll(/<trkpt lat="([^"]+)" lon="([^"]+)" \/>/g)].map((m) => ({
+    lat: Number(m[1]),
+    lng: Number(m[2]),
+  }));
+}
+
+function parseRoutePoints(rteBlock: string): LatLng[] {
+  return [...rteBlock.matchAll(/<rtept lat="([^"]+)" lon="([^"]+)"/g)].map((m) => ({
+    lat: Number(m[1]),
+    lng: Number(m[2]),
+  }));
+}
+
+function toFixedPt(pt: LatLng): LatLng {
+  return { lat: Number(pt.lat.toFixed(6)), lng: Number(pt.lng.toFixed(6)) };
+}
+
+function makeTurkishRoute(id: string, title: string): RouteItem {
+  const draft = [...turkeyCoasts, ...turkeyHighways].find((row) => row.title === title);
+  assert.ok(draft, `Missing Turkish catalog draft for ${title}`);
+  const waypoints = draft.details.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }));
+  return {
+    ...makeRoute(id, draft.title, {
+      waypoints,
+      surface: draft.surface as RouteItem['surface'],
+      difficulty: draft.difficulty as RouteItem['difficulty'],
+      tags: draft.tags as RouteItem['tags'],
+      roadCache: {
+        waypoints: waypoints.map((p) => ({ ...p })),
+        polyline: draft.roadCache.polyline,
+        distanceKm: draft.roadCache.distanceKm,
+        durationMinutes: draft.roadCache.durationMinutes,
+      },
+    }),
+    distanceKm: draft.distanceKm,
+    durationMinutes: draft.durationMinutes,
+  };
+}
+
+test('RM-003/301: owner GPX async export uses all six verified reverseRoads entries without mutation', async () => {
+  assert.equal(reverseRoads.length, 6);
+  for (const [idx, entry] of reverseRoads.entries()) {
+    const route = makeTurkishRoute(`tr-${idx}`, entry.title);
+    const snapshotBefore = structuredClone(route);
+    const expectedForward = decodePolyline5(route.roadCache!.polyline).map(toFixedPt);
+    const expectedReverse = decodePolyline5(entry.reverse.polyline).map(toFixedPt);
+
+    let trip = createTrip(`TR ${entry.title}`);
+    const d1 = trip.days[0].id;
+    trip = addRideToDay(trip, d1, route.id, { route });
+    trip = addRideToDay(trip, d1, route.id, { route, reversed: true });
+
+    const result = await prepareOwnerTripGpxExport({
+      trip,
+      existingRoutesById: new Map([[route.id, route]]),
+    });
+
+    assert.equal(result.status, 'ready', entry.title);
+    assert.deepEqual(result.summary, {
+      totalLegs: 2,
+      uniqueRoutes: 1,
+      preservedGpxCount: 0,
+      cachedRoadCount: 2,
+      waypointEstimateCount: 0,
+    });
+
+    const trkBlocks = result.xml.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+    assert.equal(trkBlocks.length, 2, entry.title);
+    assert.deepEqual(parseTrackPoints(trkBlocks[0]), expectedForward, `${entry.title} forward`);
+    assert.deepEqual(parseTrackPoints(trkBlocks[1]), expectedReverse, `${entry.title} reverse`);
+    assert.deepEqual(route, snapshotBefore, `${entry.title} mutated`);
+  }
+});
+
+test('RM-003/301: mixed forward/reverse Turkish trip keeps connector endpoints aligned and excludes private notes', async () => {
+  const first = makeTurkishRoute('tr-alanya', reverseRoads[0].title);
+  const second = makeTurkishRoute('tr-anamur', reverseRoads[1].title);
+  const expectedFirstFwd = decodePolyline5(first.roadCache!.polyline).map(toFixedPt);
+  const expectedFirstRev = decodePolyline5(reverseRoads[0].reverse.polyline).map(toFixedPt);
+  const expectedSecondRev = decodePolyline5(reverseRoads[1].reverse.polyline).map(toFixedPt);
+  const secretTrip = 'TR-PRIVATE-TRIP-001';
+  const secretRide = 'TR-PRIVATE-RIDE-002';
+
+  let trip = updateTripSettings(createTrip('Turkish Coast Mixed'), { privateNote: secretTrip });
+  const d1 = trip.days[0].id;
+  trip = addRideToDay(trip, d1, first.id, { route: first });
+  trip = addRideToDay(trip, d1, first.id, { route: first, reversed: true });
+  trip = updateRidePrivateNote(trip, d1, trip.days[0].rides[1].id, secretRide);
+  trip = addRideToDay(trip, d1, second.id, { route: second, reversed: true });
+
+  const result = await prepareOwnerTripGpxExport({
+    trip,
+    existingRoutesById: new Map([
+      [first.id, first],
+      [second.id, second],
+    ]),
+  });
+
+  assert.equal(result.status, 'ready');
+  assert.equal(result.includePrivateNotes, false);
+  assert.ok(!result.xml.includes(secretTrip));
+  assert.ok(!result.xml.includes(secretRide));
+  assert.deepEqual(result.summary, {
+    totalLegs: 3,
+    uniqueRoutes: 2,
+    preservedGpxCount: 0,
+    cachedRoadCount: 3,
+    waypointEstimateCount: 0,
+  });
+
+  const trkBlocks = result.xml.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(trkBlocks.length, 3);
+  assert.deepEqual(parseTrackPoints(trkBlocks[0]), expectedFirstFwd);
+  assert.deepEqual(parseTrackPoints(trkBlocks[1]), expectedFirstRev);
+  assert.deepEqual(parseTrackPoints(trkBlocks[2]), expectedSecondRev);
+
+  const rteBlocks = result.xml.match(/<rte>[\s\S]*?<\/rte>/g) ?? [];
+  assert.equal(rteBlocks.length, 1);
+  assert.deepEqual(parseRoutePoints(rteBlocks[0]), [
+    expectedFirstRev[expectedFirstRev.length - 1],
+    expectedSecondRev[0],
+  ]);
+});
+
+test('RM-003/301: changed digest falls back to reversed forward geometry and one-way guards block reversed export', async () => {
+  const entry = reverseRoads[0];
+  const base = makeTurkishRoute('tr-digest', entry.title);
+  const alteredGeom = decodePolyline5(base.roadCache!.polyline).map((pt, idx) =>
+    idx === 3 ? { lat: Number((pt.lat + 0.0005).toFixed(5)), lng: pt.lng } : { ...pt },
+  );
+  const alteredRoute: RouteItem = {
+    ...base,
+    roadCache: {
+      ...base.roadCache!,
+      polyline: encodePolyline5(alteredGeom),
+    },
+  };
+  const reverseEntryPts = decodePolyline5(entry.reverse.polyline).map(toFixedPt);
+
+  let trip = createTrip('Digest Guard');
+  const d1 = trip.days[0].id;
+  trip = addRideToDay(trip, d1, alteredRoute.id, { route: alteredRoute, reversed: true });
+
+  const fallback = await prepareOwnerTripGpxExport({
+    trip,
+    existingRoutesById: new Map([[alteredRoute.id, alteredRoute]]),
+  });
+  assert.equal(fallback.status, 'ready');
+  const trkBlocks = fallback.xml.match(/<trk>[\s\S]*?<\/trk>/g) ?? [];
+  assert.equal(trkBlocks.length, 1);
+  const exportedPts = parseTrackPoints(trkBlocks[0]);
+  assert.deepEqual(exportedPts, [...alteredGeom].reverse().map(toFixedPt));
+  assert.notDeepEqual(exportedPts, reverseEntryPts);
+
+  const oneWayRoute: RouteItem = { ...base, direction: 'one_way' };
+  await assert.rejects(
+    () =>
+      prepareOwnerTripGpxExport({
+        trip,
+        existingRoutesById: new Map([[oneWayRoute.id, oneWayRoute]]),
+      }),
+    /one.way/i,
+  );
+  await assert.rejects(
+    () =>
+      prepareOwnerTripGpxExport({
+        trip,
+        existingRoutesById: new Map([[base.id, base]]),
+        sources: {
+          loadProvenanceMeta: async () => ({ direction: 'one_way' }),
+        },
+      }),
+    /one.way/i,
+  );
+});
+
+test('RM-003/301: owner GPX includes XML-escaped public technicalSections with hostname only and no private fields', async () => {
+  const route = makeRoute('r-tech', 'Tech Pass');
+  const sourceUrl = 'https://example.org/roads/pass?token=secret-query#frag';
+  const secretNote = 'PRIVATE-TECH-RIDE-NOTE-999';
+
+  let trip = updateTripSettings(createTrip('Tech Notes Trip'), { privateNote: 'PRIVATE-TRIP-NOTE-888' });
+  const d1 = trip.days[0].id;
+  trip = addRideToDay(trip, d1, route.id, { route });
+  trip = updateRidePrivateNote(trip, d1, trip.days[0].rides[0].id, secretNote);
+
+  const result = await prepareOwnerTripGpxExport({
+    trip,
+    existingRoutesById: new Map([[route.id, route]]),
+    sources: {
+      loadProvenanceMeta: async () => ({
+        sources: [sourceUrl],
+        technicalSourceUrl: sourceUrl,
+        technicalSections: [
+          {
+            id: 'sec-1',
+            label: 'Tunnel & <Switchbacks>',
+            milepost: 'MP 4 & 5',
+            description: 'Narrow "lane" > 10% grade https://hidden.example/secret',
+            difficulty: 'Technical',
+          },
+        ],
+      }),
+    },
+  });
+
+  assert.equal(result.status, 'ready');
+  assert.ok(!result.xml.includes(secretNote));
+  assert.ok(!result.xml.includes('PRIVATE-TRIP-NOTE-888'));
+  const descMatch = result.xml.match(/<trk>[\s\S]*?<desc>([^<]*)<\/desc>[\s\S]*?<\/trk>/);
+  assert.ok(descMatch, 'Expected <trk><desc> element');
+  const desc = descMatch[1];
+  assert.match(desc, /Technical section:/);
+  assert.ok(desc.includes('Tunnel &amp; &lt;Switchbacks&gt;'));
+  assert.ok(desc.includes('Milepost: MP 4 &amp; 5'));
+  assert.ok(desc.includes('Narrow &quot;lane&quot; &gt; 10% grade'));
+  assert.ok(desc.includes('Source: example.org'));
+  assert.ok(!desc.includes('/roads/pass'));
+  assert.ok(!desc.includes('token=secret-query'));
+  assert.ok(!desc.includes('https://'));
+  assert.ok(!desc.includes('hidden.example'));
 });
 
 test('RM-003/302: personal export warns on a saved trail bypass, preserves reversed points and keeps shares sparse', async () => {

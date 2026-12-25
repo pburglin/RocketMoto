@@ -1,8 +1,10 @@
 import { formatDistance, haversineKm, KM_PER_MILE } from './geo.ts';
 import { savedTrackWarning } from './offlinePackInputs.ts';
 import { parseRoadCacheRow } from './polyline.ts';
+import type { ReverseRoad } from './reverseRoad.ts';
 import { reviewedRoadGuidance } from './roadGuidance.ts';
 import { assessRouteConfidence, type RouteProvenanceMeta } from './routeConfidence.ts';
+import { formatTechnicalSectionsForGpx } from './technicalNotes.ts';
 import { isTrailRoute, isUnverifiedTrailEstimate, ONE_WAY_ROUTE_WARNING } from './trailFidelity.ts';
 import type { DistanceUnit, LatLng, RouteItem } from '../types.ts';
 
@@ -432,6 +434,8 @@ const UNVERIFIED_TRAIL_NOTE =
   'Unverified trail path: trail geometry has not been field-verified. Confirm legal access and trail conditions before riding.';
 const SHARED_SPARSE_TRACK_ESTIMATE_NOTE =
   'Estimated sparse waypoint track: shared trip snapshots omit full road geometry. Do not rely on this track for turn-by-turn navigation.';
+const REVIEWED_REVERSE_ROAD_CAUTION =
+  'Separate reverse road track: confirm posted signs, turn restrictions, and local access before riding.';
 
 function isValidCoord(pt: LatLng | null | undefined): pt is LatLng {
   return Boolean(
@@ -469,6 +473,7 @@ export interface ResolvedTripTrack {
   isUnverifiedTrail: boolean;
   preservedRejected: boolean;
   trackWarning?: string;
+  usedReviewedReverseRoad?: boolean;
 }
 
 export interface TripGpxSourceCounts {
@@ -494,9 +499,11 @@ export function resolveEffectiveTripTrack(
     | 'importedFromGpx'
     | 'updatedAt'
     | 'createdAt'
-  >,
+  > &
+    Partial<Pick<RouteItem, 'direction'>>,
   reversed: boolean,
   provenance?: RouteProvenanceMeta | null,
+  reverseRoad?: ReverseRoad | null,
 ): ResolvedTripTrack {
   const expectedStart = route.waypoints[0] ?? route.startPoint;
   const expectedEnd = route.waypoints[route.waypoints.length - 1] ?? route.endPoint;
@@ -542,6 +549,32 @@ export function resolveEffectiveTripTrack(
       : null;
     const isUnverifiedTrail =
       trail && !(confidence?.isExplicitlyVerified && Boolean(confidence.verifiedAt));
+    const useReviewedReverse = Boolean(
+      reversed &&
+        reverseRoad &&
+        !trackWarning &&
+        !preservedRejected &&
+        !importedFromGpx &&
+        route.direction !== 'one_way' &&
+        provenance?.direction !== 'one_way' &&
+        Array.isArray(reverseRoad.waypoints) &&
+        reverseRoad.waypoints.length >= 2 &&
+        reverseRoad.waypoints.every((pt) => isValidCoord(pt)) &&
+        reverseRoad.road &&
+        isValidTrackGeometry(reverseRoad.road.geometry, expectedEnd, expectedStart) &&
+        isValidTrackGeometry(reverseRoad.road.geometry, route.endPoint, route.startPoint),
+    );
+    if (useReviewedReverse && reverseRoad) {
+      return {
+        points: reverseRoad.road.geometry.map((pt) => ({ lat: pt.lat, lng: pt.lng })),
+        source: 'cached_road',
+        isEstimate: false,
+        trackWarning,
+        isUnverifiedTrail,
+        preservedRejected,
+        usedReviewedReverseRoad: true,
+      };
+    }
     return {
       points: reversed ? [...cached.geometry].reverse() : [...cached.geometry],
       source: 'cached_road',
@@ -576,11 +609,13 @@ function getEffectiveTripTrack(
     | 'importedFromGpx'
     | 'updatedAt'
     | 'createdAt'
-  >,
+  > &
+    Partial<Pick<RouteItem, 'direction'>>,
   reversed: boolean,
   provenance?: RouteProvenanceMeta | null,
+  reverseRoad?: ReverseRoad | null,
 ): ResolvedTripTrack {
-  return resolveEffectiveTripTrack(route, reversed, provenance);
+  return resolveEffectiveTripTrack(route, reversed, provenance, reverseRoad);
 }
 
 export function computeConnectorEstimate(
@@ -1279,6 +1314,7 @@ export function buildTripGpxXml(
   options?: {
     includePrivateNotes?: boolean;
     provenanceByRouteId?: ReadonlyMap<string, RouteProvenanceMeta>;
+    reverseRoadsByRouteId?: ReadonlyMap<string, ReverseRoad>;
     strict?: boolean;
   },
 ): string {
@@ -1287,6 +1323,7 @@ export function buildTripGpxXml(
   }
   const includePrivateNotes = options?.includePrivateNotes === true;
   const provenanceByRouteId = options?.provenanceByRouteId;
+  const reverseRoadsByRouteId = options?.reverseRoadsByRouteId;
   const strict = options?.strict === true;
   const safeName = escapeXml(trip.name || 'RocketMoto Trip');
   const descParts = [
@@ -1332,10 +1369,12 @@ export function buildTripGpxXml(
         }
         continue;
       }
+      const provenance = provenanceByRouteId?.get(entry.routeId);
       const track = getEffectiveTripTrack(
         route,
         entry.reversed,
-        provenanceByRouteId?.get(entry.routeId),
+        provenance,
+        reverseRoadsByRouteId?.get(entry.routeId),
       );
       const pts = track.points;
       const hasValidPts = pts.length >= 2 && pts.every((pt) => isValidCoord(pt));
@@ -1349,7 +1388,7 @@ export function buildTripGpxXml(
       const trackTitle = `Day ${day.dayNumber}: ${route.title}${entry.reversed ? ' (Reversed)' : ''}${track.isEstimate ? ' (Waypoint estimate)' : ''}`;
       const isOneWay =
         route.direction === 'one_way' ||
-        provenanceByRouteId?.get(entry.routeId)?.direction === 'one_way';
+        provenance?.direction === 'one_way';
       const oneWayNote =
         !entry.reversed &&
         isOneWay &&
@@ -1364,15 +1403,32 @@ export function buildTripGpxXml(
         !(includePrivateNotes && entry.privateNote.includes(guidance.text))
           ? guidance.text
           : '';
+      const technicalGpx = formatTechnicalSectionsForGpx(provenance);
+      const technicalNote =
+        technicalGpx &&
+        !track.trackWarning?.includes(technicalGpx) &&
+        !guidanceNote.includes(technicalGpx) &&
+        !(includePrivateNotes && entry.privateNote.includes(technicalGpx))
+          ? technicalGpx
+          : '';
+      const reverseRoadNote =
+        entry.reversed &&
+        track.usedReviewedReverseRoad &&
+        !track.trackWarning?.includes(REVIEWED_REVERSE_ROAD_CAUTION) &&
+        !(includePrivateNotes && entry.privateNote.includes(REVIEWED_REVERSE_ROAD_CAUTION))
+          ? REVIEWED_REVERSE_ROAD_CAUTION
+          : '';
       const trkDescParts = [
         track.trackWarning,
         oneWayNote,
         guidanceNote,
+        technicalNote,
         track.source === 'preserved_gpx' ? 'Preserved original GPX track.' : '',
         track.isEstimate ? SPARSE_TRACK_ESTIMATE_NOTE : '',
         track.isUnverifiedTrail ? UNVERIFIED_TRAIL_NOTE : '',
         plannedRefuelNote(day.stops, entry.id),
         entry.reversed ? entry.legalReversalWarning || getLegalReversalGuidance(route) : '',
+        reverseRoadNote,
         includePrivateNotes && entry.privateNote.trim() ? entry.privateNote.trim() : '',
       ].filter(Boolean);
 
@@ -1396,6 +1452,7 @@ export function buildTripGpxXml(
             nextRoute,
             nextEntry.reversed,
             provenanceByRouteId?.get(nextEntry.routeId),
+            reverseRoadsByRouteId?.get(nextEntry.routeId),
           ).points;
           const nextValid = nextPts.length >= 2 && nextPts.every((pt) => isValidCoord(pt));
           const fromEnd = pts[pts.length - 1];

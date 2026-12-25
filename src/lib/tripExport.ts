@@ -1,3 +1,5 @@
+import { parseRoadCacheRow } from './polyline.ts';
+import { resolveReverseRoad, type ReverseRoad } from './reverseRoad.ts';
 import {
   buildTripGpxXml,
   resolveEffectiveTripTrack,
@@ -338,6 +340,58 @@ export async function prepareOwnerTripGpxExport(
 
   if (!isActive()) return { status: 'cancelled' };
 
+  // 3b. Resolve reviewed separate reverse road tracks once per unique reversed
+  // eligible cached_road route (never one-way, imported GPX, rejected import, or warned tracks).
+  const reverseRoadsByRouteId = new Map<string, ReverseRoad>();
+  const uniqueReversedRouteIds: string[] = [];
+  const seenReversedIds = new Set<string>();
+  for (const day of trip.days) {
+    for (const entry of day.rides) {
+      if (!entry.reversed || seenReversedIds.has(entry.routeId)) continue;
+      seenReversedIds.add(entry.routeId);
+      uniqueReversedRouteIds.push(entry.routeId);
+    }
+  }
+
+  for (const routeId of uniqueReversedRouteIds) {
+    if (!isActive()) return { status: 'cancelled' };
+    const route = routesById.get(routeId);
+    if (!route) continue;
+    const provenance = provenanceByRouteId.get(routeId);
+    if (route.direction === 'one_way' || provenance?.direction === 'one_way') continue;
+    if (route.importedFromGpx === true || provenance?.importedFromGpx === true) continue;
+    if (Array.isArray(provenance?.preservedTrack) && provenance.preservedTrack.length > 0) continue;
+
+    const current = resolveEffectiveTripTrack(route, true, provenance);
+    if (current.source !== 'cached_road' || current.trackWarning || current.preservedRejected) continue;
+
+    const parsedForwardRoad = route.roadCache
+      ? parseRoadCacheRow(
+          {
+            waypoints: route.roadCache.waypoints,
+            polyline: route.roadCache.polyline,
+            distance_km: route.roadCache.distanceKm,
+            duration_minutes: route.roadCache.durationMinutes,
+          },
+          route.waypoints,
+        )
+      : null;
+    if (!parsedForwardRoad) continue;
+
+    const reverseMeta: RouteProvenanceMeta = {
+      ...(provenance ?? {}),
+      direction: provenance?.direction ?? route.direction ?? null,
+      importedFromGpx: Boolean(provenance?.importedFromGpx || route.importedFromGpx),
+    };
+    const reverseRoad = await resolveReverseRoad(route, parsedForwardRoad, reverseMeta, effectiveSignal);
+    if (!isActive()) return { status: 'cancelled' };
+    if (reverseRoad) {
+      reverseRoadsByRouteId.set(routeId, reverseRoad);
+    }
+  }
+
+  if (!isActive()) return { status: 'cancelled' };
+
   // 4. Final leg-by-leg validation (refuse silent omissions).
   const invalidLegs: MissingTripRideLeg[] = [];
   let totalLegs = 0;
@@ -363,6 +417,7 @@ export async function prepareOwnerTripGpxExport(
         route,
         entry.reversed,
         provenanceByRouteId.get(entry.routeId),
+        reverseRoadsByRouteId.get(entry.routeId),
       );
       if (resolved.trackWarning) {
         warnings.push(`Day ${day.dayNumber}, ride ${idx + 1}. ${resolved.trackWarning}`);
@@ -409,6 +464,7 @@ export async function prepareOwnerTripGpxExport(
   const xml = buildTripGpxXml(trip, routesById, {
     includePrivateNotes,
     provenanceByRouteId,
+    reverseRoadsByRouteId,
     strict: true,
   });
 
