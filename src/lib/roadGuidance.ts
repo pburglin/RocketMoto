@@ -178,6 +178,23 @@ const newCastleBufordRoad: RoadGuidance = {
   ],
 };
 
+const greatBasinHighway: RoadGuidance = {
+  reviewedAt: '2026-12-25T22:30:34Z',
+  text: 'Reviewed December 25, 2026 (UTC). This saved track leaves US 93 and doubles back on an unnamed spur near the middle pin. Surface and access are unverified. Check the spur before navigation.',
+  sources: nevadaDotSource,
+};
+
+const loneliestRoadWest: RoadGuidance = {
+  reviewedAt: '2026-12-25T22:30:34Z',
+  text: 'Reviewed December 25, 2026 (UTC). This saved track leaves US 50 on Sand Mountain Road and doubles back. Verify access and whether this detour is intended before navigation.',
+  sources: [
+    {
+      label: 'OpenStreetMap',
+      url: 'https://www.openstreetmap.org/#map=15/39.28433/-118.40909',
+    },
+  ],
+};
+
 const geigerGradeWaypoints: readonly LatLng[] = [
   { lat: 39.40631, lng: -119.7402 },
   { lat: 39.3571, lng: -119.6694 },
@@ -217,6 +234,18 @@ const newCastleBufordRoadWaypoints: readonly LatLng[] = [
   { lat: 39.5728, lng: -107.5364 },
   { lat: 39.7764, lng: -107.5236 },
   { lat: 39.9886, lng: -107.6186 },
+];
+
+const greatBasinHighwayWaypoints: readonly LatLng[] = [
+  { lat: 39.24748, lng: -114.88866 },
+  { lat: 38.491, lng: -114.663 },
+  { lat: 37.92965, lng: -114.45182 },
+];
+
+const loneliestRoadWestWaypoints: readonly LatLng[] = [
+  { lat: 39.4735, lng: -118.77712 },
+  { lat: 39.28943, lng: -118.40671 },
+  { lat: 39.49332, lng: -117.06953 },
 ];
 
 function matchesReviewedWaypoints(
@@ -263,6 +292,12 @@ function existingReviewedRoadGuidance(
   }
   if (route.id === 'f6ffc1a9-918d-4cfa-8b84-70430e39105e' && route.title === 'New Castle-Buford Road') {
     return matchesReviewedWaypoints(route.waypoints, newCastleBufordRoadWaypoints) ? newCastleBufordRoad : null;
+  }
+  if (route.id === 'd0f61c59-e2a3-4d9e-ad70-3287b5e384cc' && route.title === 'Great Basin Highway (Ely to Pioche)') {
+    return matchesReviewedWaypoints(route.waypoints, greatBasinHighwayWaypoints) ? greatBasinHighway : null;
+  }
+  if (route.id === '354a14f1-b459-436e-b044-3d0ce9a7dd54' && route.title === 'Loneliest Road West (Fallon to Austin)') {
+    return matchesReviewedWaypoints(route.waypoints, loneliestRoadWestWaypoints) ? loneliestRoadWest : null;
   }
   return null;
 }

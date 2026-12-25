@@ -337,3 +337,16 @@ Keep original destinations, geometry and GPX points. Hide the alternate link on 
 Filter the [CDOT inventory](https://data.colorado.gov/resource/phvc-rwei.json) to route 014B. All 779 features contained geometry. Using the [same surface comparison](catalog/research/colorado-surface.md) as for Coal Creek, all 7,094 samples per direction matched asphalt within 7.60 m. Each result followed CO 14 for 141.96 km, with 3,831 vertices, maximum snap 3.56 m, no U-turns and exact reverse geometry. Suppress OSRM's 506-minute result because its speed profile has not been verified. Google Maps can recalculate between pins. [COtrip](https://www.cotrip.org/) listed no closures matching CO 14, Poudre or Cameron Pass during review. Check again before travel.
 
 Use RM_ALTERNATIVE=poudre with scripts/test-tamiami.cjs. Run without the variable to check the original US 41 preview. Compare every GPX point and each shared segment endpoint on both widths in both directions.
+
+### Nevada returns · December 25, 2026
+
+Four of 28 Nevada tracks contained changes in heading above 175 degrees. For these four only, run detectTrackSpikes in scripts/catalog-track-turns.mjs with maxLoopDistanceMeters 12000. Compare each turnaround to the closest saved waypoint and request OSRM driving between the stored start, apex and end of each return with full geometry and steps. The larger search detects longer stretches of shared path than the original 1,500 m survey. It does not by itself establish a mistake.
+
+| Ride | Return span | Nearest saved pin to apex | OSRM preview | Evidence and action |
+|---|---:|---:|---:|---|
+| Mount Rose Highway | 270 m | 11 m | 269 m | The description mentions an overlook, and a pin lies near the turnaround. Preserve pending site verification. |
+| Fallon to Austin | 4,536 m | 536 m | 4,531 m | The description mentions Sand Mountain. The track doubles back on [Sand Mountain Road](https://www.openstreetmap.org/#map=15/39.28433/-118.40909). Flag the detour without assuming the rider wants to omit it. |
+| Wheeler Peak | 1,653 m | 787 m | 1,681 m | Retain the existing off-track pin warning, seasonal notice and reviewed navigation pins. Verify the intended stop before any correction. |
+| Ely to Pioche | 10,843 m | 619 m | 10,833 m | The return reaches 38.48745, -114.66848. The routing preview supplied no road name. Flag uncertain access and surface. |
+
+For Ely to Pioche, query [NDOT](https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1) in the WGS84 envelope -114.69,38.47,-114.63,38.54. The result includes US93N (10LN) and Muleshoe Valley Road (203998LN). Compare the stored return at indexes 915–1210 against 10LN with auditSurface. The largest separation across 544 samples was 1,826.84 m. The other inventory line also fails to cover the return. Neither the road name nor current access can be inferred from this proximity check. No geometry has been replaced.
