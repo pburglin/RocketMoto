@@ -16,6 +16,8 @@ const PHOTO_MINIMUM = {
   FR: 1, GB: 1, NL: 1, MA: 1, TR: 1, CN: 1, ID: 1,
 };
 
+const SURFACE_BREAKDOWN_KEYS = new Set(['paved', 'gravel', 'dirt', 'mixed', 'unknown']);
+
 function check(condition, field) {
   if (!condition) throw new Error(`Invalid ${field}`);
 }
@@ -66,6 +68,31 @@ function reviewedRow(row) {
   check(Object.hasOwn(PHOTO_MINIMUM, details.state) && details.state === row.state, 'state');
   check(Array.isArray(row.details.sources) && row.details.sources.length, 'sources');
   details.sources = row.details.sources.map(source);
+  const { surfaceBreakdown, surfaceSourceUrl } = row.details;
+  if (surfaceBreakdown !== undefined || surfaceSourceUrl !== undefined) {
+    check(
+      surfaceBreakdown && typeof surfaceBreakdown === 'object' && !Array.isArray(surfaceBreakdown),
+      'surface breakdown',
+    );
+    details.surfaceSourceUrl = source(surfaceSourceUrl);
+    check(details.sources.includes(details.surfaceSourceUrl), 'surface source membership');
+    const normalized = {};
+    let total = 0;
+    for (const [key, value] of Object.entries(surfaceBreakdown)) {
+      check(SURFACE_BREAKDOWN_KEYS.has(key), 'surface breakdown key');
+      check(Number.isFinite(value) && value >= 0 && value <= 100, 'surface breakdown percentage');
+      normalized[key] = value === 0 ? 0 : value;
+      total += value;
+    }
+    check(Object.keys(normalized).length > 0 && Math.abs(total - 100) <= 1e-6, 'surface breakdown total');
+    if (details.surface.toLowerCase() === 'paved') {
+      check(
+        normalized.paved === 100 && Object.entries(normalized).every(([key, value]) => key === 'paved' || value === 0),
+        'surface breakdown paved mismatch',
+      );
+    }
+    details.surfaceBreakdown = normalized;
+  }
   const { elevationProfile, elevationSource, elevationSourceUrl } = row.details;
   if (elevationProfile !== undefined || elevationSource !== undefined || elevationSourceUrl !== undefined) {
     check(Array.isArray(elevationProfile) && elevationProfile.length >= 2, 'elevation profile');

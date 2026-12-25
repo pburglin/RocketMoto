@@ -679,3 +679,103 @@ test('Mapzen terrain imports reject implausible jumps and missing interior sampl
   samples.splice(1, 1);
   assert.throws(() => buildCatalogImport([row], owner), /Invalid terrain profile/);
 });
+
+test('RM-107 import preserves sourced surfaceBreakdown and surfaceSourceUrl without inferring from labels', () => {
+  const [omitted] = fixture();
+  delete omitted.details.surfaceBreakdown;
+  delete omitted.details.surfaceSourceUrl;
+  const [{ details: omittedDetails }] = extractPayload(buildCatalogImport([omitted], owner).sql);
+  assert.equal(omittedDetails.surface, 'paved');
+  assert.equal(omittedDetails.surfaceBreakdown, undefined);
+  assert.equal(omittedDetails.surfaceSourceUrl, undefined);
+
+  const [paved] = fixture();
+  const surfaceSourceUrl = 'https://example.org/surface-report';
+  Object.assign(paved.details, {
+    sources: [...paved.details.sources, surfaceSourceUrl],
+    surface: 'paved',
+    surfaceBreakdown: { paved: 100, gravel: -0 },
+    surfaceSourceUrl: `  ${surfaceSourceUrl}  `,
+  });
+  const [{ details: pavedDetails }] = extractPayload(buildCatalogImport([paved], owner).sql);
+  assert.deepEqual(pavedDetails.surfaceBreakdown, { paved: 100, gravel: 0 });
+  assert.equal(pavedDetails.surfaceSourceUrl, surfaceSourceUrl);
+
+  const [mixed] = fixture();
+  Object.assign(mixed.details, {
+    sources: [...mixed.details.sources, surfaceSourceUrl],
+    surface: 'mixed',
+    surfaceBreakdown: { paved: 40, gravel: 30, dirt: 15, mixed: 10, unknown: 5 },
+    surfaceSourceUrl,
+  });
+  const [{ details: mixedDetails }] = extractPayload(buildCatalogImport([mixed], owner).sql);
+  assert.deepEqual(mixedDetails.surfaceBreakdown, { paved: 40, gravel: 30, dirt: 15, mixed: 10, unknown: 5 });
+  assert.equal(mixedDetails.surfaceSourceUrl, surfaceSourceUrl);
+
+  const [tolerance] = fixture();
+  Object.assign(tolerance.details, {
+    sources: [...tolerance.details.sources, surfaceSourceUrl],
+    surface: 'mixed',
+    surfaceBreakdown: { paved: 33.333333, gravel: 33.333333, dirt: 33.333334 },
+    surfaceSourceUrl,
+  });
+  const [{ details: toleranceDetails }] = extractPayload(buildCatalogImport([tolerance], owner).sql);
+  assert.deepEqual(toleranceDetails.surfaceBreakdown, { paved: 33.333333, gravel: 33.333333, dirt: 33.333334 });
+});
+
+test('RM-107 import rejects invalid surfaceBreakdown, missing or insecure source URLs, and paved mismatches', () => {
+  const [baseRow] = fixture();
+  const surfaceSourceUrl = baseRow.details.sources[0];
+  const mixedBase = {
+    ...baseRow.details,
+    surface: 'mixed',
+    surfaceBreakdown: { paved: 60, gravel: 40 },
+    surfaceSourceUrl,
+  };
+
+  const invalidCases: Array<{ details: Record<string, unknown>; match: RegExp }> = [
+    // Paired requirement
+    { details: { ...mixedBase, surfaceSourceUrl: undefined }, match: /Invalid source/ },
+    { details: { ...mixedBase, surfaceBreakdown: undefined }, match: /Invalid surface breakdown/ },
+    // Source URL requirements
+    { details: { ...mixedBase, surfaceSourceUrl: ' ' }, match: /Invalid source/ },
+    { details: { ...mixedBase, surfaceSourceUrl: 'https://example.org/unlisted' }, match: /Invalid surface source membership/ },
+    {
+      details: { ...mixedBase, surfaceSourceUrl: 'http://example.org/surface', sources: ['http://example.org/surface'] },
+      match: /Invalid source URL/,
+    },
+    {
+      details: { ...mixedBase, surfaceSourceUrl: 'https://u:p@example.org/surface', sources: ['https://u:p@example.org/surface'] },
+      match: /Invalid source URL/,
+    },
+    // Non-object / array / null / empty
+    { details: { ...mixedBase, surfaceBreakdown: null }, match: /Invalid surface breakdown/ },
+    { details: { ...mixedBase, surfaceBreakdown: [] }, match: /Invalid surface breakdown/ },
+    { details: { ...mixedBase, surfaceBreakdown: [{ paved: 100 }] }, match: /Invalid surface breakdown/ },
+    { details: { ...mixedBase, surfaceBreakdown: 'paved' }, match: /Invalid surface breakdown/ },
+    { details: { ...mixedBase, surfaceBreakdown: {} }, match: /Invalid surface breakdown total/ },
+    // Unrecognized keys (including JSON __proto__)
+    { details: { ...mixedBase, surfaceBreakdown: { paved: 50, sand: 50 } }, match: /Invalid surface breakdown key/ },
+    { details: { ...mixedBase, surfaceBreakdown: { Paved: 100 } }, match: /Invalid surface breakdown key/ },
+    { details: { ...mixedBase, surfaceBreakdown: JSON.parse('{"__proto__":{"x":1},"paved":100}') }, match: /Invalid surface breakdown key/ },
+    // Non-finite, wrong type, out-of-range
+    ...[NaN, Infinity, -Infinity, null, '100', undefined, -0.01, 100.01].map(value => ({
+      details: { ...mixedBase, surfaceBreakdown: { paved: value } },
+      match: /Invalid surface breakdown percentage/,
+    })),
+    // Total not 100 within 1e-6
+    { details: { ...mixedBase, surfaceBreakdown: { paved: 60, gravel: 39.99 } }, match: /Invalid surface breakdown total/ },
+    { details: { ...mixedBase, surfaceBreakdown: { paved: 60, gravel: 40.00001 } }, match: /Invalid surface breakdown total/ },
+    { details: { ...mixedBase, surfaceBreakdown: { paved: 100 - 2e-6 } }, match: /Invalid surface breakdown total/ },
+    { details: { ...mixedBase, surfaceBreakdown: { paved: 90, gravel: 20 } }, match: /Invalid surface breakdown total/ },
+    // Paved surface label requires 100% paved
+    { details: { ...mixedBase, surface: 'paved', surfaceBreakdown: { paved: 99, gravel: 1 } }, match: /Invalid surface breakdown paved mismatch/ },
+    { details: { ...mixedBase, surface: 'paved', surfaceBreakdown: { gravel: 100 } }, match: /Invalid surface breakdown paved mismatch/ },
+    { details: { ...mixedBase, surface: 'Paved', surfaceBreakdown: { paved: 99.9999995 } }, match: /Invalid surface breakdown paved mismatch/ },
+    { details: { ...mixedBase, surface: 'paved', surfaceBreakdown: { paved: 100, gravel: 1e-7 } }, match: /Invalid surface breakdown paved mismatch/ },
+  ];
+
+  for (const { details, match } of invalidCases) {
+    assert.throws(() => buildCatalogImport([{ ...baseRow, details }], owner), match);
+  }
+});

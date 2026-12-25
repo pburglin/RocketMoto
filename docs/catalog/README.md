@@ -352,3 +352,17 @@ For the 23 international proposals without French IGN profiles, the zoom 12 [Map
 European terrain estimates produced using Copernicus data and information funded by the European Union – EU-DEM layers. SRTM and GMTED2010 data courtesy of the U.S. Geological Survey. ETOPO1 bathymetry courtesy of NOAA. See [dataset credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Coasts, bridges, tunnels and near-sea-level differences require particular care. The estimated climb can include terrain noise.
 
 The importer checks Mapzen sampling intervals and the 15% change limit. Withhold the profiles for Pusuk Sembalun, Kelok Sembilan, the Strait coast to Ksar es-Seghir, Loch Cluanie and Glen Shiel, and all five turkey-coasts.json rides pending finer evidence. These holds concern elevation only. Including the two French profiles, 41 of 56 staged rides have profiles, gain and peak estimates.
+
+### Surface evidence · December 24, 2026
+
+The importer requires a listed source and a breakdown totaling 100%. It does not derive percentages from the general surface field. The National Park Service identifies both [Cactus Forest Drive](https://www.nps.gov/sagu/planyourvisit/gettingaround.htm) and [Rim Rock Drive](https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm) as paved.
+
+[Utah Roads](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0) uses DOT_SRFTYP P for paved. Query DOT_RTNAME in WGS84 to include local name changes. Compare the proposed track to the segments at 20 m spacing.
+
+| Ride | Inventory | Track samples | Maximum offset |
+| --- | --- | ---: | ---: |
+| Wolf Creek Pass | 0035P, 67 segments | 3,381 | 9.63 m |
+| Little Cottonwood Canyon | 0210P, 45 segments | 627 | 5.11 m |
+| Fish Lake | 0025P, 32 segments plus Fremont River Road objects 175755 and 325376 | 470 | 4.14 m |
+
+All listed segments carried code P. The Fish Lake routing engine calls the full track SR 25, while the inventory switches to Fremont River Road near Bowery Haven. The route description follows the inventory. This evidence describes construction surface, not current suitability or access.

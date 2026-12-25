@@ -65,6 +65,7 @@ export interface RideBriefing {
   surfaceLabel: string | null;
   difficultyLabel: string | null;
   surfaceBreakdown: Array<{ key: string; label: string; percent: number }> | null;
+  surfaceSourceUrl?: string | null;
   elevationGainFt: number | null;
   peakElevationFt: number | null;
   elevationProfile: ElevationStats | null;
@@ -263,6 +264,7 @@ export function buildRideBriefing(
   const surfaceLabel = formatSurfaceLabel(route.surface);
   const difficultyLabel = formatDifficultyLabel(route.difficulty);
   const surfaceBreakdown = formatSurfaceBreakdownList(provenance.surfaceBreakdown);
+  const surfaceSourceUrl = surfaceBreakdown ? provenance.surfaceSourceUrl ?? null : null;
   const elevationProfile = buildElevationStats(provenance.elevationProfile);
   if (elevationProfile && provenance.elevationSource) {
     elevationProfile.elevationSource = provenance.elevationSource;
@@ -311,6 +313,7 @@ export function buildRideBriefing(
     surfaceLabel,
     difficultyLabel,
     surfaceBreakdown,
+    surfaceSourceUrl,
     elevationGainFt,
     peakElevationFt,
     elevationProfile,

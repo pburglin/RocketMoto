@@ -36,7 +36,8 @@
     "sources": [
       "https://www.canyonchasers.net/maps/?id=36",
       "https://cottonwoodcanyons.udot.utah.gov/road-information/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
     ],
     "photos": [
       {
@@ -110,7 +111,8 @@
       "sources": [
         "https://www.canyonchasers.net/maps/?id=36",
         "https://cottonwoodcanyons.udot.utah.gov/road-information/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Little Cottonwood Canyon mouth",
@@ -170,7 +172,11 @@
         {"distanceKm":12.52,"elevationFt":8579}
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 13 · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
     }
   }
 ]

@@ -8,6 +8,7 @@ import {
   reconcileBriefingMetrics,
   resolveRouteDirection,
 } from '../src/lib/rideBriefing.ts';
+import { extractRouteProvenance } from '../src/lib/routeConfidence.ts';
 
 test('reconcileBriefingMetrics separates travel-to-start and flags stored vs cached discrepancies', () => {
   const reconciled = reconcileBriefingMetrics(
@@ -132,4 +133,83 @@ test('resolveRouteDirection only derives loop from closed geometry without guess
     { lat: 34.0, lng: -112.0 },
   ];
   assert.equal(resolveRouteDirection(loop, null), 'loop');
+});
+
+test('surfaceSourceUrl requires valid breakdown and credential-free HTTPS URL listed in sources', () => {
+  const baseRoute = {
+    distanceKm: 40,
+    durationMinutes: 50,
+    surface: 'mixed' as const,
+    difficulty: 'Moderate' as const,
+    elevationGainFt: 0,
+    peakElevationFt: 0,
+    waypoints: [
+      { lat: 34.0, lng: -112.0 },
+      { lat: 34.2, lng: -112.0 },
+    ],
+  };
+
+  const validUrl = 'https://example.com/surface-evidence';
+  const valid = extractRouteProvenance({
+    surfaceBreakdown: { paved: 70, gravel: 30 },
+    surfaceSourceUrl: validUrl,
+    sources: [validUrl],
+  });
+  assert.equal(valid.surfaceSourceUrl, validUrl);
+  const validBriefing = buildRideBriefing(baseRoute, { provenance: valid });
+  assert.equal(validBriefing.surfaceSourceUrl, validUrl);
+  assert.deepEqual(validBriefing.surfaceBreakdown, [
+    { key: 'paved', label: 'Paved', percent: 70 },
+    { key: 'gravel', label: 'Gravel', percent: 30 },
+  ]);
+
+  const legacy = extractRouteProvenance({
+    surfaceBreakdown: { paved: 70, gravel: 30 },
+  });
+  assert.equal(legacy.surfaceSourceUrl, null);
+  const legacyBriefing = buildRideBriefing(baseRoute, { provenance: legacy });
+  assert.equal(legacyBriefing.surfaceSourceUrl, null);
+  assert.deepEqual(legacyBriefing.surfaceBreakdown, [
+    { key: 'paved', label: 'Paved', percent: 70 },
+    { key: 'gravel', label: 'Gravel', percent: 30 },
+  ]);
+
+  const unlisted = extractRouteProvenance({
+    surfaceBreakdown: { paved: 70, gravel: 30 },
+    surfaceSourceUrl: validUrl,
+    sources: ['https://example.com/other'],
+  });
+  assert.equal(unlisted.surfaceSourceUrl, null);
+  assert.deepEqual(buildRideBriefing(baseRoute, { provenance: unlisted }).surfaceBreakdown, [
+    { key: 'paved', label: 'Paved', percent: 70 },
+    { key: 'gravel', label: 'Gravel', percent: 30 },
+  ]);
+
+  const credUrl = 'https://user:pass@example.com/surface-evidence';
+  const withCreds = extractRouteProvenance({
+    surfaceBreakdown: { paved: 70, gravel: 30 },
+    surfaceSourceUrl: credUrl,
+    sources: [credUrl],
+  });
+  assert.equal(withCreds.surfaceSourceUrl, null);
+
+  const httpUrl = 'http://example.com/surface-evidence';
+  const withHttp = extractRouteProvenance({
+    surfaceBreakdown: { paved: 70, gravel: 30 },
+    surfaceSourceUrl: httpUrl,
+    sources: [httpUrl],
+  });
+  assert.equal(withHttp.surfaceSourceUrl, null);
+
+  const absentBreakdown = extractRouteProvenance({
+    surfaceSourceUrl: validUrl,
+    sources: [validUrl],
+  });
+  assert.equal(absentBreakdown.surfaceBreakdown, null);
+  assert.equal(absentBreakdown.surfaceSourceUrl, null);
+  assert.equal(buildRideBriefing(baseRoute, { provenance: absentBreakdown }).surfaceSourceUrl, null);
+  assert.equal(
+    buildRideBriefing(baseRoute, { provenance: { surfaceSourceUrl: validUrl } }).surfaceSourceUrl,
+    null,
+  );
 });

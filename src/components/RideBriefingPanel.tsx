@@ -225,6 +225,13 @@ export function RideBriefingPanel({
               </span>
             ))}
           </div>
+          {briefing.surfaceSourceUrl && (
+            <small style={{ color: 'var(--ink-muted)', overflowWrap: 'anywhere' }}>
+              <a href={briefing.surfaceSourceUrl} target="_blank" rel="noopener noreferrer">
+                Surface source
+              </a>
+            </small>
+          )}
         </div>
       )}
 

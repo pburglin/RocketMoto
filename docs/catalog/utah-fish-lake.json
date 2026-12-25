@@ -29,14 +29,15 @@
       "lat": 38.56339,
       "lng": -111.6932
     },
-    "description": "Follow SR 25 past the Pando aspen grove and along the northwest shore of Fish Lake. Pass Twin Creeks before the road swings east near the head of the lake.",
+    "description": "Follow SR 25 past the Pando aspen grove and along the northwest shore of Fish Lake. Pass Twin Creeks and continue onto Fremont River Road near the head of the lake.",
     "accessNote": "Check road and weather conditions before climbing to the lake. Watch for campground traffic and use marked pullouts for lake views.",
     "surface": "paved",
     "difficulty": "Moderate",
     "sources": [
       "https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/",
       "https://www.recreation.gov/gateways/13645",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
     ],
     "photos": [
       {
@@ -74,7 +75,7 @@
     },
     "details": {
       "shortTitle": "Fish Lake shore on SR 25",
-      "subtitle": "UT-25 — Southwest Fish Lake approach to Northeast end of Fish Lake",
+      "subtitle": "UT-25 and Fremont River Road — Southwest Fish Lake approach to Northeast end of Fish Lake",
       "region": "Fishlake National Forest, Utah",
       "highway": "UT-25",
       "state": "UT",
@@ -110,7 +111,8 @@
       "sources": [
         "https://www.canyonchasers.com/maps/ut-25-fishlake-loop-road/",
         "https://www.recreation.gov/gateways/13645",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Southwest Fish Lake approach",
@@ -157,7 +159,11 @@
         {"distanceKm":9.38,"elevationFt":8868}
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
     }
   }
 ]

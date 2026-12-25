@@ -31,6 +31,7 @@ export interface RouteProvenanceMeta {
   elevationSourceUrl?: string | null;
   /** Optional documented surface breakdown summing to ~100%. */
   surfaceBreakdown?: SurfaceBreakdown | null;
+  surfaceSourceUrl?: string | null;
   /** Optional documented direction. */
   direction?: 'one_way' | 'out_and_back' | 'loop' | 'either' | null;
   /** Optional documented technical sections. */
@@ -230,6 +231,12 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
       surfaceBreakdown = candidate;
     }
   }
+  const surfaceCandidateUrl = sanitizeHttpsUrl(obj.surfaceSourceUrl);
+  const parsedSurfaceUrl = surfaceCandidateUrl && new URL(surfaceCandidateUrl);
+  const surfaceSourceUrl = surfaceBreakdown && parsedSurfaceUrl && !parsedSurfaceUrl.username && !parsedSurfaceUrl.password &&
+    Array.isArray(obj.sources) && obj.sources.some(url => sanitizeHttpsUrl(url) === surfaceCandidateUrl)
+    ? surfaceCandidateUrl
+    : null;
 
   const rawDir = obj.direction;
   const direction =
@@ -278,6 +285,7 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
     elevationSourceUrl,
     elevationProfile: profileRaw && profileRaw.length >= 2 ? profileRaw : null,
     surfaceBreakdown,
+    surfaceSourceUrl,
     direction,
     technicalSections,
     verificationNote: typeof obj.verificationNote === 'string' && obj.verificationNote.trim()

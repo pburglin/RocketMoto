@@ -35,7 +35,8 @@
     "difficulty": "Moderate",
     "sources": [
       "https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop",
-      "https://udottraffic.utah.gov/seasonalroads"
+      "https://udottraffic.utah.gov/seasonalroads",
+      "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
     ],
     "photos": [
       {
@@ -108,11 +109,16 @@
       ],
       "sources": [
         "https://www.motorcycleroads.com/motorcycle-roads/utah/heber-to-hannah-the-wolf-creek-pass-loop",
-        "https://udottraffic.utah.gov/seasonalroads"
+        "https://udottraffic.utah.gov/seasonalroads",
+        "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Francis",
-      "endName": "3850 North junction"
+      "endName": "3850 North junction",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0"
     }
   }
 ]

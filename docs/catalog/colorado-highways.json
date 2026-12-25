@@ -36,7 +36,8 @@
     "sources": [
       "https://ridermagazine.com/motoring-from-denver-to-moab-favorite-ride/",
       "https://www.nps.gov/colm/planyourvisit/scenic-rim-rock-drive.htm",
-      "https://www.nps.gov/colm/planyourvisit/fees.htm"
+      "https://www.nps.gov/colm/planyourvisit/fees.htm",
+      "https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm"
     ],
     "photos": [
       {
@@ -110,11 +111,16 @@
       "sources": [
         "https://ridermagazine.com/motoring-from-denver-to-moab-favorite-ride/",
         "https://www.nps.gov/colm/planyourvisit/scenic-rim-rock-drive.htm",
-        "https://www.nps.gov/colm/planyourvisit/fees.htm"
+        "https://www.nps.gov/colm/planyourvisit/fees.htm",
+        "https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "CO 340 near Fruita",
-      "endName": "Monument Road toward Grand Junction"
+      "endName": "Monument Road toward Grand Junction",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://www.nps.gov/places/rim-rock-drive-colorado-national-monument.htm"
     }
   }
 ]
