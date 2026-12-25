@@ -113,6 +113,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
   const [provenanceError, setProvenanceError] = useState<string | null>(null);
   const [provenanceAttempt, setProvenanceAttempt] = useState(0);
   const [gpxReplaced, setGpxReplaced] = useState(false);
+  const [gpxHasElevation, setGpxHasElevation] = useState(false);
 
   const routingAbortRef = useRef<AbortController | null>(null);
   const cacheAbortRef = useRef<AbortController | null>(null);
@@ -179,6 +180,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       setRoutingError(null);
       setNeedsApproxConfirm(false);
       setGpxReplaced(false);
+      setGpxHasElevation(false);
       setGpxMsg(null);
       setGpxError(null);
       setLoadedProvenance({});
@@ -314,6 +316,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     setManualCalculatedKey('');
     setRoutingError(null);
     setNeedsApproxConfirm(false);
+    setGpxHasElevation(false);
   };
 
   const activeCalculatedRoad =
@@ -332,6 +335,92 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     () => estimateDurationMinutes(previewDistanceKm, surface),
     [previewDistanceKm, surface],
   );
+
+  const briefing = useMemo(() => {
+    const rawProvenanceUrl = provenanceUrl.trim();
+    const safeProvenanceUrl = rawProvenanceUrl ? sanitizeHttpsUrl(rawProvenanceUrl) : null;
+    if (rawProvenanceUrl && !safeProvenanceUrl) {
+      return { error: 'Provenance source URL must start with https://.' };
+    }
+
+    const sbCandidate: SurfaceBreakdown = {};
+    let sbEntered = false;
+    for (const [key, raw] of [
+      ['paved', pavedPct],
+      ['mixed', mixedPct],
+      ['gravel', gravelPct],
+      ['dirt', dirtPct],
+      ['unknown', unknownPct],
+    ] as const) {
+      if (raw.trim() !== '') {
+        sbEntered = true;
+        const val = Number(raw);
+        if (!Number.isFinite(val) || val < 0 || val > 100) {
+          return { error: 'Surface breakdown percentages must be between 0 and 100.' };
+        }
+        if (val > 0) sbCandidate[key] = val;
+      }
+    }
+    let surfaceBreakdown: SurfaceBreakdown | null = null;
+    if (sbEntered) {
+      const sum = Object.values(sbCandidate).reduce((acc, v) => acc + (v ?? 0), 0);
+      if (sum < 95 || sum > 105) {
+        return { error: `Surface breakdown must total ~100% (currently ${sum}%). Leave blank if unknown.` };
+      }
+      surfaceBreakdown = sbCandidate;
+    }
+
+    const normalizedElevationGainFt = Math.max(0, Number(elevationGainFt) || 0);
+    const normalizedPeakElevationFt = Math.max(0, Number(peakElevationFt) || 0);
+    const provenancePayload = buildEditorProvenancePayload({
+      mode,
+      existing: existing
+        ? {
+            elevationGainFt: existing.elevationGainFt,
+            peakElevationFt: existing.peakElevationFt,
+            trailVerified: existing.trailVerified,
+          }
+        : undefined,
+      loadedProvenance,
+      pathUnchanged: waypointsUnchanged,
+      manualRecalc: hasManualCalculation,
+      gpxReplaced,
+      gpxHasElevation,
+      elevationGainFt: normalizedElevationGainFt,
+      peakElevationFt: normalizedPeakElevationFt,
+      elevationProfile,
+      surfaceBreakdown,
+      direction,
+      technicalSections,
+      provenanceSource,
+      provenanceUrl: safeProvenanceUrl,
+      importedFromGpx,
+      importedAt,
+      originalFilename,
+      preservedTrack,
+    });
+
+    return { provenancePayload };
+  }, [mode, existing, loadedProvenance, waypointsUnchanged, hasManualCalculation,
+    gpxReplaced, gpxHasElevation, elevationGainFt, peakElevationFt, elevationProfile,
+    pavedPct, mixedPct, gravelPct, dirtPct, unknownPct, direction, technicalSections,
+    provenanceSource, provenanceUrl, importedFromGpx, importedAt, originalFilename, preservedTrack]);
+
+  const previewProvenance = briefing.provenancePayload;
+  const discardedNoticeLabels = useMemo(() => {
+    if (!previewProvenance || previewProvenance.discardedInherited.length === 0) return [];
+    const fields = new Set(previewProvenance.discardedInherited);
+    const labels: string[] = [];
+    if (fields.has('surfaceBreakdown')) labels.push('surface breakdown');
+    if (fields.has('technicalSections')) labels.push('technical sections');
+    if (fields.has('elevationProfile')) labels.push('elevation profile');
+    const dropGain = fields.has('elevationGainFt');
+    const dropPeak = fields.has('peakElevationFt');
+    if (dropGain && dropPeak) labels.push('elevation gain/peak');
+    else if (dropGain) labels.push('elevation gain');
+    else if (dropPeak) labels.push('peak elevation');
+    return labels;
+  }, [previewProvenance]);
 
   const gpxDeviation = useMemo(() => {
     if (!preservedTrack || preservedTrack.length < 2) return null;
@@ -482,6 +571,7 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       setImportedAt(new Date().toISOString());
       setOriginalFilename(file.name.slice(0, 120));
       setGpxReplaced(true);
+      setGpxHasElevation(parsed.hasElevationData);
       if (!provenanceSource.trim()) {
         setProvenanceSource(`Imported GPX (${file.name.slice(0, 80)})`);
       }
@@ -577,6 +667,12 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       return;
     }
 
+    if (!briefing.provenancePayload) {
+      setFormError(briefing.error);
+      return;
+    }
+    const provenancePayload = briefing.provenancePayload;
+
     const preserveTrail =
       !gpxReplaced &&
       shouldPreserveVerifiedTrail({
@@ -647,77 +743,6 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
     });
 
     const chosenArtwork = hasCustomArtwork ? heroImage : recommendedArtwork;
-    const rawProvenanceUrl = provenanceUrl.trim();
-    const safeProvenanceUrl = rawProvenanceUrl ? sanitizeHttpsUrl(rawProvenanceUrl) : null;
-    if (rawProvenanceUrl && !safeProvenanceUrl) {
-      setFormError('Provenance source URL must start with https://.');
-      return;
-    }
-
-    const sbCandidate: SurfaceBreakdown = {};
-    let sbEntered = false;
-    for (const [key, raw] of [
-      ['paved', pavedPct],
-      ['mixed', mixedPct],
-      ['gravel', gravelPct],
-      ['dirt', dirtPct],
-    ] as const) {
-      if (raw.trim() !== '') {
-        sbEntered = true;
-        const val = Number(raw);
-        if (!Number.isFinite(val) || val < 0 || val > 100) {
-          setFormError('Surface breakdown percentages must be between 0 and 100.');
-          return;
-        }
-        if (val > 0) sbCandidate[key] = val;
-      }
-    }
-    if (sbEntered && unknownPct.trim() !== '') {
-      const val = Number(unknownPct);
-      const enteredSum = Object.values(sbCandidate).reduce((acc, v) => acc + (v ?? 0), 0);
-      if (Number.isFinite(val) && val > 0 && val <= 100 && enteredSum < 95) {
-        sbCandidate.unknown = val;
-      }
-    }
-    let surfaceBreakdown: SurfaceBreakdown | null = null;
-    if (sbEntered) {
-      const sum = Object.values(sbCandidate).reduce((acc, v) => acc + (v ?? 0), 0);
-      if (sum < 95 || sum > 105) {
-        setFormError(`Surface breakdown must total ~100% (currently ${sum}%). Leave blank if unknown.`);
-        return;
-      }
-      surfaceBreakdown = sbCandidate;
-    }
-
-    const normalizedElevationGainFt = Math.max(0, Number(elevationGainFt) || 0);
-    const normalizedPeakElevationFt = Math.max(0, Number(peakElevationFt) || 0);
-    const provenancePayload = buildEditorProvenancePayload({
-      mode,
-      existing: existing
-        ? {
-            elevationGainFt: existing.elevationGainFt,
-            peakElevationFt: existing.peakElevationFt,
-            trailVerified: existing.trailVerified,
-          }
-        : undefined,
-      loadedProvenance,
-      pathUnchanged: waypointsUnchanged,
-      manualRecalc: hasManualCalculation,
-      gpxReplaced,
-      elevationGainFt: normalizedElevationGainFt,
-      peakElevationFt: normalizedPeakElevationFt,
-      elevationProfile,
-      surfaceBreakdown,
-      direction,
-      technicalSections,
-      provenanceSource,
-      provenanceUrl: safeProvenanceUrl,
-      importedFromGpx,
-      importedAt,
-      originalFilename,
-      preservedTrack,
-    });
-
     const payload = {
       title: title.trim(),
       shortTitle: shortTitle.trim() || title.trim().slice(0, 28),
@@ -727,8 +752,8 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
       roadNotes: roadNotes.trim() || 'Check road closures and weather before riding.',
       surface,
       difficulty,
-      elevationGainFt: normalizedElevationGainFt,
-      peakElevationFt: normalizedPeakElevationFt,
+      elevationGainFt: provenancePayload.elevationGainFt,
+      peakElevationFt: provenancePayload.peakElevationFt,
       distanceKm: metrics.distanceKm,
       durationMinutes: metrics.durationMinutes,
       waypoints,
@@ -1164,10 +1189,11 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
           <div className="field">
             <label>Documented surface breakdown % (optional, must total ~100%)</label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '0.45rem' }}>
-              <input type="number" min="0" max="100" className="input" placeholder="Paved" aria-label="Paved percentage" value={pavedPct} onChange={(e) => setPavedPct(e.target.value)} />
-              <input type="number" min="0" max="100" className="input" placeholder="Mixed" aria-label="Mixed percentage" value={mixedPct} onChange={(e) => setMixedPct(e.target.value)} />
-              <input type="number" min="0" max="100" className="input" placeholder="Gravel" aria-label="Gravel percentage" value={gravelPct} onChange={(e) => setGravelPct(e.target.value)} />
-              <input type="number" min="0" max="100" className="input" placeholder="Dirt" aria-label="Dirt percentage" value={dirtPct} onChange={(e) => setDirtPct(e.target.value)} />
+              <input type="number" min="0" max="100" step="any" className="input" placeholder="Paved" aria-label="Paved percentage" value={pavedPct} onChange={(e) => setPavedPct(e.target.value)} />
+              <input type="number" min="0" max="100" step="any" className="input" placeholder="Mixed" aria-label="Mixed percentage" value={mixedPct} onChange={(e) => setMixedPct(e.target.value)} />
+              <input type="number" min="0" max="100" step="any" className="input" placeholder="Gravel" aria-label="Gravel percentage" value={gravelPct} onChange={(e) => setGravelPct(e.target.value)} />
+              <input type="number" min="0" max="100" step="any" className="input" placeholder="Dirt" aria-label="Dirt percentage" value={dirtPct} onChange={(e) => setDirtPct(e.target.value)} />
+              <input type="number" min="0" max="100" step="any" className="input" placeholder="Unknown" aria-label="Unknown percentage" value={unknownPct} onChange={(e) => setUnknownPct(e.target.value)} />
             </div>
           </div>
 
@@ -1239,6 +1265,16 @@ export function RouteEditor({ mode }: { mode: 'create' | 'edit' }) {
               ))}
             </div>
           </div>
+
+          {discardedNoticeLabels.length > 0 && (
+            <div className="notice notice-warn" role="note" style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start' }}>
+              <AlertTriangle size={15} aria-hidden="true" style={{ flexShrink: 0, marginTop: '0.15rem' }} />
+              <span>
+                Saving will discard inherited {discardedNoticeLabels.join(', ')} because the route path changed.
+                Review the new path before saving.
+              </span>
+            </div>
+          )}
 
           {formError && (
             <div className="notice notice-warn" role="alert" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>

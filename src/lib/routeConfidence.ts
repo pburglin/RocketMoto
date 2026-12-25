@@ -321,6 +321,13 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
   };
 }
 
+export type DiscardedInheritedField =
+  | 'elevationProfile'
+  | 'elevationGainFt'
+  | 'peakElevationFt'
+  | 'surfaceBreakdown'
+  | 'technicalSections';
+
 export interface EditorProvenanceInput {
   mode: 'create' | 'edit';
   existing?: {
@@ -332,6 +339,7 @@ export interface EditorProvenanceInput {
   pathUnchanged: boolean;
   manualRecalc?: boolean;
   gpxReplaced: boolean;
+  gpxHasElevation?: boolean;
   elevationGainFt: number;
   peakElevationFt: number;
   elevationProfile: Array<{ distanceKm: number; elevationFt: number }> | null;
@@ -368,7 +376,10 @@ export interface EditorProvenanceDetails {
 
 export interface EditorProvenanceResult {
   trailVerified: boolean;
+  elevationGainFt: number;
+  peakElevationFt: number;
   details: EditorProvenanceDetails;
+  discardedInherited: DiscardedInheritedField[];
 }
 
 function elevationProfilesEqual(
@@ -443,27 +454,53 @@ function technicalSectionsEqual(
 export function buildEditorProvenancePayload(input: EditorProvenanceInput): EditorProvenanceResult {
   const isEdit = input.mode === 'edit';
   const pathStable = isEdit && input.pathUnchanged && !input.manualRecalc && !input.gpxReplaced;
+  const pathInvalidated = isEdit && !pathStable;
+  const hasFreshGpxElevation = input.gpxReplaced && input.gpxHasElevation === true;
   const preserveVerified = pathStable && input.existing?.trailVerified === true;
 
   const loaded = input.loadedProvenance;
   const sanitizedSources = isEdit ? sanitizeListedSources(loaded.sources) : null;
 
+  const normalizedGain = Math.max(0, input.elevationGainFt);
+  const normalizedPeak = Math.max(0, input.peakElevationFt);
+  const existingGain = Math.max(0, input.existing?.elevationGainFt ?? 0);
+  const existingPeak = Math.max(0, input.existing?.peakElevationFt ?? 0);
+
+  const profileMatchesLoaded = elevationProfilesEqual(loaded.elevationProfile, input.elevationProfile);
+  const surfaceMatchesLoaded = surfaceBreakdownsEqual(loaded.surfaceBreakdown, input.surfaceBreakdown);
+  const techMatchesLoaded = technicalSectionsEqual(
+    loaded.technicalSections,
+    input.technicalSections.length > 0 ? input.technicalSections : null,
+  );
+
   const elevationUnchanged =
     pathStable &&
-    (input.existing?.elevationGainFt ?? 0) === input.elevationGainFt &&
-    (input.existing?.peakElevationFt ?? 0) === input.peakElevationFt &&
-    elevationProfilesEqual(loaded.elevationProfile, input.elevationProfile);
+    existingGain === normalizedGain &&
+    existingPeak === normalizedPeak &&
+    profileMatchesLoaded;
 
-  const surfaceUnchanged =
-    pathStable &&
-    surfaceBreakdownsEqual(loaded.surfaceBreakdown, input.surfaceBreakdown);
+  const surfaceUnchanged = pathStable && surfaceMatchesLoaded;
+  const technicalUnchanged = pathStable && techMatchesLoaded;
 
-  const technicalUnchanged =
-    pathStable &&
-    technicalSectionsEqual(
-      loaded.technicalSections,
-      input.technicalSections.length > 0 ? input.technicalSections : null,
-    );
+  const discardedInherited: DiscardedInheritedField[] = [];
+  const dropElevationProfile =
+    pathInvalidated && !hasFreshGpxElevation && Boolean(loaded.elevationProfile) && profileMatchesLoaded;
+  const dropElevationGain =
+    pathInvalidated && !hasFreshGpxElevation && existingGain > 0 && normalizedGain === existingGain;
+  const dropPeakElevation =
+    pathInvalidated && !hasFreshGpxElevation && existingPeak > 0 && normalizedPeak === existingPeak;
+  const dropSurfaceBreakdown =
+    pathInvalidated && Boolean(loaded.surfaceBreakdown) && surfaceMatchesLoaded;
+  const dropTechnicalSections =
+    pathInvalidated &&
+    Boolean(loaded.technicalSections && loaded.technicalSections.length > 0) &&
+    techMatchesLoaded;
+
+  if (dropElevationProfile) discardedInherited.push('elevationProfile');
+  if (dropElevationGain) discardedInherited.push('elevationGainFt');
+  if (dropPeakElevation) discardedInherited.push('peakElevationFt');
+  if (dropSurfaceBreakdown) discardedInherited.push('surfaceBreakdown');
+  if (dropTechnicalSections) discardedInherited.push('technicalSections');
 
   const details: EditorProvenanceDetails = {};
 
@@ -492,7 +529,7 @@ export function buildEditorProvenancePayload(input: EditorProvenanceInput): Edit
     details.preservedTrack = input.preservedTrack;
   }
 
-  if (input.elevationProfile && input.elevationProfile.length >= 2) {
+  if (!dropElevationProfile && input.elevationProfile && input.elevationProfile.length >= 2) {
     details.elevationProfile = input.elevationProfile;
   }
   if (elevationUnchanged && loaded.elevationSource) {
@@ -503,7 +540,7 @@ export function buildEditorProvenancePayload(input: EditorProvenanceInput): Edit
     }
   }
 
-  if (input.surfaceBreakdown) {
+  if (!dropSurfaceBreakdown && input.surfaceBreakdown) {
     details.surfaceBreakdown = input.surfaceBreakdown;
     if (surfaceUnchanged) {
       const safeSurfaceUrl = pickListedHttpsSourceUrl(loaded.surfaceSourceUrl, sanitizedSources);
@@ -517,7 +554,7 @@ export function buildEditorProvenancePayload(input: EditorProvenanceInput): Edit
     details.direction = input.direction;
   }
 
-  if (input.technicalSections.length > 0) {
+  if (!dropTechnicalSections && input.technicalSections.length > 0) {
     details.technicalSections = input.technicalSections;
     if (technicalUnchanged) {
       const safeTechUrl = pickListedHttpsSourceUrl(loaded.technicalSourceUrl, sanitizedSources);
@@ -529,7 +566,10 @@ export function buildEditorProvenancePayload(input: EditorProvenanceInput): Edit
 
   return {
     trailVerified: preserveVerified,
+    elevationGainFt: dropElevationGain ? 0 : normalizedGain,
+    peakElevationFt: dropPeakElevation ? 0 : normalizedPeak,
     details,
+    discardedInherited,
   };
 }
 

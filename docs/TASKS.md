@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Path changes · 22:56 Arizona
+
+RM-101, 107. The editor previews which inherited briefing values a path change will remove. Validate percentages before routing. Local Chrome and SQL confirmed an invalid decimal total sent no routing request, a corrected seven-point edit retained the original six-point GPX and cleared stale surface, elevation and technical details, and a title-only save retained track, sources and sections. 554 tests, typecheck, build and offline release check passed. Production verification pending.
+
 ### Editor recovery · 22:53 Arizona
 
 RM-101, 107. Failed route detail reads now block editing until retry succeeds. Source links survive unrelated edits. Replacing GPX clears verification even for identical waypoints. Local Chrome tested two synthetic Rim Rock copies with a forced HTTP 500 on the stage read, retry and save. SQL confirmed four sources, both section entries, surface and technical attribution, and matching preserved geometry on the copy with synthetic GPX data. 552 tests, typecheck, build and offline release check passed. Repeat with the production schema after backup and restore clearance.

@@ -121,12 +121,18 @@ test('extractRouteProvenance sanitizes and deduplicates listed HTTPS sources', (
 test('buildEditorProvenancePayload preserves attributions when path and respective content are unchanged', () => {
   const result = buildEditorProvenancePayload(makeEditorInput());
   assert.equal(result.trailVerified, true);
+  assert.equal(result.elevationGainFt, 700);
+  assert.equal(result.peakElevationFt, 5200);
+  assert.deepEqual(result.discardedInherited, []);
   assert.equal(result.details.verifiedAt, '2026-10-01T12:00:00.000Z');
   assert.equal(result.details.verificationNote, 'Checked against official park map.');
   assert.deepEqual(result.details.sources, [ELEV_URL, SURF_URL, TECH_URL]);
+  assert.deepEqual(result.details.elevationProfile, SAMPLE_PROFILE);
   assert.equal(result.details.elevationSource, 'USGS 3DEP 10m DEM');
   assert.equal(result.details.elevationSourceUrl, ELEV_URL);
+  assert.deepEqual(result.details.surfaceBreakdown, SAMPLE_SURFACE);
   assert.equal(result.details.surfaceSourceUrl, SURF_URL);
+  assert.deepEqual(result.details.technicalSections, SAMPLE_TECH);
   assert.equal(result.details.technicalSourceUrl, TECH_URL);
   assert.equal(result.details.direction, 'one_way');
 });
@@ -136,6 +142,9 @@ test('editing elevation, surface, or technical content drops only the affected a
     makeEditorInput({ elevationGainFt: 950 }),
   );
   assert.equal(elevEdited.trailVerified, true);
+  assert.equal(elevEdited.elevationGainFt, 950);
+  assert.equal(elevEdited.peakElevationFt, 5200);
+  assert.deepEqual(elevEdited.discardedInherited, []);
   assert.equal(elevEdited.details.elevationSource, undefined);
   assert.equal(elevEdited.details.elevationSourceUrl, undefined);
   assert.equal(elevEdited.details.surfaceSourceUrl, SURF_URL);
@@ -145,6 +154,7 @@ test('editing elevation, surface, or technical content drops only the affected a
     makeEditorInput({ surfaceBreakdown: { paved: 60, gravel: 40 } }),
   );
   assert.equal(surfaceEdited.trailVerified, true);
+  assert.deepEqual(surfaceEdited.discardedInherited, []);
   assert.equal(surfaceEdited.details.surfaceSourceUrl, undefined);
   assert.equal(surfaceEdited.details.elevationSource, 'USGS 3DEP 10m DEM');
   assert.equal(surfaceEdited.details.elevationSourceUrl, ELEV_URL);
@@ -156,6 +166,7 @@ test('editing elevation, surface, or technical content drops only the affected a
     }),
   );
   assert.equal(techEdited.trailVerified, true);
+  assert.deepEqual(techEdited.discardedInherited, []);
   assert.equal(techEdited.details.technicalSourceUrl, undefined);
   assert.equal(techEdited.details.elevationSource, 'USGS 3DEP 10m DEM');
   assert.equal(techEdited.details.elevationSourceUrl, ELEV_URL);
@@ -173,43 +184,136 @@ test('explicit zero surface percentages match omitted zeros without dropping sur
     }),
   );
   assert.equal(result.details.surfaceSourceUrl, SURF_URL);
+  assert.deepEqual(result.discardedInherited, []);
 });
 
-test('path edits and manual recalculation drop verification and field attributions while keeping sanitized sources', () => {
+test('path edits and manual recalculation drop verification, field attributions, and stale unchanged values while preserving sources, track, and direction', () => {
   for (const overrides of [
     { pathUnchanged: false },
     { manualRecalc: true },
   ]) {
     const result = buildEditorProvenancePayload(makeEditorInput(overrides));
     assert.equal(result.trailVerified, false);
+    assert.equal(result.elevationGainFt, 0);
+    assert.equal(result.peakElevationFt, 0);
+    assert.deepEqual(result.discardedInherited, [
+      'elevationProfile',
+      'elevationGainFt',
+      'peakElevationFt',
+      'surfaceBreakdown',
+      'technicalSections',
+    ]);
     assert.equal(result.details.verifiedAt, undefined);
     assert.equal(result.details.verificationNote, undefined);
+    assert.equal(result.details.elevationProfile, undefined);
     assert.equal(result.details.elevationSource, undefined);
     assert.equal(result.details.elevationSourceUrl, undefined);
+    assert.equal(result.details.surfaceBreakdown, undefined);
     assert.equal(result.details.surfaceSourceUrl, undefined);
+    assert.equal(result.details.technicalSections, undefined);
     assert.equal(result.details.technicalSourceUrl, undefined);
     assert.deepEqual(result.details.sources, [ELEV_URL, SURF_URL, TECH_URL]);
+    assert.equal(result.details.direction, 'one_way');
+    assert.deepEqual(result.details.preservedTrack, [
+      { lat: 39.0, lng: -108.6 },
+      { lat: 39.05, lng: -108.65 },
+    ]);
   }
 });
 
-test('GPX replacement never preserves trailVerified or attributions even with identical waypoints', () => {
+test('path edits, manual recalculation, and GPX replacement preserve explicit new values while discarding unchanged inherited values', () => {
+  const updatedProfile = [
+    { distanceKm: 0, elevationFt: 4600 },
+    { distanceKm: 8, elevationFt: 5400 },
+  ];
+  const updatedSurface = { paved: 65, gravel: 35 };
+  const updatedTech = [{ ...SAMPLE_TECH[0], description: 'Re-surveyed tunnel note.' }];
+
+  const result = buildEditorProvenancePayload(
+    makeEditorInput({
+      pathUnchanged: false,
+      elevationGainFt: 950,
+      peakElevationFt: 5200, // unchanged -> zeroed
+      elevationProfile: updatedProfile,
+      surfaceBreakdown: updatedSurface,
+      technicalSections: updatedTech,
+    }),
+  );
+  assert.equal(result.trailVerified, false);
+  assert.equal(result.elevationGainFt, 950);
+  assert.equal(result.peakElevationFt, 0);
+  assert.deepEqual(result.discardedInherited, ['peakElevationFt']);
+  assert.deepEqual(result.details.elevationProfile, updatedProfile);
+  assert.equal(result.details.elevationSource, undefined);
+  assert.equal(result.details.elevationSourceUrl, undefined);
+  assert.deepEqual(result.details.surfaceBreakdown, updatedSurface);
+  assert.equal(result.details.surfaceSourceUrl, undefined);
+  assert.deepEqual(result.details.technicalSections, updatedTech);
+  assert.equal(result.details.technicalSourceUrl, undefined);
+  assert.equal(result.details.direction, 'one_way');
+});
+
+test('GPX replacement without fresh elevation omits stale unchanged values and never preserves verification or attributions', () => {
   const replaced = buildEditorProvenancePayload(
     makeEditorInput({
       pathUnchanged: true,
       gpxReplaced: true,
-      elevationProfile: null,
-      elevationGainFt: 0,
-      peakElevationFt: 0,
+      gpxHasElevation: false,
     }),
   );
   assert.equal(replaced.trailVerified, false);
+  assert.equal(replaced.elevationGainFt, 0);
+  assert.equal(replaced.peakElevationFt, 0);
+  assert.deepEqual(replaced.discardedInherited, [
+    'elevationProfile',
+    'elevationGainFt',
+    'peakElevationFt',
+    'surfaceBreakdown',
+    'technicalSections',
+  ]);
   assert.equal(replaced.details.verifiedAt, undefined);
   assert.equal(replaced.details.verificationNote, undefined);
   assert.equal(replaced.details.elevationProfile, undefined);
   assert.equal(replaced.details.elevationSource, undefined);
   assert.equal(replaced.details.elevationSourceUrl, undefined);
+  assert.equal(replaced.details.surfaceBreakdown, undefined);
   assert.equal(replaced.details.surfaceSourceUrl, undefined);
+  assert.equal(replaced.details.technicalSections, undefined);
   assert.equal(replaced.details.technicalSourceUrl, undefined);
+  assert.equal(replaced.details.direction, 'one_way');
+  assert.deepEqual(replaced.details.preservedTrack, [
+    { lat: 39.0, lng: -108.6 },
+    { lat: 39.05, lng: -108.65 },
+  ]);
+});
+
+test('GPX replacement preserves fresh GPX elevations even when matching old values while still discarding stale surface and technical details', () => {
+  const replacedWithElevation = buildEditorProvenancePayload(
+    makeEditorInput({
+      pathUnchanged: true,
+      gpxReplaced: true,
+      gpxHasElevation: true,
+    }),
+  );
+  assert.equal(replacedWithElevation.trailVerified, false);
+  assert.equal(replacedWithElevation.elevationGainFt, 700);
+  assert.equal(replacedWithElevation.peakElevationFt, 5200);
+  assert.deepEqual(replacedWithElevation.details.elevationProfile, SAMPLE_PROFILE);
+  assert.equal(replacedWithElevation.details.elevationSource, undefined);
+  assert.equal(replacedWithElevation.details.elevationSourceUrl, undefined);
+  assert.equal(replacedWithElevation.details.surfaceBreakdown, undefined);
+  assert.equal(replacedWithElevation.details.surfaceSourceUrl, undefined);
+  assert.equal(replacedWithElevation.details.technicalSections, undefined);
+  assert.equal(replacedWithElevation.details.technicalSourceUrl, undefined);
+  assert.deepEqual(replacedWithElevation.discardedInherited, [
+    'surfaceBreakdown',
+    'technicalSections',
+  ]);
+  assert.equal(replacedWithElevation.details.direction, 'one_way');
+  assert.deepEqual(replacedWithElevation.details.preservedTrack, [
+    { lat: 39.0, lng: -108.6 },
+    { lat: 39.05, lng: -108.65 },
+  ]);
 });
 
 test('create mode and legacy routes with missing provenance stay clean and compatible', () => {
@@ -220,6 +324,12 @@ test('create mode and legacy routes with missing provenance stay clean and compa
     }),
   );
   assert.equal(created.trailVerified, false);
+  assert.equal(created.elevationGainFt, 700);
+  assert.equal(created.peakElevationFt, 5200);
+  assert.deepEqual(created.discardedInherited, []);
+  assert.deepEqual(created.details.elevationProfile, SAMPLE_PROFILE);
+  assert.deepEqual(created.details.surfaceBreakdown, SAMPLE_SURFACE);
+  assert.deepEqual(created.details.technicalSections, SAMPLE_TECH);
   assert.equal(created.details.sources, undefined);
   assert.equal(created.details.verifiedAt, undefined);
   assert.equal(created.details.elevationSource, undefined);
@@ -246,6 +356,9 @@ test('create mode and legacy routes with missing provenance stay clean and compa
     }),
   );
   assert.equal(legacy.trailVerified, false);
+  assert.equal(legacy.elevationGainFt, 1200);
+  assert.equal(legacy.peakElevationFt, 6100);
+  assert.deepEqual(legacy.discardedInherited, []);
   assert.deepEqual(legacy.details, {});
 });
 
@@ -260,6 +373,10 @@ test('routeExtrasLoader strict option and RouteEditor provenance gating are wire
   assert.match(editorSrc, /if\s*\(mode === 'edit' && existing && !provenanceReady\)/);
   assert.match(editorSrc, /if\s*\(mode === 'edit' && !provenanceReady\)/);
   assert.match(editorSrc, /setElevationProfile\(null\);/);
+  assert.match(editorSrc, /setGpxHasElevation\(parsed\.hasElevationData\);/);
+  assert.match(editorSrc, /elevationGainFt:\s*provenancePayload\.elevationGainFt/);
+  assert.match(editorSrc, /peakElevationFt:\s*provenancePayload\.peakElevationFt/);
+  assert.match(editorSrc, /Saving will discard inherited/);
   assert.match(editorSrc, /buildEditorProvenancePayload\(/);
   assert.match(editorSrc, /!gpxReplaced/);
 });
