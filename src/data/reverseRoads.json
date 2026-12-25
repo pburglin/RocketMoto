@@ -718,5 +718,115 @@
       "distanceKm": 89.34,
       "durationMinutes": 64
     }
+  },
+  {
+    "title": "Wikieup to Burro Creek on US 93",
+    "waypoints": [
+      {
+        "lat": 34.756469,
+        "lng": -113.616607
+      },
+      {
+        "lat": 34.686696,
+        "lng": -113.601074
+      },
+      {
+        "lat": 34.585051,
+        "lng": -113.5048
+      },
+      {
+        "lat": 34.571174,
+        "lng": -113.475856
+      },
+      {
+        "lat": 34.541954,
+        "lng": -113.437238
+      }
+    ],
+    "hash": "252fc70d6640fa141d2fe2df47a307eb34dc6b8f8351d04349cb68ce6f8bfb71",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 34.542474,
+          "lng": -113.43711
+        },
+        {
+          "lat": 34.571527,
+          "lng": -113.475864
+        },
+        {
+          "lat": 34.585332,
+          "lng": -113.504572
+        },
+        {
+          "lat": 34.756564,
+          "lng": -113.616152
+        }
+      ],
+      "polyline": "mqyqE`ujsTcAf@oClByA|As@lAm@|@i@pAs@xBa@bCa@bFmAxTMfDi@`DUlA_@zAa@rAa@bAOXs@zAm@~@_AlAeApAcA`AcAt@u@b@eAd@sFzA_VnFuBd@sLbFgW|LaA`@_EdAoDp@wATcFb@sCh@mAd@yAr@_An@}CrCyAfCmArCkHrRqHxScAtCo@tBq@fDg@nEIjBEjBHfFh@xGz@|IBXl@pLr@tQ@nBAzAG~AOnBIbAOjAa@|BeAhE}@~Ba@~@}ApCuAnB}BdCoAbAoAz@}BnAwBx@sCr@oCn@gBj@_CfAeBxAoArAeAdB{@jBa@z@aBxE}@fCc@nA_ErL}Ml`@iDvJg@vAsCdGmDhFqD|DyH|HaOvOoAtAeCnC_FnEw@j@uDjCmEdCeEdCeBz@cBz@}L`GgOdHcF~BcVpL_GtCeGrCaOfHwFlCoLpFsJlF}GpEkH|FsF~EyE~EoFpG}DnFkGjJcG|KsEbKwIbUUj@KXyBvFuBpFcBrEuHpRcElKsIlRiCdFmCxEiAfBkBxCeBjCiHpJkEjF}DfEm@n@{HpHiEhDsIxGoInFcJlF_HnDmHrDiDdBsAn@_JnE}GrE}AhA{AlAgCvBgBbB{@`AyEdFgJtK_GdHuErEiEfDgCbByC`BeChAaC`AmLvE}DfBaBz@mE~ByCzBuCzBoG~FoF|E}@z@oNhMyNtMaHdG_@b@o@j@wDpDwD`DaKdIIJ{FxDmEfC{A|@YR_Q|IiAf@cElBiChAaC~@a@JMFgBr@g@Pe@Re@PuAf@E@yCdAQH{JzCsA^{A`@oA\\_Bb@_Dv@mE~@eDt@gAVuB^{AVwCf@qDh@sDh@kCZs@JI?WDaALgBN{AN_BLgAL{AJwCRkCPgGVeIV_@@uADiBBcFDaPNk_@^sYRsEF_DFaB@kF@o@@aJRcIBwA@gSRoKBsB?yDGqCKgDEgD?_ILsDPiAF_CNsD^mEf@",
+      "distanceKm": 31.31,
+      "durationMinutes": 24
+    }
+  },
+  {
+    "title": "Joshua Forest to Wickenburg on US 93",
+    "waypoints": [
+      {
+        "lat": 34.42623,
+        "lng": -113.243768
+      },
+      {
+        "lat": 34.36295,
+        "lng": -113.174732
+      },
+      {
+        "lat": 34.231082,
+        "lng": -113.070767
+      },
+      {
+        "lat": 34.117012,
+        "lng": -112.941351
+      },
+      {
+        "lat": 34.017012,
+        "lng": -112.798309
+      },
+      {
+        "lat": 33.991956,
+        "lng": -112.750225
+      }
+    ],
+    "hash": "328a49473271e04b687d443c8ad902b3798d573b98df58e5907dadc57bf8886a",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 33.991924,
+          "lng": -112.749805
+        },
+        {
+          "lat": 34.017319,
+          "lng": -112.797986
+        },
+        {
+          "lat": 34.117012,
+          "lng": -112.941351
+        },
+        {
+          "lat": 34.231082,
+          "lng": -113.070767
+        },
+        {
+          "lat": 34.364419,
+          "lng": -113.17548
+        },
+        {
+          "lat": 34.426492,
+          "lng": -113.24354
+        }
+      ],
+      "polyline": "m`nnEhmdoTEP_@`A]`Ak@tAYr@c@|@a@|@Yj@]n@_@n@m@~@s@lAa@l@e@p@i@t@_@d@y@bAkCzCeCzCg@r@w@pAS^ITIVGRERCPEPGLKLMHUJUFKDIHGHCHAF?HGXG`@Qp@Sn@Qj@Sh@Wh@Q^Uh@Yj@Wj@Uh@Sf@a@hAc@|Ai@|Bs@|Ce@fCWrAe@`C[nA_@`Ba@|Aq@`Cm@lBo@hBe@lAs@lB}BxFMZM^Ob@I^Ol@GRIRILIJMHKHI@IHEHCHAHABAH?@CLG\\Ib@I^K^_@dAKPoAjDWr@IPsAvDyGfQcJbV}Prd@q@rAs@|Aa@hAMr@K^KTMNGDKDGBCBE?E?MDKHIL??CLAPIXMd@Qv@I\\IVKXSd@Sf@MXkBzD{AzCmA~BoA|BmAzBs@hAm@|@a@j@S\\i@n@QVSXYb@OVMXKTIPYz@EJEHEDEFEBGDEBKBKBG@A?I@GBGDGDCFGL?BA@EFKXEJWh@c@z@o@lA_A|A_CnDs@pAo@`AgA~AuBzCoDfFw@bAcA~A_AtAw@fA_@h@_@j@UZk@x@y@lAkBlCaArAk@x@k@|@k@v@[d@a@l@g@|@]f@k@|@a@j@uBjDeAfBy@vAe@`A{GvL_BtCs@nACBoAzBgCrEs@pAeFdJgFxIgCfE_@n@yCxEcA`Bo@dAaGlJuEtH_AzAaA|AoB`DsAvBED}AdCaFdIC@sDdGCB{BpDKP}@xAyEvHOVgBtCMPaCxDeFfIcBnCyC~EyBjDiBvCcBnCmChEoCnEcEvGCDsAxBwA|BwA|B[h@gGxJgA~AaBlCW`@MRaHbLg@z@gBrCwA|BuCxEiAfBsEpHaDdFKNkFrI{AdCSXkHpLsEnHoCjEeE|GsEnHqFxIMPiCfEyOdWMRQX{DlGkFnIiE`HKPkBzCcIpMILuLrRaA|Ao@fAU\\m@`AsLrRKN{NvUk@`AW`@{FfJeGxJMRqM|SSZyCzEKNeIrMOVy]bk@S\\{@vA]j@]j@ILw@lA{DhG{A~BmBjD{LzRsHxLwNrUuBjDILeFfIwFbJ}HhMiCfEiE`HuKfQcJ|NyCxEYZy@nAYf@}@vAaBnCm@~@kB|CoIxMo@bAaFhIgAfBcAdBkCdEg@v@c@t@qA~B]l@gDnFwQzY_GnJc_@hm@_JzN_c@vr@yb@lr@qUn_@{q@jhAwBjDe@v@i@z@cc@`s@yQfZgA`B[l@}CjFsBpEGLsHbQiAhCoBvE{D|IEL{ClHKPwB`FoCrGeDvH{GtOgEpJIR}IvSoDfIgAfCGNmD~GMXaEdHgDlFaGnIyEbGcE`FuDvDwCvCiB~AqBbBuAlAwEpDmBpAiCnBcHnE_LjGaI`EqB`AgC|@eBl@cD`AgCn@cFhAoGjAqAXMBw_@~H}HzAk`@jIiLrAkRp@WB{Gf@}Dr@cCd@eE~@qBl@mA^gEzAcEjBimApm@ei@bXqQ`JcPdIiCpAgCnAoTxKyPvIeEzBaJ`FsCnBsPhLkEbDmEdDwH~Fwf@d_@wKlIwNvKWP{HbGcDbCww@vl@epB|zA}AhAwOtLkq@zg@u^zXaIfHiBdB_GtGiRhVg\\|b@aC~CqHzIqGnG}G|FmKdI}LnJkF`Ey[pV_JnHkCfBsPlMg@^aGvE{BrBcBbCmApCk@vBS~@SrAcAxII`Ae@nDgAhFoCtHsA`CsBzC_BdBo@p@yBfB_Al@wCxA}DjBmHjDiHfDyFpCwA~@oBxA}ArAa@`@aA`AyNdR{HjKsDnFaCzDyQf`@}AbCmBxBgCrBwAz@gCfAuIdCiCfAcBfAwAtAcArAcBpC}FpKsBrDwClFuCpE}ChE}DvD_KfIwDvCiDzBqCfCyAjB_FbHaBlBsAjAqDzBqCdC}@jAwA`C_BtEcBxE}@|Ay@hAeBbBkBxAgB~@iGvBaF|AkEfBsDvBeDjCiRpQyBpBgJbJmBtBu@`AqBjCsD`Gk@jA",
+      "distanceKm": 67.89,
+      "durationMinutes": 52
+    }
   }
 ]

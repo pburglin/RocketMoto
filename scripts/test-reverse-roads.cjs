@@ -11,6 +11,7 @@ const drafts = [
   ...require('../docs/catalog/arizona-sr86.json'),
   ...require('../docs/catalog/arizona-sr92.json'),
   ...require('../docs/catalog/arizona-us89.json'),
+  ...require('../docs/catalog/arizona-us93-south.json'),
   ...require('../docs/catalog/arizona-us93.json'),
   ...require('../docs/catalog/nevadasr225.json'),
   ...require('../docs/catalog/utah-little-cottonwood.json'),

@@ -629,3 +629,22 @@ Use the [ADOT network](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest
 | North | 89.34 | 282 | 4473 | 5.2 m |
 
 All southbound samples matched AC on [ADOT layer 54](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54) with trimmed RouteId U 093. Direct USGS 3DEP supplied 359 terrain samples. The 350 m corridor comparison against 359 public and 65 staged tracks returned no flags. Reviewed Ken Lund’s river view and southbound highway photos, Commons page IDs 70179426 and 70178391. Geotags fell within 3 and 14 m respectively. Both are CC BY-SA 2.0. Photo locations are not designated stops.
+
+### Wikieup and Joshua Forest · December 25, 2026
+
+[Two distinct US 93 segments](arizona-us93-south.json) follow the corridor in [Motorcycle Mojo](https://motorcyclemojo.com/2010/03/riding-arizona/). Check [ADOT work notices](https://azdot.gov/projects/northwest-district-projects/us93-pavement-cholla-canyon-ranch) and AZ 511 before use. Leave the intervening highway out of the drafts. The initial continuous return preview exceeded the ordered offset limit at 144.3 m. No current opening or difficulty claims.
+
+Use the [ADOT centerlines](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6) and OSRM procedure above with indices below. All four revised tracks followed US 93 without reported U-turns. Distances to the corresponding carriageway use auditSurface at 20 m spacing, rounded up to tenths.
+
+| Ride | Feature and vertices | km | GPX points | Samples | Max offset (m) |
+|---|---|---:|---:|---:|---:|
+| Wikieup south | 5926 · 2700, 2800, 3000, 3200, 3450 | 31.34 | 263 | 1570 | 36.9 |
+| Burro Creek return | 5927 · 4248, 4057, 3852, 3449 | 31.31 | 259 | 1568 | 9.5 |
+| Joshua Forest south | 5926 · 3770, 4000, 4300, 4600, 4800, 4930 | 67.87 | 531 | 3396 | 6.1 |
+| Wickenburg return | 5927 · 5771, 5560, 5342, 5042, 4742, then 34.426492, -113.243540 | 67.89 | 549 | 3397 | 14.7 |
+
+Omit return vertex 3574 near Wikieup to avoid a U-turn. The last northbound Joshua Forest pin projects onto segment 4524–4525 to stay within 60 m of the original start. Maximum ordered return offsets were 96 and 56 m rounded up. Joshua Forest split previews joined exactly at pin five both ways. The 350 m corridor screen flagged no duplicates against 359 public and 66 staged routes. Review the 7.5 km of reverse proximity to Wickenburg to Prescott at the Wickenburg end before import.
+
+[ADOT layer 54](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54) on trimmed RouteId U 093 returned paved materials throughout. The 36.9 m offset near Wikieup exceeds the direction screen, so no direction inferred. Direct USGS terrain passed for Joshua Forest with 273 samples. Withhold the Wikieup profile after a 46.57% change. Terrain at a bridge can differ from deck height.
+
+Reviewed Commons pages 54069469 and 53946108 by Chris English (CC BY-SA 3.0), 133756730 by Alexander Hatley (CC BY 2.0) and 149460457 by 5of7 (CC BY-SA 2.0). Geotags were within 7, 536, 21 and 8 m respectively. The bridge view is from the campground off the highway.
