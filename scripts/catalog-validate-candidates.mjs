@@ -1179,6 +1179,17 @@ async function checkOsrmRoute(waypoints, state, highway, fetchImpl) {
   if (highwayCoverage && (missingRefs.size || !(highwayCoverage.share >= 0.75))) {
     issues.push(`highway_coverage_review:${highwayCoverage.ref}`);
   }
+  let straightLineChainMeters = 0;
+  for (let i = 1; i < waypoints.length; i++) {
+    straightLineChainMeters += haversineMeters(waypoints[i - 1], waypoints[i]);
+  }
+  if (
+    straightLineChainMeters > 0 &&
+    route.distance > straightLineChainMeters * 4 &&
+    route.distance > straightLineChainMeters + 10_000
+  ) {
+    issues.push(`extreme_detour_review:${Math.round(route.distance / straightLineChainMeters)}x`);
+  }
   // OSRM may start a new leg without marking a U-turn at the via point.
   for (let i = 1; i < route.legs.length; i++) {
     if (reversesAtVia(route.legs[i - 1].steps, route.legs[i].steps)) {
@@ -1270,7 +1281,8 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
           for (const issue of osrmCheck.issues ?? [osrmCheck.reason]) {
             // Incomplete road references and access signals need review even when geometry is valid.
             const review = issue.startsWith('uturns:') || issue.startsWith('motorcycle_access_review:') ||
-              issue.startsWith('highway_coverage_review:') || issue.startsWith('via_backtrack_review:');
+              issue.startsWith('highway_coverage_review:') || issue.startsWith('via_backtrack_review:') ||
+              issue.startsWith('extreme_detour_review:');
             const target = review || !osrmCheck.issues ? warnings : blockers;
             target.push(`osrm_issue:${issue}`);
           }

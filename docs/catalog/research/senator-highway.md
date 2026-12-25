@@ -1,6 +1,6 @@
 # AZ-09 Senator Highway to Crown King — Research
 
-**Status:** Research only (RM-001/002/003). Do not publish, import, or copy commercial/BDR tracks. No coordinates assigned.
+**Status:** Research only (RM-001/002/003). Do not publish, import, or copy commercial/BDR tracks. No candidate approved.
 
 ## Legal Endpoints & USFS MVUM Roads
 - **Endpoints:** City of Prescott (Mount Vernon Ave transitioning to Senator Highway / NFSR 52, paved past Goldwater Lake to dirt near Groom Creek) south to Crown King (~37 mi reported by [USFS Prescott NF](https://www.fs.usda.gov/recoutings/prescott/recoutings/?recid=75323)).
@@ -21,3 +21,9 @@
 
 ## Unresolved Checks
 Direct MVUM PDF check, live road alerts, Yavapai County CR 177/178 status, full catalog deduplication, OSRM routing, and Commons photo rights.
+
+## Alignment check · December 25, 2026
+
+The [USFS motor vehicle use map roads layer](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_MVUM_01/MapServer/1) lists Bradshaw district SENATOR as ID `000052` (object 23067926), separate from MINNEHAHA (`52`). It reports yearlong motorcycle designation and maintenance level 2 for high-clearance vehicles. This does not establish current access. Its two geometry parts have a 75 m gap. Check that gap and temporary orders before using the alignment.
+
+ADOT HPMS covers the Prescott end to 34.414099, -112.433997. A public OSRM driving check from 34.537173, -112.463293 through that point and 34.234966, -112.390152 to 34.166383, -112.312055 returned legs of 28.04, 121.24 and 180.91 km. The 330.18 km result diverts onto AZ 69, FR 362 and AZ 89. Reject that geometry for navigation and GPX. Retain the publication hold until an independently verified continuous track and access evidence are available.

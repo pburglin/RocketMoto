@@ -1191,3 +1191,113 @@ test('Law Tigers Saguaro National Park source qualifies only at the exact review
     assert.equal(hasRiderSource([lookalike]), false, lookalike);
   }
 });
+
+test('OSRM reviews extreme detours against the ordered waypoint chain while preserving winding, loop, and short routes', async () => {
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const densify = (points: Array<{ lat: number; lng: number }>, stepsPerLeg = 8) => {
+    const out = [points[0]];
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1];
+      const b = points[i];
+      for (let s = 1; s <= stepsPerLeg; s++) {
+        const t = s / stepsPerLeg;
+        out.push({ lat: a.lat + (b.lat - a.lat) * t, lng: a.lng + (b.lng - a.lng) * t });
+      }
+    }
+    return out;
+  };
+  const chainMeters = (points: Array<{ lat: number; lng: number }>) => {
+    let total = 0;
+    for (let i = 1; i < points.length; i++) {
+      const toRad = (d: number) => (d * Math.PI) / 180;
+      const dLat = toRad(points[i].lat - points[i - 1].lat);
+      const dLng = toRad(points[i].lng - points[i - 1].lng);
+      const s =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(points[i - 1].lat)) * Math.cos(toRad(points[i].lat)) * Math.sin(dLng / 2) ** 2;
+      total += 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(s)));
+    }
+    return total;
+  };
+  const run = async (
+    pts: Array<{ lat: number; lng: number }>,
+    distance: number,
+    options: { snapOffset?: number; uTurn?: boolean } = {},
+  ) => {
+    const candidate = makeCandidate({
+      state: 'AZ',
+      start: pts[0],
+      via: pts.slice(1, -1),
+      end: pts[pts.length - 1],
+    });
+    const geometry = encodePolyline5(densify(pts));
+    const legs = pts.slice(1).map((_, idx) => ({
+      steps: [{
+        distance: distance / (pts.length - 1),
+        maneuver: { type: idx === 0 && options.uTurn ? 'uturn' : 'continue' },
+      }],
+    }));
+    const waypoints = pts.map((p, idx) => ({
+      location: [p.lng, p.lat],
+      distance: idx === 0 ? (options.snapOffset ?? 0) : 0,
+    }));
+    const { results } = await validateCandidates([candidate], existing, { liveOsrm: true }, async () =>
+      Response.json({ code: 'Ok', routes: [{ geometry, distance, duration: 3600, legs }], waypoints }));
+    return { result: results[0], geometry };
+  };
+
+  // Observed Prescott extreme detour (~44.76 km straight-line chain, 330182.4 m OSRM distance -> ~7.38x -> 7x).
+  const prescott = [
+    { lat: 34.537173, lng: -112.463293 },
+    { lat: 34.414099, lng: -112.433997 },
+    { lat: 34.234966, lng: -112.390152 },
+    { lat: 34.166383, lng: -112.312055 },
+  ];
+  const { result: detour, geometry: prescottGeom } = await run(prescott, 330182.4);
+  assert.equal(detour.status, 'needs_review');
+  assert.deepEqual(detour.blockers, []);
+  assert.deepEqual(detour.osrmCheck.issues, ['extreme_detour_review:7x']);
+  assert.deepEqual(detour.warnings, ['osrm_issue:extreme_detour_review:7x']);
+  assert.equal(detour.polyline, prescottGeom);
+
+  // Other warnings and blockers are preserved alongside extreme_detour_review.
+  const { result: combined } = await run(prescott, 330182.4, { snapOffset: 300, uTurn: true });
+  assert.equal(combined.status, 'rejected');
+  assert.deepEqual(combined.warnings, [
+    'osrm_issue:extreme_detour_review:7x',
+    'osrm_issue:uturns:1',
+  ]);
+  assert.deepEqual(combined.blockers, ['osrm_issue:snap_exceeds_250m:300m']);
+
+  // Normal winding route stays ready (including right at 4x).
+  const prescottChain = chainMeters(prescott);
+  assert.equal((await run(prescott, prescottChain * 2.5)).result.status, 'ready');
+  assert.equal((await run(prescott, prescottChain * 4)).result.status, 'ready');
+  assert.equal((await run(prescott, prescottChain * 4 + 1)).result.status, 'needs_review');
+
+  // Loop with identical start/end uses ordered via chain, not endpoint distance.
+  const loop = [
+    { lat: 34.10, lng: -112.10 },
+    { lat: 34.16, lng: -112.10 },
+    { lat: 34.16, lng: -112.04 },
+    { lat: 34.10, lng: -112.04 },
+    { lat: 34.10, lng: -112.10 },
+  ];
+  const loopChain = chainMeters(loop);
+  assert.equal((await run(loop, loopChain * 1.4)).result.status, 'ready');
+  const { result: loopDetour } = await run(loop, loopChain * 5);
+  assert.equal(loopDetour.status, 'needs_review');
+  assert.deepEqual(loopDetour.warnings, ['osrm_issue:extreme_detour_review:5x']);
+
+  // Short route whose ratio exceeds 4x but whose excess is <= 10,000 m stays ready.
+  const shortRoute = [
+    { lat: 34.1000, lng: -112.1000 },
+    { lat: 34.1090, lng: -112.1000 },
+  ];
+  const shortChain = chainMeters(shortRoute); // ~1,001 m
+  assert.equal((await run(shortRoute, shortChain * 9)).result.status, 'ready');
+  assert.equal((await run(shortRoute, shortChain + 10_000)).result.status, 'ready');
+  const { result: shortDetour } = await run(shortRoute, shortChain + 10_001);
+  assert.equal(shortDetour.status, 'needs_review');
+  assert.equal(shortDetour.warnings.some((w: string) => w.startsWith('osrm_issue:extreme_detour_review:')), true);
+});

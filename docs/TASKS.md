@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Senator Highway · 01:09 Arizona
+
+RM-001, RM-003. [Senator Highway](catalog/research/senator-highway.md) failed live routing. OSRM returned 330.18 km and backtracking at the second via point. The new catalog check flags this as a 7× detour. It requests review when both the ordered waypoint distance is exceeded by more than 10 km and the route is over four times that distance. This heuristic leaves all 62 staged tracks below the threshold (highest ratio 2.49). Gemini ran 623 tests, typecheck and build successfully. No import. Resolve the 75 m Forest Service geometry break and temporary restrictions before reconsidering.
+
+[Box Canyon](catalog/research/box-canyon.md) remains on hold for parcel access, road alignment, rider evidence and photos.
+
 ### Ruby Road · 01:06 Arizona
 
 RM-001, RM-003, RM-107. [SR 289](catalog/research/ruby-road.md) staged locally. All 807 samples within 3.81 m of paved ADOT geometry. No overlap flagged against 359 public and 61 staged rides. Verified both CC0 images and repeated local import. Chrome at 390 and 1366 px matched six navigation stops, two credits and 623 GPX points. 622 tests, typecheck and build passed. Local totals reached 62 rides, 99 photos and 186 tags. Check access and owner before publishing.
