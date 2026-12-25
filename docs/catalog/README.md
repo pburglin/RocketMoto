@@ -792,3 +792,13 @@ Moving the start beyond the divided approach removed a fourth-exit return loop. 
 - N639 Baarle-Nassau outskirts–Chaam follows Bredaseweg and Baarleseweg. [Motorroutes](https://motorroutes.nl/routes/dongen-baarle-nassau-f3ff008c) supplies regional context. Avoid the village-centre diversion near Brouwerij. Tracks measure 5,944.6 and 5,922.7 m and stayed within 2.9 m of registered roads. No NDW works hit within 90 m through December 27. AFiermas’s Baarleseweg image is 13 m from the track.
 
 Neither final track matched placed C1/C2/C7b/C11/C12 signs within 25 m in the downloaded feed. Check local signs before riding. Hold Gemert–Boxmeer for N272 return loops, potential C12 and C1 conflicts, three work notices and incomplete register coverage.
+
+### Flevoland access review · December 25, 2026
+
+[Harderbos to the Elburg approach](netherlands-flevoland.json) stays on the N306. The [rider report](https://previews.bestbikingroads.com/motorcycle-roads/netherlands/netherlands/ride/harderwijk-elburg-nunspeet-rondje-elburg) provides regional context. Independent OSRM tracks measure 16,704.7 and 16,706.9 m. Five pins snapped exactly in both directions. Neither track requires a U-turn. No overlap flag against 432 public tracks at 350 m.
+
+- Followed all four pages of the national register query (3,083 segments). All 3,421 forward and 3,418 return samples at 5 m spacing stayed within 5.1 m of N306 geometry.
+- Two nearby NDW C1 signs reference unnumbered local roads. At Bijsselseweg 600822849 the sign lies 0.6 m from a driveway and 12.6 m from the regional road edge. At Bremerbergdijk 600824478 it lies 1.5 m from the local road and 5.6 m from the regional road. All 98 samples within 55 m of these signs fall inside regional road polygons in the [BGT](https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/wegdeel). Neither local road forms part of the ride.
+- No matching NDW works within 90 m through December 27 in the downloaded feeds. Recheck [Spijkweg works](https://www.flevoland.nl/werkzaamheden/werkzaamheden-spijkweg-n306) for the planned spring 2027 detour. Maarten Sepp’s photo shows the lake about 400 m off route. Withheld the mixed terrain profile because embankment heights cannot be distinguished from nearby water and low ground.
+
+Keep N269 separate and on hold. Revised pins removed return loops, but C2 sign photos at Wellenseind and Kempenbaan lack enough context to distinguish the regional carriageway from adjacent cycle paths.

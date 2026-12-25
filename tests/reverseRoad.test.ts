@@ -154,6 +154,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: netherlandsMaasduinen },
     { default: netherlandsAchterhoek },
     { default: netherlandsBrabant },
+    { default: netherlandsFlevoland },
     { default: netherlandsHighways },
     { default: netherlandsVeluweIjssel },
     { default: franceHighways },
@@ -176,6 +177,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     import('../docs/catalog/netherlands-maasduinen.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-achterhoek.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-brabant.json', { with: { type: 'json' } }),
+    import('../docs/catalog/netherlands-flevoland.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-highways.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-veluwe-ijssel.json', { with: { type: 'json' } }),
     import('../docs/catalog/france-highways.json', { with: { type: 'json' } }),
@@ -200,6 +202,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     ...netherlandsMaasduinen,
     ...netherlandsAchterhoek,
     ...netherlandsBrabant,
+    ...netherlandsFlevoland,
     ...netherlandsHighways,
     ...netherlandsVeluweIjssel,
     ...franceHighways,
@@ -351,5 +354,11 @@ test('N395 Diessen to Middelbeers reverse route preserves endpoint continuity', 
 test('N639 Baarle-Nassau outskirts to Chaam reverse route preserves endpoint continuity', async () => {
   const { default: drafts } = await import('../docs/catalog/netherlands-brabant.json', { with: { type: 'json' } });
   const title = 'Baarle-Nassau outskirts to Chaam';
+  await assertReverseEndpointContinuity(drafts.find(d => d.title === title), title);
+});
+
+test('N306 Harderbos to the Elburg approach along Veluwemeer reverse route preserves endpoint continuity', async () => {
+  const { default: drafts } = await import('../docs/catalog/netherlands-flevoland.json', { with: { type: 'json' } });
+  const title = 'Harderbos to the Elburg approach along Veluwemeer';
   await assertReverseEndpointContinuity(drafts.find(d => d.title === title), title);
 });

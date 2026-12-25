@@ -1944,5 +1944,58 @@
       "distanceKm": 5.92,
       "durationMinutes": 6
     }
+  },
+  {
+    "title": "Harderbos to the Elburg approach along Veluwemeer",
+    "waypoints": [
+      {
+        "lat": 52.371806,
+        "lng": 5.615741
+      },
+      {
+        "lat": 52.390782,
+        "lng": 5.63899
+      },
+      {
+        "lat": 52.398299,
+        "lng": 5.661878
+      },
+      {
+        "lat": 52.425882,
+        "lng": 5.740834
+      },
+      {
+        "lat": 52.456167,
+        "lng": 5.809757
+      }
+    ],
+    "hash": "d5c9a29ddc6022be40a908bfc075d3dcdcbe8f22961ccd04225180a4072e3ea5",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 52.456167,
+          "lng": 5.809757
+        },
+        {
+          "lat": 52.425882,
+          "lng": 5.740834
+        },
+        {
+          "lat": 52.398299,
+          "lng": 5.661878
+        },
+        {
+          "lat": 52.390782,
+          "lng": 5.63899
+        },
+        {
+          "lat": 52.371806,
+          "lng": 5.615741
+        }
+      ],
+      "polyline": "ajd_I_vmb@pApDp@pBpAlEv@jDj@~C`AhGl@pDf@dCh@|Bv@vCbA`DjA`D|@nBfAvBtDlGdPtWzExHV`@xInNpA|B`BjDrAhDTn@^jAp@xBj@|Bh@|Bt@vD~Fv\\vBnK`B~HvAtFd@dBpAhE`IvVfKj[bBhFzAtEJd@Nh@CHAJ?J@J@HDFFFFBHALZXj@tAbE~ClJtOve@bA~CXx@xApEhDfKzGlSnEdNj@~ALb@N^xAjEFPLb@HPl@nBh@bB`AxC~CnJzH|U|HzUzHzUxEvNBZNd@CHAH?H@H@HBFFFFBH?N^V^Rj@dBlF`ClGvAtEr@nBlAzDjFnTrAnF@@pKtc@pA~F~Pvz@hW|oAr^xhB|BdKv@lDfAzEhCjJ^tAnA|DhBjFdQff@xBbGp@rBTr@l@xBRx@|@dEVvBP`BHhAFr@RzDj@rLn@bMVxENtBFl@DbAPzARtAXjB`@tBn@bCFVH\\HVfG|PtDbKfBzEZ|@J^^dA\\~@b@fA\\z@^|@|DpIpAjDlAvCdArBdAdBfAxA|B~BvB~A`B`AtAh@|Ab@bAPdAJfI\\rMr@xAJt@Fp@LbC|@fAh@r@d@v@f@n@f@h@f@p@p@p@v@hAzAXd@",
+      "distanceKm": 16.71,
+      "durationMinutes": 16
+    }
   }
 ]

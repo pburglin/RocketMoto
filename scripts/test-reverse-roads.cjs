@@ -20,6 +20,7 @@ const drafts = [
   ...require('../docs/catalog/netherlands-maasduinen.json'),
   ...require('../docs/catalog/netherlands-achterhoek.json'),
   ...require('../docs/catalog/netherlands-brabant.json'),
+  ...require('../docs/catalog/netherlands-flevoland.json'),
   ...require('../docs/catalog/netherlands-highways.json'),
   ...require('../docs/catalog/netherlands-veluwe-ijssel.json'),
   ...require('../docs/catalog/france-highways.json'),

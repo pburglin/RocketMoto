@@ -1,0 +1,106 @@
+[
+  {
+    "state": "NL",
+    "highway": "N306",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "title": "Harderbos to the Elburg approach along Veluwemeer",
+    "start": {
+      "lat": 52.371806,
+      "lng": 5.615741
+    },
+    "via": [
+      {
+        "lat": 52.390782,
+        "lng": 5.63899
+      },
+      {
+        "lat": 52.398299,
+        "lng": 5.661878
+      },
+      {
+        "lat": 52.425882,
+        "lng": 5.740834
+      }
+    ],
+    "end": {
+      "lat": 52.456167,
+      "lng": 5.809757
+    },
+    "description": "Follow Harderbosweg northeast to Harderdijk, then ride Spijkweg along the Flevoland side of Veluwemeer. The route ends before the N309 junction west of Elburg.",
+    "accessNote": "Stay on the N306 at side roads. Expect event traffic near Walibi. Check the provincial works notice before leaving, especially in spring 2027 when a detour is planned on Spijkweg.",
+    "sources": [
+      "https://previews.bestbikingroads.com/motorcycle-roads/netherlands/netherlands/ride/harderwijk-elburg-nunspeet-rondje-elburg",
+      "https://www.openstreetmap.org/#map=12/52.416/5.717",
+      "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.611,52.369,5.812,52.459",
+      "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+      "https://www.flevoland.nl/werkzaamheden/werkzaamheden-spijkweg-n306"
+    ],
+    "photos": [
+      {
+        "title": "Veluwemeer, Holland - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Veluwemeer%2C_Holland_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Veluwemeer%2C_Holland_-_panoramio.jpg",
+        "attribution": "Maarten Sepp",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Veluwemeer shoreline, off route — Maarten Sepp, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 16.7,
+    "durationMinutes": 16,
+    "tags": [
+      "street",
+      "scenic",
+      "countryside"
+    ],
+    "roadCache": {
+      "polyline": "yzs~Hkyga@Ye@iA{Aq@w@q@q@i@g@o@g@w@g@s@e@gAi@cC}@q@Mu@GyAKsMs@gI]eAKcAQ}Ac@uAi@aBaAwB_B}B_CgAyAeAeBeAsBmAwCqAkD}ByGmEuLKUSo@q@iBuH_Ty@_CgC{GY_Ai@mB]wAm@}Cg@cDQ{@Gm@OuBWyEo@cMk@sLS{DGs@IiAQaBWwB}@eESy@m@yBUs@q@sByBcGeQgf@iBkFoA}D_@uAiCkJgA{Ew@mD}BeKs^yhBiW}oA_Qwz@qA_GqKuc@AAsAoFkFoTmA{Ds@oBwAuEaCmGeBmFSk@Ki@Mc@BK@O?MCKEIGGIAI@Oa@MOyEwN{H{U}H{U{H}U_DoJaAyCi@cBm@oBIQMc@GQyAkEO_@Mc@k@_BoEeN{GmSiDgKyAqEYy@cA_DuOwe@_DmJuAcEMq@Ke@BO@SCQEKIEGCIBQc@U]{AuEcBiFgKk[aIwVqAiEe@eBwAuFaB_IwBoK_Gw\\u@wDi@}Bk@}Bq@yB_@kAUo@sAiDaBkDqA}ByIoNWa@{EyHePuWuDmGgAwB}@oBkAaDcAaDw@wCi@}Bg@eCm@qDaAiGk@_Dw@kDqAmEq@qBqAqD",
+      "distanceKm": 16.7,
+      "durationMinutes": 16
+    },
+    "details": {
+      "state": "NL",
+      "highway": "N306",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "shortTitle": "Harderbos to the Elburg approach along Veluwemeer",
+      "subtitle": "N306 via Harderdijk and Spijkweg",
+      "region": "Flevoland, Netherlands",
+      "roadNotes": "Stay on the N306 at side roads. Expect event traffic near Walibi. Check the provincial works notice before leaving, especially in spring 2027 when a detour is planned on Spijkweg.",
+      "waypoints": [
+        {
+          "lat": 52.371806,
+          "lng": 5.615741
+        },
+        {
+          "lat": 52.390782,
+          "lng": 5.63899
+        },
+        {
+          "lat": 52.398299,
+          "lng": 5.661878
+        },
+        {
+          "lat": 52.425882,
+          "lng": 5.740834
+        },
+        {
+          "lat": 52.456167,
+          "lng": 5.809757
+        }
+      ],
+      "sources": [
+        "https://previews.bestbikingroads.com/motorcycle-roads/netherlands/netherlands/ride/harderwijk-elburg-nunspeet-rondje-elburg",
+        "https://www.openstreetmap.org/#map=12/52.416/5.717",
+        "https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?limit=1000&f=json&bbox=5.611,52.369,5.812,52.459",
+        "https://docs.ndw.nu/en/handleidingen/wkd/wkd_verkeerstypen/",
+        "https://www.flevoland.nl/werkzaamheden/werkzaamheden-spijkweg-n306"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Harderbosweg",
+      "endName": "Spijkweg west of Elburg"
+    }
+  }
+]
