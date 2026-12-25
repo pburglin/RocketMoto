@@ -1,0 +1,188 @@
+[
+  {
+    "state": "CA",
+    "highway": "CA-158",
+    "title": "June Lake on CA 158",
+    "start": {
+      "lat": 37.77403,
+      "lng": -119.0797
+    },
+    "via": [
+      {
+        "lat": 37.77274,
+        "lng": -119.08202
+      },
+      {
+        "lat": 37.76599,
+        "lng": -119.10294
+      },
+      {
+        "lat": 37.76499,
+        "lng": -119.1204
+      },
+      {
+        "lat": 37.81228,
+        "lng": -119.11026
+      }
+    ],
+    "end": {
+      "lat": 37.87863,
+      "lng": -119.10854
+    }
+  },
+  {
+    "state": "CA",
+    "highway": "South Grade Road",
+    "title": "South Grade Road on Palomar Mountain",
+    "start": {
+      "lat": 33.29399,
+      "lng": -116.90138
+    },
+    "via": [
+      {
+        "lat": 33.29885,
+        "lng": -116.88891
+      },
+      {
+        "lat": 33.30306,
+        "lng": -116.88643
+      },
+      {
+        "lat": 33.30345,
+        "lng": -116.87376
+      },
+      {
+        "lat": 33.30582,
+        "lng": -116.87001
+      }
+    ],
+    "end": {
+      "lat": 33.31386,
+      "lng": -116.86521
+    }
+  },
+  {
+    "state": "CA",
+    "highway": "Generals Highway",
+    "title": "Generals Highway from the south entrance",
+    "start": {
+      "lat": 36.48487,
+      "lng": -118.83786
+    },
+    "via": [
+      {
+        "lat": 36.51974,
+        "lng": -118.77573
+      },
+      {
+        "lat": 36.54267,
+        "lng": -118.78467
+      },
+      {
+        "lat": 36.6045,
+        "lng": -118.7501
+      },
+      {
+        "lat": 36.65348,
+        "lng": -118.83542
+      }
+    ],
+    "end": {
+      "lat": 36.72415,
+      "lng": -118.95548
+    }
+  },
+  {
+    "state": "CA",
+    "highway": "County J41",
+    "title": "Nine Mile Canyon to Kennedy Meadows",
+    "start": {
+      "lat": 35.83904,
+      "lng": -117.90837
+    },
+    "via": [
+      {
+        "lat": 35.84649,
+        "lng": -117.96926
+      },
+      {
+        "lat": 35.86129,
+        "lng": -118.00823
+      },
+      {
+        "lat": 35.92832,
+        "lng": -118.05365
+      },
+      {
+        "lat": 35.96489,
+        "lng": -118.09308
+      }
+    ],
+    "end": {
+      "lat": 36.02877,
+      "lng": -118.12781
+    }
+  },
+  {
+    "state": "CA",
+    "highway": "FR 22S05",
+    "title": "Sherman Pass from Mountain Highway 99",
+    "start": {
+      "lat": 35.96747,
+      "lng": -118.48548
+    },
+    "via": [
+      {
+        "lat": 35.98262,
+        "lng": -118.42279
+      },
+      {
+        "lat": 35.98291,
+        "lng": -118.36903
+      },
+      {
+        "lat": 36.01924,
+        "lng": -118.28875
+      },
+      {
+        "lat": 36.0822,
+        "lng": -118.25126
+      }
+    ],
+    "end": {
+      "lat": 36.02359,
+      "lng": -118.13414
+    }
+  },
+  {
+    "state": "CA",
+    "highway": "County G16",
+    "title": "Carmel Valley Village to Greenfield",
+    "start": {
+      "lat": 36.479953,
+      "lng": -121.732753
+    },
+    "via": [
+      {
+        "lat": 36.44457,
+        "lng": -121.67851
+      },
+      {
+        "lat": 36.37858,
+        "lng": -121.56389
+      },
+      {
+        "lat": 36.34181,
+        "lng": -121.50746
+      },
+      {
+        "lat": 36.27123,
+        "lng": -121.4038
+      }
+    ],
+    "end": {
+      "lat": 36.317806,
+      "lng": -121.240869
+    }
+  }
+]

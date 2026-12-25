@@ -149,3 +149,18 @@ Draft 1 reached Manzanita Court in Bagdad. Just 17.525 km of its 35.495 km drivi
 [Five corrected stops](catalog/research/bagdad.json) yielded 287 vertices and 100% AZ 97 step distance with no U-turns and at most 1 m reported snap distance. OSRM driving geometry uses [OpenStreetMap contributors’ data](https://www.openstreetmap.org/copyright). Comparing with 359 public tracks and 27 proposals flagged only the Bagdad to Iron Springs title and 0.27 km of buffered proximity. The sole identical decoded vertex was the AZ 96 junction at 34.52669, −113.13316. Keep the public ride unchanged.
 
 Hold for two relevant licensed ground photographs. Geotag searches near the corrected highway returned space imagery or no results. Do not use the older town and wilderness images as evidence of the ride.
+
+## California road audit · December 24, 2026
+
+[Six new stop sequences](catalog/research/california.json) derived from the named steps of the California research drafts. OSRM driving data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Each has six stops with at most 1 m of reported snap and no marked U-turns. No corridor hits against 359 public and 29 staged paths or one another. The validator rejects all six for missing rider references. Verify access and obtain two licensed photos per ride before staging.
+
+| Historical lead | Revised km | Findings |
+| --- | ---: | --- |
+| 6 · June Lake | 18.27 | Removed Parker Lake and Farrington Siphon roads. [Caltrans](https://roads.dot.ca.gov/roadscell.php?roadnumber=158) reports a winter closure on the northern portion. Hold for reopening. |
+| 7 · Palomar | 11.00 | Starts at CA 76 on South Grade Road. Omits Tribal Access Lane and the Canfield Road extension. |
+| 8 · Generals Highway | 73.15 | Removed Sierra Drive and the CA 180 extension. Check [park winter restrictions](https://www.nps.gov/seki/planyourvisit/road-information.htm) before planning a through ride. |
+| 9 · Nine Mile Canyon | 36.93 | Kept J41 and removed the unnamed approach and Scodie Meadow Road. |
+| 10 · Sherman Pass | 70.17 | Isolated FR 22S05 from the M99 approach. Confirm seasonal forest access. |
+| 11 · Carmel Valley | 65.85 | Kept G16 through Arroyo Seco Road and Elm Avenue. Confirm [county road status](https://www.countyofmonterey.gov/Home/Components/News/News/12197/14263?widgetId=11989). |
+
+The original Carmel Valley stop at 36.40982, −121.57695 generated two reversed 1,083.1 m steps with no U-turn modifier. Replay confirmed the new manual review warning. The replacement finishes at the precise Elm Avenue junction to avoid another reversal on El Camino Real.

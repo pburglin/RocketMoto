@@ -978,6 +978,31 @@ async function checkCommonsFile(fileTitle, fetchImpl) {
   };
 }
 
+function maneuverPoint(step) {
+  const location = step?.maneuver?.location;
+  if (!Array.isArray(location) || location.length !== 2) return null;
+  const point = { lng: location[0], lat: location[1] };
+  return isValidLatLng(point) ? point : null;
+}
+
+function reversesAtVia(before, after) {
+  // Ignore zero-distance arrival/departure markers, but never skip a short moving step.
+  const moving = step => step?.distance !== 0;
+  const last = before.findLastIndex(moving);
+  const first = after.findIndex(moving);
+  if (last < 0 || first < 0) return false;
+  for (const step of [before[last], after[first]]) {
+    if (!Number.isFinite(step.distance) || step.distance < 500) return false;
+  }
+  const outboundStart = maneuverPoint(before[last]);
+  const outboundEnd = maneuverPoint(before[last + 1]);
+  const returnStart = maneuverPoint(after[first]);
+  const returnEnd = maneuverPoint(after[first + 1]);
+  if (!outboundStart || !outboundEnd || !returnStart || !returnEnd) return false;
+  return haversineMeters(outboundStart, returnEnd) <= 30 &&
+    haversineMeters(outboundEnd, returnStart) <= 30;
+}
+
 function domesticHighwayRef(label, state) {
   if (!DOMESTIC_HIGHWAY_STATES.has(state) || typeof label !== 'string') return null;
   // Require the entire label to identify one highway. Preserve suffixes such as US 89A.
@@ -1117,6 +1142,12 @@ async function checkOsrmRoute(waypoints, state, highway, fetchImpl) {
   if (highwayCoverage && !(highwayCoverage.share >= 0.75)) {
     issues.push(`highway_coverage_review:${expectedRef}`);
   }
+  // OSRM may start a new leg without marking a U-turn at the via point.
+  for (let i = 1; i < route.legs.length; i++) {
+    if (reversesAtVia(route.legs[i - 1].steps, route.legs[i].steps)) {
+      issues.push(`via_backtrack_review:${i}`);
+    }
+  }
   if (uTurns) issues.push(`uturns:${uTurns}`);
   if (maxSnapMeters > MAX_OSRM_SNAP_METERS) {
     issues.push(`snap_exceeds_${MAX_OSRM_SNAP_METERS}m:${Math.ceil(maxSnapMeters)}m`);
@@ -1202,7 +1233,7 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
           for (const issue of osrmCheck.issues ?? [osrmCheck.reason]) {
             // Incomplete road references and access signals need review even when geometry is valid.
             const review = issue.startsWith('uturns:') || issue.startsWith('motorcycle_access_review:') ||
-              issue.startsWith('highway_coverage_review:');
+              issue.startsWith('highway_coverage_review:') || issue.startsWith('via_backtrack_review:');
             const target = review || !osrmCheck.issues ? warnings : blockers;
             target.push(`osrm_issue:${issue}`);
           }

@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### California audit · 20:04 Arizona
+
+- RM-001, 003. [Six California alternatives](historical-review.md#california-road-audit--december-24-2026) passed geometry and corridor checks only. Hold for access, rider sources and photos. The validator detected the unmarked Carmel Valley reversal on replay. 391 tests, typecheck and build passed.
+
 ### Utah rehearsal · 20:02 Arizona
 
 - RM-001, 003. [Five Utah alignments](catalog/README.md#utah--december-24-2026) checked. Four remain research only. Isolated Wolf Creek Pass import added one route, stage and cache, two photos and three tags. Repeat inserted zero. Chrome at 390 and 1366 px confirmed both credits, six Maps stops and 1,637 GPX points. 390 tests, typecheck and build passed. 29 proposals staged, no live count changes.

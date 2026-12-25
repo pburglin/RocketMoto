@@ -914,3 +914,36 @@ test('domestic numbered highways require exact refs covering at least 75% of OSR
   assert.equal((await check('FR', 'US 93', [100])).status, 'ready');
   assert.equal(normalizeCandidateList([{ details: { highway: 'AZ-97' } }])[0].highway, 'AZ-97');
 });
+
+test('OSRM reviews an unmarked out-and-back at a via point only with two long reversed steps', async () => {
+  const via = { lat: 38.54, lng: -120.2 };
+  const junction = { lat: 38.531, lng: -120.2 };
+  const candidate = makeCandidate({ state: 'CA', start: osrmStart, end: osrmEnd, via: [via] });
+  const existing = buildExistingIndex({ hasCompleteLiveIndex: true });
+  const step = (distance: number, point?: typeof via) => ({
+    distance, maneuver: { type: 'continue', location: point && [point.lng, point.lat] },
+  });
+  const check = async (out = 1083, back = 1083, start = via, end: typeof via | null = junction, short = false) => {
+    const legs = [
+      { steps: [step(3500, osrmStart), step(out, junction), step(0, via)] },
+      { steps: [step(0, via), ...(short ? [step(10, via)] : []), step(back, start), step(4000, end ?? undefined), step(0, osrmEnd)] },
+    ];
+    const waypoints = [osrmSnaps[0], { location: [via.lng, via.lat], distance: 0 }, osrmSnaps[1]];
+    const geometry = encodePolyline5([osrmStart, junction, via, junction, via, osrmEnd]);
+    const { results } = await validateCandidates([candidate], existing, { liveOsrm: true }, async () =>
+      Response.json({ code: 'Ok', routes: [{ ...osrmRoute, geometry, legs }], waypoints }));
+    return results[0];
+  };
+  const result = await check();
+  assert.equal(result.status, 'needs_review');
+  assert.equal(result.osrmCheck.uTurns, 0);
+  assert.deepEqual(result.warnings, ['osrm_issue:via_backtrack_review:1']);
+  assert.deepEqual(result.blockers, []);
+  assert.equal((await check(500, 500, via, { ...junction, lat: 38.53126 })).status, 'needs_review');
+  for (const ordinary of [
+    await check(499, 1083), await check(1083, 499),
+    await check(1083, 1083, { ...via, lat: 38.54028 }),
+    await check(1083, 1083, via, { ...junction, lat: 38.53128 }),
+    await check(1083, 1083, via, null), await check(1083, 1083, via, junction, true),
+  ]) assert.equal(ordinary.status, 'ready');
+});
