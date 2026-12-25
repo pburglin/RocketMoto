@@ -5,7 +5,13 @@ const fs = require('node:fs');
 const { decodePolyline5 } = require('./catalog-corridors.mjs');
 const { buildGoogleMapsSegments } = require('../src/lib/trailFidelity.ts');
 const entries = require('../src/data/reverseRoads.json');
-const drafts = [...require('../docs/catalog/turkey-coasts.json'), ...require('../docs/catalog/turkey-highways.json')];
+const drafts = [
+  ...require('../docs/catalog/turkey-coasts.json'),
+  ...require('../docs/catalog/turkey-highways.json'),
+  ...require('../docs/catalog/arizona-sr86.json'),
+  ...require('../docs/catalog/arizona-sr92.json'),
+  ...require('../docs/catalog/arizona-us89.json'),
+];
 const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
 const id = '11111111-1111-4111-8111-111111111111';
 const geo = p => ({ type: 'Point', coordinates: [p.lng, p.lat] });

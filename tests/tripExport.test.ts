@@ -17,6 +17,9 @@ import {
 } from '../src/lib/tripPlanner.ts';
 import turkeyCoasts from '../docs/catalog/turkey-coasts.json' with { type: 'json' };
 import turkeyHighways from '../docs/catalog/turkey-highways.json' with { type: 'json' };
+import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' };
+import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' };
+import arizonaUs89 from '../docs/catalog/arizona-us89.json' with { type: 'json' };
 import reverseRoads from '../src/data/reverseRoads.json' with { type: 'json' };
 import { decodePolyline5, encodePolyline5 } from '../src/lib/polyline.ts';
 import type { RouteProvenanceMeta } from '../src/lib/routeConfidence.ts';
@@ -422,9 +425,29 @@ function toFixedPt(pt: LatLng): LatLng {
   return { lat: Number(pt.lat.toFixed(6)), lng: Number(pt.lng.toFixed(6)) };
 }
 
-function makeTurkishRoute(id: string, title: string): RouteItem {
-  const draft = [...turkeyCoasts, ...turkeyHighways].find((row) => row.title === title);
-  assert.ok(draft, `Missing Turkish catalog draft for ${title}`);
+const catalogDrafts = [
+  ...turkeyCoasts,
+  ...turkeyHighways,
+  ...arizonaSr86,
+  ...arizonaSr92,
+  ...arizonaUs89,
+];
+
+const REQUIRED_REVERSE_TITLES = [
+  'Alanya east coast to Anamur',
+  'Anamur to Silifke via Aydıncık',
+  'Sinop to the Samsun coast via Bafra',
+  'Gökova plain to the Fethiye approach',
+  'Safranbolu to Kastamonu via Araç',
+  'Urla area to Çeşme',
+  arizonaSr86[0].title,
+  arizonaSr92[0].title,
+  arizonaUs89[0].title,
+];
+
+function makeCatalogRoute(id: string, title: string): RouteItem {
+  const draft = catalogDrafts.find((row) => row.title === title);
+  assert.ok(draft, `Missing catalog draft for ${title}`);
   const waypoints = draft.details.waypoints.map((p) => ({ lat: p.lat, lng: p.lng }));
   return {
     ...makeRoute(id, draft.title, {
@@ -444,15 +467,21 @@ function makeTurkishRoute(id: string, title: string): RouteItem {
   };
 }
 
-test('RM-003/301: owner GPX async export uses all six verified reverseRoads entries without mutation', async () => {
-  assert.equal(reverseRoads.length, 6);
+test('RM-003/301: owner GPX async export uses all verified reverseRoads entries without mutation', async () => {
+  assert.equal(new Set(reverseRoads.map((entry) => entry.title)).size, reverseRoads.length);
+  for (const title of REQUIRED_REVERSE_TITLES) {
+    assert.ok(
+      reverseRoads.some((entry) => entry.title === title),
+      `Missing reverseRoads entry: ${title}`,
+    );
+  }
   for (const [idx, entry] of reverseRoads.entries()) {
-    const route = makeTurkishRoute(`tr-${idx}`, entry.title);
+    const route = makeCatalogRoute(`rev-${idx}`, entry.title);
     const snapshotBefore = structuredClone(route);
     const expectedForward = decodePolyline5(route.roadCache!.polyline).map(toFixedPt);
     const expectedReverse = decodePolyline5(entry.reverse.polyline).map(toFixedPt);
 
-    let trip = createTrip(`TR ${entry.title}`);
+    let trip = createTrip(`REV ${entry.title}`);
     const d1 = trip.days[0].id;
     trip = addRideToDay(trip, d1, route.id, { route });
     trip = addRideToDay(trip, d1, route.id, { route, reversed: true });
@@ -480,11 +509,15 @@ test('RM-003/301: owner GPX async export uses all six verified reverseRoads entr
 });
 
 test('RM-003/301: mixed forward/reverse Turkish trip keeps connector endpoints aligned and excludes private notes', async () => {
-  const first = makeTurkishRoute('tr-alanya', reverseRoads[0].title);
-  const second = makeTurkishRoute('tr-anamur', reverseRoads[1].title);
+  const firstEntry = reverseRoads.find((row) => row.title === 'Alanya east coast to Anamur');
+  const secondEntry = reverseRoads.find((row) => row.title === 'Anamur to Silifke via Aydıncık');
+  assert.ok(firstEntry, 'Missing Alanya east coast to Anamur reverseRoads entry');
+  assert.ok(secondEntry, 'Missing Anamur to Silifke via Aydıncık reverseRoads entry');
+  const first = makeCatalogRoute('tr-alanya', firstEntry.title);
+  const second = makeCatalogRoute('tr-anamur', secondEntry.title);
   const expectedFirstFwd = decodePolyline5(first.roadCache!.polyline).map(toFixedPt);
-  const expectedFirstRev = decodePolyline5(reverseRoads[0].reverse.polyline).map(toFixedPt);
-  const expectedSecondRev = decodePolyline5(reverseRoads[1].reverse.polyline).map(toFixedPt);
+  const expectedFirstRev = decodePolyline5(firstEntry.reverse.polyline).map(toFixedPt);
+  const expectedSecondRev = decodePolyline5(secondEntry.reverse.polyline).map(toFixedPt);
   const secretTrip = 'TR-PRIVATE-TRIP-001';
   const secretRide = 'TR-PRIVATE-RIDE-002';
 
@@ -530,8 +563,9 @@ test('RM-003/301: mixed forward/reverse Turkish trip keeps connector endpoints a
 });
 
 test('RM-003/301: changed digest falls back to reversed forward geometry and one-way guards block reversed export', async () => {
-  const entry = reverseRoads[0];
-  const base = makeTurkishRoute('tr-digest', entry.title);
+  const entry = reverseRoads.find((row) => row.title === 'Alanya east coast to Anamur');
+  assert.ok(entry, 'Missing Alanya east coast to Anamur reverseRoads entry');
+  const base = makeCatalogRoute('tr-digest', entry.title);
   const alteredGeom = decodePolyline5(base.roadCache!.polyline).map((pt, idx) =>
     idx === 3 ? { lat: Number((pt.lat + 0.0005).toFixed(5)), lng: pt.lng } : { ...pt },
   );

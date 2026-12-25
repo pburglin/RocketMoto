@@ -352,5 +352,188 @@
       "distanceKm": 43.04,
       "durationMinutes": 37
     }
+  },
+  {
+    "title": "Ajo Highway from Tucson to Why",
+    "waypoints": [
+      {
+        "lat": 32.17792,
+        "lng": -111.011645
+      },
+      {
+        "lat": 32.134604,
+        "lng": -111.169296
+      },
+      {
+        "lat": 32.066117,
+        "lng": -111.368388
+      },
+      {
+        "lat": 32.01236,
+        "lng": -111.65116
+      },
+      {
+        "lat": 31.927444,
+        "lng": -111.90244
+      },
+      {
+        "lat": 32.171368,
+        "lng": -112.150888
+      },
+      {
+        "lat": 32.183656,
+        "lng": -112.356699
+      },
+      {
+        "lat": 32.265537,
+        "lng": -112.739778
+      }
+    ],
+    "hash": "334bd479d849a3d9e72356e2fae4832485a2b84c816a8a80f5578298fceefcdc",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 32.265537,
+          "lng": -112.739778
+        },
+        {
+          "lat": 32.183656,
+          "lng": -112.356699
+        },
+        {
+          "lat": 32.171368,
+          "lng": -112.150888
+        },
+        {
+          "lat": 31.927444,
+          "lng": -111.90244
+        },
+        {
+          "lat": 32.01236,
+          "lng": -111.65116
+        },
+        {
+          "lat": 32.066117,
+          "lng": -111.368388
+        },
+        {
+          "lat": 32.17792,
+          "lng": -111.011645
+        }
+      ],
+      "polyline": "sz|cErnboTHe@xAuH\\mAz@wAxAiA~By@vFoBfIqCjFiBdFgBxo@cUd^cMlF}BnAu@hAcAd@g@rDkEvDwE~AsBjCyCnEwFpFmGvHiJrIeKlOeRnA}AdL_N~BwClAoBlByDbA}BpBqEh@oAdEkJfG_Nn@wA~@aC^sA~BiJfBaHj@aDJyCHeH`@kn@CkBK_B]cCs@_GSwCoAm[GmAAyAB}ARcDZ_ETmCbCw[v@eIz@uG|R_uAd]aaCv@sFZqBn@sCnEaOpEyNvCoJv@sCVsBFuAbAe^zAmf@pAmb@tAog@n@cTXgKhAu^p@}UVgIp@oVLeCzA{e@z@yYz@uYjCa}@v@cVlA_d@J}D?uDSqC[eD]oEkAeOKgBCsCDwAD_AN_CdDej@t@oLdB{Yp@mK|@iPj@eJnCud@~NsdCxS{lDpEsv@vBs]jDwk@hLanBB_@p@aLb@_Hp@}K~F}aAjA_S^qFt@mNdLkmBtAqUZiFjAwR^aGp@kLBc@t@_MxBy^D]XiE^{HX}DfA_QnC{c@fIatDCgNMyCu@yIsEk]{A}Ku@aOEsN`E}eBd@yUJkBNgAN_AZqAh@cBxRah@`@wATgAP_BfB{WdAaPlAiLVoBfA_KTgCI{BMuAi@{Bk@aBaAqC[kBEm@McCAw_@Xub@LcEzA}\\HkBH{AAmBCoBGgBAeBF{AVuD|AiTVqBhAoGb@}B`@eCReBFgBj@yPf@aMHuBNiBVcBtB}Md@qCb@eDBeACeASwBU_CM}A@qAT{F^eHVyFTwEXcD\\cCNmBCaAMcAWqAsBaI]eBGs@Gs@CkAG_AOw@g@_B_@cAc@kAcAgCSs@Ou@UoA_@}CYmDa@wCcBkHmA{Ee@gCg@oDMiAAw@F_ATmAvBeI\\aBVwAPmBZ}EhA}Nj@_KZaI`DcjAHiC?}BAgACcAGaAIqAOgAS}AcBcISoAUaBOeBQaCCoB@yBHmDPeCZaCV{Ab@yBv@eCjA}CvAuCXi@lBsD`B{CnBaEbAiChAmD^uAj@iCTuAT_BTuBPqB@Qb@yGh@cIbAkPn@sJJeCBeA@i@BgALiBXqE^}FRwClAeRDi@HwADo@Lu@VmANg@Rg@dAqCpBkFh@cBZqAN}@RgBvAuLVsEJ{ELaCNgATiBRgAXgAb@}Ab@cAt@}AhAmBpAkBbAcBjBsCxA{BvAkBpAyApBuBlBkB|ByBrCoC~@{@f@e@zEqEpBgBdAaAx@m@n@e@~A{@zE_CzBeA`DwAbD}A`KuF|AaAfGiDvDsBrHgErI{EbFsCdBaApA{@xEqDtGaFnQwMvJmHdDgCzDuCha@mZfRsNv[aVbf@m^f]gWdE_Dlb@o[xbAou@pEiDjBuAbLqInyAsgAxUcQp_@eYzSsOnG}EdT}O~S{OjDkCpNmK|NwK`i@u`@nB{A`gAux@~v@_l@lXiS~FmEr`@{YNMzp@}f@pP}LbXgS`S}NhF}DtSqObHsFbIgHbMkLvIeIpBmBlt@kq@dMoLhb@i`@fIgIhFsFtMoPzIuMxFkJfN}Uzh@k}@f`@sp@l\\{j@jB}C`E_HvHmMvMaUlIsNxJyP\\q@jA_CVi@jEaK`E}K`AeD~AoFbDaNnIie@n@gDZcBlC}NlBoOpAqLtFmy@B_@h@iIRcD@k@DmBXwMCgKCaH}AmVe@{FOuBE]u@wLkQ_|BaBqNmBmNgRstAyF{a@}MqaA]gBmFca@sCqReBaGyC}Hw@iB{@eBwAmCs@iAyCiEcC}CeBiBeAcAo^k]uWyVuEmEcGoG}NwMqIeIwT}ScAcAc\\eZgZeZ{EcFeP_Oad@yb@oBoBkBsBwCgDiB}BiBaCcEiGgEeHiEqIwEgKmf@shAgGoNaDmHea@g_A{GgRiSgp@eDoJ_BkEeE_KuFqMeHePgGoNuCeHwBaGiBaGaBeGuAwFcA{Es@wDaAcGIq@U_BOgAMiAUkBSgBSeBSgBY_COmASgB]yCc@sDm@gFc@uDY_CWaCY_C]{Ci@oEY_CW_CY}B?Am@iFi@mE]{Cc@sDc@sD]{Cc@sDYaCMmAUgBa@sDW_CYaCy@eHyJg{@}Ji{@uBeQs@oGePmvA{Hop@w@wGIw@UeBSgBSgB[mCa@gDSeBwPgyAE_@oAsLuB}Pk@uE]wCKw@OuAMeAkCkU{CmSqB{KcCkMoAyGeAqFuJoh@u@yDg@oC_@mBw@_EAMg@mCe@cCSaAi@uC[gBWcB_@_CUgBUgBOkAGs@OmAKmAIu@Gs@MgBKmAImAEw@k@gNe@qXkBmiAc@mVq@a`@[}I_@_G_CsXy@{Kg@uK[uQmAyr@_Aig@wAk{@_D_kBEeBEyCKcFCeBs@ea@SiMGaCm@{HcAgGgB}HwJm]ye@eaBw]ymAwBmH{Lmb@{@{CkHcWqAeGwBmLmDmXaBgNoC_UgCyTkBuN_AsHAOcFib@gA}HqBkIwIyVgGqQcCwHeDcJeKaZgKgZy@oEq@_GKgEBgEL_E`AkJXoDh@{Hd@yFToDDcDIcEs@}TQuFUiFSqGk@aS_@kJu@_UIiCGmBO}BQqC]mDc@yBI]_@uAmAoEK_@oA_EyAaFqB{Gw@kCEMwA_FsEqOuHcW]gAgAwDq@}BSq@cBuFSo@s@aCOg@]gAQo@{AgFc@qAk@sBcAmDc@sAsAsEw@uC_@mAGQmBkGiBgGk@gBiAyDgBeGuLaa@e\\ghAkCsI}EaPeQam@sE{OCG_I{WqAmE{Y_bAsPqj@k@cB_DwKIYoSmr@yAwEkI_YwCwImDqJyEeL{IuSaEeJ{@mBuAoDyCeJaLo_@mUow@W}@o@uBcFwPkEoRk@sDg@sDKu@o@uE{CyOGWm@uCy@yDQw@{CsNwCoNiBiHcBmFeDgKYsAyDsPcDkOyJee@wB{JqDgQ}FkUoBiH{D{Lc@wAoFoPw@_C_@aAyA_E}CcJsLg`@mK_]Y_AqA{DwCyIIYgAaDaCmHeMy_@sBuFmCkGIQCGqBeEu@}AeQy[yAsCIOMYo@sA_CqGg@mBe@aB_Hq^}AaJ}@kFu@_E]aBQ_AgAkG{AsIoBmKc@cCkD}QgBwKI]iAgGcBqIKg@Ii@Mq@o@_Eq@oDyBwLoBsK}@aFq@qDAGIg@GYoGw]a@uBaAgFUoAUwAk@yCeBiKUsAeBgK{@oHIqA[qEIkHLsNtAme@j@}STmL`@cO\\iMZoKBkHEeEQgEEi@[_ESsBQcBE_@g@gDQcAOmAKo@e@oDYm@S{BYmEG_BIgCAuBAeB?Y",
+      "distanceKm": 187.28,
+      "durationMinutes": 140
+    }
+  },
+  {
+    "title": "Sierra Vista to Bisbee on SR 92",
+    "waypoints": [
+      {
+        "lat": 31.54857,
+        "lng": -110.25742
+      },
+      {
+        "lat": 31.45957,
+        "lng": -110.257436
+      },
+      {
+        "lat": 31.422857,
+        "lng": -110.240755
+      },
+      {
+        "lat": 31.379921,
+        "lng": -110.152026
+      },
+      {
+        "lat": 31.372607,
+        "lng": -109.980574
+      },
+      {
+        "lat": 31.42705,
+        "lng": -109.89351
+      }
+    ],
+    "hash": "3e79032a6ef46a1ced50fd9011405b09409c2b97aa9adf610a4f515e89f28fe4",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 31.42687,
+          "lng": -109.89365
+        },
+        {
+          "lat": 31.372607,
+          "lng": -109.980574
+        },
+        {
+          "lat": 31.379921,
+          "lng": -110.152026
+        },
+        {
+          "lat": 31.422857,
+          "lng": -110.240755
+        },
+        {
+          "lat": 31.54832,
+          "lng": -110.25724
+        }
+      ],
+      "polyline": "}`y~Djrv}Sf@Bb@?VC\\Cp@M`@Gf@Gf@Cf@?`@Db@Fb@Jh@RXNd@TlCrBt@l@DB~@r@`@X`At@z@j@nAh@n@TLDfAH`AB|AAp@DfAJt@Ph@LXLl@Tf@X`@VjIvGhDlCr@b@~@l@`Ad@PHxBz@nDjATHxBr@v@R`@JlAXtATrAR`BTjAPp@Nh@Lj@P\\NxAp@jBpA~B|BrBrCfC`EdAfBr@dBZjAX~At@hIL~AHfABj@NbAFf@XxBXfBb@dCNr@d@rB^xAh@nB^lAfAtEtAzEfAnE~@pDJ`@|AtFHTJXVv@Vz@f@tA~@jCzDhJFJ|@xBXt@rC~Gt@dBN^Xl@`AbC~@xBBHZv@|BpFXr@z@pBpA~Cn@|AXn@p@`BpAzCj@pAnHhQpAzC~FnNBHpB|ErD|I~CrHtF|MfJxTb@dAfDdI~CvHxAlDHRx@nBtD~IpCxG|IfTfIzRxCfH~JhVjAvCxBhF`@dAd@nAbA~CV|@p@jC`@fBl@fDVxARxANlAZdDJjAPzCHfBDhBB|C?F?xACpDKpCIbB]tF]zEALwM~oB_MtiBi@vIoJjtA[|GC^WbN?js@?xAB`t@ApFg@bQi@jIkAzNW~EOxGBhEJrFXtEXlDDp@R`CXhDJ`BFfAHhAFhAF`BF`BDhADfABhA?n@BlA@fA@p@?jA@vI?dJ?tOAlP?BCds@BxY?~C?rBArU@bD?rB?~F@xBAvE@fE?nM?d_@?`@?xA@rG?|G?d@A|A?zJ?x@?~@@hDApM@lg@?jY?pX@lY?`JB|N?BAnW?VAlM?|_@?~RA`R@nSAdWDpWA|D?vMA|W?tI?~OE|_A?xJ?`C?dA?tEGhSBfNG~E[nGmAbL}AnKqCbJiB`F_E~HoArBqCbDkFdFq@j@uIzHkJpIaRfPcDpD{EhGa@h@gC`DoFlHiChDs@|@{DjCmE~BiFjB_Cb@kAJk@Dw@BqABkC?aDCaGDyDCaJEcFHag@@cQ@iE?mDAcDEuG?uA?I?sJDcBAaG?eD?cD?m@?U?}A@uEj@oCd@kC~@qAh@mEtCc@d@eFrF{@fAkBzBo@t@wG`Ie@h@KLiAtAaAhA_@d@UVQRqAxAQTmB|By@bA{EbGq@v@aFzF}EbGk@t@gFxFmAfAqBtAaBv@qAl@kBn@eCh@{ATuBRu@DaA@uR?O?aG@iE@wDCgD@}R?eI@eF?eK?kFAw@@_D@oC?oIAiKAiE@qJEqC?_D@w@@aGAm@?cA?aMAsA?wAA}F?wIA{CAaIB}C@}M?iB?cEAqA?kBAmC?iD?kD@{B?wA?[KuAAc@?uB@W?_GAU?aAAqC?sAAaC@mD?_D?U?E?G?O?cD@kD?cC?aNA{DA}A?gB?e@?wAA]@yEAE?a@?O?i@?cC?_H@}E@_BJcU?ui@AsB?sH?i@KyEAcY@K?W?gK?{D?_@Hw@?iB?_F?iA?eE?]?iD?mH?sD@_C?sAAq@MiH?eF?kD?oD?",
+      "distanceKm": 53.56,
+      "durationMinutes": 45
+    }
+  },
+  {
+    "title": "Flagstaff to the Cameron approach on US 89",
+    "waypoints": [
+      {
+        "lat": 35.2498,
+        "lng": -111.560021
+      },
+      {
+        "lat": 35.378061,
+        "lng": -111.578923
+      },
+      {
+        "lat": 35.53181,
+        "lng": -111.540961
+      },
+      {
+        "lat": 35.721948,
+        "lng": -111.484454
+      },
+      {
+        "lat": 35.787806,
+        "lng": -111.451371
+      },
+      {
+        "lat": 35.843116,
+        "lng": -111.434274
+      }
+    ],
+    "hash": "f26ce94207e58922212d23420acab77f8525e3c2fa5d9b46aeb3bbf634a1d25c",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 35.843116,
+          "lng": -111.434594
+        },
+        {
+          "lat": 35.787806,
+          "lng": -111.451371
+        },
+        {
+          "lat": 35.721948,
+          "lng": -111.484454
+        },
+        {
+          "lat": 35.2498,
+          "lng": -111.560021
+        }
+      ],
+      "polyline": "krwyE|pcgThFlBfIzBlP~CnGfAdBXxAJfB\\bFx@vItAtOhCrPnChPpCpCd@jDh@tCd@~Q|CxKfBnCd@fJ|AlKrBvQtDvBb@pFfA`PdDlMhC`JjBpIjB~FlAjLzBhLfCbM|DdIhDr@\\zCzA`Bx@~GdEtHnFfGdFhP~NxE|DxG~EpG|DpHzDlFbC`DnAvG|BjIzBnHdBfPvDdPvDnOpDrCv@bBd@pHjC~SrHrJdDxBx@|JlDxHnCxEbBfBl@~EfBlE|AxMtEhFlBnG|B~@\\`PxF`QhGzPbGjQjG|PbGpPhGTHjF~BvIvElOnJdQrK|PlKbQrKbQpKhGnDvHxD|PvIzPtIbQxIjDdBfDtAtCbAdFpAfEx@|P`D|Dv@|MjChQfD~PdDpQjDlP~CbQdDlP`DdQfDpP~CnLzBpAVvFfAzAZvP`DvKvBhGfAtHbApHx@~MzAxKnAdQnBhPjBjHx@vOfBfQpB|PlBzFp@hCXrGt@rJfAzPlBzMxAfQpBvPnBdQnB|N`BtPjB~PpBzQrB~JhAlEf@H@zFp@dFj@~]~DfN~AhQnBvI`AdRrBjQnCxQnC~HpAtQnCrPhCbS|CzGbAnRtCdPfCrMnBdHdAtK`BzW`ErIrAjEp@lTdDjQlCrMnBhJvA|GdArDn@`Fv@~F|@vDf@pEf@tCRxHd@jJd@rAF~B\\`Dr@zd@~Ojf@|PhEzAvLhEbIjCpN`FnBp@^LtAf@`EpA|Bd@nC`@bDXhFd@zHr@xGj@nZlCjHn@vGh@rOrAdJv@tOrApGj@|Gn@pHt@|Fx@|HrAhJ|AlCf@jARjMrBnLnBpQxCvLpBxOlCnItApGfAzLpBtN`CvB^pQxC`IrAnOfC~OlC|ZdF|J`BbV|Dfw@rMlc@lHnJ~A~NbCbXnEtUzDhGbAfEr@fd@|HjXdE|AF`BC~Ca@lCs@nK{E~G_DvMgGhLkFjPuHnPwHrF}BdLgClz@sLjDg@xA_@pBu@fBmArAkAlA_BhAoBrDgJdA}BdBgClAiAbBoAbFcCpI_EvEoCxC{BdC_CxBcCvD}ENUJa@h@u@pQ{VjI}KdCeDX_@d@s@f@u@TYxA_BjB_ChC_BlCmAtFeCd@WxLiGv@c@z@g@|BkAbCoArBiAdEyBnBy@xAc@pASdBQrBCxE?|C?vJ@vF?rHApJQlDCdC?jF@jJCdEDjD@fD@fVRpDBvAApAAr@A~NGvMSdIKjDEtMQlIKl@AjKIhBCvCGF?vKK|ED|BFbF`@pT`BrPnAdCXrARlBf@tDtAvEbB~Ad@hAd@x@X`A\\vBv@hBn@pI|CZJlDpAzAj@~Ah@pG|BfEzAjClAhAt@vDnCzKtJjGxFpCdCvElE~AvAdA~@`BvA~BrBp@n@rBdB`CtBtD~CnGhF@@",
+      "distanceKm": 69.34,
+      "durationMinutes": 52
+    }
   }
 ]

@@ -7,9 +7,16 @@ const { join } = require('node:path');
 
 const { decodePolyline5 } = require('./catalog-corridors.mjs');
 const entries = require('../src/data/reverseRoads.json');
-const drafts = [...require('../docs/catalog/turkey-coasts.json'), ...require('../docs/catalog/turkey-highways.json')];
+const drafts = [
+  ...require('../docs/catalog/turkey-coasts.json'),
+  ...require('../docs/catalog/turkey-highways.json'),
+  ...require('../docs/catalog/arizona-sr86.json'),
+  ...require('../docs/catalog/arizona-sr92.json'),
+  ...require('../docs/catalog/arizona-us89.json'),
+];
 const fixtures = entries.map(({ title }, i) => {
   const draft = drafts.find(d => d.title === title);
+  assert.ok(draft, 'Missing catalog draft for ' + title);
   const waypoints = draft.details.waypoints;
   return {
     id: 'review-' + i, title, waypoints,

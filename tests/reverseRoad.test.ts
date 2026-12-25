@@ -140,13 +140,30 @@ test('RM-003: guards pre-aborted signal, in-flight abort, and crypto errors', as
 });
 
 test('each reverse catalog entry resolves only for the matching forward route and pins', async () => {
-  const { default: highways } = await import('../docs/catalog/turkey-highways.json', { with: { type: 'json' } });
-  const { default: entries } = await import('../src/data/reverseRoads.json', { with: { type: 'json' } });
-  const drafts = [...turkeyCoasts, ...highways];
+  const [
+    { default: highways },
+    { default: arizonaSr86 },
+    { default: arizonaSr92 },
+    { default: arizonaUs89 },
+    { default: entries },
+  ] = await Promise.all([
+    import('../docs/catalog/turkey-highways.json', { with: { type: 'json' } }),
+    import('../docs/catalog/arizona-sr86.json', { with: { type: 'json' } }),
+    import('../docs/catalog/arizona-sr92.json', { with: { type: 'json' } }),
+    import('../docs/catalog/arizona-us89.json', { with: { type: 'json' } }),
+    import('../src/data/reverseRoads.json', { with: { type: 'json' } }),
+  ]);
+  const drafts = [
+    ...turkeyCoasts,
+    ...highways,
+    ...arizonaSr86,
+    ...arizonaSr92,
+    ...arizonaUs89,
+  ];
   assert.equal(new Set(entries.map(entry => entry.title)).size, entries.length);
   for (const entry of entries) {
     const draft = drafts.find(row => row.title === entry.title);
-    assert.ok(draft);
+    assert.ok(draft, entry.title);
     const route = { title: draft.title, waypoints: draft.details.waypoints };
     const road = {
       ...draft.roadCache, geometry: decodePolyline5(draft.roadCache.polyline), provider: 'OSRM' as const,

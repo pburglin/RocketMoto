@@ -565,3 +565,15 @@ The six reverse holds above apply to reversing forward pins literally. [Separate
 Source [OSRM](https://project-osrm.org/) driving on © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Initial search used reversed bearings on divided roads. Remove pins that induced turnarounds or side trips. To reproduce final previews, request reverse.waypoints in stored travel order with six decimal coordinates, full geometry, polyline5 and steps, without bearing constraints. Pass the original forward polyline, a reversed copy of reverse.waypoints, that OSRM response and true to reviewStagedDirection. Maximums above rounded up. Every preview passed, with no U-turns. Repeat each Maps leg separately for more than five pins with the last pin shared. Joined tracks exactly reproduced the full lines. Actual Google Maps routing may differ.
 
 The app checks original title, ordered pins and SHA-256 of the encoded forward track before using a separate return path. Imported tracks and one-way routes are excluded. Run [the browser smoke](../../scripts/test-reverse-roads.cjs) with RM_PREVIEW set to a live-configured build. It substitutes staged reads in an isolated browser without creating accounts or publishing rides.
+
+### Separate Arizona reverse tracks · December 25, 2026
+
+Use the same [OSRM procedure and attribution](#separate-turkish-reverse-tracks--december-25-2026) with the [reviewed return pins](../../src/data/reverseRoads.json). Original forward pins and geometry remain intact. These driving previews check geometry only. Leave direction metadata unset pending independent confirmation.
+
+| Draft | Literal reversal U-turns | Revised length | Revised maximum ordered offset | Pin changes in return order |
+|---|---:|---:|---:|---|
+| [SR 86](arizona-sr86.json) | 2 | 187.28 km | 37 m | Drop pin 7. Joining the two previews at pin 5 reproduces every point. |
+| [SR 92](arizona-sr92.json) | 1 | 53.56 km | 31 m | Drop pin 5 and move both endpoints onto SR 92. |
+| [US 89](arizona-us89.json) | 2 | 69.34 km | 64 m | Adjust the start and remove original pins 4 and 5. |
+
+Each revised preview stayed on the named highway, with zero reported U-turns and snaps below 6 m. Hold SR 80 and SR 289. Removing reverse pin 2 on SR 80 still sent the preview onto Old Douglas Road (251 m maximum offset rounded up). Removing reverse pin 4 on Ruby Road left 102 m rounded up, above the 100 m limit.
