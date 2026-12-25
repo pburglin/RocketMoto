@@ -819,3 +819,9 @@ Keep N269 separate and on hold. Revised pins removed return loops, but C2 sign p
 - Independent OSRM runs measured 44,959.5 m each with 1,057 vertices, exact pins and identical coordinates in reverse. All steps used AZ 83. No overlap flag against 434 tracks, including the published northern ride.
 - Each direction had 9,507 samples at 5 m spacing within 9.2 m of both the ADOT centerline and the paved HPMS layer 54 lines for S 083. The unrelated county feature marked unknown was excluded. Layer 20 reports a continuous two-way road. USGS terrain yielded 181 samples. The southern 13.7 km of the state surface geometry accumulated about 3,916 degrees of absolute heading change versus 614 degrees over 11.4 km near Sonoita. The briefing calls out the tighter southern bends.
 - [AZ 511](https://az511.gov/list/events/traffic) listed an alternating traffic operation January 5–6, 2027 at MP 58, north of this ride. No matching Parker Canyon restriction appeared. Check again before departure.
+
+### SR 90 through Whetstone · December 25, 2026
+
+[Benson outskirts to Sierra Vista](arizona-sr90.json) follows the [Rider Magazine corridor](https://ridermagazine.com/southeast-arizonas-wild-west/) past Kartchner Caverns. The initial median pins produced one southbound and four northbound U-turns. Placing separate pins on the two carriageways removed all five. Independent OSRM tracks measured 39,538.8 and 39,526.8 m with zero pin offset. Both used AZ 90 throughout. No overlap flag against 435 public tracks.
+
+All 8,029 forward and 8,054 return samples were within 12 m of ADOT SR 90 geometry and paved HPMS segments. The USGS terrain profile contains 160 samples. Apache Peak and the Whetstone Mountains photo locations are 369 m and 24 m from the drive. The snow-track image was excluded. [AZ 511](https://az511.gov/list/events/traffic) listed adjacent work on N Skyline Drive, with no matching SR 90 mainline closure. Check current conditions before departure.

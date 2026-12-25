@@ -19,6 +19,7 @@ import turkeyAegean from '../docs/catalog/turkey-aegean.json' with { type: 'json
 import turkeyCoasts from '../docs/catalog/turkey-coasts.json' with { type: 'json' };
 import turkeyHighways from '../docs/catalog/turkey-highways.json' with { type: 'json' };
 import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' };
+import arizonaSr90 from '../docs/catalog/arizona-sr90.json' with { type: 'json' };
 import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' };
 import arizonaUs89 from '../docs/catalog/arizona-us89.json' with { type: 'json' };
 import arizonaUs93South from '../docs/catalog/arizona-us93-south.json' with { type: 'json' };
@@ -447,6 +448,7 @@ const catalogDrafts = [
   ...turkeyCoasts,
   ...turkeyHighways,
   ...arizonaSr86,
+  ...arizonaSr90,
   ...arizonaSr92,
   ...arizonaUs89,
   ...arizonaUs93South,
@@ -477,6 +479,7 @@ const REQUIRED_REVERSE_TITLES = [
   'Safranbolu to Kastamonu via Araç',
   'Urla area to Çeşme',
   arizonaSr86[0].title,
+  arizonaSr90[0].title,
   arizonaSr92[0].title,
   arizonaUs89[0].title,
   'Brenda to the Wickenburg approach on US 60',

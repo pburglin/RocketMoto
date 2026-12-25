@@ -1997,5 +1997,58 @@
       "distanceKm": 16.71,
       "durationMinutes": 16
     }
+  },
+  {
+    "title": "Benson outskirts to Sierra Vista via Whetstone",
+    "waypoints": [
+      {
+        "lat": 31.945864,
+        "lng": -110.341266
+      },
+      {
+        "lat": 31.858852,
+        "lng": -110.341253
+      },
+      {
+        "lat": 31.758852,
+        "lng": -110.35029
+      },
+      {
+        "lat": 31.690186,
+        "lng": -110.3505
+      },
+      {
+        "lat": 31.594348,
+        "lng": -110.32459
+      }
+    ],
+    "hash": "862e9ad4998932b7ee165c0e82a7cff0fbcf7ab413fd92228f9f1a9de5dc0f97",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 31.594348,
+          "lng": -110.32459
+        },
+        {
+          "lat": 31.690091,
+          "lng": -110.350283
+        },
+        {
+          "lat": 31.75966,
+          "lng": -110.349902
+        },
+        {
+          "lat": 31.858846,
+          "lng": -110.340921
+        },
+        {
+          "lat": 31.945815,
+          "lng": -110.341011
+        }
+      ],
+      "polyline": "uwy_Etwj`TaGrBgQjGkj@xRc^hMiEzAaIrCyFpByAf@uFpBw@VoDnAOF]Lo@R{@Ti@JsATiBT]BqAFu@@w@?s@?}EEmAAkMIsFGc@?mAAsAA[AaDCq@?m@A_AAeEC{@@}@@u@?I?e@@_AD_BJi@D_BNiBToBZgBZeBb@_AVaJbCoUjG}Bn@gEfA}DbA}D~@iBb@oBd@_AViAXkAXoATgG~AeEpAmBt@uAf@uDdBeAh@}BpAiBhA}IbGeD|BmNrJ{AdAqAr@y@f@y@b@uCrAaEzAgCt@eCn@iB^gBXyDb@cCN_CJyB@qPA{O?sD?kUCyECE?y@?yN@wC?_PBsDAsJDmDJqDHqJ@mB?gDA{DKcCGi@AkDCmPIcM?{UHiG?yL?qK@sI?qUCmH@kL?}I?yI?}J?wFM}BEuBE}CGcDI_HCgLDqHDaAAkDG_PAsI?k]?c[@aG?kI?oI?sJAuA@qS?cG?{HEuE@oF?qE@cPA_G@sJCeJ?ig@@iE?m[EqN@}WA_N?_H?mQ@wQ@cJG{EKkQm@eFW}Ec@aE_@{AMsBSe@C{IoAmOgB_QqBqEk@wAOiJiAsJkAmJgAmJgAuCa@eOkBwIeAsFo@mGs@yDe@iPwBqH}@{KmA{Gw@sCe@cCWwCg@cDWwDY}@G}AI{CWkCS{CMgDMyBI{AAeBBqAI_DSaBAsCDeBGiA@yABiCAyA?kDCcABsBFeDCuEEeA@aRAcH?}T?cMBsJ@cCAiCCa^@sYDm]Cw_@@cH?e_@AsPDoJAsH?yE@uXGoY@kJ?uG?aDEgIAwFAwMFmGGy@?y@?}ADqFG_MHaH?gI@uB@w@CiAIu@A}@B}@Ho@@G?c@Aq@EcAG_DLcA?}@GiAA{@@gAH_H?uACeBEqE@kO@kKR",
+      "distanceKm": 39.53,
+      "durationMinutes": 30
+    }
   }
 ]

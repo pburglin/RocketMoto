@@ -144,6 +144,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: turkeyAegean },
     { default: highways },
     { default: arizonaSr86 },
+    { default: arizonaSr90 },
     { default: arizonaSr92 },
     { default: arizonaUs89 },
     { default: arizonaUs93South },
@@ -167,6 +168,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     import('../docs/catalog/turkey-aegean.json', { with: { type: 'json' } }),
     import('../docs/catalog/turkey-highways.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-sr86.json', { with: { type: 'json' } }),
+    import('../docs/catalog/arizona-sr90.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-sr92.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-us89.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-us93-south.json', { with: { type: 'json' } }),
@@ -192,6 +194,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     ...turkeyCoasts,
     ...highways,
     ...arizonaSr86,
+    ...arizonaSr90,
     ...arizonaSr92,
     ...arizonaUs89,
     ...arizonaUs93South,
@@ -360,5 +363,11 @@ test('N639 Baarle-Nassau outskirts to Chaam reverse route preserves endpoint con
 test('N306 Harderbos to the Elburg approach along Veluwemeer reverse route preserves endpoint continuity', async () => {
   const { default: drafts } = await import('../docs/catalog/netherlands-flevoland.json', { with: { type: 'json' } });
   const title = 'Harderbos to the Elburg approach along Veluwemeer';
+  await assertReverseEndpointContinuity(drafts.find(d => d.title === title), title);
+});
+
+test('SR 90 Benson outskirts to Sierra Vista via Whetstone reverse route preserves endpoint continuity', async () => {
+  const { default: drafts } = await import('../docs/catalog/arizona-sr90.json', { with: { type: 'json' } });
+  const title = 'Benson outskirts to Sierra Vista via Whetstone';
   await assertReverseEndpointContinuity(drafts.find(d => d.title === title), title);
 });

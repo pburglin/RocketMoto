@@ -8,7 +8,13 @@ import {
   type OfflineConditionsStatus,
   type OfflineTrackSourceKind,
 } from './offlinePackInputs.ts';
-import { assessRouteConfidence, isValidTrack, normalizeVerificationDate, type RouteProvenanceMeta } from './routeConfidence.ts';
+import {
+  assessRouteConfidence,
+  isValidLatLng,
+  isValidTrack,
+  normalizeVerificationDate,
+  type RouteProvenanceMeta,
+} from './routeConfidence.ts';
 import {
   extractListedTechSourceHostname,
   formatTechnicalSectionsForGpx,
@@ -636,6 +642,25 @@ export function closestPointOnSegment(point: LatLng, a: LatLng, b: LatLng): { ne
   return { nearest, distanceKm: haversineKm(point, nearest) };
 }
 
+function clearedProgressEstimate(
+  gpsStatus: GpsHealthStatus,
+  recoveryHint: string | null,
+): RideProgressEstimate {
+  return {
+    gpsStatus,
+    isOffCourse: false,
+    crossTrackKm: null,
+    crossTrackMeters: null,
+    nearestTrackPoint: null,
+    bearingToTrackDeg: null,
+    cardinalDirection: null,
+    nextWaypointIndex: 0,
+    distanceToNextWaypointKm: null,
+    progressPercent: 0,
+    recoveryHint,
+  };
+}
+
 export function evaluateRideProgress(params: {
   position: LatLng | null;
   accuracyMeters?: number | null;
@@ -656,47 +681,36 @@ export function evaluateRideProgress(params: {
   } = params;
 
   const activeWaypoints = waypoints.length > 0 ? waypoints : trackPoints;
+  const hasInvalidAccuracy =
+    accuracyMeters !== null &&
+    (typeof accuracyMeters !== 'number' || !Number.isFinite(accuracyMeters) || accuracyMeters < 0);
+  const hasInvalidTimestamp =
+    fixTimestampMs !== null &&
+    (typeof fixTimestampMs !== 'number' || !Number.isFinite(fixTimestampMs) || fixTimestampMs > nowMs);
 
-  if (!position || !Number.isFinite(position.lat) || !Number.isFinite(position.lng)) {
-    return {
-      gpsStatus: 'lost',
-      isOffCourse: false,
-      crossTrackKm: null,
-      crossTrackMeters: null,
-      nearestTrackPoint: null,
-      bearingToTrackDeg: null,
-      cardinalDirection: null,
-      nextWaypointIndex: 0,
-      distanceToNextWaypointKm: null,
-      progressPercent: 0,
-      recoveryHint: 'GPS signal unavailable. Stay stopped in a safe spot, check Location permissions, or follow your downloaded GPX/landmarks.',
-    };
+  if (!isValidLatLng(position) || hasInvalidAccuracy || hasInvalidTimestamp) {
+    return clearedProgressEstimate(
+      'lost',
+      'GPS signal unavailable. Stay stopped in a safe spot, check Location permissions, or follow your downloaded GPX/landmarks.',
+    );
   }
 
   let gpsStatus: GpsHealthStatus = 'ok';
   let recoveryHint: string | null = null;
-  if (typeof fixTimestampMs === 'number' && Number.isFinite(fixTimestampMs) && nowMs - fixTimestampMs > GPS_STALE_MS) {
+  if (fixTimestampMs !== null && nowMs - fixTimestampMs > GPS_STALE_MS) {
     gpsStatus = 'stale';
     recoveryHint = 'GPS fix is over 30 seconds old — position may lag. Move to clearer sky view or tap Retry GPS.';
-  } else if (typeof accuracyMeters === 'number' && Number.isFinite(accuracyMeters) && accuracyMeters > GPS_WEAK_ACCURACY_METERS) {
+  } else if (accuracyMeters !== null && accuracyMeters > GPS_WEAK_ACCURACY_METERS) {
     gpsStatus = 'weak_accuracy';
     recoveryHint = 'GPS accuracy is weak. Move to a clearer sky view if safe — off-course cues may be noisy in canyons or tree cover.';
   }
 
+  if (gpsStatus !== 'ok') {
+    return clearedProgressEstimate(gpsStatus, recoveryHint);
+  }
+
   if (trackPoints.length === 0) {
-    return {
-      gpsStatus,
-      isOffCourse: false,
-      crossTrackKm: null,
-      crossTrackMeters: null,
-      nearestTrackPoint: null,
-      bearingToTrackDeg: null,
-      cardinalDirection: null,
-      nextWaypointIndex: 0,
-      distanceToNextWaypointKm: null,
-      progressPercent: 0,
-      recoveryHint: recoveryHint ?? 'No track points loaded for this ride.',
-    };
+    return clearedProgressEstimate(gpsStatus, 'No track points loaded for this ride.');
   }
 
   let bestNearest: LatLng = trackPoints[0];
