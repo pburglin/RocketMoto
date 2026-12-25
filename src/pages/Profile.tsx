@@ -9,6 +9,7 @@ import { RouteCard } from '../components/RouteCard';
 import { GaragePanel } from '../components/GaragePanel';
 import { SavedRideDigestPanel } from '../components/SavedRideDigestPanel';
 import { InstallRocketMotoButton } from '../components/InstallRocketMoto';
+import { MoreButton, useVisibleItems } from '../components/PagedMore';
 import { formatDateShort, formatDistance, lookupLocalPlace } from '../lib/geo';
 import { Passport } from './Passport';
 import '../components/RiderExperience.css';
@@ -48,6 +49,26 @@ export function Profile() {
     void hydratePersonalRouteIds(queueRouteKey.split('|'));
   }, [personalScope.active, activeUser?.id, queueRouteKey, hydratePersonalRouteIds]);
 
+  const activeUserId = activeUser?.id ?? null;
+  const myRoutes = useMemo(
+    () => (activeUserId ? state.routes.filter((r) => r.createdBy === activeUserId) : []),
+    [state.routes, activeUserId],
+  );
+  const myCompletions = useMemo(
+    () => (activeUserId ? state.completions.filter((c) => c.userId === activeUserId) : []),
+    [state.completions, activeUserId],
+  );
+  const {
+    visibleItems: visibleCompletions,
+    hasMore: completionsHasMore,
+    showMore: showMoreCompletions,
+  } = useVisibleItems(myCompletions, activeUserId);
+  const {
+    visibleItems: visibleRoutes,
+    hasMore: routesHasMore,
+    showMore: showMoreRoutes,
+  } = useVisibleItems(myRoutes, activeUserId);
+
   useEffect(() => {
     setEditing(false);
     setDisplayName(activeUser?.displayName ?? '');
@@ -76,8 +97,6 @@ export function Profile() {
     );
   }
 
-  const myRoutes = state.routes.filter((r) => r.createdBy === activeUser.id);
-  const myCompletions = state.completions.filter((c) => c.userId === activeUser.id);
   const myVotes = state.ratings.filter((r) => r.userId === activeUser.id).length;
 
   const openEdit = () => {
@@ -291,47 +310,55 @@ export function Profile() {
           </h2>
 
           {myCompletions.length > 0 ? (
-            <div>
-              {myCompletions.map((comp) => {
-                const route = state.routes.find((r) => r.id === comp.routeId);
-                return (
-                  <div
-                    key={comp.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.75rem',
-                      padding: '0.7rem 0',
-                      borderBottom: '1px solid var(--line)',
-                    }}
-                  >
-                    <div style={{ minWidth: 0 }}>
-                      {route ? (
-                        <Link to={`/routes/${route.id}`} style={{ fontWeight: 700, color: 'var(--ink)' }}>
-                          RTE {route.stageNumber}: {route.title}
-                        </Link>
-                      ) : (
-                        <span>Deleted route</span>
-                      )}
-                      <div style={{ fontSize: '0.8rem', color: 'var(--ink-dim)' }} className="tabular">
-                        {formatDateShort(comp.completedAt)}
-                        {route ? ` · ${formatDistance(route.distanceKm, distanceUnit)}` : ''}
-                      </div>
-                      {comp.note && <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', marginTop: 2 }}>{comp.note}</div>}
-                    </div>
-                    <button
-                      type="button"
-                      className="icon-btn"
-                      onClick={() => removeCompletion(comp.id)}
-                      aria-label="Remove completion entry"
+            <>
+              <div>
+                {visibleCompletions.map((comp) => {
+                  const route = state.routes.find((r) => r.id === comp.routeId);
+                  return (
+                    <div
+                      key={comp.id}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.75rem',
+                        padding: '0.7rem 0',
+                        borderBottom: '1px solid var(--line)',
+                      }}
                     >
-                      <Trash2 size={15} />
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
+                      <div style={{ minWidth: 0 }}>
+                        {route ? (
+                          <Link to={`/routes/${route.id}`} style={{ fontWeight: 700, color: 'var(--ink)' }}>
+                            RTE {route.stageNumber}: {route.title}
+                          </Link>
+                        ) : (
+                          <span>Deleted route</span>
+                        )}
+                        <div style={{ fontSize: '0.8rem', color: 'var(--ink-dim)' }} className="tabular">
+                          {formatDateShort(comp.completedAt)}
+                          {route ? ` · ${formatDistance(route.distanceKm, distanceUnit)}` : ''}
+                        </div>
+                        {comp.note && <div style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', marginTop: 2 }}>{comp.note}</div>}
+                      </div>
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        onClick={() => removeCompletion(comp.id)}
+                        aria-label="Remove completion entry"
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+              {completionsHasMore && (
+                <MoreButton
+                  onClick={showMoreCompletions}
+                  ariaLabel="Show more completion history"
+                />
+              )}
+            </>
           ) : personalScope.active && personalScope.loading ? (
             <p role="status" style={{ margin: 0, color: 'var(--ink-dim)', fontSize: '0.9rem' }}>
               Loading ride history…
@@ -362,11 +389,19 @@ export function Profile() {
         </div>
 
         {myRoutes.length > 0 ? (
-          <div className="route-grid">
-            {myRoutes.map((route) => (
-              <RouteCard key={route.id} route={route} showEdit />
-            ))}
-          </div>
+          <>
+            <div className="route-grid">
+              {visibleRoutes.map((route) => (
+                <RouteCard key={route.id} route={route} showEdit />
+              ))}
+            </div>
+            {routesHasMore && (
+              <MoreButton
+                onClick={showMoreRoutes}
+                ariaLabel="Show more created routes"
+              />
+            )}
+          </>
         ) : personalScope.active && personalScope.loading ? (
           <div className="panel" role="status" style={{ textAlign: 'center', padding: '2rem', color: 'var(--ink-muted)' }}>
             Loading your created routes…

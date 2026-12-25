@@ -13,6 +13,7 @@ import {
   Undo2,
 } from 'lucide-react';
 import { useApp } from '../context/AppStore';
+import { MoreButton, useVisibleItems } from '../components/PagedMore';
 import { db, live } from '../lib/backend';
 import { normalizeDisplayText } from '../lib/artwork';
 import { formatDateShort, formatDistance, formatDuration, formatElevation } from '../lib/geo';
@@ -360,6 +361,11 @@ export function Passport() {
     () => buildPassportSummary(userId, visibleCompletions, state.routes, ownerCheckins),
     [userId, visibleCompletions, state.routes, ownerCheckins],
   );
+  const {
+    visibleItems: visibleHistory,
+    hasMore: historyHasMore,
+    showMore: showMoreHistory,
+  } = useVisibleItems(summary.history, userId);
 
   const earnedCount = summary.achievements.filter((a) => a.earned).length;
   const maxRegionCount = Math.max(1, ...summary.regions.map((r) => r.count));
@@ -945,8 +951,9 @@ export function Passport() {
             Your passport log is empty. Complete a ride from any route detail page to earn stamps and optionally note route accuracy, difficulty, conditions, and photos.
           </p>
         ) : (
-          <div>
-            {summary.history.map(({ completion, route, checkin }) => {
+          <>
+            <div>
+              {visibleHistory.map(({ completion, route, checkin }) => {
               const isEditing = editingCompletionId === completion.id;
               return (
                 <article key={completion.id} className="passport-history-item">
@@ -1183,7 +1190,14 @@ export function Passport() {
                 </article>
               );
             })}
-          </div>
+            </div>
+            {historyHasMore && (
+              <MoreButton
+                onClick={showMoreHistory}
+                ariaLabel="Show more personal log entries"
+              />
+            )}
+          </>
         )}
       </div>
     </section>

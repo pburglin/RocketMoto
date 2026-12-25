@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Rider Profile pagination · 00:29 Arizona
+
+RM-303. Completion history, Personal log & post-ride check-ins and My Created Routes each show ten items and expand independently with the Leaderboards More control. Chrome at 390 and 1366 px verified 10, 20 and 23 rows, exact-ten and empty states, account switches, reload, keyboard controls and open check-in editing. Run scripts/test-profile-history.cjs with Playwright on NODE_PATH. Gemini passed 573 tests, typecheck and build. Fresh isolated v12 restore matched all data with known PostGIS-only privilege drift. Eleven smoke checks passed. Previous Netlify deploy 6b2e18049a025d0cdbdfd73f. Verify hosted client after publication.
+
+RM-001, 003. [Tucson to Why](catalog/README.md#tucson-to-why--december-25-2026) brings the staged catalog to 59 routes. Two local imports and both Chrome widths verified all eight handoff stops, credits and 889 GPX points. Production route counts unchanged.
+
 ### Ajo to Organ Pipe · 00:23 Arizona
 
 RM-001, 003. [SR 85](catalog/README.md#organ-pipe--december-25-2026) passed live validation and repeat local import. 29 batches now cover 58 staged routes, 91 photos, 174 tags, 58 stages and 58 caches. Chrome at 390 and 1366 px verified seven Maps waypoints, both credits and 385/385 GPX points. Antigravity Gemini Helium Medium ran 570 tests, typecheck and build successfully. Offline release check passed. Catalog owner confirmation and production imports pending.
