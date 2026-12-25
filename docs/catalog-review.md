@@ -290,3 +290,7 @@ The 415-route sweep and 14 individual additions cover all 429 unique public IDs 
 ### December 25, 2026 · 430 public routes
 
 The 415-route sweep and 15 individual additions cover all 430 unique public IDs in Explore and direct-link results. No duplicate IDs. Repeat the sweep after the last import. The 95% target requires 409 rides per field. Distance and duration each cover 430, surface 306, difficulty 296, elevation gain, peak and profile 252 each, direction and surface breakdown 36 each, technical sections 20.
+
+### December 25, 2026 · 432 public routes
+
+The 415-route sweep and 17 individual additions cover all 432 unique public IDs in Explore and direct-link results. No duplicate IDs. Repeat the sweep after the last import. The 95% target requires 411 rides per field. Distance and duration each cover 432, surface 308, difficulty 298, elevation gain, peak and profile 254 each, direction and surface breakdown 36 each, technical sections 20.
