@@ -138,6 +138,8 @@ async function checkGps(page, offline) {
       const missing = page.getByText('Offline page missing from browser storage.', { exact: true });
       const recheck = page.getByRole('button', { name: 'Check again', exact: true });
       await ready.waitFor();
+      const mapArea = page.locator('a[href*="map_action=map"]');
+      assert.equal(await mapArea.count(), 0);
       // Simulate the browser evicting the fallback independently of localStorage.
       assert.equal(await page.evaluate(async () => {
         const cache = await caches.open('rocketmoto-offline-v2');
@@ -146,6 +148,16 @@ async function checkGps(page, offline) {
       await page.getByText('Download offline package', { exact: true }).click();
       await page.getByText('Update offline package', { exact: true }).waitFor();
       await missing.waitFor();
+      await mapArea.waitFor();
+      const area = new URL(await mapArea.getAttribute('href'));
+      assert.equal(area.origin, 'https://www.google.com');
+      assert.equal(area.pathname, '/maps/@');
+      assert.deepEqual([...area.searchParams.keys()].sort(), ['api', 'center', 'map_action', 'zoom']);
+      const [lat, lng] = area.searchParams.get('center').split(',').map(Number);
+      assert.ok(lat > 33 && lat < 35 && lng < -112 && lng > -114);
+      assert.ok(Number.isInteger(Number(area.searchParams.get('zoom'))));
+      assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
+      assert.match(await page.locator('body').innerText(), /Select your own map/i);
       // A failed repair cannot claim success or discard the already saved route.
       simulatePartialDeploy = true;
       await recheck.click();

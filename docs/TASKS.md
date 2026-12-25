@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Offline street maps · 00:34 Arizona
+
+RM-301. Saving a package reveals an optional [Google Maps area link](https://developers.google.com/maps/documentation/urls/get-started#map-action) based on saved track bounds. The rider must [select the area and download it](https://support.google.com/maps/answer/6291838). RocketMoto cannot confirm external readiness. Gemini ran 584 tests, typecheck and build. Local Chrome at 390 and 1366 px verified the link, steps, mobile fit, offline restart and GPS recovery. Verify native phone handoff and offline coverage separately. Fresh backup restored with only known PostGIS privilege drift. All 11 checks passed.
+
+RM-303. Profile release 39d45ab published on Netlify deploy 6b2e1b615c3a331f03ea9d42. Hosted assets with an intercepted local Supabase test account passed all three pagers at both widths. Production accounts were untouched.
+
 ### Rider Profile pagination · 00:29 Arizona
 
 RM-303. Completion history, Personal log & post-ride check-ins and My Created Routes each show ten items and expand independently with the Leaderboards More control. Chrome at 390 and 1366 px verified 10, 20 and 23 rows, exact-ten and empty states, account switches, reload, keyboard controls and open check-in editing. Run scripts/test-profile-history.cjs with Playwright on NODE_PATH. Gemini passed 573 tests, typecheck and build. Fresh isolated v12 restore matched all data with known PostGIS-only privilege drift. Eleven smoke checks passed. Previous Netlify deploy 6b2e18049a025d0cdbdfd73f. Verify hosted client after publication.

@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { checkOfflineReadiness, offlineWorkerContainer, type OfflineReadiness } from '../lib/offlineReadiness';
+import { offlineMapAreaUrl } from '../lib/offlineMapArea';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
 import { useGarage } from '../lib/useGarage';
@@ -862,6 +863,11 @@ export function RideExtras({
     [savedPacks, route.id],
   );
 
+  const googleMapsAreaUrl = useMemo(
+    () => (currentSavedPack ? offlineMapAreaUrl(currentSavedPack.trackPoints) : null),
+    [currentSavedPack],
+  );
+
   const stopGpsWatch = useCallback(() => {
     const watch = watchRef.current;
     watchRef.current = null;
@@ -1569,11 +1575,26 @@ export function RideExtras({
       {/* RM-301: Offline downloads & Ride Mode */}
       {activeTab === 'offline' && (
         <div className="re-panel-body" role="tabpanel" aria-label="Offline downloads and Ride Mode">
+          <p className="re-meta-muted">
+            Save the track, GPX, loaded stops and dated notices on this device. Ride Mode shows a schematic map. Street maps require a separate download.
+          </p>
           <div className="re-actions-row">
             <button type="button" className="btn btn-primary btn-sm" onClick={handleDownloadOfflinePack}>
               <Download size={14} aria-hidden="true" />
               {currentSavedPack ? 'Update offline package' : 'Download offline package'}
             </button>
+            {currentSavedPack && googleMapsAreaUrl && (
+              <a
+                href={googleMapsAreaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary btn-sm"
+                style={{ borderColor: 'var(--course)', color: 'var(--ink)' }}
+              >
+                <ExternalLink size={14} aria-hidden="true" />
+                Open area in Google Maps
+              </a>
+            )}
             <button
               type="button"
               className="btn btn-secondary btn-sm"
@@ -1603,6 +1624,23 @@ export function RideExtras({
               Export GPX
             </button>
           </div>
+
+          {currentSavedPack && googleMapsAreaUrl && (
+            <div
+              className="notice"
+              role="region"
+              aria-label="Optional Google Maps offline area"
+              style={{ display: 'grid', gap: '0.35rem', minWidth: 0, overflowWrap: 'anywhere' }}
+            >
+              <strong style={{ color: 'var(--ink)' }}>Optional street map in Google Maps</strong>
+              <p className="re-meta-muted">
+                In Google Maps, tap your profile picture → Offline maps → Select your own map. Cover the whole ride, including the approach and return, then tap Download.
+              </p>
+              <p className="re-meta-muted">
+                Long rides may need overlapping areas. Availability varies by region. Keep the GPX for the exact track.
+              </p>
+            </div>
+          )}
 
           <div className="re-actions-row">
             <div role="status" aria-atomic="true" style={{ flex: '1 1 16rem' }}>

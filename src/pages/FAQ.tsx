@@ -61,6 +61,23 @@ export function FAQ() {
         </section>
 
         <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
+          <h2 className="panel-title" style={{ marginBottom: 0 }}>How do I prepare for offline riding?</h2>
+          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
+            On your phone while online, open <strong>Offline &amp; Ride Mode</strong>, tap <strong>Download offline package</strong>, and confirm the page is ready. Export the GPX for the exact track.
+          </p>
+          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
+            Optionally, choose <strong>Open area in Google Maps</strong>, then profile picture &gt; Offline maps &gt; Select your own map &gt; Download. Cover the whole ride, including your approach and return. Maps do not download automatically, offline traffic is unavailable, and availability varies (
+            <a href="https://support.google.com/maps/answer/6291838" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--course)', textDecoration: 'underline' }}>
+              Google Maps help
+            </a>
+            ).
+          </p>
+          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
+            Test reopening in airplane mode while parked, and keep location enabled for Ride Mode.
+          </p>
+        </section>
+
+        <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
           <h2 className="panel-title" style={{ marginBottom: 0 }}>Where is my data stored?</h2>
           <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
             {live ? 'RocketMoto uses Supabase for accounts and ride data. Routes, comments, photos and ride completions can be public. Keep sensitive information out of your profile and ride details.' : 'In demo mode, RocketMoto keeps all app data strictly in memory for the current session (no localStorage). Refreshing resets demo changes. Switch demo riders from the top bar to test author-only editing.'}
