@@ -538,9 +538,11 @@ test('Coronado Trail excludes the unresolved Clifton bend and preserves the deta
 });
 
 test('Cactus Forest Loop forms an eight-waypoint closed loop with distinct stops, three sources and closure warning', () => {
-  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-cactus-forest.json'), owner).sql);
+  const [route] = readBatch('arizona-cactus-forest.json');
+  const [ride] = extractPayload(buildCatalogImport([route], owner).sql);
   assert.equal(ride.details.state, 'AZ');
   assert.equal(ride.details.highway, 'Cactus Forest Drive');
+  assert.equal(ride.details.direction, 'one_way');
   const stops = ride.details.waypoints;
   assert.equal(stops.length, 8);
   assert.deepEqual(stops[0], stops.at(-1));
@@ -555,6 +557,12 @@ test('Cactus Forest Loop forms an eight-waypoint closed loop with distinct stops
   ]);
   assert.match(ride.details.roadNotes, /closes December 27, 2026 from 4:30 to 10 pm/i);
   assert.match(ride.details.roadNotes, /Holiday Caravan/i);
+  for (const direction of ['reverse', 'one-way', 'one_way ', 'ONE_WAY', '', null, 1]) {
+    assert.throws(
+      () => buildCatalogImport([{ ...route, details: { ...route.details, direction } }], owner),
+      /Invalid details\.direction/,
+    );
+  }
 });
 
 test('publicationHold blocks SQL generation independently of a matching ready report', () => {

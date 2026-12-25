@@ -121,6 +121,7 @@ export interface RouteItem {
   baseUpvotes: number;
   baseDownvotes: number;
   featured?: boolean;
+  direction?: 'one_way' | 'out_and_back' | 'loop' | 'either';
   trailVerified?: boolean;
   roadCache?: {
     waypoints: LatLng[];

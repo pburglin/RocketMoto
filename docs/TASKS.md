@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### One-way trips · 22:24 Arizona
+
+RM-001, 302. The catalog importer, projected reads and aligned stage details now preserve explicit direction. Cactus Forest is marked one-way. Chrome with a disposable local rider verified disabled Reverse after adding it through My List. A simulated legacy reversed read blocked GPX and new shares until Forward restored the ride. Unit checks also cover one-way metadata discovered during GPX export. Existing issued snapshots are unchanged. Text-only direction hints still warn. Verify signed-in behavior after deployment. 512 tests, typecheck, build and offline release check passed.
+
 ### Saguaro East · 22:21 Arizona
 
 RM-001, 003. [Cactus Forest Drive](catalog/README.md#saguaro-east--december-24-2026) passed two local imports and mobile and desktop checks. Recheck the December 27 closure before publishing. Local totals reached 56 proposals, 87 photos and 168 tags. 511 tests, typecheck, build and offline release check passed. Bagdad still needs two licensed ground photos. A wider 8 km Commons search at three points returned only space imagery.

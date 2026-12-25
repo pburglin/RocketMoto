@@ -41,10 +41,12 @@ import {
   buildGpxFromSharedSnapshot,
   buildSharedTripSnapshot,
   buildTripShareUrl,
+  canReverseRide,
   computeDayTotals,
   computeFuelGapsForDay,
   computeTripTotals,
   createTrip,
+  hasBlockedReversal,
   reconcileSavedTrip,
   generateShareToken,
   knownRideGainFt,
@@ -631,6 +633,12 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
 
   const handleExportGpx = async () => {
     if (!activeTrip) return;
+    if (blockedReversal) {
+      const msg = 'GPX export blocked: this trip includes a reversed one-way route. Switch it back to Forward before exporting.';
+      setError(msg);
+      notify(msg);
+      return;
+    }
     cancelActiveExport();
     const token = exportTokenRef.current;
     const controller = new AbortController();
@@ -708,9 +716,12 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
       if (result.warnings.length > 0) {
         setError(result.warnings.join(' '));
       }
-    } catch {
+    } catch (err) {
       if (!isCurrent()) return;
-      const msg = 'Could not export GPX. Please try again.';
+      const msg =
+        err instanceof Error && /one-way/i.test(err.message)
+          ? err.message
+          : 'Could not export GPX. Please try again.';
       setError(msg);
       notify(msg);
     } finally {
@@ -722,9 +733,16 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
   };
 
   const canShare = !live || (backendSupported && sharingSupported);
+  const blockedReversal = activeTrip ? hasBlockedReversal(activeTrip, routesById) : false;
   const handleCreateShareLink = async () => {
     const scope = shareScope.current;
     if (!activeTrip || !userId || !scope || sharing || saving || !canShare) return;
+    if (blockedReversal) {
+      const msg = 'Sharing blocked: this trip includes a reversed one-way route. Switch it back to Forward before creating a share link.';
+      setError(msg);
+      notify(msg);
+      return;
+    }
     setLatestShareId(null);
     const token = generateShareToken();
     const expiresAt =
@@ -991,6 +1009,12 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
               </div>
             )}
 
+            {blockedReversal && (
+              <div role="alert" className="notice notice-warn">
+                This trip includes a reversed one-way route. Switch it back to Forward before exporting GPX or creating a share link.
+              </div>
+            )}
+
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
                 <button type="button" className="btn btn-primary btn-sm" onClick={() => void handleSaveTrip()} disabled={saving || sharing}>
@@ -1009,7 +1033,7 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                   type="button"
                   className="btn btn-secondary btn-sm"
                   onClick={() => void handleExportGpx()}
-                  disabled={exportingGpx}
+                  disabled={exportingGpx || blockedReversal}
                 >
                   <Download size={14} aria-hidden="true" />
                   {exportingGpx ? 'Exporting…' : 'Export GPX'}
@@ -1145,10 +1169,21 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                           (c.fromRideEntryId === entry.id || c.toRideEntryId === entry.id));
                         const hasFuelPlacement = placement === entry.id ||
                           day.stops.some(stop => stop.kind === 'fuel' && stop.beforeRideEntryId === entry.id);
+                        const reverseBlocked = !entry.reversed && !canReverseRide(route);
+                        const staleBlockedReversal = entry.reversed && !canReverseRide(route);
+                        const oneWayReason = staleBlockedReversal
+                          ? 'This route is marked one-way and cannot be ridden in reverse. Switch it back to Forward.'
+                          : reverseBlocked
+                            ? 'One-way route: reversal is disabled.'
+                            : '';
                         const reversalWarning = [
                           hasManualConnector && 'Changing direction removes manual connectors to and from this ride.',
                           hasFuelPlacement && 'Changing direction clears fuel placement at this ride’s start.',
                         ].filter(Boolean).join(' ');
+                        const reverseDescribedBy = [
+                          oneWayReason ? `one-way-reason-${entry.id}` : '',
+                          reversalWarning ? `reverse-warning-${entry.id}` : '',
+                        ].filter(Boolean).join(' ') || undefined;
                         const isFirst = idx === 0;
                         const isLast = idx === day.rides.length - 1;
 
@@ -1191,8 +1226,10 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                                   <button
                                     type="button"
                                     className="btn btn-secondary btn-sm"
-                                    aria-describedby={reversalWarning ? `reverse-warning-${entry.id}` : undefined}
+                                    disabled={reverseBlocked}
+                                    aria-describedby={reverseDescribedBy}
                                     onClick={() => {
+                                      if (reverseBlocked) return;
                                       if (placement === entry.id) {
                                         setStopDraftByDay(prev => ({
                                           ...prev,
@@ -1206,7 +1243,13 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                                       mutateActiveTrip(t => toggleRideReversal(t, day.id, entry.id, route));
                                     }}
                                     aria-pressed={entry.reversed}
-                                    title="Toggle reverse direction (shows legal/safety guidance)"
+                                    title={
+                                      reverseBlocked
+                                        ? 'One-way route cannot be reversed'
+                                        : entry.reversed
+                                          ? 'Restore forward direction'
+                                          : 'Toggle reverse direction (shows legal/safety guidance)'
+                                    }
                                   >
                                     <ArrowLeftRight size={13} aria-hidden="true" />
                                     {entry.reversed ? 'Forward' : 'Reverse'}
@@ -1266,6 +1309,16 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                                 </div>
                               </div>
 
+                              {oneWayReason && (
+                                <div
+                                  className={`trip-warning-line${staleBlockedReversal ? ' critical' : ''}`}
+                                  id={`one-way-reason-${entry.id}`}
+                                  role={staleBlockedReversal ? 'alert' : undefined}
+                                >
+                                  <AlertTriangle size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+                                  <span>{oneWayReason}</span>
+                                </div>
+                              )}
                               {reversalWarning && (
                                 <div className="trip-warning-line" id={`reverse-warning-${entry.id}`}>
                                   <AlertTriangle size={14} aria-hidden="true" style={{ flexShrink: 0 }} />
@@ -1595,6 +1648,11 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
             </div>
 
             {!canShare && <p role="status">Share links are unavailable. You can still export GPX.</p>}
+            {blockedReversal && (
+              <div role="alert" className="notice notice-warn">
+                Sharing is disabled while a one-way route is reversed. Switch it back to Forward first.
+              </div>
+            )}
             <div className="trip-share-grid">
               <div style={{ display: 'grid', gap: '0.75rem' }}>
                 <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.86rem', cursor: 'pointer' }}>
@@ -1628,7 +1686,7 @@ export function TripPlannerPanel({ onDemoShareCreated, onDemoShareRevoked }: Tri
                       <option value={0}>No expiry (manual revoke)</option>
                     </select>
                   </div>
-                  <button type="button" className="btn btn-primary btn-sm" disabled={!canShare || sharing || saving} onClick={() => void handleCreateShareLink()}>
+                  <button type="button" className="btn btn-primary btn-sm" disabled={!canShare || sharing || saving || blockedReversal} onClick={() => void handleCreateShareLink()}>
                     <Link2 size={14} aria-hidden="true" />
                     Create share link &amp; QR
                   </button>

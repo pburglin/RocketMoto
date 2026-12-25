@@ -293,6 +293,7 @@ export const ROUTE_STAGE_CARD_PROJECTION = [
   'waypoints:details->waypoints',
   'updated_at:details->updatedAt',
   'trail_verified:details->trailVerified',
+  'direction:details->direction',
 ].join(',');
 
 const PROJECTED_STAGE_KEY_MAP: ReadonlyArray<[string, keyof RouteItem]> = [
@@ -309,6 +310,7 @@ const PROJECTED_STAGE_KEY_MAP: ReadonlyArray<[string, keyof RouteItem]> = [
   ['waypoints', 'waypoints'],
   ['updated_at', 'updatedAt'],
   ['trail_verified', 'trailVerified'],
+  ['direction', 'direction'],
 ];
 
 function stripHeavyRouteDetails(raw: unknown): Partial<RouteItem> {

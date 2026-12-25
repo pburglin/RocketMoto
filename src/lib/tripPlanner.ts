@@ -324,6 +324,28 @@ export function updateTripDayMeta(
   };
 }
 
+export function canReverseRide(route: Pick<RouteItem, 'direction'> | undefined): boolean {
+  return route?.direction !== 'one_way';
+}
+
+export function hasBlockedReversal(
+  trip: TripItinerary,
+  routesById: ReadonlyMap<string, Pick<RouteItem, 'direction'>>,
+  provenanceByRouteId?: ReadonlyMap<string, Pick<RouteProvenanceMeta, 'direction'>>,
+): boolean {
+  return trip.days.some((day) =>
+    day.rides.some((entry) => {
+      if (!entry.reversed) return false;
+      const route = routesById.get(entry.routeId);
+      const provenance = provenanceByRouteId?.get(entry.routeId);
+      return !canReverseRide(route) || provenance?.direction === 'one_way';
+    }),
+  );
+}
+
+const BLOCKED_REVERSAL_MESSAGE =
+  'Trip includes a reversed one-way route. Switch it back to Forward before exporting or sharing.';
+
 /**
  * Computes conservative legal/safety guidance for reversing a route.
  * Never claims a trail or highway reversal is legal without verification.
@@ -537,11 +559,12 @@ export function addRideToDay(
 ): TripItinerary {
   const cleanId = routeId.trim();
   if (!cleanId) return trip;
+  const reversed = Boolean(options?.reversed);
+  if (reversed && !canReverseRide(options?.route)) return trip;
   return {
     ...trip,
     days: trip.days.map((day) => {
       if (day.id !== dayId) return day;
-      const reversed = Boolean(options?.reversed);
       const entry: TripRideEntry = {
         id: makeLocalId('ride'),
         routeId: cleanId,
@@ -647,10 +670,14 @@ export function toggleRideReversal(
   entryId: string,
   route?: RouteItem,
 ): TripItinerary {
+  const targetDay = trip.days.find(d => d.id === dayId);
+  const targetEntry = targetDay?.rides.find(entry => entry.id === entryId);
+  if (!targetEntry) return trip;
+  if (!targetEntry.reversed && !canReverseRide(route)) return trip;
   return {
     ...trip,
     days: trip.days.map((day) => {
-      if (day.id !== dayId || !day.rides.some(entry => entry.id === entryId)) return day;
+      if (day.id !== dayId) return day;
       return {
         ...day,
         stops: clearFuelPlacement(day.stops, entryId),
@@ -979,8 +1006,15 @@ export function computeTripTotals(trip: TripItinerary, routesById: Map<string, R
 export function buildSharedTripSnapshot(
   trip: TripItinerary,
   routesById: Map<string, RouteItem>,
-  options?: { includePrivateNotes?: boolean; now?: string },
+  options?: {
+    includePrivateNotes?: boolean;
+    now?: string;
+    provenanceByRouteId?: ReadonlyMap<string, RouteProvenanceMeta>;
+  },
 ): SharedTripSnapshot {
+  if (hasBlockedReversal(trip, routesById, options?.provenanceByRouteId)) {
+    throw new Error(BLOCKED_REVERSAL_MESSAGE);
+  }
   const includePrivateNotes = options?.includePrivateNotes === true;
 
   const days: SharedTripDay[] = trip.days.map((day) => {
@@ -1154,6 +1188,9 @@ export function buildTripGpxXml(
     strict?: boolean;
   },
 ): string {
+  if (hasBlockedReversal(trip, routesById, options?.provenanceByRouteId)) {
+    throw new Error(BLOCKED_REVERSAL_MESSAGE);
+  }
   const includePrivateNotes = options?.includePrivateNotes === true;
   const provenanceByRouteId = options?.provenanceByRouteId;
   const strict = options?.strict === true;

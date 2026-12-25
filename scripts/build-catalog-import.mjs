@@ -57,6 +57,10 @@ function reviewedRow(row) {
     'roadNotes', 'distanceVerifiedBy', 'startName', 'endName']) {
     details[field] = text(row.details?.[field], `details.${field}`);
   }
+  if (row.details.direction !== undefined) {
+    check(['one_way', 'loop', 'out_and_back', 'either'].includes(row.details.direction), 'details.direction');
+    details.direction = row.details.direction;
+  }
   check(Object.hasOwn(PHOTO_MINIMUM, details.state) && details.state === row.state, 'state');
   check(Array.isArray(row.details.sources) && row.details.sources.length, 'sources');
   details.sources = row.details.sources.map(source);

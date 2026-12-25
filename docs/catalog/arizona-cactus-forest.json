@@ -88,6 +88,7 @@
       "state": "AZ",
       "surface": "paved",
       "difficulty": "Easy",
+      "direction": "one_way",
       "roadNotes": "Park entrance fees apply. Check posted vehicle hours and closures before entry. The one-way section closes December 27, 2026 from 4:30 to 10 pm for the Holiday Caravan. Watch for cyclists and use paved pullouts.",
       "waypoints": [
         {

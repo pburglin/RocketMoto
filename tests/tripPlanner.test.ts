@@ -737,3 +737,32 @@ test('RM-302: a delayed update keeps newer edits and advances the next save revi
   assert.equal(reconcileSavedTrip(other, submitted, saved), other);
   assert.equal(reconcileSavedTrip(submitted, submitted, saved), saved);
 });
+
+test('explicit one-way trips preserve forward order and refuse stale reversed exports', () => {
+  const route = makeRoute({ id: 'one', title: 'Rim', direction: 'one_way' });
+  const routes = new Map([[route.id, route]]);
+  const empty = createTrip('One-way');
+  const day = empty.days[0].id;
+  const added = addRideToDay(empty, day, route.id, { route, reversed: true });
+  assert.ok(!added.days[0].rides.some(entry => entry.reversed));
+  const trip = addRideToDay(empty, day, route.id, { route });
+  const entry = trip.days[0].rides[0];
+  const before = structuredClone(trip);
+  assert.deepEqual(toggleRideReversal(trip, day, entry.id, route), before);
+  assert.deepEqual(trip, before);
+  assert.deepEqual(buildSharedTripSnapshot(trip, routes).days[0].rides[0].waypoints, route.waypoints);
+  assert.match(buildTripGpxXml(trip, routes), /<trkpt/);
+
+  // An older saved trip may have been reversed before the route was classified.
+  const oldRoute = { ...route, direction: undefined };
+  const stale = toggleRideReversal(trip, day, entry.id, oldRoute);
+  assert.equal(stale.days[0].rides[0].reversed, true);
+  assert.throws(() => buildSharedTripSnapshot(stale, routes), /one.way/i);
+  assert.throws(() => buildTripGpxXml(stale, routes), /one.way/i);
+  assert.throws(() => buildTripGpxXml(stale, new Map([[route.id, oldRoute]]), {
+    provenanceByRouteId: new Map([[route.id, { direction: 'one_way' }]]),
+  }), /one.way/i);
+  const repaired = toggleRideReversal(stale, day, entry.id, route);
+  assert.equal(repaired.days[0].rides[0].reversed, false);
+  assert.match(buildTripGpxXml(repaired, routes), /<trkpt/);
+});

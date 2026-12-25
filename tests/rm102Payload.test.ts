@@ -97,6 +97,7 @@ test('ROUTE_STAGE_CARD_PROJECTION projects card keys and excludes heavy GPX/elev
   assert.match(ROUTE_STAGE_CARD_PROJECTION, /short_title:details->shortTitle/);
   assert.match(ROUTE_STAGE_CARD_PROJECTION, /waypoints:details->waypoints/);
   assert.match(ROUTE_STAGE_CARD_PROJECTION, /trail_verified:details->trailVerified/);
+  assert.match(ROUTE_STAGE_CARD_PROJECTION, /direction:details->direction/);
   assert.match(ROUTE_STAGE_CARD_PROJECTION, /surface:details->surface/);
   assert.match(ROUTE_STAGE_CARD_PROJECTION, /difficulty:details->difficulty/);
   assert.match(ROUTE_STAGE_CARD_PROJECTION, /elevation_gain_ft:details->elevationGainFt/);
@@ -121,6 +122,7 @@ test('readStageCardDetails maps projected snake_case fields, keeps falsy boolean
     peak_elevation_ft: 4800,
     has_custom_artwork: false,
     trail_verified: false,
+    direction: 'one_way',
     waypoints: [
       { lat: 34.0, lng: -112.7 },
       { lat: 34.2, lng: -112.7 },
@@ -135,6 +137,7 @@ test('readStageCardDetails maps projected snake_case fields, keeps falsy boolean
   assert.equal(projected.peakElevationFt, 4800);
   assert.equal(projected.hasCustomArtwork, false);
   assert.equal(projected.trailVerified, false);
+  assert.equal(projected.direction, 'one_way');
   assert.equal(projected.waypoints?.length, 2);
 
   const legacy = readStageCardDetails({
