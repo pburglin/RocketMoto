@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { decodePolyline5, haversineMeters } from '../scripts/catalog-corridors.mjs';
 import { isEndpointDup, projectPointToSegment } from '../scripts/catalog-reconcile.mjs';
 import { resolveCommonsCredit } from '../src/lib/commonsCredit.ts';
+import { buildElevationStats } from '../src/lib/rideBriefing.ts';
 import { buildCatalogImport, verifyCatalogReport } from '../scripts/build-catalog-import.mjs';
 
 const owner = '12345678-1234-4234-8234-123456789012';
@@ -398,6 +399,8 @@ test('RM-107 import preserves sourced distance and elevation samples without ext
   Object.assign(row.details, {
     elevationSource, elevationSourceUrl, sources: [...row.details.sources, elevationSourceUrl],
     elevationProfile: profile.map(sample => ({ ...sample, privateNote: 'omit-this' })),
+    elevationGainFt: 88888,
+    peakElevationFt: 77777,
     peakElevation: 99999,
   });
   const { sql } = buildCatalogImport([row], owner);
@@ -405,8 +408,74 @@ test('RM-107 import preserves sourced distance and elevation samples without ext
   assert.deepEqual(details.elevationProfile, profile);
   assert.equal(details.elevationSource, elevationSource);
   assert.equal(details.elevationSourceUrl, elevationSourceUrl);
+  assert.equal(details.elevationGainFt, 170);
+  assert.equal(details.peakElevationFt, 150);
   assert.equal(details.peakElevation, undefined);
   assert.doesNotMatch(sql, /omit-this/);
+});
+
+test('RM-107,302 import omits forged elevation totals without a sourced profile and handles flat, below-sea-level and nonfinite gain', () => {
+  const [noProfile] = fixture();
+  delete noProfile.details.elevationProfile;
+  delete noProfile.details.elevationSource;
+  delete noProfile.details.elevationSourceUrl;
+  Object.assign(noProfile.details, { elevationGainFt: 1234, peakElevationFt: 5678 });
+  const [{ details: noProfileDetails }] = extractPayload(buildCatalogImport([noProfile], owner).sql);
+  assert.equal(noProfileDetails.elevationGainFt, undefined);
+  assert.equal(noProfileDetails.peakElevationFt, undefined);
+
+  const withProfile = (profile: Array<{ distanceKm: number; elevationFt: number }>) => {
+    const [row] = fixture();
+    const elevationSourceUrl = row.details.sources[0];
+    Object.assign(row.details, {
+      elevationSource: 'Sample terrain dataset',
+      elevationSourceUrl,
+      elevationProfile: profile,
+      elevationGainFt: 99999,
+      peakElevationFt: 88888,
+    });
+    return row;
+  };
+
+  // Flat positive profile: peak is finite positive, gain is 0 so omitted.
+  const [{ details: flatPositive }] = extractPayload(
+    buildCatalogImport([withProfile([
+      { distanceKm: 0, elevationFt: 100 },
+      { distanceKm: noProfile.distanceKm, elevationFt: 100 },
+    ])], owner).sql,
+  );
+  assert.equal(flatPositive.elevationGainFt, undefined);
+  assert.equal(flatPositive.peakElevationFt, 100);
+
+  // Flat at sea level: neither gain nor peak is positive.
+  const [{ details: flatZero }] = extractPayload(
+    buildCatalogImport([withProfile([
+      { distanceKm: 0, elevationFt: 0 },
+      { distanceKm: noProfile.distanceKm, elevationFt: 0 },
+    ])], owner).sql,
+  );
+  assert.equal(flatZero.elevationGainFt, undefined);
+  assert.equal(flatZero.peakElevationFt, undefined);
+
+  // Below sea level with climb: gain is finite positive, peak is negative so omitted.
+  const [{ details: belowSea }] = extractPayload(
+    buildCatalogImport([withProfile([
+      { distanceKm: 0, elevationFt: -200 },
+      { distanceKm: 5, elevationFt: -100 },
+      { distanceKm: noProfile.distanceKm, elevationFt: -150 },
+    ])], owner).sql,
+  );
+  assert.equal(belowSea.elevationGainFt, 100);
+  assert.equal(belowSea.peakElevationFt, undefined);
+
+  // Non-finite elevation gain from finite extreme samples must be rejected.
+  assert.throws(
+    () => buildCatalogImport([withProfile([
+      { distanceKm: 0, elevationFt: -1e308 },
+      { distanceKm: noProfile.distanceKm, elevationFt: 1e308 },
+    ])], owner),
+    /Row 1: Invalid elevation stats/,
+  );
 });
 
 test('RM-107 import rejects incomplete or unsourced profiles and invalid distances or elevations', () => {
@@ -579,10 +648,14 @@ test('publicationHold blocks SQL generation independently of a matching ready re
 test('US terrain estimates retain source and sampling limits in the import payload', () => {
   const rows = Object.keys(expectedBatches).flatMap(readBatch)
     .filter(row => row.details.elevationSource?.startsWith('Mapzen Terrain Tiles'));
-  assert.ok(rows.length >= 19);
+  assert.ok(rows.length >= 25);
   const payload = extractPayload(buildCatalogImport(rows, owner).sql);
   for (const [i, ride] of payload.entries()) {
-    const { elevationProfile, elevationSource, elevationSourceUrl } = ride.details;
+    const { elevationProfile, elevationSource, elevationSourceUrl, elevationGainFt, peakElevationFt } = ride.details;
+    const expectedStats = buildElevationStats(elevationProfile);
+    assert.ok(expectedStats && Number.isFinite(expectedStats.gainFt), ride.title);
+    assert.equal(elevationGainFt, expectedStats.gainFt > 0 ? expectedStats.gainFt : undefined, ride.title);
+    assert.equal(peakElevationFt, Number.isFinite(expectedStats.maxFt) && expectedStats.maxFt > 0 ? expectedStats.maxFt : undefined, ride.title);
     assert.match(elevationSource, /USGS.*estimate/);
     assert.equal(elevationSourceUrl, 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md');
     assert.deepEqual(elevationProfile, rows[i].details.elevationProfile);

@@ -35,7 +35,8 @@
     "difficulty": "Moderate",
     "sources": [
       "https://www.canyonchasers.net/maps/?id=36",
-      "https://cottonwoodcanyons.udot.utah.gov/road-information/"
+      "https://cottonwoodcanyons.udot.utah.gov/road-information/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     ],
     "photos": [
       {
@@ -108,11 +109,68 @@
       ],
       "sources": [
         "https://www.canyonchasers.net/maps/?id=36",
-        "https://cottonwoodcanyons.udot.utah.gov/road-information/"
+        "https://cottonwoodcanyons.udot.utah.gov/road-information/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Little Cottonwood Canyon mouth",
-      "endName": "Alta approach"
+      "endName": "Alta approach",
+      "elevationProfile": [
+        {"distanceKm":0,"elevationFt":5390},
+        {"distanceKm":0.2455,"elevationFt":5455},
+        {"distanceKm":0.491,"elevationFt":5509},
+        {"distanceKm":0.7365,"elevationFt":5557},
+        {"distanceKm":0.982,"elevationFt":5620},
+        {"distanceKm":1.2275,"elevationFt":5676},
+        {"distanceKm":1.4729,"elevationFt":5729},
+        {"distanceKm":1.7184,"elevationFt":5773},
+        {"distanceKm":1.9639,"elevationFt":5808},
+        {"distanceKm":2.2094,"elevationFt":5841},
+        {"distanceKm":2.4549,"elevationFt":5903},
+        {"distanceKm":2.7004,"elevationFt":5986},
+        {"distanceKm":2.9459,"elevationFt":6060},
+        {"distanceKm":3.1914,"elevationFt":6138},
+        {"distanceKm":3.4369,"elevationFt":6200},
+        {"distanceKm":3.6824,"elevationFt":6277},
+        {"distanceKm":3.9278,"elevationFt":6352},
+        {"distanceKm":4.1733,"elevationFt":6422},
+        {"distanceKm":4.4188,"elevationFt":6493},
+        {"distanceKm":4.6643,"elevationFt":6585},
+        {"distanceKm":4.9098,"elevationFt":6642},
+        {"distanceKm":5.1553,"elevationFt":6712},
+        {"distanceKm":5.4008,"elevationFt":6784},
+        {"distanceKm":5.6463,"elevationFt":6849},
+        {"distanceKm":5.8918,"elevationFt":6933},
+        {"distanceKm":6.1373,"elevationFt":7032},
+        {"distanceKm":6.3827,"elevationFt":7115},
+        {"distanceKm":6.6282,"elevationFt":7172},
+        {"distanceKm":6.8737,"elevationFt":7245},
+        {"distanceKm":7.1192,"elevationFt":7306},
+        {"distanceKm":7.3647,"elevationFt":7382},
+        {"distanceKm":7.6102,"elevationFt":7440},
+        {"distanceKm":7.8557,"elevationFt":7514},
+        {"distanceKm":8.1012,"elevationFt":7572},
+        {"distanceKm":8.3467,"elevationFt":7629},
+        {"distanceKm":8.5922,"elevationFt":7675},
+        {"distanceKm":8.8376,"elevationFt":7724},
+        {"distanceKm":9.0831,"elevationFt":7783},
+        {"distanceKm":9.3286,"elevationFt":7825},
+        {"distanceKm":9.5741,"elevationFt":7872},
+        {"distanceKm":9.8196,"elevationFt":7934},
+        {"distanceKm":10.0651,"elevationFt":7993},
+        {"distanceKm":10.3106,"elevationFt":8075},
+        {"distanceKm":10.5561,"elevationFt":8145},
+        {"distanceKm":10.8016,"elevationFt":8219},
+        {"distanceKm":11.0471,"elevationFt":8281},
+        {"distanceKm":11.2925,"elevationFt":8350},
+        {"distanceKm":11.538,"elevationFt":8420},
+        {"distanceKm":11.7835,"elevationFt":8447},
+        {"distanceKm":12.029,"elevationFt":8482},
+        {"distanceKm":12.2745,"elevationFt":8534},
+        {"distanceKm":12.52,"elevationFt":8579}
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 13 · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     }
   }
 ]

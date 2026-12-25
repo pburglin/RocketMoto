@@ -8,6 +8,7 @@ import { parseArgs } from 'node:util';
 import { auditDecodedPath } from './catalog-reconcile.mjs';
 import { decodePolyline5, haversineMeters } from './catalog-corridors.mjs';
 import { parseCommonsUploadUrl, sanitizeWikimediaFileUrl, sanitizeLicenseUrl } from './commons-credits.mjs';
+import { buildElevationStats } from '../src/lib/rideBriefing.ts';
 
 const PHOTO_MINIMUM = {
   AZ: 2, CA: 2, CO: 2, NV: 2, UT: 2,
@@ -77,6 +78,10 @@ function reviewedRow(row) {
       return { distanceKm: km, elevationFt: sample.elevationFt };
     });
     check(details.elevationProfile.at(-1).distanceKm === distanceKm, 'elevation profile length');
+    const stats = buildElevationStats(details.elevationProfile);
+    check(stats && Number.isFinite(stats.gainFt), 'elevation stats');
+    if (stats.gainFt > 0) details.elevationGainFt = stats.gainFt;
+    if (Number.isFinite(stats.maxFt) && stats.maxFt > 0) details.peakElevationFt = stats.maxFt;
   }
   check(Array.isArray(row.details.waypoints) && row.details.waypoints.length >= 2, 'waypoints');
   const stops = row.details.waypoints.map(point);

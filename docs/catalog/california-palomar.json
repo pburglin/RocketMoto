@@ -35,7 +35,8 @@
     "difficulty": "Technical",
     "sources": [
       "https://www.motorcycleroads.com/motorcycle-roads/california/the-palomar-mountain-loop",
-      "https://www.pcasdr.org/palomar-mountain-rd-south"
+      "https://www.pcasdr.org/palomar-mountain-rd-south",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     ],
     "photos": [
       {
@@ -108,11 +109,61 @@
       ],
       "sources": [
         "https://www.motorcycleroads.com/motorcycle-roads/california/the-palomar-mountain-loop",
-        "https://www.pcasdr.org/palomar-mountain-rd-south"
+        "https://www.pcasdr.org/palomar-mountain-rd-south",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "CA 76 at South Grade Road",
-      "endName": "East Grade Road junction"
+      "endName": "East Grade Road junction",
+      "elevationProfile": [
+        {"distanceKm":0,"elevationFt":2653},
+        {"distanceKm":0.25,"elevationFt":2715},
+        {"distanceKm":0.5,"elevationFt":2767},
+        {"distanceKm":0.75,"elevationFt":2834},
+        {"distanceKm":1,"elevationFt":2885},
+        {"distanceKm":1.25,"elevationFt":2942},
+        {"distanceKm":1.5,"elevationFt":3011},
+        {"distanceKm":1.75,"elevationFt":3050},
+        {"distanceKm":2,"elevationFt":3087},
+        {"distanceKm":2.25,"elevationFt":3164},
+        {"distanceKm":2.5,"elevationFt":3218},
+        {"distanceKm":2.75,"elevationFt":3289},
+        {"distanceKm":3,"elevationFt":3335},
+        {"distanceKm":3.25,"elevationFt":3410},
+        {"distanceKm":3.5,"elevationFt":3454},
+        {"distanceKm":3.75,"elevationFt":3524},
+        {"distanceKm":4,"elevationFt":3574},
+        {"distanceKm":4.25,"elevationFt":3618},
+        {"distanceKm":4.5,"elevationFt":3685},
+        {"distanceKm":4.75,"elevationFt":3741},
+        {"distanceKm":5,"elevationFt":3816},
+        {"distanceKm":5.25,"elevationFt":3862},
+        {"distanceKm":5.5,"elevationFt":3913},
+        {"distanceKm":5.75,"elevationFt":3978},
+        {"distanceKm":6,"elevationFt":4050},
+        {"distanceKm":6.25,"elevationFt":4102},
+        {"distanceKm":6.5,"elevationFt":4186},
+        {"distanceKm":6.75,"elevationFt":4246},
+        {"distanceKm":7,"elevationFt":4293},
+        {"distanceKm":7.25,"elevationFt":4369},
+        {"distanceKm":7.5,"elevationFt":4422},
+        {"distanceKm":7.75,"elevationFt":4503},
+        {"distanceKm":8,"elevationFt":4547},
+        {"distanceKm":8.25,"elevationFt":4633},
+        {"distanceKm":8.5,"elevationFt":4655},
+        {"distanceKm":8.75,"elevationFt":4738},
+        {"distanceKm":9,"elevationFt":4779},
+        {"distanceKm":9.25,"elevationFt":4862},
+        {"distanceKm":9.5,"elevationFt":4912},
+        {"distanceKm":9.75,"elevationFt":4978},
+        {"distanceKm":10,"elevationFt":5051},
+        {"distanceKm":10.25,"elevationFt":5113},
+        {"distanceKm":10.5,"elevationFt":5165},
+        {"distanceKm":10.75,"elevationFt":5220},
+        {"distanceKm":11,"elevationFt":5251}
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 13 · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
     }
   }
 ]

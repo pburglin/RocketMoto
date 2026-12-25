@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Higher resolution terrain · 22:33 Arizona
+
+RM-107, 301, 302. [Reviewed all 12 withheld profiles](catalog/README.md#higher-resolution-review--december-24-2026). Six passed with finer tiles. Local Supabase received derived gain and peak for all 27 sourced profiles. Chrome verified all six new charts and attribution links at 390 and 1366 px. 525 tests, typecheck, build and offline release check passed. Six US and 23 international proposals still lack profiles. Revalidate changed inputs before publication.
+
 ### Terrain profiles · 22:30 Arizona
 
 RM-107. [US terrain estimates and coverage](catalog/README.md#us-terrain-profiles--december-24-2026) added 19 profiles to the two existing French profiles. All 19 charts and attribution links passed Chrome at 390 and 1366 px against local Supabase. 524 tests, typecheck, build and offline release check passed. Review 12 US profiles with steep jumps against higher resolution data. Staged elevation coverage is 21/56, below target. Regenerate validation reports before release.

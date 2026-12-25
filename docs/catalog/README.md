@@ -327,3 +327,20 @@ Reproduce with [catalog-terrain.mjs](../../scripts/catalog-terrain.mjs). Decode 
 The 19 retained profiles contain 5,297 samples. Treat elevation, peaks and accumulated climb as terrain estimates. The raster may reflect slopes, the ground below bridges or land above tunnels. As a review screen, withhold a profile if any adjacent elevations differ by more than 15% of distance traveled. This is a data quality heuristic, not a posted road grade. Review the 12 withheld rides against finer data before importing estimates.
 
 Across the 56 staged proposals, distance, duration and surface each cover 56, difficulty 55, profile, gain and peak each 21, direction 2, surface breakdown and technical sections 0. Only the first four metrics meet the 95% target. These figures exclude production and held research records.
+
+#### Higher resolution review · December 24, 2026
+
+Repeated the 12 withheld tracks at zoom 13 using the same sample positions, attribution and 15% review screen. Six passed with 1,634 samples. Largest adjacent absolute change in feet at zoom 11 and zoom 13 follows.
+
+| Road | Zoom 11 | Zoom 13 |
+| --- | ---: | ---: |
+| Echo Cliffs | 134 | 94 |
+| Carmel Valley | 127 | 108 |
+| Nine Mile Canyon | 166 | 108 |
+| Palomar Mountain | 126 | 86 |
+| Mountain City Highway | 160 | 65 |
+| Little Cottonwood | 140 | 99 |
+
+Keep elevation estimates off Bitter Springs to Navajo Bridge, Copper Corridor Triangle, Camp Verde to Mogollon Rim, Coronado Trail, Rim Rock Drive and Wolf Creek Pass until road-specific data resolves the remaining jumps. The affected routes themselves remain staged.
+
+The import now derives positive gain and peak from sourced profiles with the same function used by the briefing. This makes summaries available without loading the full chart in trip and offline views. Elevation coverage for the staged catalog is now 27 of 56 (48.2%).
