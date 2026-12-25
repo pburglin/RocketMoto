@@ -1,0 +1,1204 @@
+[
+  {
+    "state": "NV",
+    "highway": "NV-156",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Lee Canyon Road",
+    "description": "Climb from the desert west of US 95 into the Spring Mountains. Continue past the Deer Creek junction to the upper canyon.",
+    "start": {
+      "lat": 36.47757,
+      "lng": -115.46799
+    },
+    "via": [
+      {
+        "lat": 36.40704,
+        "lng": -115.56549
+      },
+      {
+        "lat": 36.36318,
+        "lng": -115.63317
+      },
+      {
+        "lat": 36.33379,
+        "lng": -115.65845
+      }
+    ],
+    "end": {
+      "lat": 36.30838,
+      "lng": -115.67885
+    },
+    "photos": [
+      {
+        "title": "Route 156 and the Black Hills, Nevada, US.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Route_156_and_the_Black_Hills%2C_Nevada%2C_US.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Route_156_and_the_Black_Hills,_Nevada,_US.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Clyde Charles Brown",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Lee Canyon Road and the Black Hills — Clyde Charles Brown, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "2015-07-12 17 25 17 View west from the east end of Nevada State Route 156 (Lee Canyon Road) near Las Vegas, Nevada.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/2015-07-12_17_25_17_View_west_from_the_east_end_of_Nevada_State_Route_156_%28Lee_Canyon_Road%29_near_Las_Vegas%2C_Nevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2015-07-12_17_25_17_View_west_from_the_east_end_of_Nevada_State_Route_156_(Lee_Canyon_Road)_near_Las_Vegas,_Nevada.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "SR 156 westbound near US 95 — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "sources": [
+      "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
+      "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "accessNote": "Check Nevada 511 before riding. Check mountain snow and traction restrictions. Winter parking controls apply. Plan fuel before entering the mountains. Endpoints mark the road segment. Choose legal stopping areas separately.",
+    "distanceKm": 27.28,
+    "durationMinutes": 27,
+    "tags": [
+      "street",
+      "scenic",
+      "mountain"
+    ],
+    "roadCache": {
+      "distanceKm": 27.28,
+      "durationMinutes": 27,
+      "polyline": "wos}Exiw_UDDHFTPNJFFxBlBvBfB`DnChB|AXXt@v@nAtAbFtGpsAtjBzf@vq@zBnDvEhIb_@fp@rnAp{AlHbN`P`ZhLnTrNpVfTfZlW~]T\\jOnTzMvRrBtDjB`EpEpMzIp^rDlOTx@fA|D|@~CdDtK~CzHdCtE`DlElFfIlBvCfTr[jMzRnE|G|CtHZz@bRtl@pLl^rEnO~EpKjE|GzDdFnDpEr@~@DF~@lAxD`FhDlEz@hAbBvB`BvBl@x@l@z@r@hA`A~Az@`B~AjDjJhUp@dBhJdVxC~HlBbFvCvFlB~BhBtAh@b@xBdBpHdDdOrFjEjDtHpKnAnAtAtApFlBJDtIhDpJlIdBbBfDdD~B|BtDxDJJ\\ZbIhIpDxDpCvCbDtDlArAfAlA^b@pArAjAj@xIdDjJxF~DzBx@d@`@Vd@Xt@j@^Zl@j@f@f@f@j@d@l@d@r@n@fAl@`ARXRXRVTZRTVX\\Zb@b@zApAfA`Ap@l@^\\`@\\ZVXR`@VB@NHRLPHRJj@V^LrAb@f@NXJPHRJRLVN\\VTTTTLNRZNTLTNZZt@`@|@N\\R^Td@T\\RZV\\PTTTVT`@^VPVR`@Vx@f@lBdAHF`Al@z@l@tAdArAjA~AnA`CvBrBvBn@r@d@j@NPxAbBPPRPRPTL@@\\Pd@TxBx@XPXPXTXX~@~@zDxDzBzB`B`BXXX\\TZTd@P^Pd@JVDLJ\\Nj@LXJXLZPZP\\RXFHJPl@t@`@`@`CbC\\^vBzBzB~BbDbDRRRRLJPNTVPJLHJHDDDP@F?D@DBDDFFBF@D?B?PDHDXP^NZTdC~Av@f@n@`@dAp@l@`@l@^RL`@Rj@Vp@Zl@Pd@Nn@Nh@Jd@FZD^DX@\\B`@?~@?xBGx@CpDKV?Z?T@RBTDRFPHPHLJPNRTLPJPJRFPDPFPDT@RBR@VDlABN?FBLDLDHFHJJHDLDN@b@@h@@`@BZFXH`@T^XHHFJl@p@^f@RXP^NRLFJBF@FAFC"
+    },
+    "details": {
+      "shortTitle": "Lee Canyon Road",
+      "subtitle": "NV-156 — US 95 junction to Upper Lee Canyon",
+      "region": "Clark County, NV",
+      "highway": "NV-156",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 before riding. Check mountain snow and traction restrictions. Winter parking controls apply. Plan fuel before entering the mountains. Endpoints mark the road segment. Choose legal stopping areas separately.",
+      "waypoints": [
+        {
+          "lat": 36.47757,
+          "lng": -115.46799
+        },
+        {
+          "lat": 36.40704,
+          "lng": -115.56549
+        },
+        {
+          "lat": 36.36318,
+          "lng": -115.63317
+        },
+        {
+          "lat": 36.33379,
+          "lng": -115.65845
+        },
+        {
+          "lat": 36.30838,
+          "lng": -115.67885
+        }
+      ],
+      "sources": [
+        "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
+        "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 95 junction",
+      "endName": "Upper Lee Canyon",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 3311
+        },
+        {
+          "distanceKm": 0.248,
+          "elevationFt": 3343
+        },
+        {
+          "distanceKm": 0.496,
+          "elevationFt": 3381
+        },
+        {
+          "distanceKm": 0.744,
+          "elevationFt": 3419
+        },
+        {
+          "distanceKm": 0.992,
+          "elevationFt": 3447
+        },
+        {
+          "distanceKm": 1.24,
+          "elevationFt": 3482
+        },
+        {
+          "distanceKm": 1.488,
+          "elevationFt": 3517
+        },
+        {
+          "distanceKm": 1.736,
+          "elevationFt": 3552
+        },
+        {
+          "distanceKm": 1.984,
+          "elevationFt": 3594
+        },
+        {
+          "distanceKm": 2.232,
+          "elevationFt": 3635
+        },
+        {
+          "distanceKm": 2.48,
+          "elevationFt": 3675
+        },
+        {
+          "distanceKm": 2.728,
+          "elevationFt": 3720
+        },
+        {
+          "distanceKm": 2.976,
+          "elevationFt": 3757
+        },
+        {
+          "distanceKm": 3.224,
+          "elevationFt": 3792
+        },
+        {
+          "distanceKm": 3.472,
+          "elevationFt": 3838
+        },
+        {
+          "distanceKm": 3.72,
+          "elevationFt": 3881
+        },
+        {
+          "distanceKm": 3.968,
+          "elevationFt": 3917
+        },
+        {
+          "distanceKm": 4.216,
+          "elevationFt": 3950
+        },
+        {
+          "distanceKm": 4.464,
+          "elevationFt": 3999
+        },
+        {
+          "distanceKm": 4.712,
+          "elevationFt": 4052
+        },
+        {
+          "distanceKm": 4.96,
+          "elevationFt": 4098
+        },
+        {
+          "distanceKm": 5.208,
+          "elevationFt": 4143
+        },
+        {
+          "distanceKm": 5.456,
+          "elevationFt": 4180
+        },
+        {
+          "distanceKm": 5.704,
+          "elevationFt": 4212
+        },
+        {
+          "distanceKm": 5.952,
+          "elevationFt": 4256
+        },
+        {
+          "distanceKm": 6.2,
+          "elevationFt": 4303
+        },
+        {
+          "distanceKm": 6.448,
+          "elevationFt": 4340
+        },
+        {
+          "distanceKm": 6.696,
+          "elevationFt": 4390
+        },
+        {
+          "distanceKm": 6.944,
+          "elevationFt": 4440
+        },
+        {
+          "distanceKm": 7.192,
+          "elevationFt": 4487
+        },
+        {
+          "distanceKm": 7.44,
+          "elevationFt": 4533
+        },
+        {
+          "distanceKm": 7.688,
+          "elevationFt": 4585
+        },
+        {
+          "distanceKm": 7.936,
+          "elevationFt": 4637
+        },
+        {
+          "distanceKm": 8.184,
+          "elevationFt": 4688
+        },
+        {
+          "distanceKm": 8.432,
+          "elevationFt": 4731
+        },
+        {
+          "distanceKm": 8.68,
+          "elevationFt": 4786
+        },
+        {
+          "distanceKm": 8.928,
+          "elevationFt": 4841
+        },
+        {
+          "distanceKm": 9.176,
+          "elevationFt": 4897
+        },
+        {
+          "distanceKm": 9.424,
+          "elevationFt": 4951
+        },
+        {
+          "distanceKm": 9.672,
+          "elevationFt": 4998
+        },
+        {
+          "distanceKm": 9.92,
+          "elevationFt": 5062
+        },
+        {
+          "distanceKm": 10.168,
+          "elevationFt": 5124
+        },
+        {
+          "distanceKm": 10.416,
+          "elevationFt": 5184
+        },
+        {
+          "distanceKm": 10.664,
+          "elevationFt": 5231
+        },
+        {
+          "distanceKm": 10.912,
+          "elevationFt": 5298
+        },
+        {
+          "distanceKm": 11.16,
+          "elevationFt": 5339
+        },
+        {
+          "distanceKm": 11.408,
+          "elevationFt": 5385
+        },
+        {
+          "distanceKm": 11.656,
+          "elevationFt": 5426
+        },
+        {
+          "distanceKm": 11.904,
+          "elevationFt": 5453
+        },
+        {
+          "distanceKm": 12.152,
+          "elevationFt": 5503
+        },
+        {
+          "distanceKm": 12.4,
+          "elevationFt": 5544
+        },
+        {
+          "distanceKm": 12.648,
+          "elevationFt": 5610
+        },
+        {
+          "distanceKm": 12.896,
+          "elevationFt": 5652
+        },
+        {
+          "distanceKm": 13.144,
+          "elevationFt": 5710
+        },
+        {
+          "distanceKm": 13.392,
+          "elevationFt": 5779
+        },
+        {
+          "distanceKm": 13.64,
+          "elevationFt": 5832
+        },
+        {
+          "distanceKm": 13.888,
+          "elevationFt": 5877
+        },
+        {
+          "distanceKm": 14.136,
+          "elevationFt": 5928
+        },
+        {
+          "distanceKm": 14.384,
+          "elevationFt": 5992
+        },
+        {
+          "distanceKm": 14.632,
+          "elevationFt": 6053
+        },
+        {
+          "distanceKm": 14.88,
+          "elevationFt": 6088
+        },
+        {
+          "distanceKm": 15.128,
+          "elevationFt": 6164
+        },
+        {
+          "distanceKm": 15.376,
+          "elevationFt": 6224
+        },
+        {
+          "distanceKm": 15.624,
+          "elevationFt": 6275
+        },
+        {
+          "distanceKm": 15.872,
+          "elevationFt": 6300
+        },
+        {
+          "distanceKm": 16.12,
+          "elevationFt": 6382
+        },
+        {
+          "distanceKm": 16.368,
+          "elevationFt": 6441
+        },
+        {
+          "distanceKm": 16.616,
+          "elevationFt": 6500
+        },
+        {
+          "distanceKm": 16.864,
+          "elevationFt": 6573
+        },
+        {
+          "distanceKm": 17.112,
+          "elevationFt": 6618
+        },
+        {
+          "distanceKm": 17.36,
+          "elevationFt": 6682
+        },
+        {
+          "distanceKm": 17.608,
+          "elevationFt": 6740
+        },
+        {
+          "distanceKm": 17.856,
+          "elevationFt": 6814
+        },
+        {
+          "distanceKm": 18.104,
+          "elevationFt": 6873
+        },
+        {
+          "distanceKm": 18.352,
+          "elevationFt": 6915
+        },
+        {
+          "distanceKm": 18.6,
+          "elevationFt": 6972
+        },
+        {
+          "distanceKm": 18.848,
+          "elevationFt": 7010
+        },
+        {
+          "distanceKm": 19.096,
+          "elevationFt": 7082
+        },
+        {
+          "distanceKm": 19.344,
+          "elevationFt": 7159
+        },
+        {
+          "distanceKm": 19.592,
+          "elevationFt": 7198
+        },
+        {
+          "distanceKm": 19.84,
+          "elevationFt": 7236
+        },
+        {
+          "distanceKm": 20.088,
+          "elevationFt": 7323
+        },
+        {
+          "distanceKm": 20.336,
+          "elevationFt": 7373
+        },
+        {
+          "distanceKm": 20.584,
+          "elevationFt": 7440
+        },
+        {
+          "distanceKm": 20.832,
+          "elevationFt": 7482
+        },
+        {
+          "distanceKm": 21.08,
+          "elevationFt": 7547
+        },
+        {
+          "distanceKm": 21.328,
+          "elevationFt": 7608
+        },
+        {
+          "distanceKm": 21.576,
+          "elevationFt": 7651
+        },
+        {
+          "distanceKm": 21.824,
+          "elevationFt": 7643
+        },
+        {
+          "distanceKm": 22.072,
+          "elevationFt": 7639
+        },
+        {
+          "distanceKm": 22.32,
+          "elevationFt": 7682
+        },
+        {
+          "distanceKm": 22.568,
+          "elevationFt": 7739
+        },
+        {
+          "distanceKm": 22.816,
+          "elevationFt": 7799
+        },
+        {
+          "distanceKm": 23.064,
+          "elevationFt": 7850
+        },
+        {
+          "distanceKm": 23.312,
+          "elevationFt": 7910
+        },
+        {
+          "distanceKm": 23.56,
+          "elevationFt": 7942
+        },
+        {
+          "distanceKm": 23.808,
+          "elevationFt": 7982
+        },
+        {
+          "distanceKm": 24.056,
+          "elevationFt": 8024
+        },
+        {
+          "distanceKm": 24.304,
+          "elevationFt": 8077
+        },
+        {
+          "distanceKm": 24.552,
+          "elevationFt": 8158
+        },
+        {
+          "distanceKm": 24.8,
+          "elevationFt": 8147
+        },
+        {
+          "distanceKm": 25.048,
+          "elevationFt": 8222
+        },
+        {
+          "distanceKm": 25.296,
+          "elevationFt": 8243
+        },
+        {
+          "distanceKm": 25.544,
+          "elevationFt": 8271
+        },
+        {
+          "distanceKm": 25.792,
+          "elevationFt": 8306
+        },
+        {
+          "distanceKm": 26.04,
+          "elevationFt": 8341
+        },
+        {
+          "distanceKm": 26.288,
+          "elevationFt": 8349
+        },
+        {
+          "distanceKm": 26.536,
+          "elevationFt": 8394
+        },
+        {
+          "distanceKm": 26.784,
+          "elevationFt": 8411
+        },
+        {
+          "distanceKm": 27.032,
+          "elevationFt": 8455
+        },
+        {
+          "distanceKm": 27.28,
+          "elevationFt": 8506
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  },
+  {
+    "state": "NV",
+    "highway": "NV-158",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Deer Creek Road",
+    "description": "Link Kyle Canyon and Lee Canyon on the winding mountain road north of Mount Charleston. Watch for loose rock in the bends.",
+    "start": {
+      "lat": 36.26423,
+      "lng": -115.60296
+    },
+    "via": [
+      {
+        "lat": 36.29229,
+        "lng": -115.60131
+      },
+      {
+        "lat": 36.30859,
+        "lng": -115.60684
+      },
+      {
+        "lat": 36.32763,
+        "lng": -115.62406
+      }
+    ],
+    "end": {
+      "lat": 36.34058,
+      "lng": -115.65242
+    },
+    "photos": [
+      {
+        "title": "2015-07-12 17 40 49 View south from the north end of Nevada State Route 158 (Deer Creek Road) near Las Vegas, Nevada.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/2015-07-12_17_40_49_View_south_from_the_north_end_of_Nevada_State_Route_158_%28Deer_Creek_Road%29_near_Las_Vegas%2C_Nevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2015-07-12_17_40_49_View_south_from_the_north_end_of_Nevada_State_Route_158_(Deer_Creek_Road)_near_Las_Vegas,_Nevada.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "SR 158 looking south from Lee Canyon — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "2015-04-30 17 11 09 View east along Kyle Canyon Road (Nevada State Route 157) at the junction with Deer Creek Road (Nevada State Route 158) in Mount Charleston, Nevada.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/2015-04-30_17_11_09_View_east_along_Kyle_Canyon_Road_%28Nevada_State_Route_157%29_at_the_junction_with_Deer_Creek_Road_%28Nevada_State_Route_158%29_in_Mount_Charleston%2C_Nevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2015-04-30_17_11_09_View_east_along_Kyle_Canyon_Road_(Nevada_State_Route_157)_at_the_junction_with_Deer_Creek_Road_(Nevada_State_Route_158)_in_Mount_Charleston,_Nevada.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Deer Creek turnoff on Kyle Canyon Road — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "sources": [
+      "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
+      "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+    ],
+    "accessNote": "Check Nevada 511 before riding. Check mountain snow and traction restrictions. Winter parking controls apply. Plan fuel before entering the mountains. Endpoints mark the road segment. Choose legal stopping areas separately.",
+    "distanceKm": 14.26,
+    "durationMinutes": 16,
+    "tags": [
+      "street",
+      "scenic",
+      "mountain"
+    ],
+    "roadCache": {
+      "distanceKm": 14.26,
+      "durationMinutes": 16,
+      "polyline": "mzi|Enuq`U?EYFM?K?KAICGCIGEGGIEOCKCMAMC_AEgAASE[G[GUIWKSOYQSOOQMSKMEYISEYEYCmAMc@Ek@E]EUCUEWE[IMEUIWKYQWQWUYUYYi@o@Y]g@k@a@g@eBsBGIyAeBeAoA}@eAoB_C}AqBk@w@eAyA_@o@IKQYcBuCgDcGu@sAa@s@U_@Ye@Y]OMUSOKYOIE[KqCy@eAY_@Ka@IYCMAS?Y?S@Y@kAPeBTmEl@kFt@yDh@}@Lo@HWDw@Jq@JQBa@Ha@H]Ha@Lc@L_@L{@\\_@P[Ng@Xw@d@e@\\}@p@}AlAsAdAsAfAaAx@i@h@a@d@]f@a@l@]l@[p@Yp@Sp@Up@UbAU`AK`@On@YrAYjAQn@Wp@Yp@Yf@a@n@WZa@d@_@\\_@Xg@\\KFUJ_Bp@u@VYLYLc@VYRSPSRSTCBKLOPSZ}@rA_BfCMPaCpDe@t@o@x@i@j@a@^s@f@_@Vq@ZuBv@m@V_@PYNYP_@V[XYX_@`@[b@[f@S`@[v@Uj@Yv@Uh@MVQVQVSTURSPg@Ve@PWF[D]Bq@BaBD[B]DYF[HWH_@PYN[Rs@h@a@\\g@\\OJQFOFOBUDQ@_@AUAQCOESGUKSOKIOOMOMQKSKWK]GWE[CYAW?Y@WBo@HmA@]@YAY?QCYC]I]ScASgAE_@C]A_@AQAs@Cs@CYAQGYK_@GUIUIQKS_@q@m@cAIOIOGQGOEQGSCSCWCSASAW?Y@g@@c@?[?Q?YASC[AUEUEUIWIUIUOUOUOQOOUQOKOIQGSGSEUCUAQ@O@Q@QBWHSHSHWRONIFKLKLOXQ\\GPMb@_@pA[jAe@dBk@rBOn@ETG^CVCZAX?b@?b@Bn@PdEPtDFbB@NBb@DXDVBNFTJb@VdAJb@?@DZBTDb@@Z?\\?^CXCZCTGVG\\IRGPMZO^Yr@Sh@M`@I^I\\AHCLG\\Ih@Gl@Gv@O`BOrAGj@Kr@I`@Kh@K^GPELM`@Qb@Wj@Wf@MTU^A@MPMPMLQRy@|@a@d@EDi@r@UZOXEHINKNIPQ`@O^M\\Qj@K`@Md@UfASlAm@vCYxAMf@IXITIRMVKRKLKP[\\YVYRSLYLWJWFK@MBQBO@O@K?Q?M?MAQAOCWCOESGEAOEgCs@yF_BmKwCiA[o@Oa@Kc@Gg@Ec@Aa@@a@@m@HOBQDe@Lc@NWLc@VYTSNMJONWZo@z@c@l@[`@IHQPOJSLWJg@PcA\\wC~@eBj@q@Tw@Vm@T]Nc@Rs@^WNUNYR[Ta@^[XWX_@^EF]`@m@z@e@v@OVw@zAa@v@[`@a@f@a@b@gAbAyJ~IkA`Ae@^[VsB~AkA|@u@j@_Ar@_@XYNODSFSDW@S@Q?QASCSCUIWKSKUQSSSQ_B}BUWSUSMQKMGQEOEUEOAS?Q@u@Hg@Tg@^Y\\QXO\\K`@GVGXM|@MhAQ|Aa@dDWvBCRGZEVGVIZGPEJQ`@OXKPOTOPMLQPYTs@d@aAn@[TOLKJKNMRKRKTITGVERE\\Eb@KrAC\\GfACVCTGZGXGVERKZCFEHMXQ\\SXOROPUTURa@Z{@n@MLMJILMPKPIPITGTK`@CTCVC^?V?T@R@TBVDXDPH\\Pb@l@xAh@lAL\\HZFXDXDRF^@JDXH|@Hv@DXBTF\\H^HZRt@b@`B~@hDTbAFVDXDXBZBTB^@X?X@ZA\\A\\?PC^CXGv@Ip@ANCPE\\ATC\\CT?T?Z?T@R@TBPBPDPFTDPHTJPHNPXZf@LPJPFLBLBNBJ?J?NAJAPGRGRYn@GG"
+    },
+    "details": {
+      "shortTitle": "Deer Creek Road",
+      "subtitle": "NV-158 — Kyle Canyon Road to Lee Canyon Road",
+      "region": "Clark County, NV",
+      "highway": "NV-158",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 before riding. Check mountain snow and traction restrictions. Winter parking controls apply. Plan fuel before entering the mountains. Endpoints mark the road segment. Choose legal stopping areas separately.",
+      "waypoints": [
+        {
+          "lat": 36.26423,
+          "lng": -115.60296
+        },
+        {
+          "lat": 36.29229,
+          "lng": -115.60131
+        },
+        {
+          "lat": 36.30859,
+          "lng": -115.60684
+        },
+        {
+          "lat": 36.32763,
+          "lng": -115.62406
+        },
+        {
+          "lat": 36.34058,
+          "lng": -115.65242
+        }
+      ],
+      "sources": [
+        "https://motorcycleroads.com/motorcycle-roads/nevada/mount-charleston-loop",
+        "https://www.dot.nv.gov/safety/safe-winter-driving/mt-charleston-winter-safety",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Kyle Canyon Road",
+      "endName": "Lee Canyon Road"
+    }
+  },
+  {
+    "state": "NV",
+    "highway": "NV-159",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "title": "Red Rock Canyon Road",
+    "description": "Pass Blue Diamond and follow SR 159 beneath the Red Rock cliffs toward Summerlin. Stay on the highway past the entrance to the separate Scenic Drive.",
+    "start": {
+      "lat": 36.03495,
+      "lng": -115.35888
+    },
+    "via": [
+      {
+        "lat": 36.04879,
+        "lng": -115.39725
+      },
+      {
+        "lat": 36.10693,
+        "lng": -115.45023
+      },
+      {
+        "lat": 36.13215,
+        "lng": -115.41935
+      }
+    ],
+    "end": {
+      "lat": 36.15897,
+      "lng": -115.33644
+    },
+    "photos": [
+      {
+        "title": "Red Rock Canyon road sign.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Red_Rock_Canyon_road_sign.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Red_Rock_Canyon_road_sign.jpg",
+        "license": "CC BY-SA 3.0",
+        "attribution": "FrankFortePhoto",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Red Rock Canyon entrance sign along SR 159 — FrankFortePhoto, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "2015-07-12 15 19 40 View \"east\" (actually west-northwest) from the \"west\" end of Nevada State Route 159 (Blue Diamond Road) near Las Vegas, Nevada.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/2015-07-12_15_19_40_View_%22east%22_%28actually_west-northwest%29_from_the_%22west%22_end_of_Nevada_State_Route_159_%28Blue_Diamond_Road%29_near_Las_Vegas%2C_Nevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2015-07-12_15_19_40_View_%22east%22_(actually_west-northwest)_from_the_%22west%22_end_of_Nevada_State_Route_159_(Blue_Diamond_Road)_near_Las_Vegas,_Nevada.jpg",
+        "license": "CC BY-SA 4.0",
+        "attribution": "Famartin",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "SR 159 near the SR 160 junction — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "sources": [
+      "https://ridermagazine.com/las-vegas-moto-vacation-beyond-the-neon-and-slot-machines/",
+      "https://www.dot.nv.gov/home/showpublisheddocument/22559/638484374196330000",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "accessNote": "Check Nevada 511 before riding. Watch for cyclists and turning traffic. The separate Red Rock Scenic Drive has its own entry requirements. Endpoints mark the road segment. Choose legal stopping areas separately.",
+    "distanceKm": 25.56,
+    "durationMinutes": 24,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 25.56,
+      "durationMinutes": 24,
+      "polyline": "ma}zE~_b_U@H]@E@i@Po@V]R[^Yf@]z@SzA_@rCw@vFqA`KU|A]rAM`@EJs@pBcA`Co@xAeAdCcBrEs@bB]|@yAlD{ApDs@nBm@tAyFrNsCjH{@xAeApACD_A`AiAt@kAl@WLSJEBsGrCsAr@qAfAgApAu@~@gA|Bm@hB_@`BUjBy@zK]dGOzCgA`Re@lIIbCEjCLlDRbCNlBBHVpAlAjFf@vBH`@Fd@JlAD`AAp@Az@G|@Iv@Mz@Sz@yApFcAtDyBjIgB|G_@tA_@vAQhAQrAMvAmAdOS|Ai@lDm@jCgBtF}FlQyBtGoBbGsCpHqCdG{@fBcMzVcDvGmAzBgFhK{AxCoBhDmFlIgK`McBdBkBxAkChC_DtC{HtHsOnQmEhFm@p@g@j@iAz@YRgBhAgEzBcMdGqGfCmFjA}ATgFn@iQzBYB{Ej@_ADaAByLBoE?q@@cG@gC@qC?qKBiD?k@BwBFsFXaFZ_Nv@eEVM@yNx@cEVeA@g@@aBCoBKcBScB[mDu@yEcAa@Ks@QWGoCo@wA[WISE_A]aAi@_Am@aA}@cAcAu@gAyCwEeD}EeBmCsAkCkAqCsCwHu@_Cg@qBi@aC{CmPYkAq@oBaAoBm@_Ao@u@y@y@kA{@gAo@eAa@mBo@eDeAyCcAaAa@aAe@cAo@gAw@{@u@cAaAcAkAwAwBaAkBi@kAi@uAcCyHeDcKc@qAgAgDkCsHiBkEk@wBe@yBQmAIgAAGCs@MkGCs@Eg@C_@CUEYGWESGWMg@Mc@KYOi@[eAQo@Ia@Ka@Ki@Os@SeASaA]aB[yAIYSm@Mc@Oa@Q_@Sc@Sa@Sa@Q]Q_@a@y@q@uAe@{@Yg@Q]U]OWY_@q@}@gAyAm@w@cAuAq@}@OU_@g@Wa@Wc@e@{@_@q@u@wAw@yAaByCkA{Bu@qAa@w@a@y@Sc@O]KWIUM_@g@_BiByFY{@cAcDe@{Aa@oAYaAWy@M_@aA}C[aAUq@Mc@Oc@GUEUGWEWESEc@Ga@YiCQ{AiAkJo@_F[}Bu@kEe@_Ci@qCSaAMm@i@uC[}AIc@Kk@k@sCsAsGKc@iAmFq@eDiAeF}AqHq@}Ck@kCUkAGUIa@e@wBc@uBs@gDOo@a@qB_@aBgAgFIYQi@Si@Qa@MYSa@Uc@a@{@Ua@g@cAg@cAa@y@[o@a@{@[u@Wi@e@eASe@_@{@o@uAc@cAc@_Ai@kAe@eA[q@Wc@KSOUU_@c@q@[e@Y]QSCE_@c@q@w@a@c@}@eAY][_@s@w@oDaEeBqBAGQUQYSYIKCCKQKK_@i@c@m@S_@Uc@O]O[Qc@Oc@Og@Mc@Mm@Kk@Ge@Gg@Eg@Cc@Ci@Aa@A]?eF?wK?}D?iC?E?S@c@?S?iG@q]?i@@cD?E@O?]?Q?cLA}C?U?wK?}B?G?Y?aC@oE?K?m@S?"
+    },
+    "details": {
+      "shortTitle": "Red Rock Canyon Road",
+      "subtitle": "NV-159 — SR 160 junction to West Charleston Boulevard",
+      "region": "Clark County, NV",
+      "highway": "NV-159",
+      "state": "NV",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Nevada 511 before riding. Watch for cyclists and turning traffic. The separate Red Rock Scenic Drive has its own entry requirements. Endpoints mark the road segment. Choose legal stopping areas separately.",
+      "waypoints": [
+        {
+          "lat": 36.03495,
+          "lng": -115.35888
+        },
+        {
+          "lat": 36.04879,
+          "lng": -115.39725
+        },
+        {
+          "lat": 36.10693,
+          "lng": -115.45023
+        },
+        {
+          "lat": 36.13215,
+          "lng": -115.41935
+        },
+        {
+          "lat": 36.15897,
+          "lng": -115.33644
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/las-vegas-moto-vacation-beyond-the-neon-and-slot-machines/",
+        "https://www.dot.nv.gov/home/showpublisheddocument/22559/638484374196330000",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 160 junction",
+      "endName": "West Charleston Boulevard",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 3166
+        },
+        {
+          "distanceKm": 0.2482,
+          "elevationFt": 3186
+        },
+        {
+          "distanceKm": 0.4963,
+          "elevationFt": 3202
+        },
+        {
+          "distanceKm": 0.7445,
+          "elevationFt": 3221
+        },
+        {
+          "distanceKm": 0.9926,
+          "elevationFt": 3227
+        },
+        {
+          "distanceKm": 1.2408,
+          "elevationFt": 3226
+        },
+        {
+          "distanceKm": 1.4889,
+          "elevationFt": 3242
+        },
+        {
+          "distanceKm": 1.7371,
+          "elevationFt": 3233
+        },
+        {
+          "distanceKm": 1.9852,
+          "elevationFt": 3224
+        },
+        {
+          "distanceKm": 2.2334,
+          "elevationFt": 3244
+        },
+        {
+          "distanceKm": 2.4816,
+          "elevationFt": 3286
+        },
+        {
+          "distanceKm": 2.7297,
+          "elevationFt": 3305
+        },
+        {
+          "distanceKm": 2.9779,
+          "elevationFt": 3296
+        },
+        {
+          "distanceKm": 3.226,
+          "elevationFt": 3310
+        },
+        {
+          "distanceKm": 3.4742,
+          "elevationFt": 3298
+        },
+        {
+          "distanceKm": 3.7223,
+          "elevationFt": 3343
+        },
+        {
+          "distanceKm": 3.9705,
+          "elevationFt": 3303
+        },
+        {
+          "distanceKm": 4.2186,
+          "elevationFt": 3382
+        },
+        {
+          "distanceKm": 4.4668,
+          "elevationFt": 3358
+        },
+        {
+          "distanceKm": 4.715,
+          "elevationFt": 3386
+        },
+        {
+          "distanceKm": 4.9631,
+          "elevationFt": 3385
+        },
+        {
+          "distanceKm": 5.2113,
+          "elevationFt": 3393
+        },
+        {
+          "distanceKm": 5.4594,
+          "elevationFt": 3405
+        },
+        {
+          "distanceKm": 5.7076,
+          "elevationFt": 3419
+        },
+        {
+          "distanceKm": 5.9557,
+          "elevationFt": 3430
+        },
+        {
+          "distanceKm": 6.2039,
+          "elevationFt": 3447
+        },
+        {
+          "distanceKm": 6.452,
+          "elevationFt": 3451
+        },
+        {
+          "distanceKm": 6.7002,
+          "elevationFt": 3461
+        },
+        {
+          "distanceKm": 6.9483,
+          "elevationFt": 3473
+        },
+        {
+          "distanceKm": 7.1965,
+          "elevationFt": 3481
+        },
+        {
+          "distanceKm": 7.4447,
+          "elevationFt": 3514
+        },
+        {
+          "distanceKm": 7.6928,
+          "elevationFt": 3516
+        },
+        {
+          "distanceKm": 7.941,
+          "elevationFt": 3541
+        },
+        {
+          "distanceKm": 8.1891,
+          "elevationFt": 3556
+        },
+        {
+          "distanceKm": 8.4373,
+          "elevationFt": 3570
+        },
+        {
+          "distanceKm": 8.6854,
+          "elevationFt": 3573
+        },
+        {
+          "distanceKm": 8.9336,
+          "elevationFt": 3599
+        },
+        {
+          "distanceKm": 9.1817,
+          "elevationFt": 3602
+        },
+        {
+          "distanceKm": 9.4299,
+          "elevationFt": 3622
+        },
+        {
+          "distanceKm": 9.6781,
+          "elevationFt": 3630
+        },
+        {
+          "distanceKm": 9.9262,
+          "elevationFt": 3637
+        },
+        {
+          "distanceKm": 10.1744,
+          "elevationFt": 3645
+        },
+        {
+          "distanceKm": 10.4225,
+          "elevationFt": 3683
+        },
+        {
+          "distanceKm": 10.6707,
+          "elevationFt": 3711
+        },
+        {
+          "distanceKm": 10.9188,
+          "elevationFt": 3730
+        },
+        {
+          "distanceKm": 11.167,
+          "elevationFt": 3753
+        },
+        {
+          "distanceKm": 11.4151,
+          "elevationFt": 3775
+        },
+        {
+          "distanceKm": 11.6633,
+          "elevationFt": 3805
+        },
+        {
+          "distanceKm": 11.9115,
+          "elevationFt": 3847
+        },
+        {
+          "distanceKm": 12.1596,
+          "elevationFt": 3851
+        },
+        {
+          "distanceKm": 12.4078,
+          "elevationFt": 3857
+        },
+        {
+          "distanceKm": 12.6559,
+          "elevationFt": 3845
+        },
+        {
+          "distanceKm": 12.9041,
+          "elevationFt": 3849
+        },
+        {
+          "distanceKm": 13.1522,
+          "elevationFt": 3836
+        },
+        {
+          "distanceKm": 13.4004,
+          "elevationFt": 3816
+        },
+        {
+          "distanceKm": 13.6485,
+          "elevationFt": 3803
+        },
+        {
+          "distanceKm": 13.8967,
+          "elevationFt": 3804
+        },
+        {
+          "distanceKm": 14.1449,
+          "elevationFt": 3823
+        },
+        {
+          "distanceKm": 14.393,
+          "elevationFt": 3815
+        },
+        {
+          "distanceKm": 14.6412,
+          "elevationFt": 3781
+        },
+        {
+          "distanceKm": 14.8893,
+          "elevationFt": 3741
+        },
+        {
+          "distanceKm": 15.1375,
+          "elevationFt": 3725
+        },
+        {
+          "distanceKm": 15.3856,
+          "elevationFt": 3705
+        },
+        {
+          "distanceKm": 15.6338,
+          "elevationFt": 3701
+        },
+        {
+          "distanceKm": 15.8819,
+          "elevationFt": 3723
+        },
+        {
+          "distanceKm": 16.1301,
+          "elevationFt": 3711
+        },
+        {
+          "distanceKm": 16.3783,
+          "elevationFt": 3693
+        },
+        {
+          "distanceKm": 16.6264,
+          "elevationFt": 3681
+        },
+        {
+          "distanceKm": 16.8746,
+          "elevationFt": 3675
+        },
+        {
+          "distanceKm": 17.1227,
+          "elevationFt": 3659
+        },
+        {
+          "distanceKm": 17.3709,
+          "elevationFt": 3635
+        },
+        {
+          "distanceKm": 17.619,
+          "elevationFt": 3603
+        },
+        {
+          "distanceKm": 17.8672,
+          "elevationFt": 3584
+        },
+        {
+          "distanceKm": 18.1153,
+          "elevationFt": 3569
+        },
+        {
+          "distanceKm": 18.3635,
+          "elevationFt": 3550
+        },
+        {
+          "distanceKm": 18.6117,
+          "elevationFt": 3534
+        },
+        {
+          "distanceKm": 18.8598,
+          "elevationFt": 3518
+        },
+        {
+          "distanceKm": 19.108,
+          "elevationFt": 3499
+        },
+        {
+          "distanceKm": 19.3561,
+          "elevationFt": 3481
+        },
+        {
+          "distanceKm": 19.6043,
+          "elevationFt": 3466
+        },
+        {
+          "distanceKm": 19.8524,
+          "elevationFt": 3448
+        },
+        {
+          "distanceKm": 20.1006,
+          "elevationFt": 3435
+        },
+        {
+          "distanceKm": 20.3487,
+          "elevationFt": 3410
+        },
+        {
+          "distanceKm": 20.5969,
+          "elevationFt": 3397
+        },
+        {
+          "distanceKm": 20.845,
+          "elevationFt": 3375
+        },
+        {
+          "distanceKm": 21.0932,
+          "elevationFt": 3355
+        },
+        {
+          "distanceKm": 21.3414,
+          "elevationFt": 3344
+        },
+        {
+          "distanceKm": 21.5895,
+          "elevationFt": 3374
+        },
+        {
+          "distanceKm": 21.8377,
+          "elevationFt": 3325
+        },
+        {
+          "distanceKm": 22.0858,
+          "elevationFt": 3298
+        },
+        {
+          "distanceKm": 22.334,
+          "elevationFt": 3284
+        },
+        {
+          "distanceKm": 22.5821,
+          "elevationFt": 3255
+        },
+        {
+          "distanceKm": 22.8303,
+          "elevationFt": 3234
+        },
+        {
+          "distanceKm": 23.0784,
+          "elevationFt": 3216
+        },
+        {
+          "distanceKm": 23.3266,
+          "elevationFt": 3225
+        },
+        {
+          "distanceKm": 23.5748,
+          "elevationFt": 3218
+        },
+        {
+          "distanceKm": 23.8229,
+          "elevationFt": 3195
+        },
+        {
+          "distanceKm": 24.0711,
+          "elevationFt": 3176
+        },
+        {
+          "distanceKm": 24.3192,
+          "elevationFt": 3155
+        },
+        {
+          "distanceKm": 24.5674,
+          "elevationFt": 3144
+        },
+        {
+          "distanceKm": 24.8155,
+          "elevationFt": 3125
+        },
+        {
+          "distanceKm": 25.0637,
+          "elevationFt": 3107
+        },
+        {
+          "distanceKm": 25.3118,
+          "elevationFt": 3089
+        },
+        {
+          "distanceKm": 25.56,
+          "elevationFt": 3069
+        }
+      ],
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    }
+  }
+]

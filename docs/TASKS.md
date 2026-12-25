@@ -6,6 +6,12 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-25
 
+### Spring Mountains and Red Rock · 01:40 Arizona
+
+RM-001, RM-003, RM-107. Staged [Lee Canyon](catalog/research/proposal-nv-156.md), [Deer Creek](catalog/research/proposal-nv-158.md) and [Red Rock Canyon Road](catalog/research/proposal-nv-159.md). No duplicate flagged against 359 public tracks, 62 staged tracks or each other. Checked six Commons photos and all three OSRM paths. Withheld Deer Creek terrain. The 34 validated batches now include 65 proposals, 105 photos and 195 tags. Local import, tag normalization and repeat checks left three new rides with nine tags. Chrome at 390 and 1366 px confirmed all 15 Maps stops, six credits and 326, 690 and 423 GPX points. Confirm publishing owner before production import.
+
+Live f9f8d91 on Netlify 6b2e2a89db06e36740b55074. Repeated the two Nevada detour checks below on production in both directions and both layouts. Offline release matches.
+
 ### Nevada highway audit · 01:34 Arizona
 
 RM-003, RM-101, RM-301. All four public caches and waypoint lists matched the comparison inputs point for point. Routed alternatives and the NDOT overlay show detours on [Geiger Grade](catalog/research/nv-341.md) and [Carroll Summit](catalog/research/nv-722.md). Preserve original paths until the purpose of the intermediate stops is established. Warn on details, Maps handoff, GPX and fresh downloads in either direction. [Silver State](catalog/research/nv-318.md) needs endpoint confirmation. [NV 375](catalog/research/nv-375.md) needs a denser independent track.
