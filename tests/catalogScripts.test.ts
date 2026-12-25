@@ -829,3 +829,20 @@ test('Turkish OSRM motorway references and names require review even when inters
     { name: 'Otoyoluna' }, { name: 'ÖOtoyolu' });
   assert.equal(ordinary.status, 'ready');
 });
+
+test('Dutch OSRM motorway review requires a complete A-road reference token in NL', async () => {
+  const check = (state: string, ref: string) => {
+    const legs = [{ steps: [{ maneuver: { type: 'depart' }, ref }] }];
+    return simulateOsrm({ routes: [{ ...osrmRoute, legs }] }, state);
+  };
+  for (const ref of ['A2', 'A12; E30', 'E232; A28', 'N59; A29 ; E19', 'A58;A73', 'A325']) {
+    const result = await check('NL', ref);
+    assert.equal(result.status, 'needs_review', ref);
+    assert.deepEqual(result.warnings, ['osrm_issue:motorcycle_access_review:motorway']);
+    assert.deepEqual(result.blockers, []);
+    assert.equal((await check('GB', ref)).status, 'ready', ref);
+  }
+  for (const ref of ['N2', 'N12; N28', 'E19; N59', 'BA12', 'A12a', 'N A12', 'A2 west', 'A12/E30']) {
+    assert.equal((await check('NL', ref)).status, 'ready', ref);
+  }
+});

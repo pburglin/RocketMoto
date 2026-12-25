@@ -1058,6 +1058,9 @@ async function checkOsrmRoute(waypoints, state, fetchImpl) {
         /(?:^|;)\s*O-\d+\s*(?:;|$)/i.test(step.ref ?? '') ||
         /(?:^|[^\p{L}\p{N}_])otoyolu(?:$|[^\p{L}\p{N}_])/iu.test(step.name ?? '')
       )) accessReview.add('motorway');
+      if (state === 'NL' && /(?:^|;)\s*A\d+\s*(?:;|$)/i.test(step.ref ?? '')) {
+        accessReview.add('motorway');
+      }
       if (Array.isArray(step.intersections)) {
         for (const intersection of step.intersections) {
           if (!Array.isArray(intersection?.classes)) continue;

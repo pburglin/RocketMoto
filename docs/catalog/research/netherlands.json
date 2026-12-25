@@ -1,0 +1,79 @@
+[
+  {
+    "state": "NL",
+    "title": "Rhenen to the Zeist approach",
+    "highway": "N225",
+    "start": {
+      "lat": 51.959798,
+      "lng": 5.560006
+    },
+    "via": [
+      {
+        "lat": 52.001851,
+        "lng": 5.449241
+      },
+      {
+        "lat": 52.035386,
+        "lng": 5.334085
+      },
+      {
+        "lat": 52.05444,
+        "lng": 5.278262
+      }
+    ],
+    "end": {
+      "lat": 52.06683,
+      "lng": 5.259364
+    }
+  },
+  {
+    "state": "NL",
+    "title": "Oldenzaal outskirts to Ootmarsum",
+    "highway": "N736",
+    "start": {
+      "lat": 52.33274,
+      "lng": 6.93385
+    },
+    "via": [
+      {
+        "lat": 52.357216,
+        "lng": 6.925266
+      },
+      {
+        "lat": 52.373975,
+        "lng": 6.90526
+      }
+    ],
+    "end": {
+      "lat": 52.408673,
+      "lng": 6.896906
+    }
+  },
+  {
+    "state": "NL",
+    "title": "Franeker to Harlingen harbour",
+    "highway": "Harlingerweg and N390",
+    "start": {
+      "lat": 53.18438,
+      "lng": 5.529561
+    },
+    "via": [
+      {
+        "lat": 53.183911,
+        "lng": 5.506978
+      },
+      {
+        "lat": 53.184365,
+        "lng": 5.454253
+      },
+      {
+        "lat": 53.184951,
+        "lng": 5.439281
+      }
+    ],
+    "end": {
+      "lat": 53.174793,
+      "lng": 5.414106
+    }
+  }
+]

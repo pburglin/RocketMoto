@@ -111,3 +111,23 @@ Three previously matched Indonesian drafts also failed the 250 m screen. Live pu
 - 137. The original starts near Urla and spends 37.56 of 53.56 km on O-32 despite the D300 label. OSRM supplied no motorway intersection class on that step. Route via six points on D300 instead. The 43.10 km replacement avoids O-32 and starts west of Urla.
 
 Fresh OSRM checks found no U-turns and zero reported snap distance at all ten points. Comparing against 359 public tracks, 22 proposed additions and each other found no corridor matches. Driving estimates use OpenStreetMap data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Verify motorcycle access, rider references and relevant licensed photographs before moving either proposal into the import set.
+
+## Netherlands road audit · December 24, 2026
+
+All eleven unmatched Dutch drafts reproduced their cached polylines using the original ordered stops and OSRM driving with full geometry and steps. Reproduction alone misses unsuitable detours. Distances below use [OpenStreetMap contributors’ data](https://www.openstreetmap.org/copyright). Offsets are the largest waypoint snap rounded up to metres.
+
+| Draft | km | Offset | Review |
+| --- | ---: | ---: | --- |
+| 69 | 45.2 | 208 | Check Bommerigerweg signs. A [2022 request for a trial closure](https://gulpenwittem.bestuurlijkeinformatie.nl/Document/View/f7ad2eba-ba9c-4ee4-b4db-d7f9a61ff7b6#page=1) does not establish a current ban. |
+| 71 | 36.4 | 203 | Mostly N337 with 1.5 km A28. Check the [IJsseldijk diversion notice](https://zoek.officielebekendmakingen.nl/prb-2026-4691.html) and actual alignment. |
+| 72 | 41.3 | 79 | A73 and A15, U-turn on Prinses Beatrixlaan. |
+| 74 | 33.1 | 27 | A12 for 9.6 km. Replace with N225. |
+| 75 | 42.7 | 132 | A29 for 9.1 km. Verify intended dike and crossing. |
+| 77 | 16.5 | 303 | Scholten Lindeweg snap exceeds tolerance. N736 dominates instead of advertised N342. |
+| 78 | 22.4 | 39 | N506 and N307 account for 12.6 km. Check actual dike coverage. |
+| 80 | 43.9 | 103 | A27 for 12 km and a Bergseweg U-turn. |
+| 82 | 48.5 | 330 | Off-road waypoint and 16 km of A58. |
+| 128 | 32.9 | 51 | A2 for 7.3 km and an Emmasingel U-turn. |
+| 130 | 15.0 | 210 | Replace unnamed intermediate stop. Use actual street names toward the harbour. |
+
+[Three replacement stop sequences](catalog/research/netherlands.json) avoid the motorway segments and erroneous stops. Draft 74 now follows N225 for 24.85 km. Draft 77 covers 10.05 km including 8.48 km of N736. Draft 130 follows Harlingerweg, Rijksweg and N390 toward Zuiderhaven over 8.46 km. No U-turns, reported snap offsets or corridor matches surfaced against 359 public tracks, 24 proposals or each other. These short rides still need rider reports, current access verification and relevant licensed photos. Keep them outside the import set.
