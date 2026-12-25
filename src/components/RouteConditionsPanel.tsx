@@ -14,6 +14,13 @@ import {
 } from 'lucide-react';
 import { formatCoord, formatDateShort } from '../lib/geo';
 import {
+  ConditionPhotoGallery,
+  MAX_CONDITION_PHOTO_FILE_BYTES,
+  filterConditionPhotoUrls,
+  isConditionHttpsPhotoUrl,
+  validateEncodedConditionPhotoDataUrl,
+} from './ConditionPhotos';
+import {
   CONDITION_CATEGORY_LABELS,
   CONDITION_SEVERITY_LABELS,
   DEFAULT_CONDITION_TTL_DAYS,
@@ -138,8 +145,13 @@ export function RouteConditionsPanel({
   const handleAddPhotoUrl = () => {
     const trimmed = photoInput.trim();
     if (!trimmed) return;
-    if (!/^https:\/\/\S+$/i.test(trimmed)) {
+    if (!isConditionHttpsPhotoUrl(trimmed)) {
       setFormError('Condition photo links must use HTTPS.');
+      return;
+    }
+    if (photoUrls.includes(trimmed)) {
+      setFormError(null);
+      setPhotoInput('');
       return;
     }
     if (photoUrls.length >= MAX_CONDITION_PHOTOS) {
@@ -147,12 +159,14 @@ export function RouteConditionsPanel({
       return;
     }
     setFormError(null);
-    setPhotoUrls((prev) => (prev.includes(trimmed) ? prev : [...prev, trimmed]));
+    setPhotoUrls((prev) => (prev.includes(trimmed) || prev.length >= MAX_CONDITION_PHOTOS ? prev : [...prev, trimmed]));
     setPhotoInput('');
   };
 
   const handlePhotoFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+    const input = e.currentTarget;
+    const file = input.files?.[0];
+    input.value = '';
     setFormError(null);
     if (!file) return;
     if (photoUrls.length >= MAX_CONDITION_PHOTOS) {
@@ -163,13 +177,17 @@ export function RouteConditionsPanel({
       setFormError('Select an image file (JPEG, PNG, WebP, GIF, or AVIF).');
       return;
     }
-    if (file.size > 6 * 1024 * 1024) {
+    if (file.size > MAX_CONDITION_PHOTO_FILE_BYTES) {
       setFormError('Image must be 6 MB or smaller.');
       return;
     }
     const reader = new FileReader();
+    reader.onerror = () => setFormError('Could not read that image file.');
     reader.onload = () => {
-      if (typeof reader.result !== 'string') return;
+      if (typeof reader.result !== 'string') {
+        setFormError('Could not read that image file.');
+        return;
+      }
       const img = new Image();
       img.onload = () => {
         const maxWidth = 1024;
@@ -179,12 +197,30 @@ export function RouteConditionsPanel({
         canvas.height = Math.max(1, Math.round(img.height * scale));
         const ctx = canvas.getContext('2d');
         if (!ctx) {
-          setPhotoUrls((prev) => [...prev, reader.result as string].slice(0, MAX_CONDITION_PHOTOS));
+          setFormError('Could not encode that image in this browser. Try another image or an HTTPS URL.');
           return;
         }
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const compressed = canvas.toDataURL('image/jpeg', 0.76);
-        setPhotoUrls((prev) => [...prev, compressed].slice(0, MAX_CONDITION_PHOTOS));
+        let compressed: string;
+        try {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          compressed = canvas.toDataURL('image/jpeg', 0.76);
+        } catch {
+          setFormError('Could not encode that image. Try another image or an HTTPS URL.');
+          return;
+        }
+        const validated = validateEncodedConditionPhotoDataUrl(compressed);
+        if (!validated.ok) {
+          setFormError(validated.error);
+          return;
+        }
+        setPhotoUrls((prev) => {
+          if (prev.includes(validated.dataUrl)) return prev;
+          if (prev.length >= MAX_CONDITION_PHOTOS) {
+            setFormError(`Up to ${MAX_CONDITION_PHOTOS} photos allowed per report.`);
+            return prev;
+          }
+          return [...prev, validated.dataUrl];
+        });
       };
       img.onerror = () => setFormError('Could not read that image file.');
       img.src = reader.result;
@@ -199,6 +235,11 @@ export function RouteConditionsPanel({
       setFormError('Pick a location on the map or choose start/end point.');
       return;
     }
+    const validPhotoUrls = filterConditionPhotoUrls(photoUrls, MAX_CONDITION_PHOTOS);
+    if (validPhotoUrls.length !== photoUrls.length) {
+      setFormError('Condition photos must be valid HTTPS URLs or accepted image data URLs (up to 5).');
+      return;
+    }
     setSubmitting(true);
     try {
       const outcome = await onSubmitCondition({
@@ -211,7 +252,7 @@ export function RouteConditionsPanel({
         details,
         sourceRef: sourceRef.trim() || undefined,
         sourceUrl: sourceUrl.trim() || undefined,
-        photoUrls,
+        photoUrls: validPhotoUrls,
         ttlDays: Number(ttlDays) || DEFAULT_CONDITION_TTL_DAYS[category],
         supersedesId: supersedesTarget?.id ?? null,
       });
@@ -288,18 +329,10 @@ export function RouteConditionsPanel({
         )}
 
         {cond.photoUrls.length > 0 && (
-          <div className="rm-cond-photos">
-            {cond.photoUrls.map((url, idx) => (
-              <a key={`${cond.id}-p-${idx}`} href={url} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={url}
-                  alt={`Condition photo ${idx + 1} for ${cond.summary}`}
-                  className="rm-cond-photo-thumb"
-                  loading="lazy"
-                />
-              </a>
-            ))}
-          </div>
+          <ConditionPhotoGallery
+            urls={cond.photoUrls}
+            altForIndex={(idx) => `Condition photo ${idx + 1} for ${cond.summary}`}
+          />
         )}
 
         <div className="rm-cond-meta tabular">
@@ -418,7 +451,9 @@ export function RouteConditionsPanel({
           <div>
             <strong style={{ display: 'block', fontSize: '0.92rem' }}>{summaryStats.label}</strong>
             <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-              {summaryStats.overallStatus === 'official_restriction'
+              {loadError
+                ? 'Condition records may be incomplete. Check agency notices before riding.'
+                : summaryStats.overallStatus === 'official_restriction'
                 ? 'Active official land-manager or agency restriction on record.'
                 : summaryStats.overallStatus === 'community_observation'
                   ? 'Rider-submitted observations only — no official restriction confirmed here.'
@@ -447,7 +482,7 @@ export function RouteConditionsPanel({
 
       {loadError && (
         <div className="notice notice-warn" role="alert">
-          Could not load conditions: {loadError}
+          {loadError}
         </div>
       )}
 
@@ -638,22 +673,11 @@ export function RouteConditionsPanel({
             </div>
             <input type="file" accept="image/*" onChange={handlePhotoFile} aria-label="Upload condition photo" />
             {photoUrls.length > 0 && (
-              <div className="rm-cond-photos">
-                {photoUrls.map((url, idx) => (
-                  <div key={`draft-photo-${idx}`} style={{ position: 'relative' }}>
-                    <img src={url} alt={`Draft condition photo ${idx + 1}`} className="rm-cond-photo-thumb" />
-                    <button
-                      type="button"
-                      className="btn btn-danger btn-sm"
-                      style={{ position: 'absolute', top: 2, right: 2, minHeight: 22, padding: '0 4px' }}
-                      aria-label={`Remove photo ${idx + 1}`}
-                      onClick={() => setPhotoUrls((prev) => prev.filter((_, i) => i !== idx))}
-                    >
-                      <X size={12} aria-hidden="true" />
-                    </button>
-                  </div>
-                ))}
-              </div>
+              <ConditionPhotoGallery
+                urls={photoUrls}
+                altForIndex={(idx) => `Draft condition photo ${idx + 1}`}
+                onRemove={(idx) => setPhotoUrls((prev) => prev.filter((_, i) => i !== idx))}
+              />
             )}
           </div>
 

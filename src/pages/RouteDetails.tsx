@@ -1,8 +1,9 @@
+import { useConditionClock } from '../lib/useConditionClock';
 import { CommonsCredit } from '../components/CommonsCredit';
 import { parseCommonsUploadUrl } from '../lib/commonsCredit';
 import { live } from '../lib/backend';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useNavigationType, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -89,6 +90,60 @@ import type { LatLng, RouteReport } from '../types';
 import '../styles/ride-briefing.css';
 
 const MISSING_STAGE_TABLE_CODES = new Set(['42P01', 'PGRST205']);
+const DIGEST_ANCHOR_IDS = new Set(['conditions', 'map', 'confidence', 'photos', 'notes']);
+const DIGEST_ANCHOR_SCROLL_MARGIN = '5rem';
+
+type DigestAnchorId = 'conditions' | 'map' | 'confidence' | 'photos' | 'notes';
+
+function parseDigestAnchor(hash: string): DigestAnchorId | null {
+  const normalized = hash.startsWith('#') ? hash.slice(1) : hash;
+  let decoded = normalized;
+  try {
+    decoded = decodeURIComponent(normalized);
+  } catch {
+    decoded = normalized;
+  }
+  const key = decoded.trim().toLowerCase();
+  return DIGEST_ANCHOR_IDS.has(key) ? (key as DigestAnchorId) : null;
+}
+
+function isDigestAnchorReady(
+  anchor: DigestAnchorId,
+  status: {
+    hasRoute: boolean;
+    trackReady: boolean;
+    hasTrackError: boolean;
+    conditionsSettled: boolean;
+  },
+): boolean {
+  if (!status.hasRoute) return false;
+  const trackSettled = status.trackReady || status.hasTrackError;
+  switch (anchor) {
+    case 'map':
+      return true;
+    case 'confidence':
+      return trackSettled;
+    case 'conditions':
+    case 'notes':
+    case 'photos':
+      return trackSettled && status.conditionsSettled;
+  }
+}
+
+function resolveDigestAnchorTarget(
+  anchor: DigestAnchorId,
+  status: { trackReady: boolean; hasTrackError: boolean },
+  getElement: (id: string) => HTMLElement | null,
+): HTMLElement | null {
+  if (anchor === 'confidence' && !status.trackReady && status.hasTrackError) {
+    return getElement('track-error-fallback') ?? getElement(anchor);
+  }
+  return getElement(anchor);
+}
+
+function shouldResetScrollToTop(navigationType: string, hash: string): boolean {
+  return navigationType !== 'POP' && !hash;
+}
 
 function isMissingStageTableError(err: unknown): boolean {
   if (!err || typeof err !== 'object') return false;
@@ -100,6 +155,7 @@ export function RouteDetails() {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
   const navigate = useNavigate();
+  const navigationType = useNavigationType();
   const {
     state,
     activeUser,
@@ -152,10 +208,18 @@ export function RouteDetails() {
   const activeTrackError = !trackReady && trackLoadError?.key === trackKey ? trackLoadError.message : null;
   const calculatedRoad = trackReady ? loadedTrack.road : null;
   const provenance: RouteProvenanceMeta = trackReady ? loadedTrack.provenance : {};
-  const [conditions, setConditions] = useState<RouteCondition[]>([]);
+  const [loadedConditions, setConditions] = useState<RouteCondition[]>([]);
+  const conditionScope = JSON.stringify([route?.id, activeUser?.id]);
+  const conditionScopeRef = useRef(conditionScope);
+  conditionScopeRef.current = conditionScope;
+  const [loadedScope, setLoadedScope] = useState<string | null>(null);
+  const conditions = useMemo(() => loadedScope === conditionScope ? loadedConditions : [],
+    [loadedScope, conditionScope, loadedConditions]);
+  const conditionNowMs = useConditionClock(conditions);
   const [conditionsLoading, setConditionsLoading] = useState(false);
   const [conditionsSupported, setConditionsSupported] = useState(true);
   const [conditionsError, setConditionsError] = useState<string | null>(null);
+  const [conditionsSettledKey, setConditionsSettledKey] = useState<string | null>(null);
   const [pickingCorrection, setPickingCorrection] = useState(false);
   const [correctionPoints, setCorrectionPoints] = useState<LatLng[]>([]);
   const [pickingConditionPin, setPickingConditionPin] = useState(false);
@@ -170,7 +234,15 @@ export function RouteDetails() {
   const lookupManagerRef = useRef(createMissingRouteLookupManager());
   const conditionsReqIdRef = useRef(0);
   const trackReqIdRef = useRef(0);
+  const handledAnchorKeyRef = useRef<string | null>(null);
+  const navigationTypeRef = useRef(navigationType);
+  navigationTypeRef.current = navigationType;
+  const locationHashRef = useRef(location.hash);
+  locationHashRef.current = location.hash;
   const navKey = location.key || 'default';
+  const digestAnchor = parseDigestAnchor(location.hash);
+  const anchorRequestKey = digestAnchor ? `${navKey}::${route?.id ?? id ?? ''}::#${digestAnchor}` : null;
+  const conditionsSettled = Boolean(route && !conditionsLoading && conditionsSettledKey === route.id);
   const currentLookupKey = id ? makeRouteRefreshKey(navKey, id) : '';
   const directionScopeKey = `${navKey}::${id ?? ''}::${waypointsKey}`;
   const reversed = Boolean(route && reversedScopeKey === directionScopeKey);
@@ -212,6 +284,7 @@ export function RouteDetails() {
     setConditionsSupported(true);
     setConditionsLoading(false);
     setConditionsError(null);
+    setConditionsSettledKey(null);
     setPickingCorrection(false);
     setCorrectionPoints([]);
     setPickingConditionPin(false);
@@ -228,7 +301,9 @@ export function RouteDetails() {
     setReportDetails('');
     setConfirmDelete(false);
     setReversedScopeKey(null);
-    window.scrollTo?.({ top: 0, behavior: 'auto' });
+    if (shouldResetScrollToTop(navigationTypeRef.current, locationHashRef.current)) {
+      window.scrollTo?.({ top: 0, behavior: 'auto' });
+    }
   }, [id]);
 
   // Clear coordinate-dependent overlays when waypoints change on the same route ID.
@@ -327,22 +402,26 @@ export function RouteDetails() {
   }, []);
 
   const refreshConditions = useCallback(async (routeId: string, signal?: AbortSignal) => {
+    if (conditionScopeRef.current !== conditionScope || routeRef.current?.id !== routeId) return;
     const reqId = ++conditionsReqIdRef.current;
     setConditionsLoading(true);
     setConditionsError(null);
     const res = await loadRouteConditions(routeId, { signal });
-    if (signal?.aborted || conditionsReqIdRef.current !== reqId) return;
+    if (signal?.aborted || conditionsReqIdRef.current !== reqId || conditionScopeRef.current !== conditionScope) return;
+    setLoadedScope(conditionScope);
     setConditions(res.conditions);
     setConditionsSupported(res.supported);
     setConditionsError(res.error);
+    setConditionsSettledKey(routeId);
     setConditionsLoading(false);
-  }, []);
+  }, [conditionScope]);
 
   // Lazily load route conditions (RM-108).
   useEffect(() => {
     setConditions([]);
     setConditionsSupported(true);
     setConditionsError(null);
+    setConditionsSettledKey(null);
     if (!route?.id) {
       setConditionsLoading(false);
       return;
@@ -354,8 +433,40 @@ export function RouteDetails() {
     };
   }, [route?.id, activeUser?.id, refreshConditions]);
 
+  // Accessible scroll and focus for digest deep links after relevant async data settles.
+  useEffect(() => {
+    if (!digestAnchor || !anchorRequestKey) {
+      handledAnchorKeyRef.current = null;
+      return;
+    }
+    if (handledAnchorKeyRef.current === anchorRequestKey) return;
+    const ready = isDigestAnchorReady(digestAnchor, {
+      hasRoute: Boolean(route),
+      trackReady,
+      hasTrackError: Boolean(activeTrackError),
+      conditionsSettled,
+    });
+    if (!ready) return;
+
+    const target = resolveDigestAnchorTarget(
+      digestAnchor,
+      { trackReady, hasTrackError: Boolean(activeTrackError) },
+      (targetId) => document.getElementById(targetId),
+    );
+    if (!target) return;
+
+    handledAnchorKeyRef.current = anchorRequestKey;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+    target.scrollIntoView?.({ block: 'start', behavior });
+    target.focus?.({ preventScroll: true });
+  }, [digestAnchor, anchorRequestKey, route, trackReady, activeTrackError, conditionsSettled]);
+
   const conditionPins: MapConditionPin[] = useMemo(() => {
-    const { fresh } = partitionConditions(conditions, Date.now(), activeUser?.id ?? null, moderation.isAdmin);
+    const { fresh } = partitionConditions(conditions, conditionNowMs, activeUser?.id ?? null, moderation.isAdmin);
     return fresh.map((c) => ({
       id: c.id,
       lat: c.lat,
@@ -366,7 +477,7 @@ export function RouteDetails() {
       summary: c.summary,
       reportedLabel: formatConditionAge(c.reportedAt),
     }));
-  }, [conditions, activeUser?.id, moderation.isAdmin]);
+  }, [conditions, conditionNowMs, activeUser?.id, moderation.isAdmin]);
 
   const photos = useMemo(() => {
     if (!route) return [];
@@ -591,6 +702,7 @@ export function RouteDetails() {
   const handleSubmitCondition = async (draft: ConditionDraftInput) => {
     if (!activeUser) return { ok: false, error: 'Sign in to report conditions.' };
     const res = await submitRouteCondition(draft, { userId: activeUser.id, moderation });
+    if (conditionScopeRef.current !== conditionScope) return res;
     if (res.ok) {
       await refreshConditions(route.id);
     }
@@ -601,6 +713,7 @@ export function RouteDetails() {
     if (!activeUser) return;
     setConditionsError(null);
     const res = await resolveRouteConditionById(conditionId, route.id, activeUser.id);
+    if (conditionScopeRef.current !== conditionScope) return;
     if (res.ok) {
       await refreshConditions(route.id);
     } else {
@@ -611,6 +724,7 @@ export function RouteDetails() {
   const handleModerateCondition = async (conditionId: string, decision: 'approve' | 'reject' | 'expire') => {
     setConditionsError(null);
     const res = await moderateRouteConditionById(conditionId, route.id, decision);
+    if (conditionScopeRef.current !== conditionScope) return;
     if (res.ok) {
       await refreshConditions(route.id);
     } else {
@@ -862,7 +976,7 @@ export function RouteDetails() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gap: '0.6rem' }}>
+            <div id="map" tabIndex={-1} style={{ display: 'grid', gap: '0.6rem', scrollMarginTop: DIGEST_ANCHOR_SCROLL_MARGIN }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                 <button
                   type="button"
@@ -939,50 +1053,55 @@ export function RouteDetails() {
             </div>
 
             {trackReady && (
-              <RouteConfidencePanel
-                assessment={confidenceAssessment}
-                provenance={provenance}
-                referenceTrack={hasSavedRoadTrack ? calculatedRoad!.geometry : route.waypoints}
-                candidateTrack={calculatedRoad?.geometry ?? null}
-                canProposeCorrection={Boolean(activeUser)}
-                isLive={live}
-                isAuthor={isAuthor}
-                pickingCorrectionPoints={pickingCorrection}
-                correctionPoints={correctionPoints}
-                onTogglePickMode={(next) => {
-                  setPickingCorrection(next);
-                  if (next) setPickingConditionPin(false);
-                }}
-                onUndoCorrectionPoint={() => setCorrectionPoints((prev) => prev.slice(0, -1))}
-                onClearCorrectionPoints={() => setCorrectionPoints([])}
-                onSubmitCorrection={handleSubmitCorrection}
-              />
+              <div id="confidence" tabIndex={-1} style={{ scrollMarginTop: DIGEST_ANCHOR_SCROLL_MARGIN, minWidth: 0 }}>
+                <RouteConfidencePanel
+                  assessment={confidenceAssessment}
+                  provenance={provenance}
+                  referenceTrack={hasSavedRoadTrack ? calculatedRoad!.geometry : route.waypoints}
+                  candidateTrack={calculatedRoad?.geometry ?? null}
+                  canProposeCorrection={Boolean(activeUser)}
+                  isLive={live}
+                  isAuthor={isAuthor}
+                  pickingCorrectionPoints={pickingCorrection}
+                  correctionPoints={correctionPoints}
+                  onTogglePickMode={(next) => {
+                    setPickingCorrection(next);
+                    if (next) setPickingConditionPin(false);
+                  }}
+                  onUndoCorrectionPoint={() => setCorrectionPoints((prev) => prev.slice(0, -1))}
+                  onClearCorrectionPoints={() => setCorrectionPoints([])}
+                  onSubmitCorrection={handleSubmitCorrection}
+                />
+              </div>
             )}
 
-            <RouteConditionsPanel
-              routeId={route.id}
-              waypoints={route.waypoints}
-              conditions={conditions}
-              loading={conditionsLoading}
-              supported={conditionsSupported}
-              loadError={conditionsError}
-              isLive={live}
-              activeUserId={activeUser?.id ?? null}
-              moderation={moderation}
-              pickedLocation={draftConditionPin}
-              pickingLocation={pickingConditionPin}
-              onTogglePickLocation={(next) => {
-                setPickingConditionPin(next);
-                if (next) setPickingCorrection(false);
-              }}
-              onSelectMapLocation={(pt) => {
-                setDraftConditionPin(pt);
-                setPickingConditionPin(false);
-              }}
-              onSubmitCondition={handleSubmitCondition}
-              onResolveCondition={handleResolveCondition}
-              onModerateCondition={handleModerateCondition}
-            />
+            <div id="conditions" tabIndex={-1} style={{ scrollMarginTop: DIGEST_ANCHOR_SCROLL_MARGIN, minWidth: 0 }}>
+              <RouteConditionsPanel
+                key={conditionScope}
+                routeId={route.id}
+                waypoints={route.waypoints}
+                conditions={conditions}
+                loading={conditionsLoading}
+                supported={conditionsSupported}
+                loadError={conditionsError}
+                isLive={live}
+                activeUserId={activeUser?.id ?? null}
+                moderation={moderation}
+                pickedLocation={draftConditionPin}
+                pickingLocation={pickingConditionPin}
+                onTogglePickLocation={(next) => {
+                  setPickingConditionPin(next);
+                  if (next) setPickingCorrection(false);
+                }}
+                onSelectMapLocation={(pt) => {
+                  setDraftConditionPin(pt);
+                  setPickingConditionPin(false);
+                }}
+                onSubmitCondition={handleSubmitCondition}
+                onResolveCondition={handleResolveCondition}
+                onModerateCondition={handleModerateCondition}
+              />
+            </div>
 
             <div style={{ display: 'grid', gap: '0.6rem' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
@@ -1018,7 +1137,7 @@ export function RouteDetails() {
                   conditionsError={conditionsError}
                 />
               ) : activeTrackError ? (
-                <div className="panel" role="alert" style={{ display: 'grid', gap: '0.65rem' }}>
+                <div id="track-error-fallback" tabIndex={-1} className="panel" role="alert" style={{ display: 'grid', gap: '0.65rem', scrollMarginTop: DIGEST_ANCHOR_SCROLL_MARGIN }}>
                   <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                     <AlertTriangle size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} aria-hidden="true" />
                     <strong style={{ color: 'var(--ink)' }}>Ride planner unavailable</strong>
@@ -1043,7 +1162,7 @@ export function RouteDetails() {
               )}
             </div>
 
-            <div className="panel" style={{ display: 'grid', gap: '1rem' }}>
+            <div id="notes" tabIndex={-1} className="panel" style={{ display: 'grid', gap: '1rem', scrollMarginTop: DIGEST_ANCHOR_SCROLL_MARGIN }}>
               <h2 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: 0 }}>
                 <MessageSquare size={18} aria-hidden="true" />
                 Rider notes ({comments.length})
@@ -1189,7 +1308,7 @@ export function RouteDetails() {
               <p className="panel" role="status">Loading saved track…</p>
             )}
 
-            <div className="panel" style={{ display: 'grid', gap: '0.85rem' }}>
+            <div id="photos" tabIndex={-1} className="panel" style={{ display: 'grid', gap: '0.85rem', scrollMarginTop: DIGEST_ANCHOR_SCROLL_MARGIN }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                 <h2 className="panel-title" style={{ marginBottom: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
                   <Camera size={17} aria-hidden="true" />

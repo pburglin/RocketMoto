@@ -1,3 +1,4 @@
+import { normalizeVerificationDate } from './routeConfidence.ts';
 import type {
   ConditionCategory,
   ConditionSeverity,
@@ -31,6 +32,9 @@ const MISSING_SCHEMA_CODES = new Set([
   'PGRST204',
   'PGRST205',
 ]);
+
+export const PUBLIC_SUPERSESSION_STATUSES = ['active', 'resolved', 'expired'] as const;
+const ALLOWED_SUPERSESSION_STATUS_SET = new Set<string>(PUBLIC_SUPERSESSION_STATUSES);
 
 const ALLOWED_SOURCE_TYPES = new Set<ConditionSourceType>([
   'official_restriction',
@@ -67,6 +71,16 @@ export interface PublicDigestCondition {
   reportedAt: string;
   expiresAt: string;
   supersedesId: string | null;
+}
+
+export interface PublicDigestSupersessionRecord {
+  id: string;
+  routeId: string;
+  sourceType: ConditionSourceType;
+  status: (typeof PUBLIC_SUPERSESSION_STATUSES)[number];
+  reportedAt: string;
+  expiresAt: string;
+  supersedesId: string;
 }
 
 export interface PublicTrackEvidence {
@@ -173,7 +187,7 @@ export function sanitizePublicDigestConditionRow(
   if (!Number.isFinite(expiresMs) || expiresMs <= nowMs) return null;
 
   const reportedMs = parseIsoMs(row.reported_at);
-  if (!Number.isFinite(reportedMs)) return null;
+  if (!Number.isFinite(reportedMs) || reportedMs <= 0 || reportedMs > nowMs) return null;
 
   const sourceType = row.source_type;
   const category = row.category;
@@ -207,23 +221,179 @@ export function sanitizePublicDigestConditionRow(
 }
 
 /**
- * Excludes any active condition superseded by another active non-expired condition
- * for the same route.
+ * Strictly validates a secondary public route_conditions row fetched solely
+ * to determine whether an active condition has been superseded by a newer
+ * public correction (active, resolved, or expired).
+ * Never emits pending_review, rejected, future-dated, or cross-target rows.
+ */
+export function sanitizePublicDigestSupersessionRow(
+  raw: unknown,
+  trackedSet: Set<string>,
+  activeIdSet: Set<string>,
+  nowMs: number,
+): PublicDigestSupersessionRecord | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const row = raw as Record<string, unknown>;
+
+  if (typeof row.status !== 'string' || !ALLOWED_SUPERSESSION_STATUS_SET.has(row.status)) {
+    return null;
+  }
+
+  const id = typeof row.id === 'string' ? row.id.trim() : '';
+  const routeId = typeof row.route_id === 'string' ? row.route_id.trim() : '';
+  const supersedesId = typeof row.supersedes_id === 'string' ? row.supersedes_id.trim() : '';
+  if (!id || !routeId || !supersedesId || id === supersedesId) return null;
+  if (!trackedSet.has(routeId) || !activeIdSet.has(supersedesId)) return null;
+
+  const reportedMs = parseIsoMs(row.reported_at);
+  if (!Number.isFinite(reportedMs) || reportedMs <= 0 || reportedMs > nowMs) return null;
+
+  const expiresMs = parseIsoMs(row.expires_at);
+  if (!Number.isFinite(expiresMs) || expiresMs <= 0) return null;
+
+  const sourceType = row.source_type;
+  if (
+    typeof sourceType !== 'string' ||
+    !ALLOWED_SOURCE_TYPES.has(sourceType as ConditionSourceType)
+  ) {
+    return null;
+  }
+
+  return {
+    id,
+    routeId,
+    sourceType: sourceType as ConditionSourceType,
+    status: row.status as PublicDigestSupersessionRecord['status'],
+    reportedAt: new Date(reportedMs).toISOString(),
+    expiresAt: new Date(expiresMs).toISOString(),
+    supersedesId,
+  };
+}
+
+interface SupersessionCandidate {
+  id: string;
+  routeId: string;
+  sourceType: ConditionSourceType;
+  reportedMs: number;
+  supersedesId: string;
+}
+
+/**
+ * Filters public digest conditions so only active, non-expired, non-future,
+ * unsuperseded conditions are returned.
+ *
+ * A correction record suppresses a target condition only when:
+ * - Same routeId and target id === supersedesId (and id !== supersedesId)
+ * - Public status in ('active', 'resolved', 'expired'); never pending/rejected
+ * - Valid reportedAt <= nowMs (no future timestamps)
+ * - Strictly newer reportedAt than the target condition
+ * - Community observations never suppress official restrictions
  */
 export function filterUnsupersededDigestConditions(
   conditions: PublicDigestCondition[],
+  options?: {
+    nowMs?: number;
+    supersedingRecords?: PublicDigestSupersessionRecord[];
+  },
 ): PublicDigestCondition[] {
-  const supersededKeys = new Set<string>();
-  for (const cond of conditions) {
-    if (cond.supersedesId) {
-      supersededKeys.add(`${cond.routeId}:${cond.supersedesId}`);
+  const nowMs = options?.nowMs ?? Date.now();
+  const supersedingByTarget = new Map<string, SupersessionCandidate[]>();
+
+  const registerSuperseder = (candidate: SupersessionCandidate) => {
+    const key = `${candidate.routeId}:${candidate.supersedesId}`;
+    const list = supersedingByTarget.get(key);
+    if (list) {
+      list.push(candidate);
+    } else {
+      supersedingByTarget.set(key, [candidate]);
     }
+  };
+
+  for (const cond of conditions) {
+    if (!cond?.id || !cond.routeId || !cond.supersedesId) continue;
+    const id = cond.id.trim();
+    const routeId = cond.routeId.trim();
+    const supersedesId = cond.supersedesId.trim();
+    if (!id || !routeId || !supersedesId || id === supersedesId) continue;
+
+    const runtimeStatus = (cond as { status?: unknown }).status;
+    if (
+      runtimeStatus !== undefined &&
+      (typeof runtimeStatus !== 'string' || !ALLOWED_SUPERSESSION_STATUS_SET.has(runtimeStatus))
+    ) {
+      continue;
+    }
+
+    if (!ALLOWED_SOURCE_TYPES.has(cond.sourceType)) continue;
+    const reportedMs = parseIsoMs(cond.reportedAt);
+    if (!Number.isFinite(reportedMs) || reportedMs <= 0 || reportedMs > nowMs) continue;
+
+    registerSuperseder({
+      id,
+      routeId,
+      sourceType: cond.sourceType,
+      reportedMs,
+      supersedesId,
+    });
   }
+
+  for (const rec of options?.supersedingRecords ?? []) {
+    if (!rec?.id || !rec.routeId || !rec.supersedesId) continue;
+    const id = rec.id.trim();
+    const routeId = rec.routeId.trim();
+    const supersedesId = rec.supersedesId.trim();
+    if (!id || !routeId || !supersedesId || id === supersedesId) continue;
+    if (!ALLOWED_SUPERSESSION_STATUS_SET.has(rec.status)) continue;
+    if (!ALLOWED_SOURCE_TYPES.has(rec.sourceType)) continue;
+    const reportedMs = parseIsoMs(rec.reportedAt);
+    if (!Number.isFinite(reportedMs) || reportedMs <= 0 || reportedMs > nowMs) continue;
+
+    registerSuperseder({
+      id,
+      routeId,
+      sourceType: rec.sourceType,
+      reportedMs,
+      supersedesId,
+    });
+  }
+
   const seenIds = new Set<string>();
   const out: PublicDigestCondition[] = [];
   for (const cond of conditions) {
-    const key = `${cond.routeId}:${cond.id}`;
-    if (supersededKeys.has(key) || seenIds.has(key)) continue;
+    if (!cond?.id || !cond.routeId) continue;
+    const id = cond.id.trim();
+    const routeId = cond.routeId.trim();
+    if (!id || !routeId) continue;
+
+    const runtimeStatus = (cond as { status?: unknown }).status;
+    if (runtimeStatus !== undefined && runtimeStatus !== 'active') continue;
+    if (!ALLOWED_SOURCE_TYPES.has(cond.sourceType)) continue;
+
+    const reportedMs = parseIsoMs(cond.reportedAt);
+    if (!Number.isFinite(reportedMs) || reportedMs <= 0 || reportedMs > nowMs) continue;
+
+    const expiresMs = parseIsoMs(cond.expiresAt);
+    if (!Number.isFinite(expiresMs) || expiresMs <= nowMs) continue;
+
+    const key = `${routeId}:${id}`;
+    if (seenIds.has(key)) continue;
+
+    const candidates = supersedingByTarget.get(key);
+    const isSuperseded = Boolean(
+      candidates?.some((sup) => {
+        if (sup.id === id) return false;
+        if (sup.reportedMs <= reportedMs) return false;
+        if (
+          cond.sourceType === 'official_restriction' &&
+          sup.sourceType !== 'official_restriction'
+        ) {
+          return false;
+        }
+        return true;
+      }),
+    );
+    if (isSuperseded) continue;
+
     seenIds.add(key);
     out.push(cond);
   }
@@ -233,10 +403,13 @@ export function filterUnsupersededDigestConditions(
 /**
  * Extracts only real track/geometry evidence from route_stages projection rows.
  * Never treats generic route saves (updatedAt) as track changes.
+ * Strictly validates verification and import timestamps against rollover calendar
+ * dates, out-of-range times, and future values via normalizeVerificationDate.
  */
 export function sanitizePublicTrackEvidenceRow(
   raw: unknown,
   trackedSet: Set<string>,
+  nowMs = Date.now(),
 ): PublicTrackEvidence[] {
   if (!raw || typeof raw !== 'object') return [];
   const row = raw as Record<string, unknown>;
@@ -245,21 +418,25 @@ export function sanitizePublicTrackEvidenceRow(
 
   const out: PublicTrackEvidence[] = [];
 
-  const verifiedMs = parseIsoMs(row.verified_at);
-  if (isTrueFlag(row.trail_verified) && Number.isFinite(verifiedMs)) {
+  const verifiedIso = isTrueFlag(row.trail_verified)
+    ? normalizeVerificationDate(row.verified_at, nowMs)
+    : null;
+  if (verifiedIso) {
     out.push({
       routeId,
       kind: 'verified_track',
-      occurredAt: new Date(verifiedMs).toISOString(),
+      occurredAt: verifiedIso,
     });
   }
 
-  const importedMs = parseIsoMs(row.imported_at);
-  if (isTrueFlag(row.imported_from_gpx) && Number.isFinite(importedMs)) {
+  const importedIso = isTrueFlag(row.imported_from_gpx)
+    ? normalizeVerificationDate(row.imported_at, nowMs)
+    : null;
+  if (importedIso) {
     out.push({
       routeId,
       kind: 'gpx_import',
-      occurredAt: new Date(importedMs).toISOString(),
+      occurredAt: importedIso,
     });
   }
 
@@ -391,7 +568,15 @@ export async function loadSavedRideDigestSources(
             conditionsError = 'Unable to load public condition updates right now.';
             rawConditions.length = 0;
           }
-        } else if (Array.isArray(res.data)) {
+        } else if (!Array.isArray(res.data)) {
+          conditionsStatus = 'error';
+          conditionsError = 'Unable to load public condition updates right now.';
+          rawConditions.length = 0;
+        } else if (res.data.length >= DIGEST_CONDITIONS_CHUNK_LIMIT) {
+          conditionsStatus = 'error';
+          conditionsError = 'Unable to verify complete public condition updates right now.';
+          rawConditions.length = 0;
+        } else {
           for (const row of res.data) {
             const clean = sanitizePublicDigestConditionRow(row, trackedSet, nowMs);
             if (clean) rawConditions.push(clean);
@@ -423,13 +608,79 @@ export async function loadSavedRideDigestSources(
           }
         } else if (Array.isArray(res.data)) {
           for (const row of res.data) {
-            rawTrackEvidence.push(...sanitizePublicTrackEvidenceRow(row, trackedSet));
+            rawTrackEvidence.push(...sanitizePublicTrackEvidenceRow(row, trackedSet, nowMs));
           }
         }
       } catch {
         trackStatus = 'error';
         trackError = 'Unable to check track update evidence right now.';
         rawTrackEvidence.length = 0;
+      }
+    }
+  }
+
+  const supersedingRecords: PublicDigestSupersessionRecord[] = [];
+  if (conditionsStatus === 'ok' && rawConditions.length > 0) {
+    const activeIdSet = new Set<string>();
+    const activeIds: string[] = [];
+    for (const cond of rawConditions) {
+      if (!activeIdSet.has(cond.id)) {
+        activeIdSet.add(cond.id);
+        activeIds.push(cond.id);
+      }
+    }
+
+    for (let i = 0; i < activeIds.length; i += DIGEST_QUERY_CHUNK_SIZE) {
+      if (input.signal?.aborted) {
+        return emptyFailClosed('aborted', normalized.totalUnique, 0, normalized.truncated);
+      }
+      if (conditionsStatus !== 'ok') break;
+
+      const idChunk = activeIds.slice(i, i + DIGEST_QUERY_CHUNK_SIZE);
+      try {
+        const res = await client
+          .from('route_conditions')
+          .select(DIGEST_SAFE_CONDITION_COLUMNS)
+          .in('supersedes_id', idChunk)
+          .in('status', [...PUBLIC_SUPERSESSION_STATUSES])
+          .order('reported_at', { ascending: false })
+          .limit(DIGEST_CONDITIONS_CHUNK_LIMIT);
+
+        if (res.error) {
+          if (MISSING_SCHEMA_CODES.has(res.error.code ?? '')) {
+            conditionsStatus = 'unavailable';
+          } else {
+            conditionsStatus = 'error';
+            conditionsError = 'Unable to load public condition updates right now.';
+          }
+          rawConditions.length = 0;
+          supersedingRecords.length = 0;
+          break;
+        }
+        if (!Array.isArray(res.data)) {
+          conditionsStatus = 'error';
+          conditionsError = 'Unable to load public condition updates right now.';
+          rawConditions.length = 0;
+          supersedingRecords.length = 0;
+          break;
+        }
+        if (res.data.length >= DIGEST_CONDITIONS_CHUNK_LIMIT) {
+          conditionsStatus = 'error';
+          conditionsError = 'Unable to verify complete public condition updates right now.';
+          rawConditions.length = 0;
+          supersedingRecords.length = 0;
+          break;
+        }
+        for (const row of res.data) {
+          const clean = sanitizePublicDigestSupersessionRow(row, trackedSet, activeIdSet, nowMs);
+          if (clean) supersedingRecords.push(clean);
+        }
+      } catch {
+        conditionsStatus = 'error';
+        conditionsError = 'Unable to load public condition updates right now.';
+        rawConditions.length = 0;
+        supersedingRecords.length = 0;
+        break;
       }
     }
   }
@@ -459,7 +710,10 @@ export async function loadSavedRideDigestSources(
   }
 
   return {
-    conditions: conditionsStatus === 'ok' ? filterUnsupersededDigestConditions(rawConditions) : [],
+    conditions:
+      conditionsStatus === 'ok'
+        ? filterUnsupersededDigestConditions(rawConditions, { nowMs, supersedingRecords })
+        : [],
     trackEvidence: trackStatus === 'ok' ? Array.from(dedupedTrack.values()) : [],
     conditionsStatus,
     trackStatus,

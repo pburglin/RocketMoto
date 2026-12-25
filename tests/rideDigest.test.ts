@@ -6,10 +6,12 @@ import {
   DIGEST_SAFE_CONDITION_COLUMNS,
   DIGEST_SAFE_TRACK_COLUMNS,
   MAX_TRACKED_DIGEST_ROUTES,
+  PUBLIC_SUPERSESSION_STATUSES,
   filterUnsupersededDigestConditions,
   loadSavedRideDigestSources,
   normalizeTrackedRouteIds,
   sanitizePublicDigestConditionRow,
+  sanitizePublicDigestSupersessionRow,
   sanitizePublicTrackEvidenceRow,
   type DigestQueryClient,
   type PublicDigestCondition,
@@ -21,6 +23,7 @@ interface RecordedQuery {
   table: string;
   selectCols: string;
   inFilter: { column: string; values: string[] } | null;
+  inFilters: Array<{ column: string; values: string[] }>;
   eqFilters: Array<{ column: string; value: string }>;
   gtFilters: Array<{ column: string; value: string }>;
   limit: number | null;
@@ -87,6 +90,7 @@ function makeFakeDigestClient(options: {
         table,
         selectCols: '',
         inFilter: null,
+        inFilters: [],
         eqFilters: [],
         gtFilters: [],
         limit: null,
@@ -98,6 +102,7 @@ function makeFakeDigestClient(options: {
         },
         in(column: string, values: string[]) {
           rec.inFilter = { column, values };
+          rec.inFilters.push({ column, values });
           return builder;
         },
         eq(column: string, value: string) {
@@ -283,18 +288,41 @@ test('RM-204 backend: drops pending, rejected, expired, resolved, untracked rows
     null,
   );
 
-  // Superseding removes older condition
-  const deduped = filterUnsupersededDigestConditions([
-    valid!,
-    {
-      ...valid!,
-      id: 'c-correction',
-      severity: 'clear',
-      category: 'clear',
-      supersedesId: 'c-ok',
-    },
-  ]);
+  // Superseding removes older condition when correction is strictly newer
+  const deduped = filterUnsupersededDigestConditions(
+    [
+      valid!,
+      {
+        ...valid!,
+        id: 'c-correction',
+        severity: 'clear',
+        category: 'clear',
+        reportedAt: '2026-12-24T11:00:00Z',
+        supersedesId: 'c-ok',
+      },
+    ],
+    { nowMs },
+  );
   assert.deepEqual(deduped.map((c) => c.id), ['c-correction']);
+
+  // Reject future reportedAt in sanitizer
+  assert.equal(
+    sanitizePublicDigestConditionRow(
+      {
+        id: 'c-future',
+        route_id: 'r1',
+        source_type: 'official_restriction',
+        category: 'closure',
+        severity: 'closure',
+        reported_at: '2026-12-24T12:00:01Z',
+        expires_at: '2026-12-30T10:00:00Z',
+        status: 'active',
+      },
+      tracked,
+      nowMs,
+    ),
+    null,
+  );
 });
 
 test('RM-204 backend: fails closed on account change before and during query', async () => {
@@ -532,7 +560,7 @@ test('RM-204 digest: canonicalizes timezone offsets for dedupe/read state, ignor
   assert.equal(digest.events.length, 2);
   assert.deepEqual(
     digest.events.map((e) => e.id).sort(),
-    ['activity:r1:photo:2026-12-25', 'track:r1:gpx_import:2026-12-24T17:00'],
+    ['activity:r1:photo:2026-12-25T06:30:00.000Z', 'track:r1:gpx_import:2026-12-24T17:00:00.000Z'],
   );
   assert.equal(digest.unreadCount, 1);
 });
@@ -563,4 +591,450 @@ test('RM-204 backend: fails closed when getSession returns an error', async () =
   assert.equal(res.conditions.length, 0);
   assert.equal(res.trackEvidence.length, 0);
   assert.equal(queries, 0);
+});
+
+test('RM-204 backend: secondary supersession query suppresses older active closure when correction is resolved or expired', async () => {
+  const nowMs = Date.parse('2026-12-25T12:00:00Z');
+  const activeClosure = {
+    id: 'c-old-closure',
+    route_id: 'r1',
+    source_type: 'official_restriction',
+    category: 'closure',
+    severity: 'closure',
+    reported_at: '2026-12-24T10:00:00Z',
+    expires_at: '2026-12-30T10:00:00Z',
+    status: 'active',
+    supersedes_id: null,
+  };
+  const activeCommunity = {
+    id: 'c-old-comm',
+    route_id: 'r2',
+    source_type: 'community_observation',
+    category: 'obstacle',
+    severity: 'hazard',
+    reported_at: '2026-12-24T10:00:00Z',
+    expires_at: '2026-12-30T10:00:00Z',
+    status: 'active',
+    supersedes_id: null,
+  };
+
+  const { client, queries } = makeFakeDigestClient({
+    sessionIds: ['rider-a', 'rider-a'],
+    respond: (q) => {
+      if (q.table === 'route_stages') return { data: [], error: null };
+      const isSecondary = q.inFilters.some((f) => f.column === 'supersedes_id');
+      if (!isSecondary) {
+        return { data: [activeClosure, activeCommunity], error: null };
+      }
+      return {
+        data: [
+          {
+            id: 'c-fix-official',
+            route_id: 'r1',
+            source_type: 'official_restriction',
+            category: 'clear',
+            severity: 'clear',
+            reported_at: '2026-12-24T12:00:00Z',
+            expires_at: '2026-12-24T18:00:00Z',
+            status: 'resolved',
+            supersedes_id: 'c-old-closure',
+          },
+          {
+            id: 'c-fix-comm-expired',
+            route_id: 'r2',
+            source_type: 'community_observation',
+            category: 'clear',
+            severity: 'clear',
+            reported_at: '2026-12-24T13:00:00Z',
+            expires_at: '2026-12-24T20:00:00Z',
+            status: 'expired',
+            supersedes_id: 'c-old-comm',
+          },
+        ],
+        error: null,
+      };
+    },
+  });
+
+  const res = await loadSavedRideDigestSources(client, {
+    expectedUserId: 'rider-a',
+    trackedRouteIds: ['r1', 'r2'],
+    nowMs,
+  });
+
+  assert.equal(res.conditionsStatus, 'ok');
+  assert.deepEqual(res.conditions, []);
+
+  const secondaryQueries = queries.filter(
+    (q) => q.table === 'route_conditions' && q.inFilters.some((f) => f.column === 'supersedes_id'),
+  );
+  assert.equal(secondaryQueries.length, 1);
+  assert.equal(secondaryQueries[0].selectCols, DIGEST_SAFE_CONDITION_COLUMNS);
+  assert.deepEqual(secondaryQueries[0].inFilters, [
+    { column: 'supersedes_id', values: ['c-old-closure', 'c-old-comm'] },
+    { column: 'status', values: [...PUBLIC_SUPERSESSION_STATUSES] },
+  ]);
+  assert.equal(secondaryQueries[0].limit, DIGEST_CONDITIONS_CHUNK_LIMIT);
+});
+
+test('RM-204 backend: secondary supersession respects same route, newer timestamp, no future reportedAt, official authority, and ignores pending/rejected', async () => {
+  const nowMs = Date.parse('2026-12-25T12:00:00Z');
+  const activeOfficial = {
+    id: 'c-official',
+    route_id: 'r1',
+    source_type: 'official_restriction',
+    category: 'closure',
+    severity: 'closure',
+    reported_at: '2026-12-24T10:00:00Z',
+    expires_at: '2026-12-30T10:00:00Z',
+    status: 'active',
+    supersedes_id: null,
+  };
+
+  const { client } = makeFakeDigestClient({
+    sessionIds: ['rider-a', 'rider-a'],
+    respond: (q) => {
+      if (q.table === 'route_stages') return { data: [], error: null };
+      const isSecondary = q.inFilters.some((f) => f.column === 'supersedes_id');
+      if (!isSecondary) {
+        return { data: [activeOfficial], error: null };
+      }
+      return {
+        data: [
+          // Cross-route must NOT suppress
+          {
+            ...activeOfficial,
+            id: 'c-cross-route',
+            route_id: 'r2',
+            reported_at: '2026-12-24T12:00:00Z',
+            status: 'resolved',
+            supersedes_id: 'c-official',
+          },
+          // Older timestamp must NOT suppress
+          {
+            ...activeOfficial,
+            id: 'c-older',
+            reported_at: '2026-12-24T09:00:00Z',
+            status: 'resolved',
+            supersedes_id: 'c-official',
+          },
+          // Same timestamp must NOT suppress
+          {
+            ...activeOfficial,
+            id: 'c-same-time',
+            reported_at: '2026-12-24T10:00:00Z',
+            status: 'resolved',
+            supersedes_id: 'c-official',
+          },
+          // Future reportedAt must NOT suppress
+          {
+            ...activeOfficial,
+            id: 'c-future',
+            reported_at: '2026-12-26T10:00:00Z',
+            status: 'resolved',
+            supersedes_id: 'c-official',
+          },
+          // Community must NOT suppress official
+          {
+            ...activeOfficial,
+            id: 'c-community',
+            source_type: 'community_observation',
+            reported_at: '2026-12-24T12:00:00Z',
+            status: 'resolved',
+            supersedes_id: 'c-official',
+          },
+          // Pending/rejected must NOT suppress
+          {
+            ...activeOfficial,
+            id: 'c-pending',
+            reported_at: '2026-12-24T12:00:00Z',
+            status: 'pending_review',
+            supersedes_id: 'c-official',
+          },
+          {
+            ...activeOfficial,
+            id: 'c-rejected',
+            reported_at: '2026-12-24T12:00:00Z',
+            status: 'rejected',
+            supersedes_id: 'c-official',
+          },
+        ],
+        error: null,
+      };
+    },
+  });
+
+  const res = await loadSavedRideDigestSources(client, {
+    expectedUserId: 'rider-a',
+    trackedRouteIds: ['r1', 'r2'],
+    nowMs,
+  });
+
+  assert.equal(res.conditionsStatus, 'ok');
+  assert.deepEqual(res.conditions.map((c) => c.id), ['c-official']);
+
+  // Direct sanitizer checks
+  assert.equal(
+    sanitizePublicDigestSupersessionRow(
+      {
+        id: 'c-self',
+        route_id: 'r1',
+        source_type: 'official_restriction',
+        reported_at: '2026-12-24T12:00:00Z',
+        expires_at: '2026-12-25T10:00:00Z',
+        status: 'resolved',
+        supersedes_id: 'c-self',
+      },
+      new Set(['r1']),
+      new Set(['c-self']),
+      nowMs,
+    ),
+    null,
+  );
+});
+
+test('RM-204 backend: secondary supersession query fails closed when truncated, errored, or session changes', async () => {
+  const nowMs = Date.parse('2026-12-25T12:00:00Z');
+  const activeClosure = {
+    id: 'c-old-closure',
+    route_id: 'r1',
+    source_type: 'official_restriction',
+    category: 'closure',
+    severity: 'closure',
+    reported_at: '2026-12-24T10:00:00Z',
+    expires_at: '2026-12-30T10:00:00Z',
+    status: 'active',
+    supersedes_id: null,
+  };
+
+  // Truncated secondary result fails closed
+  const truncated = makeFakeDigestClient({
+    sessionIds: ['rider-a', 'rider-a'],
+    respond: (q) => {
+      if (q.table === 'route_stages') return { data: [], error: null };
+      if (!q.inFilters.some((f) => f.column === 'supersedes_id')) {
+        return { data: [activeClosure], error: null };
+      }
+      return {
+        data: Array.from({ length: DIGEST_CONDITIONS_CHUNK_LIMIT }, (_, i) => ({
+          id: `c-sup-${i}`,
+          route_id: 'r1',
+          source_type: 'community_observation',
+          reported_at: '2026-12-24T11:00:00Z',
+          expires_at: '2026-12-24T15:00:00Z',
+          status: 'resolved',
+          supersedes_id: 'c-old-closure',
+        })),
+        error: null,
+      };
+    },
+  });
+  const truncRes = await loadSavedRideDigestSources(truncated.client, {
+    expectedUserId: 'rider-a',
+    trackedRouteIds: ['r1'],
+    nowMs,
+  });
+  assert.equal(truncRes.conditionsStatus, 'error');
+  assert.deepEqual(truncRes.conditions, []);
+
+  // Failed secondary result fails closed
+  const failed = makeFakeDigestClient({
+    sessionIds: ['rider-a', 'rider-a'],
+    respond: (q) => {
+      if (q.table === 'route_stages') return { data: [], error: null };
+      if (!q.inFilters.some((f) => f.column === 'supersedes_id')) {
+        return { data: [activeClosure], error: null };
+      }
+      return { data: null, error: { code: '500', message: 'secret secondary failure' } };
+    },
+  });
+  const failRes = await loadSavedRideDigestSources(failed.client, {
+    expectedUserId: 'rider-a',
+    trackedRouteIds: ['r1'],
+    nowMs,
+  });
+  assert.equal(failRes.conditionsStatus, 'error');
+  assert.deepEqual(failRes.conditions, []);
+  assert.ok(!JSON.stringify(failRes).includes('secret secondary failure'));
+
+  // Session switch before post-check discards everything
+  const switched = makeFakeDigestClient({
+    sessionIds: ['rider-a', 'rider-b'],
+    respond: (q) => {
+      if (q.table === 'route_stages') return { data: [], error: null };
+      if (!q.inFilters.some((f) => f.column === 'supersedes_id')) {
+        return { data: [activeClosure], error: null };
+      }
+      return { data: [], error: null };
+    },
+  });
+  const switchRes = await loadSavedRideDigestSources(switched.client, {
+    expectedUserId: 'rider-a',
+    trackedRouteIds: ['r1'],
+    nowMs,
+  });
+  assert.equal(switchRes.conditionsStatus, 'auth_mismatch');
+  assert.deepEqual(switchRes.conditions, []);
+
+  // Primary truncation also fails closed and skips secondary query
+  const primTrunc = makeFakeDigestClient({
+    sessionIds: ['rider-a', 'rider-a'],
+    respond: (q) => {
+      if (q.table === 'route_stages') return { data: [], error: null };
+      return {
+        data: Array.from({ length: DIGEST_CONDITIONS_CHUNK_LIMIT }, (_, i) => ({
+          ...activeClosure,
+          id: `c-prim-${i}`,
+        })),
+        error: null,
+      };
+    },
+  });
+  const primTruncRes = await loadSavedRideDigestSources(primTrunc.client, {
+    expectedUserId: 'rider-a',
+    trackedRouteIds: ['r1'],
+    nowMs,
+  });
+  assert.equal(primTruncRes.conditionsStatus, 'error');
+  assert.deepEqual(primTruncRes.conditions, []);
+  assert.equal(
+    primTrunc.queries.filter((q) => q.inFilters.some((f) => f.column === 'supersedes_id')).length,
+    0,
+  );
+});
+
+test('RM-204 backend: secondary supersession query chunks active ids in groups of 50', async () => {
+  const nowMs = Date.parse('2026-12-25T12:00:00Z');
+  const activeBatch = Array.from({ length: 65 }, (_, i) => ({
+    id: `c-${i}`,
+    route_id: `r-${Math.floor(i / 2)}`,
+    source_type: 'official_restriction',
+    category: 'closure',
+    severity: 'closure',
+    reported_at: '2026-12-24T10:00:00Z',
+    expires_at: '2026-12-30T10:00:00Z',
+    status: 'active',
+    supersedes_id: null,
+  }));
+
+  const { client, queries } = makeFakeDigestClient({
+    sessionIds: ['rider-a', 'rider-a'],
+    respond: (q) => {
+      if (q.table === 'route_stages') return { data: [], error: null };
+      if (!q.inFilters.some((f) => f.column === 'supersedes_id')) {
+        return { data: activeBatch, error: null };
+      }
+      return { data: [], error: null };
+    },
+  });
+
+  const res = await loadSavedRideDigestSources(client, {
+    expectedUserId: 'rider-a',
+    trackedRouteIds: activeBatch.map((c) => c.route_id),
+    nowMs,
+  });
+
+  assert.equal(res.conditionsStatus, 'ok');
+  assert.equal(res.conditions.length, 65);
+  const secondary = queries.filter((q) =>
+    q.inFilters.some((f) => f.column === 'supersedes_id'),
+  );
+  assert.equal(secondary.length, 2);
+  assert.equal(secondary[0].inFilters[0].values.length, DIGEST_QUERY_CHUNK_SIZE);
+  assert.equal(secondary[1].inFilters[0].values.length, 15);
+});
+
+test('RM-204 direct digest & filter: suppresses older active closure via resolved/expired correction and drops future conditions', () => {
+  const nowMs = Date.parse('2026-12-25T12:00:00Z');
+  const route = makeRoute({ id: 'r1', createdAt: '2026-01-01T00:00:00Z' });
+  const route2 = makeRoute({ id: 'r2', createdAt: '2026-01-01T00:00:00Z' });
+
+  const conditions = [
+    {
+      id: 'c-old-closure',
+      routeId: 'r1',
+      sourceType: 'official_restriction' as const,
+      category: 'closure' as const,
+      severity: 'closure' as const,
+      reportedAt: '2026-12-24T10:00:00Z',
+      expiresAt: '2026-12-30T10:00:00Z',
+      supersedesId: null,
+      status: 'active',
+    },
+    {
+      id: 'c-resolved-fix',
+      routeId: 'r1',
+      sourceType: 'official_restriction' as const,
+      category: 'clear' as const,
+      severity: 'clear' as const,
+      reportedAt: '2026-12-24T14:00:00Z',
+      expiresAt: '2026-12-24T20:00:00Z',
+      supersedesId: 'c-old-closure',
+      status: 'resolved',
+    },
+    {
+      id: 'c-future-active',
+      routeId: 'r2',
+      sourceType: 'official_restriction' as const,
+      category: 'closure' as const,
+      severity: 'closure' as const,
+      reportedAt: '2026-12-26T10:00:00Z',
+      expiresAt: '2026-12-30T10:00:00Z',
+      supersedesId: null,
+      status: 'active',
+    },
+    {
+      id: 'c-old-comm',
+      routeId: 'r2',
+      sourceType: 'community_observation' as const,
+      category: 'obstacle' as const,
+      severity: 'hazard' as const,
+      reportedAt: '2026-12-24T08:00:00Z',
+      expiresAt: '2026-12-30T10:00:00Z',
+      supersedesId: null,
+      status: 'active',
+    },
+    {
+      id: 'c-expired-comm-fix',
+      routeId: 'r2',
+      sourceType: 'community_observation' as const,
+      category: 'clear' as const,
+      severity: 'clear' as const,
+      reportedAt: '2026-12-24T09:00:00Z',
+      expiresAt: '2026-12-24T18:00:00Z',
+      supersedesId: 'c-old-comm',
+      status: 'expired',
+    },
+  ] as unknown as PublicDigestCondition[];
+
+  const filtered = filterUnsupersededDigestConditions(conditions, { nowMs });
+  assert.deepEqual(filtered, []);
+
+  const digest = buildSavedRideDigest({
+    routes: [route, route2],
+    favoriteIds: ['r1', 'r2'],
+    queueRouteIds: [],
+    conditions,
+    activityMap: {},
+    digestPrefs: { enabled: true, mutedRouteIds: [], readEventIds: [], lastCheckedAt: null },
+    nowMs,
+  });
+  assert.deepEqual(digest.events, []);
+  assert.equal(digest.unreadCount, 0);
+});
+
+test('RM-204: a later same-day photo remains unread after the first is read', () => {
+  const digest = (time: string, readEventIds: string[]) => buildSavedRideDigest({
+    routes: [makeRoute({ id: 'r1' })], favoriteIds: ['r1'], queueRouteIds: ['r1'],
+    activityMap: { r1: { lastActivityAt: time, kind: 'photo' } },
+    digestPrefs: { enabled: true, mutedRouteIds: [], readEventIds, lastCheckedAt: '2026-12-24T10:30:00Z' },
+    nowMs: Date.parse('2026-12-24T18:00:00Z'),
+  });
+  const first = '2026-12-24T10:00:00Z';
+  const later = '2026-12-24T11:00:00Z';
+  const read = [digest(first, []).events[0].id];
+  for (const ids of [read, ['activity:r1:photo:2026-12-24']]) {
+    assert.equal(digest(first, ids).unreadCount, 0);
+    assert.equal(digest(later, ids).unreadCount, 1);
+  }
 });

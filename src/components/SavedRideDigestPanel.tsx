@@ -5,6 +5,7 @@ import { useApp } from '../context/AppStore';
 import { useRideQueue } from '../context/RideQueueContext';
 import { formatDateShort } from '../lib/geo';
 import { buildSavedRideDigest } from '../lib/rideDigest';
+import { useConditionClock } from '../lib/useConditionClock';
 import { useRiderPrefs } from '../lib/useRiderPrefs';
 import { useSavedRideDigest } from '../lib/useSavedRideDigest';
 import './RiderExperience.css';
@@ -88,6 +89,8 @@ function SavedRideDigestPanelInner({
     sources.conditionsStatus === 'auth_mismatch' ||
     sources.trackStatus === 'auth_mismatch';
 
+  const conditionNowMs = useConditionClock(authMismatch ? undefined : sources.conditions);
+
   const digest = useMemo(
     () =>
       buildSavedRideDigest({
@@ -98,6 +101,7 @@ function SavedRideDigestPanelInner({
         trackEvidence: authMismatch ? [] : sources.trackEvidence,
         activityMap: authMismatch ? {} : activityMap,
         digestPrefs,
+        nowMs: conditionNowMs,
       }),
     [
       routes,
@@ -108,6 +112,7 @@ function SavedRideDigestPanelInner({
       authMismatch,
       activityMap,
       digestPrefs,
+      conditionNowMs,
     ],
   );
 
@@ -166,7 +171,7 @@ function SavedRideDigestPanelInner({
             )}
           </h2>
           <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--ink-muted)' }}>
-            Opt-in digest of approved active condition reports and verified track changes across your Favorites and My list ({digest.trackedRouteCount} tracked).
+            Opt-in digest of approved active condition reports and recorded track updates across your Favorites and My list ({digest.trackedRouteCount} tracked).
           </p>
         </div>
 
@@ -299,7 +304,7 @@ function SavedRideDigestPanelInner({
                 </div>
               ) : (
                 <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-dim)' }}>
-                  No new approved condition reports or verified track updates on your active saved routes.
+                  No new approved condition reports or recorded track updates on your active saved routes.
                 </p>
               )}
             </>

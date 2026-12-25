@@ -104,8 +104,8 @@ function mapConditionRow(
     sourceRef: typeof row.source_ref === 'string' && row.source_ref.trim() ? row.source_ref : null,
     sourceUrl: typeof row.source_url === 'string' && row.source_url.trim() ? row.source_url : null,
     photoUrls: validateConditionPhotos(photoUrlsRaw, { allowDataUrl: true }),
-    reportedAt: typeof row.reported_at === 'string' ? row.reported_at : new Date().toISOString(),
-    expiresAt: typeof row.expires_at === 'string' ? row.expires_at : new Date().toISOString(),
+    reportedAt: typeof row.reported_at === 'string' ? row.reported_at : '',
+    expiresAt: typeof row.expires_at === 'string' ? row.expires_at : '',
     status,
     supersedesId: typeof row.supersedes_id === 'string' ? row.supersedes_id : null,
     moderationNote:
@@ -113,8 +113,8 @@ function mapConditionRow(
         ? row.moderation_note
         : null,
     createdBy: typeof row.created_by === 'string' ? row.created_by : '',
-    createdAt: typeof row.created_at === 'string' ? row.created_at : new Date().toISOString(),
-    updatedAt: typeof row.updated_at === 'string' ? row.updated_at : new Date().toISOString(),
+    createdAt: typeof row.created_at === 'string' ? row.created_at : '',
+    updatedAt: typeof row.updated_at === 'string' ? row.updated_at : '',
   };
 }
 
@@ -140,7 +140,8 @@ export async function loadRouteConditions(
       .select(PUBLIC_CONDITION_COLUMNS)
       .eq('route_id', routeId)
       .order('reported_at', { ascending: false })
-      .limit(100);
+      .order('id', { ascending: false })
+      .limit(101);
 
     if (options.signal?.aborted) return { conditions: [], supported: true, error: null };
     if (error) {
@@ -150,11 +151,18 @@ export async function loadRouteConditions(
       return { conditions: [], supported: true, error: error.message };
     }
 
-    const list = ((data as Record<string, unknown>[]) ?? [])
+    const rows = (data as Record<string, unknown>[] | null) ?? [];
+    const list = rows.slice(0, 100)
       .map((row) => mapConditionRow(row, { includeReviewerMeta: false }))
       .filter((c): c is RouteCondition => c !== null);
 
-    return { conditions: list, supported: true, error: null };
+    return {
+      conditions: list,
+      supported: true,
+      error: rows.length > 100
+        ? 'Only the latest 100 reports are shown. Earlier closures may still apply. Check agency notices.'
+        : null,
+    };
   } catch (e) {
     return {
       conditions: [],
@@ -173,6 +181,18 @@ export async function submitRouteCondition(
   const draft = built.record;
 
   if (!live || !db) {
+    if (draft.supersedesId) {
+      const target = getDemoRouteList(draft.routeId).find((c) => c.id === draft.supersedesId);
+      if (!target) {
+        return { ok: false, error: 'Correction target must be an existing condition on the same route.' };
+      }
+      if (
+        draft.sourceType === 'community_observation' &&
+        target.sourceType === 'official_restriction'
+      ) {
+        return { ok: false, error: 'Community observations cannot supersede official restrictions.' };
+      }
+    }
     putDemoCondition(draft);
     return { ok: true, condition: draft };
   }
@@ -181,6 +201,30 @@ export async function submitRouteCondition(
     const session = (await db.auth.getSession()).data.session;
     if (!session?.user || session.user.id !== actor.userId) {
       return { ok: false, error: 'Sign in again to submit a condition report.' };
+    }
+
+    if (draft.supersedesId) {
+      const { data: targetRow, error: targetError } = await db
+        .from('route_conditions')
+        .select('id,route_id,source_type')
+        .eq('id', draft.supersedesId)
+        .maybeSingle();
+      if (targetError) {
+        if (MISSING_SCHEMA_CODES.has(targetError.code ?? '')) {
+          return { ok: false, error: 'Conditions database migration (20261224000300) is not applied yet.' };
+        }
+        return { ok: false, error: targetError.message };
+      }
+      const target = targetRow as { id?: unknown; route_id?: unknown; source_type?: unknown } | null;
+      if (!target || target.route_id !== draft.routeId) {
+        return { ok: false, error: 'Correction target must be an existing condition on the same route.' };
+      }
+      if (
+        draft.sourceType === 'community_observation' &&
+        target.source_type === 'official_restriction'
+      ) {
+        return { ok: false, error: 'Community observations cannot supersede official restrictions.' };
+      }
     }
 
     const { data, error } = await db

@@ -23,6 +23,7 @@ import { checkOfflineReadiness, offlineWorkerContainer, type OfflineReadiness } 
 import { offlineMapAreaUrl } from '../lib/offlineMapArea';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
+import { useConditionClock } from '../lib/useConditionClock';
 import { useGarage } from '../lib/useGarage';
 import { formatDistance, formatDuration, haversineKm, KM_PER_MILE, lookupLocalPlace, polylineDistanceKm } from '../lib/geo';
 import { normalizeDisplayText } from '../lib/artwork';
@@ -730,9 +731,11 @@ export function RideExtras({
     };
   }, [routeKey, trackKey, route.distanceKm, route.durationMinutes, reversed, resetWeather]);
 
+  const conditionNowMs = useConditionClock(conditions);
+
   const publicPackConditions = useMemo(
-    () => filterPublicConditionsForOfflinePack(conditions),
-    [conditions],
+    () => filterPublicConditionsForOfflinePack(conditions, conditionNowMs),
+    [conditions, conditionNowMs],
   );
 
   const packConditionsMeta = useMemo(
@@ -1433,13 +1436,14 @@ export function RideExtras({
 
   const handleDownloadOfflinePack = () => {
     setOfflineError(null);
+    const freshConditions = filterPublicConditionsForOfflinePack(conditions, Date.now());
     const pack = buildOfflineRoutePackage({
       route,
       provenance,
       trackPoints: effectiveTrackPoints,
       trackSource: resolvedTrack.source,
       stops: visibleStops,
-      conditions: publicPackConditions,
+      conditions: freshConditions,
       conditionsStatus: packConditionsMeta.status,
       conditionsNote: packConditionsMeta.note,
     });
@@ -2303,7 +2307,7 @@ export function RideExtras({
                       trackPoints: effectiveTrackPoints,
                       trackSource: resolvedTrack.source,
                       stops: visibleStops,
-                      conditions: publicPackConditions,
+                      conditions: filterPublicConditionsForOfflinePack(conditions, Date.now()),
                       conditionsStatus: packConditionsMeta.status,
                       conditionsNote: packConditionsMeta.note,
                     });
@@ -2586,7 +2590,7 @@ export function RideExtras({
                       trackPoints: effectiveTrackPoints,
                       trackSource: resolvedTrack.source,
                       stops: visibleStops,
-                      conditions: publicPackConditions,
+                      conditions: filterPublicConditionsForOfflinePack(conditions, Date.now()),
                       conditionsStatus: packConditionsMeta.status,
                       conditionsNote: packConditionsMeta.note,
                     });

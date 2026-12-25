@@ -75,6 +75,11 @@ export interface ConditionDraftInput {
   supersedesId?: string | null;
 }
 
+export type ConditionSupersessionRecord = Pick<
+  RouteCondition,
+  'id' | 'routeId' | 'sourceType' | 'status' | 'reportedAt' | 'supersedesId' | 'expiresAt'
+>;
+
 export const DEFAULT_CONDITION_TTL_DAYS: Record<ConditionCategory, number> = {
   closure: 14,
   washout: 14,
@@ -133,7 +138,7 @@ export function validateConditionPhotos(rawUrls: string[] | undefined, options: 
   const valid: string[] = [];
   for (const raw of rawUrls) {
     const normalized = normalizePhotoSource(raw);
-    if (!normalized) continue;
+    if (!normalized || !/^(?:https:\/\/|data:image\/)/i.test(normalized)) continue;
     // Reject ephemeral blob: URLs for persisted condition records
     if (normalized.startsWith('blob:')) continue;
     if (normalized.startsWith('data:') && !allowDataUrl) continue;
@@ -165,25 +170,88 @@ export function resolveInitialConditionStatus(
   return 'active';
 }
 
+function parseTimestampMs(iso: string | null | undefined): number | null {
+  if (typeof iso !== 'string' || !iso.trim()) return null;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function compareReportedAtDesc(a: string, b: string): number {
+  const aMs = parseTimestampMs(a);
+  const bMs = parseTimestampMs(b);
+  if (aMs === null && bMs === null) return 0;
+  if (aMs === null) return 1;
+  if (bMs === null) return -1;
+  return bMs - aMs;
+}
+
 export function isConditionExpired(condition: Pick<RouteCondition, 'expiresAt' | 'status'>, nowMs = Date.now()): boolean {
   if (condition.status === 'expired') return true;
-  const expMs = Date.parse(condition.expiresAt);
-  if (!Number.isFinite(expMs)) return true;
+  const expMs = parseTimestampMs(condition.expiresAt);
+  if (expMs === null) return true;
   return expMs <= nowMs;
 }
 
 export function isConditionFresh(
-  condition: Pick<RouteCondition, 'status' | 'expiresAt' | 'lat' | 'lng'>,
+  condition: Pick<RouteCondition, 'status' | 'reportedAt' | 'expiresAt' | 'lat' | 'lng'>,
   nowMs = Date.now(),
 ): boolean {
   if (condition.status !== 'active') return false;
   if (!isValidLatLng({ lat: condition.lat, lng: condition.lng })) return false;
+  const reportedMs = parseTimestampMs(condition.reportedAt);
+  if (reportedMs === null || reportedMs > nowMs) return false;
   return !isConditionExpired(condition, nowMs);
 }
 
 /**
+ * Computes condition IDs permanently superseded by an approved correction
+ * (active, resolved, or expired) on the same route.
+ * - Pending, rejected, future-dated, and invalid-timestamp records never suppress.
+ * - Expired approved corrections continue suppressing their older target so old reports never revive.
+ * - Community observations never suppress official restrictions.
+ */
+export function getSupersededConditionIds(
+  conditions: ConditionSupersessionRecord[],
+  nowMs = Date.now(),
+): Set<string> {
+  const byId = new Map<string, ConditionSupersessionRecord>();
+  for (const c of conditions) {
+    if (c.id) byId.set(c.id, c);
+  }
+
+  const supersededIds = new Set<string>();
+  for (const c of conditions) {
+    if (!c.supersedesId || c.supersedesId === c.id) continue;
+    if (c.status !== 'active' && c.status !== 'resolved' && c.status !== 'expired') continue;
+
+    const target = byId.get(c.supersedesId);
+    if (!target) continue;
+    if (!c.routeId || !target.routeId || c.routeId !== target.routeId) continue;
+
+    if (
+      c.sourceType === 'community_observation' &&
+      target.sourceType === 'official_restriction'
+    ) {
+      continue;
+    }
+
+    const correctionReportedMs = parseTimestampMs(c.reportedAt);
+    const targetReportedMs = parseTimestampMs(target.reportedAt);
+    if (correctionReportedMs === null || correctionReportedMs > nowMs) continue;
+    if (targetReportedMs === null || correctionReportedMs <= targetReportedMs) continue;
+
+    const correctionExpiresMs = parseTimestampMs(c.expiresAt);
+    if (correctionExpiresMs === null || correctionExpiresMs < correctionReportedMs) continue;
+
+    supersededIds.add(target.id);
+  }
+
+  return supersededIds;
+}
+
+/**
  * Partitions condition records into active fresh reports (excluding entries
- * superseded by a newer active/resolved correction), superseded entries,
+ * superseded by a newer approved correction), superseded entries,
  * expired/resolved history, and pending/rejected moderation items.
  */
 export function partitionConditions(
@@ -197,24 +265,13 @@ export function partitionConditions(
   history: RouteCondition[];
   pending: RouteCondition[];
 } {
-  const supersededIds = new Set<string>();
-  for (const c of conditions) {
-    if (
-      c.supersedesId &&
-      (c.status === 'active' || c.status === 'resolved') &&
-      !isConditionExpired(c, nowMs)
-    ) {
-      supersededIds.add(c.supersedesId);
-    }
-  }
+  const supersededIds = getSupersededConditionIds(conditions, nowMs);
 
   const fresh: RouteCondition[] = [];
   const history: RouteCondition[] = [];
   const pending: RouteCondition[] = [];
 
-  const sorted = [...conditions].sort(
-    (a, b) => Date.parse(b.reportedAt) - Date.parse(a.reportedAt),
-  );
+  const sorted = [...conditions].sort((a, b) => compareReportedAtDesc(a.reportedAt, b.reportedAt));
 
   for (const c of sorted) {
     if (c.status === 'pending_review' || c.status === 'rejected') {
@@ -250,7 +307,7 @@ export function partitionConditions(
     }
     const sevDiff = severityRank[a.severity] - severityRank[b.severity];
     if (sevDiff !== 0) return sevDiff;
-    return Date.parse(b.reportedAt) - Date.parse(a.reportedAt);
+    return compareReportedAtDesc(a.reportedAt, b.reportedAt);
   });
 
   return { fresh, supersededIds, history, pending };
@@ -327,6 +384,11 @@ export function buildConditionRecord(
   const photoUrls = validateConditionPhotos(input.photoUrls, { allowDataUrl: true });
   const status = resolveInitialConditionStatus(input.sourceType, actor.moderation);
 
+  const supersedesId =
+    typeof input.supersedesId === 'string' && input.supersedesId.trim()
+      ? input.supersedesId.trim()
+      : null;
+
   const record: RouteCondition = {
     id: options.id ?? `cond-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     routeId: input.routeId,
@@ -343,7 +405,7 @@ export function buildConditionRecord(
     reportedAt: nowIso,
     expiresAt,
     status,
-    supersedesId: input.supersedesId ?? null,
+    supersedesId,
     moderationNote: null,
     createdBy: actor.userId,
     createdAt: nowIso,

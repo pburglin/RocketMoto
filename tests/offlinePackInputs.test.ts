@@ -229,6 +229,7 @@ test('RM-108/301: filterPublicConditionsForOfflinePack keeps only approved activ
     }),
     makeCondition({
       id: 'superseded-orig',
+      reportedAt: '2026-12-24T09:00:00Z',
       summary: 'Initial closure report',
     }),
     makeCondition({

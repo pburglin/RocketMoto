@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { AlertOctagon, Check, Clock, ExternalLink, Eye, Map as MapIcon, MapPin, Shield, X } from 'lucide-react';
 import { Account } from '../components/Account';
+import { ConditionPhotoGallery } from '../components/ConditionPhotos';
 import { RouteMap } from '../components/RouteMap';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
@@ -204,34 +205,6 @@ function SubmissionPreview({
     <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink)', whiteSpace: 'pre-wrap' }}>
       {content}
     </p>
-  );
-}
-
-function ConditionPhotoPreview({ url, label }: { url: string; label: string }) {
-  const isExternal = url.startsWith('https://');
-  const [loaded, setLoaded] = useState(!isExternal);
-  if (isExternal && !loaded) {
-    return (
-      <button
-        type="button"
-        className="btn btn-secondary btn-sm"
-        onClick={() => setLoaded(true)}
-      >
-        <Eye size={14} aria-hidden="true" />
-        Load preview
-      </button>
-    );
-  }
-  return (
-    <a href={url} target="_blank" rel="noopener noreferrer">
-      <img
-        src={url}
-        alt={label}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        style={{ width: 120, height: 84, objectFit: 'cover', borderRadius: 6, border: '1px solid var(--line)' }}
-      />
-    </a>
   );
 }
 
@@ -876,15 +849,12 @@ export function Moderation({ mode }: { mode: 'mine' | 'admin' }) {
                     </div>
 
                     {cond.photoUrls.length > 0 && (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-                        {cond.photoUrls.map((url, idx) => (
-                          <ConditionPhotoPreview
-                            key={`${cond.id}-photo-${idx}`}
-                            url={url}
-                            label={`Pending condition photo ${idx + 1} for ${cond.summary}`}
-                          />
-                        ))}
-                      </div>
+                      <ConditionPhotoGallery
+                        urls={cond.photoUrls}
+                        altForIndex={(idx) => `Pending condition photo ${idx + 1} for ${cond.summary}`}
+                        requireOptIn
+                        thumbStyle={{ width: 120, height: 84 }}
+                      />
                     )}
 
                     {cond.moderationNote && (

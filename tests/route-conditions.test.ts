@@ -42,6 +42,7 @@ test('validateConditionPhotos accepts safe HTTPS/data images and rejects javascr
   const photos = validateConditionPhotos([
     'https://example.com/washout.jpg',
     'http://insecure.example.com/bad.jpg',
+    '/yarnell.webp',
     'javascript:alert(1)',
     'blob:https://rocketmoto.us/abc',
     'data:image/jpeg;base64,/9j/4AAQSkZJRg==',
@@ -250,7 +251,7 @@ test('public condition queries exclude reviewer fields and Moderation.tsx provid
   assert.match(modPage, /loadPendingRouteConditions/);
   assert.match(modPage, /moderateRouteConditionById/);
   assert.match(modPage, /Pending condition reports/);
-  assert.match(modPage, /ConditionPhotoPreview/);
+  assert.match(modPage, /<ConditionPhotoGallery[^>]*urls=\{cond\.photoUrls\}[\s\S]{0,190}requireOptIn/);
   assert.match(modPage, /Reviewer note for condition/);
   assert.match(modPage, /handleModerateCondition\(cond,\s*'approve'\)/);
   assert.match(modPage, /handleModerateCondition\(cond,\s*'reject'\)/);

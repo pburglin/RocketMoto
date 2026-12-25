@@ -6,6 +6,7 @@ import {
   type PublicTrackEvidence,
 } from './rideDigestBackend.ts';
 import { CONDITION_CATEGORY_LABELS } from './routeConditions.ts';
+import { normalizeVerificationDate } from './routeConfidence.ts';
 
 export type DigestEventKind = 'closure' | 'safety' | 'condition' | 'track_update';
 export type DigestSeverity = 'high' | 'medium' | 'info';
@@ -151,24 +152,30 @@ export function buildSavedRideDigest(input: {
   };
 
   const eventMap = new Map<string, DigestEvent>();
+  const lastReadMs = parseTimeMs(input.digestPrefs.lastCheckedAt ?? undefined);
   const addEvent = (evt: Omit<DigestEvent, 'isRead'>) => {
     if (eventMap.has(evt.id)) return;
+    // Earlier clients stored one read marker per activity day or track minute.
+    const legacyLength = evt.id.startsWith('activity:') ? 10 : evt.id.startsWith('track:') ? 16 : 0;
+    const legacyRead = legacyLength > 0 && readSet.has(evt.id.slice(0, evt.id.length - evt.timestamp.length + legacyLength)) &&
+      (!lastReadMs || parseTimeMs(evt.timestamp) <= lastReadMs);
     eventMap.set(evt.id, {
       ...evt,
-      isRead: readSet.has(evt.id),
+      isRead: readSet.has(evt.id) || legacyRead,
     });
   };
 
   // 1. Approved active non-expired public route_conditions (structured fields only).
+  //    Pass eligible tracked conditions (including resolved/expired supersession
+  //    records) to filterUnsupersededDigestConditions with nowMs so newer public
+  //    corrections suppress older active notices without ever displaying history,
+  //    pending, rejected, expired, or future-dated entries.
   const activeFreshConditions = filterUnsupersededDigestConditions(
     (input.conditions ?? []).filter((cond) => {
       if (!cond?.id || !cond.routeId) return false;
-      const runtimeStatus = (cond as { status?: unknown }).status;
-      if (runtimeStatus !== undefined && runtimeStatus !== 'active') return false;
-      if (!trackedIds.has(cond.routeId) || mutedSet.has(cond.routeId)) return false;
-      const expMs = parseTimeMs(cond.expiresAt);
-      return expMs > 0 && expMs > nowMs;
+      return trackedIds.has(cond.routeId) && !mutedSet.has(cond.routeId);
     }),
+    { nowMs },
   );
 
   for (const cond of activeFreshConditions) {
@@ -191,20 +198,22 @@ export function buildSavedRideDigest(input: {
     });
   }
 
-  // 2. Real track/geometry evidence ONLY (verified track or GPX import newer than creation).
+  // 2. Real track/geometry evidence ONLY (recorded verification timestamp or GPX import
+  //    newer than creation, strictly validated against future/rollover dates).
   //    Generic route.updatedAt saves are intentionally ignored because save_stage stamps them
   //    even for metadata/typo edits that do not alter the track.
   for (const ev of input.trackEvidence ?? []) {
     if (!ev?.routeId || !trackedIds.has(ev.routeId) || mutedSet.has(ev.routeId)) continue;
     const route = routeById.get(ev.routeId);
     if (!route) continue;
+    const occurredIso = normalizeVerificationDate(ev.occurredAt, nowMs);
+    if (!occurredIso) continue;
     const createdMs = parseTimeMs(route.createdAt);
-    const occurredMs = parseTimeMs(ev.occurredAt);
+    const occurredMs = Date.parse(occurredIso);
     if (occurredMs <= 0 || occurredMs <= createdMs + 60_000) continue;
 
-    const occurredIso = new Date(occurredMs).toISOString();
     const routeTitle = route.shortTitle || route.title;
-    const eventId = `track:${route.id}:${ev.kind}:${occurredIso.slice(0, 16)}`;
+    const eventId = `track:${route.id}:${ev.kind}:${occurredIso}`;
     if (ev.kind === 'verified_track') {
       addEvent({
         id: eventId,
@@ -213,8 +222,8 @@ export function buildSavedRideDigest(input: {
         kind: 'track_update',
         severity: 'medium',
         timestamp: occurredIso,
-        title: `Track verification updated · ${routeTitle}`,
-        summary: 'Verified track evidence was updated for this saved route. Review route confidence before riding.',
+        title: `Verification timestamp updated · ${routeTitle}`,
+        summary: 'A verification timestamp was recorded for this saved route. Open details to confirm track geometry and confidence before riding.',
         href: `/routes/${route.id}#confidence`,
         source: sourceLabel(route.id),
       });
@@ -247,12 +256,11 @@ export function buildSavedRideDigest(input: {
 
     const createdMs = parseTimeMs(route.createdAt);
     const actMs = parseTimeMs(activity.lastActivityAt);
-    if (actMs <= 0 || actMs <= createdMs + 60_000) continue;
+    if (actMs > nowMs || actMs <= 0 || actMs <= createdMs + 60_000) continue;
 
     const actIso = new Date(actMs).toISOString();
     const routeTitle = route.shortTitle || route.title;
-    const dayBucket = actIso.slice(0, 10);
-    const eventId = `activity:${route.id}:${activity.kind}:${dayBucket}`;
+    const eventId = `activity:${route.id}:${activity.kind}:${actIso}`;
     const label = activity.kind === 'photo' ? 'New photo added' : 'New public note posted';
     const anchor = activity.kind === 'photo' ? '#photos' : '#notes';
     addEvent({
