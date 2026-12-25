@@ -21,6 +21,7 @@ import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' 
 import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' };
 import arizonaUs89 from '../docs/catalog/arizona-us89.json' with { type: 'json' };
 import arizonaUs93South from '../docs/catalog/arizona-us93-south.json' with { type: 'json' };
+import arizonaUs60West from '../docs/catalog/arizona-us60-west.json' with { type: 'json' };
 import arizonaUs93 from '../docs/catalog/arizona-us93.json' with { type: 'json' };
 import netherlandsOesterdam from '../docs/catalog/netherlands-oesterdam.json' with { type: 'json' };
 import netherlandsLauwersmeer from '../docs/catalog/netherlands-lauwersmeer.json' with { type: 'json' };
@@ -443,6 +444,7 @@ const catalogDrafts = [
   ...arizonaSr92,
   ...arizonaUs89,
   ...arizonaUs93South,
+  ...arizonaUs60West,
   ...arizonaUs93,
   ...netherlandsOesterdam,
   ...netherlandsLauwersmeer,
@@ -465,6 +467,7 @@ const REQUIRED_REVERSE_TITLES = [
   arizonaSr86[0].title,
   arizonaSr92[0].title,
   arizonaUs89[0].title,
+  'Brenda to the Wickenburg approach on US 60',
   'Black Canyon to the Kingman approach on US 93',
   'Wikieup to Burro Creek on US 93',
   'Joshua Forest to Wickenburg on US 93',

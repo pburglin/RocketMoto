@@ -21,6 +21,7 @@ const drafts = [
   ...require('../docs/catalog/france-highways.json'),
   ...require('../docs/catalog/nevada-spring-mountains.json'),
   ...require('../docs/catalog/morocco-highways.json'),
+  ...require('../docs/catalog/arizona-us60-west.json'),
   ...require('../docs/catalog/arizona-us93.json'),
   ...require('../docs/catalog/nevadasr225.json'),
   ...require('../docs/catalog/utah-little-cottonwood.json'),

@@ -180,6 +180,7 @@ const expectedBatches = {
   'arizona-echo-cliffs.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-us93-south.json': { routes: 2, photos: 4, tags: 6 },
+  'arizona-us60-west.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-us93.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-us89.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-white-mountains.json': { routes: 2, photos: 4, tags: 6 },

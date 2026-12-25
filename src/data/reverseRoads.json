@@ -1557,5 +1557,74 @@
       "distanceKm": 27.95,
       "durationMinutes": 35
     }
+  },
+  {
+    "title": "Brenda to the Wickenburg approach on US 60",
+    "waypoints": [
+      {
+        "lat": 33.678513,
+        "lng": -113.949154
+      },
+      {
+        "lat": 33.727503,
+        "lng": -113.683132
+      },
+      {
+        "lat": 33.780699,
+        "lng": -113.615323
+      },
+      {
+        "lat": 33.883644,
+        "lng": -113.354507
+      },
+      {
+        "lat": 33.940253,
+        "lng": -113.187432
+      },
+      {
+        "lat": 33.942989,
+        "lng": -112.942674
+      },
+      {
+        "lat": 33.964882,
+        "lng": -112.819943
+      }
+    ],
+    "hash": "f9da212142c9f7e6d516643d88ddb234df28e531923905b96b29fc5bb57f13fc",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 33.964882,
+          "lng": -112.819943
+        },
+        {
+          "lat": 33.942989,
+          "lng": -112.942674
+        },
+        {
+          "lat": 33.940253,
+          "lng": -113.187432
+        },
+        {
+          "lat": 33.883644,
+          "lng": -113.354507
+        },
+        {
+          "lat": 33.780699,
+          "lng": -113.615323
+        },
+        {
+          "lat": 33.727503,
+          "lng": -113.683132
+        },
+        {
+          "lat": 33.678513,
+          "lng": -113.949154
+        }
+      ],
+      "polyline": "mwhnErcroTVbD`@`Eh@|Dt@`FNbAdBnJ|B~JXnAn@~BfB~FzAnEfBzEnA~CtAzCxA~CdBlDz@fBjAfCtAlD|ArEh@|AnAjE`AdEv@rD~@jFlApHfAhGHn@Jj@hAjGlAhHvArIn@tDh@|CzBzMpBnLxBjM~@zFTxA^tBFh@f@pD^rDl@rGTpCTtC\\dEXbEl@rIr@jJZxDXtC`@|DZhC`@lC`@fC\\xBd@dC~@fFnA|Gt@hEbAnFf@vCb@fCPpAXnBZbCVnBTzBRpBX~C^zDt@`Il@jGb@bEh@tD`AvFRlAXdBV~A^vBlAjHn@tD^xBb@xCd@rDP|BRbCRrDLlDFdBB|ABvB?~@?~@?t@ApBCjBGrCEbCM`FC|@IdGKzFMdGMfGWzMOhIEtBCnAAnB?~AAdJ?bE?tE?`H@|H@~CAjE@|GAp@?xB?`D?vD@nD?jF?bF@hFA~E?pC?n@?v@?dH?zC@pCAX?tD?zC?rD?vD@bD?bD?xF?lT?lH?fG?R@fO?~FA~E?V@bL@dI?jI?dG?bI@nN?dY?N@hu@Cfu@?T?tY@vH@xV?hB?tC?jF?P?\\?jC?xL?nE?J?`d@?Z?|RAnW?b@?nHAxgA?R?dR?t@@n~@@baG?F?xBA`A@n@@`jA?fYArU@hz@?r]?zjA?H?t@?dA?dE?n@?fEAdE?lD?nXAbZCvY?fN@B?pA?nA?FAzE?pL?|B?BC`DA~B?jC?pE?dB@jNArIDnBHfBLtAd@hDn@lEL~@t@tFf@tD`AxHhD~VvAxKVrBz@nGnDjWb@`Dd@`DTnARhA|@~DvNrl@Pr@DRbN|j@FTNl@jHjZvFpUJ^vJda@|F|UHZ|EfSfF~STdABH`FpSFRhCpKDNdHtYDPdBfHtBtIDPtFlUvLvf@DP~CtM~BnJDPfAlEdAnEJ`@bKbb@@H~Jva@nBdIvNnl@`GhVtGdXH`@lFpTFVjBvHRz@x@dD^zA@FzFxUBJlDvNFRrNjl@HZDPnHnZfF~SFTxL`g@DN|F|UBJnKdc@jDnNBJ|E~RBNjJz_@FVvA~FvA~FHZ~ClMjMnh@DN|Nhm@|E~RDPv@~ClGhWxFtUPp@vB|IxBzIBJd@lBnHpZDN|DbPDNlEpQlErQlEpQHZzBfJzBdJJ\\lA~EjA`FBHtCpLtCnLHVhDlNjDlNHZdC`KdC`KDRlA~ElA~ElA`FDP`CrJ~BpJ`CrJBJ`I`\\FVxB~IzB~IxB~IxB~IH^fBjHDPzFrUrBnIBHtCjLFXzBfJhEbQH\\tArFrArFHZnAhFl@~BVhAVbAzExRhF|SFT`CvJ`CvJJ^~Hx[DNbGlVDNdCbKBLjBtHFThClK`BbHXjAlBvHrD~N`@~ADRbBzGh@xBtAtFBHh@vBhAxEp@nCz@jDz@fDd@pBZnADNfBlHp@nClA|El@dCDNfAnEhAnEDPdAjEdAhEV`ABNh@xBfAhEHb@@Jx@zCdAhEdAjEfAhEZrA\\vAFTpGlW`D|MFTt@|CnAvEdArEdA~DxAhGVjA\\nBF^Ft@Dj@@T@Z?lAAx@Cx@C^Cb@Kz@Mr@Qt@c@dBo@pCw@`DS|@UbAKd@Mn@MbAG|@Ep@Ct@?d@@\\@p@Bl@Dj@D^Hh@DXHb@FVJb@Jb@J\\N^Vp@nAjCvA~ClApCl@rANXv@dBt@`B^v@hB~Dl@pAzB|EfAtBj@fApCxFdCpFnBfERd@`ChF`IfQvDfInBfEJTZr@z@hB~@lBl@tAj@lAfB|DfAbC|AdDFPjCzFlC~FJRzCxGnExJvBvEJRj@lAfCzFvFzLDJvBxExBxEvBxE`@|@pD|HnD|HRb@pCdGpCfGbAzBJTnCdGv@dB`@z@xA~Cr@zAzAhDbBrDpChGTd@\\p@pBjErDhIxA`DTf@~AnDvIhR\\v@tGnNt@`BjL`W~AlDpArC`J`SN\\b@~@JT`@~@l@rAdAxBj@jA^v@Xd@NVRXJRHLn@`A`CvCt@dA~AzBx@tAx@vAFLR\\d@|@R`@lDxGNVR`@R`@Xh@d@bAJRN\\Xt@\\z@Z`AX|@Rr@Pn@TbAVhAd@`CPv@Pp@T~@Rr@\\dANd@`@dAPb@Tj@Zp@jCzFl@rADHjF|KdBxDh@jApBjE`BxDp@zAtAxCnBfEvAxC`DjHtAvCzAdDnBfE~AlDjC~F~B`FfB|DnCbGvA`DZn@Vd@`@|@p@~Ab@x@~DzIbBpDBDbDdHl@pAbClF~AfDtAdDt@`BVj@jArCv@pBhA`D|@~BfAxC^fA^bAlDbLn@bCr@`Df@tBvC`Md@dB`@tAf@vAd@nAx@lBv@|A|@zAf@x@r@dAv@dAl@t@v@z@dA`At@r@z@p@hAz@tAx@v@b@x@b@t@\\tAj@zAf@xCv@pAZpCr@pEjApTlFfFpAhFrAfEtA`EvAhBt@xAn@xDhBdD`BhEvB~DpBdI~DtGbDnB`ApBlAlBnA|BnBvArAhApAHLj@r@PVhA`BjArB`@x@Vd@`A|B`AnCj@hBf@pB`@vBH\\Lt@b@bDPnBFv@HxATjGRlGTlGVfIPpERlGTjGDnARvFRdG@PJvCB|@j@`PXhITzGn@dRn@bRn@dRn@dRl@bRn@dRn@dR@Td@nMb@nMb@lM@N\\rK^rK^rK\\rK^rKDrALtCPnF@ZrBjm@@Rn@rR@VLjEb@pL?L@pA?f@At@@^Bl@Hr@F\\?PALCFCHEFCHAJ?HBJ@B@@BJDJFRDV@RBZDhAFnBFhADd@NbELnD?JLxD@HLhDFrADhA?HFrAVhDPlB@LFf@Ff@~A`MBJ`BlMBRv@bGv@bGf@vDNjAv@bGv@bGv@`Gv@bGv@bGv@bGDVNpAxBtPNdAL`AXvBb@hDn@zEFb@z@vGd@lDDVn@fFpBdOl@zEn@zEn@zEl@zEn@zEn@|El@zEn@zEn@zEl@zEf@pDdAdIlBxN|@~G~@~G|@~GHt@f@tDf@tDFd@rAbKFf@pApJFf@xAvKFf@bApHFh@`@|C`AtHHh@dAbIFd@bDtVHl@rG~f@pAnJLbAdBxMf@xDXxBjB~NnBxN`ApHHp@pF|a@j@lEXtBhC~RFd@nA`Jr@zEh@fEl@dEh@vDn@jEj@dEPrAh@pD\\|BT`BPlAJv@\\nC`@`Cx@dGHl@Ff@f@|CvAnK@Jn@lEj@fEl@jE\\bCj@zDx@rFh@|Dh@rDj@fExA~Jf@zDp@rEf@lDl@~DnF~_@vA|JF`@dDbUbBzL`D~Tn@vEhAjIT|Ad@dDvAbKfA|H~@lGBTrAlIRrATnAx@dEfArFt@vDv@|DNt@p@nDjA`GXvAx@dElApGf@hCp@tDH`@DV`@nC`@fC?@Lt@tAfJDP",
+      "distanceKm": 112.53,
+      "durationMinutes": 82
+    }
   }
 ]

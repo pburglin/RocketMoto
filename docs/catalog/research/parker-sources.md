@@ -1,0 +1,3 @@
+# Quartzsite to Parker · December 25, 2026
+
+Review the Arizona SR 95 desert section north of Quartzsite and south of the Parker to Lake Havasu ride. The [ADOT network](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6) returns features 3278 and 3279 for opposing travel. Query RouteId with prefix S 095 after leading spaces. Verify the US and state highway designation change. Search results have not established an independent motorcycle account for this exact stretch. Inspect both candidate photo positions before staging. A photo of Parker Dam would be outside the proposed segment.
