@@ -101,6 +101,26 @@ async function checkSwitch(browser, width, origin) {
   await near.click();
   assert.equal(await countGps(), before + 1);
   await deliver(before);
+  const mode = page.getByRole('group', { name: 'Explore view mode' });
+  await mode.getByText('List', {exact:true}).click();
+  await mode.getByText('Map', {exact:true}).click();
+  await page.locator('.leaflet-control-zoom-in').click();
+  await page.getByText('Search this area', {exact:true}).waitFor();
+  const guestMap = () => page.evaluate(() =>
+    JSON.parse(localStorage.getItem('rocketmoto:explore-prefs:v1:guest')));
+  assert.equal((await guestMap()).mapCenter, null, 'zoom must not save GPS center');
+  await page.getByText('Search this area', { exact: true }).click();
+  await page.getByText('Map area filter').first().waitFor();
+  assert.equal((await guestMap()).bounds, null);
+  assert.equal(new URL(page.url()).searchParams.has('bbox'), false);
+  await button('Clear area').click();
+  await page.locator('.leaflet-container').press('ArrowRight');
+  await page.getByText('Search this area', { exact: true }).click();
+  await page.waitForURL(url => url.searchParams.has('bbox'));
+  assert.ok((await guestMap()).mapCenter);
+  assert.ok((await guestMap()).bounds);
+  await button('Clear area').click();
+  await mode.getByText('List', { exact: true }).click();
 
   response = Promise.withResolvers();
   const field = page.getByLabel('Set origin city, ZIP, or coordinates');

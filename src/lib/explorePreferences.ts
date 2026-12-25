@@ -1,3 +1,5 @@
+import { haversineKm } from './geo.ts';
+import type { ActiveLocation } from './nearby.ts';
 import type { LatLng, RouteTag } from '../types.ts';
 import type { ExploreSortOption, ExploreSurfaceFilter } from './explore.ts';
 import {
@@ -49,6 +51,50 @@ export interface PersistedExplorePrefs {
   mapCenter?: LatLng | null;
   mapZoom?: number | null;
   viewMode?: ExploreViewMode;
+}
+
+function boundsNearGps(bounds: ExploreBounds, gps: LatLng): boolean {
+  const east = bounds.east < bounds.west ? bounds.east + 360 : bounds.east;
+  const midpoint = (bounds.west + east) / 2;
+  const lng = midpoint > 180 ? midpoint - 360 : midpoint;
+  const lat = (bounds.south + bounds.north) / 2;
+  if (haversineKm(gps, { lat, lng }) <= 1) return true;
+  // Leaflet centers in Web Mercator. At low zoom the arithmetic latitude can
+  // be kilometres away from the actual center of the rider's viewport.
+  const radians = Math.PI / 180;
+  const y = (degrees: number) => Math.asinh(Math.tan(degrees * radians));
+  const projectedLat = Math.atan(Math.sinh((y(bounds.south) + y(bounds.north)) / 2)) / radians;
+  return haversineKm(gps, { lat: projectedLat, lng }) <= 1;
+}
+
+/** Redact only the persistence copy. Never round or change the live map or search. */
+export function exploreMapForPersistence(
+  location: ActiveLocation | null,
+  mapCenter: LatLng | null,
+  bounds: ExploreBounds | null,
+  privateViews?: WeakSet<object>,
+) {
+  const gps = location?.source === 'gps' ||
+    (location?.source === 'manual' && location.label === 'Current GPS location') ? location.coords : null;
+  const hideCenter = mapCenter && (privateViews?.has(mapCenter) || (gps && haversineKm(gps, mapCenter) <= 1));
+  const hideBounds = bounds && (privateViews?.has(bounds) || (gps && boundsNearGps(bounds, gps)));
+  return {
+    gpsOrigin: gps !== null,
+    mapCenter: hideCenter ? null : mapCenter,
+    bounds: hideBounds ? null : bounds,
+  };
+}
+
+export function exploreScrollFilterKey(
+  filters: { originLat: number | null; originLng: number | null; bounds: string },
+  persisted: ReturnType<typeof exploreMapForPersistence>,
+): string {
+  return JSON.stringify({
+    ...filters,
+    ...(persisted.gpsOrigin ? { originLat: null, originLng: null, gps: true } : {}),
+    // Do not restore a private area snapshot against a later unbounded search.
+    bounds: filters.bounds && !persisted.bounds ? 'private-area' : filters.bounds,
+  });
 }
 
 export interface StorageLike {
@@ -110,6 +156,7 @@ function sanitizeOrigin(raw: unknown): ExploreOriginPref {
   }
   if (obj.mode === 'manual') {
     const label = typeof obj.label === 'string' ? obj.label.trim() : '';
+    if (label === 'Current GPS location') return { mode: 'near_me' };
     const coords = obj.coords as Record<string, unknown> | undefined;
     const lat = Number(coords?.lat);
     const lng = Number(coords?.lng);

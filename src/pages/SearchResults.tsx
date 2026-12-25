@@ -30,6 +30,8 @@ import {
 } from '../lib/exploreMap';
 import {
   clearExplorePrefs,
+  exploreMapForPersistence,
+  exploreScrollFilterKey,
   EXPLORE_ALLOWED_TAGS,
   hasExplicitExploreUrlParams,
   isExploreSyncedHistoryState,
@@ -249,9 +251,23 @@ function SearchResultsInner({
   const tagsKey = sortedTags.join(',');
   const boundsKey = activeBounds ? formatBoundsParam(activeBounds) : '';
 
+  // A later clear or city change must not make an earlier GPS viewport shareable.
+  // Weak keys mark only the current rider's view objects, without retaining coordinates.
+  const [privateViews] = useState(() => new WeakSet<object>());
+  const persisted = exploreMapForPersistence(activeLocation, mapCenter, activeBounds, privateViews);
+  const { mapCenter: savedCenter, bounds: savedBounds } = persisted;
+
   // Persist explicit criteria immediately for the active rider/guest (never stores exact GPS coords).
   useEffect(() => {
-    if (!shouldPersistRef.current) return;
+    if (mapCenter && !savedCenter) privateViews.add(mapCenter);
+    if (activeBounds && !savedBounds) privateViews.add(activeBounds);
+    if (!shouldPersistRef.current) {
+      // Remove a previously saved GPS-adjacent view when a delayed fix arrives.
+      // Never recreate preferences that Reset has just cleared.
+      if (savedCenter === mapCenter && savedBounds === activeBounds) return;
+      const previous = loadExplorePrefs(activeUserId);
+      if (!previous || (!previous.mapCenter && !previous.bounds)) return;
+    }
     saveExplorePrefs(activeUserId, {
       query,
       tags: sortedTags,
@@ -261,8 +277,8 @@ function SearchResultsInner({
       sortBy,
       hideCompleted,
       origin: originPref,
-      bounds: activeBounds,
-      mapCenter,
+      bounds: savedBounds,
+      mapCenter: savedCenter,
       mapZoom,
       viewMode,
     });
@@ -278,6 +294,9 @@ function SearchResultsInner({
     originPref,
     sortedTags,
     boundsKey,
+    privateViews,
+    savedBounds,
+    savedCenter,
     activeBounds,
     mapCenter,
     mapZoom,
@@ -294,7 +313,7 @@ function SearchResultsInner({
     if (surface !== 'all') next.set('surface', surface);
     if (sortBy !== 'distance') next.set('sort', sortBy);
     if (hideCompleted) next.set('hideDone', '1');
-    if (activeBounds) next.set('bbox', formatBoundsParam(activeBounds));
+    if (savedBounds) next.set('bbox', formatBoundsParam(savedBounds));
     if (viewMode !== 'split') next.set('view', viewMode);
     sortedTags.forEach((tag) => next.append('tag', tag));
     const currentState = (location.state && typeof location.state === 'object'
@@ -316,7 +335,7 @@ function SearchResultsInner({
     sortBy,
     hideCompleted,
     sortedTags,
-    activeBounds,
+    savedBounds,
     viewMode,
     searchParams,
     setSearchParams,
@@ -366,22 +385,21 @@ function SearchResultsInner({
   demoEntriesRef.current = demoEntries;
   const demoCatalogKey = db ? 'live' : `${demoEntries.length}:${demoEntries.map((e) => e.route.id).join(',')}`;
 
-  const filterKey = useMemo(
-    () =>
-      JSON.stringify({
-        q: debouncedQuery.trim(),
-        tags: tagsKey,
-        surface,
-        maxFromUser,
-        maxRouteLength,
-        sortBy,
-        hideCompleted: Boolean(signedIn && hideCompleted),
-        distanceUnit,
-        originLat,
-        originLng,
-        bounds: boundsKey,
-        userId: activeUserId,
-      }),
+  const filterFields = useMemo(
+    () => ({
+      q: debouncedQuery.trim(),
+      tags: tagsKey,
+      surface,
+      maxFromUser,
+      maxRouteLength,
+      sortBy,
+      hideCompleted: Boolean(signedIn && hideCompleted),
+      distanceUnit,
+      originLat,
+      originLng,
+      bounds: boundsKey,
+      userId: activeUserId,
+    }),
     [
       debouncedQuery,
       tagsKey,
@@ -399,6 +417,10 @@ function SearchResultsInner({
     ],
   );
 
+  const filterKey = JSON.stringify(filterFields);
+  const scrollKey = exploreScrollFilterKey(filterFields, persisted);
+  const scrollKeyRef = useRef(scrollKey);
+  scrollKeyRef.current = scrollKey;
   const filterKeyRef = useRef(filterKey);
   filterKeyRef.current = filterKey;
 
@@ -423,7 +445,7 @@ function SearchResultsInner({
         const pendingRestore = !append ? pendingScrollRestoreRef.current : null;
         const shouldRestoreCount =
           pendingRestore &&
-          pendingRestore.filterKey === filterKeyRef.current &&
+          pendingRestore.filterKey === scrollKeyRef.current &&
           pendingRestore.loadedCount > EXPLORE_PAGE_SIZE
             ? pendingRestore.loadedCount
             : EXPLORE_PAGE_SIZE;
@@ -562,7 +584,7 @@ function SearchResultsInner({
           : selectedRouteIdRef.current;
       const listScrollTop = Math.max(0, listPaneRef.current?.scrollTop ?? 0);
       const snapshot: ExploreScrollSnapshot = {
-        filterKey: filterKeyRef.current,
+        filterKey: scrollKeyRef.current,
         scrollY: Math.max(0, window.scrollY || 0),
         loadedCount: Math.max(EXPLORE_PAGE_SIZE, itemsLengthRef.current),
         sheetSnap: sheetSnapRef.current,
@@ -613,7 +635,7 @@ function SearchResultsInner({
   useEffect(() => {
     const pending = pendingScrollRestoreRef.current;
     if (!pending || loading) return;
-    if (pending.filterKey !== filterKey) {
+    if (pending.filterKey !== scrollKey) {
       pendingScrollRestoreRef.current = null;
       return;
     }
@@ -667,7 +689,7 @@ function SearchResultsInner({
       window.cancelAnimationFrame(raf1);
       if (raf2) window.cancelAnimationFrame(raf2);
     };
-  }, [loading, items.length, filterKey]);
+  }, [loading, items.length, scrollKey]);
 
   // Continuously save window + nested list scroll while browsing.
   // Never overwrite on unmount cleanup, which runs passively after DOM removal when scroll is clamped.

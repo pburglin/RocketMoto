@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { formatBoundsParam } from '../src/lib/exploreMap.ts';
+import { saveExploreScrollSnapshot, loadExploreScrollSnapshot } from '../src/lib/exploreScroll.ts';
 import {
   clearExplorePrefs,
+  defaultExplorePrefs,
+  exploreMapForPersistence,
+  exploreScrollFilterKey,
   EXPLORE_ALLOWED_TAGS,
   EXPLORE_PREFS_VERSION,
   getExplorePrefsKey,
@@ -209,4 +214,68 @@ test('EXPLORE_ALLOWED_TAGS covers every RouteTag in types.ts and SearchResults e
   assert.match(searchSrc, /clearExplorePrefs\(activeUserId\)/);
   assert.match(searchSrc, /mode: 'near_me'/);
   assert.match(searchSrc, /silent: true/);
+});
+
+test('Explore keeps GPS-centered zoom and area search in memory only for automatic GPS and manual Near me', () => {
+  const coords = { lat: 32.221742, lng: -110.974663 };
+  const center = { lat: coords.lat + 0.00076, lng: coords.lng };
+  const bounds = { south: 32.2117, west: -110.9847, north: 32.2317, east: -110.9647 };
+  const filters = { q: 'mountain', originLat: coords.lat, originLng: coords.lng, bounds: formatBoundsParam(bounds) };
+  for (const source of ['gps', 'manual'] as const) {
+    const storage = createMemoryStorage();
+    const location = { source, coords, label: 'Current GPS location' };
+    const persisted = exploreMapForPersistence(location, center, bounds);
+    assert.equal(persisted.mapCenter, null);
+    assert.equal(persisted.bounds, null);
+    saveExplorePrefs('rider', {
+      ...defaultExplorePrefs(), mapCenter: persisted.mapCenter, bounds: persisted.bounds, mapZoom: 17,
+      origin: source === 'manual' ? { mode: 'manual', label: location.label, coords } : { mode: 'near_me' },
+    }, storage);
+    const saved = loadExplorePrefs('rider', storage)!;
+    assert.deepEqual(saved.origin, { mode: 'near_me' });
+    assert.equal(saved.mapZoom, 17);
+    assert.equal(saved.mapCenter, null);
+    assert.equal(saved.bounds, null);
+    const filterKey = exploreScrollFilterKey(filters, persisted);
+    saveExploreScrollSnapshot('rider', { filterKey, scrollY: 455, loadedCount: 60 }, storage);
+    assert.equal(loadExploreScrollSnapshot('rider', storage)?.filterKey, filterKey);
+    assert.notEqual(filterKey, exploreScrollFilterKey({ ...filters, bounds: '' }, persisted));
+    assert.doesNotMatch([...storage.data.values()].join(''), /32\.22|110\.97|32\.2117|110\.9847/);
+    assert.equal(filters.originLat, 32.221742);
+    assert.equal(filters.bounds, '32.2117,-110.9847,32.2317,-110.9647');
+  }
+});
+
+test('GPS redaction preserves distant pans, shared bounds and explicit city origins independently', () => {
+  const coords = { lat: 32, lng: -111 };
+  const gps = { source: 'gps' as const, label: 'Current GPS location', coords };
+  const distant = { lat: 32.01, lng: -111 };
+  const distantArea = { south: 34, west: -113, north: 35, east: -112 };
+  const nearArea = { south: 31.99, west: -111.01, north: 32.01, east: -110.99 };
+  const pan = exploreMapForPersistence(gps, distant, nearArea);
+  assert.equal(pan.mapCenter, distant);
+  assert.equal(pan.bounds, null);
+  const shared = exploreMapForPersistence(gps, { lat: 32.008, lng: -111 }, distantArea);
+  assert.equal(shared.mapCenter, null);
+  assert.equal(shared.bounds, distantArea);
+  const filters = { originLat: 32, originLng: -111, bounds: formatBoundsParam(distantArea) };
+  assert.equal(JSON.parse(exploreScrollFilterKey(filters, shared)).bounds, filters.bounds);
+  const city = exploreMapForPersistence({ source: 'manual', label: 'Tucson', coords }, coords, nearArea);
+  assert.equal(city.mapCenter, coords);
+  assert.equal(city.bounds, nearArea);
+  assert.equal(exploreScrollFilterKey(filters, city), JSON.stringify(filters));
+  const marked = new WeakSet([coords, nearArea]);
+  const cleared = exploreMapForPersistence(null, coords, nearArea, marked);
+  assert.equal(cleared.mapCenter, null);
+  assert.equal(cleared.bounds, null);
+});
+
+test('GPS area matching handles wrapped longitude and Leaflet projected latitude at low zoom', () => {
+  const gps = { source: 'gps' as const, label: 'Current GPS location', coords: { lat: 60, lng: 180 } };
+  const latAt = (delta: number) => Math.atan(Math.sinh(Math.asinh(Math.tan(Math.PI / 3)) + delta)) * 180 / Math.PI;
+  const bounds = { south: latAt(-0.1), west: 175, north: latAt(0.1), east: -175 };
+  assert.ok(Math.abs((bounds.north + bounds.south) / 2 - 60) > 0.1);
+  const saved = exploreMapForPersistence(gps, { lat: 60, lng: -179.999 }, bounds);
+  assert.equal(saved.bounds, null);
+  assert.equal(saved.mapCenter, null);
 });
