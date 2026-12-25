@@ -20,8 +20,8 @@
       }
     ],
     "end": {
-      "lat": 51.537072,
-      "lng": 4.190178
+      "lat": 51.537138,
+      "lng": 4.190152
     },
     "description": "Cross the Oesterdam on the N659, then continue on Reimerswaalseweg to the Postweg junction on Tholen.",
     "accessNote": "Stay on the N659 through the resort roundabout. Check Zeeland traffic notices for works and closures before departure.",
@@ -43,8 +43,8 @@
         "caption": "Oesterdam construction at Molenplaat in 1983 — Rijkswaterstaat, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0"
       }
     ],
-    "publicationHold": "Verify current motorcycle access, temporary works and the archival image before publication.",
-    "distanceKm": 14.45,
+    "publicationHold": "Verify motorcycle access at the resort roundabout and recheck temporary works before publication.",
+    "distanceKm": 14.46,
     "durationMinutes": 11,
     "tags": [
       "street",
@@ -52,9 +52,9 @@
       "coastal"
     ],
     "roadCache": {
-      "distanceKm": 14.45,
+      "distanceKm": 14.46,
       "durationMinutes": 11,
-      "polyline": "sp{xHa~wXI?E@G?A?C@I?m@HyBXiAJgADo@Ao@Ee@E}AQ{H{@qDc@oC[kAKkAEkB?wDR_Ed@gCZoGt@gBToFr@kFf@iEn@sBViBTcOfB}Fr@cBRgI`AkBTiEh@eDd@eBTuHjAeFn@mAHmADoBKgASwA]cGgCuCkAcEqB{CqAgBm@mAW{@Im@CkBBkGp@_Ef@wEj@mBT{WjD}QrBqBXaD^_BPyHz@{M`BaBReQvBwC^}@J{ARgCZqKpAaBTu@Ru@X]P_B|@_@XcAz@k@j@_AhAu@jAw@pAc@~@g@lAi@zA_@nAYfAYrA_@pBo@dDiApGkItd@_Gd]k@fDaBdJsEnWm@pDuEvWq@~Do@`DYfAKVUt@GTELGAE?GDEDCHCN?PBLFJEj@Gp@?b@WlBe@xCiAtGcCjNi@xCg@tC_@~A[jAe@vAk@vAm@nAm@fAs@jA{@fAo@n@k@j@iAz@w@f@eAd@eBj@u@N_AJ_ADu@D}@C{ASgB_@_A_@u@a@oD{Bo@a@KIs@_@iAq@WOoCgB{DeC_CyAsEwCs@a@u@a@y@c@aAa@]Ma@Og@Qi@OuA[gCc@IAoAMmAGoACoA?eBFmGf@eCTeCRg@?eA@mBGkAM{@O}@UoAa@mAg@uAu@iAy@aBuAgAiAiBaCgBoCyDqGoKeQmIeNmAeBsAwA}@w@}@m@a@UQKw@]aA[e@Mq@M_AKaAEqABYIeAHaANo@R"
+      "polyline": "sp{xHa~wXI?E@G?A?C@I?m@HyBXiAJgADo@Ao@Ee@E}AQ{H{@qDc@oC[kAKkAEkB?wDR_Ed@gCZoGt@gBToFr@kFf@iEn@sBViBTcOfB}Fr@cBRgI`AkBTiEh@eDd@eBTuHjAeFn@mAHmADoBKgASwA]cGgCuCkAcEqB{CqAgBm@mAW{@Im@CkBBkGp@_Ef@wEj@mBT{WjD}QrBqBXaD^_BPyHz@{M`BaBReQvBwC^}@J{ARgCZqKpAaBTu@Ru@X]P_B|@_@XcAz@k@j@_AhAu@jAw@pAc@~@g@lAi@zA_@nAYfAYrA_@pBo@dDiApGkItd@_Gd]k@fDaBdJsEnWm@pDuEvWq@~Do@`DYfAKVUt@GTELGAE?GDEDCHCN?PBLFJEj@Gp@?b@WlBe@xCiAtGcCjNi@xCg@tC_@~A[jAe@vAk@vAm@nAm@fAs@jA{@fAo@n@k@j@iAz@w@f@eAd@eBj@u@N_AJ_ADu@D}@C{ASgB_@_A_@u@a@oD{Bo@a@KIs@_@iAq@WOoCgB{DeC_CyAsEwCs@a@u@a@y@c@aAa@]Ma@Og@Qi@OuA[gCc@IAoAMmAGoACoA?eBFmGf@eCTeCRg@?eA@mBGkAM{@O}@UoAa@mAg@uAu@iAy@aBuAgAiAiBaCgBoCyDqGoKeQmIeNmAeBsAwA}@w@}@m@a@UQKw@]aA[e@Mq@M_AKaAEqABYIeAHaANo@RMD"
     },
     "details": {
       "shortTitle": "Oesterdam crossing",
@@ -79,8 +79,8 @@
           "lng": 4.177625
         },
         {
-          "lat": 51.537072,
-          "lng": 4.190178
+          "lat": 51.537138,
+          "lng": 4.190152
         }
       ],
       "sources": [
