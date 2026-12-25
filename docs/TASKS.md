@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### US 89 · 21:18 Arizona
+
+RM-001, 003. [Flagstaff to the Cameron approach](catalog/README.md#us-89-north-of-flagstaff--december-24-2026) cleared routing, ADOT, duplicate and Commons checks after removing two U-turns and shared mileage. Two local imports left one route, one stage, one cache, two photos and three tags. Chrome at 390 and 1366 px verified six Maps stops and all 358 GPX points. 476 tests, typecheck, build and offline release check passed. Now 39 proposals including seven Arizona rides. Production counts unchanged.
+
 ### Delayed trip saves · 21:15 Arizona
 
 RM-302 local. Reproduced lost edits during delayed inserts and updates. The planner now adopts the server ID and revision while keeping newer edits marked unsaved. `scripts/test-trip-save.cjs` paused insert, update and first-share saves against disposable local Supabase. Chrome preserved all three edits. Guest saw only the submitted snapshot. After another save and reload the latest edit persisted with exactly two trips. Reserve calculations now respect the 500 km database limit and small usable ranges. 473 tests, typecheck, build and offline release check passed. Hosted verification remains pending.

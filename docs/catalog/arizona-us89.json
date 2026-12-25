@@ -1,0 +1,122 @@
+[
+  {
+    "state": "AZ",
+    "title": "Flagstaff to the Cameron approach on US 89",
+    "highway": "US-89",
+    "description": "Ride north from Flagstaff past the turnoffs for Sunset Crater and Wupatki. The pines give way to open country as US 89 descends toward the Little Colorado River at Cameron.",
+    "accessNote": "Stay on US 89 and finish south of the SR 64 junction. Check AZ 511 for wind, ice and closures. Respect Navajo Nation access rules and use designated stops.",
+    "surface": "paved",
+    "difficulty": "Easy",
+    "start": {
+      "lat": 35.2498,
+      "lng": -111.560021
+    },
+    "via": [
+      {
+        "lat": 35.378061,
+        "lng": -111.578923
+      },
+      {
+        "lat": 35.53181,
+        "lng": -111.540961
+      },
+      {
+        "lat": 35.721948,
+        "lng": -111.484454
+      },
+      {
+        "lat": 35.787806,
+        "lng": -111.451371
+      }
+    ],
+    "end": {
+      "lat": 35.843116,
+      "lng": -111.434274
+    },
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/grand-canyon-south-rim",
+      "https://azdot.gov/about/historic-and-scenic-roads/list-historic-roads",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+      "https://www.az511.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Leaving Flagstaff - Flickr - brewbooks.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Leaving_Flagstaff_-_Flickr_-_brewbooks.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Leaving_Flagstaff_-_Flickr_-_brewbooks.jpg",
+        "attribution": "brewbooks from near Seattle, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Open high country north of Flagstaff — brewbooks from near Seattle, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "Cameron Trading Post, Az 9-2008.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Cameron_Trading_Post%2C_Az_9-2008.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Cameron_Trading_Post%2C_Az_9-2008.jpg",
+        "attribution": "Don Graham",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Cameron Trading Post beyond the ride endpoint — Don Graham, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 69.32,
+    "durationMinutes": 52,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "distanceKm": 69.32,
+      "durationMinutes": 52,
+      "polyline": "avcvEz`|gTAAoGiFuD_DaCuBsBeBq@o@_CsBaBwAeA_A_BwAwEmEqCeCkGyF{KuJwDoCiAu@kCmAgE{AqG}B_Bi@{Ak@mDqA[KqI}CiBo@wBw@aA]y@YiAe@_Be@wEcBuDuAmBg@sASeCYsPoAqTaBcFa@}BG}EEwKJG?wCFiBBkKHm@@mIJuMPkDDeIJwMR_OFs@@qA@wA@qDCgVSgDAkDAeEEkJBkFAeC?mDBqJPsH@wF?wJA}C?yE?sBBeBPqARyAb@oBx@eExBsBhAcCnA}BjA{@f@w@b@yLhGe@VuFdCmClAiC~AkB~ByA~AUXg@t@e@r@Y^eCdDkI|KqQzVi@t@[JQVyDbFgCfCsC`CyB~AwEfCgOjH_Bx@cBxAcBnB}@|A_A|BaBdEgA~BiAdBmA|A}AnAeCpAcA^iATwDj@ggA|OgGdBuPlHuP|HaQbJkGnDuGbDq@Z}JnEcCr@}BXsBDeBC[GeWcE}U}Dk\\qFoU{DyWkE}NcCeo@oKu@Mqf@eIcZ_FuIyAcKcBa[gFca@{GiIsAqPoCuRgDwY{Eoc@oH_J{AuWkEw@OYGkGeA{Eu@kTqD_G{@uQcBaa@kDeRaBmLaA}CWsUuBuFc@gDYmGi@kGi@{CW_C_@aB]eCu@oBs@iBm@w^cMeJcDcRyGyVsIqDoAob@aOaDs@kCYeBSmJg@gH]gCSwEc@uDk@}F{@iF{@wHkA_K_BwLgBkBYmGaAgJcAeD[wBOyKeAkEq@sIsA{WaEuKaBeHeAsMoBePgCoRuC{GcAcS}CsPiCuQoC_IqAyQoCkQoCeRsBwIaAiQoBgN_B_^_EeFk@{Fq@IAmEg@_KiA{QsB_QqBuPkB}NaBeQoBwPoBgQqB{MyA{PmBsJgAsGu@iCY{Fq@}PmBgQqBwOgBkHy@iPkBeQoByKoA_N{AqHy@uHcAiGgAwKwBwPaD{A[wFgAqAWoL{BqP_DeQgDmPaDcQeDmP_DqQkD_QeDiQgD}MkC}Dw@}PaDgEy@eFqAuCcAgDuAkDeBcQyI{PuI}PwIwHyDiGoDcQqKcQsK}PmKeQsKmOoJwIwEkF_CUIqPiG}PcGkQkG{PcGaQiGaPyF_A]oG}BiFmByMuEmE}A_FgBgBm@yEcByHoC}JmDyBy@sJeD_TsHqHkCcBe@sCw@oOqDePwDgPwDoHeBkI{BwG}BaDoAmFcCqH{DqG}DyG_FyE}DiP_OgGeFuHoF_HeEaBy@{C{As@]eIiDcM}DiLgCkL{B_GmAqIkBaJkBmMiCaPeDqFgAwBc@wQuDmKsBgJ}AoCe@yKgB_R}CuCe@kDi@qCe@iPqCsPoCuOiCwIuAcFy@gB]uAi@eJgCsP{CeIsBoFiBKE"
+    },
+    "details": {
+      "shortTitle": "Flagstaff to the Cameron approach on US 89",
+      "subtitle": "US-89 — Northeast Flagstaff to South Cameron approach",
+      "region": "Coconino County, Arizona",
+      "highway": "US-89",
+      "state": "AZ",
+      "surface": "paved",
+      "difficulty": "Easy",
+      "roadNotes": "Stay on US 89 and finish south of the SR 64 junction. Check AZ 511 for wind, ice and closures. Respect Navajo Nation access rules and use designated stops.",
+      "waypoints": [
+        {
+          "lat": 35.2498,
+          "lng": -111.560021
+        },
+        {
+          "lat": 35.378061,
+          "lng": -111.578923
+        },
+        {
+          "lat": 35.53181,
+          "lng": -111.540961
+        },
+        {
+          "lat": 35.721948,
+          "lng": -111.484454
+        },
+        {
+          "lat": 35.787806,
+          "lng": -111.451371
+        },
+        {
+          "lat": 35.843116,
+          "lng": -111.434274
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arizona/grand-canyon-south-rim",
+        "https://azdot.gov/about/historic-and-scenic-roads/list-historic-roads",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/ADOT_2025_All_Roads_Network/FeatureServer/6",
+        "https://www.az511.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Northeast Flagstaff",
+      "endName": "South Cameron approach"
+    }
+  }
+]
