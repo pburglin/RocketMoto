@@ -174,6 +174,32 @@ async function runViewportCheck(browser, width, origin, riderA, riderB, nonce) {
     console.log('PASS ancillary startup',width);
     await pageA.goto(`${origin}/search`);
     await waitForExploreSettled(pageA);
+    // RM-101. Submit a map correction on the disposable local stack only.
+    const result = pageA.locator('.explore-card-slot a.route-card-media').nth(width === 390 ? 0 : 1);
+    await result.waitFor();
+    const detail = await result.getAttribute('href');
+    assert.match(detail, /^\/routes\/[a-f0-9-]+$/i);
+    await pageA.goto(origin + detail);
+    await pageA.getByRole('button', { name: 'Propose map correction' }).click();
+    const map = pageA.locator('.map-shell .leaflet-container').first();
+    await map.scrollIntoViewIfNeeded();
+    await map.click({ position: { x: 90, y: 160 } });
+    await map.click({ position: { x: 140, y: 190 } });
+    await pageA.getByText(/2 placed/).waitFor();
+    await pageA.locator('#correction-note').fill('Synthetic correction test');
+    const submitted = pageA.waitForResponse(r => r.url().startsWith(LOCAL_SUPABASE_URL + '/rest/v1/route_reports') &&
+      r.request().method() === 'POST');
+    await pageA.getByRole('button', { name: 'Submit correction for review' }).click();
+    const res = await submitted;
+    assert.equal(res.ok(), true, 'Report response ' + res.status());
+    const payload = res.request().postDataJSON();
+    assert.equal(payload.route_id, detail.split('/').pop());
+    assert.equal(payload.user_id, riderA.id);
+    assert.match(payload.details, /Synthetic correction test.*Proposed points \(2\).*Deviation check/);
+    await pageA.getByText(/Correction proposal submitted/).waitFor();
+    console.log('PASS two-pin correction', width);
+    await pageA.goto(origin + '/search');
+    await waitForExploreSettled(pageA);
     const bboxA = await applyQueryAndBounds(pageA, queryA);
     assert.ok(bboxA, 'Rider A bbox should be set');
 
