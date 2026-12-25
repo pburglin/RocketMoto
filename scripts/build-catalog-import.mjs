@@ -8,6 +8,11 @@ import { auditDecodedPath } from './catalog-reconcile.mjs';
 import { decodePolyline5, haversineMeters } from './catalog-corridors.mjs';
 import { parseCommonsUploadUrl, sanitizeWikimediaFileUrl, sanitizeLicenseUrl } from './commons-credits.mjs';
 
+const PHOTO_MINIMUM = {
+  AZ: 2, CA: 2, CO: 2, NV: 2, UT: 2,
+  FR: 1, GB: 1, NL: 1, MA: 1, TR: 1, CN: 1, ID: 1,
+};
+
 function check(condition, field) {
   if (!condition) throw new Error(`Invalid ${field}`);
 }
@@ -50,7 +55,7 @@ function reviewedRow(row) {
     'roadNotes', 'distanceVerifiedBy', 'startName', 'endName']) {
     details[field] = text(row.details?.[field], `details.${field}`);
   }
-  check(/^[A-Z]{2}$/.test(details.state) && details.state === row.state, 'state');
+  check(Object.hasOwn(PHOTO_MINIMUM, details.state) && details.state === row.state, 'state');
   check(Array.isArray(row.details.sources) && row.details.sources.length, 'sources');
   details.sources = row.details.sources.map(source);
   const { elevationProfile, elevationSource, elevationSourceUrl } = row.details;
@@ -89,8 +94,7 @@ function reviewedRow(row) {
   const tags = row.tags.map(tag => text(tag, 'tag').toLowerCase());
   check(new Set(tags).size === tags.length && tags.every(tag => /^[a-z0-9]+(?:[ -][a-z0-9]+)*$/.test(tag)), 'tags');
 
-  const minimum = ['AZ', 'CA', 'CO', 'NV', 'UT'].includes(row.state) ? 2 : 1;
-  check(Array.isArray(row.photos) && row.photos.length >= minimum, 'photos');
+  check(Array.isArray(row.photos) && row.photos.length >= PHOTO_MINIMUM[row.state], 'photos');
   const seen = new Set();
   const photos = row.photos.map((photo, order) => {
     const url = text(photo?.url, 'photo URL');

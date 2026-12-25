@@ -8,6 +8,11 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### UK rehearsal · 19:22 Arizona
+
+- RM-002, 003. [Four Scottish routes](catalog/README.md#scotland--december-24-2026) passed duplicate checks, road and photo review after removing three U-turns. Local Supabase inserted four rides, four stages, four caches, four photos and twelve tags. Repeat inserted zero. The UK count remains 21 pending live verification.
+- Chrome at 390 and 1366 px displayed each credit, preserved all five stops per Maps route link and exported all 5,193 GPX points in order. 363 tests passed with typecheck, build and whitespace checks. GitHub main and Netlify both report ac95b336. Supabase project access still unavailable through CLI.
+
 ### France rehearsal · 19:17 Arizona
 
 - RM-002, 003, 107. [Two French roads](catalog/README.md#france--december-24-2026) passed the route, duplicate, license and local import checks. Live count stays 23 pending publication. New IGN elevation estimates include linked attribution in ride briefing. Local Supabase inserted two routes, two stages, two caches, six tags and two photos. Repeat added zero.

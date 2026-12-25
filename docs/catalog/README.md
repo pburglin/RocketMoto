@@ -83,3 +83,18 @@ node scripts/catalog-ign-profile.mjs --input docs/catalog/france-highways.json -
 ```
 
 D290 yielded 184 samples and D559 yielded 90. Maximum offsets to height-bearing segments were 3.05 m and 2.47 m respectively. Rerunning on the reviewed batch with the same local road extracts produced identical JSON. [Pont d’Arc by Mboesch](https://commons.wikimedia.org/wiki/File:Ardeche-pont-d-arc.JPG) and [Corniche d’Or by Céréales Killer](https://commons.wikimedia.org/wiki/File:Corniche_d%E2%80%99or%2C_Esterel.jpg) were checked visually. Individual credit and license URLs are in the batch.
+
+## Scotland · December 24, 2026
+
+[Scottish batch](scotland-highways.json). Four GB rides, four stages, four road caches, four credited Commons photographs and twelve tags. Reuse the recheck and dry-run procedure above with this input and new output paths. The UK total stays at 21 until publication and verification.
+
+Compared each calculated path at 100 m intervals with matching ROAD_UID features in the [Scottish trunk roads layer](https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2). Each driving result reported a single road number. These rides use sections of the linked motorcycle routes. Check [Traffic Scotland](https://www.traffic.gov.scot/) before departure. The static road layer and ride accounts do not establish current access.
+
+| Rider reference | Route length | Samples | Maximum offset | GPX points |
+| --- | ---: | ---: | ---: | ---: |
+| [A86, Newtonmore to Spean Bridge](https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/north-east-scotland/ride/a86-newtonmore-spean-bridge-loch-laggan) | 57.38 km | 573 | 11 m | 1,412 |
+| [A87, Invergarry to Kyle of Lochalsh](https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/highland-scotland/ride/a87-invergarry-kyle-of-lochalsh) | 78.19 km | 780 | 18 m | 1,852 |
+| [A85, Tyndrum to Oban](https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/north-east-scotland/ride/a85-tyndrum-oban) | 54.68 km | 546 | 11 m | 1,552 |
+| [A835, Gorstan to Braemore Junction](https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/highland-scotland/ride/a835-tore-ullapool-ledmore) | 28.57 km | 285 | 11 m | 377 |
+
+Moving the shaping points onto through roads removed two U-turns from the A87 and one from the A85. The A835 starts north of the [Loch Garve works](https://www.traffic.gov.scot/travel-news/projects-and-events/a835-loch-garve-major-works-replace-retaining-wall) and finishes before the A832 turn at Braemore. Comparing with 359 public paths, eleven earlier proposals and one another found only 250 m of proximity to North Coast 500 West at the junction. All four image subjects were reviewed visually. The batch includes individual author, file and license links.

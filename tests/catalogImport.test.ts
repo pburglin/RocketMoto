@@ -108,6 +108,7 @@ const expectedBatches = {
   'france-highways.json': { routes: 2, photos: 2, tags: 6 },
   'nevada-highways.json': { routes: 5, photos: 10, tags: 15 },
   'nevadasr225.json': { routes: 1, photos: 2, tags: 3 },
+  'scotland-highways.json': { routes: 4, photos: 4, tags: 12 },
 };
 
 function readBatch(name: string) {
@@ -120,13 +121,34 @@ for (const [name, expected] of Object.entries(expectedBatches)) {
   });
 }
 
-test('French routes require at least one photo per route', () => {
-  const rows = readBatch('france-highways.json');
-  for (const route of rows) {
-    assert.equal(route.state, 'FR');
-    assert.equal(buildCatalogImport([route], owner).counts.photos, 1);
-    assert.throws(() => buildCatalogImport([{ ...route, photos: [] }], owner), /Invalid photos/);
+for (const [name, code] of [['france-highways.json', 'FR'], ['scotland-highways.json', 'GB']]) {
+  test(`${code} reviewed routes require at least one photo each`, () => {
+    for (const route of readBatch(name)) {
+      assert.equal(route.state, code);
+      assert.equal(buildCatalogImport([route], owner).counts.photos, 1);
+      assert.throws(() => buildCatalogImport([{ ...route, photos: [] }], owner), /Invalid photos/);
+    }
+  });
+}
+
+test('only supported international codes allow a single photo and unsupported codes always fail', () => {
+  const [row] = fixture();
+  const generate = (state: string, count: number) => buildCatalogImport([{
+    ...row, state, details: { ...row.details, state }, photos: row.photos.slice(0, count),
+  }], owner);
+  for (const code of ['FR', 'GB', 'NL', 'MA', 'TR', 'CN', 'ID']) {
+    assert.equal(generate(code, 1).counts.photos, 1);
+    assert.throws(() => generate(code, 0), /Invalid photos/);
   }
+  for (const code of ['AZ', 'CA', 'CO', 'NV', 'UT']) {
+    assert.equal(generate(code, 2).counts.photos, 2);
+    assert.throws(() => generate(code, 1), /Invalid photos/);
+  }
+  for (const code of ['ZZ', 'UK', 'US', 'DE', 'gb', 'constructor', '__proto__']) {
+    assert.throws(() => generate(code, 1), /Invalid state/);
+    assert.throws(() => generate(code, 2), /Invalid state/);
+  }
+  assert.throws(() => buildCatalogImport([{ ...row, state: 'GB' }], owner), /Invalid state/);
 });
 
 test('RM-001 and RM-002 combined reviewed catalog preserves route details and unique photos with runtime Commons credits', () => {

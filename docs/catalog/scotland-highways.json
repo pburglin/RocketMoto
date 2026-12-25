@@ -1,0 +1,402 @@
+[
+  {
+    "state": "GB",
+    "highway": "A86",
+    "title": "Loch Laggan on the A86",
+    "description": "Cross the Highlands west from Newtonmore. Stay on the A86 past Loch Laggan and Roybridge to Spean Bridge.",
+    "accessNote": "Check Traffic Scotland for roadworks, closures and winter conditions. Use signed lay-bys for stops.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/north-east-scotland/ride/a86-newtonmore-spean-bridge-loch-laggan",
+      "https://www.traffic.gov.scot/",
+      "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2"
+    ],
+    "photos": [
+      {
+        "title": "A86 and Loch Laggan - geograph.org.uk - 1872670.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/A86_and_Loch_Laggan_-_geograph.org.uk_-_1872670.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:A86_and_Loch_Laggan_-_geograph.org.uk_-_1872670.jpg",
+        "attribution": "Steven Brown",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "A86 and Loch Laggan — Steven Brown, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "start": {
+      "lat": 57.062155,
+      "lng": -4.13308
+    },
+    "end": {
+      "lat": 56.894097,
+      "lng": -4.91262
+    },
+    "via": [
+      {
+        "lat": 57.013603,
+        "lng": -4.284854
+      },
+      {
+        "lat": 56.931008,
+        "lng": -4.529419
+      },
+      {
+        "lat": 56.889096,
+        "lng": -4.788816
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 57.38,
+    "durationMinutes": 45,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 57.38,
+      "durationMinutes": 45,
+      "polyline": "q}g{IzffXr@lCHXd@rAb@rAXj@JVPZJN\\f@X\\bA|@n@b@pA|@f@`@j@f@^ZvChDvAxBjA|C~B~IPp@Nl@Pj@Nh@Nf@Nf@j@`Bz@|BjBdF^|@^r@pBvCtAxBhAhBfAdBjAnBbAxBpHvQtAfD\\|@x@rAfHhKv@nAz@zAVl@d@v@Xb@n@~@tAdBhCfDzB|CrAlB|AvCfC`FfC`Fl@|@z@jAlAnApF~EnB`BvAtAr@|@r@|@t@tAnBrFtAbFn@bCzAbGbChJrCxHn@nCn@`Eh@nEj@zGh@nErAvFhAzHZjDJlDN|Bb@hAv@hAPXL^T`ANlANvAP|@VjA^nAz@rBf@|@h@t@`Az@z@VxAXxA\\p@JpCh@nCb@xAO|@Ij@Rd@PvAtAbB`BdEpEHNrBfDpBhDzAnCt@bBN`@FXF`@Bt@C~HGfE@r@FrADhAB|ADdDJxEDvAAvAKnCG~@CbA@vABjAHz@Z|BJt@Br@?~@CfAIbAErA?p@@h@J`BBfA?nAGvBOlDKfCAfA@xGC`BApB?\\BpABpEB`CFpBHnALjARdBNv@VtAz@vDPpAHt@JfAB|@Bv@ArCAfD@`ADn@Dj@Ll@Ld@Rj@hIrQDJPVDDd@~@FJ|BzEj@~@pBzB^h@dBrEZvAhBrRFp@Dl@X~CH~@B~@Af@I|@e@|B{@`DQt@O`AI~AG|BGdCAhBDrBDtAJzDBlBBzE?dNBlOAjAEtBK|DY~HOvBAPKl@w@fDWjAIn@Gb@Cl@Av@CrAIvDIlAKtAKjAGpAIpCM|CI~A?t@BhAD|@H`CFrC?xBm@pa@A^?LOl\\C`BClAQhDCr@?t@@f@Fr@Jz@LbANxAZxEBr@?`@?t@CpAAV?\\Bb@BZF\\JVJRNPNNh@X`Bz@t@Xb@D\\?j@AVAb@Cf@@n@Hd@F`Db@|C^fEj@l@HPBXAp@Rd@ZTRT\\N\\HXFNRh@ZjARnAVbCNzBBj@DjA?|@C|BItDAv@Ax@Ch@Ep@In@Kn@o@~CMt@Ed@Gz@At@?~@@`CD|BFbBJ~ATlCV|B\\pCd@fD`AjHfA|HhAdGpBnMd@fCbCzLl@hDTtARfAXpA`@`AV`@v@|@dBnBx@x@XRXNZLrAXhAZd@Pf@V~@j@|ChD~@l@jAf@pC`A|An@|@n@xA`BJLrDhEnAzAb@h@\\d@fBlC`AnAv@fAxE~EbArAd@|@`@`ApAlDx@~Az@|@|@x@l@v@rCzDd@l@t@p@`@ZfAl@~BfAlAb@p@NbAXh@Lr@\\v@b@j@P^@zBW~@AfAPl@ZPNFJPTNTHPFRH\\Nv@N~A@FRlDP|ANl@Ph@Tb@Xd@r@t@d@p@Xt@Vz@ZzA\\dBRlAPnADt@Bx@BxAFrI@z@D~@JdABNP|@`@hA\\r@hAfB^|@T`ADfABrAE`EA|BF`CLpBPbBRbB\\pBbDfRhBpKhBpKlCxOZjBZdBHd@@LXdBjBhMf@lDn@bEVhBJl@HjADx@Fd@Np@`@lAfArDLr@Fx@@v@GdAGdAK|AArAFbDB|@GrAM|@U~@}@vBiAfDYhAM|@Cp@@h@Br@F|@XlBZjAVt@~@~A~B|Dx@lAZd@d@n@tG`Gx@bARh@Ld@h@bELt@N`@L^RZ\\f@XZr@~@\\p@Vn@b@jB\\rANd@R\\\\X`Ad@l@x@f@nApBfFVdARnAf@tBh@pBFbA?vAIr@Up@Wd@u@fA}@bBg@jAQjAY|C?DWxF?bD?z@Er@_@~DKbBA|BDtFLdBPzANdAHhACbAUxAWzAOlCC~BDfFP|EN|Dx@jMXnEFlBDtCHjBNlANx@l@lBr@bCPrADnAOzFCtKXxR@hAKdAQt@I\\UbAOdAIpAJnA^lAVb@vApBp@f@dBZh@Zp@t@hAlBV|@RfAHzADlBJzHX`KF~AHfANxAvBbM^hCZbDPnDJhDNtCV|C^fDZdA^v@|KjN|BfF`AbBn@xAb@lBL|AFzAJ~@Jl@^tAb@`Ad@xA`@~BP~Ab@vDx@bJHl@PbAVt@tAjBx@|Ad@jAFj@Bh@AnAC`CDd@Hj@h@xAr@xAhEnFf@l@^t@h@dB`@fBz@xE\\tA^xALhADdCHn@Pz@|AdGXv@`ApAfAxAt@vB\\`BPbBL|EVjD|CpUVfBTfAfBnFfCfLTnAJbAPzFZzFxAfMf@pEZzDFdADbCDx@LvAvBlLbArHnAxFl@tCZ|C^nG|@rJPzA`@`BDPh@fArBhCbBrCFHvDnGhFlId@v@pAhBxBnB~IvDrBhBpAvBj@nAh@rAp@|Bl@dCrAbGl@`Bl@tAj@bAh@t@t@x@z@z@hA`A|@|@x@z@r@|@tBhDhA|BjBpEzFvSlCpJvAvDxAhCbCtCbHhG|B|CdBjDdAdCj@|AdB~GhAxGbBzIbDxKDN@F|AnHj@fDXlCPnCJ|DBhEEvD?pDF|CPxCl@pEZhBj@|BtArDxBvD|@vAz@`BnEdKhVhi@jE~JlFnNx@xBxJzVjCnFjKhP|DlG|@dCf@~AVz@rAbHlAtHrD~TfAhHHf@NjA^nDLdBJtBDxAFvBBbDHnKBlEB`AJtBLhBP|AV|Bb@fCd@fCp@vDjCnN|B|KvB|JjBlIz@fDHb@bBfHrBlInBtHh@lBj@jB^hAd@pAv@fBdA|B|ArDh@zAZ`Ah@nBjClKjCnK`@lB^pBn@jEd@|Df@bF`@pETbDRtDXtFh@lQXrJB~BAxAGdBWzFA|A@bA?HLrBf@fHP~Bx@`LLpBBjC?bGBfAJpCV`EX`H@nAB|BCxZ@zAD|ABr@DtAPzBVfBJn@n@hC^hBRvAR`CZvC\\dC^dCb@pCL~@RbAXhARj@Rh@Vl@dAlBb@~@Rh@Rn@Lx@T|A^bEr@rHt@`IXfDFx@VtEVzEJfBLjBJz@Pr@H\\b@hAXp@\\~@d@jA^dAV|@VhAF`@VvAbApIFj@Hj@R~@Rl@Rd@Tb@v@bA~D|DfAhA\\d@^j@\\p@N\\Pn@Nz@Hr@LjAFhANjDVfIDjC@fB?nE@xAHnAPxA\\bCJhAFjA?~@C~@I`Bo@lNOpDAdA?fAFpALbBd@tEd@xDh@nDd@~Bj@xC^nB~@xEh@dDVfCBv@@|@AzAUpI?lA?^DpBDnATbEJ`BDdAF`D?pE?l@@xBHvBFhAPjA^vATx@pAnDZ`AVt@H`@Jh@Fd@Df@@\\?TA`@CTE`@G\\On@Up@Yp@w@hBkApCkArCe@jA_@pAWjAWhAi@zCg@zCcChOKv@Gj@E^Cb@An@Ab@@l@@h@FfAHvADdA@hAAdAE~BElCEtCAjLErCMjEIxCCjAAhA@bCJrELjFDzC@|A@xD?|B@fBDdAFdANfBPdBJv@Lr@TdAt@tCNj@Lp@Lx@F|@PhDBv@Fv@JvAPvAJn@f@pChBnKP`AJfAF`ADhAFlCHvC?fAAh@Ch@Gh@Qz@IZQb@Yt@Q`@Od@Mj@Kh@Gj@G|@ExAG~AGtBGlAEn@M|AQhBw@xGQ`BEt@Et@Ct@ChBAfBAhBAvA?dABv@J`CFbA@j@Af@?`@E`@Eb@O`AWrAg@dCY|AKl@Ef@Ef@Cl@?f@@d@Bd@D^^tCJfAF|@@l@An@Cz@Gv@KfAk@pFMnAgA~JqA`MMpAMjAIbAGz@Ev@Az@?z@FdAHz@Lx@Nt@V|@Rv@Tt@h@`B`AdD`A~CXfATbAHb@LpAJtAL~ATzBP|AJnAFv@Br@HhDDhB@jAAt@Cz@Il@EVEVO^Sh@Wf@CFOZWj@Wn@Ob@Mb@G\\EXG`@CZA\\A`@A^Ah@?|@Ax@Cr@Cl@Ej@Ed@Gf@Kv@K`AGf@C`@Ch@Ap@?bABfBBhABrADr@Fn@Hj@Jf@Pr@X|@Vx@Xr@Rd@N\\T\\VZX\\p@p@\\`@NRV`@R\\d@z@Zr@Rh@Vt@Tz@ZlARr@Tp@Zt@Zt@Vj@hBdE^`AVx@f@`BNn@Pr@NbAHx@Bj@@h@?^?|AA~A@`ABlABdAFzC?r@?j@Ax@Ep@OpCS`Dg@dIInAOxCElAClAKlHCvAAdACl@GdAEv@Kx@Kl@o@bEo@~DKj@Ip@Ed@KrAO`DMfCKpBMpCOpCIjAGp@MdAOx@Kb@Op@UhA[pAaAdE_@|Ag@tBI^GZM|@Gh@G`ACtA@dC@t@At@EnBGrBGdBEbAInAIr@Kr@Mt@Qz@YnACNw@nDYpA_@~Ai@hCi@lCERc@jCUnAKf@Kp@O~@Ed@CTA\\An@A^Bh@Bb@F|@JjATvC`@zE|AzRLxAHpAF`AFpAHvBRzFR`FB`ABz@?f@?l@Ct@CpAAx@?l@?h@Bn@Dv@Hz@HfALpADt@Dv@@j@?r@Ad@?BArBC~AClACt@Ep@G|@SnC[fEYtD[`Ee@rGU`DCTSdCEf@?NIfAKnAEx@GnAKtCQ`EKlCC~@Av@?l@@b@B`AD|@JbBLdCFbAD`A?|@Aj@Ex@Gt@MjASpBM|@Ox@]vAe@`B]dA[fA_@lAUn@YdAOh@Mt@Kt@KhAGdAKpAQ~BM`AObAm@pDs@jEeAtGy@`Fw@xEQrAMjAQzBShCKxAEx@Ez@E|AOvFSpGChAChA@v@@dADzCDlD?bA?z@Er@Eh@Iv@O`AMp@SnAIv@Gl@Ez@C`AEfAElAGnBCrA?tA@z@Bx@DbAFz@@^TbCTdCNdBThCb@|ETxBn@rGh@jFFp@"
+    },
+    "details": {
+      "shortTitle": "Loch Laggan on the A86",
+      "subtitle": "A86 — Newtonmore to Spean Bridge",
+      "region": "Highland, Scotland",
+      "highway": "A86",
+      "state": "GB",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Traffic Scotland for roadworks, closures and winter conditions. Use signed lay-bys for stops.",
+      "waypoints": [
+        {
+          "lat": 57.062155,
+          "lng": -4.13308
+        },
+        {
+          "lat": 57.013603,
+          "lng": -4.284854
+        },
+        {
+          "lat": 56.931008,
+          "lng": -4.529419
+        },
+        {
+          "lat": 56.889096,
+          "lng": -4.788816
+        },
+        {
+          "lat": 56.894097,
+          "lng": -4.91262
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/north-east-scotland/ride/a86-newtonmore-spean-bridge-loch-laggan",
+        "https://www.traffic.gov.scot/",
+        "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Newtonmore",
+      "endName": "Spean Bridge"
+    }
+  },
+  {
+    "state": "GB",
+    "highway": "A87",
+    "title": "Loch Cluanie and Glen Shiel",
+    "description": "From Invergarry follow the A87 through Glen Garry, past Loch Cluanie and down Glen Shiel. Continue through Dornie to Kyle of Lochalsh before the Skye Bridge.",
+    "accessNote": "Check Traffic Scotland for roadworks, closures and winter conditions. Use signed lay-bys for stops.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/highland-scotland/ride/a87-invergarry-kyle-of-lochalsh",
+      "https://www.traffic.gov.scot/",
+      "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2"
+    ],
+    "photos": [
+      {
+        "title": "A87 along Loch Cluanie - geograph.org.uk - 2399225.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/A87_along_Loch_Cluanie_-_geograph.org.uk_-_2399225.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:A87_along_Loch_Cluanie_-_geograph.org.uk_-_2399225.jpg",
+        "attribution": "Steven Brown",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "A87 along Loch Cluanie — Steven Brown, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "start": {
+      "lat": 57.069949,
+      "lng": -4.810581
+    },
+    "end": {
+      "lat": 57.281201,
+      "lng": -5.70884
+    },
+    "via": [
+      {
+        "lat": 57.15021,
+        "lng": -5.03817
+      },
+      {
+        "lat": 57.19563,
+        "lng": -5.38939
+      },
+      {
+        "lat": 57.2642,
+        "lng": -5.50183
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 78.19,
+    "durationMinutes": 62,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 78.19,
+      "durationMinutes": 62,
+      "polyline": "ini{Ibqj\\Al@DfADt@JtAh@~E~@nIZ`CDR\\dCh@dD|BhK`CrKjAlFPr@~ApGxCzM`@hBX`BPlBHjABtAAvAIdBUrBUpAYjA[x@]t@e@t@o@r@q@b@y@^u@Po@B{@Gy@Ms@YsB{@gBq@gBe@QG}@Ou@AaA@w@Zu@h@e@f@a@d@e@l@e@l@o@~@kB|BWX{@t@g@b@oCnCa@p@OZO^]hAWxAStCOlCm@lGYpCWlA_@fAm@pAo@`A_Az@eAf@eDz@}@`@m@d@o@|@u@bBuA~DiBnFyAbFuAdFg@fC_@hCKvB@vBFlBHbA~A~NJbBD`B@fBEhBMfCOxAUhBOx@]xAe@|Ao@tBi@~AeAdDoA~D_@zA[vAQtAG~B@`BBp@Bn@RbBVnBl@fC`AlCxB`F\\`A^vAPrANvABlABtA?nAI`DM|EIdFBfG@tGGhHMjFGbB]rG]tF_@tG_@hHKzDEdD@fNKlEYfFg@|E]rDCl@Av@?vAD`AX|ELlBBnACjAE|@SnAOr@Wp@c@v@i@x@cA`B[`AOt@Mt@El@A|@?`BD`CFbEJbFDtAJrFJrFG~AM~Aq@hFIlAGtAAvB?dDFvCTfCxAjKXhDRzHH~B|@vHJ~AX~GL`G?pCIhCQxCi@xFQrB]zFa@dLa@pKIjBCbCDzAFvBPxGFdAFdAn@nFl@`Fj@~ETlB\\nCRtBJnBBfBBpE?|F?fK@vN?xC?tHGdCQlBMfAUzBi@dE]zAq@fBm@hBo@pC}@dFsBdIu@~Bs@jA}@p@_B`@kAd@}@z@[j@W|@SfA[zCMjAq@nDoBtH[dBGr@EfA@`AJdBv@bGLfAF|ABvAGrA[xDi@fGEhB@tBH`CNpDDvD?lBEjBOpB]lB]fBc@vA[p@]b@k@Xi@ViBRa@Lk@\\_@\\a@f@_@|@m@nBu@xBoCxFcCdF[b@uBdCc@t@Yr@W`AUtBOhCYlGSnDW~B[jBm@`D]jAu@rAw@v@}@p@oBrA{@\\o@HeAAmAFoANoBNg@Cw@Gq@Ug@Wm@i@eAoAgBgCiBqCcAcBkAeCo@sAsBsEsBgEsBuCaDoEyAeB{AuAaHyFmA}@q@S_ACqBZs@As@S_A[uCgA{DwAkCaAyAe@}@M{@AoA?{Cb@eAJw@A{@IoAUu@Ok@a@g@i@u@cAwAgBkBeCaBwBcC_DcCcD}AuB_BoC_BuDgB_G{@sCaAsCs@_BoCsFo@aAu@w@s@a@mAg@qAw@eA{@eBwAi@q@]o@]gAg@mCoAsHk@_DUkAa@qAe@u@[_@_BeA_BcA}@y@g@_Aa@cAc@iA_@{@[g@c@e@YQs@[yAg@iAk@_Aw@}@kA_BuCm@qAo@oBg@eBi@cBo@mAe@g@g@]i@[c@Ss@g@s@q@u@mAi@eAcAsBi@u@c@a@y@a@oAQ_AEy@OoBs@cC{@}B{Ay@]_CiAaD_BqAcA{AmAcAq@g@Oe@Ig@Fe@TYTQX_@|@]tAUdBSrBYpCOfCMhBQpAY|@]r@g@l@{@v@k@l@y@l@k@N]Dy@D_BFy@Bk@Na@NYH[L`@`Fj@vHn@nMRbFRhEFfBBnC@~BAfAEvAG|AIbB_@lFMrBGbBIdCQnGCxA?nABvABz@FtABl@LxALdANhALr@XxAf@vBVhAThAPlALx@Fh@B`@LfBJ~BBbB?bACbACx@ErAK~AK~@OpAIf@G^Oz@YnAe@vB[rAMl@EXMv@Il@In@Iz@Gn@GtAE`ACnAA`A@`A@fABx@JdE@`A@l@@|AAvACxAEtAEz@Er@Ch@KhAI~@OvAQtAQjAUzAUbBOjAO~AGr@IlAGz@GpAElAEpAEnBEpBAf@G`DIrCEhBK|CY|D_@tD_BbKG^a@rCYnCMzBEpBAnCFdDNpEFpA?rB?f@K`HOvCSvE]jHGhCCrCHlDJ|F?jBCnBU~DUnCa@tCcA`Iu@hGWbEInDAhCAdBChBCbAElAIbBItAOhB[vCYtCMjBEv@Ct@C~@At@?~@?pABfABv@D~@FhAD^NdBJt@VhBv@vEb@bCrAdIv@rE`@`C`@hCPhAVrBXpCJpAN`CPnCLxBNjCHzANpCR|CHjBDfABv@@dAB`B?~AAxBAz@KjDC|@OdFItCE~AE~ACnAAvB@f@@b@BfAFpAFfAHdAHt@PxANz@b@|BRv@Pn@Zx@Tf@RZNVRVJJPR^Vb@TTHVHb@Jb@FtCVf@JZHPF`@RVNXVRRRZHHJTJRTl@Vz@R`ATvALhAJnAJzAFfBBbB@tAA|AG`NAn@CdCEfEGtDKbFObGIdBGhAMnBObB[bDYzBQlAo@vDm@nCm@~BiAtDk@zA]`Aq@xA{A|Ci@dAm@tAUl@_@pASx@UbA_@jBUtAQbAGh@OlAGl@MnAIfAMpBG|AEjAAr@CvAAdC?r@A`@?h@@|@B~@FhBRpDV|DF~@J`BPhC\\bFLpB\\tFPvCFdABj@Bv@?l@?r@?d@A^Cv@Cn@Gn@Il@Mr@Mj@Oj@Sn@Sj@Uj@a@~@]p@kAbCQb@Sj@Sv@U`AM|@Gh@Gr@Et@Cp@G|BCvAExAEr@K~AGf@In@GZGZKb@M`@k@`BM\\Q`@}@xBgApCcAbCsAbD]x@k@xAoAfDwBdGk@bBi@dB]pA_@zAS|@On@O|@WxASpAWpBYdCUnCCh@CZOpCYtIIzAK~AOhBQxA[vBc@pCoAlIYnBQ~AS`BSjB_@hDYhCUvB]pC_@xCa@zCe@fDe@bDq@lEgAtGo@hDwAlHm@tCi@`C_BzG}AfGk@vBc@jBUbAUrAOdAEh@M|AI`BAp@Al@?z@?jENdHh@dI^bD^jCPdA\\jB`@pB`A~DXlA~BjJp@rBRh@`@~@z@jBj@vAh@zAXbA`@lBRbATdBV`CRrCBlA?hAElAK`AO`AQ`AS`Ai@xCIh@G|@Ev@Ar@?r@DzA@JNbEFfABh@D\\B`@DRDRPt@Pj@Xp@NXT\\nAjB~@~AVj@Zt@v@~BxAnE\\fARz@Jl@N~@Fp@Ft@Dt@FlBF`EDlDAdCCjCGpECzB@vBH|AJzAXpB`@nCRtAL`BDhB?dAKlEGjEDxIHrMAxDEpEItJAtB@nCHvEFjDFrAZvGDx@NzCFdBDhBBxA@pADbB?f@@\\DjBBjB@z@?tAAz@E`BIfB[lFCxBFbCTbCRnAz@pDhAxDZhCDjG?vECdIEzH[~Eq@zDu@|BOd@o@pC[jDMvFIvCYhB_@|Aw@~Bo@bDi@tEm@dE{@pC}A~BmA~Ai@~B_@vBo@fFGh@c@~Dg@pGYrEEdDLjCH|ESfDY~As@lBkBpC}AvCaCtHqA|D]tBUrCQ|GIdCQ`CY|Bs@~BgAhBiBpDi@fAs@fAi@`Ao@fAeAbCu@fBm@lBo@lBmB`FkAhD_AlE{@`Fs@|BcAzBuAdDgApDs@lFo@vG[`GYvKSpDe@fC_A~AwApBe@`Ak@tBOfBEpB@rL@pDElD]rCq@tBy@fBiAdCi@lAg@bB[lBI|@GzAB`BFbBb@dFTjDTvBXlBH^~@bDvCtKZhAVfAN~@FfAFdC?hCJvCp@zIl@bIp@zIXbEF`BBxBNrJLtKDjBJtBNrATrAdAjEHZd@fB`@|A`@bBnBdIh@nB^bCT~BLfC@fCAtBGrBKlBUlBYbBYpA_@rAiA|Du@hCk@zBOv@KfACnA@vAHtARtAd@vCXbBRfBD~@@fAEnBKpAW|A]lBwA|Gi@lCo@dC}@|C_ArCwBrGm@nC]lCYrCWpB]hBu@tCu@lCyB~HuCbKyBxHgAzDoAnEOj@Oj@s@~Bm@hBa@|@c@v@e@p@g@p@sD|Dy@~@gBfB{AhB}@tA]r@IPw@dBa@rAYjAi@lCk@vDu@nFQrAW`A_@fA]n@g@h@k@l@cAn@yA`Ak@j@e@h@a@r@]~@Op@Ov@MbAGtAGrBAjBCpAGvAUnAs@vCsA|EqA`FiAdEwAtEcBfD{CrBwE~CqHhBkD`@yC`@oC|AwDlCeHlFi@^{AdAeAl@w@`@iBn@gExAwAl@c@Tq@h@q@j@mBnB_@b@sA~A_CrC_CpCqBxBsBrB{@n@iAj@iAh@cDlAiBj@}Aj@k@Ri@VuAb@uAZoAXs@LqAV}@Ns@LkB^k@Jk@Ng@R]T[Z_@b@_@p@Yn@Sv@Qz@IfAEdAAx@@vA?zBFbCDrBDdC?rCKtBSxA[vA[hAi@pBa@pA]t@e@v@o@n@qClCa@j@Wh@_@fAu@nDc@bB_@lA_@z@i@z@oArAeAnA_@h@a@z@g@lA_BhE{@zBgAjCw@|Bm@rAo@jAy@zAa@v@Yr@Od@Sr@Q|@SzAGv@Ez@QxDO|BQlBMfAQdBMhAAPK|@YbCc@vDS~@Wx@_@p@SVSTULWH_@F_@?e@I[Qi@i@a@u@Uq@cAcEkBkGa@uAaAuBeAeB}@eAiBiBoCiBgBsAeAs@qCmBmAeAwBeCu@iAg@y@q@kAw@sB{@aC{@aD}@}DYqAiAgFMe@_@aB{@oCw@{Aq@eAk@q@iByAaB}@y@m@cAeAu@eAw@cBYi@Yi@cBkDc@o@k@k@s@k@uAa@m@Co@Bw@Vo@VmAbAiApAgA`BmBnC}B~Cc@p@OTi@v@c@l@e@v@k@tAa@vAYnAQbBOzBAlABlBLhBRtAVbBXbBd@dCV~AJl@Hl@TjBNzANpBFbADbADdADbABxBHpIDhF?xCA`AA|@EvAOlCIxAEl@IfA?LUfDIdAIhASpBQbBYvBUzA]tB_@`CW|Ai@bDi@bDMn@a@xBg@bC[fB{@|DiAtFgAtF}@lE{@nEw@fE_ArGcApGW~AKn@o@pEW~A]tBk@~DOlAOpAI|@GdAEp@Aj@GbDAtDBrDC`EK`CQnBS|AO|@Ot@W|@Y`Ak@|Ai@nAYj@k@nAm@nA_@|@{@lB_@t@KRWl@o@zAEJYn@e@jAs@nBk@zAa@bA]v@Yd@]f@[b@SVgBdCoBpCu@hAe@r@KNg@x@w@jAq@jAk@jAQb@Qf@YbAYlAc@lB_@lBKf@[xAKh@e@fBOd@mAxC{ApCgBxCoBnDaAhB_@n@Wf@KPeBpCuApBqArAeCzBwAtAsAdBgAfBoAbCsC~FmDnH{A`D{@`Co@fCm@rCk@dD_@nCYdCi@fF_@tDi@hEg@zCg@rBaAxBq@rAy@hAsBdCwAjBs@pAo@dBo@dCa@tBYdC[rCc@~Ci@rD_AhFc@|Aa@jA}@pBqArCs@rAk@v@y@~@m@~@k@hAUr@Yx@a@|@]h@Y^m@b@]Le@Jk@D{@Do@Pk@b@e@n@]t@i@dBm@xB]t@g@n@]Zi@X}@Ve@Lk@Re@^a@d@]j@a@z@a@v@[b@q@r@_An@QJe@^c@\\e@`@[b@Wj@Wv@S|@UvAQx@St@Wt@i@x@_@\\_@RWF{@RoA\\eBd@_Cz@sBn@w@X]T{@r@u@|@Y\\Wb@c@`AGLM`@[|@a@xAgHhXMh@e@~Aq@hBo@nAk@x@k@n@m@d@k@\\a@Nk@RaAPwBZ_Ep@s@Ls@Xq@\\o@`@cAfAcA~A{@nBuAtEqA`Fu@pCy@zC]pAYxASvAM`AMhBCfAC`A?|@@`AFjBJrBNrBn@pK~@bQvAbURnEFhEB`GXn`@HhUNxKDfCIxH[rMYlMq@~KCx@Ez@?`@?b@?b@@d@N`GZzMR`JBvCA|AEpB{@~KGzAC~B?fJDrH?vD?jAD`ED|C@lCAz@Cz@Er@En@G|@Kz@YjBM`AYdBSbBOtBGnBAlBB`CBj@Dl@JtAvAdPj@jGXdCZdCt@tFVrBJv@^`DJfAHhALtBHvBLvEBz@JzBB\\H|@\\hDNtARrAzAlKRbBRfBNdBLdBTnERnEb@xGb@xGRdDL~CFpB@pB@fBApAE~EGpDe@zYApAI`FAl@K~GAZF~EBfAA`CElCGhDGhDKlCWjEYpEWhEOtBQ`Cc@`Cm@nBSd@o@`Ao@r@aD`DoDlDkClC{@dAe@p@a@v@s@lBSx@Y~AYbCYrDWrDOrBKtBGbBEbB?fC@j@BfADdADz@JtAN~ATxAVxA\\vAd@fBv@zBtJ|V`FnMfCzG^lA\\lAr@lDXxBXnCNjBHzADpGNtFLxE`AtN`A`M~AvTTxEBbDCbFKfFSlD_@rEcAhHgEdX}@bGObCAzADvA\\vCp@pBv@pB|BpDt@dCf@jCDr@P`CFxAL~BFhA@hA@b@AZ?XAd@Cl@E|AAd@?d@@bABl@Dl@D\\D\\RxATxADZF\\BXBVBTBT@X@V@`@?b@?d@?f@EhBMxECz@Cn@C\\CVC^Gb@G`@M`AEXEXCXCTCXCXATAVA`@?N"
+    },
+    "details": {
+      "shortTitle": "Loch Cluanie and Glen Shiel",
+      "subtitle": "A87 — Invergarry to Kyle of Lochalsh",
+      "region": "Highland, Scotland",
+      "highway": "A87",
+      "state": "GB",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Traffic Scotland for roadworks, closures and winter conditions. Use signed lay-bys for stops.",
+      "waypoints": [
+        {
+          "lat": 57.069949,
+          "lng": -4.810581
+        },
+        {
+          "lat": 57.15021,
+          "lng": -5.03817
+        },
+        {
+          "lat": 57.19563,
+          "lng": -5.38939
+        },
+        {
+          "lat": 57.2642,
+          "lng": -5.50183
+        },
+        {
+          "lat": 57.281201,
+          "lng": -5.70884
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/highland-scotland/ride/a87-invergarry-kyle-of-lochalsh",
+        "https://www.traffic.gov.scot/",
+        "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Invergarry",
+      "endName": "Kyle of Lochalsh"
+    }
+  },
+  {
+    "state": "GB",
+    "highway": "A85",
+    "title": "Pass of Brander and Loch Awe",
+    "description": "Follow the A85 west through Dalmally, along Loch Awe and through the Pass of Brander. Finish on the approach to Oban.",
+    "accessNote": "Check Traffic Scotland for roadworks, closures and winter conditions. Use signed lay-bys for stops.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/north-east-scotland/ride/a85-tyndrum-oban",
+      "https://www.traffic.gov.scot/",
+      "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2"
+    ],
+    "photos": [
+      {
+        "title": "A85 alongside Loch Awe - geograph.org.uk - 2955429.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/A85_alongside_Loch_Awe_-_geograph.org.uk_-_2955429.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:A85_alongside_Loch_Awe_-_geograph.org.uk_-_2955429.jpg",
+        "attribution": "Peter Moore",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "A85 alongside Loch Awe — Peter Moore, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "start": {
+      "lat": 56.440806,
+      "lng": -4.726323
+    },
+    "end": {
+      "lat": 56.427747,
+      "lng": -5.461026
+    },
+    "via": [
+      {
+        "lat": 56.4033,
+        "lng": -4.88964
+      },
+      {
+        "lat": 56.38781,
+        "lng": -5.0908
+      },
+      {
+        "lat": 56.42067,
+        "lng": -5.19682
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 54.68,
+    "durationMinutes": 48,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 54.68,
+      "durationMinutes": 48,
+      "polyline": "crnwInbz[g@fEyB`Qs@dFQtAWpAWlA]rA}HfYk@fCi@hDcHnh@y@|H[tDa@`Ec@`Dq@bEa@jC]hDIzAGxAIlBAbAChA?pA?`BBbA@b@Dx@Fz@Fh@TbCH~@Fv@Bl@Bh@DpAHlCHdCBnABnA?n@@n@?N?P@p@@vABpD@dD@jA@tA@z@Bn@DdAF~@H~@Fr@Jz@Lz@Lx@Lp@Pv@Pr@l@xB|AtFvAdFvHpXbApDZhA\\vATbARdALn@Hp@TbBvDdZzAxLTnBTpBRnBTnBVvCZbDn@zH`BtR~D~e@tAdPpAzOPjBTzBRfBTdB^~BXlBhAhHlA|Hf@|C`@nCJl@Ln@XtAr@fDb@nBNx@Nx@LbALbAVzCFt@Fr@Hp@Jn@F^H^FZHZh@nB^~ATlBz@pDr@~B|@vCx@jBx@dAzC~Cl@x@r@bA~@fCxAxEr@fBh@`Av@r@l@d@f@`@`@j@Xj@p@rA~@|Bp@nAfCnEx@|Ar@dAnAlAj@r@|@fAl@x@~A`A~@p@p@t@Vb@Vh@Zt@d@hATl@\\f@`@b@v@n@`An@p@\\ZTTRV\\Zl@d@~@Xd@Th@Nb@Nj@Nt@Hl@H|@Fv@Fx@Hz@Lv@Pr@V|@Tf@NZXZVR`@N^J`@JhAf@xAp@b@RRPVXLTPb@Lj@Lt@Jf@Pj@l@rAdAtBp@vAlAjBxB`DnE`GtFhEtDhHpGtPhA|B`CjDnClFTn@Xz@^~@p@fAv@pA`A~@fAn@dAv@rAfBv@xAh@tAt@jCl@nCbGz_@pAjLp@fDz@zC|CpHr@pBd@tAb@bCN|AHzABbBFtBJfBL`BPbBJfAFbAB|@@nA?bB@~BBdC?bAAv@Ev@Ez@KlAOpAOpAI`AG`ACz@ErAAfA@x@BlAH~BJfDBfA@fA?n@Ax@ElAKfBG~@Iz@Id@Kb@Oj@Sp@Qn@Kp@M~@Iv@E~@Cr@?dA@jADjCFpC@zA?v@An@En@Ev@Iv@Et@Cr@Av@@bADjBDxADbABp@Hr@Fp@Jx@Dd@BZ@^@\\?\\?p@Ct@IpBEfBIpAGp@Kt@Kd@Oh@]hAw@|Be@xAa@|@g@`AQ^MZK`@Kd@Ij@Kv@K`AUdC[pCEl@A^A`@?l@@d@Ft@Hv@PlAFh@Dh@B\\@f@?n@AtACbA?r@?h@Bb@D|@JbAX~BHz@JzANtBDt@Dz@@~@AbAAx@Az@?`ABv@BnABzA@x@AdAErAGz@Iz@QjA{@dH[zBOlAKpACx@An@@n@@h@DpBFrETpKLnHF~ATjDHv@VbCb@bEZ~CDlA?|LCtIE|LB~AFvANrAbA|FXpBRzBHpBJpEJlCHtBH`CJvBFnA\\dIz@vMf@rIJlBTtDJ`BDx@Dv@@V?\\@Z@\\?~@CfBM|FIpEClAAjAAj@?p@@l@@b@Br@@TBTDl@Hp@Fl@RzANtAFv@@b@?`@Af@Af@GlAE|@C~@An@?r@@f@B^Ff@D`@`@hCVbBBVDd@Bb@Dr@@^@^?f@?P?f@Ab@Cz@G`AAJKhAKdAE`@MnACh@Ef@Cr@APAR?HCt@?b@A|@Az@@j@?f@@j@@d@Bl@Bh@FfADj@l@fH^fEj@pGHlAFlABt@@v@@z@?f@Az@Cz@QnCM`BMxAUbDG|@Ev@A`AA~@?~@@bAHpG@nABdABhABf@B^Dh@D`@N`BDh@Dh@Bb@?^@z@Az@Cp@Gt@Kv@G^I`@GVo@zCyAxGeDbO_@dBW~AGt@Gp@m@rJGtAC~@Af@@b@@d@@^Dj@Fl@RpBFj@Dj@B^@`@Bh@@j@?h@?l@Aj@Aj@Cl@Ex@Er@Ir@}@`JIv@Kr@Mx@GZQp@Or@k@`CiBjHy@jDy@dD{@jD]rA_@jA_@fAa@dAe@jAcBzD]v@Uj@m@vAqA|C{AjDu@hBq@~A_@~@Wv@KZI\\I\\Kd@Oz@EXEXK|@I~@E`@Af@E|@AdAAhBAnCCdGA~A@t@@ZB\\BXB^DZJh@DTFTHVFRJRHPP\\fAlBv@pAj@v@d@p@VXZVRNNJHFZXPR\\d@bCdD|@nA|@lArAzAv@x@Z`@V`@Tf@Xp@Zl@P\\X^VV\\V^Tj@ZRLLNNPNZJXJ\\Hd@Df@HlALfDDz@Bb@Db@Fb@Lv@TxAXrBZpBPjANl@Nn@Rf@R^Z`@VTTN^Jh@RRPPN\\d@Rb@`@nAl@jAFFVNb@Z^VV`@P^p@bB^p@p@bAh@r@LTJV\\hAr@zCPr@Lb@Vr@Xh@rApB|BdEv@dAt@hABFv@tAVn@`@dAf@|@Tp@Px@VjA`@zBJ\\`@rA`@rARd@d@r@^n@FJl@hAv@tAR\\dAxAdA|A\\n@v@vApA|B\\l@LVf@hArA`Dt@rBTn@^jA~@pCn@lBf@vAdBzEd@rAXv@Z|@T|@VfAR~@Lv@Jn@Fb@F\\BRDLHZDLDHHPHHPNDFJNDLDLBP@TBXB^Bp@Dr@Dh@Fr@T~BXvCDZDVDRBLDLFRHVH\\FXDXPjALtAZxCPjBXvCXpC`@zDPjBNrBNvCJ~BBrB@hAA|AErLGnPClACpACr@IfBOnBOhBQ|AWbB_@~Ba@lB[nAW|@]hAg@xA]dAYx@a@~AWhAUbAU|@W~@]dAY|@Y`AY~@]vAi@|BOp@On@MbAGt@IjAGz@Kt@Op@WpAO`AIr@KdAE|@EfAItCGlBMpBOzBOrBKnAKdAM|@Y|A[vAWdAWv@a@lA]nAWhAWfAWlAaAbFc@vBi@xBWrAWpAG`@o@hE[~BQlAW|AOdAUvASdAQ~@Ml@[fAY|@K`@W`AMl@Ip@IbAG~@GhBGdBEp@AjACdA?|ACtAE|@En@K~@s@tGMdASdBS`BQnAY|A[bBe@fCUhASdA[nAUv@a@pAUz@Ux@YpA_@jB]bBg@hCSfAM`AKlAEbACvA?dBAtBEjAOzBI`AGhAEdA?nA?vAC~@E~@Kv@Mt@Q~@q@|C[~AKn@Mv@It@IrAOdCYbFIbBQfBKv@WtAUhAOt@SpAKz@e@dDMr@Or@Oj@Qh@]dAWz@U|@Ov@M~@Kx@MpAMzAIr@SbAYnAe@jBaAzDa@bBQl@Qd@uAzCUl@Yv@Wt@c@bAUh@Wd@Wj@Sj@Ql@Of@Ox@UtA[bBSjAI^M\\[r@w@bBy@bBoBlEiB`EQ\\y@hBq@zA[t@Yv@g@xAYx@k@~A]|@}@xBa@~@u@zAu@xA_AfBw@zAc@z@k@rAi@lAcA~Bg@fAi@bAk@z@u@jA_AtAk@|@a@p@Uh@Wv@Sr@Or@M`AIx@U~COpAQlAUtAc@pBu@`DeAnEWbAWfAQn@uAfEs@tBQh@K^Mn@OhAk@xDGb@UtAWbBY~Ag@~BwAfGMj@U|@sBxIQt@]jA]pAc@rAY~@Un@Wh@W`@]^UTML_@\\UVU^Ub@O`@Ob@Mj@Kh@Ir@Gt@YpDKlAOvAGd@Kp@K^Ql@Un@Wn@Uj@Uj@Md@Qt@AFIh@MbAI|@ObBSxBKlAIl@Kp@Ot@Qj@[p@_@l@UXg@`@o@`@s@b@w@f@_@\\e@h@_@j@g@~@g@dAg@|@sArBq@lA]r@k@xAg@rAoAhDo@rAe@t@g@l@YXeAr@kBx@mBv@wAl@q@^m@d@UTYZU^o@fAk@pA]|@Wx@i@~BiClM}ChOOv@Mx@Gn@Cn@?j@@f@@h@Df@Jx@R|@x@hDd@pBZrAd@xAZp@Xh@LTV^r@x@`@`@~@l@nD`Cf@b@l@t@nC~E`D|FxAlCVt@J^H^Fj@Fd@Db@Bn@?j@Ap@C~@]vGOzBIdAK|@Kx@SnAOv@I\\On@}@fDa@zAc@~AcCdK_@~Ae@nBUv@s@zBQj@_BjFIZOd@g@pBi@lB_@~AQt@Ib@ETE^Ed@Ef@GlAI~@Gj@Ij@Ot@Sv@Of@Ul@c@pAUz@Qt@I\\Id@M~@EVI`AKdAc@zEGl@QtAIf@Kh@Qp@Sr@_@tAUz@W~@Qz@a@zBi@bDo@tDE\\Qv@Mf@Qf@M\\S^U\\WZWVk@b@m@f@UXSXSXQ\\c@z@qAjCe@~@Uj@Qf@Kb@I`@Gd@Ed@Ef@Gt@IdBm@vKq@`MMzBMlBQpBQhBKhAKt@Kj@Kf@Od@Od@Q`@Q\\a@j@a@d@u@t@WX[^Q\\KVERK^E\\CZATAX?^@RFvAFbAFr@P|ABpAEbAQz@]dAU\\WPw@f@w@n@m@l@u@~@uA`AcCfAg@^]`@a@v@Oh@Of@k@vBu@dD]~AO`BMvAExAB|AHrAp@rGv@tHJ`AJbA\\vAxI`TfA~CV|C?TUrS_@`Jq@xGaDd[g@~EyAhNiBjOcBlL_B`KiBbKqHh\\kIvOiArCuB`Hs@`Ca@|AWz@sCxKeBtG[bBa@pCc@hC_@tAi@tAm@`AwEjDy@z@w@lBWfBMzCHvBfAzFXbDDlFMxBY~A{@jAqAn@uHv@}Bt@}ApAkB~Cs@dB}DbLe@|Bu@fHi@rB_B~DqBzBs@xBWpC?bBNzB|@~DnDnNxEpMhExPd@bDVpHv@fGtDrL`@jBRzC_@dLa@~DMpBGdAC|CNdDZ|CZjC\\`Bl@hCNbAJxAFxEBdD@hBAlDDbBXdJBj@@ZCdDANKpBSfBa@zB]~Ag@bC[zAQ`AWtAGl@E~@C|AKdCYnCOlAGdACt@Av@@jA^nEFr@Dp@PzHFh@Hh@DPL`@T`@bBhBjBnB|A`BPRnAhBl@~AzA`GTz@TdAhBvI`@dCNbBF~@@HDbBCbBIdBGxB?jBF~ANjBVlCvB`U@TJdBJbE`@tLhAhZR|F@~@?~@Cv@K`AMz@S~@[bAoApDQj@Kd@Gh@I`ACx@A^@`@@v@\\vIJ`DBr@D`AH|@Ff@z@bFj@vCX|@tClG`D|F`@hAV~@`A|DhBpHt@hCfAtD~@pC`AhCnAvDpAhExAxDx@`B|@xAdD|DxAfB`AjAfArA^bADRLd@Ln@H|@PrELpATfARj@Xd@`@h@RRhB|@|@d@z@x@p@j@|@h@rDlB~@|@b@r@l@`An@|@p@Zn@Rb@Hj@BlANZJ~Bx@l@`@l@b@rA~AjBtAjA^jAXp@h@n@r@f@~@d@hAZdAz@tCv@|Cp@bDLh@Nd@^fA`AjBFJHFRPd@d@bFvBVJt@b@h@n@NX"
+    },
+    "details": {
+      "shortTitle": "Pass of Brander and Loch Awe",
+      "subtitle": "A85 — Tyndrum to Oban",
+      "region": "Argyll and Bute, Scotland",
+      "highway": "A85",
+      "state": "GB",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Traffic Scotland for roadworks, closures and winter conditions. Use signed lay-bys for stops.",
+      "waypoints": [
+        {
+          "lat": 56.440806,
+          "lng": -4.726323
+        },
+        {
+          "lat": 56.4033,
+          "lng": -4.88964
+        },
+        {
+          "lat": 56.38781,
+          "lng": -5.0908
+        },
+        {
+          "lat": 56.42067,
+          "lng": -5.19682
+        },
+        {
+          "lat": 56.427747,
+          "lng": -5.461026
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/north-east-scotland/ride/a85-tyndrum-oban",
+        "https://www.traffic.gov.scot/",
+        "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Tyndrum",
+      "endName": "Oban"
+    }
+  },
+  {
+    "state": "GB",
+    "highway": "A835",
+    "title": "Loch Glascarnoch on the A835",
+    "description": "Head north from the A832 junction at Gorstan to Loch Glascarnoch. Follow the A835 past the reservoir and finish just before the A832 turn at Braemore.",
+    "accessNote": "Check Traffic Scotland for roadworks, closures and winter conditions. Use signed lay-bys for stops.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/highland-scotland/ride/a835-tore-ullapool-ledmore",
+      "https://www.traffic.gov.scot/",
+      "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2"
+    ],
+    "photos": [
+      {
+        "title": "Beinn Dearg from Loch Glascarnoch - geograph.org.uk - 6106597.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Beinn_Dearg_from_Loch_Glascarnoch_-_geograph.org.uk_-_6106597.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Beinn_Dearg_from_Loch_Glascarnoch_-_geograph.org.uk_-_6106597.jpg",
+        "attribution": "Mike Pennington",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Beinn Dearg across Loch Glascarnoch — Mike Pennington, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "start": {
+      "lat": 57.6361,
+      "lng": -4.677799
+    },
+    "end": {
+      "lat": 57.75261,
+      "lng": -5.00972
+    },
+    "via": [
+      {
+        "lat": 57.685661,
+        "lng": -4.683285
+      },
+      {
+        "lat": 57.696811,
+        "lng": -4.799372
+      },
+      {
+        "lat": 57.724436,
+        "lng": -4.892576
+      }
+    ],
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "distanceKm": 28.57,
+    "durationMinutes": 22,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 28.57,
+      "durationMinutes": 22,
+      "polyline": "u`x~Ilsp[k@u@e@i@]_@[W[Uc@UWI_@KIC_AIe@B{ANaBp@gR|MsI|Ew@d@mKvD{B`@oCNiJi@{L_FwEkBmAi@kU_KgAe@_SiIgF}BsBuAiBcB}AmCgCaHoBkHcC{GkCuFiBgD_AcBuCmGgB{Cs@cAs@s@cC_AoBOgBTkHzAoBTeABMAgAQy@K}@Q_B]]GSC{@KoA?aDJqCfBaExC]ZWRyArAmB~BaC`EeBdEeEvLIVELwA`EuDrK]fAgHtS{C~H]t@sBlF[jAUnAsAtJQjA_AzHWvBe@lDk@rEQ|Ac@vDYpDOjILfITxIBdHCjJ[pDaA`GwA|GwArEcC~FeBtDaCtEyBjDeCxEgC|Gq@jCk@dC_BzHg@dCo@~Bw@zBu@~AqE|I}B`FyBxEeBrFgAvGcAzHe@pHO`HDhINjGVdFFv@Fh@PzAJt@dAlHvBtL^xA\\v@`@v@rGbKnCvEr@tAHT`@lAz@xEh@~EZzEN~JX|El@`GhAvId@vGF|@j@zSCpHYhGGz@[rDoCvYcB`TKnAIhAGjACpA?p@Br@BbAF`APbB~@`GPlBJhDIjDe@dEs@jD]zCIvC@dG@p@?x@EjAATMlAGh@mAnGc@|E}@lFaArEWxBMxBCrFAdBEbBg@|Di@hFUpGg@vJC`@U~EYxCc@zBsA~Fm@|Fm@lFK~@yApHmCxKyD|TgChKeAlIa@pBGP_@xAU|@{A`GqAnFwAvFmAfFeDbOmBbHoBlJmChJgAnFsAbHkAfF_AlCqAdCmBjD}A`De@zA_@dBcAdGQlAGXIb@c@fCQ|@Uv@qArEW|@mBnFoBnGgFvQmBtI_BlJ_BfKO`A]vBc@zBm@pCo@fCyAjFa@|Ai@jBQj@q@tBq@dBqA|CUr@Y~@SdAUzAKfAGdAEfA?dA@rAHbB^bGXzENxCD|ABbBAxBEjBKrBMlBWrBKx@SlAYrA}@`Di@nBYjA]~AYzAs@nDeBbJs@hDk@vBaCpHg@zAs@lBq@~AuBlEm@nA]|@Qh@a@rA[pAYvAUvAOrAw@dJ}@dMu@hK}@pJkAvGOd@IVIViC`IUx@Sn@yAhFCH_AlD}@rDm@fCiCjLmB~LcBvLERuA`IwBvJkBhIiAbEqCzFoAvCqAdEsDfLkBrHqAtH}@zJ}AxKyAxOmAnNeArLqAtNWdEGvCCfBApFHxHBxE@jBYlJm@vIi@zLoAzUaAlQcAjRgAxR{@vQw@xQMhCObB]jCcEfYqB~Lu@~CUp@]bAaClGeDlFuCjE_@d@}BtCkDrEqCtDgA|AcBxCeBzDuBbHwBdIeDrM_CdKmBdMwAhOgBxPoApOaBvPwAdO[|Ew@fMUvDYnDG`A"
+    },
+    "details": {
+      "shortTitle": "Loch Glascarnoch on the A835",
+      "subtitle": "A835 — Gorstan to Braemore Junction",
+      "region": "Highland, Scotland",
+      "highway": "A835",
+      "state": "GB",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Check Traffic Scotland for roadworks, closures and winter conditions. Use signed lay-bys for stops.",
+      "waypoints": [
+        {
+          "lat": 57.6361,
+          "lng": -4.677799
+        },
+        {
+          "lat": 57.685661,
+          "lng": -4.683285
+        },
+        {
+          "lat": 57.696811,
+          "lng": -4.799372
+        },
+        {
+          "lat": 57.724436,
+          "lng": -4.892576
+        },
+        {
+          "lat": 57.75261,
+          "lng": -5.00972
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/united-kingdom/highland-scotland/ride/a835-tore-ullapool-ledmore",
+        "https://www.traffic.gov.scot/",
+        "https://services2.arcgis.com/fq3IIWzrdf1xBoPI/arcgis/rest/services/Trunk_Roads_Network/FeatureServer/2"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Gorstan",
+      "endName": "Braemore Junction"
+    }
+  }
+]
