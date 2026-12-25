@@ -172,6 +172,7 @@ const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-sr188.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-sr286.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr288.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr289.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr85.json': { routes: 1, photos: 2, tags: 3 },
@@ -638,6 +639,19 @@ test('SR 188 south runs from US 60 to Roosevelt Lake Bridge with 7 waypoints and
   assert.match(ride.description, /Apache Trail/);
   assert.match(ride.details.roadNotes, /legal pullout/i);
   assert.match(ride.details.roadNotes, /AZ 511/i);
+});
+
+test('SR 286 preserves two photos, 100% paved ADOT HPMS source, and either direction', () => {
+  const [ride] = extractPayload(buildCatalogImport(readBatch('arizona-sr286.json'), owner).sql);
+  const hpmsUrl = 'https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54';
+  assert.equal(ride.details.state, 'AZ');
+  assert.equal(ride.details.highway, 'SR 286');
+  assert.equal(ride.photos.length, 2);
+  assert.equal(ride.details.surface, 'paved');
+  assert.deepEqual(ride.details.surfaceBreakdown, { paved: 100 });
+  assert.equal(ride.details.direction, 'either');
+  assert.equal(ride.details.surfaceSourceUrl, hpmsUrl);
+  assert.ok(ride.details.sources.includes(hpmsUrl));
 });
 
 test('SR 288 preserves mixed 59/41 sourced surface breakdown, nine anchors and endpoints', () => {

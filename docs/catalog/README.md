@@ -802,3 +802,12 @@ Neither final track matched placed C1/C2/C7b/C11/C12 signs within 25 m in the do
 - No matching NDW works within 90 m through December 27 in the downloaded feeds. Recheck [Spijkweg works](https://www.flevoland.nl/werkzaamheden/werkzaamheden-spijkweg-n306) for the planned spring 2027 detour. Maarten Sepp’s photo shows the lake about 400 m off route. Withheld the mixed terrain profile because embankment heights cannot be distinguished from nearby water and low ground.
 
 Keep N269 separate and on hold. Revised pins removed return loops, but C2 sign photos at Wellenseind and Kempenbaan lack enough context to distinguish the regional carriageway from adjacent cycle paths.
+
+### Altar Valley review · December 25, 2026
+
+[SR 286](arizona-sr286.json) starts south of Three Points and ends in the Sasabe approach north of the port. [ADOT](https://azdot.gov/adot-blog/historic-highway-286-reaches-ranches-tiny-border-town-sasabe) describes the highway. [Rider Magazine](https://ridermagazine.com/2019-ktm-790-adventure-tour-test-review/) describes the connecting road, which this ride excludes.
+
+- Independent OSRM tracks measured 69,292.6 m and matched exactly in reverse. All five pins snapped exactly and all steps stayed on AZ 286. Each direction had 14,041 samples at 5 m spacing within 9.2 m of the ADOT network. No overlap flag against 433 public tracks.
+- ADOT HPMS layers 54 and 20 show eight continuous asphalt or bituminous segments from mile 0.1543 to 45.0387 and a two-way facility. The USGS terrain profile has 279 samples. The peak photo is regional. The Sasabe church photo is off route.
+- Neither Sasabe nor SR 286 appeared in the 39 listed [TransView road closures and cautions](https://www.transview.org/Incidents#RoadClosures). Check [AZ 511](https://az511.gov/) and local signs before riding. Hold West Arivaca Road because of two flood cautions near Marley’s Ranch. The separately reviewed 36.1 km Arivaca alignment was clear of overlap but has no publication approval from this review.
+- Skip the proposed Nogales–Sonoita addition. The [existing Patagonia Highway ride](https://rocketmoto.us/routes/3ed3b606-fe61-4607-b7b6-133394385be4) has no indexed state, so a state-only search misses it.
