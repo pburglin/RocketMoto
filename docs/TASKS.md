@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Colorado rehearsal · 19:59 Arizona
+
+- RM-001, 003. [Rim Rock Drive](catalog/README.md#colorado--december-24-2026) now ends at Monument Road. Isolated import added one route, stage and cache with two photos and three tags. Repeat inserted zero. Mobile and desktop Chrome verified both credits, six Maps stops and all 1,528 GPX points. 388 tests, typecheck and build passed. This is the 28th staged proposal. Live counts are unchanged.
+
 ### Arizona highway review · 19:57 Arizona
 
 - RM-001, 003. [Draft 1 corrected](historical-review.md#bagdad-highway-correction--december-24-2026) to follow AZ 97 between US 93 and AZ 96. Needs two photos. Single numbered highway labels in the five target states now trigger manual review below 75% step coverage. Replay flagged the original Bagdad draft and cleared the correction and nine staged domestic routes. 386 tests, typecheck and build passed.

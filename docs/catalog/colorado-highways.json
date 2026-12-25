@@ -1,0 +1,120 @@
+[
+  {
+    "state": "CO",
+    "title": "Rim Rock Drive through Colorado National Monument",
+    "highway": "Rim Rock Drive",
+    "start": {
+      "lat": 39.121458,
+      "lng": -108.731699
+    },
+    "via": [
+      {
+        "lat": 39.10746,
+        "lng": -108.73904
+      },
+      {
+        "lat": 39.07802,
+        "lng": -108.72765
+      },
+      {
+        "lat": 39.04398,
+        "lng": -108.71993
+      },
+      {
+        "lat": 39.02773,
+        "lng": -108.6623
+      }
+    ],
+    "end": {
+      "lat": 39.037727,
+      "lng": -108.629118
+    },
+    "description": "Climb from the Fruita side of Colorado National Monument, follow the canyon rim and descend toward Grand Junction on Rim Rock Drive.",
+    "accessNote": "Park entrance fees apply. Allow an hour of riding plus time for viewpoints. Watch for cyclists and use headlights through the tunnels. Check park alerts before departure.",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "sources": [
+      "https://ridermagazine.com/motoring-from-denver-to-moab-favorite-ride/",
+      "https://www.nps.gov/colm/planyourvisit/scenic-rim-rock-drive.htm",
+      "https://www.nps.gov/colm/planyourvisit/fees.htm"
+    ],
+    "photos": [
+      {
+        "title": "CONM Independence monument 2.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/CONM_Independence_monument_2.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:CONM_Independence_monument_2.jpg",
+        "attribution": "Daniel Schwen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Independence Monument — Daniel Schwen, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Co nat mon.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Co_nat_mon.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Co_nat_mon.jpg",
+        "attribution": "Bosman111 at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "order": 1,
+        "caption": "Coke Ovens Overlook — Bosman111 at English Wikipedia, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 36.38,
+    "durationMinutes": 57,
+    "tags": [
+      "street",
+      "scenic",
+      "curves"
+    ],
+    "roadCache": {
+      "distanceKm": 36.38,
+      "durationMinutes": 57,
+      "polyline": "c|wmFbtsvSLRZb@HFLFJ@VAdEa@r@Ir@Q`Bk@`AQn@a@~HqCp@YPKNQHODQBS?UCQESMUKMMIQEcAQQIOOKQISESCS?W@WDc@H]Ng@`@eA\\k@NSPQNOPKVMVGfAY`@MVOPOLQFQFQDWB[NcBPgBLqAHg@DOHMHIHCJAH@HBFFDFDHBJ?N?LEVIN_@j@QVM^IXEZCT?T?RLlA@Z@ZAXEXGVKTKLMNeA~@a@`@SZITGTAT?NBf@DZFXJb@Vz@`@~@LTZd@\\Zp@b@ZPhC`A\\Lb@Tf@ZfBvAd@XRHb@Jd@DP?hCUh@ER?R@^HNFNJX\\r@fApApBXh@Pd@^fAhAzDPd@JTLPRTd@^vA~@VVLTFX@TAPEXGNGJONIDUDK@OAMEmFaCeBw@kAe@]ISEWAS?c@FYJa@RkAz@c@Ta@LO@S@UAq@K_C_@ODOFw@t@]PWJ_@Di@?eAA_@CgBDSJe@h@kBxBKNKPGLCPEX?X@l@HtBF~AD|@DTHPJLNJNFN@PCNGJKJMJSHWrC_LVw@LUNQLK^QPEPAR?LBLDLHJJHNFP@J@JAVETGT[nAG^C`@?TBVFVHTJNLLLDNBP?PENIJOJUF[Fm@ReDFs@DYFWJOHMNINGLAN?LDLDJFJJHPFPDT@RAZGVUl@mA~COn@EZ?XBRDTFPHNJJLJLFLDLBN?LANELINMNSdC}Ep@mAJOJKZSLGZGRCZBXDnCn@l@J`Fn@VHRJNJNNNVJXHVb@vBJZNXJNNNd@\\h@Xd@PPDP?PARGVMJKTa@Rk@h@sAjAcCv@wARYVYb@Yf@Qj@Kj@Cn@Hj@BVATELGNKJOJQHUFYJo@RwAd@aDHm@Jg@Tg@ZWRITCP@RH`@ZdBvA|@z@vG`Gj@j@X^Xb@vAlCVb@n@dAJNNLLJRHPDPDbCHXBPDLF^VfB`BdA~@NJTFL?NAPGPKJKJOPa@~AeFFY@[ASCSGWKSOS}@_AOUKOGQK_@C[CYAkCCWEYI[Qi@mC_HQe@G[CQ?S@UDSFQLOJKNGNEH?T@LDfBhAXNZH^BZEPGRIb@YhAy@lBuAnByAXWJMLYJa@@Y?[AMI_@GOkAoBGQGQCSCW?SBUBQFURc@tIkOt@wAJUJ[F[D[@]?_@Cy@AY@YFYHWLSHINKNENCV@RDNFNJJNVf@pDnI\\j@d@f@RP`BlAdAp@VLXH`@Fb@B^AXAVEPGNILKJOP]Ja@BU@WA[SeCAa@BYDSJULUt@u@JSHSDQBSDs@HuB@_@Ca@Ec@Ga@k@wB[iAi@qAc@}@}@_BOa@Kc@Ee@?]@]D[H]z@wCL[RUPMLENCrEQPENGLMLOJSFWPoA^yCX}BP}@La@Tm@NWPWPSf@_@XMZEXAT?h@JTFPJPLPRNXJVJZHb@Db@n@vIFb@Jd@Tt@L\\P\\LTZ`@ZX~AhANLRTR\\FLTl@TvAl@zDHn@?XAXG\\IZWp@q@|ACJALCZ@ZBXH^JVLRLNPJj@P~AV^HJDTNFH^j@rAjCLXDNDXBZ?RAp@KvB@v@B\\DRDTPd@Rd@Vd@dBlCV\\HDJDVBPCLGFEJMHQHYb@gBJWJUb@m@~CiDX]LWL[HYFYPiBD[H[r@iCJ_@HMLQPO`CyA`@UJCLAJ?NBPHRNPTDJFVBPBP?b@?fC?^B\\BNL`@DLLRLPPN`@VtB`A^VHLJRHRTrAHZHPHNXZfAlAd@n@HNHRFVBTPlBDZFNFLJHLDH@LALEJKJSFY~AsHJe@J[NWNSb@a@PMTMRIZIR?R?NBPFFDVVzCjENNPLNDNBN?NAfA_@RGNAP@NBNDVPLNLRHPnAtD^v@fGjKPTNJPDP@NCPGNMJUHSBW@YCuB@a@@QDUHQJQJKPILEN?L@LDHFJHFHHPv@pB~AbEHXDZD`@FtBBZJZLRNLHDRDH@JAVG\\WrAeAXOVKLCPAbB?X?`AKzEk@NAPAPBRB\\JRHNJXZ\\h@NZNf@J`@Hb@Fp@Bn@@bB?rN?fC@tFB~@Bh@Dh@Hd@l@pCNj@HRJNNJJBP@ZE`@SZQXUTSNSP]bDcKJe@Hc@BU@u@GeBA]@UBWDSFOLQJMZQdIgC\\MZQTQPSjBwB^Y`@SpB}@RKRQLOJSLYRs@BW@Q?e@MyA?W@UBQDQJWj@mAL_@ZaAf@eBLi@Jg@Da@Da@?Y?UAm@_@oH?YBSBSFQHOV[JGLERGvC]TGRIRONQLQHSH[H]pBcKDS@S?YC[Kq@[_BEYAS?QBSDQFSJOLKtBwAj@a@PQRSZe@Rg@\\gA\\iAT_AD[D[FkABWFUV_@b@[b@SXCH?J@VHl@^RHRBP?TAl@Iv@S`Ba@lBm@`@QZSJKJOFODW@O?UAOCSI[MSSWWYsEsE[]MQMQKUIUGWGYC[AY@[BYJ_@\\s@f@_AhLySR[PSJIXMLCRAR@TFTF~Bz@\\HPB^?NCTGPINMLMLOHSL[H]dAyHViBVuATeALa@N[PSPORIRCLAL@\\D|IfBlARf@@h@CRCl@S|@]vTaL^OVIj@KTAj@?`@FRDt@XbAd@VJZH\\Dh@FzDXb@F`@Fb@J`Cp@t@LV@VAVCTCRIVKTOVSRSRWP[L[J]Jc@Ji@LmADa@@i@?uAAk@Em@MeASgAKc@Ma@Qc@Sc@S]i@u@SWiHiHiHgHc@]SIWG]A[BaBXcALQ@_AEa@Kg@SsIaEs@c@_@[iA}@uBeBQQMSMYI[EUEk@?UDaAtBc]Z}EJy@Jm@H]\\qAnAaEn@qB`CeINi@Li@Hi@Fm@FiA@g@?e@?g@Ce@Is@[aC_B}JKm@Ce@?S@g@BQFUNk@|AmERg@Tg@Xc@X[PO|BcBPQLOJSH]B_@?SAQI]KUUWOIYKeAU{Ba@i@Ic@CY@aB\\SBS@QCMCUMSUW]Ye@_@w@M_@G[C_@?_@BeADw@Dq@n@oE?]C[G[IUOQQOUIcBe@UIMISUKWEOEa@?c@X{J?a@Ea@Ga@Sy@mCmIY_AESCWAU?UBSDQHSLS`@e@pBuBf@o@JMFOFQBU?WCWEUKWkAaCMa@CSAU@]F[L]RY`@e@`@a@b@]b@Wf@Sr@Qh@IPAv@?hAB|@D|@Fr@Jn@Rj@Xf@`@d@d@`@d@`ExFRRLHLDL@P?NGPILQRa@tB{GJ_@Fa@@g@Ac@Ga@I]cA}Cs@uBa@mAaAsCUs@M[U_@MMMMSMkDoBg@]wD{Ck@g@Y[{@sAu@kAuH}LeC{DKUGQEUAK?WBWL[FIHITONE|Bm@XMJIHKHODQDU?OASCSEQ]_AMe@]wAGUIOKMOOQGOEQAQ?uEXW@MAKCSKMOwAwBO]E_@@SFQJQHINELAJ@JDHFd@^TNjChARHL@LAJIFIBM@G?KAICIGKGGQIaB[g@OKEGIGICM?S@IBKDIHGHAH?H?JB\\PdAn@|FlDjAv@ZJNBL?\\Ch@MpBi@r@Mj@Eb@Ad@@X?PCNIHKDO@OASGOKKQG_@CwANu@JS@M?MGIIGKEU@QBQJOLGPE\\EpDQp@GLCLGJOFS@O?WKoBAe@@k@Ba@Ha@XgApA_EPc@N[T[VWXUZQ^MZGTCV?p@DbDh@RBJ?HANGJIHMFOBS?WGSKUOOaDqBq@]]Mq@OYCyBEYEOIIMEQAI?KBSFQPUf@e@zAoAXQTKXGn@GlAAj@ERILKFQDU?QCOGMMM_@Qm@Sq@Qa@GuCWUEMIIKGMCS?UDSHMDGHEXGbBWPEJEJIHOFS@UAUESGOIMKIOGMAWByCv@U@QAQEKIKKKWGYC_@GuKAm@Ce@Is@G_@Ic@I]Oa@Oa@Ua@Ua@WYWWe@_@WQWM[O_@Kg@IYCq@C[@o@H}@To@VaAf@UHaEpB[LQBQBQ?SCSESK{AcA{AcACCaHmEECwFsD"
+    },
+    "details": {
+      "shortTitle": "Rim Rock Drive through Colorado National Monument",
+      "subtitle": "Rim Rock Drive — CO 340 near Fruita to Monument Road toward Grand Junction",
+      "region": "Mesa County, Colorado",
+      "highway": "Rim Rock Drive",
+      "state": "CO",
+      "surface": "paved",
+      "difficulty": "Moderate",
+      "roadNotes": "Park entrance fees apply. Allow an hour of riding plus time for viewpoints. Watch for cyclists and use headlights through the tunnels. Check park alerts before departure.",
+      "waypoints": [
+        {
+          "lat": 39.121458,
+          "lng": -108.731699
+        },
+        {
+          "lat": 39.10746,
+          "lng": -108.73904
+        },
+        {
+          "lat": 39.07802,
+          "lng": -108.72765
+        },
+        {
+          "lat": 39.04398,
+          "lng": -108.71993
+        },
+        {
+          "lat": 39.02773,
+          "lng": -108.6623
+        },
+        {
+          "lat": 39.037727,
+          "lng": -108.629118
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/motoring-from-denver-to-moab-favorite-ride/",
+        "https://www.nps.gov/colm/planyourvisit/scenic-rim-rock-drive.htm",
+        "https://www.nps.gov/colm/planyourvisit/fees.htm"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CO 340 near Fruita",
+      "endName": "Monument Road toward Grand Junction"
+    }
+  }
+]

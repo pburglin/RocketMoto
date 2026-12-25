@@ -145,3 +145,11 @@ D030 covers 101.51 km with four stops. The old-town photo is 3,082 m from the tr
 | Franeker to Zuiderhaven | 8.46 km | 348 | Harbour, 52 m |
 
 The N736 proposal ends on the approach to the centre, omitting Molenstraat, Molendwarsstraat and Kapelstraat. No corridor matches against the other proposals or 359 public tracks. All three landscape photographs were inspected visually.
+
+## Colorado · December 24, 2026
+
+[Rim Rock Drive](colorado-highways.json) replaces draft 35. Its original 51.40 km path continued past the park onto South Camp Road and finished on Water Tank Service Road. The corrected 36.38 km path starts at CO 340 and ends at Monument Road. OSRM reported only Rim Rock Drive for the full distance, with no U-turns and at most one metre of waypoint offset. No overlap surfaced against 359 live and 27 proposed tracks.
+
+The [National Park Service](https://www.nps.gov/colm/planyourvisit/scenic-rim-rock-drive.htm) describes a 23-mile drive and recommends an hour plus stops. OSRM estimates 57 minutes. The park lists [motorcycle admission](https://www.nps.gov/colm/planyourvisit/fees.htm) and [three tunnels](https://www.nps.gov/colm/planyourvisit/gettingaround.htm). [Rider Magazine](https://ridermagazine.com/motoring-from-denver-to-moab-favorite-ride/) provides motorcycle touring context. Check current park alerts before travel.
+
+Visually inspected both Commons files. The Independence Monument photograph is geotagged 110 m from the route. The Coke Ovens Overlook sign is legible in the second image, which lacks coordinates. Both credits and license links are in the batch.

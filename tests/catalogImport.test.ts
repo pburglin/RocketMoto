@@ -5,6 +5,8 @@ import { existsSync, writeFileSync, readdirSync, readFileSync, mkdtempSync, rmSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { decodePolyline5 } from '../scripts/catalog-corridors.mjs';
+import { projectPointToSegment } from '../scripts/catalog-reconcile.mjs';
 import { resolveCommonsCredit } from '../src/lib/commonsCredit.ts';
 import { buildCatalogImport, verifyCatalogReport } from '../scripts/build-catalog-import.mjs';
 
@@ -164,6 +166,7 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 
 const expectedBatches = {
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
+  'colorado-highways.json': { routes: 1, photos: 2, tags: 3 },
   'france-highways.json': { routes: 2, photos: 2, tags: 6 },
   'indonesia-highways.json': { routes: 3, photos: 3, tags: 9 },
   'morocco-highways.json': { routes: 4, photos: 4, tags: 12 },
@@ -200,6 +203,22 @@ for (const [name, code] of [
     }
   });
 }
+
+test('Rim Rock Drive uses the corrected endpoints and avoids the historic Water Tank Service Road stop', () => {
+  const [route] = readBatch('colorado-highways.json');
+  assert.equal(route.state, 'CO');
+  assert.match(route.title, /^Rim Rock Drive/);
+  assert.deepEqual(route.start, { lat: 39.121458, lng: -108.731699 });
+  assert.deepEqual(route.end, { lat: 39.037727, lng: -108.629118 });
+  const historicEnd = { lat: 39.062131, lng: -108.634156 };
+  const path = decodePolyline5(route.roadCache.polyline);
+  assert.ok(path.length >= 2);
+  for (let i = 1; i < path.length; i++) {
+    assert.ok(projectPointToSegment(historicEnd, path[i - 1], path[i]).distanceMeters > 250);
+  }
+  assert.equal(route.photos.length, 2);
+  assert.throws(() => buildCatalogImport([{ ...route, photos: route.photos.slice(0, 1) }], owner), /Invalid photos/);
+});
 
 test('only supported international codes allow a single photo and unsupported codes always fail', () => {
   const [row] = fixture();
