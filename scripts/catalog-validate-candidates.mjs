@@ -29,6 +29,7 @@ const DEFAULT_BASELINE = '/tmp/rm151.csv';
 const DEFAULT_OUT = '/tmp/rm24-candidates-validated.json';
 const DUP_ENDPOINT_METERS = 100;
 const MAX_OSRM_SNAP_METERS = 250;
+const DOMESTIC_HIGHWAY_STATES = new Set(['AZ', 'CA', 'CO', 'NV', 'UT']);
 const OSRM_ACCESS_CLASSES = new Set(['ferry', 'motorway', 'restricted', 'toll']);
 const MAX_CACHE_ENDPOINT_METERS = 250;
 const MIN_PHOTO_WIDTH = 800;
@@ -833,7 +834,7 @@ function normalizeCandidateList(raw, defaultState = null) {
     return raw.map((item) => ({
       state: (item.state ?? defaultState ?? '').toUpperCase() || null,
       title: item.title ?? '',
-      highway: item.highway ?? null,
+      highway: item.highway ?? item.details?.highway ?? null,
       roadCache: item.roadCache?.polyline == null ? null : { polyline: item.roadCache.polyline },
       surface: item.surface ?? null,
       difficulty: item.difficulty ?? null,
@@ -977,7 +978,16 @@ async function checkCommonsFile(fileTitle, fetchImpl) {
   };
 }
 
-async function checkOsrmRoute(waypoints, state, fetchImpl) {
+function domesticHighwayRef(label, state) {
+  if (!DOMESTIC_HIGHWAY_STATES.has(state) || typeof label !== 'string') return null;
+  // Require the entire label to identify one highway. Preserve suffixes such as US 89A.
+  const match = /^(AZ|CA|CO|NV|UT|SR|US|I)\s*-?\s*(\d+[A-Z]?)$/.exec(label.trim().toUpperCase());
+  if (!match) return null;
+  // OSRM uses generic state-route references such as SR 278 for NV-278.
+  return `${match[1] === 'SR' ? state : match[1]}-${match[2]}`;
+}
+
+async function checkOsrmRoute(waypoints, state, highway, fetchImpl) {
   const coords = waypoints.map((p) => `${p.lng.toFixed(6)},${p.lat.toFixed(6)}`).join(';');
   const url = new URL(`https://router.project-osrm.org/route/v1/driving/${coords}`);
   url.searchParams.set('overview', 'full');
@@ -1044,6 +1054,8 @@ async function checkOsrmRoute(waypoints, state, fetchImpl) {
     return { ok: false, issues: ['missing_route_steps'], polyline: route.geometry };
   }
   const refDist = new Map();
+  const expectedRef = domesticHighwayRef(highway, state);
+  let matchedMeters = 0;
   let totalStepMeters = 0;
   let pavedHwyMeters = 0;
   const hwyRefRe = /^(I[\s-]\d+|US[\s-]\d+|AZ[\s-]\d+|CA[\s-]\d+|UT[\s-]\d+|NV[\s-]\d+|CO[\s-]\d+|NM[\s-]\d+)/i;
@@ -1077,6 +1089,10 @@ async function checkOsrmRoute(waypoints, state, fetchImpl) {
         }
       }
       const dist = Number(step.distance ?? 0);
+      if (expectedRef && typeof step.ref === 'string' &&
+          step.ref.split(';').some(token => domesticHighwayRef(token, state) === expectedRef)) {
+        matchedMeters += dist;
+      }
       totalStepMeters += dist;
       const ref = String(step.ref ?? step.name ?? '').trim();
       if (ref) {
@@ -1092,6 +1108,15 @@ async function checkOsrmRoute(waypoints, state, fetchImpl) {
     .map(([ref, m]) => ({ ref, km: Number((m / 1000).toFixed(2)) }));
 
   for (const flag of [...accessReview].sort()) issues.push(`motorcycle_access_review:${flag}`);
+  const highwayCoverage = expectedRef ? {
+    ref: expectedRef,
+    matchedMeters,
+    totalStepMeters,
+    share: totalStepMeters > 0 ? matchedMeters / totalStepMeters : null,
+  } : null;
+  if (highwayCoverage && !(highwayCoverage.share >= 0.75)) {
+    issues.push(`highway_coverage_review:${expectedRef}`);
+  }
   if (uTurns) issues.push(`uturns:${uTurns}`);
   if (maxSnapMeters > MAX_OSRM_SNAP_METERS) {
     issues.push(`snap_exceeds_${MAX_OSRM_SNAP_METERS}m:${Math.ceil(maxSnapMeters)}m`);
@@ -1104,6 +1129,7 @@ async function checkOsrmRoute(waypoints, state, fetchImpl) {
     polyline: route.geometry,
     uTurns,
     maxSnapMeters: Math.ceil(maxSnapMeters),
+    highwayCoverage,
     pavedHwyShare: totalStepMeters > 0 ? Number((pavedHwyMeters / totalStepMeters).toFixed(3)) : 0,
     topRefs,
     issues,
@@ -1171,11 +1197,12 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
       if (osrmRequests > 0) await sleep(OSRM_DELAY_MS);
       osrmRequests += 1;
       try {
-        ({ polyline = null, ...osrmCheck } = await checkOsrmRoute(waypoints, c.state, fetchImpl));
+        ({ polyline = null, ...osrmCheck } = await checkOsrmRoute(waypoints, c.state, c.highway ?? c.details?.highway, fetchImpl));
         if (!osrmCheck.ok) {
           for (const issue of osrmCheck.issues ?? [osrmCheck.reason]) {
-            // Access signals and U-turns need manual review even when geometry is valid.
-            const review = issue.startsWith('uturns:') || issue.startsWith('motorcycle_access_review:');
+            // Incomplete road references and access signals need review even when geometry is valid.
+            const review = issue.startsWith('uturns:') || issue.startsWith('motorcycle_access_review:') ||
+              issue.startsWith('highway_coverage_review:');
             const target = review || !osrmCheck.issues ? warnings : blockers;
             target.push(`osrm_issue:${issue}`);
           }

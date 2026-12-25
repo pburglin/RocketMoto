@@ -546,9 +546,9 @@ const osrmRoute = {
   legs: [{ steps: [{ distance: 8896, maneuver: { type: 'depart' } }] }],
 };
 
-async function simulateOsrm(response: object, state = 'AZ') {
+async function simulateOsrm(response: object, state = 'AZ', highway?: string) {
   const candidate = makeCandidate({
-    state,
+    state, highway,
     start: { lat: 38.5, lng: -120.2 },
     end: { lat: 38.58, lng: -120.2 },
   });
@@ -880,4 +880,37 @@ test('Chinese expressway names without intersection classes prompt one review, n
   const ordinary = await check('CN', { ref: 'S345' }, { ref: 'G209' }, { ref: 'S10', name: '' });
   assert.equal(ordinary.status, 'ready');
   assert.deepEqual(ordinary.warnings, []);
+});
+
+test('domestic numbered highways require exact refs covering at least 75% of OSRM step distance', async () => {
+  const check = (state: string, highway: string | undefined, ...parts: [number, string?][]) => {
+    const steps = parts.map(([distance, ref]) => ({ distance, ref, name: highway, maneuver: { type: 'continue' } }));
+    return simulateOsrm({ routes: [{ ...osrmRoute, legs: [{ steps }] }] }, state, highway);
+  };
+  const bagdad = await check('AZ', 'AZ-97', [17525, 'AZ 97'], [17970, 'AZ 96']);
+  assert.equal(bagdad.status, 'needs_review');
+  assert.deepEqual(bagdad.blockers, []);
+  assert.deepEqual(bagdad.warnings, ['osrm_issue:highway_coverage_review:AZ-97']);
+  assert.deepEqual(bagdad.osrmCheck.highwayCoverage, {
+    ref: 'AZ-97', matchedMeters: 17525, totalStepMeters: 35495, share: 17525 / 35495,
+  });
+  const edge = await check('AZ', 'US 93', [25, 'AZ 97; US-93; US 93'], [50, ' us - 93 '], [25]);
+  assert.equal(edge.status, 'ready');
+  assert.equal(edge.osrmCheck.highwayCoverage.share, 0.75);
+  assert.equal((await check('AZ', 'US 93', [74, 'US-93'], [26])).status, 'needs_review');
+  for (const state of ['AZ', 'CA', 'CO', 'NV', 'UT']) {
+    assert.equal((await check(state, state + '-278', [100, 'SR 278'])).status, 'ready');
+    for (const ref of [undefined, 'US 930', 'US 193', 'US 93A', 'SR 93', 'BUS 93', 'US 93 North']) {
+      const miss = await check(state, 'US 93', [100, ref]);
+      assert.equal(miss.status, 'needs_review', ref);
+      assert.equal(miss.osrmCheck.highwayCoverage.share, 0);
+    }
+  }
+  for (const highway of [undefined, 'AZ-177 / AZ-77 / US-60', 'US 93; AZ 97', 'Historic Highway']) {
+    const multi = await check('AZ', highway, [100, 'US 60']);
+    assert.equal(multi.status, 'ready');
+    assert.equal(multi.osrmCheck.highwayCoverage, null);
+  }
+  assert.equal((await check('FR', 'US 93', [100])).status, 'ready');
+  assert.equal(normalizeCandidateList([{ details: { highway: 'AZ-97' } }])[0].highway, 'AZ-97');
 });

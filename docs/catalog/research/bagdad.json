@@ -1,0 +1,35 @@
+[
+  {
+    "state": "AZ",
+    "title": "Santa Maria–Bagdad Highway from US 93 to AZ 96",
+    "highway": "AZ-97",
+    "surface": "paved",
+    "difficulty": "Moderate",
+    "start": {
+      "lat": 34.427971,
+      "lng": -113.246302
+    },
+    "via": [
+      {
+        "lat": 34.459701,
+        "lng": -113.244149
+      },
+      {
+        "lat": 34.47694,
+        "lng": -113.20759
+      },
+      {
+        "lat": 34.50718,
+        "lng": -113.15333
+      }
+    ],
+    "end": {
+      "lat": 34.526687,
+      "lng": -113.133161
+    },
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arizona/bagdad-rollercoaster",
+      "https://www.aaroads.com/guides/az-097"
+    ]
+  }
+]

@@ -8,6 +8,10 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 Mac checkout `release/rider-roadmap` starts from the task ledger at `cd71137`. The initial GitHub main revision is `ac95b33`. Keep existing approvals, private saves and original tracks intact.
 
+### Arizona highway review · 19:57 Arizona
+
+- RM-001, 003. [Draft 1 corrected](historical-review.md#bagdad-highway-correction--december-24-2026) to follow AZ 97 between US 93 and AZ 96. Needs two photos. Single numbered highway labels in the five target states now trigger manual review below 75% step coverage. Replay flagged the original Bagdad draft and cleared the correction and nine staged domestic routes. 386 tests, typecheck and build passed.
+
 ### China road audit · 19:54 Arizona
 
 - RM-002, 003. [China draft review](historical-review.md#china-road-audit--december-24-2026) confirmed two expressways on draft 109. Keep the original on hold and 140 rejected. Corrected S345 and shorter G209 research segments passed geometry and corridor checks. Verify access, sources and licensed photos before staging. Validator now flags Chinese expressway names. 385 tests, typecheck and build passed.

@@ -141,3 +141,11 @@ Replaying the original ordered stops through OSRM driving reproduced all three s
 - **140.** Reject. The validator flagged the start offset, and the middle stop also snapped nearly 277 m. The urban access issue remains.
 
 Both replacements had zero reported snap distances and no U-turns. No corridor matches surfaced against 359 public paths, 27 staged proposals or each other. Both lack verified motorcycle access, rider references and destination photographs.
+
+## Bagdad highway correction · December 24, 2026
+
+Draft 1 reached Manzanita Court in Bagdad. Just 17.525 km of its 35.495 km driving path followed AZ 97. The [rider report](https://www.motorcycleroads.com/motorcycle-roads/arizona/bagdad-rollercoaster) and [road guide](https://www.aaroads.com/guides/az-097) describe a ride from US 93 to AZ 96, ending before town.
+
+[Five corrected stops](catalog/research/bagdad.json) yielded 287 vertices and 100% AZ 97 step distance with no U-turns and at most 1 m reported snap distance. OSRM driving geometry uses [OpenStreetMap contributors’ data](https://www.openstreetmap.org/copyright). Comparing with 359 public tracks and 27 proposals flagged only the Bagdad to Iron Springs title and 0.27 km of buffered proximity. The sole identical decoded vertex was the AZ 96 junction at 34.52669, −113.13316. Keep the public ride unchanged.
+
+Hold for two relevant licensed ground photographs. Geotag searches near the corrected highway returned space imagery or no results. Do not use the older town and wilderness images as evidence of the ride.
