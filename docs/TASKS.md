@@ -77,7 +77,7 @@ Antigravity Helium resumed implementation. Claude Sonnet also passed a connectiv
 
 ## P0 · Finish existing work first
 
-- [ ] **RM-001 · Domestic routes.** The 151-ID baseline yields 28/100 Arizona and 49/100 combined California, Utah, Nevada and Colorado additions. Prior 40/64 counts remain unsubstantiated. Reconcile the 45 unmatched historical SQL rows before importing. Research remaining real motorcycle routes, verify intended roads, endpoints, metadata and two relevant licensed photos each. Reject duplicates and unsupported candidates. Confirm insert counts and test each new link.
+- [ ] **RM-001 · Domestic routes.** The 151-ID baseline yields 28/100 Arizona and 49/100 combined California, Utah, Nevada and Colorado additions. Prior 40/64 counts remain unsubstantiated. See [historical review](historical-review.md). Exclude the 17 identical paths. Resolve ten corridor and two endpoint checks among 45 unmatched drafts before importing. Research remaining real motorcycle routes, verify intended roads, endpoints, metadata and two relevant licensed photos each. Reject duplicates and unsupported candidates. Confirm insert counts and test each new link.
 - [ ] **RM-002 · International routes.** Reach 25 each from the last counts of France 23, UK 21, Netherlands 14, Morocco 21, Turkey 18, China 12 and Indonesia 22. Apply RM-001 checks with one licensed photo minimum. Verify motorcycle access and correct detours before publication.
 - [ ] **RM-003 · Geometry audit.** Compare stored paths with named roads and credible tracks, starting with dirt roads and loops. Check map, GPX and Google Maps handoff, including Old Rim Road. Preserve originals, document unresolved discrepancies and retest repairs. Repeat the full link sweep after final imports.
 

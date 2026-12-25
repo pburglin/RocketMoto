@@ -1,0 +1,95 @@
+# Historical SQL review · RM-001 and RM-002
+
+**No imports, merges or count changes.** The 17 endpoint matches split into nine likely title edits and eight conflicting place labels. Of 45 unmatched drafts, ten need corridor review, two need endpoint repair checks and 33 remain research leads.
+
+## Direct comparison with public tracks
+
+A second pass supersedes the proxy screen below. Read only route_id and polyline from route_road_cache, join by ID with the snapshot and require 359 complete geometries. For each of the 62 drafts compare the encoded roadCache.polyline directly with its endpoint match, then run evaluateCorridorPair across all 359 live profiles. All 17 endpoint matches have identical encoded paths. Exclude them from new imports. Resolve conflicting place names separately.
+
+Five unmatched drafts shared at least 2 km by the 350 m buffer screen. Draft 1 shared 8.50 km with 9f130c1e, 8 shared 4.75 km with f27cc5b5, 28 shared 2.75 km with 21d06f60, 40 shared 11 km with 9ea28c3a and 78 shared 2.26 km with 7d768675. None exceeded 24% coverage in either direction. These are proximity estimates and may include parallel roads. Absence of overlap does not establish legal access, photo rights or accuracy.
+
+## Reproduction and limits
+
+1. Use the 2026-12-25 01:30:36 UTC snapshot `/tmp/rm40-public.json`. Read `liveSummary.ledgerReconciliation.localSqlVsLive.rows` and retain rows where `matchType !== "title_exact"`. IDs below are zero-based `rowIndex` values. Parse the seven local `/tmp` SQL payloads in `localBaseline.sqlBatchCounts` order using `extractSqlPayload` from [catalog-reconcile.mjs](../scripts/catalog-reconcile.mjs). Confirm all 148 titles line up. Never execute the SQL.
+
+2. Compare each draft with all 359 `liveIndex.routes`, including untagged routes. For each orientation take the larger of the two endpoint haversine distances (Earth radius 6,371 km). Keep the smallest result across orientations and routes. The nearest pair need not share a road. Live IDs use unique eight-character prefixes.
+
+3. Use [catalog-corridors.mjs](../scripts/catalog-corridors.mjs) with default settings (350 m buffer, 2 km minimum). Call `buildRouteProfile` with the draft title, start, end, `details.subtitle` before “ — ” as highway and `roadCache.polyline` as polyline. Compare with every live profile using `evaluateCorridorPair`. Exclude each row’s own matched ID. Review title, highway and shared-segment results, including suppressed hits.
+
+4. The index contains endpoints and cache flags but no live tracks. For 101 live IDs only, attach a historical polyline as a proxy when exactly one candidate matches at 0 m with identical distance. For all 359, check each live endpoint against decoded draft vertices within 2 km. Flag draft start or end offsets over 250 m against the respective first or last vertex. These screens can miss shared roads. The local snapshot and SQL batches are required to repeat this review.
+
+## Endpoint matches
+
+All 17 match forward at 0 m with identical reported length. **Alias** means suppress as a likely duplicate. **Label** means hold both names for endpoint verification. Neither permits changing live metadata without checking the actual track.
+
+| Row | Draft and road | Live title and ID | km | Disposition and evidence |
+|---:|---|---|---:|---|
+| 2 | AZ · Gates Pass & Saguaro West Loop · Gates Pass Rd / Kinney Rd | Gates Pass & Saguaro West (Kinney Rd) (47cfc41d) | 25.63 | Alias · Kinney Rd replaces Loop. |
+| 31 | CO · Squaw Pass Road · CO-103 | Squaw Pass Road (Mount Blue Sky Byway) (6a2bf043) | 39.39 | Alias · Byway qualifier added. Mount Evans start also within 20 m. |
+| 54 | FR · Cap Corse Loop (Corsica) · D80 | Cap Corse (Corsica) (3030a588) | 123.27 | Alias · Loop removed. |
+| 76 | NL · Achterhoek Castles Loop (Zutphen to Winterswijk) · N319 / Country Lanes | Achterhoek Castles Run (Zutphen to Winterswijk) (32d27047) | 46.81 | Alias · Loop becomes Run. |
+| 81 | NL · Krimpenerwaard Polder Loop (Gouda to Kinderdijk) · Lekdijk / Polder | Krimpenerwaard Polder Run (Gouda to Kinderdijk) (0e86d2b1) | 22.97 | Alias · Loop becomes Run. |
+| 83 | NL · Drenthe–Overijssel Weerribben (Giethoorn to Steenwijk) · Weerribben-Wieden | Weerribben via Giethoorn (Zwartsluis to Steenwijk) (22698715) | 20.87 | Label · Giethoorn versus Zwartsluis start. |
+| 84 | MA · Tizi n'Test Pass (Marrakech to Taroudant) · R203 | Tizi n'Test Pass (Asni to Taroudant) (db47b0ca) | 182.62 | Label · Marrakech versus Asni start. Agadir–Taroudant proxy shares 0.50 km. |
+| 89 | MA · Bin el Ouidane & Ouzoud Falls Loop · R304 / R306 | Bin el Ouidane & Ouzoud Falls (55e06c8d) | 93.56 | Alias · Loop removed. |
+| 93 | MA · Tazekka National Park Loop (Taza) · R507 | Tazekka National Park (Taza) (35e6a3e6) | 54.78 | Alias · Loop removed. |
+| 94 | MA · Volubilis & Moulay Idriss Circuit · N13 / R701 | Volubilis & Moulay Idriss (95a0862a) | 30.36 | Alias · Circuit removed. |
+| 96 | TR · Cappadocia Valleys Loop (Urgup to Avanos) · D300 / Local | Cappadocia Valleys (Urgup to Avanos) (ebfe9b83) | 18.38 | Alias · Loop removed. |
+| 99 | TR · Marmaris to Akyaka (Sakar Pass) · D550 | Mugla to Akyaka (Sakar Pass) (40a1e46b) | 33.84 | Label · Marmaris versus Mugla start. |
+| 104 | TR · Kaz Mountains (Mount Ida: Edremit to Ayvacik) · D550 | Edremit to Assos (Behramkale) (7119b3b3) | 73.38 | Label · Ayvacik versus Assos destination. |
+| 112 | ID · Nusa Penida West Coast (Broken Beach Approach) · Penida Rd | Nusa Penida (Toyapakeh to Kelingking Cliff) (c020fa04) | 14.4 | Label · Broken Beach versus Kelingking destination. |
+| 132 | MA · Marrakech to Essaouira (Argan Corridor) · R207 / N8 | Chichaoua to Essaouira (Argan Corridor) (04474a57) | 114.71 | Label · Marrakech versus Chichaoua start. Safi–Essaouira proxy shares 8.62 km. |
+| 141 | CN · Lijiang to Shaxi Ancient Town · G214 / S311 | Jianchuan to Shaxi Ancient Town (e0b17067) | 28.77 | Label · Lijiang versus Jianchuan start. |
+| 146 | ID · Bandung to Kawah Putih (Ciwidey) · Jl. Raya Ciwidey | Soreang to Kawah Putih (Ciwidey) (0e48b4c8) | 28.37 | Label · Bandung versus Soreang start. Cached end differs by 320 m (rounded). |
+
+## Unmatched drafts
+
+**Corridor** requires direct track comparison. **Offset** requires checking the snapped endpoint against the claimed start or destination. **Lead** means the screen found no strong match. All 45 still require actual live geometry comparison, independent road and motorcycle access evidence, and photo rights review.
+
+| Row | Draft and road | Nearest live pair and ID | Gap km | Disposition and evidence |
+|---:|---|---|---:|---|
+| 1 | AZ · Bagdad Rollercoaster (AZ-97) · AZ-97 | Bagdad to Iron Springs (AZ-96 / Skull Valley) (9f130c1e) | 62.72 | Corridor · Bagdad–Iron Springs proxy shares 8.50 km in reverse at the end. Check AZ-97 versus AZ-96. |
+| 6 | CA · June Lake Loop · CA-158 | Sonora Pass on CA 108 — Strawberry to Sonora Junction (4f37833f) | 85.60 | Lead |
+| 7 | CA · Palomar Mountain South Grade · County S6 / S7 | Julian and Banner Grade – SR 78 (3beec4e6) | 46.21 | Lead |
+| 8 | CA · Generals Highway · CA-198 | Mineral King Road (Sequoia NP) (f27cc5b5) | 31.66 | Corridor · Kings Canyon start within 10 m, Mineral King start within 340 m of draft vertices. |
+| 9 | CA · Nine Mile Canyon Road · County J41 | Mineral King Road (Sequoia NP) (f27cc5b5) | 88.10 | Corridor · Nine Mile Canyon Backway is in UT. Compare J41 against the Utah track. |
+| 10 | CA · Sherman Pass Road · FR 22S05 | Mineral King Road (Sequoia NP) (f27cc5b5) | 82.86 | Lead |
+| 11 | CA · Carmel Valley Road · County G16 | Half Moon Bay to Santa Cruz (34328f67) | 157.47 | Lead |
+| 16 | UT · Cedar Breaks Scenic Byway · UT-148 | AZ-389 Arizona Strip Highway (1b0ebe23) | 77.16 | Lead |
+| 23 | UT · Little Cottonwood Canyon · UT-210 | Big Cottonwood Canyon – SR 190 (690328b8) | 4.75 | Corridor · Big Cottonwood uses SR 190. Check separate canyon approaches. |
+| 24 | UT · Wolf Creek Pass (UT-35) · UT-35 | Mirror Lake Highway (b35f57e9) | 58.08 | Corridor · Wolf Creek Pass on US 160 shares the name. Check UT-35 separately. |
+| 25 | UT · Fishlake Scenic Byway · UT-25 | Capitol Reef Corridor (UT-24) (511008da) | 88.38 | Lead |
+| 28 | CO · Coal Creek Canyon · CO-72 | Golden Gate Canyon Road (d8d81c91) | 12.44 | Corridor · Peak to Peak Highway proximity |
+| 34 | CO · Cottonwood Pass · CR 306 / CR 209 | Monarch Pass – US 50 (195676bc) | 47.39 | Lead |
+| 35 | CO · Rim Rock Drive · Rim Rock Dr | Colorado River Scenic Byway (239071f0) | 93.93 | Lead |
+| 36 | CO · Cumbres Pass · CO-17 | Wolf Creek Pass – US 160 (3437300e) | 86.15 | Lead |
+| 37 | CO · Frontier Pathways (Bishop Castle) · CO-165 | Royal Gorge Arkansas River Run (27ce0282) | 65.51 | Lead |
+| 38 | CO · Deckers Run (CO-67) · CO-67 | Guanella Pass (a0d5a360) | 73.50 | Lead |
+| 39 | CO · Boreas Pass Road · CR 33 / FR 404 | Hoosier Pass (26403596) | 14.39 | Corridor · Hoosier Pass end within 10 m of a draft vertex. |
+| 40 | CO · Kebler Pass · County Road 12 | McClure Pass (West Elk Loop) (9ea28c3a) | 62.26 | Corridor · McClure Pass proximity |
+| 42 | UT · Energy Loop (Huntington Canyon) · UT-31 | Nine Mile Canyon Backway (6d0d6955) | 84.70 | Lead |
+| 50 | FR · Gorges du Verdon Loop (Castellane to Moustiers) · D952 / D23 / D71 | Col de la Bonette (Cime de la Bonette) (577e28e0) | 72.35 | Lead |
+| 65 | GB · Porlock Hill & Exmoor Coast (A39) · A39 | Atlantic Highway (A39, Barnstaple to Bude) (623ed368) | 66.84 | Corridor · A39 also appears on Atlantic Highway. Check segment limits. |
+| 67 | GB · Cotswolds Loop (Broadway to Bourton-on-the-Water) · A44 / B4077 | Wye Valley Run (Monmouth to Chepstow) (d419bffe) | 68.67 | Lead |
+| 69 | NL · Mergellandroute (South Limburg) · Mergellandroute | Lekdijk West (Vianen to Schoonhoven) (55100636) | 135.42 | Lead |
+| 71 | NL · IJsseldijk (Deventer to Zwolle) · IJsseldijk | Sallandse Heuvelrug (Holten to Nijverdal) (e578af56) | 30.86 | Lead |
+| 72 | NL · Waaldijk (Nijmegen to Tiel) · Waaldijk | Lekdijk West (Vianen to Schoonhoven) (55100636) | 54.82 | Lead |
+| 74 | NL · Utrechtse Heuvelrug (Rhenen to Zeist) · N225 / N226 | Lekdijk West (Vianen to Schoonhoven) (55100636) | 32.99 | Lead |
+| 75 | NL · Biesbosch & Willemstad Run · N217 / Dijk | Krimpenerwaard Polder Run (Gouda to Kinderdijk) (0e86d2b1) | 25.23 | Lead |
+| 77 | NL · Twente Bocage Route (Oldenzaal to Ootmarsum) · N342 / N349 | Sallandse Heuvelrug (Holten to Nijverdal) (e578af56) | 34.66 | Lead |
+| 78 | NL · Westfriese Omringdijk (Hoorn to Enkhuizen) · Omringdijk | Markermeer Causeway (Lelystad to Enkhuizen) (7d768675) | 23.84 | Corridor · Markermeer Causeway end within 30 m of a draft vertex. |
+| 80 | NL · Gooi & Vecht River Run (Weesp to Utrecht) · Vechtdijk | Naardermeer & Muiden Castle Run (7f8fae2f) | 22.95 | Lead |
+| 82 | NL · Brabant Heidelands (Tilburg to Valkenswaard) · N269 / N395 | Lekdijk West (Vianen to Schoonhoven) (55100636) | 75.67 | Lead |
+| 91 | MA · Paradise Valley (Imouzzer des Ida Outanane) · P1001 | Agadir to Taroudant (Souss Valley) (8da321b9) | 61.84 | Lead |
+| 92 | MA · Imilchil High Plateau (Agoudal to Midelt) · R704 / N13 | Todra Gorge (Tinghir to Tamtattouchte) (d3f2ea28) | 54.16 | Lead |
+| 103 | TR · Safranbolu to Kastamonu (Ilgaz Foothills) · D030 | Amasra Black Sea Coast (Bartin to Cide) (b2523737) | 85.52 | Lead |
+| 107 | CN · Anhui Southern Sichuan–Tibet Line (Ningguo to Jingxian) · S322 / X061 | Huangshan Foothills & Hongcun (07182a11) | 118.16 | Lead |
+| 109 | CN · Wulingyuan to Fenghuang Ancient Town · G209 | Yangshuo Li River & Ten-Mile Gallery (fc10304c) | 427.79 | Offset · Cached end differs by 270 m (rounded). |
+| 113 | ID · Lombok Sembalun & Mount Rinjani Ring · Jl. Raya Sembalun | Lombok Mandalika & South Coast (3b124890) | 58.15 | Lead |
+| 117 | ID · Kelok 9 Viaduct (Payakumbuh, West Sumatra) · Trans-Sumatra | Kelok 44 (Maninjau Lake, West Sumatra) (78745795) | 46.88 | Lead |
+| 120 | ID · Bintan Coastal Loop (Tanjung Pinang to Lagoi) · Jl. Raya Bintan | Kelok 44 (Maninjau Lake, West Sumatra) (78745795) | 485.54 | Lead |
+| 128 | NL · Thorn & Maasplassen (Central Limburg) · N273 / Maasweg | Achterhoek Castles Run (Zutphen to Winterswijk) (32d27047) | 104.31 | Lead |
+| 130 | NL · Franeker to Harlingen (Friesland Canals) · N384 / A31 | Friesland Eleven Cities South (Sneek to Hindeloopen) (50c0afb2) | 25.81 | Lead |
+| 131 | MA · Rabat to Casablanca Coastal Highway (N1) · N1 | Volubilis & Moulay Idriss (95a0862a) | 149.36 | Lead |
+| 137 | TR · Izmir to Cesme Peninsula (D300) · D300 | Edremit to Assos (Behramkale) (7119b3b3) | 143.36 | Lead |
+| 140 | CN · West Lake & Longjing Tea Hills (Hangzhou) · Longjing Rd | Qiandao Lake Scenic (Thousand Island Lake) (83be07f0) | 165.02 | Offset · Cached start differs by 330 m (rounded). |
