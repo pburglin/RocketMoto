@@ -873,5 +873,42 @@
       "distanceKm": 14.46,
       "durationMinutes": 11
     }
+  },
+  {
+    "title": "Across the Lauwersdam from Moarre to Lauwersoog",
+    "waypoints": [
+      {
+        "lat": 53.37095,
+        "lng": 6.092582
+      },
+      {
+        "lat": 53.37616,
+        "lng": 6.10784
+      },
+      {
+        "lat": 53.409615,
+        "lng": 6.193811
+      }
+    ],
+    "hash": "7860b871fc3ee23364dd5424a9886c61c4d84cf016f067356e5c613504db8021",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 53.409615,
+          "lng": 6.193811
+        },
+        {
+          "lat": 53.37616,
+          "lng": 6.10784
+        },
+        {
+          "lat": 53.37095,
+          "lng": 6.092582
+        }
+      ],
+      "polyline": "cq~dIivxd@yA`Fa@pAs@~BQl@[bAWx@Oj@s@|BYz@s@`CGFa@nAe@|Ag@~AITSn@Y`Ag@dB?LuBdHu@`Da@tBWbBW`CS~CK|BGtBAfCBrDHdCJbBX|Cb@|C|@~EdArFt@vDjBtJ^~Ap@rDfE~SzGx\\p@tCt@zCv@hCZ|@^`AXp@DPd@fA`@x@\\p@^t@LRf@z@Xb@Zb@f@r@JF~@jAx@|@~@|@lAdAd@^b@Z`@VfAn@\\P\\Nb@Rf@Pd@Pp@Pj@NfAVbBVz@HfAJbAH`DNfFT`DTbEn@pF|ApD~A~ErCfDlCfBfBj@t@dBpBrDfFrApBbCxE~ApD~AvDrCzGbHfQpDxIfBnEpB`G|DhM`@nAtIvXfAfDP|@lAvD^nAb@tAf@|Ah@lAXr@L^CHAJ?JBLBJTl@h@vAHVx@~BhBxE`@bAp@fBx@jCTj@J`@Jd@V`AVjAXrARbAP`AP`APdAV`BPjAThBPzAJ~@J~@J`AFz@JhAJjATpCLhBLrBPnCNpC^bHLzB@DPbDDv@PpCNrBNpBJzALpANfBJ|@TvBPzAL|@ZzBXpBP|@X`BVhANp@Rz@XjAV`AX|@Vz@b@nAPf@Rj@Pd@Th@Tj@P^Vl@j@hAd@|@x@|AR\\\\p@RZV^|@rA~@vA|@pA",
+      "distanceKm": 9.13,
+      "durationMinutes": 7
+    }
   }
 ]

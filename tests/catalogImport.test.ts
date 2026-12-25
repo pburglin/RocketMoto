@@ -195,6 +195,7 @@ const expectedBatches = {
   'morocco-highways.json': { routes: 4, photos: 4, tags: 12 },
   'netherlands-highways.json': { routes: 3, photos: 3, tags: 9 },
   'netherlands-oesterdam.json': { routes: 1, photos: 1, tags: 3 },
+  'netherlands-lauwersmeer.json': { routes: 1, photos: 2, tags: 3 },
   'netherlands-veluwe-ijssel.json': { routes: 2, photos: 2, tags: 6 },
   'nevada-highways.json': { routes: 5, photos: 10, tags: 15 },
   'nevada-spring-mountains.json': { routes: 3, photos: 6, tags: 9 },
@@ -240,6 +241,7 @@ for (const [name, code] of [
   ['indonesia-highways.json', 'ID'],
   ['morocco-highways.json', 'MA'],
   ['netherlands-highways.json', 'NL'],
+  ['netherlands-lauwersmeer.json', 'NL'],
   ['netherlands-oesterdam.json', 'NL'],
   ['netherlands-veluwe-ijssel.json', 'NL'],
   ['scotland-highways.json', 'GB'],
@@ -249,7 +251,9 @@ for (const [name, code] of [
   test(`${code} reviewed routes require at least one photo each`, () => {
     for (const route of readBatch(name)) {
       assert.equal(route.state, code);
-      assert.equal(buildCatalogImport([route], owner).counts.photos, 1);
+      assert.ok(route.photos.length >= 1);
+      assert.equal(buildCatalogImport([route], owner).counts.photos, route.photos.length);
+      assert.equal(buildCatalogImport([{ ...route, photos: route.photos.slice(0, 1) }], owner).counts.photos, 1);
       assert.throws(() => buildCatalogImport([{ ...route, photos: [] }], owner), /Invalid photos/);
     }
   });

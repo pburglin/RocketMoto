@@ -654,3 +654,24 @@ Wickenburg overlap review. Sample the southbound track at about 20 m (3,395 samp
 ## Oesterdam · December 25, 2026
 
 [Netherlands candidate](netherlands-oesterdam.json) follows N659 for 14.46 km between Oude Rijksweg and Postweg. [Road, sign and photo evidence](research/oesterdam.md) includes a separate return track for the roundabout. No corridor match among 359 public and 68 staged rides at 350 m tolerance. The Rijkswaterstaat construction photo shows 1983 conditions. Keep its historic caption. Recheck closures before import.
+
+## Lauwersdam · December 25, 2026
+
+[NL-10 western crossing](netherlands-lauwersmeer.json) follows N361 between the Moarre and Lauwersoog roundabout approaches. [MotoPlus](https://www.motoplus.nl/toeren/roadbook-tour-lauwersmeer/) covers the wider riding area. The [national park](https://www.np-lauwersmeer.nl/hoe-kom-er/bereikbaarheid/) describes N361 access to Lauwersoog. Geometry comes from OSRM driving with © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). No corridor match among 428 public and staged tracks at 350 m.
+
+The proposed lake loop would approach [Kustweg works](https://hinderkaart.nl/p/NDW03_222857_3efa2.html). The [NDW planning feed](https://opendata.ndw.nu/planningsfeed_wegwerkzaamheden_en_evenementen.xml.gz) at 18:00 UTC lists a one-direction closure under 222857 through January 1, 2027 at 16:00 UTC. The ride ends at 6.19381 E, west of the restriction and speed measures. No parsed location bounds intersected 6.090–6.196 E, 53.368–53.414 N in that feed or the 18:23 UTC current snapshot. Check again before publication. Unlocated records and new restrictions may be missing.
+
+Removed a Bantswei pin that produced two U-turns. The final 193-point eastbound and 194-point westbound tracks follow separate roundabout arcs with zero U-turns and maximum ordered separation 31.13 m. Each direction has 457 samples within 17.24 m of the [NWB N361 alignment](https://api.pdok.nl/rws/nationaal-wegenbestand-wegen/ogc/v1/collections/wegvakken/items?bbox=6.025,53.36,6.215,53.418&limit=1000&f=json).
+
+Use scripts/audit-dutch-signs.mjs and scripts/audit-bgt.mjs with the [NDW current signs](https://docs.ndw.nu/en/data-uitwisseling/interface-beschrijvingen/verkeersborden-api/v5/) and [BGT road polygons](https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel). Follow pagination and deduplicate signs by ID and polygons by version. Each box spans 0.024° longitude and 0.018° latitude. Southwest corners in longitude, latitude order follow.
+
+```
+6.089000 53.368950
+6.111000 53.374470
+6.133000 53.381940
+6.133000 53.398940
+6.155000 53.402810
+6.177000 53.407620
+```
+
+Of 316 distinct signs, no C sign mapped to the N361 main carriageway. The unassigned C1 near Bantswei was 47 m from the eastbound track and within 5 m of a [private service road](https://www.openstreetmap.org/way/169494168). Stay on N361. In both directions, 8,612 samples matched motor road, 591 regional road and six overlapping functions. Reclassifying by fysiek_voorkomen gave 9,209 of 9,209 closed-pavement samples per direction. Both Baykedevries photographs were visually reviewed and geolocated along the crossing. Retain attribution and the Dutch CC BY-SA 3.0 license.

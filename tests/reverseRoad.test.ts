@@ -148,6 +148,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     { default: arizonaUs93South },
     { default: arizonaUs93 },
     { default: netherlandsOesterdam },
+    { default: netherlandsLauwersmeer },
     { default: nevadaSr225 },
     { default: utahLittleCottonwood },
     { default: entries },
@@ -159,6 +160,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     import('../docs/catalog/arizona-us93-south.json', { with: { type: 'json' } }),
     import('../docs/catalog/arizona-us93.json', { with: { type: 'json' } }),
     import('../docs/catalog/netherlands-oesterdam.json', { with: { type: 'json' } }),
+    import('../docs/catalog/netherlands-lauwersmeer.json', { with: { type: 'json' } }),
     import('../docs/catalog/nevadasr225.json', { with: { type: 'json' } }),
     import('../docs/catalog/utah-little-cottonwood.json', { with: { type: 'json' } }),
     import('../src/data/reverseRoads.json', { with: { type: 'json' } }),
@@ -172,6 +174,7 @@ test('each reverse catalog entry resolves only for the matching forward route an
     ...arizonaUs93South,
     ...arizonaUs93,
     ...netherlandsOesterdam,
+    ...netherlandsLauwersmeer,
     ...nevadaSr225,
     ...utahLittleCottonwood,
   ];

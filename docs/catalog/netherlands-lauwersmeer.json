@@ -1,0 +1,102 @@
+[
+  {
+    "state": "NL",
+    "title": "Across the Lauwersdam from Moarre to Lauwersoog",
+    "highway": "N361",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "start": {
+      "lat": 53.37095,
+      "lng": 6.092582
+    },
+    "via": [
+      {
+        "lat": 53.37616,
+        "lng": 6.10784
+      }
+    ],
+    "end": {
+      "lat": 53.409615,
+      "lng": 6.193811
+    },
+    "description": "Ride from the fields near Moarre onto the Lauwersdam between the Wadden Sea and Lauwersmeer. Cross the sluices on the way to Lauwersoog.",
+    "accessNote": "Follow N361 through the Eanjum roundabout. The track ends on the approach to the harbour roundabout. Use signed parking before stopping. Check Kustweg works before continuing east and watch for crosswinds on the dam.",
+    "sources": [
+      "https://www.motoplus.nl/toeren/roadbook-tour-lauwersmeer/",
+      "https://www.np-lauwersmeer.nl/hoe-kom-er/bereikbaarheid/",
+      "https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel",
+      "https://opendata.ndw.nu/"
+    ],
+    "photos": [
+      {
+        "title": "NP-Lauwersoog vanaf de dijk.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/NP-Lauwersoog_vanaf_de_dijk.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:NP-Lauwersoog_vanaf_de_dijk.JPG",
+        "attribution": "Baykedevries",
+        "license": "CC BY-SA 3.0 nl",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+        "order": 0,
+        "caption": "Lauwersmeer from the dike — Baykedevries, Wikimedia Commons • CC BY-SA 3.0 nl https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+      },
+      {
+        "title": "NP-Lauwersoog 3.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/NP-Lauwersoog_3.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:NP-Lauwersoog_3.JPG",
+        "attribution": "Baykedevries",
+        "license": "CC BY-SA 3.0 nl",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+        "order": 1,
+        "caption": "Water and shoreline near Lauwersoog — Baykedevries, Wikimedia Commons • CC BY-SA 3.0 nl https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+      }
+    ],
+    "distanceKm": 9.13,
+    "durationMinutes": 7,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "distanceKm": 9.13,
+      "durationMinutes": 7,
+      "polyline": "m_wdIs}dd@}@qA_AwA}@sAW_@S[]q@S]y@}Ae@}@k@iAWm@Q_@Uk@Ui@Qe@Sk@Qg@c@oAW{@Y}@WaAYkAS{@Oq@WiAYaBQ}@YqB[{BM}@Q{AUwBK}@OgBMqAK{AOqBOsBQqCEw@QcDAEM{B_@cHOqCQoCMsBMiBUqCKkAKiAG{@KaAK_AK_AQ{AUiBQkAWaBQeAQaAQaAScAYsAWkAWaAKe@Ka@Oq@gAaEs@gCiBaGSk@Ym@Yg@Wu@BI@K?I?IEOWq@u@oBa@iA{@}BmAyCgAoCYo@gAgDuIwXa@oA}DiMqBaGgBoEqDyIcHgQsC{G_BwD_BqDcCyEsAqBsDgFeBqBk@u@gBgBgDmC_FsCqD_BqF}AcEo@aDUgFUaDOcAIgAK{@IcBWgAWk@Oq@Qe@Qg@Qc@S]O]QgAo@a@Wc@[e@_@mAeA_A}@y@}@_AkAGQe@s@[g@U_@i@_AMUa@s@]o@i@cA]w@KKYq@_@aA[}@w@iCu@{Cq@uC{Gy\\gE_Tq@sD_@_BkBuJu@wDeAsF}@_Fc@}CY}CKcBIeCCsD@gCFuBJ}BR_DVaCVcB`@uBt@aDtBeHDEj@gBX}@Rm@HUTs@XeA\\iA\\mA@Or@aCX{@r@}BNk@Vy@ZcAPm@r@_C`@qAxAaF"
+    },
+    "details": {
+      "shortTitle": "Lauwersdam crossing",
+      "subtitle": "N361 via Eanjum to the harbour approach",
+      "region": "Fryslân and Groningen, Netherlands",
+      "highway": "N361",
+      "state": "NL",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "roadNotes": "Follow N361 through the Eanjum roundabout. The track ends on the approach to the harbour roundabout. Use signed parking before stopping. Check Kustweg works before continuing east and watch for crosswinds on the dam.",
+      "waypoints": [
+        {
+          "lat": 53.37095,
+          "lng": 6.092582
+        },
+        {
+          "lat": 53.37616,
+          "lng": 6.10784
+        },
+        {
+          "lat": 53.409615,
+          "lng": 6.193811
+        }
+      ],
+      "sources": [
+        "https://www.motoplus.nl/toeren/roadbook-tour-lauwersmeer/",
+        "https://www.np-lauwersmeer.nl/hoe-kom-er/bereikbaarheid/",
+        "https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel",
+        "https://opendata.ndw.nu/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Hearrewei roundabout near Moarre",
+      "endName": "Kustweg harbour approach at Lauwersoog",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel"
+    }
+  }
+]
