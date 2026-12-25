@@ -24,7 +24,7 @@ import { offlineMapAreaUrl } from '../lib/offlineMapArea';
 import { useApp } from '../context/AppStore';
 import { db, live } from '../lib/backend';
 import { useConditionClock } from '../lib/useConditionClock';
-import { useGarage } from '../lib/useGarage';
+import { useRiderPrefs } from '../lib/useRiderPrefs';
 import { formatDistance, formatDuration, haversineKm, KM_PER_MILE, lookupLocalPlace, polylineDistanceKm } from '../lib/geo';
 import { normalizeDisplayText } from '../lib/artwork';
 import {
@@ -509,8 +509,7 @@ export function RideExtras({
   conditionsError,
 }: RideExtrasProps) {
   const { state, activeLocation, distanceUnit, activeUser, notify } = useApp();
-  const garage = useGarage();
-  const activeBike = garage?.activeBike ?? null;
+  const { activeBike } = useRiderPrefs();
   const planScopeId = activeUser?.id ?? 'guest';
 
   const forwardWaypoints = useMemo(
@@ -621,23 +620,10 @@ export function RideExtras({
     setManualRangeUnit(distanceUnit);
   }, [distanceUnit, manualRangeKm, manualRangeUnit]);
 
-  useEffect(() => {
-    planAbortRef.current?.abort();
-    planAbortRef.current = null;
+  useLayoutEffect(() => {
     alternativesCacheRef.current.clear();
-    setPlanResult(null);
-    setPlanNotice(null);
-    setVariantOffset(0);
-    setExcludedPlanIds([]);
-    setPlanLoading(false);
     setSavedPlans(loadSavedRidePlans(planScopeId));
   }, [planScopeId]);
-
-  useEffect(() => {
-    return () => {
-      planAbortRef.current?.abort();
-    };
-  }, []);
 
   const clearStopsDebounce = useCallback(() => {
     if (stopsDebounceRef.current !== null) {
@@ -762,6 +748,30 @@ export function RideExtras({
     return lookupLocalPlace(originPreset);
   }, [originPreset, activeLocation, route.shortTitle, route.title, route.startPoint, customOriginQuery]);
 
+  // Unit changes only reformat results. Catalog hydration and fresh object identities
+  // must not interrupt a request or reset the regeneration cycle.
+  const loopInputsKey = JSON.stringify([
+    planScopeId, routeKey, reversed, route.direction,
+    originPreset, resolvedOrigin?.label, resolvedOrigin?.coords.lat, resolvedOrigin?.coords.lng,
+    timeBudgetMinutes, terrainPref, roadPref,
+    activeBike && [
+      activeBike.id, activeBike.name, activeBike.rangeKm, activeBike.skill,
+      [...activeBike.terrain].sort(),
+    ],
+  ]);
+
+  useLayoutEffect(() => {
+    setPlanResult(null);
+    setPlanNotice(null);
+    setVariantOffset(0);
+    setExcludedPlanIds([]);
+    setPlanLoading(false);
+    return () => {
+      planAbortRef.current?.abort();
+      planAbortRef.current = null;
+    };
+  }, [loopInputsKey]);
+
   const handlePlanRide = useCallback(
     async (regenerate = false) => {
       if (!resolvedOrigin) {
@@ -874,6 +884,9 @@ export function RideExtras({
         setExcludedPlanIds(result.exhaustedVariations ? [] : nextExcluded);
         setPlanNotice(notice);
         setPlanResult(result);
+      } catch {
+        if (controller.signal.aborted) return;
+        setPlanNotice({ kind: 'text', message: 'Could not plan a loop right now. Please try again.' });
       } finally {
         if (planAbortRef.current === controller) {
           planAbortRef.current = null;
