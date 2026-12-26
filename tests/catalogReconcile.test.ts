@@ -414,6 +414,8 @@ test('hasRiderSource allows only the exact reviewed PNW Moto Arizona trip report
 test('only the reviewed REVER itinerary supplies Seven Springs motorcycle evidence', () => {
   for (const check of [hasRiderSource, hasValidatorRiderSource]) {
     assert.equal(check(['https://www.rever.co/article/phoenix-motorcycle-rides']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-45-lake-waramaug/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-77/']), true);
     assert.equal(check(['https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama']), true);
     assert.equal(check(['https://www.rever.co/article/unreviewed']), false);
     assert.equal(check(['https://www.youtube.com/watch?v=zIourV0aC80']), false);

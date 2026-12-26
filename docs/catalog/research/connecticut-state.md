@@ -29,3 +29,12 @@ Research only · December 2026. Ranked by corner variety, scenery, geographic sp
 Check current access, route continuity, public endpoints, catalog overlap and image rights before import. Keep event courses out of public navigation.
 
 [pachaug]: https://portal.ct.gov/deep/state-parks/forests/pachaug-state-forest-chapman-area/motorcycle-riding
+
+### First highway review
+
+Compared both routed directions at 20 m intervals with [CTDOT State Routes](https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0), year 2025. Filter by the unpadded number followed by a hyphen in ROUTE_ID. Number alone also selects unrelated local roads. The layer provides alignment, not surface percentages. All four final forward candidates cleared comparison with 503 tracks. None had a routed U-turn.
+
+- CT 45 follows the [state highway](https://www.eastcoastroads.com/states/ct/state/ct45) from US 202 through Warren to US 7. This is a 16.55 km east-shore ride, shorter than the rider guide's 18-mile itinerary. Exact return, maximum offset 9.83 m, 68 terrain samples.
+- CT 77 starts on Guilford Road just past CT 17 and ends on Durham Road north of the I-95 ramps. This removes the downtown extension. Exact return, 19.28 km, maximum offset 5.01 m, 79 terrain samples.
+- [CT 146 and CT 201 rider endpoints](https://www.newenglandriders.org/locale/ct/) resolved shortcut discrepancies. CT 146 initially departed by 3.29 km. Retain pins on Water Street and Blackstone Avenue and finish at Pine Orchard Road. Final 14.51 km, maximum offsets 9.21 m forward and 2.65 m back. Preserve the distinct return.
+- CT 201 initially followed CT 12 and CT 138 from Jewett City, missing the intended alignment by 7.30 km. Start at CT 138 on Glasgo Road and retain the Cossaduck Hill Road pin. Final 23.05 km, exact return and maximum offset 5.98 m. CT 146 and CT 201 still need photo, surface, access and publication review.

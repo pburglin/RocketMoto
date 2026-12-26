@@ -103,6 +103,8 @@ const EXPECTED_TASKS_MD = {
 const EXACT_RIDER_SOURCES = new Set([
   // REVER's Carefree dual-sport itinerary follows Seven Springs Road north.
   'https://www.rever.co/article/phoenix-motorcycle-rides',
+  'https://www.newenglandriders.org/route/ct-45-lake-waramaug/',
+  'https://www.newenglandriders.org/route/ct-77/',
   'https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama',
   // Nevada Rider Motorcycle Safety Program reviewed route pages.
   'https://nevadarider.com/rides-secret-pass/',

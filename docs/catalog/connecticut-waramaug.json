@@ -1,0 +1,367 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 45",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Lake Waramaug to Cornwall Bridge",
+    "start": {
+      "lat": 41.674467,
+      "lng": -73.354493
+    },
+    "via": [],
+    "end": {
+      "lat": 41.805386,
+      "lng": -73.382102
+    },
+    "description": "Take East Shore Road north from New Preston along Lake Waramaug. Climb through Warren and descend Warren Hill Road toward the Housatonic River.",
+    "accessNote": "Stay on CT 45 along the east shore and through the shared CT 341 section. Watch for turning traffic at lake access points. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-45-lake-waramaug/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://www.eastcoastroads.com/states/ct/state/ct45",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Newpreston06.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Newpreston06.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Newpreston06.jpg",
+        "attribution": "Kcboling",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Village road in New Preston — Kcboling, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "WarrenCT CongregationalChurch.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/WarrenCT_CongregationalChurch.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:WarrenCT_CongregationalChurch.jpg",
+        "attribution": "Magicpiano",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Warren Congregational Church — Magicpiano, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 16.55,
+    "durationMinutes": 18,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "mpj}Fp`v~LIJGBIBOBKBODIBIDIBIDUL[Rq@b@k@ZIDi@ZQJQHMFKDKBKBIBK@Q?G?WCWAOAMAM?_@@Q?mABs@?a@A]CMCICIASISKOISQSOe@a@s@k@UOUOWOUMYOWOg@W]Oe@U[K[K_AU[I_@MOEMGSGIGGEECEEGGIIEGOWMSMWm@mA[o@KSOYKOGIOQGIGIKKKKKIKIIGOIKIKGKEOGIEKCMEOEMCQASCOAO?m@AMASAMAIAKCQEQCWGaDy@YGQGMEOGQGOI]Sa@[o@k@c@_@WS_@U]S]Qe@U}@c@OIQKQMa@WUO[WUMOIMGSGSG[I{@QUEYKQGUM_@WMKQMMMUWWYUUW]SQKKOMOKWOa@S]Qe@S{Ag@i@Q[Mk@W[M]OYOg@[g@YiAq@y@g@u@c@SKMGQGSIQG]Ik@QWMOEUKOKSM_@UOISIMCIAGAOCWCUAS?_@?eBFS@mFPS@O@SBWBc@H_@F_@JmCt@}Bl@}@VYJk@Xq@`@g@XIFIDKBIDIBKBSBM@K?a@?g@A_@Aa@CeAOSGc@KqA_@YISE]Ii@Im@GoBQs@GQ?MAK@O?O@QDMBQFQDOHQHQJi@X[PYLSHWFSBg@F[BUBaBHm@BO?O?M?MAQC]EWECASCo@Mo@KgBYsDk@eBY}AWeFy@{M{BcAOuF_AkEs@_AO[GYEm@Oa@Ma@Mc@Qi@Ui@YsAs@k@Yo@Y]Oe@Oe@OqBm@}Bo@kDaAkBi@OGIEMKWSIIOPKLKLKJMJULc@To@X{CpA}B~@y@\\SHSF[FYFWBWBU@Q?Q?SAUAYCUEMCOCSGQGQGUKSKQMUOKKQOUSQSSY_DqESUY]US]]e@]e@]WQ_@UWMa@OYK[I[Im@KoCa@}Fy@[CWAWAW?U?Q@QBi@F}@N]F[FUHUJWLQJQLa@ZQNQPeArA{AzB]`@QPMLmAjAs@l@_CrBsCfCmAjAeCbCmDnDmAnAu@t@]^SVMNOXINGNINGRM^I\\CNETGXE`@CNANARAV?N?L?P@PBv@PpDBXeEj@c@FiBRcDd@w@La@Fo@Ja@HSDWHKDIBQHSHYN_@RMHgAp@WNgAv@WPOLMJKH[XWViAlAk@l@]\\[TURsBzA]TWNWP_@Ru@`@_@LYHi@LUDYD_@BQ@K?Q?K?uACs@AaCAwBGuBGkEQwQs@_DIuBGy@Cu@A_@CcBC{@CwAEyAEgAEyAEq@Au@@e@?S@e@F_@Da@HoA\\uFpB[J_@J_@Fe@Fc@Bm@@Y?YAYEYCaAQkAScJgB_AOi@GWA[?Y@wALqDZM@]Bc@D{@JiAR}@T_@Lg@RkB~@]RYNOFWH[HSBU@_@@{ECcACq@?k@FQBQBMDOBOFWJ_Ab@iEvBo@Za@Rs@`@q@d@gG|EgGzFsGdFgBdAaAt@{@t@KJmAx@_BhB[h@GPSb@}@zBkCpDmBnC}ApBw@lAgAjAyC|BwAfAaCdBsA|@oNpKkBnAiA|@wAbAaAv@o@dAe@jAw@fD_@vBKh@oA|G_@dAUn@[t@eBnDkClHuH|MeAjBuAjC_@n@a@l@OZO\\Of@KEGAG?KDWLm@Vo@Jk@Bs@?YE]ISGIEMCE?E@E@",
+      "distanceKm": 16.55,
+      "durationMinutes": 18
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 45",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Lake Waramaug to Cornwall Bridge",
+      "subtitle": "New Preston through the Warren hills",
+      "region": "Litchfield Hills",
+      "roadNotes": "Stay on CT 45 along the east shore and through the shared CT 341 section. Watch for turning traffic at lake access points. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.674467,
+          "lng": -73.354493
+        },
+        {
+          "lat": 41.805386,
+          "lng": -73.382102
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-45-lake-waramaug/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://www.eastcoastroads.com/states/ct/state/ct45",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 202 in New Preston",
+      "endName": "US 7 at Cornwall Bridge",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 605
+        },
+        {
+          "distanceKm": 0.247015,
+          "elevationFt": 653
+        },
+        {
+          "distanceKm": 0.49403,
+          "elevationFt": 695
+        },
+        {
+          "distanceKm": 0.741045,
+          "elevationFt": 712
+        },
+        {
+          "distanceKm": 0.98806,
+          "elevationFt": 705
+        },
+        {
+          "distanceKm": 1.235075,
+          "elevationFt": 708
+        },
+        {
+          "distanceKm": 1.48209,
+          "elevationFt": 698
+        },
+        {
+          "distanceKm": 1.729104,
+          "elevationFt": 697
+        },
+        {
+          "distanceKm": 1.976119,
+          "elevationFt": 708
+        },
+        {
+          "distanceKm": 2.223134,
+          "elevationFt": 708
+        },
+        {
+          "distanceKm": 2.470149,
+          "elevationFt": 700
+        },
+        {
+          "distanceKm": 2.717164,
+          "elevationFt": 703
+        },
+        {
+          "distanceKm": 2.964179,
+          "elevationFt": 700
+        },
+        {
+          "distanceKm": 3.211194,
+          "elevationFt": 708
+        },
+        {
+          "distanceKm": 3.458209,
+          "elevationFt": 727
+        },
+        {
+          "distanceKm": 3.705224,
+          "elevationFt": 745
+        },
+        {
+          "distanceKm": 3.952239,
+          "elevationFt": 772
+        },
+        {
+          "distanceKm": 4.199254,
+          "elevationFt": 810
+        },
+        {
+          "distanceKm": 4.446269,
+          "elevationFt": 842
+        },
+        {
+          "distanceKm": 4.693284,
+          "elevationFt": 874
+        },
+        {
+          "distanceKm": 4.940299,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 5.187313,
+          "elevationFt": 891
+        },
+        {
+          "distanceKm": 5.434328,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 5.681343,
+          "elevationFt": 935
+        },
+        {
+          "distanceKm": 5.928358,
+          "elevationFt": 986
+        },
+        {
+          "distanceKm": 6.175373,
+          "elevationFt": 1028
+        },
+        {
+          "distanceKm": 6.422388,
+          "elevationFt": 1048
+        },
+        {
+          "distanceKm": 6.669403,
+          "elevationFt": 1064
+        },
+        {
+          "distanceKm": 6.916418,
+          "elevationFt": 1056
+        },
+        {
+          "distanceKm": 7.163433,
+          "elevationFt": 1054
+        },
+        {
+          "distanceKm": 7.410448,
+          "elevationFt": 1073
+        },
+        {
+          "distanceKm": 7.657463,
+          "elevationFt": 1086
+        },
+        {
+          "distanceKm": 7.904478,
+          "elevationFt": 1085
+        },
+        {
+          "distanceKm": 8.151493,
+          "elevationFt": 1112
+        },
+        {
+          "distanceKm": 8.398507,
+          "elevationFt": 1129
+        },
+        {
+          "distanceKm": 8.645522,
+          "elevationFt": 1181
+        },
+        {
+          "distanceKm": 8.892537,
+          "elevationFt": 1189
+        },
+        {
+          "distanceKm": 9.139552,
+          "elevationFt": 1181
+        },
+        {
+          "distanceKm": 9.386567,
+          "elevationFt": 1226
+        },
+        {
+          "distanceKm": 9.633582,
+          "elevationFt": 1230
+        },
+        {
+          "distanceKm": 9.880597,
+          "elevationFt": 1269
+        },
+        {
+          "distanceKm": 10.127612,
+          "elevationFt": 1292
+        },
+        {
+          "distanceKm": 10.374627,
+          "elevationFt": 1273
+        },
+        {
+          "distanceKm": 10.621642,
+          "elevationFt": 1257
+        },
+        {
+          "distanceKm": 10.868657,
+          "elevationFt": 1264
+        },
+        {
+          "distanceKm": 11.115672,
+          "elevationFt": 1302
+        },
+        {
+          "distanceKm": 11.362687,
+          "elevationFt": 1318
+        },
+        {
+          "distanceKm": 11.609701,
+          "elevationFt": 1334
+        },
+        {
+          "distanceKm": 11.856716,
+          "elevationFt": 1333
+        },
+        {
+          "distanceKm": 12.103731,
+          "elevationFt": 1325
+        },
+        {
+          "distanceKm": 12.350746,
+          "elevationFt": 1336
+        },
+        {
+          "distanceKm": 12.597761,
+          "elevationFt": 1340
+        },
+        {
+          "distanceKm": 12.844776,
+          "elevationFt": 1357
+        },
+        {
+          "distanceKm": 13.091791,
+          "elevationFt": 1345
+        },
+        {
+          "distanceKm": 13.338806,
+          "elevationFt": 1290
+        },
+        {
+          "distanceKm": 13.585821,
+          "elevationFt": 1235
+        },
+        {
+          "distanceKm": 13.832836,
+          "elevationFt": 1177
+        },
+        {
+          "distanceKm": 14.079851,
+          "elevationFt": 1104
+        },
+        {
+          "distanceKm": 14.326866,
+          "elevationFt": 1052
+        },
+        {
+          "distanceKm": 14.573881,
+          "elevationFt": 989
+        },
+        {
+          "distanceKm": 14.820896,
+          "elevationFt": 916
+        },
+        {
+          "distanceKm": 15.06791,
+          "elevationFt": 895
+        },
+        {
+          "distanceKm": 15.314925,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 15.56194,
+          "elevationFt": 798
+        },
+        {
+          "distanceKm": 15.808955,
+          "elevationFt": 748
+        },
+        {
+          "distanceKm": 16.05597,
+          "elevationFt": 688
+        },
+        {
+          "distanceKm": 16.302985,
+          "elevationFt": 617
+        },
+        {
+          "distanceKm": 16.55,
+          "elevationFt": 562
+        }
+      ]
+    }
+  }
+]

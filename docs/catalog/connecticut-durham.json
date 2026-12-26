@@ -1,0 +1,409 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 77",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Durham to Guilford on CT 77",
+    "start": {
+      "lat": 41.463507,
+      "lng": -72.679512
+    },
+    "via": [],
+    "end": {
+      "lat": 41.306757,
+      "lng": -72.689646
+    },
+    "description": "Ride south from Durham on Guilford Road through wooded hills. Continue on Durham Road past North Guilford toward the shoreline towns.",
+    "accessNote": "Stay on CT 77 at the CT 80 crossing. The track ends north of the I-95 interchange. Use a designated parking area for stops. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-77/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Little Store, North Guilford CT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Little_Store%2C_North_Guilford_CT.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Little_Store%2C_North_Guilford_CT.jpg",
+        "attribution": "John Phelan",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "Little Store in North Guilford — John Phelan, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "North Guilford Congregational Church, North Guilford CT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/North_Guilford_Congregational_Church%2C_North_Guilford_CT.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:North_Guilford_Congregational_Church%2C_North_Guilford_CT.jpg",
+        "attribution": "John Phelan",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "North Guilford Congregational Church — John Phelan, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 19.28,
+    "durationMinutes": 20,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "}ia|F|erzLHAH?vB\\`BPrBL~BDtBFfAB`OZt@@jBD`IPlBFv@@zADD@N?`@BhALH@z@Lj@Jn@LDBnA^dA`@jAf@VLb@Vh@ZZPvBrAlCjB`ChBh@b@LHrAlAbBzAfDxCJH`EtD~CbCfCpBf@b@`BpAHFpAbAdAr@zAr@nBr@p@TvAd@vBv@`Cx@PFnAb@v@R|@Pz@J`@D`@Bb@BzHJj@?dA@L?h@?hCDbCND?`BFnAJb@Bh@DL@\\Bd@HXFTJJDl@Zb@Tj@Td@Nd@Ln@Lz@LbAPb@J`AVvA`@r@Pp@Jj@H\\Fx@P`@Jh@LTBR@R?PATC\\Ip@Wd@Ob@M@AVGf@Ib@GZC`BIzAIpAId@G^GXK\\OZSXSp@s@z@}@j@m@`@[RMPKb@SZKLE`@MXIVG`@GZETCXAt@C|@Cn@E\\C^CXG@?|@QNANANAh@Aj@@`@FvA`@lAr@h@XPJrAt@xAx@l@^pAv@p@d@RNl@h@PPRVTZLTh@`Ad@v@HNfAvAZRLHn@Xj@TJDzAb@lAZlAZdAb@LDv@d@f@\\LHPL|@r@tB`Bh@Zj@Tl@R|B`@P@v@Ld@FpAPlAL\\Df@@P?V?v@Ir@Iz@Mn@M^EPAPCr@BPB\\H\\Lr@XXLj@Tr@XPFVHRBNBN@`@A\\EZGXGn@Of@Md@O\\Kd@OXGXGVCNAP@VBXDd@JNBP@VBX@h@@T@ZBTB\\FTDRFZJ^N^TZPf@XXP^Rn@\\TLTJb@NFBPDNDRF^Hd@Jr@Hl@Ht@HlALdAL~@Hj@Fn@H^B`@@b@?t@?p@Ad@Ab@@d@B^DXDZHb@Lp@Pz@V~@V`@LVHVJLFNHRLTPb@^ZV^R`@R^L`@Lb@LXFZDVBZ@`@An@CR?R?ZD\\DXF`@J\\N^Rp@`@RJRHRFPDPBVBR@p@?lA?n@?X@X@ZHb@RnAn@n@\\h@XTLZRXTXZ^d@d@p@rBxCXb@^h@~@tA`@j@b@j@^d@\\\\l@h@\\XXV|@t@lA`AfA|@dA`Ah@b@n@d@NJxAfAnAz@h@`@XVXXV^Pb@L`@Nv@TvAPdALh@L`@FRNTPVX\\pAhAz@v@\\\\XVPNPJLHRJFDVJb@Ph@Nb@N\\LVJb@Tb@ZTTRXLZHXHj@Jz@Ht@Fj@F^DTXbAVp@Zl@n@bAn@bA\\f@Xd@TXTPZTb@Rp@Tp@RVHVPf@b@`Ax@r@l@PNj@f@jBfBtArAj@h@l@n@NNJFJHPHZLTB\\Dr@@v@@T@RBVF\\J\\NHDj@VvDfBVHd@Jn@HvDZbBR|ALp@Bj@BR@TB`BTdBZfDj@nDp@PBN?X?RAPCPA|@KrB]|F_Ab@GTCLCNAtGu@x@a@zAu@b@Wz@g@dCuAn@[bAg@j@]j@_@rCyApB{@rIoDRI|A_@DAlAWrEk@`C[jCc@vDs@ZGhB]NCrASVEt@Ix@KRC`BOVEPCh@Sf@a@h@g@v@iA\\c@`CaDLQhA}ApAqBdBuC~@{A\\k@VW^SbB_AlBaAf@_@d@a@t@aAd@i@d@e@VW`@U^OBAp@S`Bg@tDoAd@QhBg@p@SnAUp@Sf@UrAy@hAu@x@i@^SZI^E`AFp@F^?VCfAYdC_ADCvBgA`A}@PO|@qA\\c@HMhA_BjBqBnCuApAq@PKz@_@x@UrAk@n@Y@AzEmBhCeBFElDmC~DcDtAaAnBoAlEiCrBmAzDyBNK|DaCz@g@x@a@fBy@jCkAdCeArCiA~@a@jB{@`EeBn@WjAe@dAc@VMZQPOLKJKRQd@i@TYFGpIiKvAcB@Af@c@",
+      "distanceKm": 19.28,
+      "durationMinutes": 20
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 77",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Durham to Guilford on CT 77",
+      "subtitle": "Wooded hills and North Guilford village",
+      "region": "South Central Connecticut",
+      "roadNotes": "Stay on CT 77 at the CT 80 crossing. The track ends north of the I-95 interchange. Use a designated parking area for stops. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.463507,
+          "lng": -72.679512
+        },
+        {
+          "lat": 41.306757,
+          "lng": -72.689646
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-77/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CT 17 in Durham",
+      "endName": "Durham Road in Guilford",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 205
+        },
+        {
+          "distanceKm": 0.247179,
+          "elevationFt": 191
+        },
+        {
+          "distanceKm": 0.494359,
+          "elevationFt": 164
+        },
+        {
+          "distanceKm": 0.741538,
+          "elevationFt": 161
+        },
+        {
+          "distanceKm": 0.988718,
+          "elevationFt": 168
+        },
+        {
+          "distanceKm": 1.235897,
+          "elevationFt": 168
+        },
+        {
+          "distanceKm": 1.483077,
+          "elevationFt": 167
+        },
+        {
+          "distanceKm": 1.730256,
+          "elevationFt": 174
+        },
+        {
+          "distanceKm": 1.977436,
+          "elevationFt": 177
+        },
+        {
+          "distanceKm": 2.224615,
+          "elevationFt": 173
+        },
+        {
+          "distanceKm": 2.471795,
+          "elevationFt": 185
+        },
+        {
+          "distanceKm": 2.718974,
+          "elevationFt": 182
+        },
+        {
+          "distanceKm": 2.966154,
+          "elevationFt": 187
+        },
+        {
+          "distanceKm": 3.213333,
+          "elevationFt": 201
+        },
+        {
+          "distanceKm": 3.460513,
+          "elevationFt": 222
+        },
+        {
+          "distanceKm": 3.707692,
+          "elevationFt": 224
+        },
+        {
+          "distanceKm": 3.954872,
+          "elevationFt": 215
+        },
+        {
+          "distanceKm": 4.202051,
+          "elevationFt": 237
+        },
+        {
+          "distanceKm": 4.449231,
+          "elevationFt": 243
+        },
+        {
+          "distanceKm": 4.69641,
+          "elevationFt": 242
+        },
+        {
+          "distanceKm": 4.94359,
+          "elevationFt": 241
+        },
+        {
+          "distanceKm": 5.190769,
+          "elevationFt": 238
+        },
+        {
+          "distanceKm": 5.437949,
+          "elevationFt": 244
+        },
+        {
+          "distanceKm": 5.685128,
+          "elevationFt": 258
+        },
+        {
+          "distanceKm": 5.932308,
+          "elevationFt": 284
+        },
+        {
+          "distanceKm": 6.179487,
+          "elevationFt": 287
+        },
+        {
+          "distanceKm": 6.426667,
+          "elevationFt": 288
+        },
+        {
+          "distanceKm": 6.673846,
+          "elevationFt": 264
+        },
+        {
+          "distanceKm": 6.921026,
+          "elevationFt": 231
+        },
+        {
+          "distanceKm": 7.168205,
+          "elevationFt": 190
+        },
+        {
+          "distanceKm": 7.415385,
+          "elevationFt": 187
+        },
+        {
+          "distanceKm": 7.662564,
+          "elevationFt": 188
+        },
+        {
+          "distanceKm": 7.909744,
+          "elevationFt": 190
+        },
+        {
+          "distanceKm": 8.156923,
+          "elevationFt": 192
+        },
+        {
+          "distanceKm": 8.404103,
+          "elevationFt": 191
+        },
+        {
+          "distanceKm": 8.651282,
+          "elevationFt": 189
+        },
+        {
+          "distanceKm": 8.898462,
+          "elevationFt": 192
+        },
+        {
+          "distanceKm": 9.145641,
+          "elevationFt": 193
+        },
+        {
+          "distanceKm": 9.392821,
+          "elevationFt": 188
+        },
+        {
+          "distanceKm": 9.64,
+          "elevationFt": 188
+        },
+        {
+          "distanceKm": 9.887179,
+          "elevationFt": 188
+        },
+        {
+          "distanceKm": 10.134359,
+          "elevationFt": 191
+        },
+        {
+          "distanceKm": 10.381538,
+          "elevationFt": 186
+        },
+        {
+          "distanceKm": 10.628718,
+          "elevationFt": 188
+        },
+        {
+          "distanceKm": 10.875897,
+          "elevationFt": 172
+        },
+        {
+          "distanceKm": 11.123077,
+          "elevationFt": 176
+        },
+        {
+          "distanceKm": 11.370256,
+          "elevationFt": 173
+        },
+        {
+          "distanceKm": 11.617436,
+          "elevationFt": 177
+        },
+        {
+          "distanceKm": 11.864615,
+          "elevationFt": 165
+        },
+        {
+          "distanceKm": 12.111795,
+          "elevationFt": 168
+        },
+        {
+          "distanceKm": 12.358974,
+          "elevationFt": 161
+        },
+        {
+          "distanceKm": 12.606154,
+          "elevationFt": 175
+        },
+        {
+          "distanceKm": 12.853333,
+          "elevationFt": 181
+        },
+        {
+          "distanceKm": 13.100513,
+          "elevationFt": 159
+        },
+        {
+          "distanceKm": 13.347692,
+          "elevationFt": 153
+        },
+        {
+          "distanceKm": 13.594872,
+          "elevationFt": 158
+        },
+        {
+          "distanceKm": 13.842051,
+          "elevationFt": 143
+        },
+        {
+          "distanceKm": 14.089231,
+          "elevationFt": 139
+        },
+        {
+          "distanceKm": 14.33641,
+          "elevationFt": 151
+        },
+        {
+          "distanceKm": 14.58359,
+          "elevationFt": 145
+        },
+        {
+          "distanceKm": 14.830769,
+          "elevationFt": 127
+        },
+        {
+          "distanceKm": 15.077949,
+          "elevationFt": 118
+        },
+        {
+          "distanceKm": 15.325128,
+          "elevationFt": 119
+        },
+        {
+          "distanceKm": 15.572308,
+          "elevationFt": 100
+        },
+        {
+          "distanceKm": 15.819487,
+          "elevationFt": 91
+        },
+        {
+          "distanceKm": 16.066667,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 16.313846,
+          "elevationFt": 90
+        },
+        {
+          "distanceKm": 16.561026,
+          "elevationFt": 96
+        },
+        {
+          "distanceKm": 16.808205,
+          "elevationFt": 93
+        },
+        {
+          "distanceKm": 17.055385,
+          "elevationFt": 91
+        },
+        {
+          "distanceKm": 17.302564,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 17.549744,
+          "elevationFt": 100
+        },
+        {
+          "distanceKm": 17.796923,
+          "elevationFt": 97
+        },
+        {
+          "distanceKm": 18.044103,
+          "elevationFt": 72
+        },
+        {
+          "distanceKm": 18.291282,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 18.538462,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 18.785641,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 19.032821,
+          "elevationFt": 64
+        },
+        {
+          "distanceKm": 19.28,
+          "elevationFt": 52
+        }
+      ]
+    }
+  }
+]
