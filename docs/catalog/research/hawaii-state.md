@@ -30,3 +30,16 @@ The agency table gives no blanket annual riding season. Its individual trail lin
 [unit]: https://dlnr.hawaii.gov/recreation/files/2025/10/UnitA_MaunaKeaGMA.pdf
 [big]: https://ridermagazine.com/hawaii-motorcycle-rides-big-island/
 [oahu]: https://ridermagazine.com/moto-aloha-motorcycle-touring-on-oahu/
+
+## Hawaiʻi Island alignment review · December 26, 2026
+
+Compared both OSRM driving directions to [Hawaiʻi 2025 HPMS highway centerlines](https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12) by route_id, sampling at approximately 20 m. The [motorcycle guide][big] supports the corridors. HPMS does not establish surface mix or current access. No forward overlap flags against 516 public tracks. Coordinates below use longitude first. Research only, pending publication checks.
+
+| Corridor | Forward km | Maximum offset out / back (m) | Routing decision |
+| --- | ---: | ---: | --- |
+| 250 Waimea area to Hāwī | 31.00 | 6.91 / 6.91 | Endpoints alone diverted via Kawaihae and Akoni Pule, 8.72 km off track. Keep -155.795858,20.135758 on Kohala Mountain Road. Exact reverse. |
+| 190 Kona to Waimea | 62.15 | 11.84 / 11.83 | Start at Palani Road and HI 19. Retain separate return. |
+| 19 Honokaʻa area to Hilo | 68.25 | 13.97 / 14.11 | Use -155.088592,19.729985 on Bayfront Highway to avoid a neighborhood diversion via Wainaku. Retain separate return. |
+| 11 Nāʻālehu to Captain Cook area | 73.67 | 13.58 / 13.58 | Start on the highway at -155.581109,19.061783 to omit a side road. Exact reverse. |
+
+Hold the Hilo to Volcano candidate. Moving the end from Crater Rim Drive to the junction (-155.254443,19.428684) still produced a U-turn on return. Check the junction and forward km 8.68–9.96 against recent highway works before reconsidering. Maximum offsets 148 m outbound and 185 m back.
