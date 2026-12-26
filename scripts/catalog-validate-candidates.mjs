@@ -72,6 +72,7 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.newenglandriders.org/route/ct-146/',
   'https://www.newenglandriders.org/route/ct-201/',
   'https://www.newenglandriders.org/route/cape-ann-north-shore-ride/',
+  'https://www.newenglandriders.org/route/barre-rd-utley-rd-browning-pond-rd/',
   'https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama',
   // Historical US 93 ride through Kingman. Excludes the former dam crossing.
   'https://motorcyclemojo.com/2010/03/riding-arizona/',

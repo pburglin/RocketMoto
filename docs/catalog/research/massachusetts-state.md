@@ -43,3 +43,11 @@ Maximum snap 1.89 m across all three. No U-turns, repeated edges or duplicate fl
 ## Greylock seasonal hold · December 26, 2026
 
 The [state reservation](https://www.mass.gov/locations/mount-greylock-state-reservation) lists May 16 through October 30 for the 2026 summit auto road season. The [rider route](https://www.newenglandriders.org/route/greylock-mountain-rd-rockwell-rd/) crosses the summit. Keep rank 2 unpublished during winter and verify the next season and both gates before release.
+
+## Browning Pond · December 26, 2026
+
+Rank 14 follows the [14-mile paved rider guide](https://www.newenglandriders.org/route/barre-rd-utley-rd-browning-pond-rd/) from Hardwick Common to MA 31. A waypoint on Hardwick Road avoids a 2.76 km diversion on Ravine Road and Barre Cut Off Road. Both directions measure 22.90 km with 1,020 matching points, zero snap, no U-turns or repeated edges and no duplicate flags against 605 full tracks at 350 m. Retained 93 terrain samples. Old Furnace pasture and New Braintree Old Brick Store photographs have verified Commons credits.
+
+## Zoar Road bridge review · December 26, 2026
+
+Rank 11 remains on hold. The [town notice](https://rowe-ma.gov/files/2026_04-Apr.pdf#page=6) projects October 1 reopening after work over Sam Rice Brook. Check actual reopening with Rowe before release. The [bridge contract](https://frcog.org/wp-content/uploads/2026/01/IFB-2025-2182-ROWE-Zoar-Road-Bridge.pdf#page=5) also references Cyrus Stage Road work. Both crossings matter for this track. The 32.28 km westbound and 32.31 km eastbound options cleared duplicate checks against 605 rides including Mohawk Trail. Preserve separate reverse geometry if released.

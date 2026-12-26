@@ -1,0 +1,488 @@
+[
+  {
+    "state": "US-MA",
+    "highway": "Barre Road / Utley Road / Browning Pond Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Browning Pond from Hardwick to Spencer",
+    "start": {
+      "lat": 42.349194,
+      "lng": -72.199196
+    },
+    "via": [
+      {
+        "lat": 42.334399,
+        "lng": -72.125875
+      },
+      {
+        "lat": 42.315216,
+        "lng": -72.117695
+      },
+      {
+        "lat": 42.3070398,
+        "lng": -71.9954535
+      }
+    ],
+    "end": {
+      "lat": 42.3062884,
+      "lng": -71.9852631
+    },
+    "description": "Leave Hardwick Common on Barre Road and follow the bends past Old Furnace. Stay on Hardwick Road at the Ravine Road fork to reach New Braintree Common. Utley and Moore roads lead east toward the wooded shore of Browning Pond and MA 31.",
+    "accessNote": "Watch for farm traffic near Old Furnace and vehicles turning near the pond. Check local road conditions before departure. The MA 31 junction is a routing endpoint. Find legal parking away from the intersection.",
+    "sources": [
+      "https://www.newenglandriders.org/route/barre-rd-utley-rd-browning-pond-rd/",
+      "https://www.mass.gov/traffic-and-travel-information",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Pasture, Old Furnace MA.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Pasture%2C_Old_Furnace_MA.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Pasture%2C_Old_Furnace_MA.jpg",
+        "attribution": "John Phelan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Pasture at Old Furnace — John Phelan, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Old Brick Store, New Braintree MA.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Old_Brick_Store%2C_New_Braintree_MA.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Old_Brick_Store%2C_New_Braintree_MA.jpg",
+        "attribution": "John Phelan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Old Brick Store at New Braintree Common — John Phelan, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 22.9,
+    "durationMinutes": 38,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "minaG~ktwLL[NY`@q@d@aAXg@b@w@`@u@n@kAd@u@JQDI`@s@f@{@l@gAl@cAd@{@f@w@Zy@XgA@ILw@NeAHi@F[P{@ZkA@CRm@HWNk@Pw@Lm@Fu@D{@Bu@EwAKsAMiAMuAMcAEc@Ea@K_AKeAIeAE_AE}@EyAAsAAmA?C?o@BiADk@F_AJ{@Hi@Pw@T}@Tw@XaAZy@Z_A\\_Af@iA`@cAd@cAVi@^{@@CZ}@^eA\\_AZ_AZ_AVs@Pm@\\oAJi@Fk@BoACiASsAW_Ak@eAi@m@e@]}@i@s@c@}@k@eAq@aAs@s@m@o@y@i@}AQ{A@_BLgAT_A^}@z@sAPSZ_@p@y@j@w@j@eAb@{ARqANeBJcA@GFu@Js@FaA@kAEeAIw@AEIs@EYIg@K_AMuAMuAK{@AEGi@AEEMEMKUKWQUKOOSOMQMMKOGYK}@Y_AYGAe@OYIA?SGeA]}@[]QWSUYM]Ec@?g@D]JUJMJKLINGNCRCdAC`AA??x@?X?~@AD?T?J?N?FAFAJCFCLIFEDCFIHKFIr@gAbBiCTa@lAiBl@cAJQN]DMLa@Lo@BSLy@DY\\oCNgAT_BP{A@GFc@PiALgAFc@@IF]PiAHe@Jq@BSL_AR}AD]Da@Ba@F{@Bw@Bg@?a@@a@Aa@Ai@Ci@Ei@Eg@MkAMsAEi@Iu@OqAE[Ie@YiBMw@I]Qy@SaAIa@K]K_@U}@SaAWcAKa@Kg@YqAUkAWmAWmA]mBg@_Cg@cCKe@WmAa@sBa@kBOw@S_AScAUgASy@b@ONCTCTCl@CV?TCn@ETCn@AfACbAEz@CZAbBGnAE`AEj@Ab@Ap@Ed@Eh@ETAr@In@IlAQRCVCfAIh@CT?T?T?TBl@FfALd@DRBt@JVENGLMHOBOD_@@UBeABqB@iAFuAD{A@{@D_ABcAHsCFmAHaBF_A@_@@a@@_@@gA@e@?e@A]Ay@Cy@Ay@GkCAkAAcA?qAh@GTCVGr@MnAUxB_@hAUp@Mn@MZGt@OfB[JA\\G\\Gx@InAIXAr@EZ?n@@X?L?TDVDn@NXHXHr@L^Hp@TjAZl@PZJLDb@N^LFBFBPJTLJF`BhARLb@TPFFBRDNBh@@H?L?l@Ad@Cr@AN@P@d@Dh@HTB`@BP?`@ANARCb@Kj@MNAVCTCz@En@Ar@AVArACr@AZ?\\?nACF?h@ApACNAR?b@Ab@A\\?ZAZAVAVAXAT?T?T?XAZAXAV?V?V?TA@?RAT?XAXAXAZCXAXAVCn@CAY?k@Ac@COAMFW?OD}@B]Bc@Bg@De@Bs@FmADiADy@HcBDy@Bc@Bu@Ba@DeBB]BUHa@ViAPu@p@}Bp@yBj@qBH]Jm@@O?SCe@Gw@G]Ga@EWMaAM}@Iy@E]G}@Go@Ei@Aa@?_@@K@CBSR}@Nk@J[JYH[FYPs@Ty@H]H]`@wBH]H[JYH[F_@BO@Q@c@@YAsAEuAAkACyACiA?w@?S@S@OFWBIFIHKz@_AFKHQHQNa@L]@GBILg@No@VmAF[Js@Ly@Da@J}@H{@RoBJgAFa@Hs@Ju@NqADi@FaA@KH[Jc@d@uARi@Tg@N[FMVm@P]DOBIDSFYBMBQ@SBe@@e@FeA@q@@c@@Q@UFm@LkAF}@Dm@Bw@D}AB]@_@?i@@a@AYCg@Ce@Ga@Mi@q@ZYJUJo@PQYIKQQeA_AQQMQOSS]Q_@Sa@Se@ISEQCSIg@EUASASAS?c@Ba@Fm@@U?KAKCWCMGWEQO]Oc@Sq@Ss@Mi@K]EOCUEa@Eo@Cy@C[G}@AOCs@AO?a@@a@@MF]Fm@Di@Ba@Dm@@W?U?m@Bw@Bm@Fu@D]Hk@RwAFi@Fg@JiABQ@k@?SAe@ASGg@?OEiA?S?m@?sA@Y@q@@y@@aC?qA?eB?aAAk@Ek@Cm@Eo@EmACq@Eg@?SA_@?kA?a@AOEYEYGYOo@SeAOi@GYYeBOo@ESMc@Qk@IS_@{@O_@[u@MYM[Ww@c@wA[mAMc@Yu@G[EWCUEq@ImBCcACi@Am@A_AC{A?[?s@?eB?WEqBG}AAe@CiAEyBCkAA{@Aw@Cu@CcBCiACcAA{@A{AAgAAwAAuAAY?[C[Cu@I}CEiACe@Ag@McI?u@Am@ASAQCMI[_AyDGYGWG[E]Gc@Ee@AQ?Q@QBSBQFWPk@HQRg@Na@H_@D]@M@_@?SAc@AUIqA?Q@[B[D[F[F]HYHSVc@JQLQXc@LSHSDMDOBOBW@W?WCYIu@KiACe@A[Cu@C_AA_@AcAAaA?g@?oAAcA?a@Ai@Ag@Cg@EkAEs@Eq@E_@Ge@UeBOkAEi@Cc@Aa@@c@@c@Ba@H}AFiAF_ABq@?[?_@?WCs@Gw@Gy@Ca@WyA]yBl@w@|@kANSt@cAFIT[n@w@T[TYf@u@x@gA`@g@LWHODQPi@Nk@\\mALe@DSFc@@Q?SA_AEsACeAEqAAa@A_ACi@Ak@Ai@?e@?e@?e@@y@@[B[Hu@Fg@Fe@Hg@P_AF_@Fi@Fi@Fi@Jk@TwATuATsATqATsATmAb@_CF]BSDi@@]@}@FaCBkAB}@@g@Di@BYBSBWFUBSJe@FUf@_BZaAd@qAT{@Ja@Fc@Fc@LcBJmAFe@J{@He@J_@Lc@BIRa@P]Vc@NUPS~@gAr@{@l@s@Xa@LQPYP[L]T{@Ns@Hm@Fg@DcABkCa@yT?QA_ABm@Hy@J_AdBsKz@eEHi@@a@AWMaAk@iD]mBGc@A_@?UFy@L_AJg@N]NQ`FwFJWLi@?i@Cm@Gq@Ma@g@s@]YEGEGCGCGAGAIAGAI?G@K@IR{@VkBFe@Fg@Dg@B[Ns@N_@^y@fAyB`BcDdBcBr@_BPcAh@cKUgQMqA]aDm@sDq@uE",
+      "distanceKm": 22.9,
+      "durationMinutes": 38
+    },
+    "details": {
+      "state": "US-MA",
+      "highway": "Barre Road / Utley Road / Browning Pond Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Browning Pond from Hardwick to Spencer",
+      "subtitle": "Village greens, pasture and pond shoreline",
+      "region": "Central Massachusetts",
+      "roadNotes": "Watch for farm traffic near Old Furnace and vehicles turning near the pond. Check local road conditions before departure. The MA 31 junction is a routing endpoint. Find legal parking away from the intersection.",
+      "waypoints": [
+        {
+          "lat": 42.349194,
+          "lng": -72.199196
+        },
+        {
+          "lat": 42.334399,
+          "lng": -72.125875
+        },
+        {
+          "lat": 42.315216,
+          "lng": -72.117695
+        },
+        {
+          "lat": 42.3070398,
+          "lng": -71.9954535
+        },
+        {
+          "lat": 42.3062884,
+          "lng": -71.9852631
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/barre-rd-utley-rd-browning-pond-rd/",
+        "https://www.mass.gov/traffic-and-travel-information",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Barre Road at MA 32A, Hardwick Common",
+      "endName": "Browning Pond Road at MA 31, Spencer",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 876
+        },
+        {
+          "distanceKm": 0.248913,
+          "elevationFt": 860
+        },
+        {
+          "distanceKm": 0.497826,
+          "elevationFt": 864
+        },
+        {
+          "distanceKm": 0.746739,
+          "elevationFt": 860
+        },
+        {
+          "distanceKm": 0.995652,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 1.244565,
+          "elevationFt": 904
+        },
+        {
+          "distanceKm": 1.493478,
+          "elevationFt": 881
+        },
+        {
+          "distanceKm": 1.742391,
+          "elevationFt": 925
+        },
+        {
+          "distanceKm": 1.991304,
+          "elevationFt": 950
+        },
+        {
+          "distanceKm": 2.240217,
+          "elevationFt": 916
+        },
+        {
+          "distanceKm": 2.48913,
+          "elevationFt": 878
+        },
+        {
+          "distanceKm": 2.738043,
+          "elevationFt": 827
+        },
+        {
+          "distanceKm": 2.986957,
+          "elevationFt": 780
+        },
+        {
+          "distanceKm": 3.23587,
+          "elevationFt": 737
+        },
+        {
+          "distanceKm": 3.484783,
+          "elevationFt": 685
+        },
+        {
+          "distanceKm": 3.733696,
+          "elevationFt": 627
+        },
+        {
+          "distanceKm": 3.982609,
+          "elevationFt": 584
+        },
+        {
+          "distanceKm": 4.231522,
+          "elevationFt": 564
+        },
+        {
+          "distanceKm": 4.480435,
+          "elevationFt": 570
+        },
+        {
+          "distanceKm": 4.729348,
+          "elevationFt": 567
+        },
+        {
+          "distanceKm": 4.978261,
+          "elevationFt": 571
+        },
+        {
+          "distanceKm": 5.227174,
+          "elevationFt": 573
+        },
+        {
+          "distanceKm": 5.476087,
+          "elevationFt": 571
+        },
+        {
+          "distanceKm": 5.725,
+          "elevationFt": 571
+        },
+        {
+          "distanceKm": 5.973913,
+          "elevationFt": 575
+        },
+        {
+          "distanceKm": 6.222826,
+          "elevationFt": 580
+        },
+        {
+          "distanceKm": 6.471739,
+          "elevationFt": 586
+        },
+        {
+          "distanceKm": 6.720652,
+          "elevationFt": 611
+        },
+        {
+          "distanceKm": 6.969565,
+          "elevationFt": 639
+        },
+        {
+          "distanceKm": 7.218478,
+          "elevationFt": 649
+        },
+        {
+          "distanceKm": 7.467391,
+          "elevationFt": 719
+        },
+        {
+          "distanceKm": 7.716304,
+          "elevationFt": 782
+        },
+        {
+          "distanceKm": 7.965217,
+          "elevationFt": 829
+        },
+        {
+          "distanceKm": 8.21413,
+          "elevationFt": 829
+        },
+        {
+          "distanceKm": 8.463043,
+          "elevationFt": 881
+        },
+        {
+          "distanceKm": 8.711957,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 8.96087,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 9.209783,
+          "elevationFt": 963
+        },
+        {
+          "distanceKm": 9.458696,
+          "elevationFt": 948
+        },
+        {
+          "distanceKm": 9.707609,
+          "elevationFt": 962
+        },
+        {
+          "distanceKm": 9.956522,
+          "elevationFt": 959
+        },
+        {
+          "distanceKm": 10.205435,
+          "elevationFt": 983
+        },
+        {
+          "distanceKm": 10.454348,
+          "elevationFt": 932
+        },
+        {
+          "distanceKm": 10.703261,
+          "elevationFt": 934
+        },
+        {
+          "distanceKm": 10.952174,
+          "elevationFt": 894
+        },
+        {
+          "distanceKm": 11.201087,
+          "elevationFt": 907
+        },
+        {
+          "distanceKm": 11.45,
+          "elevationFt": 955
+        },
+        {
+          "distanceKm": 11.698913,
+          "elevationFt": 907
+        },
+        {
+          "distanceKm": 11.947826,
+          "elevationFt": 921
+        },
+        {
+          "distanceKm": 12.196739,
+          "elevationFt": 935
+        },
+        {
+          "distanceKm": 12.445652,
+          "elevationFt": 926
+        },
+        {
+          "distanceKm": 12.694565,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 12.943478,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 13.192391,
+          "elevationFt": 989
+        },
+        {
+          "distanceKm": 13.441304,
+          "elevationFt": 1002
+        },
+        {
+          "distanceKm": 13.690217,
+          "elevationFt": 1037
+        },
+        {
+          "distanceKm": 13.93913,
+          "elevationFt": 1043
+        },
+        {
+          "distanceKm": 14.188043,
+          "elevationFt": 1073
+        },
+        {
+          "distanceKm": 14.436957,
+          "elevationFt": 1056
+        },
+        {
+          "distanceKm": 14.68587,
+          "elevationFt": 1073
+        },
+        {
+          "distanceKm": 14.934783,
+          "elevationFt": 1086
+        },
+        {
+          "distanceKm": 15.183696,
+          "elevationFt": 1031
+        },
+        {
+          "distanceKm": 15.432609,
+          "elevationFt": 1005
+        },
+        {
+          "distanceKm": 15.681522,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 15.930435,
+          "elevationFt": 896
+        },
+        {
+          "distanceKm": 16.179348,
+          "elevationFt": 927
+        },
+        {
+          "distanceKm": 16.428261,
+          "elevationFt": 862
+        },
+        {
+          "distanceKm": 16.677174,
+          "elevationFt": 828
+        },
+        {
+          "distanceKm": 16.926087,
+          "elevationFt": 785
+        },
+        {
+          "distanceKm": 17.175,
+          "elevationFt": 727
+        },
+        {
+          "distanceKm": 17.423913,
+          "elevationFt": 689
+        },
+        {
+          "distanceKm": 17.672826,
+          "elevationFt": 673
+        },
+        {
+          "distanceKm": 17.921739,
+          "elevationFt": 701
+        },
+        {
+          "distanceKm": 18.170652,
+          "elevationFt": 747
+        },
+        {
+          "distanceKm": 18.419565,
+          "elevationFt": 798
+        },
+        {
+          "distanceKm": 18.668478,
+          "elevationFt": 805
+        },
+        {
+          "distanceKm": 18.917391,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 19.166304,
+          "elevationFt": 896
+        },
+        {
+          "distanceKm": 19.415217,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 19.66413,
+          "elevationFt": 931
+        },
+        {
+          "distanceKm": 19.913043,
+          "elevationFt": 994
+        },
+        {
+          "distanceKm": 20.161957,
+          "elevationFt": 984
+        },
+        {
+          "distanceKm": 20.41087,
+          "elevationFt": 992
+        },
+        {
+          "distanceKm": 20.659783,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 20.908696,
+          "elevationFt": 918
+        },
+        {
+          "distanceKm": 21.157609,
+          "elevationFt": 885
+        },
+        {
+          "distanceKm": 21.406522,
+          "elevationFt": 807
+        },
+        {
+          "distanceKm": 21.655435,
+          "elevationFt": 754
+        },
+        {
+          "distanceKm": 21.904348,
+          "elevationFt": 757
+        },
+        {
+          "distanceKm": 22.153261,
+          "elevationFt": 752
+        },
+        {
+          "distanceKm": 22.402174,
+          "elevationFt": 790
+        },
+        {
+          "distanceKm": 22.651087,
+          "elevationFt": 803
+        },
+        {
+          "distanceKm": 22.9,
+          "elevationFt": 869
+        }
+      ]
+    }
+  }
+]
