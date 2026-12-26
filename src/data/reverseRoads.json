@@ -2783,5 +2783,71 @@
       "distanceKm": 49.78,
       "durationMinutes": 55
     }
+  },
+  {
+    "title": "Kailua-Kona to Waimea on the High Road",
+    "waypoints": [
+      {
+        "lat": 19.6462,
+        "lng": -155.99371
+      },
+      {
+        "lat": 20.02046,
+        "lng": -155.66889
+      }
+    ],
+    "hash": "54ebd0f53afc629d8d148e4f77bdc4e8e1fae3d152fd7fa430bb1cb834226d59",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 20.02046,
+          "lng": -155.66889
+        },
+        {
+          "lat": 19.6462,
+          "lng": -155.99371
+        }
+      ],
+      "polyline": "yfeyBtacu\\FELTJNXb@r@dAlDjFPVxAxB^b@`FpFnAjAh@^rAx@zKbGpEnCd@Pv@Tn@LvANbERrBHfJf@zIh@nUjAbId@`ER|BF|@CnGo@fBUfIgAxC_@x@In@C~@AhBD~f@xAnu@n@rQF^@VB\\DVD\\HTHZLnB`A^PXJXHXHXDd@FtN|A\\B`@@dDH\\BZB\\DZFZFlGpBp@R`@HvKrBx@Lx@Jz@Hz@F~j@`Cb[fAV?X?XAVCtPiCn@E|Ma@Z?Z?Z@RBZBPBXFPDZHNFXJPHfOzIjAdAl@^`@V@@^^n@p@vAnBZp@Zl@dAfCXn@Vn@Tb@r@z@`@d@`@T`@PVJ^Jh@L`@Dl@D`B?V?b@Fh@HtBj@lCr@nA^RJxBt@xHtCbHfDvA^xCZ~@RhC`A`C`AbG~CtKtExKfFtErBJDjDlBx@b@|@f@nCrA|BfAp@^|@d@tAr@d@TTNNLhApArAhBxG~I`C|C|ApBNPxA~Ax@h@b@RjAj@nBv@vBdANHfAj@lCdAfDhAxB`ALFrIfE|A`@lHdAjKvA|JnC@@|FpBdUbIvLtEhMrHh_Bt{@lDhBHHDDfBdAp@Z`@Tf@XhB`ApE~BvGjDpNtHdD~A~BrAlC|AvDxBpAt@~EjCtgB~`AvBnAb@Vl@b@`@^^^^`@^`@Zd@Zb@Xd@Vf@Tf@Tf@Rh@Ph@Lh@Lf@Lf@Hd@rApH^lBTpAj@zCX~Ar@`EVvAX`Bh@xCTvAp@hEr@dEh@fDlQhcAVbBZzAf@~AjBtFjGnQl@nCL~ESlCmAjQ]zL@jAJxAlNpm@bFrI~BrHh@xGWp`@AnABd@Jn@Lp@\\`A~IvRxAlF`@~EH`N`@vi@zBfXLfAXlARx@X|@`E~JbV`m@jUnk@tE~KxAdDhLlU`DrGzCtFd@r@l@n@r@h@v@^|BdApBr@dANb@@P?r@@~@Et@QbAY~@e@h@e@`@]vBgCPMRITEVCj@AZ?ZE~@Yz@]VQRUPWL[\\sATe@Tc@ZYXQ^M`@E`@A^@^Db@LXP\\VVZd@v@t@rAx@vAv@rAj@nAr@`Bj@zAr@dB^n@v@`An@x@zXx^Zf@Rf@Rb@Pr@zAzIbBnKd@nCZtAd@nB~Jdc@b@jBfZdqArE`UlFrWbMvm@nKvh@h@hCTfAd@xA~BlH`GtQl@tBj@zBjBnHnFjS`BhExYzh@pArFvCpV~BlI~BlEhIxJvA`DvFnQb@~@j@r@xDbEdAzBd@pCNbG\\|BdIhVpHni@|M~|@tAdJt@fFb@lBd@~AZr@^z@`CtDhCzCnCzClCvCnCrCtCvC~@dAb@l@^r@b@`A`@`A`@bAZhAn@pDh@rDv@jDHTvDjHpCzCbEjCfHlBd]fBtItAdD~@vA`@xAn@bG`B|JnC~Ct@|F`AbYlDTBh@FpB\\hCb@b@DpBPjBLpBJtBDnBBjB?dCE~BGhEUnAGz@GfDS|@Ir@Kz@Op@OdAYdBo@FCr@Yp@Ot@Sz@OdAKbACjA@lN~@dF^pEX`CHhA@|@C`AEt@EHAx@IbBU|Es@b@IbC[jAQjIkAdBUlAKpAGbACbABL@\\@vBAfGLxHTV@rCDhIN~DH\\@d@@xBHnBB~@Az@AvBIfEMbZ_DdBQpNaBnGo@~@Iv@Bl@BpAb@z@NnDFT?RGTKr@e@`@O`AO~AOn@Cj@?b@Hj@NPHJHhAfAz@x@`B|An@l@d@d@`@b@TTn@Xj@Th@Rd@PtAb@LBZJfBh@BB`Bh@fCv@fA\\dBj@lBl@tCz@pAd@h@Nn@Jp@FhAExHUfAEd@Ad@Ad@?d@DF@XFb@J`@P^P^RrBvBZVZT^P^N^Lb@H`@Db@Bb@?`@CfAITAV?p@?Z?b@Bh@DzEjAf@Lh@Hj@Dj@Bj@?j@C|Fi@tHo@`@C`@?`@@^D`@F^H\\L\\PZRXTVVVXT^fApBNTPTRRTPTNVLXJXHXDZBlQnA`AJ`AP~@T|@\\z@`@v@d@t@h@p@n@l@t@pB~C`CzDpAzBpAzB^l@RXR`@hAhD~ApFx@lCX`AVn@Rd@R\\RZPPLNJH^f@d@Zd@XPHbAb@BBPF^RDI",
+      "distanceKm": 62.15,
+      "durationMinutes": 63
+    }
+  },
+  {
+    "title": "Honokaʻa to Hilo along the Hāmākua Coast",
+    "waypoints": [
+      {
+        "lat": 20.07122,
+        "lng": -155.47247
+      },
+      {
+        "lat": 19.729985,
+        "lng": -155.088592
+      },
+      {
+        "lat": 19.7226,
+        "lng": -155.06423
+      }
+    ],
+    "hash": "aa737ce67e9d90e6b4f8fe51ecf933dec7039ae4c31060791f9aa2df0de124b5",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 19.7226,
+          "lng": -155.06423
+        },
+        {
+          "lat": 19.729985,
+          "lng": -155.088592
+        },
+        {
+          "lat": 20.07122,
+          "lng": -155.47247
+        }
+      ],
+      "polyline": "aakwBl~lq\\?P?Z?j@?rA?\\?^?`AAjC?|FKpF?pAB|A?@?X@R@PD|ABz@JzAFfABRDTNZJp@Jj@RlADT?BDZ@D@NBRBb@@X@V?^DfAA^?nAA~AAn@?VARI~DIzCAdACl@Ub@ILEFKF_@Bc@ESCG?G?E@EBA?EBCBEDCDCDAF]~Ce@nFALAJ?F?JArB?PAZC`@Gf@ETQfAI\\]rAY~@KZWn@KXYj@_@n@W`@k@x@aBnB]TWNkAl@i@XqC~ASL_BjAA?_@Xc@ZcEdCEBYPOFWPQLSJQJYNe@Tg@VmBv@G@cA`@oAh@iAd@iAb@y@^mAb@sAj@o@Vo@Vq@^]Ly@d@c@Pc@N}@VaACoALaAJk@D_@@u@Bi@AcACs@?k@GKAg@Ee@Gk@E_@Cw@Ey@CgFk@}Ee@q@G{AQyBOmAGkAEw@@cA@s@@w@D{@H}@JkDj@mInAoC\\y@H_CN[BaDJkFRG@{@Da@EiC^EBkFxAcAPm@Bu@?iACy@Ew@EmCWuCg@wBYwD[eFi@iJmAyAQuCWgBG}A?}ADgAFo@Fy@Jm@JgAPs@Li@JcDp@kAZa@Fa@Dk@JiAT{@RkARkB`@sCj@cCf@aC`@_OvCaALeAHy@DcA?eA?yAKgAKgBSwAQ{AOoBUoBUiGs@uAOqEi@kDe@sEk@{Cc@mBUiAMiAMqAGgB@qADiAJmATkAZwAb@iAb@kAt@uAdAu@v@_AdAeChD_ApA_A~@cAv@{@b@SHgDz@qBh@qAZuCp@wA\\C@kBb@qCp@uGbBcDr@cAVcFnAy@V_@HaLpC_B`@sHbB]JYHu@ReDhAqDfAwJvCa@LeKbD_]rKs@Nu@Ju@Du@BeB@]?{BCm@EmCQ_CIq]eAyAE_BEaFMsAE{GUMCoFOaWy@wDGuFWmTo@a@?{BC}BKwGWaOc@_G]_Eo@mKeCyLsCqTgFoB_@qBUqBMsBEsBDsBJaO`ByANc@D_Eb@cBVaB`@_Bf@_@P{@^e@Xc@VaBdAs@l@YViAjAm@r@mL~MiAvAQT_@\\]Xk@^yDjBaIlDoAx@kAjAoAzAkCtDaErGeBbDw@dAqAnBi@x@_AtA_BvBaBfBkBbB}BhBcNpLgBxAw@v@UTc@f@i@j@c@\\[Tw@^eAz@qA|@q@\\mAd@_Bb@ePbD}B`@qCl@_ATm@Pk@PaC~@gCpAwBtAq@l@cBbByA~AmDzDq@|@g@h@_AdA_FnFuBdBkAt@kAt@kDbBiMhG}BdAmDjBaHhDk@Tg@Vg@Zc@^eAdAeApA_B|BeArAc@b@g@b@eAr@w@h@qEzCyDvB_DrAsC|@{Cp@{Cj@uA`@kAd@_B~@u@f@{BlByAlBiDfF{JzNuEdHuJzN_E~Fe@v@]p@c@bAWx@_@fBg@pBUp@o@vA_A|Ac@h@i@ZgGxC[Ly@`@s@b@y@n@gBjBi@n@yCvDc@p@S`@[^[\\m@b@q@n@IHgAlAsAjAw@n@gBfAuDvBiC|AiC|AcBjAs@r@{@~@k@p@}@vAq@pA[f@uDzJITe@rAg@tAM`@k@xA_@v@}@tAwA|A}DtDi@b@sCnCGFOPiAjA}@jA_@t@Yr@w@vCk@zBOp@Uz@cA`CUd@gAdBOPY\\s@t@_Ax@e@^oPxMwBdBYTs@n@WVq@r@WXm@r@k@v@i@v@_Sz^]t@_C|FY`@]f@Y\\YZYZYXe@^aAl@g@\\e@^OPYZOPW\\U\\S^KTQ`@IVOf@i@`B{@|D?BM`@g@fBM`@{@|CYpAA~@Jv@x@|AhAnA^b@jOpLLNHJHLHLDNFNDNDZBP@N?^C\\CNCNENGRGNIPILMLKJOLMHQHMFSFMBSBU@S@OASASEQEYKyCsAe@Ow@Ug@Ky@Og@G{@Ig@E{@Cg@A}@?g@@{@DSBcLrBiAXqBr@gAl@cClB_BxAoEvEoG|Gu@z@_@j@Wl@eC~G_@z@QZ[b@[f@YZiD~BURg@ZqAlASPiFpEkFvEyBtBaAjA_ArAk@~@i@bAaBzDsGjQiAvCu@tBi@xASd@{@|ByCfIg@fB_@jAKXk@dAk@~@uA|Bo@|@wAdB}AlByAbBC@eBjB{BnCGFcAnAeAtAqAxAs@x@i@r@_AtA}AbDm@tAg@nAsBfE_AhCyBfFWf@wA~CWv@[x@g@hAIRUp@]fAi@zBSdAMz@Gl@]vC[|C]bDyApNOlA[`BWbA[r@Sf@OZU`@[d@q@x@u@v@mAnA[\\cA`AW\\Q^Qd@Ib@C\\?`@Bb@P~@N^Zf@t@|@xAdB^b@~@fA^f@^h@LVHXJ^BVB^Aj@Il@Kf@Qh@]l@[d@g@d@c@Rc@Na@Dc@@k@C_@Kg@Qa@[SWS]Qe@e@iAM[[m@c@g@YQa@UwBo@}@Qy@Ek@Do@Pi@\\yA~AkAhAs@t@aC~B}@~@_B~Ai@f@UVgBdBiBbBuDxD}CxCyAxAGDaAbAyAvAkDhDyAtA_FzEcAbAoCnCoBjBu@v@s@v@WVOPa@h@QZQXYz@M~@C`AD~@R~@Zx@hAtBdAbB\\n@\\x@|@|Bt@~BH^@d@Gf@KZS\\SR]Ta@H[@WCSCWMc@YW][m@mAsBg@o@YUi@[o@Ws@Ia@?m@By@Ho@Rc@RYP_@X[\\SXOVUd@K`@Ot@qAtJmBhMU`B_@rBUjAi@vBi@xAs@bBsBdEy@`B}AzCy@bBs@nBi@vBU~AO~BAhA?hBv@bJj@bGFl@NtARfCPtAT|BDl@`@dEL|ANdDDhABnAAzAE`AI~@WfBm@jC}@pC{@bC{AxEg@xB{D|SgA`G[hBU`Au@vDMn@oFvRsAdFoChJ_@rAMd@Mh@YdAOt@Kh@CTE^E\\Ch@Av@?bADbAFt@L`ARz@@FPl@FTJZJ`@FRtB|GV`APbANjBDrBExAExAInAOhAYfAi@zAiF`LyAhDqCdGWl@uDpI}@rBiFpLcIlQeEpJiB~Dm@lAqCpGu@fB{CzG[z@GLWr@ENGPSr@GPIVCLi@rBMf@I\\ABYjACLG^[|A[xAaAvEs@tDo@xCu@lDAHCFEVAFKb@WrAI\\Kd@CLMj@CLOr@e@vBKd@Mt@Or@AFw@rDSz@Or@q@|COr@EPOr@EP?DENGZABEPU|@GXMf@Mb@s@~BcAxCcFvM}FhNg@rA{@lB_DfIeDxJwEpNaGtQsDtKcAlCGNeCdGWp@}@vBcA~Be@v@]h@o@v@kHbH_@j@_BvDWp@s@bCi@~Bs@lCI^oArEcBxGm@|Bc@dBK`@c@vAmAzE{DtNo@hCwCtKk@`CuAzEwAtFgChKa@vBe@tBU|@aBpHUlAYhAOv@o@nCcB~G_@pAeB|EaC~E{F~KiA|BcB`D[j@iLdUu@bB_BzCwAfCeBdDm@fAuArCcApBg@v@Ub@o@vAi@dAw@vA_BhDmBpD{A|C??i@nAO`@M^ADMb@Sv@WfAYtAADAJGj@G`@MbAGfAKvAUnCQdCGr@KpAIx@CXaAfMKtAAPOpBYjDS~BQ|A_@|BUbBKn@i@nD_@zC[nBc@lC[|BIf@m@~Dc@pCQjAa@nCKn@e@xCWfBShAc@vAUl@_@z@}L|Ug@pAa@xAOx@G`@Gl@En@Cn@An@@n@Bp@Fn@Hl@@DRrA|BnNFZJp@V~ANdA?H@HLp@lB~Kl@pCf@pCJr@L|@Bd@HjABtBGrBQrBIb@Qz@w@|CCFgE`Pq@jCOf@iDnMaApDy@pFUdDCbCTpFfArT",
+      "distanceKm": 68.24,
+      "durationMinutes": 66
+    }
   }
 ]

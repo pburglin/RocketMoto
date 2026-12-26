@@ -10,6 +10,8 @@ module.exports = [
   ...require('../docs/catalog/alabama-coffee.json'),
   ...require('../docs/catalog/connecticut-marsh.json'),
   ...require('../docs/catalog/connecticut-northern.json'),
+  ...require('../docs/catalog/hawaii-kona.json'),
+  ...require('../docs/catalog/hawaii-hamakua.json'),
   ...require('../docs/catalog/connecticut-baltic.json'),
   ...require('../docs/catalog/connecticut-kent.json'),
   ...require('../docs/catalog/alabama-plateau.json'),

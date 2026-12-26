@@ -1,0 +1,96 @@
+[
+  {
+    "state": "US-HI",
+    "highway": "HI 19",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Honokaʻa to Hilo along the Hāmākua Coast",
+    "start": {
+      "lat": 20.07122,
+      "lng": -155.47247
+    },
+    "via": [
+      {
+        "lat": 19.729985,
+        "lng": -155.088592
+      }
+    ],
+    "end": {
+      "lat": 19.7226,
+      "lng": -155.06423
+    },
+    "description": "Follow the coast southeast through a succession of forested gulches. Cross the bridges near Hakalau and stay on the bayfront into Hilo.",
+    "accessNote": "Stay on HI 19 through the gulches. Check for landslide and bridge restrictions after heavy rain. Check Hawaiʻi DOT for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/hawaii-motorcycle-rides-big-island/",
+      "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12",
+      "https://hidot.hawaii.gov/highways/roadwork/hawaii/"
+    ],
+    "photos": [
+      {
+        "title": "Hakalau Stream Bridge.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Hakalau_Stream_Bridge.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Hakalau_Stream_Bridge.jpg",
+        "attribution": "anokarina from United States",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Hakalau Stream Bridge from below — anokarina from United States, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "Hilo, Hawaii (4528519281).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Hilo%2C_Hawaii_%284528519281%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Hilo%2C_Hawaii_(4528519281).jpg",
+        "attribution": "Ken Lund from Reno, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Street corner in Hilo — Ken Lund from Reno, Nevada, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 68.25,
+    "durationMinutes": 66,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "adoyB|u|s\\gAsTUqFBcCTeDx@qF`AqDhDoMNg@p@kCfEaPBGv@}CP{@Hc@PsBFsBCuBIkACe@M}@Ks@g@qCm@qCmB_LMq@AI?IOeAW_BKq@G[}BoNSsAAEIm@Go@Cq@Ao@@o@Bo@Do@Fm@Fa@Ny@`@yAf@qA|L}U^{@Tm@b@wARiAVgBd@yCJo@`@oCPkAb@qCl@_EHg@Z}Bb@mCZoB^{Ch@oDJo@TcB^}BP}AR_CXkDNqB@QJuA`AgMBYHy@JqAFs@PeCToCJwAFgALcAFa@Fk@@K@EXuAVgARw@Lc@@EL_@Na@h@oA??zA}ClBqD~AiDv@wAh@eAn@wATc@f@w@bAqBtAsCl@gAdBeDvAgC~A{Ct@cBhLeUZk@bBaDhA}BzF_L`C_FdB}E^qAbB_Hn@oCNw@XiATmA`BqHT}@d@uB`@wBfCiKvAuFtA{Ej@aCvCuKn@iCzDuNlA{Eb@wAJa@b@eBl@}BbByGnAsEH_@r@mCh@_Cr@cCVq@~AwD^k@jHcHn@w@\\i@d@w@bA_C|@wBVq@dCeGFObAmCrDuK`GuQvEqNdDyJ~CgIz@mBf@sA|FiNbFwMbAyCr@_CLc@Lg@FYT}@DQ@CF[DO?EDQNs@DQNs@p@}CNs@R{@v@sD@GNs@Lu@Je@d@wBNs@BMLk@BMJe@H]VsAJc@@GDWBG@It@mDn@yCr@uD`AwEZyAZ}AF_@BMXkA@CH]Lg@h@sBBMHWFQRs@FQDOVs@FMZ{@zC{Gt@gBpCqGl@mAhB_EdEqJbImQhFqL|@sBtDqIVm@pCeGxAiDhFaLh@{AXgANiAHoADyADyAEsBOkBQcAWaAuB}GGSKa@K[GUQm@AGS{@MaAGu@EcA?cA@w@Bi@D]D_@BUJi@Nu@XeALi@Le@^sAnCiJrAeFnFwRLo@t@wDTaAZiBfAaGzD}Sf@yBzAyEz@cC|@qCl@kCVgBH_ADaA@{ACoAEiAOeDM}Aa@eEEm@U}BQuASgCOuAGm@k@cGw@cJ?iB@iAN_CT_Bh@wBr@oBx@cB|A{Cx@aBrBeEr@cBh@yAh@wBTkA^sBTaBlBiMpAuJNu@Ja@Te@NWRYZ]^YXQb@Sn@Sx@Il@C`@?r@Hn@Vh@ZXTf@n@lArBZl@V\\b@XVLRBVBZA`@I\\URSR]J[Fg@Ae@I_@u@_C}@}B]y@]o@eAcBiAuB[y@S_AE_ABaAL_AX{@PYP[`@i@NQVWr@w@t@w@nBkBnCoCbAcA~E{ExAuAjDiDxAwA`AcAFExAyA|CyCtDyDhBcBfBeBTWh@g@~A_B|@_A`C_Cr@u@jAiAxA_Bh@]n@Qj@Ex@D|@PvBn@`@TXPb@f@Zl@LZd@hAPd@R\\RV`@Zf@P^Jj@Bb@A`@Eb@Ob@Sf@e@Ze@\\m@Pi@Jg@Hm@@k@C_@CWK_@IYMW_@i@_@g@_AgA_@c@yAeBu@}@[g@O_@Q_ACc@?a@B]Hc@Pe@P_@V]bAaAZ]lAoAt@w@p@y@Ze@Ta@N[Rg@Zs@VcAZaBNmAxAqN\\cDZ}C\\wCFm@L{@ReAh@{B\\gATq@HSf@iAZy@Vw@vA_DVg@xBgF~@iCrBgEf@oAl@uA|AcD~@uAh@s@r@y@pAyAdAuAbAoAFGzBoCdBkBBAxAcB|AmBvAeBn@}@tA}Bj@_Aj@eAJY^kAf@gBxCgIz@}BRe@h@yAt@uBhAwCrGkQ`B{Dh@cAj@_A~@sA`AkAxBuBjFwEhFqERQpAmAf@[TShD_CX[Zg@Zc@P[^{@dC_HVm@^k@t@{@nG}GnEwE~AyAbCmBfAm@pBs@hAYbLsBRCz@Ef@A|@?f@@z@Bf@Dz@Hf@Fx@Nf@Jv@Td@NxCrAXJPDRDR@N@RATARCLCRGLGPILINMJKLMHMHQFOFSDOBOBOB]?_@AOCQE[EOGOEOIMIMIKMOkOqL_@c@iAoAy@}AKw@@_AXqAz@}CLa@f@gBLa@?Cz@}Dh@aBNg@HWPa@JUR_@T]V]NQX[NQd@_@f@]`Am@d@_@XYX[X[X]\\g@Xa@~B}F\\u@~R{^h@w@j@w@l@s@VYp@s@VWr@o@XUvBeBnPyMd@_@~@y@r@u@X]NQfAeBTe@bAaCT{@Nq@j@{Bv@wCXs@^u@|@kAhAkANQFGrCoCh@c@|DuDvA}A|@uA^w@j@yALa@f@uAd@sAHUtD{JZg@p@qA|@wAj@q@z@_Ar@s@bBkAhC}AhC}AtDwBfBgAv@o@rAkAfAmAHIp@o@l@c@Z]Z_@Ra@b@q@xCwDh@o@fBkBx@o@r@c@x@a@ZMfGyCh@[b@i@~@}An@wATq@f@qB^gBVy@b@cA\\q@d@w@~D_GtJ{NtEeHzJ{NhDgFxAmBzBmBt@g@~A_AjAe@tAa@zCk@zCq@rC}@~CsAxDwBpE{Cv@i@dAs@f@c@b@c@dAsA~A}BdAqAdAeAb@_@f@[f@Wj@U`HiDlDkB|BeAhMiGjDcBjAu@jAu@tBeB~EoF~@eAf@i@p@}@lD{DxA_BbBcBp@m@vBuAfCqA`C_Aj@Ql@Q~@UpCm@|Ba@dPcD~Ac@lAe@p@]pA}@dA{@v@_@ZUb@]h@k@b@g@TUv@w@fByAbNqL|BiBjBcB`BgB~AwB~@uAh@y@pAoBv@eAdBcD`EsGjCuDnA{AjAkAnAy@`ImDxDkBj@_@\\Y^]PUhAwAlL_Nl@s@hAkAXWr@m@`BeAb@Wd@Yz@_@^Q~Ag@`Ba@bBW~Dc@b@ExAO`OaBrBKrBErBDpBLpBTnB^pTfFxLrClKdC~Dn@~F\\`Ob@vGV|BJzBB`@?lTn@tFVvDF`Wx@nFNLBzGTrAD`FL~ADxADp]dA~BHlCPl@DzBB\\?dBAt@Ct@Et@Kr@O~\\sKdKcD`@MvJwCpDgAdDiAt@SXI\\KrHcB~Aa@`LqC^Ix@WbFoAbAWbDs@tGcBpCq@jBc@BAvA]tCq@pA[pBi@fD{@RIz@c@bAw@~@_A~@qAdCiD~@eAt@w@tAeAjAu@hAc@vAc@jA[lAUhAKpAEfBApAFhALhALlBTzCb@rEj@jDd@pEh@tANhGr@nBTnBTzANvAPfBRfAJxAJdA?bA?x@EdAI`AM~NwC`Ca@bCg@rCk@jBa@jASz@ShAUj@K`@E`@GjA[bDq@h@Kr@MfAQl@Kx@Kn@GfAG|AE|A?fBFtCVxAPhJlAdFh@vDZvBXtCf@lCVv@Dx@DhABt@?l@CbAQjFyADChC_@`@Dz@EFAjFS`DKZC~BOx@InC]lIoAjDk@|@Kz@Iv@Er@AbAAv@AjADlAFxBNzAPp@F|Ed@fFj@d@N`CZz@H`AJZ@n@Bn@@Z?Z?t@CjACb@Ez@K`AQ|@M|@Wb@Ob@Qx@e@\\Mp@_@n@Wn@WrAk@lAc@x@_@hAc@hAe@nAi@bAa@FAlBw@f@Wd@UXOPKRKPMVQNGXQDCbEeCb@[^Y@?ZMpAm@JGj@e@jAo@|BuADENKNOLKLI`BoBj@y@Va@^o@Xk@JYVo@J[X_A\\sAH]PgADUFg@nAaNRsB@IBIBIDGFGFEFCHAL?N@\\D@?Z@FATA@W?A@aABm@@eAH{CH_E@S?W@o@@_B?oA@_@EgA?_@AWAYCc@CSAOAEE[?CEUSmAKk@Kq@B_@Gi@GgAAOCa@Ae@C{@E{AAU?SAWAUA{@Ac@Ai@IcG?}F@kC?aA?_@?]?sA?k@?[?Q",
+      "distanceKm": 68.25,
+      "durationMinutes": 66
+    },
+    "details": {
+      "state": "US-HI",
+      "highway": "HI 19",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Honokaʻa to Hilo along the Hāmākua Coast",
+      "subtitle": "Stream crossings and Hilo Bay",
+      "region": "Hāmākua Coast",
+      "roadNotes": "Stay on HI 19 through the gulches. Check for landslide and bridge restrictions after heavy rain. Check Hawaiʻi DOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 20.07122,
+          "lng": -155.47247
+        },
+        {
+          "lat": 19.729985,
+          "lng": -155.088592
+        },
+        {
+          "lat": 19.7226,
+          "lng": -155.06423
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/hawaii-motorcycle-rides-big-island/",
+        "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12",
+        "https://hidot.hawaii.gov/highways/roadwork/hawaii/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "HI 19 near Honokaʻa",
+      "endName": "Kanoelehua Avenue in Hilo",
+      "direction": "either"
+    }
+  }
+]
