@@ -53,3 +53,16 @@ Measured consecutive WGS84 vertices from layer 34 using local longitude scaling.
 - Puʻu Lāʻau Road, HA 27 001 (object 84). The 1,089 vertices span 4.15 mi against 4.2 mi listed. The first vertex meets object 85 at the cabin side. The last vertex is on the Kilohana side, so importing coordinates in file order would invert the proposed approach. Longest vertex spacing 152 m. Verify the current staging point, this sparse section, and permitted turnaround before using the line.
 - Skyline Road, HA 37 002 (object 110). The 1,851 vertices span 5.44 mi against 6.2 mi listed. Only the last vertex meets the Hunter Road side (within 10 m of object 85). Resolve the 0.76 mi discrepancy and confirm the upper riding limit. Do not extend toward the summit or connect directly to object 84.
 - Upper Waiākea. None of the 157 returned trail records identifies a park circuit. Obtain a current signed loop, gate hours and check-in location before publication.
+
+## Oʻahu, Maui and Kauaʻi highway review · December 26, 2026
+
+Compared OSRM forward and return samples against the same state HPMS dataset at approximately 20 m intervals. No forward overlap flags against 520 public rides. The [Oʻahu ride report][oahu] describes the southeastern cliffs, North Shore and windward coast. Distances below are for the mapped segments only.
+
+| Segment | Forward km | Maximum offset out / back (m) | Endpoint and direction checks |
+| --- | ---: | ---: | --- |
+| HI 83 Haleʻiwa to Kahuku | 21.74 | 9.27 / 9.27 | Start at the north end of the bypass. Exact reverse. |
+| HI 83 Kahuku to Kāneʻohe | 39.54 | 18.81 / 18.91 | The initial Kahekili Highway pin forced a U-turn after 18 m on return. Move to the junction at -157.810398,21.413202. Separate return, no U-turn. |
+| HI 72 Hawaiʻi Kai to Kailua area | 23.02 | 15.99 / 10.56 | Follow Kalanianaʻole Highway through Waimānalo. Separate return. |
+| HI 36 and 360 to Hāna | 58.27 | 14.38 / 14.38 | End at the Keawa Place junction (-155.987696,20.754775), removing 777 m beyond the highway turn. Exact reverse. |
+
+Waimea Canyon Drive to Kalalau Lookout remains under review. The state HI 550 comparison ends near -159.66949,22.11561. The last 6.38 km of the outbound track lack coverage in this route layer. Confirm the park road separately and check the lookout parking approach.
