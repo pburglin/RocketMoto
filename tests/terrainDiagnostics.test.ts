@@ -1,3 +1,4 @@
+import { stripVTControlCharacters } from 'node:util';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -208,7 +209,7 @@ test('build-terrain-fallback emits diagnostics only when --diagnostics is passed
     assert.equal(parseAuditLines(defaultRun.stderr).length, 0);
     assert.match(defaultRun.stderr, new RegExp(`Withheld ${steepId}`));
     assert.match(defaultRun.stderr, new RegExp(`Withheld ${zeroId} \\(all-zero elevation profile`));
-    assert.match(defaultRun.stderr, /1 retained of 3/);
+    assert.match(stripVTControlCharacters(defaultRun.stderr), /1 retained of 3/);
 
     const diagRun = runGenerator(
       [fixture.rowsPath, fixture.dir, '11', '--diagnostics'],
@@ -249,7 +250,7 @@ test('build-terrain-fallback emits diagnostics only when --diagnostics is passed
     // Acceptance gates and summary stderr lines remain intact.
     assert.match(diagRun.stderr, new RegExp(`Withheld ${steepId}`));
     assert.match(diagRun.stderr, new RegExp(`Withheld ${zeroId} \\(all-zero elevation profile`));
-    assert.match(diagRun.stderr, /1 retained of 3/);
+    assert.match(stripVTControlCharacters(diagRun.stderr), /1 retained of 3/);
 
     // --list-tiles remains unchanged and emits no audit lines.
     const listRun = runGenerator(
