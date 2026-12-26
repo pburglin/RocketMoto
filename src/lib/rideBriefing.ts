@@ -83,6 +83,7 @@ const SURFACE_DISPLAY_ORDER: Array<{ key: keyof SurfaceBreakdown; label: string 
   { key: 'mixed', label: 'Mixed' },
   { key: 'gravel', label: 'Gravel' },
   { key: 'dirt', label: 'Dirt' },
+  { key: 'unpaved', label: 'Unpaved' },
   { key: 'unknown', label: 'Unspecified' },
 ];
 

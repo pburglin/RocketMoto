@@ -188,6 +188,10 @@
   background: #df3d1c;
 }
 
+.rm-surface-seg--unpaved {
+  background: #ac79da;
+}
+
 .rm-surface-seg--unknown {
   background: var(--ink-dim);
 }

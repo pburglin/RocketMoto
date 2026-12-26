@@ -19,7 +19,7 @@ const PHOTO_MINIMUM = {
   FR: 1, GB: 1, NL: 1, MA: 1, TR: 1, CN: 1, ID: 1,
 };
 
-const SURFACE_BREAKDOWN_KEYS = new Set(['paved', 'gravel', 'dirt', 'mixed', 'unknown']);
+const SURFACE_BREAKDOWN_KEYS = new Set(['paved', 'gravel', 'dirt', 'unpaved', 'mixed', 'unknown']);
 const TECHNICAL_SECTION_KEYS = new Set(['id', 'label', 'description', 'milepost', 'difficulty']);
 const TECHNICAL_SECTION_DIFFICULTIES = new Set(['Moderate', 'Technical', 'Backcountry']);
 

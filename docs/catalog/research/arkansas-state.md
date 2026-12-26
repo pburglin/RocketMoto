@@ -115,3 +115,9 @@ The [motorcycle guide](https://www.arkansas.com/experiences/discover/all-experie
 ## Great River Road review
 
 The tourism page links a map titled [Great River Off-Road Ride](https://drive.google.com/open?id=178BrGsANHP3t-fDCAmqYGAGcg9oVr8VF). A first screen found long runs beyond 60 m of state highway main lanes near the start and finish. Do not infer motorcycle access or surface from the tour title. Verify local roads and land manager restrictions before import.
+
+### St. Francis National Forest section
+
+Use the [Mississippi River State Park road map](https://www.arkansas.com/sites/default/files/2025-12/14b5ac75fa1022313dd1f369dd83c407_MRSPMap2022.pdf) and [ARDOT statewide road inventory](https://gis.ardot.gov/referenced/rest/services/TPP_GISMapping/ARNOLD_Linear/FeatureServer/0). The state highway layer alone omits county roads. The statewide inventory confirms Phillips 217, Lee 217 and Lee 221 to AR 44. OSRM calls the final county stretch Lee 239. Follow the state park map to Bear Creek Lake. The route excludes the tourism map’s northern detour through Whiteside Hollow, where continuity to Lee 225 remains unverified. It also excludes the southern levee sections and all forest spurs.
+
+The street-legal motorcycle route starts at AR 242 and ends at AR 44 and Lee 225. Both directions matched across 979 vertices after removing a forced U-turn near Bear Creek. No overlap flags against 483 public rides. All 1,659 samples were within 22.50 m of inventory geometry, including 726 paved and 933 unpaved. Rounded shares are 44% and 56%. ARDOT does not distinguish gravel from dirt in this field. No current conditions or flood clearance inferred. Reviewed 134 elevation samples and two nearby Commons landscape photos, labeled as outside the track.

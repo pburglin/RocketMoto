@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildElevationStats, buildRideBriefing } from '../src/lib/rideBriefing.ts';
+import { extractRouteProvenance } from '../src/lib/routeConfidence.ts';
+import { buildElevationStats, buildRideBriefing, formatSurfaceBreakdownList } from '../src/lib/rideBriefing.ts';
 import type { RouteItem } from '../src/types.ts';
 
 const baseRoute: Pick<
@@ -185,4 +186,15 @@ test('buildElevationStats does not mutate input point objects', () => {
     { distanceKm: 0, elevationFt: 1000 },
     { distanceKm: 6, elevationFt: 1400 },
   ]);
+});
+
+test('unspecified unpaved mileage stays distinct from gravel and dirt', () => {
+  const surfaceBreakdown = { paved: 44, unpaved: 56 };
+  const meta = extractRouteProvenance({ surfaceBreakdown });
+  assert.deepEqual(meta.surfaceBreakdown, surfaceBreakdown);
+  assert.deepEqual(formatSurfaceBreakdownList(meta.surfaceBreakdown), [
+    { key: 'paved', label: 'Paved', percent: 44 },
+    { key: 'unpaved', label: 'Unpaved', percent: 56 },
+  ]);
+  assert.equal(formatSurfaceBreakdownList({ ...surfaceBreakdown, gravel: 56 }), null);
 });

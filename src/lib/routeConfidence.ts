@@ -52,6 +52,7 @@ export interface SurfaceBreakdown {
   mixed?: number;
   gravel?: number;
   dirt?: number;
+  unpaved?: number;
   unknown?: number;
 }
 
@@ -281,7 +282,7 @@ export function extractRouteProvenance(raw: unknown): RouteProvenanceMeta {
   if (obj.surfaceBreakdown && typeof obj.surfaceBreakdown === 'object' && !Array.isArray(obj.surfaceBreakdown)) {
     const sb = obj.surfaceBreakdown as Record<string, unknown>;
     const candidate: SurfaceBreakdown = {};
-    for (const key of ['paved', 'mixed', 'gravel', 'dirt', 'unknown'] as const) {
+    for (const key of ['paved', 'mixed', 'gravel', 'dirt', 'unpaved', 'unknown'] as const) {
       const val = sb[key];
       if (typeof val === 'number' && Number.isFinite(val) && val >= 0 && val <= 100) {
         candidate[key] = val;
@@ -440,7 +441,7 @@ function surfaceBreakdownsEqual(
 ): boolean {
   if (!a && !b) return true;
   if (!a || !b) return false;
-  for (const key of ['paved', 'mixed', 'gravel', 'dirt', 'unknown'] as const) {
+  for (const key of ['paved', 'mixed', 'gravel', 'dirt', 'unpaved', 'unknown'] as const) {
     if ((a[key] ?? 0) !== (b[key] ?? 0)) return false;
   }
   return true;

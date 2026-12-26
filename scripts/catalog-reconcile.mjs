@@ -51,7 +51,7 @@ const RM107_SOURCE_CONTRACT = 'src/lib/rideBriefing.ts';
 const RM107_SURFACE_VALUES = new Set(['paved', 'mixed', 'gravel']);
 const RM107_DIFFICULTY_VALUES = new Set(['easy', 'moderate', 'technical', 'backcountry']);
 const RM107_DIRECTION_VALUES = new Set(['one_way', 'out_and_back', 'loop', 'either']);
-const RM107_BREAKDOWN_KEYS = ['paved', 'mixed', 'gravel', 'dirt', 'unknown'];
+const RM107_BREAKDOWN_KEYS = ['paved', 'mixed', 'gravel', 'dirt', 'unpaved', 'unknown'];
 const TERRAIN_FALLBACK_PATH = resolve(fileURLToPath(new URL('../src/data/terrain.json', import.meta.url)));
 const RM107_COVERAGE_FIELDS = [
   { key: 'distance', label: 'Distance' },
@@ -121,6 +121,8 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://drive.google.com/open?id=1ZiUB4supIbfiA7tlPmO2R9jWonS8zESF&usp=sharing',
   // Arkansas Tourism's Spring River to Greers Ferry Lake motorcycle map.
   'https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak&usp=sharing',
+  // Arkansas Tourism Great River map. Independently check road access and surfaces.
+  'https://drive.google.com/open?id=178BrGsANHP3t-fDCAmqYGAGcg9oVr8VF&usp=sharing',
   // Reviewed US 160 through Tuba City and SR 87 north from Winslow.
   'https://www.harley-davidson.com/us/en/content/stories/grand-canyon-monument-valley-zion-motorcycle-ride.html',
   'https://pillionpapers.blogspot.com/2018/07/cross-country-bmw-motorcycle-trip-begins.html',

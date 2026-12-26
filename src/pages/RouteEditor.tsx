@@ -411,6 +411,7 @@ function RouteEditorForm({ mode, existing }: { mode: 'create' | 'edit'; existing
   const [mixedPct, setMixedPct] = useState('');
   const [gravelPct, setGravelPct] = useState('');
   const [dirtPct, setDirtPct] = useState('');
+  const [unpavedPct, setUnpavedPct] = useState('');
   const [unknownPct, setUnknownPct] = useState('');
   const [technicalSections, setTechnicalSections] = useState<TechnicalSection[]>([]);
   const [newTechLabel, setNewTechLabel] = useState('');
@@ -569,6 +570,7 @@ function RouteEditorForm({ mode, existing }: { mode: 'create' | 'edit'; existing
         setMixedPct(meta.surfaceBreakdown?.mixed !== undefined ? String(meta.surfaceBreakdown.mixed) : '');
         setGravelPct(meta.surfaceBreakdown?.gravel !== undefined ? String(meta.surfaceBreakdown.gravel) : '');
         setDirtPct(meta.surfaceBreakdown?.dirt !== undefined ? String(meta.surfaceBreakdown.dirt) : '');
+        setUnpavedPct(meta.surfaceBreakdown?.unpaved !== undefined ? String(meta.surfaceBreakdown.unpaved) : '');
         setUnknownPct(meta.surfaceBreakdown?.unknown !== undefined ? String(meta.surfaceBreakdown.unknown) : '');
         setTechnicalSections(meta.technicalSections ?? []);
         setProvenanceLoadedForId(routeId);
@@ -661,6 +663,7 @@ function RouteEditorForm({ mode, existing }: { mode: 'create' | 'edit'; existing
       ['mixed', mixedPct],
       ['gravel', gravelPct],
       ['dirt', dirtPct],
+      ['unpaved', unpavedPct],
       ['unknown', unknownPct],
     ] as const) {
       if (raw.trim() !== '') {
@@ -714,7 +717,7 @@ function RouteEditorForm({ mode, existing }: { mode: 'create' | 'edit'; existing
     return { provenancePayload };
   }, [mode, existing, loadedProvenance, waypointsUnchanged, hasManualCalculation,
     gpxReplaced, gpxHasElevation, elevationGainFt, peakElevationFt, elevationProfile,
-    pavedPct, mixedPct, gravelPct, dirtPct, unknownPct, direction, technicalSections,
+    pavedPct, mixedPct, gravelPct, dirtPct, unpavedPct, unknownPct, direction, technicalSections,
     provenanceSource, provenanceUrl, importedFromGpx, importedAt, originalFilename, preservedTrack]);
 
   const previewProvenance = briefing.provenancePayload;
@@ -1527,11 +1530,13 @@ function RouteEditorForm({ mode, existing }: { mode: 'create' | 'edit'; existing
 
           <div className="field">
             <label>Documented surface breakdown % (optional, must total ~100%)</label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: '0.45rem' }}>
+            <small>Use Unpaved only where the source does not distinguish dirt from gravel. Count each stretch once.</small>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(105px, 1fr))', gap: '0.45rem' }}>
               <input type="number" min="0" max="100" step="any" className="input" placeholder="Paved" aria-label="Paved percentage" value={pavedPct} onChange={(e) => setPavedPct(e.target.value)} />
               <input type="number" min="0" max="100" step="any" className="input" placeholder="Mixed" aria-label="Mixed percentage" value={mixedPct} onChange={(e) => setMixedPct(e.target.value)} />
               <input type="number" min="0" max="100" step="any" className="input" placeholder="Gravel" aria-label="Gravel percentage" value={gravelPct} onChange={(e) => setGravelPct(e.target.value)} />
               <input type="number" min="0" max="100" step="any" className="input" placeholder="Dirt" aria-label="Dirt percentage" value={dirtPct} onChange={(e) => setDirtPct(e.target.value)} />
+              <input type="number" min="0" max="100" step="any" className="input" placeholder="Unpaved" aria-label="Unpaved percentage" value={unpavedPct} onChange={(e) => setUnpavedPct(e.target.value)} />
               <input type="number" min="0" max="100" step="any" className="input" placeholder="Unknown" aria-label="Unknown percentage" value={unknownPct} onChange={(e) => setUnknownPct(e.target.value)} />
             </div>
           </div>

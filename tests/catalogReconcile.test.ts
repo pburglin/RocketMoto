@@ -438,6 +438,9 @@ test('Arkansas Tourism evidence accepts only the reviewed motorcycle maps on Dri
     assert.equal(check([map]), true);
     const spring = 'https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak&usp=sharing';
     assert.equal(check([spring]), true);
+    const river = 'https://drive.google.com/open?id=178BrGsANHP3t-fDCAmqYGAGcg9oVr8VF&usp=sharing';
+    assert.equal(check([river]), true);
+    assert.equal(check([river.replace('id=1', 'id=2')]), false);
     assert.equal(check([spring.replace('id=1', 'id=2')]), false);
     assert.equal(check([map.replace('id=1', 'id=2')]), false);
     assert.equal(check([map + '&other=1']), false);
