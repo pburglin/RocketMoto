@@ -381,3 +381,23 @@ Compared [the longer sections](catalog/research/extended-returns-441.md#longer-s
 | Colorado River | 96,263.3 differs from vertex 920 | 3 | 72,653.8 match | 71,955.0 differs |
 
 Evo Triangle follows B4501 out and back and ends away from its start. Dropping pin 3 also loses B4501. The Colorado River reproduction includes Shura Road and Triangle Road off SR 128. Verify the saved branch before offering directions. Ounila is a candidate for a separate RP1506 preview after an independent road check. Tazekka requires separate return routing. None of the comparisons establishes access, road condition or why the contributor included the stop. Retain all four originals.
+
+## Utah highway inventory gaps · December 25, 2026 (Arizona)
+
+Sample each stored forward track roughly every 20 m with auditSurface and gapThresholdMeters set to 35. Compare with [UDOT 2025 pavement](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0) mainlines and cross-check against [state routes](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0). Supplement the pavement inventory near gaps with active [Utah Roads](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0) features. A gap means distance from inventory geometry. It cannot establish surface, access or a routing error. Distances below use the saved start.
+
+| Track | Samples | Pavement gaps (km) | Peak offset (m) | With local roads (m) |
+|---|---:|---|---:|---:|
+| [Wolf Creek Pass from Francis](https://rocketmoto.us/routes/0e3e7b61-72f8-4556-a13f-24220214f1ff) | 3381 | None | 9.7 | 9.7 |
+| [Colorado River Scenic Byway](https://rocketmoto.us/routes/239071f0-77ab-4b21-93f4-321e1668c13a) | 4814 | 49.67–73.17, 92.18–96.24, 0.00–0.40, 0.74–0.92 | 4161.5 | 54.7 |
+| [Monument Valley Highway](https://rocketmoto.us/routes/28c099d3-9151-4038-980c-e4322f6c1e58) | 4025 | 73.26–80.46, 0.00–0.14, 52.89–53.03 | 4958.3 | 2089.1 |
+| [Capitol Reef Corridor (UT-24)](https://rocketmoto.us/routes/511008da-821d-411b-9429-6ca6ee8f86c7) | 3842 | 76.63–76.81, 0.00–0.12 | 175.8 | 28.4 |
+| [Bicentennial Highway](https://rocketmoto.us/routes/8c064d58-5bcd-4953-b438-d6d5c4347a86) | 10133 | 0.00–0.18 | 175.8 | 24.6 |
+| [Scenic Byway 12](https://rocketmoto.us/routes/9c7c3aba-fc63-4d9f-a909-6affd0cdb37f) | 10042 | 29.82–30.92, 96.80–97.22, 200.69–200.81 | 316.9 | 316.9 |
+| [Mirror Lake Highway](https://rocketmoto.us/routes/b35f57e9-66c5-4b55-8342-c7168d7eb974) | 4519 | 88.04–90.36 | 1417.7 | 1254.0 |
+| [Flaming Gorge-Uintas Byway](https://rocketmoto.us/routes/d1d4942a-f344-4eeb-8c6a-acf9f3675745) | 6090 | 31.32–72.85, 120.12–121.76 | 8042.4 | 272.3 |
+| [Utah State Route 44 (Sheep Creek)](https://rocketmoto.us/routes/d4b71019-bce6-448f-a459-d7e3d52dd0dd) | 2415 | 34.78–36.34, 0.00–0.68 | 560.0 | 84.7 |
+| [Alpine Loop Scenic Byway](https://rocketmoto.us/routes/dd57e43a-0fca-4b2c-b675-59ccd49cdd98) | 1939 | 10.42–13.52, 27.58–30.46, 38.66–38.76, 38.22–38.62 | 1035.9 | 158.3 |
+| [Moki Dugway](https://rocketmoto.us/routes/ed55d92b-6c39-4930-9d28-e45805a50836) | 3232 | 63.78–64.62 | 397.9 | 397.9 |
+
+Colorado River includes matches to Triangle (D) and Shura (I). Flaming Gorge includes 10020 (P and I), East Park to RCL Road (P) and unclassified sections. The Sheep Creek excursion runs near Swett Ranch Road (I). Flag all three for uncertain pavement. Preserve original geometry and hold surface shares pending continuous evidence. Check state boundaries and missing inventory before retracing any remaining gaps.

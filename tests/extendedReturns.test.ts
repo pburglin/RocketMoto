@@ -81,7 +81,8 @@ test('Extended return advisories match exact id, title, and pins in both directi
       });
 
       assert.ok(guidance, `Expected guidance for ${ride.title}`);
-      assert.equal(guidance.reviewedAt, REVIEWED_AT, `${ride.title} reviewedAt mismatch`);
+      const colorado = ride.id === '239071f0-77ab-4b21-93f4-321e1668c13a';
+      assert.equal(guidance.reviewedAt, colorado ? '2026-12-26T01:20:00Z' : REVIEWED_AT, `${ride.title} reviewedAt mismatch`);
       assert.equal(guidance.alternative, undefined, `${ride.title} must not attach an alternative geometry`);
 
       assert.ok(
@@ -105,8 +106,8 @@ test('Extended return advisories match exact id, title, and pins in both directi
 
       assert.equal(
         guidance.sources.length,
-        1,
-        `${ride.title} must use a single OpenStreetMap junction link only`,
+        colorado ? 3 : 1,
+        `${ride.title} must include the junction link and any reviewed road inventories`,
       );
       assert.equal(
         guidance.sources[0].url,

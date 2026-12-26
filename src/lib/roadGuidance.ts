@@ -245,15 +245,39 @@ const aitBenhaddouOunilaValley: RoadGuidance = {
   ],
 };
 
+const utahRoadSources = [
+  {
+    label: 'Utah Roads surface data',
+    url: 'https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0',
+  },
+  {
+    label: 'UDOT ALRS routes',
+    url: 'https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0',
+  },
+] as const;
+
 const coloradoRiverScenicByway: RoadGuidance = {
-  reviewedAt: '2026-12-25T22:42:00Z',
-  text: 'The side trip off SR 128 returns to the same junction. Navigation apps may take a different path. Compare directions with the saved track and check access and fuel before leaving the highway.',
+  reviewedAt: '2026-12-26T01:20:00Z',
+  text: 'The side trip off SR 128 follows Triangle and Shura and returns to the same junction. Continuous pavement is unconfirmed. Navigation apps may take a different path. Compare directions with the saved track and check access and fuel before leaving the highway.',
   sources: [
     {
       label: 'OpenStreetMap',
       url: 'https://www.openstreetmap.org/?mlat=38.81093&mlon=-109.30518#map=16/38.81093/-109.30518',
     },
+    ...utahRoadSources,
   ],
+};
+
+const flamingGorgeUintasByway: RoadGuidance = {
+  reviewedAt: '2026-12-26T01:20:00Z',
+  text: 'This saved track leaves US 191 and includes 10020 and East Park to RCL Road. Continuous pavement is unconfirmed. Check seasonal access and gates before riding.',
+  sources: utahRoadSources,
+};
+
+const utahStateRoute44SheepCreek: RoadGuidance = {
+  reviewedAt: '2026-12-26T01:20:00Z',
+  text: 'This saved track includes a side trip near Swett Ranch Road off SR 44. Continuous pavement is unconfirmed. Compare directions with the saved track and check access before leaving the highway.',
+  sources: utahRoadSources,
 };
 
 const geigerGradeWaypoints: readonly LatLng[] = [
@@ -342,6 +366,18 @@ const coloradoRiverScenicBywayWaypoints: readonly LatLng[] = [
   { lat: 38.969293, lng: -109.3201 },
 ];
 
+const flamingGorgeUintasBywayWaypoints: readonly LatLng[] = [
+  { lat: 40.4555, lng: -109.528532 },
+  { lat: 40.819084, lng: -109.542549 },
+  { lat: 40.991877, lng: -109.4556 },
+];
+
+const utahStateRoute44SheepCreekWaypoints: readonly LatLng[] = [
+  { lat: 40.8691, lng: -109.4829 },
+  { lat: 40.9189, lng: -109.6872 },
+  { lat: 40.988, lng: -109.7226 },
+];
+
 function matchesReviewedWaypoints(
   waypoints: readonly LatLng[] | undefined,
   reviewed: readonly LatLng[],
@@ -407,6 +443,12 @@ function existingReviewedRoadGuidance(
   }
   if (route.id === '239071f0-77ab-4b21-93f4-321e1668c13a' && route.title === 'Colorado River Scenic Byway') {
     return matchesReviewedWaypoints(route.waypoints, coloradoRiverScenicBywayWaypoints) ? coloradoRiverScenicByway : null;
+  }
+  if (route.id === 'd1d4942a-f344-4eeb-8c6a-acf9f3675745' && route.title === 'Flaming Gorge-Uintas Byway') {
+    return matchesReviewedWaypoints(route.waypoints, flamingGorgeUintasBywayWaypoints) ? flamingGorgeUintasByway : null;
+  }
+  if (route.id === 'd4b71019-bce6-448f-a459-d7e3d52dd0dd' && route.title === 'Utah State Route 44 (Sheep Creek)') {
+    return matchesReviewedWaypoints(route.waypoints, utahStateRoute44SheepCreekWaypoints) ? utahStateRoute44SheepCreek : null;
   }
   const ride = ignBends.find(({ id, title }) => id === route.id && title === route.title);
   if (ride?.winter.length && 'pins' in ride && matchesReviewedWaypoints(route.waypoints, ride.pins)) {

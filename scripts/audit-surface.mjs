@@ -169,8 +169,36 @@ function prepareFeatures(features) {
  *
  * Returns { samples, maxMeters, counts } where counts maps exact surface text
  * (or "Unknown" for missing/blank surface values) to sample count.
+ *
+ * When optional third argument options is supplied with gapThresholdMeters
+ * (must be a finite nonnegative number), the return object also includes
+ * gaps: an array of contiguous runs of samples strictly beyond the threshold
+ * (distanceMeters > gapThresholdMeters). Each gap entry has
+ * { startKm, endKm, samples, maxMeters, peakLat, peakLng }, where startKm and
+ * endKm are sample.distanceKm / SPACING_SCALE without rounding (note that
+ * sampleTrack() rounds intermediate scaled distanceKm values to 4 decimal
+ * places). On ties for a run's maximum distance, the first sample's peakLat
+ * and peakLng are kept. A run extending to the final sample is included.
+ * When options or options.gapThresholdMeters is omitted (undefined), the
+ * returned object omits gaps to preserve the previous return shape exactly.
  */
-export function auditSurface(track, features) {
+export function auditSurface(track, features, options) {
+  let gapThresholdMeters;
+  if (options !== undefined) {
+    if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+      throw new TypeError('options must be an object when provided.');
+    }
+    if (options.gapThresholdMeters !== undefined) {
+      if (typeof options.gapThresholdMeters !== 'number') {
+        throw new TypeError('options.gapThresholdMeters must be a finite nonnegative number.');
+      }
+      if (!Number.isFinite(options.gapThresholdMeters) || options.gapThresholdMeters < 0) {
+        throw new RangeError('options.gapThresholdMeters must be a finite nonnegative number.');
+      }
+      gapThresholdMeters = options.gapThresholdMeters;
+    }
+  }
+
   if (!Array.isArray(track) || track.length < 2) {
     throw new TypeError('track must be an array containing at least two {lat, lng} points.');
   }
@@ -195,6 +223,9 @@ export function auditSurface(track, features) {
 
   const countMap = new Map();
   let maxMeters = 0;
+  const trackGaps = gapThresholdMeters !== undefined;
+  const gaps = trackGaps ? [] : null;
+  let activeGap = null;
 
   for (let s = 0; s < sampled.length; s += 1) {
     const point = sampled[s];
@@ -235,11 +266,46 @@ export function auditSurface(track, features) {
       maxMeters = bestMeters;
     }
     countMap.set(bestSurface, (countMap.get(bestSurface) ?? 0) + 1);
+
+    if (trackGaps) {
+      if (bestMeters > gapThresholdMeters) {
+        const km = point.distanceKm / SPACING_SCALE;
+        if (activeGap === null) {
+          activeGap = {
+            startKm: km,
+            endKm: km,
+            samples: 1,
+            maxMeters: bestMeters,
+            peakLat: point.lat,
+            peakLng: point.lng,
+          };
+        } else {
+          activeGap.endKm = km;
+          activeGap.samples += 1;
+          if (bestMeters > activeGap.maxMeters) {
+            activeGap.maxMeters = bestMeters;
+            activeGap.peakLat = point.lat;
+            activeGap.peakLng = point.lng;
+          }
+        }
+      } else if (activeGap !== null) {
+        gaps.push(activeGap);
+        activeGap = null;
+      }
+    }
   }
 
-  return {
+  if (trackGaps && activeGap !== null) {
+    gaps.push(activeGap);
+  }
+
+  const result = {
     samples: sampled.length,
     maxMeters,
     counts: Object.fromEntries(countMap),
   };
+  if (trackGaps) {
+    result.gaps = gaps;
+  }
+  return result;
 }
