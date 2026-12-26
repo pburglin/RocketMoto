@@ -5,7 +5,7 @@
 Work top to bottom within each priority. Keep IDs stable when reordering. Update this file at handoff, review, release or blockage. Unchecked means queued unless marked in progress, in review or blocked. Record the next action and evidence beside each active ID. Check off only after verification. Keep a dated completion history.
 
 ## Delivery review · 2026-12-26
-- RM-003/107. [Evo Triangle loop and seven timing checks](road-evidence.md#closed-evo-triangle-preview). Preserve all seven estimates and original tracks. Separate closed loop passed Chrome and WebKit locally in both directions. 1,123 tests and typecheck passed. Verify live links and GPX.
+- RM-003/107. [Evo Triangle loop and seven timing checks](road-evidence.md#closed-evo-triangle-preview). Preserve all seven estimates and original tracks. Separate closed loop passed Chrome and WebKit locally in both directions. 1,123 tests and typecheck passed. Main 6ee3036, Netlify 6b2f6602589a255deef2148c. Live Chrome and WebKit at 390 and 1366 px confirmed 842 GPX points and seven Maps pins in both directions.
 
 ## Delivery review · 2026-12-25
 - RM-001/003/107. [CO 141 and three time corrections](catalog/research/colorado-passes.md#unaweep-canyon-and-timing-review) passed 1,122 tests, typecheck, Chrome and WebKit local checks, backup and separate rollback trials. Main 49b3b29, Netlify 6b2f64b7a9343bdc1bc6c861. Live Chrome and WebKit confirmed matching card and detail times on all four plus maps, GPX both ways and both credits on CO 141. 472 distinct public rides, 113 authorized additions with 196 photos. Surface 343, difficulty 302, elevation 325, direction 70, breakdown 67, technical sections 49. Review remaining slow travel estimates individually.
