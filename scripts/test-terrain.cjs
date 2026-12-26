@@ -43,6 +43,19 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       assert.match(await card.innerText(), /Terrain estimates can differ from road height/);
       assert.match(await card.innerText(), unit === 'mi' ? / ft/ : / m\b/);
       assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+      const lengthText = await card.getByText(/^Profile length /).innerText();
+      const length = lengthText.replace(/^Profile length\s+/, '').trim();
+      assert.ok(length.endsWith(' ' + unit));
+      assert.ok((await card.locator('svg.rm-elev-svg').getAttribute('aria-label')).endsWith('profile length ' + length));
+      const ride = (await page.locator('.rm-briefing-stat-value').first().innerText()).trim();
+      const explanation = card.getByText('The elevation samples span', { exact: false });
+      assert.equal(await explanation.count(), ride === length ? 0 : 1);
+      if (ride !== length) assert.ok((await explanation.innerText()).includes(ride));
+      if (width === 390) {
+        await page.setViewportSize({ width: 320, height: 844 });
+        assert.ok(await card.evaluate(el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth + 1));
+        await page.setViewportSize({ width, height: 844 });
+      }
       const line = card.locator('svg.rm-elev-svg path').last();
       const heights = async () => (await line.getAttribute('d')).split(/ [L] /).map(p => Number(p.split(',')[1]));
       const before = await heights();

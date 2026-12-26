@@ -1107,3 +1107,23 @@ Retained 7142 elevation samples. The 3,732-point Route des Grandes Alpes profile
 Run OSRM driving with the three pins in each direction, steps and full polyline5 geometry. The reversed coordinates match exactly, 585 vertices for Alpine and 988 for Douglas. Neither flagged at 350 m against all 451 public tracks. For ADOT use the Topock method above with mainline U 180 (suffix 2) and S 080 (blank suffix). Each route links the exact network, surface and facility inventories. Sample every 20 m. All 2,044 Alpine samples matched asphalt and two-way roadway within 5.58 m. All 3,737 Douglas samples matched two-way roadway within 2.99 m, including 3,735 asphalt and two bituminous surface treatment samples. Check current restrictions before riding. Use zoom 13 terrain tiles and the Commons author and license records in each batch.
 
 Hold the Safford approach. The first US 191 result used East Lone Star Road. Starting beyond the US 70 split removes that connector. From 32.793498, -109.545858 via 32.815457, -109.489663 to 32.854116, -109.295420 the two directions match at 315 vertices over 25,104.5 m. All 1,255 samples matched asphalt and two-way US 191 within 9.62 m. No corridor flag against 451. Verify ride sourcing and two relevant photos before staging.
+
+### India and Brazil legacy elevations · December 25, 2026
+
+From 453 public IDs select 25 aligned legacy caches in India and Brazil with no stage, existing profile or path flag. Exclude the two listing discrepancies from this pass. Require decoded length within 2% of the cached road distance. Use the international terrain procedure, [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) and source headers for USGS SRTM and GMTED2010. Review 564 tiles at zoom 12, then 674 tiles at zoom 13 for the 13 generation failures and Gokarna. Keep the 15% adjacent-change screen at both resolutions. Hold Gokarna and Rio to Teresópolis for coastal review because one resolution includes negative heights. Twelve further candidates failed at both resolutions.
+
+| Track | Profile km | Samples |
+|---|---:|---:|
+| [Chikmagalur](https://rocketmoto.us/routes/21461085-a7ba-48a3-a2e1-918c80007a4f) | 237.57 | 952 |
+| [Hogenakkal Falls](https://rocketmoto.us/routes/384bf0ef-e4b9-46db-afdd-08a741973e8d) | 156.138 | 626 |
+| [Vassouras to Volta Redonda (BR-393)](https://rocketmoto.us/routes/549306c1-9cbe-4b31-aba7-74ddaf5ad33f) | 56.21 | 226 |
+| [Pondicherry](https://rocketmoto.us/routes/68465fa0-286b-452c-99df-063241c0dcbb) | 333.133 | 1334 |
+| [Delhi to Agra via Yamuna Expressway](https://rocketmoto.us/routes/7017cf85-73af-4b99-bbc0-d9841d791e1c) | 207.786 | 833 |
+| [Delhi to Rishikesh](https://rocketmoto.us/routes/7f30a076-2d9d-414e-a6e4-17099355af85) | 247.679 | 992 |
+| [Delhi to Alwar](https://rocketmoto.us/routes/7fa54d46-0245-4885-bceb-172d0d40be35) | 174.427 | 699 |
+| [Delhi to Jaipur](https://rocketmoto.us/routes/bec63210-3c7d-4b83-a688-854f329ee3fd) | 274.24 | 1098 |
+| [Coorg (Madikeri)](https://rocketmoto.us/routes/f21d55e8-4384-4234-b16e-9f693f800748) | 259.835 | 1041 |
+| [Mysore](https://rocketmoto.us/routes/f594f692-5552-4b24-8b0c-c3a06e24b3e4) | 145.87 | 585 |
+| [BR Hills (Biligiriranga Hills)](https://rocketmoto.us/routes/fae2a6a7-ae04-4b37-b724-6eae5ab5fbbc) | 172.476 | 691 |
+
+All 9,077 retained samples come from zoom 12. The graph follows the stored road cache and can differ in length from the listing. No route names, restrictions, road access or bridge heights inferred from terrain.

@@ -24,9 +24,11 @@ interface RideBriefingPanelProps {
 function ElevationProfileSvg({
   profile,
   distanceUnit,
+  rideDistanceKm,
 }: {
   profile: ElevationStats;
   distanceUnit: DistanceUnit;
+  rideDistanceKm: number;
 }) {
   const width = 320;
   const height = 100;
@@ -45,15 +47,21 @@ function ElevationProfileSvg({
   const linePath = `M ${coords.join(' L ')}`;
   const areaPath = `${linePath} L ${(padX + innerW).toFixed(1)},${(padY + innerH).toFixed(1)} L ${padX},${(padY + innerH).toFixed(1)} Z`;
 
+  const formattedProfileLength = formatDistance(profile.totalDistanceKm, distanceUnit);
+  const hasValidRideDistance = Number.isFinite(rideDistanceKm) && rideDistanceKm > 0;
+  const formattedRideDistance = hasValidRideDistance ? formatDistance(rideDistanceKm, distanceUnit) : null;
+  const hasProfileLengthDifference =
+    formattedRideDistance !== null && formattedProfileLength !== formattedRideDistance;
+
   return (
     <div className="rm-elev-card">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.35rem 0.5rem' }}>
         <span className="rm-meta-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
           <Mountain size={13} aria-hidden="true" />
           Elevation profile
         </span>
-        <span className="tabular" style={{ fontSize: '0.72rem', color: 'var(--ink-dim)' }}>
-          {formatDistance(profile.totalDistanceKm, distanceUnit)}
+        <span className="tabular" style={{ fontSize: '0.72rem', color: 'var(--ink-dim)', overflowWrap: 'anywhere' }}>
+          Profile length {formattedProfileLength}
         </span>
       </div>
       <svg
@@ -61,7 +69,7 @@ function ElevationProfileSvg({
         viewBox={`0 0 ${width} ${height}`}
         preserveAspectRatio="none"
         role="img"
-        aria-label={`Elevation profile from ${formatElevation(profile.minFt, distanceUnit)} to ${formatElevation(profile.maxFt, distanceUnit)}`}
+        aria-label={`Elevation profile from ${formatElevation(profile.minFt, distanceUnit)} to ${formatElevation(profile.maxFt, distanceUnit)}, profile length ${formattedProfileLength}`}
       >
         <path d={areaPath} fill="rgba(232, 184, 58, 0.2)" />
         <path d={linePath} fill="none" stroke="var(--course)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
@@ -72,6 +80,11 @@ function ElevationProfileSvg({
         <span>Gain +{formatElevation(profile.gainFt, distanceUnit)}</span>
         <span>Loss -{formatElevation(profile.lossFt, distanceUnit)}</span>
       </div>
+      {hasProfileLengthDifference && (
+        <small style={{ color: 'var(--ink-muted)', overflowWrap: 'anywhere' }}>
+          The elevation samples span {formattedProfileLength}. The listed ride distance is {formattedRideDistance}.
+        </small>
+      )}
       {profile.elevationSource && (
         <small style={{ color: 'var(--ink-muted)', overflowWrap: 'anywhere' }}>
           Elevation data from {profile.elevationSourceUrl ? (
@@ -246,7 +259,11 @@ export function RideBriefingPanel({
 
       {/* Elevation profile — evidence-only */}
       {briefing.elevationProfile && (
-        <ElevationProfileSvg profile={briefing.elevationProfile} distanceUnit={distanceUnit} />
+        <ElevationProfileSvg
+          profile={briefing.elevationProfile}
+          distanceUnit={distanceUnit}
+          rideDistanceKm={metrics.rideDistanceKm}
+        />
       )}
 
       {/* Technical sections — evidence-only */}
