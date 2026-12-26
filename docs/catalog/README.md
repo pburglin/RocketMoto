@@ -1008,3 +1008,9 @@ Use [ADOT 2025 TravelSurfaceType](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/
 | [Flagstaff to Valle](arizona-us180.json) | U 180 ending in 1 | 3,676 | 10.2 m |
 
 All 10,199 samples matched asphaltic concrete. Report 100% paved for the reviewed tracks. This inventory does not establish present lane conditions or shoulder material. Apply only against matching originals, including title, owner, stage details, pins, encoded track and distance.
+
+### Parowan to Panguitch via Brian Head · December 25, 2026
+
+[SR 143 entry](utah-sr143.json). [Rider Magazine](https://ridermagazine.com/national-parks-alpine-passes-and-the-bard-a-southern-utah-motorcycle-ride/) documents motorcycle travel through Brian Head. [Panguitch City](https://panguitchutah.gov/scenic-drives/) describes the Patchwork Parkway. Review [Cedar Breaks conditions](https://www.nps.gov/cebr/planyourvisit/conditions.htm) and [UDOT Traffic](https://www.udottraffic.utah.gov/) for temporary closures. The ride excludes SR 148.
+
+Pin Center Street at 300 East, remove the Brian Head side road and end at the US 89 junction to avoid 942 m on Main Street. All four pins snapped exactly. Both OSRM directions gave 75.79 km and 1,145 identical vertices in reverse order with only SR 143 steps. No corridor flags at 350 m against 447 decoded public rides. Two public-domain photos by A. E. Crane were visually checked within 25 m of track vertices. The 305 zoom 13 terrain samples peak at an estimated 10,595 ft. Difficulty remains unverified.
