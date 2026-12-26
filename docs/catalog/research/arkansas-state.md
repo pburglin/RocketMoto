@@ -18,9 +18,9 @@
 | 10 | Moccasin Gap Black Oak Ridge Loop · USFS 2305B | 35.552446, -93.094241 to 35.553928, -93.084938 | Confirm junctions with other designated trails. The mapped feature alone does not close. |
 | 11 | [Crowley’s Ridge](https://drive.google.com/open?id=1ngjRPbWulWeOA2XyVLbi_TugSt7V9Dph) | Jonesboro to Crowley’s Ridge State Park via AR 141 and Lake Frierson | Check signed byway turns and park entrance. |
 | 12 | [Peel Ferry approach](https://drive.google.com/open?id=1dfaOVm2J3Wk2_g6OUvaUauEtkNf2Fso5) | Yellville to the south ferry landing via AR 14 and AR 125 | Verify turnaround space and ferry service. End GPX on land. |
-| 13 | [Spring River to Greers Ferry Lake](https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak) | Hardy to Heber Springs via the foothills | Reconcile map turns and lake endpoint. Check overlap with Push Mountain. |
+| 13 | [Spring River to Greers Ferry Lake](https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak) | Hardy to AR 16 near Shirley via the foothills | Reconcile map turns and lake endpoint. Check overlap with Push Mountain. |
 | 14 | [Diamond Run](https://drive.google.com/open?id=1ZiUB4supIbfiA7tlPmO2R9jWonS8zESF) | Murfreesboro to Historic Washington State Park via Nashville | Verify paved side trip and public visitor parking. |
-| 15 | [Great River Road](https://drive.google.com/open?id=1kS5kK-Q0PjOSkHHYwPD5ywu8QZTDwt2d) | Helena-West Helena to Lake Village via the Delta | Confirm signed road sequence, flood restrictions and paved alternatives to levee tracks. |
+| 15 | [Great River Road](https://drive.google.com/open?id=178BrGsANHP3t-fDCAmqYGAGcg9oVr8VF) | Lake Village to AR 44 near Marianna | The linked map is titled Great River Off-Road Ride. Confirm surface, motorcycle access, levee restrictions and flood conditions before tracing. |
 
 ## Motorcycle designations and fees
 
