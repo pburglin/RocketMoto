@@ -1,0 +1,100 @@
+[
+  {
+    "state": "US-HI",
+    "highway": "HI 550",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Waimea Canyon Drive to Kalalau Lookout",
+    "start": {
+      "lat": 21.95741,
+      "lng": -159.67201
+    },
+    "via": [
+      {
+        "lat": 22.11561,
+        "lng": -159.66949
+      }
+    ],
+    "end": {
+      "lat": 22.149625,
+      "lng": -159.645625
+    },
+    "description": "Climb from Waimea above the dry western slopes of Kauaʻi. Follow Kōkeʻe Road into the upland forest and finish at the turn for Kalalau Lookout.",
+    "accessNote": "The track ends at the entrance. Follow posted parking directions and check park fees and closures. Low cloud can hide the valley. Check Hawaiʻi DOT for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/35-bucket-list-motorcycle-rides/",
+      "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12",
+      "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/4",
+      "https://dlnr.hawaii.gov/dsp/parks/kauai/kokee-state-%20park/",
+      "https://hidot.hawaii.gov/highways/roadwork/kauai/"
+    ],
+    "photos": [
+      {
+        "title": "2021-10-07 10 44 09 View south along Hawaii State Route 550 (Waimea Canyon Drive) near milepost 2.5 in Waimea, Kauai, Hawaii.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/2021-10-07_10_44_09_View_south_along_Hawaii_State_Route_550_%28Waimea_Canyon_Drive%29_near_milepost_2.5_in_Waimea%2C_Kauai%2C_Hawaii.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2021-10-07_10_44_09_View_south_along_Hawaii_State_Route_550_(Waimea_Canyon_Drive)_near_milepost_2.5_in_Waimea%2C_Kauai%2C_Hawaii.jpg",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Looking south along Waimea Canyon Drive — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "2021-10-07 14 11 01 View north-northeast into Waimea Canyon from milepost 12.7 along Hawaii State Route 550 (Kokee Road) in Waimea Canyon State Park in Kauai, Hawaii.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/2021-10-07_14_11_01_View_north-northeast_into_Waimea_Canyon_from_milepost_12.7_along_Hawaii_State_Route_550_%28Kokee_Road%29_in_Waimea_Canyon_State_Park_in_Kauai%2C_Hawaii.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2021-10-07_14_11_01_View_north-northeast_into_Waimea_Canyon_from_milepost_12.7_along_Hawaii_State_Route_550_(Kokee_Road)_in_Waimea_Canyon_State_Park_in_Kauai%2C_Hawaii.jpg",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Rock layers in Waimea Canyon — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 28.9,
+    "durationMinutes": 53,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "yp_eC`}pm]OIkAo@IEgAk@yDmBcA{@]]q@o@SS[]UYYq@Qg@[mAOm@W_Ac@aCIa@Ke@EOCIKe@EOKQa@[UKIEQEWC_AD[JMJSLw@v@a@`@[\\qAnA_@X_@PWDS@[AYCSEMEg@Ya@i@IQOm@AUBWNa@JQb@a@hAw@JQFMFa@AO@k@FUR]FGLI\\MfDo@VOJOHQBY?QASI]GMSSWIQAuCT_A?YGSIa@Wm@S[Is@Gq@?kDNq@?}A@aCLWGm@e@OGIC[?cBJ_Lx@oAFoA?a@ESEQA_Cq@eCMk@Kc@CwA@_BFmATWHo@LeAL_CJo@@m@CmBO[@MBSH]XMNg@v@gD~GcAlCy@bBg@l@mA`AcA~@_@b@]f@a@x@OPk@d@wAr@mDvAyAr@mCxAa@\\]b@KTu@hA]\\YRsAl@uBr@s@PaBZkDb@iCDwAAwBMc@GmAU[Ci@Du@JsBNWFSJSPOPi@`AqB|BuAvAa@d@gAvBu@|@QLcFzBm@\\u@TeANYBo@V_@XOHKByCTyDt@o@BgAHgGj@o@JgB`@u@TSDo@B]?u@GsAGoBOU?eAFiALe@JoBj@u@P_ABe@Jo@T_@FS?YGaCcAu@UwA]OGo@_@k@i@_@OYEs@?}@D]?YEgC}@g@c@OQWSWOgAi@gAa@KAUBQFa@^wB|CMTMZKJw@h@[N]Dq@Eq@Qo@G_@@m@?OAi@O[WIMEMWmAKUOOMCsA@_@KMOkAy@cAe@YIuDsA_HuCYOk@_@e@Wa@Qm@GgB@[A_@Ga@Cw@Bg@Nk@V{FfDc@XYDS?OCGEMQ_@u@[YWOO[Os@Qg@aAcAWi@M_@Q]QUYW_@U{AWgBKs@?S@UDwAd@WDg@Ds@@[Fi@DMAWKw@q@}@e@cAa@]MoAK}@[UGk@@u@HcANc@B_@Cg@KiA_@YGWC]?c@GSIm@m@e@y@kAiB_B_CsAsB_C{CaAaAY?CSa@i@[]a@We@WUSu@y@m@o@US]Qo@WOMIQWeAc@{@SWQ_@Qe@[cAQWSAMBYZKNMHs@ZILELCVBl@E`@Ih@c@~@OVMLQFI?MCMIIQGWIi@OuAUcBIy@Y{AMWQQ[Qq@UMCy@?WESKMMMS]]y@]_@[MSKYWkAEKGEKCK?{@JO?UCeC}@OCQ?M@QDe@PoFxB_@Dm@Gc@Am@Hc@?OEMIIKM[Mm@SWWYQUGQCSBiA?SCMSYMMOMYOKAW@GBGFINQj@EHKHUFk@HIBSJi@^WDY?OEIEWYOWQIw@W]I[QSQKOOe@I]E]@QDSDIFGl@a@JSF_@Bo@G{ACSGOGIKIQGg@WGICQ?EDKd@w@DM@K?m@EYESISKEI?EBCDELDt@ARELGLg@\\ONIPMx@GRGHSJe@ZKJW\\URYJk@Po@Le@Ds@B}@AOBQHKHYd@UReAh@cA~@WPWVIZMNMHI@[@q@CSDMFMHMLW`@c@jAa@j@a@f@UPYLcAZ_Ab@m@Re@Jg@DWAa@BUDiA^u@PoDh@{@Vw@Jg@EmA[YAgA?KEk@e@_@Os@KiBCg@@MFMLO^Qj@KPKJsA^WPm@p@MFG@O?SEi@g@q@}@sAkC[i@]_@][o@_@}BeASC]?QBa@J[Bk@EoFs@o@CaA@yBLaANi@LWJUNONkBxB{A|Au@j@eAb@s@d@a@FkA?I@IDQVCDc@fBWxBG^MVUX[XUJUFQ?OCQGWQq@o@q@gA}AeBEOCg@CK}@iAc@O_@A]Fs@Ta@Ta@\\_@b@QXSb@Y`AQR]Ri@Lk@FiA@k@Do@Jc@J_@Vi@b@a@^U`@W\\c@^i@^c@Re@LgARa@Ho@TUR[\\e@Xk@D[?wAIaBEUBYLY\\Yf@OP[RsAdAe@XcCr@gAX[F]DwCHUFwAf@aBn@gAZoFtAm@`@mC|BYPoAj@]LYN]T{EpDiA~@i@f@c@X[NQFOBQ?OCUAeCk@s@CeBLmARa@Lg@VSNUVS\\M`@]v@y@r@c@b@]`@sBzDKVWTMHa@FoCHe@Nq@XUFc@Fy@Dk@BoBHs@Pi@FuF|@_Ff@i@FyCRc@COEOOg@q@[}@Sa@u@mAY]yAoAyAy@uAw@gB}@s@S][E_@D]@a@AQOo@Yw@q@iAk@o@y@y@sAmAaAg@q@c@_Au@i@k@Q]GS[]YIYCS@i@NK@_@?EAQ?SOM_@I]Oi@KEMEK?k@HiB|@}@j@eAt@a@Ts@Pe@Bg@A]KuBkA[KSCu@CgA?KAOEiBw@]Ug@k@MIYIu@]QOOSQ]AAQi@W]OKUIc@K}Bc@kBe@OKMMIMGSKi@OWKIm@OyAm@UIMGuAc@KMEQSmAa@}@Yw@GIUQaCq@cBoAkA_@c@YgAeA[WQK}@[u@Ma@?o@He@J]Bk@@c@Ew@YyAQa@Ig@Om@UoA_@wA_AmC_BYWIGQOSg@s@eAiAkAq@m@g@i@m@o@SWe@w@g@y@Wo@Uo@UaACWe@wDC_@A_@?_@B}@\\wD?O?ICKEMU]KQKUGUK_@Wo@[k@}CqDIOIOIQEQEOCO?M@M@O@O?MCM?CCIEKGKQ_@}CmGCEECECEAEAEAE?G?E@E@E@EBEBCDCBCDCFADAD?F?T@PPdB@D?BAD?BADABABCBA@CBC@C@E@C?C?E?CACACACACCACCCACAC?CAECo@AEACACCCCACCCACAC?EAC?C@C?E@CBC@ABCBABABAB?DAH?H?H@HH\\BR@T@RATGbCDdC?LALCLCJELGHIJIFIFiCnAGBIBI@I?G?IAIAGCoBgAOEMCOAM?O?OBu@PEBC@E?C@E?E?C?EACAECCACCCCWc@EGCICIAI?I?IEaAG[I]OYOWSUUQWQYKyBs@OIOIMMKOIOIOEScA_DGKGKIGKIIEKEMEKAMAM@K@g@BK@K?KAKAKCIEKEIGGIGI}CiEQYM[K[qAaFq@eC}BuJCMCMEMGKGKGEGEGCGAGAIAG@I@G@WHWLSNSPSVQZc@|@kAzCEFCDEDEDGDGBG@G@G?G?GAGAGCGCECEEoA}A}AkBW_@Uc@}@iCOk@Mk@Gm@Ec@EWEYIWO[[o@Sc@GIIGGGIEKEICeAWSCMAMAO@UBODQFKBM@aBVO@oAPIBI@GDGDGDEFEFEHCHAHAHUlBEPGNILILMJKHOHMDUDQB",
+      "distanceKm": 28.9,
+      "durationMinutes": 53
+    },
+    "details": {
+      "state": "US-HI",
+      "highway": "HI 550",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Waimea Canyon Drive to Kalalau Lookout",
+      "subtitle": "Canyon rim and Kōkeʻe forest",
+      "region": "West Kauaʻi",
+      "roadNotes": "The track ends at the entrance. Follow posted parking directions and check park fees and closures. Low cloud can hide the valley. Check Hawaiʻi DOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 21.95741,
+          "lng": -159.67201
+        },
+        {
+          "lat": 22.11561,
+          "lng": -159.66949
+        },
+        {
+          "lat": 22.149625,
+          "lng": -159.645625
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/35-bucket-list-motorcycle-rides/",
+        "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12",
+        "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/4",
+        "https://dlnr.hawaii.gov/dsp/parks/kauai/kokee-state-%20park/",
+        "https://hidot.hawaii.gov/highways/roadwork/kauai/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Kaumualiʻi Highway in Waimea",
+      "endName": "Kalalau Lookout entrance on Kōkeʻe Road",
+      "direction": "either"
+    }
+  }
+]
