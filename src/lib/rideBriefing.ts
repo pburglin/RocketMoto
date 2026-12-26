@@ -102,6 +102,29 @@ export function formatDirectionLabel(dir: RouteDirection | null): string | null 
 }
 
 /**
+ * Shared ride-distance discrepancy check: flags unrounded differences that are
+ * strictly greater than 1 km AND strictly greater than 5% (+1e-9 tolerance) of
+ * the listing distance. Requires finite positive inputs.
+ */
+export function hasRideDistanceDiscrepancy(
+  listingKm: number,
+  roadKm: number | null,
+): boolean {
+  if (
+    roadKm === null ||
+    !Number.isFinite(listingKm) ||
+    !Number.isFinite(roadKm) ||
+    listingKm <= 0 ||
+    roadKm <= 0
+  ) {
+    return false;
+  }
+  const distDelta = Math.abs(roadKm - listingKm);
+  const distRel = distDelta / listingKm;
+  return distDelta > 1.0 && distRel > 0.05 + 1e-9;
+}
+
+/**
  * Canonical reconciliation of ride distance & duration shared by RouteCard and
  * RouteDetails. Separates travel-to-start from ride telemetry and flags
  * discrepancies whenever cached road geometry disagrees materially with stored values.
@@ -127,13 +150,7 @@ export function reconcileBriefingMetrics(
   const roadDistanceKm = hasValidRoad ? road!.distanceKm : null;
   const roadDurationMinutes = hasValidRoad ? Math.max(1, Math.round(road!.durationMinutes)) : null;
 
-  const distDelta = roadDistanceKm !== null ? Math.abs(roadDistanceKm - storedDistanceKm) : 0;
-  const distRel = storedDistanceKm > 0 ? distDelta / storedDistanceKm : 0;
-  const hasDistanceDiscrepancy =
-    roadDistanceKm !== null &&
-    storedDistanceKm > 0 &&
-    distDelta > 1.0 &&
-    distRel > 0.05 + 1e-9;
+  const hasDistanceDiscrepancy = hasRideDistanceDiscrepancy(storedDistanceKm, roadDistanceKm);
 
   const durDelta = roadDurationMinutes !== null ? Math.abs(roadDurationMinutes - storedDurationMinutes) : 0;
   const durRel = storedDurationMinutes > 0 ? durDelta / storedDurationMinutes : 0;

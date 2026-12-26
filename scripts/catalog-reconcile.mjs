@@ -24,7 +24,10 @@ import {
   resolveTechnicalFallback,
   TECHNICAL_FALLBACK_DATA,
 } from '../src/lib/technicalFallback.ts';
-import { resolveRouteDirection } from '../src/lib/rideBriefing.ts';
+import {
+  hasRideDistanceDiscrepancy,
+  resolveRouteDirection,
+} from '../src/lib/rideBriefing.ts';
 
 const DEFAULT_OUT = '/tmp/rm24-catalog-reconcile.json';
 const DEFAULT_RM151_PATH = '/tmp/rm151.csv';
@@ -2304,7 +2307,7 @@ async function main() {
     const staleCacheVsStageOnly = [];
     const missingStageRoutes = [];
     const stageUnalignedRoutes = [];
-    const distanceMismatches = [];
+    const distanceMismatches = collectLiveDistanceMismatches(live.routes);
     const photoGaps = [];
     const missingRiderSrc = [];
     const badPhotoAudit = [];
@@ -2333,21 +2336,6 @@ async function main() {
         }
         if (!r.cacheAlignedStageOnly) {
           staleCacheVsStageOnly.push({ id: r.id, title: r.title, state: code, hasStageRow: r.hasStageRow });
-        }
-      }
-
-      if (r.hasCache && r.distanceKm > 0 && r.cacheDistanceKm > 0) {
-        const ratio = Math.abs(r.cacheDistanceKm - r.distanceKm) / r.distanceKm;
-        if (ratio > DISTANCE_MISMATCH_RATIO) {
-          distanceMismatches.push({
-            id: r.id,
-            title: r.title,
-            state: code,
-            routeDistanceKm: r.distanceKm,
-            cacheDistanceKm: r.cacheDistanceKm,
-            decodedKm: r.decodedKm,
-            ratio: Number(ratio.toFixed(3)),
-          });
         }
       }
 
@@ -2677,6 +2665,25 @@ async function main() {
   }
 }
 
+function collectLiveDistanceMismatches(routes) {
+  const distanceMismatches = [];
+  for (const r of routes) {
+    if (r.hasCache && hasRideDistanceDiscrepancy(r.distanceKm, r.cacheDistanceKm)) {
+      const ratio = Math.abs(r.cacheDistanceKm - r.distanceKm) / r.distanceKm;
+      distanceMismatches.push({
+        id: r.id,
+        title: r.title,
+        state: r.state || 'UNSET',
+        routeDistanceKm: r.distanceKm,
+        cacheDistanceKm: r.cacheDistanceKm,
+        decodedKm: r.decodedKm,
+        ratio: Number(ratio.toFixed(3)),
+      });
+    }
+  }
+  return distanceMismatches;
+}
+
 function isDirectExecution(metaUrl) {
   if (typeof process.argv[1] !== 'string' || !process.argv[1]) return false;
   try {
@@ -2698,6 +2705,7 @@ export {
   auditDecodedPath,
   buildSafePublicLiveIndex,
   classifyEndpointMatch,
+  collectLiveDistanceMismatches,
   computeElevationStats,
   computeRm107CoverageSummary,
   evaluateRm107RouteCoverage,

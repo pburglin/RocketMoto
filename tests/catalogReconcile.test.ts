@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   DUP_ENDPOINT_METERS,
   classifyEndpointMatch,
+  collectLiveDistanceMismatches,
   isEndpointDup,
   reconcileEntriesAgainstCatalog,
 } from '../scripts/catalog-reconcile.mjs';
@@ -278,4 +279,84 @@ test('reconcileEntriesAgainstCatalog flags reverse same-title, state mismatch, d
   assert.equal(r1.status, 'unmatched');
   assert.equal(r1.liveId, null);
   assert.ok(r1.reviewReasons.includes('missing_endpoints'));
+});
+
+test('collectLiveDistanceMismatches uses shared >1 km and >5% ride briefing threshold on unrounded values', () => {
+  const routes = [
+    {
+      id: 'delhi-synthetic',
+      title: 'Delhi Synthetic',
+      state: 'IN',
+      hasCache: true,
+      distanceKm: 279,
+      cacheDistanceKm: 257.638,
+      decodedKm: 257.638,
+    },
+    {
+      id: 'ecr-synthetic',
+      title: 'ECR Synthetic',
+      state: 'IN',
+      hasCache: true,
+      distanceKm: 168,
+      cacheDistanceKm: 150.365,
+      decodedKm: 150.365,
+    },
+    {
+      id: 'exact-5-pct',
+      title: 'Exact 5% Delta',
+      state: 'AZ',
+      hasCache: true,
+      distanceKm: 100,
+      cacheDistanceKm: 95,
+      decodedKm: 95,
+    },
+    {
+      id: 'exactly-1-km',
+      title: 'Exactly 1 km Delta',
+      state: 'AZ',
+      hasCache: true,
+      distanceKm: 10,
+      cacheDistanceKm: 11,
+      decodedKm: 11,
+    },
+    {
+      id: 'under-1-km',
+      title: 'Under 1 km Delta',
+      state: 'AZ',
+      hasCache: true,
+      distanceKm: 10,
+      cacheDistanceKm: 10.9,
+      decodedKm: 10.9,
+    },
+    {
+      id: 'no-cache',
+      title: 'Missing Cache',
+      state: 'AZ',
+      hasCache: false,
+      distanceKm: 100,
+      cacheDistanceKm: 50,
+      decodedKm: 50,
+    },
+    {
+      id: 'invalid-values',
+      title: 'Non-finite or Non-positive',
+      state: 'AZ',
+      hasCache: true,
+      distanceKm: 0,
+      cacheDistanceKm: NaN,
+      decodedKm: 0,
+    },
+  ];
+
+  const mismatches = collectLiveDistanceMismatches(routes);
+  assert.deepEqual(
+    mismatches.map((m) => m.id),
+    ['delhi-synthetic', 'ecr-synthetic'],
+  );
+  assert.equal(mismatches[0].routeDistanceKm, 279);
+  assert.equal(mismatches[0].cacheDistanceKm, 257.638);
+  assert.equal(mismatches[0].ratio, 0.077);
+  assert.equal(mismatches[1].routeDistanceKm, 168);
+  assert.equal(mismatches[1].cacheDistanceKm, 150.365);
+  assert.equal(mismatches[1].ratio, 0.105);
 });
