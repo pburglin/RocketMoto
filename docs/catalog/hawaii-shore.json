@@ -1,0 +1,445 @@
+[
+  {
+    "state": "US-HI",
+    "highway": "HI 83",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Haleʻiwa to Kahuku on the North Shore",
+    "start": {
+      "lat": 21.6018,
+      "lng": -158.09984
+    },
+    "via": [],
+    "end": {
+      "lat": 21.67772,
+      "lng": -157.95232
+    },
+    "description": "Follow Kamehameha Highway past Waimea Bay and Sunset Beach. The road bends inland near the northern tip of Oʻahu before reaching Kahuku.",
+    "accessNote": "Check high surf advisories. Expect pedestrians near beach entrances and use designated parking for stops. Check Hawaiʻi DOT for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/moto-aloha-motorcycle-touring-on-oahu/",
+      "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12",
+      "https://hidot.hawaii.gov/highways/roadwork/oahu/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Kamehameha Hwy, Kahuku (503546) (19458317693).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Kamehameha_Hwy%2C_Kahuku_%28503546%29_%2819458317693%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Kamehameha_Hwy%2C_Kahuku_(503546)_(19458317693).jpg",
+        "attribution": "Robert Linsdell from St. Andrews, Canada",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Surfboards on Kamehameha Highway in Kahuku — Robert Linsdell from St. Andrews, Canada, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "Waimea Bay, Oahu, Hawaii - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Waimea_Bay%2C_Oahu%2C_Hawaii_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Waimea_Bay%2C_Oahu%2C_Hawaii_-_panoramio.jpg",
+        "attribution": "Steve Hedin",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Waves at Waimea Bay — Steve Hedin, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 21.74,
+    "durationMinutes": 27,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "gbzbCb{}c]K?g@@kAEo@EsAQoA[y@WeBs@sAs@mAu@cBiAyAgAiA}@m@i@}@w@wH}HiPkQgHmHeCiCeCeCuH}H_RmRoCqC}AcBc@i@y@iAgA_BoEsGoAoBkAmB_HeLaHiLu@mAg@{@g@s@SWW[UWMOQQYW]YYSUOi@]uD}BkC_BcC{Ak@]_@UOIq@a@m@_@aAm@OKw@e@_DoBkBiAs@c@uA}@u@c@k@]k@_@SMwG_EcDoBoCcBa@WQOOMOSOSMUSa@IUGSEUCSC[Ae@A}@Ag@CYAOCICMGQEKGOMWc@s@OWISIWKa@Mk@Kc@M_@_@oAEQEQCUCY?U@UB]B_@@]@UAUA]COEQEMGMIM{AuBEEGGMKKIMEOGKCMASCQ?S@SBQFOFOHMLKLKPIPO\\O\\MTQ^m@pAM\\KTMZKTKPQXUTQLQJULWRQLSRk@n@SRQPSPUNSLWJQHMDMBWDYDY@U@Y?SAOAOAOCUGUGWISIe@QgBq@iAc@w@Yo@S_@IYIMCk@KyASKCk@IOCMAMCo@G_@GG?uAQu@My@QYE]I[I[Ik@Oq@UQGoBw@QIkBy@gDeBiAe@eIsDm@[qI{DeAe@e@Si@YSK_@Sa@Yi@]g@_@i@a@i@c@e@c@g@i@aBsBuA_Bq@u@qA{AGI[_@yAcBc@i@kBsBcCsCm@q@sHaIoB}B{FwG}FwGwBcCmAyAi@k@w@_A_AeAyBgCyBeCg@k@qA{Ae@k@EGSUa@c@c@g@{AeBo@s@o@w@SUcAiAkBuB_BcBgAeAw@w@m@i@kAkAiAeA{B{B_A}@aC_CIIo@k@eAgAo@m@_@_@y@y@QS_@_@KQ_@c@a@m@W_@kC{DoAkBsAqBIM{BgDcCsD_@m@y@uAS_@Q[Q_@MUcE{I_BqDi@mAkAeCWg@]e@w@aAaBmBkDcEoA{Aw@}@e@i@[Y[W_@Wg@YiE}B{CcBwDsBoEcC]Qq@a@EC[SQOSSOQIMCEKUS]Q]yBqEqAkCa@y@i@eA[o@O_@Wy@Me@Ko@Ky@Ei@Aq@@cA@m@Do@Dk@Fm@PqA\\oBHg@@ODY@WNuBDc@BY?U@c@@YAa@AYCk@AOCOAOEUCOCSGWk@cDQgAEWs@eEQgAGa@CYKcAU}BSoBi@iFQqBCY?W?[?[@[BgADuBJ}DLyGBaA?W?Y?UC[AUAOCUEYGc@}@wFuAiJo@cEKk@OiAOiAKaAWcC[qCm@uFEq@Ag@@i@Bc@Dc@dBaLpA_IJc@Nc@Tc@R]T[pB{BXYTWLSXc@jAsB~B}D`AcBt@oATe@P_@Rm@f@kBlA{EJa@fBoGvC{KlCeK\\sA\\wA^gBdAgFPy@p@gDNq@Ni@To@Vk@Zk@Xc@Xe@`BwB|FuHfQuU|@sAd@q@`B{Bn@y@fJyLvDaFl@y@LOz@iAj@w@jCkDpCuDPWPYLWP[Nc@J]DSBODQBSFg@@Q",
+      "distanceKm": 21.74,
+      "durationMinutes": 27
+    },
+    "details": {
+      "state": "US-HI",
+      "highway": "HI 83",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Haleʻiwa to Kahuku on the North Shore",
+      "subtitle": "Surf breaks and the northern tip of Oʻahu",
+      "region": "North Shore, Oʻahu",
+      "roadNotes": "Check high surf advisories. Expect pedestrians near beach entrances and use designated parking for stops. Check Hawaiʻi DOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 21.6018,
+          "lng": -158.09984
+        },
+        {
+          "lat": 21.67772,
+          "lng": -157.95232
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/moto-aloha-motorcycle-touring-on-oahu/",
+        "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12",
+        "https://hidot.hawaii.gov/highways/roadwork/oahu/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "North end of the Haleʻiwa bypass",
+      "endName": "Kamehameha Highway in Kahuku",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · NASA SRTM, NOAA ETOPO and USGS NED · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 0.249885,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 0.49977,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 0.749655,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 0.99954,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 1.249425,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 1.49931,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 1.749195,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 1.99908,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 2.248966,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 2.498851,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 2.748736,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 2.998621,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 3.248506,
+          "elevationFt": 12
+        },
+        {
+          "distanceKm": 3.498391,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 3.748276,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 3.998161,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 4.248046,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 4.497931,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 4.747816,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 4.997701,
+          "elevationFt": 31
+        },
+        {
+          "distanceKm": 5.247586,
+          "elevationFt": 61
+        },
+        {
+          "distanceKm": 5.497471,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 5.747356,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 5.997241,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 6.247126,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 6.497011,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 6.746897,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 6.996782,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 7.246667,
+          "elevationFt": 31
+        },
+        {
+          "distanceKm": 7.496552,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 7.746437,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 7.996322,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 8.246207,
+          "elevationFt": 28
+        },
+        {
+          "distanceKm": 8.496092,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 8.745977,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 8.995862,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 9.245747,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 9.495632,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 9.745517,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 9.995402,
+          "elevationFt": 12
+        },
+        {
+          "distanceKm": 10.245287,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 10.495172,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 10.745057,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 10.994943,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 11.244828,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 11.494713,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 11.744598,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 11.994483,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 12.244368,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 12.494253,
+          "elevationFt": 42
+        },
+        {
+          "distanceKm": 12.744138,
+          "elevationFt": 25
+        },
+        {
+          "distanceKm": 12.994023,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 13.243908,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 13.493793,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 13.743678,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 13.993563,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 14.243448,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 14.493333,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 14.743218,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 14.993103,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 15.242989,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 15.492874,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 15.742759,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 15.992644,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 16.242529,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 16.492414,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 16.742299,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 16.992184,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 17.242069,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 17.491954,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 17.741839,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 17.991724,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 18.241609,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 18.491494,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 18.741379,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 18.991264,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 19.241149,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 19.491034,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 19.74092,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 19.990805,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 20.24069,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 20.490575,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 20.74046,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 20.990345,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 21.24023,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 21.490115,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 21.74,
+          "elevationFt": 16
+        }
+      ]
+    }
+  }
+]

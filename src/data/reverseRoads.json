@@ -2849,5 +2849,63 @@
       "distanceKm": 68.24,
       "durationMinutes": 66
     }
+  },
+  {
+    "title": "Kahuku to Kāneʻohe along the Windward Coast",
+    "waypoints": [
+      {
+        "lat": 21.67772,
+        "lng": -157.95232
+      },
+      {
+        "lat": 21.413202,
+        "lng": -157.810398
+      }
+    ],
+    "hash": "835e6145c74090cb8e1a0703e4a9d39c65293e819e73c34cd0646da25aea8d16",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 21.413202,
+          "lng": -157.810398
+        },
+        {
+          "lat": 21.67772,
+          "lng": -157.95232
+        }
+      ],
+      "polyline": "oguaC~ieb]OWYVaOfMeDpCa@L[N[P_E|BiGlDeHlDeS~KeVzM{VtMcCjAa@R_@R_@T_@T_@X_@X]\\_@Z[^[^Y`@Y`@Wb@GJMVmBdESd@cBtD]x@O\\O^Q\\Ud@Wb@Yb@[`@]`@]^]\\KHSPYRMJUP_@V}A~@{KvGsElC[P[P]L]L]J]J_@Fk@HyAD_@?U?SAqIOaDCo@AqEDi@Bi@Bm@Dk@FaAJe@D[DaANo@LSBUDe@H_ATUFg@L}@T{@XaA\\_A^}@^}@b@{@b@]P]Pe@Xe@Z}F|Dq@d@e@\\MH[RkBpAeEtCc@Zc@XURKHSPECEAE?C@CBCBAD?B@D@BQP_@^IJSTGHSV[`@[d@k@|@oBrCsAfBwAjBORYZ]\\QPWRWR]VYRc@TaDzAeCjAQHMFUFSDMBI@_@DcCTUB{CLeCJ}@DO@sBHK@S@I@Y@o@DS@G@iCNYDWBOBOB]HwEfAgEbAoAZOBOBKBI?MBO?O?]C_@Cu@GyBQoBMyAKo@GUCMAOEOEQGOGGCGEMGQOMMIIIKIMMSMWeA}BKSIMKKKIMIOGQEQEqBOWAYC[?[?w@@e@B]@]DQBWDSFWLSJUNQLQPMPQRMTMRKVg@bBELGLGJILKHMLOJQFQDQBOB{Ix@eAJsANK@OB[DUFSHWHSJSLQNQPOPCDQVU^i@|@aDlF[b@Yb@]b@]`@[Z]Z]Z]Xa@V_@Ta@Tc@Tc@Pe@PcFbBUHSF[J{Ad@m@Nq@Nk@Jo@Lu@Jw@Hy@Hk@Do@Bu@Bs@Bu@@eF?YA]@U@WBWD[D]H[JYJkA`@oDfAm@Rq@TKDkC|@iBj@y@XwDnAqA`@c@NqBp@{Ad@gEvAg@TkKlFm@Zi@Tq@Xs@Ti@Nk@JmALaAH{@@q@AmAEsAIkAG_AKMCu@O_A]q@[uAu@w@c@o@g@o@k@]_@SSKOu@qA[i@sA_CoBiDa@s@_AaBaAeBc@w@s@mAg@_AUe@Qe@Og@c@aBc@gBYcAc@uAWy@Uo@{@}Bc@aAs@}AwBaEc@}@Yw@Mk@Ow@O}@MeAGmAIyAG{@M{@WiA]oAYaAo@aC[gAw@uC]qAQm@K]YaAe@aBOa@IUKUMSQQSSQQSMUMUIWKUE[EWC}CUmBMQAw@GiCSgNcA{Kw@QCQ?Q?U@W@UBiOzC[F]J]L]N_QnISJQHWHYHeGvAOFKDMFKHGDIFKJ[`@_@h@QT]b@aAnA]`@UTYPWN_@P]J[H]HsEfAe@L[L{@VwAh@g@N[Fg@FkBRWDYFg@LsG~A]LUHULSNSNQPQRORMVMXO`@M\\gAtCCDKVO\\SZSXWXWVwCvCy@v@_@^OJSNSLYLYLs@Xe@R]JQFKBK@MBK@O?U?UAYEoAM}@Ky@IOCWAE?S?Y@YBYDYD{AZUHUFSFQHOHMJuBrAgCbBiG`EkK~Gc@\\[XMLKLMPORa@r@_BdDaGvL[z@Or@GV]fBe@`CaBlI_BrIa@rBIXMb@Qj@Wp@O\\S`@Yh@Wh@OZSd@w@jCmAjEGVG^CTC\\AZ@NBTDLFNFHJJJHNHx@RVJRHXNTPZXnC|C\\\\x@|@RTdDhDVXVTf@^jDxB~AdAPNNLJNdBzBNPHPDPBP@N?LAHAHCNEHGNEHGHEHGHEFGHEDQVYd@QZMXIXETERKz@E^ALO|AS`CKr@EZIZGZIX]`AKZKZQd@_@dAMXIJQVQTSTs@l@_@V[T[P[Nc@T_@Nc@J_@Bc@Ea@MYOi@]k@a@_@QYI{F_BQE[GQASAQAQAW@Q@_@@S?S?O?OASCQCUGQESIQISKg@]WMUKUIUGWEUCWAWAW?kABU@U@UBYFa@H[Hk@NWF[DY@W@iCB}@?_@@]B_@B]F_@H[H[JsAd@]Ja@Ha@D[B[@[?[@aCBqKNU@UBSBUBSFUFSHSHOHUNiHfFQLOLKLKNKNINKT{@rBoFdMQd@q@|A]v@cCxFKTOVOTMRSTMLeC|Bu@p@c@`@YTqChCSRSPQNWPYPWLYNiAd@k@Tk@Ri@Li@Le@He@He@FqAP_@Da@Dg@Di@B{G\\WBo@Jo@Nm@Pg@V_NbH_@T[RYRUReDjCiA~@OLQNMJWRk@h@kGdGONMRKRKTENIT[pACLGPIRINKLKNONURsIdHYPOFKDUHWDsEn@QFQFUHQJOJ_BlAKHSJQJMDw@T}@Re@LSDUFYDe@ByBJUBWBYFYFYFk@Ni@LUFUHc@N_@N}Ah@cEzASJULUNUPSTSPCBi@h@c@d@[Z[b@_AnAgAxAyArBOTQXKPMVSd@Ul@gAzCEL{@`C]z@[t@]|@KXGREPCPCRIl@In@Ed@AZAnAAp@ATCTATCRATE^G\\CNCJKZMZMXCHU`@KPKJOROPUPSPWNUNmAn@eB~@eAh@wA|@cBdAu@f@uGfEuEzCsD|B[RULSHQFKDUFQDSBYD{ARmDd@YFYHQFUHSH[Jo@VYJa@PqChA[LWJmAd@mAh@YNMFOHQJSNWTMHOL_Ap@a@Zm@d@WRONWT_@^_@b@s@|@aAnAoDvEaAnAm@t@wGrI[^c@d@_A|@MJKJQJQJMDMDOFYFMBMB_@BsDZcFb@qCTO@a@@W?QAUC[ESGUGYKWOuBiAUKUKQGSI[I[EYE}F_@SCMCKCMEUIYMQMUSW[gAuAMOSQWQUMYK[KUG[EUAY?Q?S@UBS@WBWDe@DSB[@[?_@AYAYAa@Ce@Ge@Is@QqDmAQG{@Y_@K[I]G_@G]Ae@Ag@?e@BWB[Dc@FQD]Jc@Ly@X[Ja@NgCx@c@Jm@JYDWDU@_@BW?[@YAa@A_@E_@Cg@GeAM_@EUA]AW?YB_@DYHKDUHUNYRUPQTQVOVOZSh@_@hAIVq@fCKbAUb@W^w@h@g@XcANu@d@[RQJKFOJuCbBYVQRMNKNKPKPMZKVGRi@~AuAhEoBdGKZMVMXOVKNKNKJMLOLUPaBbA_E~BgAp@i@ZYN]N_@La@J]H]Dy@HsALa@Fi@Ji@N[L[Nc@V}E~CwJlG}FxD{AdAeBbAaFdDqBjAkBbAqAn@gEnBiErB_Ad@q@Xq@RiBf@gD~@uA`@w@TwA`@m@RKDYJ]Pi@Xq@d@c@^a@^a@b@Y`@W`@]j@m@jAgApB_DxFcHhMm@jAuEvIq@nAa@v@O^M`@K`@If@Gb@W~BCXOxAGh@Ef@MpAW`DI|@Ef@",
+      "distanceKm": 39.55,
+      "durationMinutes": 54
+    }
+  },
+  {
+    "title": "Hawaiʻi Kai to Kailua via Makapuʻu",
+    "waypoints": [
+      {
+        "lat": 21.28467,
+        "lng": -157.7175
+      },
+      {
+        "lat": 21.38084,
+        "lng": -157.75618
+      }
+    ],
+    "hash": "545c4a5820c399a64d3529f4fe532af19895f298e341ce37b7db4132779ae48c",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 21.38084,
+          "lng": -157.75618
+        },
+        {
+          "lat": 21.28467,
+          "lng": -157.7175
+        }
+      ],
+      "polyline": "e}naCdwza]JInB_En@aBlAiC~CeHL[jAiCtAaDLU@Af@eA~@mBd@{@d@w@FMp@kAFKDI@CdAcBr@kAh@y@d@u@pAiBdA{ArAeB~AsBdAkAvA}A|B}B`A}@bAaAv@o@t@m@`Aw@jAy@`BcA~AcAxCkBfEmCvAw@x]uSLGlHuExByApAaA`CiBdGyFrIkIbD}CPSFGTUROROTMTKNGDCXMXIZIZEZC\\CZ?d@BZCjC`@rAH`@B^AXELENEZMTQX]j@_A`BsC\\e@jAgBZi@hAkB@EjCmERg@J_@Pu@RaCN{ADk@XwDBe@Dk@@EFy@L}AHcA@SFm@Dc@xA{Pb@uFPgCDi@F}@H_ABONyABSDm@T_DJqAViDFi@Ji@Ne@HWRc@Vc@~@oAjA_B~A{BxJuM|DkF|GaJn@k@rGqFrCaCtCeCrCeCrCeCtCcCvCeCrCgCvCgCNKtBgBn@o@d@s@h@_Ah@mADIvAmEf@sAbB_Fp@mBXy@fAaDPe@fFcO~GuRFOhCqHn@mBx@}Bp@oBJYrSml@z@eCh@sAn@kAv@iAv@cAvMwOnH{H`@c@\\c@\\g@Xi@Ti@Rm@Pm@Jc@Jo@Dc@Dc@@e@@q@AeEBm@Dm@Da@Fa@F_@FUHY@EL_@FODMJSTe@R[Zc@TW^_@VUXSZSb@U\\OZM\\Kh@MZCh@GVCP?ZAx@A`@?XAr@K`@I`@K\\M^SZSp@k@zBeB\\WRWXc@Pc@Ja@Hc@Ba@?]Ao@CmA?WBWBUFWJ[LWNSPQRQVOXKLE^GZCtAAhB?v@A~AGhAO|Eg@bDe@jEi@z@Ir@@x@Nj@Vf@d@Zj@\\bAr@|BtCfJ^fAXp@d@r@h@p@l@p@XX~CvCRNRLTLRJVJTFVFXFXBXBZ?X?ZAXCNCHAXILCJElN}CJ?dAKnAA`BTfBf@fAn@fAdAr@hAn@xAbA~B~AtDZt@DLRb@dA`CbEnJjFjMhDjIjDjIFNhAjCj@jAh@x@p@n@dAt@fElCbAx@n@l@z@|@@@bAtA@?\\l@Z\\`@P\\HZBr@@l@D^F`@Rd@^TTX\\b@n@Vd@~B`FP`@Jb@Hf@@d@@nADn@Hf@N^LRLJXNZHj@H\\HVNXXXb@hAtBVh@Tl@Nh@Nv@RlAF^JXPZRVNTPTFJBFHTF^B^C|@KdC?r@D^Nb@T\\VP\\L`@HfMbBf@H^LVRPZL\\Db@A`@G^Q^SZ}CfEg@t@e@v@k@hAe@jA[hA[zAQpAE^E\\AZCd@CfB@hANjCJtA@B`@xELpB@ZDr@DhCBjAAbAAx@?RQ~IAv@ExAMvAW`BYjAg@dBUh@Uj@GLUb@GJCBKN[Zg@p@oBdC}@fAiAvAyDbFq@z@GHKJGHg@l@y@`A{C~D}@jAa@t@QZoAvBkA~Be@nAc@jAw@`CELADk@hBOf@QL[`AELS`@]r@CHMTaBdC}@vA_C|DEFS\\DB",
+      "distanceKm": 22.98,
+      "durationMinutes": 31
+    }
   }
 ]

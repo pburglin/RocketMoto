@@ -1,0 +1,87 @@
+[
+  {
+    "state": "US-HI",
+    "highway": "HI 72",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Hawaiʻi Kai to Kailua via Makapuʻu",
+    "start": {
+      "lat": 21.28467,
+      "lng": -157.7175
+    },
+    "via": [],
+    "end": {
+      "lat": 21.38084,
+      "lng": -157.75618
+    },
+    "description": "Follow Kalanianaʻole Highway around the southeast headlands. Beyond Makapuʻu the road passes Waimānalo before heading inland toward Kailua.",
+    "accessNote": "Look for slow traffic near viewpoint entrances. Stop only in marked parking areas. Check Hawaiʻi DOT for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/moto-aloha-motorcycle-touring-on-oahu/",
+      "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12",
+      "https://hidot.hawaii.gov/highways/roadwork/oahu/"
+    ],
+    "photos": [
+      {
+        "title": "Makapuʻu Point Hawaii.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Makapu%CA%BBu_Point_Hawaii.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Makapu%CA%BBu_Point_Hawaii.JPG",
+        "attribution": "Cristo Vlahos",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Coast at Makapuʻu Point — Cristo Vlahos, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Makapuʻu Beach.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Makapu%CA%BBu_Beach.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Makapu%CA%BBu_Beach.JPG",
+        "attribution": "Cristo Vlahos",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "View over Makapuʻu Beach — Cristo Vlahos, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 23.02,
+    "durationMinutes": 31,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "ed|`Cjesa]TRTa@dGeKVa@LYv@iBZgA?WNg@j@iB@EDMv@aCb@kAd@oAjA_CnAwBP[`@u@|@kAzC_Ex@aAf@m@FIJKFIp@{@xDcFhAwA|@gAnBeCf@q@Z[JOBCFKTc@FMTk@Ti@f@eBXkAVaBLwADyA@w@P_J?S@y@@cACkAEiCEs@A[MqBa@yEACKuAOkCAiABgBBe@@[D]D_@PqAZ{AZiAd@kAj@iAd@w@f@u@|CgER[P_@F_@@a@Ec@M]Q[WS_@Mg@IgMcBa@I]MWQU]Oc@E_@?s@JeCB}@C_@G_@IUCGGKQUOUSWQ[KYG_@SmAOw@Oi@Um@Wi@iAuBYc@YYWO]Ik@I[IYOMKMSO_@Ig@Eo@AoAAe@Ig@Kc@Qa@_CaFWe@c@o@Y]UUe@_@a@S_@Gm@Es@A[C]Ia@Q[]]m@A?cAuAAA{@}@o@m@cAy@gEmCeAu@q@o@i@y@k@kAiAkCGOkDkIiDkIkFkMcEoJeAaCSc@EM[u@_BuDcA_Co@yAs@iAgAeAgAo@gBg@aBUoA@eAJK?mN|CKDMBYHI@OBYB[@Y?[?YCYCYGWGUGWKSKUMSMSO_DwCYYm@q@i@q@e@s@Yq@_@gAuCgJs@}B]cA[k@g@e@k@Wy@Os@A{@HkEh@cDd@}Ef@iAN_BFw@@iB?uA@[B_@FMDYJWNSPQPORMVKZGVCTCV?VBlA@n@?\\C`@Ib@K`@Qb@Yb@SV]V{BdBq@j@[R_@R]La@Ja@Hs@JY@a@?y@@[@Q?WBi@F[Bi@L]J[L]Nc@T[RYRWT_@^UV[b@SZUd@KRELGNM^ADIXGTG^G`@E`@El@Cl@@dEAp@Ad@Eb@Eb@Kn@Kb@Ql@Sl@Uh@Yh@]f@]b@a@b@oHzHwMvOw@bAw@hAo@jAi@rA{@dCsSll@KXq@nBy@|Bo@lBiCpHGN_HtRgFbOQd@gA`DYx@q@lBcB~Eg@rAwAlEEHi@lAi@~@e@r@o@n@uBfBOJwCfCsCfCwCdCuCbCsCdCsCdCuCdCsC`CsGpFo@j@}G`J}DjFyJtM_BzBkA~A_AnAWb@Sb@IVOd@Kh@Gh@WhDKpAU~CEl@CROxACNI~@G|@Eh@QfCc@tFyAzPEb@Gl@ARIbAM|AGx@ADEj@Cd@YvDEj@OzAS`CQt@K^Sf@kClEADiAjB[h@kAfB]d@aBrCk@~@Y\\UP[LODMDYD_@@a@CsAIkCa@[Gg@EUCWAW?W@UBWDUDUHUHEDMFQLQLQLQNQLONIJSNk@l@uBpBkDhDgDbDcGxF_ChBqAbAaKdGk@ZKH_@Rk^bTe@Vq@b@oG~DyBlAgBlAsBzAaBnAiC|BiDlDwCdDeBtBuAbBeAvAoApBe@p@wA|Be@v@c@r@ADGHGJ_A~Am@jAi@dAw@~Ak@lACDsAvCw@bB_BrDcBrDw@fBaBbEiA`CAZDC",
+      "distanceKm": 23.02,
+      "durationMinutes": 31
+    },
+    "details": {
+      "state": "US-HI",
+      "highway": "HI 72",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Hawaiʻi Kai to Kailua via Makapuʻu",
+      "subtitle": "Volcanic headlands and Waimānalo coast",
+      "region": "Southeast Oʻahu",
+      "roadNotes": "Look for slow traffic near viewpoint entrances. Stop only in marked parking areas. Check Hawaiʻi DOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 21.28467,
+          "lng": -157.7175
+        },
+        {
+          "lat": 21.38084,
+          "lng": -157.75618
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/moto-aloha-motorcycle-touring-on-oahu/",
+        "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12",
+        "https://hidot.hawaii.gov/highways/roadwork/oahu/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Kalanianaʻole Highway in Hawaiʻi Kai",
+      "endName": "HI 61 junction near Kailua",
+      "direction": "either"
+    }
+  }
+]
