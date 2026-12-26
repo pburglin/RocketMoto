@@ -30,8 +30,8 @@ for (const flag of flags) {
 function tileKey(x, y) {
   return tilePaths ? level + '/' + x + '/' + y : x + '-' + y;
 }
-const SOURCE_ORDER = ['eudem', 'srtm', 'gmted', 'etopo', 'uk_lidar'];
-const SOURCE_MAP = { eudem: 'eudem', srtm: 'srtm', gmted: 'gmted', etopo1: 'etopo', uk_lidar: 'uk_lidar' };
+const SOURCE_ORDER = ['eudem', 'srtm', 'gmted', 'etopo', 'uk_lidar', 'ned', 'arcticdem'];
+const SOURCE_MAP = { eudem: 'eudem', srtm: 'srtm', gmted: 'gmted', etopo1: 'etopo', uk_lidar: 'uk_lidar', ned: 'ned', ned13: 'ned', pgdc_5m: 'arcticdem' };
 const PNG = listTiles ? null : createRequire(import.meta.url)('pngjs').PNG;
 const rows = JSON.parse(readFileSync(input, 'utf8'));
 const cache = new Map();

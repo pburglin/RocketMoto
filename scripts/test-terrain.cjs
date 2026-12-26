@@ -38,6 +38,8 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       const worldCredit = await source.innerText();
       if (catalog[id][2]?.includes('uk_lidar')) assert.match(worldCredit, /Environment Agency.*2015. All rights reserved/);
       if (catalog[id][2]?.includes('gmted')) assert.match(worldCredit, /USGS GMTED2010/);
+      if (catalog[id][2]?.includes('arcticdem')) assert.match(worldCredit, /ArcticDEM · Polar Geospatial Center.*NSF-OPP.*2129685/);
+      if (catalog[id][2]?.includes('ned')) assert.ok(worldCredit.includes('USGS 3DEP (NED)'));
       if (ign) assert.equal(await source.getAttribute('href'), 'https://www.data.gouv.fr/datasets/bd-topo-r');
       if (direct) assert.equal(await source.getAttribute('href'), 'https://www.usgs.gov/3d-elevation-program');
       assert.match(await card.innerText(), /Terrain estimates can differ from road height/);

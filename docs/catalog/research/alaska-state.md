@@ -56,3 +56,16 @@ Visually reviewed Commons candidates, in route order. Retain attribution and lic
 Published the four measured tracks above. Seward uses a shared AK 9 shaping point at 60.479450, -149.370490. Both directions retain every original track point. Rejected test points at the Sterling junction and a side road because they introduced detours. Sterling and Seward include verified return paths.
 
 The [state alert list](https://511.alaska.gov/List/Alerts) showed no alerts during review. [Traffic events](https://511.alaska.gov/List/Events/All) included winter shutdown work on Sterling near Cooper Landing. This is a planning catalog, not confirmation of open roads. Recheck pass and avalanche conditions before departure. Omitted elevations because the contiguous-US terrain workflow excludes these latitudes.
+
+### Terrain review · December 26
+
+Used the world mode of scripts/build-terrain-fallback.mjs with zoom 13 Terrarium PNGs and imagery source metadata for all 396 tiles on the four published tracks. Mapped ned and ned13 to USGS 3DEP and pgdc_5m to ArcticDEM. Preserve all contributing tile credits even where a sample may draw from just one layer. The catalog stores estimates of nearby terrain, which may differ from road height.
+
+| Highway | Samples | Largest absolute sample grade | Decision |
+|---|---:|---:|---|
+| Glenn | 888 | 15.62% | Withheld, one interval exceeds 15% |
+| Richardson | 757 | 13.66% | Retained, 14–2,743 ft |
+| Seward | 737 | 91.67% | Withheld, 24 intervals exceed 15% |
+| Sterling | 785 | 7.44% | Retained, 21–796 ft |
+
+[Mapzen Terrain Tiles sources](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md) and [credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). ArcticDEM by Porter et al., Polar Geospatial Center, via Mapzen, accessed December 26, 2026. [ArcticDEM collection](https://www.pgc.umn.edu/data/arcticdem/) and [acknowledgment guidance](https://www.pgc.umn.edu/guides/user-services/acknowledgement-policy/). NSF-OPP awards 1043681, 1559691, 1542736, 1810976 and 2129685 supported these elevation models.

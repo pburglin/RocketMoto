@@ -29,6 +29,8 @@ const WORLD_SOURCE_CREDITS = [
   ['gmted', 'USGS GMTED2010'],
   ['etopo', 'NOAA ETOPO1'],
   ['uk_lidar', 'United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved.'],
+  ['ned', 'USGS 3DEP (NED)'],
+  ['arcticdem', 'ArcticDEM · Polar Geospatial Center (NSF-OPP awards 1043681, 1559691, 1542736, 1810976 and 2129685)'],
 ] as const;
 
 const MIN_SAMPLES = 2;
