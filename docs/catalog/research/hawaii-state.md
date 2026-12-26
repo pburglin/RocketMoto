@@ -66,3 +66,7 @@ Compared OSRM forward and return samples against the same state HPMS dataset at 
 | HI 36 and 360 to Hāna | 58.27 | 14.38 / 14.38 | End at the Keawa Place junction (-155.987696,20.754775), removing 777 m beyond the highway turn. Exact reverse. |
 
 Waimea Canyon Drive to Kalalau Lookout remains under review. The state HI 550 comparison ends near -159.66949,22.11561. The last 6.38 km of the outbound track lack coverage in this route layer. Confirm the park road separately and check the lookout parking approach.
+
+Published the four table entries on main 62c6edf. Retained North Shore, windward and Hāna terrain profiles (88, 160 and 235 samples). Withheld Makapuʻu after a coastal sample fell 10 ft below sea level.
+
+Kauaʻi follow-up. Adding only KOKEE RD and KALALAU LOOKOUT RD from [Kauaʻi road centerlines](https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/4) closed the HPMS gap. Maximum offsets 9.14 m outbound and 9.09 m back for the 29.05 km ride. The county parking loop has no direction attribute populated. Confirm the signed approach before publication.
