@@ -50,3 +50,9 @@ Visually reviewed Commons candidates, in route order. Retain attribution and lic
 - Richardson. OKJaguar, [Worthington Glacier](https://commons.wikimedia.org/?curid=178358333), CC BY 4.0. QuizzicalEyebrow, [Kaden Lake](https://commons.wikimedia.org/?curid=154320219), CC BY-SA 4.0.
 - Seward. Enrico Blasutto, [Turnagain Arm](https://commons.wikimedia.org/?curid=75247813), CC BY-SA 4.0. Craig Talbert, [Trail Creek](https://commons.wikimedia.org/?curid=78492486), CC BY 2.0.
 - Sterling. Boyd Dwyer, [Ninilchik church](https://commons.wikimedia.org/?curid=54497431), CC BY-SA 2.0. guppy18, [Homer](https://commons.wikimedia.org/?curid=48508706), CC BY-SA 3.0.
+
+### Publication checks
+
+Published the four measured tracks above. Seward uses a shared AK 9 shaping point at 60.479450, -149.370490. Both directions retain every original track point. Rejected test points at the Sterling junction and a side road because they introduced detours. Sterling and Seward include verified return paths.
+
+The [state alert list](https://511.alaska.gov/List/Alerts) showed no alerts during review. [Traffic events](https://511.alaska.gov/List/Events/All) included winter shutdown work on Sterling near Cooper Landing. This is a planning catalog, not confirmation of open roads. Recheck pass and avalanche conditions before departure. Omitted elevations because the contiguous-US terrain workflow excludes these latitudes.
