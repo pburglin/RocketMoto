@@ -310,8 +310,22 @@ export function verifyCatalogReport(input, report) {
       Array.isArray(result.blockers) && !result.blockers.length, `${label} readiness`);
     const osrm = result.osrmCheck;
     check(osrm?.ok === true && result.polyline === row.roadCache?.polyline &&
-      osrm.distanceKm === row.distanceKm && osrm.durationMinutes === row.durationMinutes,
+      osrm.distanceKm === row.distanceKm && osrm.durationMinutes === (row.timing ? row.timing.osrmMinutes : row.durationMinutes),
       `${label} OSRM geometry or metrics`);
+
+    if (row.timing) {
+      const timing = result.timingCheck;
+      check(row.surface === 'paved' && row.timing.provider === 'valhalla' &&
+        report.liveFlags.liveValhalla === true && Number.isSafeInteger(osrm.durationMinutes) &&
+        osrm.durationMinutes >= 2 * row.durationMinutes &&
+        row.distanceKm * 60 / osrm.durationMinutes < 30 &&
+        row.distanceKm * 60 / row.durationMinutes <= 110 &&
+        timing?.durationMinutes === row.durationMinutes &&
+        Number.isFinite(timing.distanceKm) && Math.abs(timing.distanceKm - row.distanceKm) <= row.distanceKm * 0.01 &&
+        Number.isFinite(timing.maxOffsetMeters) && timing.maxOffsetMeters >= 0 && timing.maxOffsetMeters <= 10 &&
+        timing.pointCount === decodePolyline5(result.polyline).length &&
+        row.details.distanceVerifiedBy.includes('Valhalla'), `${label} independent timing`);
+    }
 
     const photos = result.commonsChecks;
     check(Array.isArray(row.photos) && Array.isArray(photos) && photos.length === row.photos.length &&

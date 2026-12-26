@@ -36,12 +36,13 @@
       "lng": -106.431412
     },
     "description": "Start just east of Toponas and climb out of open grassland into the forest. Stay on CO 134 over Gore Pass, then follow the bends down toward US 40 north of Kremmling.",
-    "accessNote": "Fill up before Toponas. Stay on the highway at the forest road junctions. Check COtrip for closures and weather before departure. The routing service models slow travel on parts of this highway. Check travel time before setting out.",
+    "accessNote": "Fill up before Toponas. Stay on the highway at the forest road junctions. Check COtrip for closures and weather before departure. The time shown is a Valhalla driving estimate without stops.",
     "sources": [
       "https://www.motorcycleroads.com/motorcycle-roads/colorado/gore-pass-hwy-134",
       "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
       "https://www.cotrip.org/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://valhalla.openstreetmap.de/"
     ],
     "photos": [
       {
@@ -66,7 +67,7 @@
       }
     ],
     "distanceKm": 42.83,
-    "durationMinutes": 109,
+    "durationMinutes": 43,
     "tags": [
       "street",
       "scenic",
@@ -75,7 +76,7 @@
     "roadCache": {
       "polyline": "{~nsFttyjSmAy@wCqBu@i@oFoDo@k@sAmBi@}@c@kAWeASeAK{@yLg|Aq@oIk@mHw@{Ju@{Ji@mKe@}M[cJ]mIKwAQeBQs@_@{A}@mC[iAYaBOcBG_BGeNGcBIaAOsAYwA_@sA[cAw@{As@aAq@u@cA}@mBcBeFcEaH{FmFqEsImH_JqH{HkGaGeFgH_GyCiC_A_AuAgBs@oAcAsB}@mCsBkIwAoFaA}EKqC?yAH{APeBRcAJe@^sB`@eDTcBlA_NL_BFgA?oAI{AS}Ao@_DoAsFcBeISkAEoAA{AN}BFcBEcBMqA?oAP_Bh@gBZ_AJe@Hm@BuAQ}D?q@@o@PuAf@oDV}DJmDFcAJaAPy@Vs@dBkCh@w@b@eATuANiAP}@Tg@NWT[^_@b@k@Zy@Le@Hm@@w@AiBDo@Hq@Ps@To@pAiCfAoCl@kCVmALaAFo@Bu@BoBDe@?GLo@Pc@Rc@nAeBV_@Re@To@Pu@f@mBf@kAh@s@`A_AtAeAn@y@fB}Cb@e@hB{A`@u@XmARsCPiAZ_ArCwDRg@Pk@Lq@Z_C^eAh@s@h@]v@UhAWHE`@Yj@m@zBuDjCyE~@eC\\eBPaBJ_CB{@M_SIsCUeCkAsIw@aHu@gF_@}Ao@qAgBaDoBqD_@aAe@{BSoC@{BPmBZaBd@cBdHuQXuAHqADo@Aq@MyAUiAWy@[y@_AoAo@o@eAe@e@MoBQi[_CkAMgA[eAo@eA}@w@_Ay@_ByCwJcAkC_AsBuBgCuBuCoAgB_@y@Sy@Iu@E_A?o@?]HyCPqFNeEVcEZwCn@eEhAsEfBeFtz@o`CP_@rBcGj@yBdDsOpCqMhAuFxAiHjAkFpBuJ~@oErCyMn@aDr@{C`AwCdAsCbDcGzGgM`CeDtCeDdFkF~@iAlEyEjE{E`AwA`@aA`@iBJkBCoA[sC}@oGeAmH[{Aa@}@i@w@g@g@_CgBkAo@kE_Ba@Y_@]Se@Oo@ASAYCg@I{DEg@Ig@Me@Q[U[YYQKYOi@Ku@KeCUmAUeAY{@YqAc@u@Ss@Gq@Dk@HgEr@sBX}ALC@u@G}@]k@e@g@eAOq@Go@Ck@@s@Ly@r@aCl@oBz@eCZo@Vc@^W\\QlAYXQRSPYN_@Fe@@c@Eg@Oi@U]a@]OKw@k@UWUc@Mi@Ku@G_A?u@Bg@Js@~@sCLq@Be@?i@MwACi@@m@Fe@Fg@n@mCt@gDJk@Fq@Bq@?m@Au@Eo@Ko@iA}E{AiGUm@aBoDaAsBoAiC[g@m@k@mA{@}DmC[Y]e@Yi@K]]aBOi@O_@[g@U[eC{BoC_CuIsHcDsCqAgAaA}@{BqBuAmA}AsAo@e@e@Uc@Ko@GkCSa@Gi@Mm@UyAq@iAw@_@Yi@i@cDkEkBiCuBsCc@c@_@Ye@Ue@OcCg@gBa@s@Yc@]w@m@_A}@k@eAc@mAaAsCQc@Wc@]]a@Uc@Q[Go@IiFYqAIc@I[MUOU[Oe@Ig@Ae@Bg@Jc@Ta@PSVQ|@Yf@Y`@[V[P_@Ng@Fm@@o@Am@Mk@K_@Wc@U[g@Ye@Mk@EsDSi@GyDs@gAWc@Ma@UYSg@q@u@sBqAyEUi@[_@[Q]Gc@Aa@D{@b@}@`@KBMD]@]C]KWUW[O]Oc@Gi@Cq@DeHGw@Mm@Qc@SWc@a@aAy@]c@Yi@Qi@Ik@MiCEoAIc@Om@We@]_@{@Y[?a@HWFk@f@}ApA_@Ng@HYBYGi@UcCy@i@GmAMyGm@s@Os@W]Oq@m@]_@m@u@{@{A{BaE_AyAs@{@g@e@{FcDc@_@W[Ui@Ok@Gc@Cu@Bk@Dc@Pk@~@uBLg@Jw@DkAD_E?kB@oACy@G{@MaAQ{@Uw@_C{GqB{F}@gCY_AMs@Iq@Ek@Cy@B{@F_AJq@TcAbAuD~@oDXwANiANqAJwAHqAFeB?uACsAAOGs@M_AOs@aAqDg@eBiCkJ{@wCWs@Ye@_@c@]Ye@W}CmAa@W_@_@Wa@Uk@Qc@a@_B_@aAi@w@yBqC}@gAm@m@uA}@gI_FuCcBoAu@i@e@k@o@qDyEUc@Qi@OiAM}@Qm@Qc@[a@c@a@a@S_@Ii@Go@@e@Di@Ni@Pc@Tk@\\g@`@_@\\g@n@]h@[p@Up@Qn@CLER[jBk@zD[vBSv@Uj@[h@[Z[Va@R[Hc@DY?_@Ce@Ge@Sa@S]_@a@k@_@o@]s@a@mAWaAQcAK}@E_AEy@@gC@wBCu@IaAWqBkAaIYuBMm@Og@Q_@Uc@[a@WWa@Y}EsCc@c@_@i@sAiCKKW[_@Yc@Yi@Oe@K_M{A}AKe@@g@H]JcCbA[Fe@He@?sDMyG]i@G]Ks@[c@Yi@g@e@o@]m@[u@S{@k@cCgAyFuA{GgBiJ[qBCi@@w@F_@Je@P[PUfB_B^e@Xg@Vk@Ty@\\}Ad@aCT{@d@kAlAuC|BqFNm@Hk@Fo@B{@GkAi@gHIq@Ss@i@aAkAmAoBoBoCoE_CkDkCuCsB}B]i@Ym@W{@QeAGs@Aq@FqAP}CNkCAs@Iu@Om@a@aA_ByDa@cAY_AYgAUyAa@gCo@eFeIst@qDw\\[cDIiAEkACw@BeAFsAHgANy@XwAb@yAn@mAjX}c@|Vua@",
       "distanceKm": 42.83,
-      "durationMinutes": 109
+      "durationMinutes": 43
     },
     "details": {
       "state": "CO",
@@ -85,7 +86,7 @@
       "shortTitle": "Gore Pass from Toponas on CO 134",
       "subtitle": "Across the Gore Range to the US 40 approach",
       "region": "Northwestern Colorado",
-      "roadNotes": "Fill up before Toponas. Stay on the highway at the forest road junctions. Check COtrip for closures and weather before departure. The routing service models slow travel on parts of this highway. Check travel time before setting out.",
+      "roadNotes": "Fill up before Toponas. Stay on the highway at the forest road junctions. Check COtrip for closures and weather before departure. The time shown is a Valhalla driving estimate without stops.",
       "waypoints": [
         {
           "lat": 40.058856,
@@ -120,9 +121,10 @@
         "https://www.motorcycleroads.com/motorcycle-roads/colorado/gore-pass-hwy-134",
         "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
         "https://www.cotrip.org/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://valhalla.openstreetmap.de/"
       ],
-      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "distanceVerifiedBy": "OSRM distance and Valhalla driving time, © OpenStreetMap contributors (ODbL)",
       "startName": "CO 134 east of Toponas",
       "endName": "CO 134 near US 40",
       "surfaceBreakdown": {
@@ -826,6 +828,10 @@
           "elevationFt": 7564
         }
       ]
+    },
+    "timing": {
+      "provider": "valhalla",
+      "osrmMinutes": 109
     }
   }
 ]

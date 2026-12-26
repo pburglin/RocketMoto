@@ -4,7 +4,8 @@
  *
  * Defaults to --offline (zero network calls). Opt-in --live-commons and
  * --live-osrm flags perform rate-limited read-only GET checks strictly against
- * Wikimedia Commons API and public OSRM API.
+ * Wikimedia Commons API and public OSRM API. Add --live-valhalla only for
+ * drafts requesting an independently verified travel time on the same track.
  *
  * Never touches .env, credentials, rider records, Supabase, or repo files.
  *
@@ -20,6 +21,7 @@ import { createHash } from 'node:crypto';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeExtMetadata, parseCommonsUploadUrl } from './commons-credits.mjs';
+import { fetchValhallaTiming } from './catalog-timing.mjs';
 import { decodePolyline5 } from './catalog-corridors.mjs';
 import { evaluateExtremeDetour } from './catalog-detour.mjs';
 import { PATH_AUDIT_EXCESSIVE_GAP_KM, projectPointToSegment } from './catalog-reconcile.mjs';
@@ -177,6 +179,9 @@ function parseArgs(argv) {
     if (a === '--offline') {
       args.liveCommons = false;
       args.liveOsrm = false;
+      args.liveValhalla = false;
+    } else if (a === '--live-valhalla') {
+      args.liveValhalla = true;
     } else if (a === '--live-commons') {
       args.liveCommons = true;
     } else if (a === '--live-osrm') {
@@ -221,6 +226,7 @@ function parseArgs(argv) {
       throw new Error(`Unsupported argument: ${a}`);
     }
   }
+  if (args.liveValhalla && !args.liveOsrm) throw new Error('--live-valhalla requires --live-osrm');
   return args;
 }
 
@@ -890,6 +896,7 @@ function normalizeCandidateList(raw, defaultState = null) {
       state: (item.state ?? defaultState ?? '').toUpperCase() || null,
       title: item.title ?? '',
       highway: item.highway ?? item.details?.highway ?? null,
+      ...(item.timing ? { timing: item.timing, durationMinutes: item.durationMinutes } : {}),
       publicationHold: item.publicationHold ?? null,
       roadCache: item.roadCache?.polyline == null ? null : { polyline: item.roadCache.polyline },
       surface: item.surface ?? null,
@@ -1260,14 +1267,15 @@ async function main() {
         : SQL_BATCH_PATHS,
   });
 
-  const { results, commonsRequests, osrmRequests } = await validateCandidates(candidates, existing, args);
-  writeReport(args, existing, results, commonsRequests, osrmRequests, rawInput);
+  const { results, commonsRequests, osrmRequests, valhallaRequests } = await validateCandidates(candidates, existing, args);
+  writeReport(args, existing, results, commonsRequests, osrmRequests, rawInput, valhallaRequests);
 }
 
 async function validateCandidates(candidates, existing, args, fetchImpl = fetch) {
   const results = [];
   let commonsRequests = 0;
   let osrmRequests = 0;
+  let valhallaRequests = 0;
 
   for (const c of candidates) {
     const evaluated = evaluateCandidateOffline(c, existing);
@@ -1320,6 +1328,22 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
       }
     }
 
+    let timingCheck;
+    if (c.timing) {
+      if (!args.liveValhalla || !osrmCheck?.ok || c.timing.provider !== 'valhalla' ||
+          c.timing.osrmMinutes !== osrmCheck.durationMinutes) {
+        blockers.push('independent_timing_required');
+      } else {
+        if (valhallaRequests++) await sleep(OSRM_DELAY_MS);
+        try {
+          timingCheck = await fetchValhallaTiming(waypoints, polyline, osrmCheck.distanceKm, fetchImpl);
+          if (timingCheck.durationMinutes !== c.durationMinutes) blockers.push('independent_timing_changed');
+        } catch (error) {
+          blockers.push('independent_timing_failed:' + error.message);
+        }
+      }
+    }
+
     if (commonsChecks.length) commonsChecks = checkPhotoDistances(commonsChecks, polyline, warnings);
 
     const status = resolveCandidateStatus({
@@ -1336,13 +1360,14 @@ async function validateCandidates(candidates, existing, args, fetchImpl = fetch)
       ...(args.liveCommons ? { commonsChecks } : {}),
       // The corridor validator accepts the report's results array directly.
       ...(args.liveOsrm ? { osrmCheck, polyline } : {}),
+      ...(timingCheck ? { timingCheck } : {}),
     });
   }
 
-  return { results, commonsRequests, osrmRequests };
+  return { results, commonsRequests, osrmRequests, ...(args.liveValhalla ? { valhallaRequests } : {}) };
 }
 
-function writeReport(args, existing, results, commonsRequests, osrmRequests, rawInput) {
+function writeReport(args, existing, results, commonsRequests, osrmRequests, rawInput, valhallaRequests) {
   const counts = {};
   const uniqueProductionIdsMatched = new Set();
   const matchSummary = {
@@ -1390,8 +1415,8 @@ function writeReport(args, existing, results, commonsRequests, osrmRequests, raw
       historicalSqlBatchPathsLoaded: existing.liveIndexMeta?.sqlBatchPathsLoaded ?? [],
     },
     matchSummary,
-    liveFlags: { liveCommons: args.liveCommons, liveOsrm: args.liveOsrm },
-    requestsMade: { commons: commonsRequests, osrm: osrmRequests },
+    liveFlags: { liveCommons: args.liveCommons, liveOsrm: args.liveOsrm, ...(args.liveValhalla ? { liveValhalla: true } : {}) },
+    requestsMade: { commons: commonsRequests, osrm: osrmRequests, ...(args.liveValhalla ? { valhalla: valhallaRequests } : {}) },
     totalCandidates: results.length,
     statusCounts: counts,
     results,

@@ -17,3 +17,18 @@ Use [CDOT detailed segments](https://dtdapps.codot.gov/server/rest/services/Weba
 OSRM models some legs near 15 km/h on 134, 139 and 125. Preserve the reported driving estimates and disclose the slow model in the road notes. These times do not establish current restrictions. See [COtrip](https://www.cotrip.org/). Difficulty unverified.
 
 Hold CO 141. Both initial and denser routing attempts departed the highway on county roads. Reject both for publication.
+
+## Unaweep Canyon and timing review
+
+Keep the US 491 draft on hold. The [new CO 141 section](../colorado-co141.json) starts in western Naturita after the local street detour and ends near Whitewater. It follows the [motorcycle account](https://ridermagazine.com/colorado-route-141-from-whitewater-to-dove-creek/) in reverse on this section only. Gateway pins avoid Casto Lane and Foy Road. CDOT 141A matches all 7,513 asphalt samples within 26.83 m. All 2,193 vertices reverse exactly. No corridor flag against 471 public tracks. Retained 603 terrain samples. Reviewed the mile 133 highway view and Hanging Flume overlook photos.
+
+The OSRM driving profile modeled every leg at 15 km/h for a 600-minute total. [BLM](https://www.blm.gov/visit/unaweep-tabeguache-1) and [CDOT](https://www.codot.gov/travel/coloradobyways/southwest/unaweep-tabeguache) estimate three hours for the longer byway. Use the independently matched Valhalla estimate for the actual saved line. These are driving estimates without stops, not ride observations or current road conditions.
+
+| CO highway | OSRM minutes | Valhalla minutes | Matching vertices | Maximum offset (m, rounded up) |
+|---|---:|---:|---:|---:|
+| 141 | 600 | 150 | 2193 | 4.30 |
+| 134 | 109 | 43 | 766 | 2.10 |
+| 139 | 274 | 90 | 1473 | 0.80 |
+| 125 | 329 | 94 | 1333 | 0.75 |
+
+For a draft declaring timing.provider as valhalla, retain timing.osrmMinutes. Run scripts/catalog-validate-candidates.mjs with --live-commons --live-osrm --live-valhalla against a complete index before import. The extra lookup sends the same public road pins to the [Valhalla server](https://valhalla.openstreetmap.de/). Use only on individually reviewed paved routes. The original distance, polyline, OSRM minutes and normal checks must still match. Require the same ordered vertices within 10 m, leg ends within 15 m, length within 1%, consistent totals and no time restriction, ferry or toll flags. Reject corrections unless the original model averages below 30 km/h and at least twice the replacement duration. Reject a replacement exceeding 110 km/h average. No automatic timing changes to user routes.

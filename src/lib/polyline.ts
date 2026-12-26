@@ -41,6 +41,15 @@ const MAX_VARINT_SHIFT = 35;
  * strings cannot hang the browser. Returns [] if invalid or truncated.
  */
 export function decodePolyline5(encoded: string): LatLng[] {
+  return decodePolyline(encoded, 1e5);
+}
+
+/** Valhalla native route responses use six decimal places. */
+export function decodePolyline6(encoded: string): LatLng[] {
+  return decodePolyline(encoded, 1e6);
+}
+
+function decodePolyline(encoded: string, scale: number): LatLng[] {
   if (typeof encoded !== 'string' || encoded.length === 0 || encoded.length > MAX_POLYLINE_LENGTH) {
     return [];
   }
@@ -75,8 +84,8 @@ export function decodePolyline5(encoded: string): LatLng[] {
     } while (byte >= 0x20);
     lng += (result & 1) ? ~(result >> 1) : result >> 1;
 
-    const decLat = lat / 1e5;
-    const decLng = lng / 1e5;
+    const decLat = lat / scale;
+    const decLng = lng / scale;
     if (
       !Number.isFinite(decLat) ||
       !Number.isFinite(decLng) ||

@@ -32,12 +32,13 @@
       "lng": -106.401276
     },
     "description": "Leave US 40 west of Granby and climb through forest to Willow Creek Pass. Continue through Rand into North Park. Follow CO 125 through Walden and head north toward the Wyoming line.",
-    "accessNote": "Plan fuel in Granby or Walden. Follow the signed highway through town. The state line marks the end of this track and has no verified stopping area. Check COtrip for closures and weather before departure. The routing service models slow travel on parts of this highway. Check travel time before setting out.",
+    "accessNote": "Plan fuel in Granby or Walden. Follow the signed highway through town. The state line marks the end of this track and has no verified stopping area. Check COtrip for closures and weather before departure. The time shown is a Valhalla driving estimate without stops.",
     "sources": [
       "https://motorcyclecolorado.com/blog/a-blast-to-home/",
       "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
       "https://www.cotrip.org/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://valhalla.openstreetmap.de/"
     ],
     "photos": [
       {
@@ -62,7 +63,7 @@
       }
     ],
     "distanceKm": 120.82,
-    "durationMinutes": 329,
+    "durationMinutes": 94,
     "tags": [
       "street",
       "scenic",
@@ -71,7 +72,7 @@
     "roadCache": {
       "polyline": "e_ysFtqzeSe@P[PYT_@`@c@r@aDrGgBfDs@fAcArAsBxAoMdJyCnBaBj@{AXmOfA{Kv@qD\\gCP}BZo@N_@R]Rc@X]\\g@h@c@l@qB|CoCfE}A~Bi@v@]^a@^]V_@Pe@Rc@Jm@Ls@DuDDe@Fo@Le@La@Nk@Zm@`@e@`@kBzAc@Za@Ti@Tu@TiF`A_F~@_APg@Pg@Vi@\\gCrB]Ti@Xq@Vi@Pk@HcYvBcADgCAoAMeDk@mDq@iAO}@GqAAcD@kHHw@Dq@JeAXm@Vi@V[Tg@^kBtAw@f@s@X{@Vg@Lq@Ls@H{@BiA?aAKo@Iw@SgA_@{@a@}@m@o@m@oAiAeCmCyA{AmFqF}@s@{@m@mC}AaGaD{C}Au@[w@U}@Q}@K_AEkA@_AHcDh@eDn@C?cCd@iATwB`@_AXsBv@sCjAkAf@iDtA{BbAeAp@s@h@k@j@i@l@q@bAcA|Ao@bA_BdCeCzDaBfCk@|@_AzAsApBsB`D{A~B_AlA}CpD_BhBaBpBaCnCeEtEaBdBWVSR}A`BsCrCuAvAm@p@kAjA}G`HsCvC[b@Wb@Qb@Qj@Op@Gr@E~@B|ANbHNlF@rACp@M~@On@Wl@]j@a@\\]Vg@Pi@JqDd@a@Ja@PWP[TYXQX_@n@gArB[l@s@`AoAfBkDnGm@fASb@k@bB[z@c@x@e@n@q@l@qBtA_An@g@f@a@j@c@x@]t@U~@SbAYzAYjAWt@_@t@Y^YZ[Vi@^uEvCaA~@{CxCaC~BkFdF}DxDi@b@oAp@u@Tk@Je@Fk@@k@A{@EcDc@w@Ew@@q@Jm@No@T}@l@]Vg@h@k@z@Wl@Ul@[fAQjAIx@Cx@GfGEz@GdAMpAMbAS~@U~@YdAe@lAa@z@u@rAsCfEa@x@a@dA{AhE[x@_@p@[f@_@j@i@f@k@h@yCrBwB|AaBfAaAl@m@Zm@Ro@Jm@Fk@DA?gJJe@B[J[JWPWXMTSf@Oj@Ex@Ah@FtADvAAj@Ij@I^Ob@S`@UXUPUJ]Ja@Da@@sBSm@Cc@?a@B]Fi@Nm@TkCbAsA`@iDz@}A^s@Vc@PgAd@sExBaBt@k@\\gAr@}DxCw@h@m@Ze@Ni@L_@Bq@@u@IuAIo@Ai@Dm@JgAXeBf@a@Dk@@_CAs@He@Jg@Ne@Vm@`@}ApAiCxB{@v@i@l@qAlBmAbBkFvHWX[V[T_@Pg@Vc@Tw@b@k@d@_BvAaBvAeB|Aa@f@S\\e@~@q@xAU`@]b@c@f@g@d@i@\\k@Z]NcBr@qBt@g@Lc@Fe@@e@CaBUq@A[D_@H[N]T[Z_@d@_@v@eCpEu@dBa@fA}@jCg@nAc@v@[`@e@f@q@f@u@`@{DnBwBhAm@Ts@Rs@Ny@LmALs@LYJq@VyB|@uBx@}EpBmKjEcAj@q@f@k@h@a@h@a@n@g@`A[t@Yx@UdAa@tBWpASj@Yl@STWV_@Rc@Le@Da@Ac@E[M[Q_@[CCa@i@g@_AiDqGg@u@[_@a@_@k@a@s@_@i@Mo@MQAUAo@?o@@uDXkBNo@Hg@Na@Pc@ZcBfB_Ap@wDpBsCvAgDhBeBx@gCvAm@^i@f@a@j@[p@Sj@ShAQhAOz@On@Ul@Yn@[b@_@d@_@X]Ta@VYJi@L]Di@BeCCoCEo@Bm@Fw@Nm@Rq@Xq@^_@Tc@`@i@j@c@j@c@v@q@tAaAlBS\\YV[Zs@b@}C~A_Bz@i@Na@Hi@@y@Gq@Mu@WmAi@mE}Bg@UqCoAg@M_@G[CYAW@o@B_CJi@Ac@E_AQk@Ui@[o@i@c@g@g@u@a@u@KUy@}A_@w@W_@UWg@a@c@Ue@O]Gc@As@@mABo@Ec@Gg@O_EkBwG{CeEkBqCqAyDeBoCoA_Ae@_@U[YY_@U_@[u@g@mA]k@_@_@]Ue@Sg@MeB[m@Si@Ws@k@gEmDwDcDaCsBcAy@c@c@]c@c@q@uAoBs@w@aDeDcCiCiAgAk@c@a@Uu@[gAc@g@]_@][]Wi@Wo@Ok@Iq@_@uCa@qCMk@YaAWm@]m@a@e@a@][Uk@]k@SiAYgBa@yBi@k@QiAc@{@i@u@i@}@eAy@gAq@i@]Qe@Kg@Ea@@YF[J]TYVy@z@}DjEcBfBoA~@_Ah@mA`@aAP{@LiADeAEaAKgAW}@YgAk@cAu@u@q@oC}Cs@{@WU]S[OYGo@CYB]H_@LWR[ZWZaEzG{@bAe@h@}@p@u@h@aCvAwC`BkBbAq@`@mB~@uAx@m@`@e@b@e@f@[d@Yd@Uf@Wn@Sx@WjAiA|GQn@M`@Sf@Ud@[d@a@h@_CvCy@`Ak@h@s@h@w@d@{Ab@o@Li@F{@BgACmDa@_AKo@@k@H{@VgC|@k@Ja@Dm@Bk@Gg@KkA]kCu@eBm@s@_@e@_@e@o@c@q@yD_HkBgDa@i@_@Y[Q[K[Ci@Ao@Fa@Li@Xa@Z]\\a@t@Wl@Sr@Ir@Iv@?`ABr@^pE@fA?rAEt@OnA}Gj^Wz@[n@eAzBUn@Ov@Kj@Ed@E|@AjA@|FAnACr@Kn@Mr@Ql@a@z@kBfDWt@Sx@M|@G|@Ar@JnHA`AIjAKlAQlAUlAUx@Y~@a@`Ag@bA}AzBiBbC_BpBEFu@t@w@j@eAj@o@Xe@Ni@Ho@Fg@?m@Bo@Ec@Es@Me@M}@a@y@g@k@c@u@u@k@{@k@_Ak@yA_@wASkAUqBE_BDmLCuAIq@Uy@Ye@OWgAq@{@O[?o@He@Ra@X[d@q@lAkAdC[`@a@\\]Pa@Jm@De@Eg@M]Qk@k@eA{AsAqBc@e@c@Wa@Os@Oc@Cm@Dm@FaFz@m@Pm@Ti@ZcBlAeA~@w@l@c@Pe@Ja@Bm@Cs@MgPqGs@Sk@Kg@Ci@D_@Ja@T]ZY`@Uj@Ol@Kv@Ap@@`AVdGDbADt@DbB?xAGxAO`BQhASfAe@hBWn@]~@e@t@Yf@_@b@WZWP_@NODYJg@HE?w@Em@Mq@YoQmKa@Qc@Ki@IYA_@@]Bi@Pc@N]X_@Xa@f@[f@a@n@Yf@k@l@c@Xa@R]Jm@Je@@s@Ge@IYKk@Y_@_@}B{Ck@i@g@e@g@Ws@Ue@K_@C_@Co@Dk@Je@Nw@\\_@XYVY^Y^MXk@jAsIzRgFlLiCdGcLrW_@t@EJU`@WZWV[T_@Pg@Pc@Fi@@_@?k@Gy@UmC_Ao@Qa@Gm@Aa@@a@Bc@Lo@Ra@Xa@Z[Z[d@Sb@Wh@W`AShAS~AQhAMd@Qh@Wd@W^[\\_@Xg@Vc@Nc@Fa@@g@Cg@EeA[sAc@w@Ok@Gu@Am@H_@Fm@P]R[Ta@\\]b@UZS\\Uf@qDtJqBnF[l@U\\W\\WT[V]Ve@Ta@Jc@J}@FiAD_Q^sC@w@C_AKiAMu@OeA[{@Ym@YeAi@o@c@i@_@oAy@eDyBoAw@{@c@q@Wq@Uq@K{@Ii@Em@?{@By@HwAXq@PmAj@_Aj@s@h@aB|AoPpOuJbJg@d@ex@du@CBwp@fn@GDiY~WoAlA_Az@k@p@o@x@w@lAw@tAq@xA_@~@e@tA_@pAuCvJac@lyAaA~Ce@pAi@tAw@jBIPmAlCwAnCqAxBkC|DwIfMqCdEoGfJkBpCc@z@u@`B_@~@o@pBe@pB_@zBWnBMpBGzA?fB?~ID~MDvOA`BCpAGpBIpBMzBIjA_@pDOxAm@dEcAhF{@fDYfAk@fBc@rAm@`B{@rB{@fBeAxBsA~B_AvAaArAcAtA}BfCeAfAeAbAeBrAq^|VkH`F{BzAuBvAcD|BiL`IuHjFyBxAyAz@kB`AyBdAqDpAmCx@oCn@gDj@eCVcAJaBJiy@bGiHj@{AN{@J}@R_AV{@X}PrG_@PgOvFu@VmCbA{Ah@ag@hR{KdE{B|@qBz@mB`AcCvAwCnBqh@|^utAr`A}CxBiA|@kBdB{B`CsDhEm\\x`@ed@zi@kz@pcAseBhuBqGtHiAdAoA~@iBhAkz@rf@ka@|UkBdA{@`@wAf@yAXoAPsBDcrARiz@NqKByBIyBOqCUqMmBcLcBsm@eJmCYuBSmCKsEWeFQedA\\whA\\kgBj@gD@g]L}u@TkfA\\{KDy}Af@gA?mDAeYJkHFe@Cc@Eg@K_@MWKYMa@UYUmAkA_@k@q@kAWm@UeAQmAI{@O}CEcAAu@G}Ce@_VKiFEsBA}@GoFGYKSUQYIg@?_ADs@?iCA[?[?iDAgJES?gICM?sFAg@AoA?mJC}HEeMGs@?cKG}QAiGG_GC}uAg@wa@QylAc@e`@KkBDyCLaAHw@HeAPeCb@kAVkCr@gEvAcF~Ao@R_DdAe{Bvt@wy@|Xw}@j[cb@xNuw@nXu`Ap\\uCdAGBaD|@e@Fg@De@?yA@cC_@qBo@yFaBoE{Ac@Omt@mU}m@uReZkJk`D{bAoAc@kCu@k@MeASy@Iw@?eA@eEb@o@?k@Eg@Eg@O[OkPnj@e@rBSvAY~BMrCE|Bd@r^?fBG`BQfB[pB[rAeAvC{@bB}AhBuKvJwE~DkAjA_AxAi@jA]z@i@fB_@hBU|AKtAG|Ag@rSIzBYzDuErp@q@~Eo@rBq@bB}@zA_AdA{A`BaKfK}BrByGnFoAdAaFhDwKfIu@j@{AjAcq@bh@eg@~_@yg@j`@wk@lk@_QbQi]l]aa@da@qEtEms@vs@yVvV}XbYs_@z_@",
       "distanceKm": 120.82,
-      "durationMinutes": 329
+      "durationMinutes": 94
     },
     "details": {
       "state": "CO",
@@ -81,7 +82,7 @@
       "shortTitle": "Willow Creek Pass and North Park on CO 125",
       "subtitle": "From the Colorado River valley toward Wyoming",
       "region": "Northern Colorado",
-      "roadNotes": "Plan fuel in Granby or Walden. Follow the signed highway through town. The state line marks the end of this track and has no verified stopping area. Check COtrip for closures and weather before departure. The routing service models slow travel on parts of this highway. Check travel time before setting out.",
+      "roadNotes": "Plan fuel in Granby or Walden. Follow the signed highway through town. The state line marks the end of this track and has no verified stopping area. Check COtrip for closures and weather before departure. The time shown is a Valhalla driving estimate without stops.",
       "waypoints": [
         {
           "lat": 40.11011,
@@ -112,9 +113,10 @@
         "https://motorcyclecolorado.com/blog/a-blast-to-home/",
         "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
         "https://www.cotrip.org/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://valhalla.openstreetmap.de/"
       ],
-      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "distanceVerifiedBy": "OSRM distance and Valhalla driving time, © OpenStreetMap contributors (ODbL)",
       "startName": "CO 125 north of US 40",
       "endName": "CO 125 just south of Wyoming",
       "surfaceBreakdown": {
@@ -2066,6 +2068,10 @@
           "elevationFt": 7961
         }
       ]
+    },
+    "timing": {
+      "provider": "valhalla",
+      "osrmMinutes": 329
     }
   }
 ]

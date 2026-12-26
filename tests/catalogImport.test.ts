@@ -216,6 +216,7 @@ const expectedBatches = {
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-coal-creek.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-grand-mesa.json': { routes: 1, photos: 2, tags: 3 },
+  'colorado-co141.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-co114.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-co125.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-co134.json': { routes: 1, photos: 2, tags: 3 },
@@ -1367,4 +1368,28 @@ test('RM-107 import rejects malformed technicalSections, unsupported coords, unk
   for (const { details, match } of invalidCases) {
     assert.throws(() => buildCatalogImport([{ ...baseRow, details }], owner), match);
   }
+});
+
+test('independent timing preserves the original OSRM check and requires matching live evidence', () => {
+  const rows = readBatch('colorado-co141.json');
+  const [row] = rows;
+  const report = liveReport(rows);
+  const [result] = report.results;
+  result.osrmCheck.durationMinutes = row.timing.osrmMinutes;
+  const timingCheck = {
+    pointCount: decodePolyline5(row.roadCache.polyline).length,
+    durationMinutes: row.durationMinutes,
+    maxOffsetMeters: 4.3,
+    distanceKm: 150.403,
+  };
+  const verified = { ...report, liveFlags: { ...report.liveFlags, liveValhalla: true },
+    results: [{ ...result, timingCheck }] };
+  verifyCatalogReport(rows, verified);
+  assert.throws(() => verifyCatalogReport(rows, report), /independent timing/);
+  for (const change of [{ pointCount: 1 }, { durationMinutes: 600 }, { distanceKm: 170 }, { maxOffsetMeters: 11 }]) {
+    assert.throws(() => verifyCatalogReport(rows, { ...verified,
+      results: [{ ...result, timingCheck: { ...timingCheck, ...change } }] }), /independent timing/);
+  }
+  result.osrmCheck.durationMinutes = row.durationMinutes;
+  assert.throws(() => verifyCatalogReport(rows, verified), /OSRM/);
 });
