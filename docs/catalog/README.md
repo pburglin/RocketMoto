@@ -1026,3 +1026,20 @@ Compare [UDOT ALRS](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/ser
 Hold the Fairview approach. OSRM used an unnamed 421.6 m segment near SR 264, up to 124 m from [UDOT ALRS](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) 0031PM (2465). Adding highway pins introduced a U-turn. The reviewed climb from Huntington stops before the discrepancy. All 3,127 samples matched the agency line within 9.1 m. Three zero-offset pins and 1,450 identical vertices in reverse order, 62.51 km, no off-highway steps or overlap flags against 448 public tracks at 350 m. No parking or turnaround implied.
 
 Checked two Commons photos within 10 m of the track, a public-domain Forest Service canyon view and Braddah n8’s Huntington power plant under CC BY-SA 4.0. Zoom 13 terrain estimates peak at 9,791 ft across 252 samples. Difficulty unverified.
+
+### Central and southern Utah pavement review · December 25, 2026
+
+[Best Biking Roads](https://www.bestbikingroads.com/motorcycle-roads/united-states/routes/utah) lists SR 20 at Burnt Peak and SR 62 through Kingston Canyon. [UDOT](https://zionarea.udot.utah.gov/road-restrictions-2/) describes the I-15 to US 89 connection. The [SR 62 designation](https://le.utah.gov/xcode/Title72/Chapter4/C72-4-S112_1800010118000101.pdf) traces Kingston, Otter Creek and Plateau Junction.
+
+Use [UDOT ALRS](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) Route_ID and [Pavement Condition 2025](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0) RoadName with the same positive mainline identifier. Map ObjectID and Pavement_Type to the auditSurface input fields. All samples at approximately 20 m spacing matched asphalt. Maximum offsets rounded up.
+
+| Ride | Mainline | Samples | Pavement offset | Centerline offset |
+|---|---|---:|---:|---:|
+| [Burnt Peak](utah-sr20.json) | 0020PM | 1,649 | 6.1 m | 6.4 m |
+| [Kingston Canyon](utah-sr62.json) | 0062PM | 3,457 | 6.1 m | 7.2 m |
+| [Cedar Canyon](utah-sr14.json) | 0014PM | 3,224 | 11.5 m | — |
+| [Brian Head](utah-sr143.json) | 0143PM | 3,790 | 10.0 m | — |
+
+For SR 20 and SR 62 remove junction overshoots and the initial unnamed interchange segment on SR 20. Corrected OSRM routes contain only intended highway steps and reverse exactly (463 and 754 points respectively). No overlap flags at 350 m against 449 decoded tracks. Reviewed two western SR 20 views by Famartin (CC BY-SA 3.0) and Kingston Canyon and reservoir images by Ken Lund (CC BY-SA 2.0). Zoom 13 terrain yielded 133 and 278 samples. Difficulty unknown.
+
+Hold SR 72 pending appropriate photos. Its 2,856 samples matched asphalt within 15.8 m but a nearby image title referred to Monroe, leaving its location uncertain. Hold Monte Cristo for [winter closure](https://ogdenvalley.udot.utah.gov/recreation/scenic/) and Eccles Canyon for motorcycle-specific evidence.

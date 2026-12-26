@@ -30,7 +30,8 @@
       "https://panguitchutah.gov/scenic-drives/",
       "https://www.nps.gov/cebr/planyourvisit/conditions.htm",
       "https://www.udottraffic.utah.gov/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0"
     ],
     "photos": [
       {
@@ -99,7 +100,8 @@
         "https://panguitchutah.gov/scenic-drives/",
         "https://www.nps.gov/cebr/planyourvisit/conditions.htm",
         "https://www.udottraffic.utah.gov/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "300 East, Parowan",
@@ -1327,7 +1329,11 @@
         }
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 13 · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0"
     }
   }
 ]

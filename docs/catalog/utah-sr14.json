@@ -20,7 +20,8 @@
       "https://ridermagazine.com/scenic-utah-three-backroad-byways-one-harley/",
       "https://maps.udot.utah.gov/wadocuments/Apps/Region4/Storymaps/PIN15223/SR_14-Report_4-24-13.pdf",
       "https://www.udottraffic.utah.gov/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0"
     ],
     "photos": [
       {
@@ -80,7 +81,8 @@
         "https://ridermagazine.com/scenic-utah-three-backroad-byways-one-harley/",
         "https://maps.udot.utah.gov/wadocuments/Apps/Region4/Storymaps/PIN15223/SR_14-Report_4-24-13.pdf",
         "https://www.udottraffic.utah.gov/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "400 East, Cedar City",
@@ -1128,7 +1130,11 @@
         }
       ],
       "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 13 · terrain estimates at 250 m intervals or less, December 2026",
-      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0"
     }
   }
 ]

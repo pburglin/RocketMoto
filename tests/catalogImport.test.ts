@@ -229,7 +229,9 @@ const expectedBatches = {
   'utah-little-cottonwood.json': { routes: 1, photos: 2, tags: 3 },
   'utah-sr14.json': { routes: 1, photos: 2, tags: 3 },
   'utah-sr143.json': { routes: 1, photos: 2, tags: 3 },
+  'utah-sr20.json': { routes: 1, photos: 2, tags: 3 },
   'utah-sr31.json': { routes: 1, photos: 2, tags: 3 },
+  'utah-sr62.json': { routes: 1, photos: 2, tags: 3 },
 };
 
 function readBatch(name: string) {
