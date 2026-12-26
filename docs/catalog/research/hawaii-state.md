@@ -33,7 +33,7 @@ The agency table gives no blanket annual riding season. Its individual trail lin
 
 ## Hawaiʻi Island alignment review · December 26, 2026
 
-Compared both OSRM driving directions to [Hawaiʻi 2025 HPMS highway centerlines](https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12) by route_id, sampling at approximately 20 m. The [motorcycle guide][big] supports the corridors. HPMS does not establish surface mix or current access. No forward overlap flags against 516 public tracks. Coordinates below use longitude first. Research only, pending publication checks.
+Compared both OSRM driving directions to [Hawaiʻi 2025 HPMS highway centerlines](https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/12) by route_id, sampling at approximately 20 m. The [motorcycle guide][big] supports the corridors. HPMS does not establish surface mix or current access. No forward overlap flags against 516 public tracks. Coordinates below use longitude first. Four rides published on main 6aab0c7. Terrain retained for 250, 190 and southern 11 (125, 250 and 296 samples). Withheld the coastal 19 profile after six steep samples and a below-sea-level estimate.
 
 | Corridor | Forward km | Maximum offset out / back (m) | Routing decision |
 | --- | ---: | ---: | --- |
