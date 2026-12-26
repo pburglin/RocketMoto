@@ -227,6 +227,7 @@ const expectedBatches = {
   'alaska-glenn.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-rich.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-delta.json': { routes: 1, photos: 2, tags: 2 },
+  'alaska-parks.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-eklutna.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-seward.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-sterling.json': { routes: 1, photos: 2, tags: 2 },
