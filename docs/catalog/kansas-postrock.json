@@ -1,0 +1,564 @@
+[
+  {
+    "state": "US-KS",
+    "highway": "K-232",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Post Rock from Lucas to Wilson",
+    "start": {
+      "lat": 39.053338,
+      "lng": -98.522073
+    },
+    "via": [
+      {
+        "lat": 38.972542,
+        "lng": -98.505729
+      },
+      {
+        "lat": 38.884338,
+        "lng": -98.472802
+      }
+    ],
+    "end": {
+      "lat": 38.823499,
+      "lng": -98.467712
+    },
+    "description": "Leave K-18 near Lucas and follow K-232 south across Wilson Dam. Continue past the Wilson State Park turn and cross I-70 on the way into Wilson.",
+    "accessNote": "Stay on K-232 at the interstate interchange. The state park is a side trip. Check KanDrive for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/kansas/post-rock-scenic-byway",
+      "https://www.travelks.com/things-to-do/byways-and-highways/byways/post-rock/",
+      "https://www.kandrive.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Wilson State Park kz01.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Wilson_State_Park_kz01.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Wilson_State_Park_kz01.jpg",
+        "attribution": "Krzysztof Ziarnek, Kenraiz",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Wilson Lake from nearby Wilson State Park — Krzysztof Ziarnek, Kenraiz, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Dakota Formation KS Russell Co, KS 01.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Dakota_Formation_KS_Russell_Co%2C_KS_01.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Dakota_Formation_KS_Russell_Co%2C_KS_01.jpg",
+        "attribution": "IveGoneAway",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Dakota Formation outcrop near the byway — IveGoneAway, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 27.79,
+    "durationMinutes": 30,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "krjmF|qixQf@?rC@~MTrBDhNN|JDrXMfOGvVK`WBbbAFvA?hA?vQ@bODbLBzNBpl@HxHBxD@d_@Hth@JhUFvAEx@E~@K~@MvAWpA]rAe@rAk@|@e@`Ao@lA{@x@m@z@w@vA_BlA}Ah@{@`AeBr@qAjMkXtCiGj@}AZ_A^uA^kBR{AVmCz@eMNyALy@VmAX}@^_AT_@PYn@eAn@s@|@q@bAo@jBsAzAaA`BkAp@k@n@k@p@cAj@iAf@qA`@_Br@}DjD_RrBmKdAmEbBuFjBiFtI}Tj@kA^s@T]h@e@XQnAc@\\I^Er@Aj@DfBT`El@j@Lh@Nr@Vp@`@nCnBpA~@rAv@zAf@b@HlAPr@FdABzDHxSVr@?zCFrMNtCBpBAxAMvAWVGn@OjAc@z@a@bAo@dBqAlFcEtBkBlAaAl@c@hC}AbBw@fGkCxJaElLeFjAi@~@e@|@i@|AoAv@u@fByBt@eAdBkClAgBl@y@x@_Ar@q@pAiAl@a@t@e@jAk@bAa@nA_@dAUfAOjAKzKc@fBClFQhCKxAG~Qm@nHWtBG|JYbFOdDMj@E|@G`CKzEe@bFw@nG{@xMsBxG_AdDi@~B[zCc@jDm@b`@}FtW}DhCYrAItAEtDH^B^BL@zAVzEbAxOjDbDl@|ATtAJj@FnH^z@JfCZbAR~DpApGxBvBh@~AZzALbCHjCKjC_@dASv@YbBw@lAm@jA}@rE_D~BmAnAe@pA[REhCc@zE_@vC_@bBYjCaA`EeB~K{FlEsBbAk@JGdA_@pBm@lAWvAWvCO`AA~FCpH@fC?fEAhRBlC?|A?dHKz@AdCC|@?zNB^?jA@lE@|MJjMHr@?X?r[GrPEfD?V?bGAjB?jB?zE?`IFjA@hCBZ?p@A\\BbB?",
+      "distanceKm": 27.79,
+      "durationMinutes": 30
+    },
+    "details": {
+      "state": "US-KS",
+      "highway": "K-232",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Post Rock from Lucas to Wilson",
+      "subtitle": "Wilson Lake and the sandstone bluffs",
+      "region": "Smoky Hills",
+      "roadNotes": "Stay on K-232 at the interstate interchange. The state park is a side trip. Check KanDrive for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 39.053338,
+          "lng": -98.522073
+        },
+        {
+          "lat": 38.972542,
+          "lng": -98.505729
+        },
+        {
+          "lat": 38.884338,
+          "lng": -98.472802
+        },
+        {
+          "lat": 38.823499,
+          "lng": -98.467712
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/kansas/post-rock-scenic-byway",
+        "https://www.travelks.com/things-to-do/byways-and-highways/byways/post-rock/",
+        "https://www.kandrive.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "K-18 at K-232 near Lucas",
+      "endName": "South end of K-232 in Wilson",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 1474
+        },
+        {
+          "distanceKm": 0.248125,
+          "elevationFt": 1482
+        },
+        {
+          "distanceKm": 0.49625,
+          "elevationFt": 1481
+        },
+        {
+          "distanceKm": 0.744375,
+          "elevationFt": 1482
+        },
+        {
+          "distanceKm": 0.9925,
+          "elevationFt": 1506
+        },
+        {
+          "distanceKm": 1.240625,
+          "elevationFt": 1538
+        },
+        {
+          "distanceKm": 1.48875,
+          "elevationFt": 1545
+        },
+        {
+          "distanceKm": 1.736875,
+          "elevationFt": 1562
+        },
+        {
+          "distanceKm": 1.985,
+          "elevationFt": 1581
+        },
+        {
+          "distanceKm": 2.233125,
+          "elevationFt": 1582
+        },
+        {
+          "distanceKm": 2.48125,
+          "elevationFt": 1579
+        },
+        {
+          "distanceKm": 2.729375,
+          "elevationFt": 1558
+        },
+        {
+          "distanceKm": 2.9775,
+          "elevationFt": 1533
+        },
+        {
+          "distanceKm": 3.225625,
+          "elevationFt": 1519
+        },
+        {
+          "distanceKm": 3.47375,
+          "elevationFt": 1502
+        },
+        {
+          "distanceKm": 3.721875,
+          "elevationFt": 1503
+        },
+        {
+          "distanceKm": 3.97,
+          "elevationFt": 1517
+        },
+        {
+          "distanceKm": 4.218125,
+          "elevationFt": 1520
+        },
+        {
+          "distanceKm": 4.46625,
+          "elevationFt": 1520
+        },
+        {
+          "distanceKm": 4.714375,
+          "elevationFt": 1521
+        },
+        {
+          "distanceKm": 4.9625,
+          "elevationFt": 1528
+        },
+        {
+          "distanceKm": 5.210625,
+          "elevationFt": 1540
+        },
+        {
+          "distanceKm": 5.45875,
+          "elevationFt": 1543
+        },
+        {
+          "distanceKm": 5.706875,
+          "elevationFt": 1542
+        },
+        {
+          "distanceKm": 5.955,
+          "elevationFt": 1549
+        },
+        {
+          "distanceKm": 6.203125,
+          "elevationFt": 1561
+        },
+        {
+          "distanceKm": 6.45125,
+          "elevationFt": 1568
+        },
+        {
+          "distanceKm": 6.699375,
+          "elevationFt": 1574
+        },
+        {
+          "distanceKm": 6.9475,
+          "elevationFt": 1580
+        },
+        {
+          "distanceKm": 7.195625,
+          "elevationFt": 1590
+        },
+        {
+          "distanceKm": 7.44375,
+          "elevationFt": 1609
+        },
+        {
+          "distanceKm": 7.691875,
+          "elevationFt": 1626
+        },
+        {
+          "distanceKm": 7.94,
+          "elevationFt": 1631
+        },
+        {
+          "distanceKm": 8.188125,
+          "elevationFt": 1618
+        },
+        {
+          "distanceKm": 8.43625,
+          "elevationFt": 1614
+        },
+        {
+          "distanceKm": 8.684375,
+          "elevationFt": 1624
+        },
+        {
+          "distanceKm": 8.9325,
+          "elevationFt": 1644
+        },
+        {
+          "distanceKm": 9.180625,
+          "elevationFt": 1662
+        },
+        {
+          "distanceKm": 9.42875,
+          "elevationFt": 1670
+        },
+        {
+          "distanceKm": 9.676875,
+          "elevationFt": 1657
+        },
+        {
+          "distanceKm": 9.925,
+          "elevationFt": 1633
+        },
+        {
+          "distanceKm": 10.173125,
+          "elevationFt": 1599
+        },
+        {
+          "distanceKm": 10.42125,
+          "elevationFt": 1592
+        },
+        {
+          "distanceKm": 10.669375,
+          "elevationFt": 1592
+        },
+        {
+          "distanceKm": 10.9175,
+          "elevationFt": 1589
+        },
+        {
+          "distanceKm": 11.165625,
+          "elevationFt": 1591
+        },
+        {
+          "distanceKm": 11.41375,
+          "elevationFt": 1592
+        },
+        {
+          "distanceKm": 11.661875,
+          "elevationFt": 1593
+        },
+        {
+          "distanceKm": 11.91,
+          "elevationFt": 1588
+        },
+        {
+          "distanceKm": 12.158125,
+          "elevationFt": 1580
+        },
+        {
+          "distanceKm": 12.40625,
+          "elevationFt": 1581
+        },
+        {
+          "distanceKm": 12.654375,
+          "elevationFt": 1581
+        },
+        {
+          "distanceKm": 12.9025,
+          "elevationFt": 1583
+        },
+        {
+          "distanceKm": 13.150625,
+          "elevationFt": 1592
+        },
+        {
+          "distanceKm": 13.39875,
+          "elevationFt": 1632
+        },
+        {
+          "distanceKm": 13.646875,
+          "elevationFt": 1671
+        },
+        {
+          "distanceKm": 13.895,
+          "elevationFt": 1694
+        },
+        {
+          "distanceKm": 14.143125,
+          "elevationFt": 1711
+        },
+        {
+          "distanceKm": 14.39125,
+          "elevationFt": 1732
+        },
+        {
+          "distanceKm": 14.639375,
+          "elevationFt": 1750
+        },
+        {
+          "distanceKm": 14.8875,
+          "elevationFt": 1756
+        },
+        {
+          "distanceKm": 15.135625,
+          "elevationFt": 1758
+        },
+        {
+          "distanceKm": 15.38375,
+          "elevationFt": 1758
+        },
+        {
+          "distanceKm": 15.631875,
+          "elevationFt": 1760
+        },
+        {
+          "distanceKm": 15.88,
+          "elevationFt": 1746
+        },
+        {
+          "distanceKm": 16.128125,
+          "elevationFt": 1719
+        },
+        {
+          "distanceKm": 16.37625,
+          "elevationFt": 1693
+        },
+        {
+          "distanceKm": 16.624375,
+          "elevationFt": 1659
+        },
+        {
+          "distanceKm": 16.8725,
+          "elevationFt": 1624
+        },
+        {
+          "distanceKm": 17.120625,
+          "elevationFt": 1590
+        },
+        {
+          "distanceKm": 17.36875,
+          "elevationFt": 1564
+        },
+        {
+          "distanceKm": 17.616875,
+          "elevationFt": 1564
+        },
+        {
+          "distanceKm": 17.865,
+          "elevationFt": 1560
+        },
+        {
+          "distanceKm": 18.113125,
+          "elevationFt": 1561
+        },
+        {
+          "distanceKm": 18.36125,
+          "elevationFt": 1563
+        },
+        {
+          "distanceKm": 18.609375,
+          "elevationFt": 1562
+        },
+        {
+          "distanceKm": 18.8575,
+          "elevationFt": 1562
+        },
+        {
+          "distanceKm": 19.105625,
+          "elevationFt": 1562
+        },
+        {
+          "distanceKm": 19.35375,
+          "elevationFt": 1562
+        },
+        {
+          "distanceKm": 19.601875,
+          "elevationFt": 1573
+        },
+        {
+          "distanceKm": 19.85,
+          "elevationFt": 1585
+        },
+        {
+          "distanceKm": 20.098125,
+          "elevationFt": 1601
+        },
+        {
+          "distanceKm": 20.34625,
+          "elevationFt": 1621
+        },
+        {
+          "distanceKm": 20.594375,
+          "elevationFt": 1648
+        },
+        {
+          "distanceKm": 20.8425,
+          "elevationFt": 1687
+        },
+        {
+          "distanceKm": 21.090625,
+          "elevationFt": 1724
+        },
+        {
+          "distanceKm": 21.33875,
+          "elevationFt": 1748
+        },
+        {
+          "distanceKm": 21.586875,
+          "elevationFt": 1766
+        },
+        {
+          "distanceKm": 21.835,
+          "elevationFt": 1785
+        },
+        {
+          "distanceKm": 22.083125,
+          "elevationFt": 1801
+        },
+        {
+          "distanceKm": 22.33125,
+          "elevationFt": 1818
+        },
+        {
+          "distanceKm": 22.579375,
+          "elevationFt": 1820
+        },
+        {
+          "distanceKm": 22.8275,
+          "elevationFt": 1818
+        },
+        {
+          "distanceKm": 23.075625,
+          "elevationFt": 1815
+        },
+        {
+          "distanceKm": 23.32375,
+          "elevationFt": 1808
+        },
+        {
+          "distanceKm": 23.571875,
+          "elevationFt": 1792
+        },
+        {
+          "distanceKm": 23.82,
+          "elevationFt": 1777
+        },
+        {
+          "distanceKm": 24.068125,
+          "elevationFt": 1762
+        },
+        {
+          "distanceKm": 24.31625,
+          "elevationFt": 1749
+        },
+        {
+          "distanceKm": 24.564375,
+          "elevationFt": 1743
+        },
+        {
+          "distanceKm": 24.8125,
+          "elevationFt": 1746
+        },
+        {
+          "distanceKm": 25.060625,
+          "elevationFt": 1749
+        },
+        {
+          "distanceKm": 25.30875,
+          "elevationFt": 1729
+        },
+        {
+          "distanceKm": 25.556875,
+          "elevationFt": 1721
+        },
+        {
+          "distanceKm": 25.805,
+          "elevationFt": 1719
+        },
+        {
+          "distanceKm": 26.053125,
+          "elevationFt": 1715
+        },
+        {
+          "distanceKm": 26.30125,
+          "elevationFt": 1710
+        },
+        {
+          "distanceKm": 26.549375,
+          "elevationFt": 1702
+        },
+        {
+          "distanceKm": 26.7975,
+          "elevationFt": 1693
+        },
+        {
+          "distanceKm": 27.045625,
+          "elevationFt": 1688
+        },
+        {
+          "distanceKm": 27.29375,
+          "elevationFt": 1683
+        },
+        {
+          "distanceKm": 27.541875,
+          "elevationFt": 1680
+        },
+        {
+          "distanceKm": 27.79,
+          "elevationFt": 1685
+        }
+      ]
+    }
+  }
+]

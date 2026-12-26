@@ -28,3 +28,10 @@ The [Corps brochure][school] explicitly addresses dirt bikes in the ORV area. It
 [perry]: https://www.nwk.usace.army.mil/Locations/District-Lakes/Perry-Lake/CurrentEvents/
 
 Before import, compare both directions with live tracks, independently confirm every road and trail segment, check closures, surface and vehicle rules, secure two licensed photos per ride and test map, GPX, offline and navigation handoffs. No imports approved.
+
+### Three byways · December 26, 2026
+
+- Rank 1 follows the [Flint Hills Run](https://www.motorcycleroads.com/motorcycle-roads/kansas/the-flint-hills-run) in reverse from Strong City to Cassoday. The [Morris County bridge notice](https://www.ksdot.gov/Home/Components/News/News/5941/712?widgetId=5205) covered the northern approach from Council Grove to US 50. Reopening was unconfirmed, so the track starts south of US 50. Removed a shaping point that diverted the ride off K-177 near Matfield Green. Final length 44.26 km.
+- Rank 2 uses the [Gyphills tour](https://www.motorcycleroads.com/motorcycle-roads/kansas/gyphills-scenic-tour) westbound from Medicine Lodge to Coldwater. The 64.96 km track follows US 160 to the US 183 junction and excludes the Oklahoma loop and ranch roads.
+- Rank 6 follows the [Post Rock ride](https://www.motorcycleroads.com/motorcycle-roads/kansas/post-rock-scenic-byway) from K-18 to Wilson on K-232 for 27.79 km. The [Army Corps master plan](https://www.nwk.usace.army.mil/Portals/29/docs/Enviro/Wilson_Lake_Master_Plan_DRAFT.pdf) confirms the highway crosses the dam.
+- Both directions matched in reverse order on each ride. No repeated edges, U-turns or overlap flags against 565 tracks. [FHWA geometry](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) matched within 3.9, 5.5 and 8.6 m respectively. Missing surface codes preclude percentages. Terrain checks retained 179, 261 and 113 samples.
