@@ -437,3 +437,12 @@ Compare the full, unmodified route_road_cache.polyline strings for all 451 publi
 | Upper Delaware Scenic Byway and Hawk's Nest Highway | 2,662 | 117.996 | f984bb1c0cb9336dfd26c567f9ac99fac365fba8824ab4d6f4da0de614cfa83c |
 
 Preserve both listings and their associated activity for each pair. Shared geometry does not establish which road the author intended. Do not count these baseline listings toward new-route targets.
+
+## India terrain checks on contributor tracks · December 25, 2026 (Arizona)
+
+Rechecked both [listing discrepancies](#listing-and-track-distances--december-25-2026-arizona) against the 454-ride index. Both pass the waypoint and endpoint checks. Preserve the original listings and keep showing the separate track distances. Run scripts/build-terrain-fallback.mjs with --world --tile-paths --diagnostics at zooms 12 and 13 using the cached road lengths. Sample [Mapzen terrain](https://registry.opendata.aws/terrain-tiles/) every 250 m or less.
+
+- [Delhi to Mussoorie](https://rocketmoto.us/routes/0a43554a-fda6-4809-a736-d520a5b1a531) has 1,032 samples. Eight consecutive-sample changes at zoom 12 and six at zoom 13 exceed 15% in absolute value. The largest change ends at km 254.64 in both runs (32.44% and 30.86%). These values describe terrain cells and cannot establish road grade.
+- [East Coast Road](https://rocketmoto.us/routes/74274bea-446b-427c-88cc-5a1312d1a676) has 603 samples. Both runs pass the automated grade screen but have three below-sea-level cells each, with two recurring at km 42.71 and 111.90. The minimum is −3 ft in both runs. Check road or bridge heights independently before using this profile.
+
+Withhold both profiles. Do not clamp negative values or smooth the mountain section to make it pass.

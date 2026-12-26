@@ -232,3 +232,62 @@ export function reviewTerrainProfile(profile, distanceKm) {
 
   return { ok: true, reason: '' };
 }
+
+/**
+ * Computes summary diagnostics for a sampled terrain profile
+ * [{distanceKm, elevationFt}].
+ */
+export function summarizeTerrainProfile(profile) {
+  if (!Array.isArray(profile) || profile.length < 2) {
+    throw new TypeError('profile must be an array containing at least two samples.');
+  }
+
+  for (let i = 0; i < profile.length; i += 1) {
+    if (!isValidProfileSample(profile[i])) {
+      throw new RangeError(`Invalid terrain sample at profile[${i}].`);
+    }
+  }
+
+  let minFt = profile[0].elevationFt;
+  let maxFt = profile[0].elevationFt;
+  let belowZeroCount = profile[0].elevationFt < 0 ? 1 : 0;
+  let steepGradeCount = 0;
+  let maxAbsGradePct = 0;
+  let maxAbsGradeEndKm = profile[1].distanceKm;
+
+  for (let i = 1; i < profile.length; i += 1) {
+    const prev = profile[i - 1];
+    const curr = profile[i];
+    const stepKm = curr.distanceKm - prev.distanceKm;
+
+    if (!(stepKm > 0)) {
+      throw new RangeError('Terrain sample distances must be strictly increasing.');
+    }
+
+    if (curr.elevationFt < minFt) minFt = curr.elevationFt;
+    if (curr.elevationFt > maxFt) maxFt = curr.elevationFt;
+    if (curr.elevationFt < 0) belowZeroCount += 1;
+
+    const stepM = stepKm * 1000;
+    const deltaElevM = Math.abs(curr.elevationFt - prev.elevationFt) * METERS_PER_FOOT;
+    if (deltaElevM > stepM * MAX_GRADE_RATIO) {
+      steepGradeCount += 1;
+    }
+
+    const absGradePct = (deltaElevM / stepM) * 100;
+    if (absGradePct > maxAbsGradePct) {
+      maxAbsGradePct = absGradePct;
+      maxAbsGradeEndKm = curr.distanceKm;
+    }
+  }
+
+  return {
+    sampleCount: profile.length,
+    minFt,
+    maxFt,
+    belowZeroCount,
+    steepGradeCount,
+    maxAbsGradePct,
+    maxAbsGradeEndKm,
+  };
+}

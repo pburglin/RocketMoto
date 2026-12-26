@@ -1,23 +1,31 @@
 // Offline generator. Input rows are public US road caches screened for alignment.
 // Supply a directory of Terrarium x-y.png files (or zoom/x/y.png with --tile-paths). Missing tiles stop the build.
-// Usage: NODE_PATH=... node scripts/build-terrain-fallback.mjs rows.json tiles [11|12|13] [--world] [--list-tiles] [--tile-paths] > terrain.json
+// Usage: NODE_PATH=... node scripts/build-terrain-fallback.mjs rows.json tiles [11|12|13] [--world] [--list-tiles] [--tile-paths] [--diagnostics] > terrain.json
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { decodePolyline5 } from './catalog-corridors.mjs';
-import { sampleTrack, terrariumPixel, terrariumFeet, reviewTerrainProfile } from './catalog-terrain.mjs';
+import {
+  sampleTrack,
+  terrariumPixel,
+  terrariumFeet,
+  reviewTerrainProfile,
+  summarizeTerrainProfile,
+} from './catalog-terrain.mjs';
 
 const [input, tileDir, level = '11', ...flags] = process.argv.slice(2);
 if (!['11', '12', '13'].includes(level)) throw Error('Expected zoom 11, 12, or 13');
 let world = false;
 let listTiles = false;
 let tilePaths = false;
+let diagnostics = false;
 for (const flag of flags) {
   if (flag === '--world' && !world) world = true;
   else if (flag === '--list-tiles' && !listTiles) listTiles = true;
   else if (flag === '--tile-paths' && !tilePaths) tilePaths = true;
-  else throw Error('Expected optional --world, --list-tiles, and/or --tile-paths flags');
+  else if (flag === '--diagnostics' && !diagnostics) diagnostics = true;
+  else throw Error('Expected optional --world, --list-tiles, --tile-paths, and/or --diagnostics flags');
 }
 function tileKey(x, y) {
   return tilePaths ? level + '/' + x + '/' + y : x + '-' + y;
@@ -84,6 +92,9 @@ for (const { route_id, polyline, distance_km } of rows) {
   }
   const routeSources = world ? new Set() : null;
   const profile = points.map(p => ({ distanceKm: p.distanceKm, elevationFt: elevation(p, routeSources) }));
+  if (diagnostics) {
+    console.error('Terrain audit ' + JSON.stringify({ route_id, ...summarizeTerrainProfile(profile) }));
+  }
   const spacing = distance_km / (points.length - 1);
   if (profile.length > 10000 || !reviewTerrainProfile(profile, distance_km).ok ||
       profile.some((p, i) => i && Math.abs(p.elevationFt - profile[i - 1].elevationFt) * 0.3048 > spacing * 150)) {
