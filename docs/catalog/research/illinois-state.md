@@ -49,3 +49,9 @@ Reproduction inputs for each row, in shortlist order.
 Released ranks 1, 2 and 3 on main 91041ad. The Blackjack start is on the road south of Galena. Terrain samples retained in rank order were 189, 260 and 136. Rider accounts linked above document the road corridors. Consult [IDOT closures](https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html) before departure. No current opening guarantee or surface percentages inferred.
 
 Rank 5 remains on hold. Forcing a shared waypoint on the westbound side of East Norris Drive removed the Green Street shortcut but introduced two U-turns on return. A third appeared by Douglas Street near Oswego. Reject this variant and check divided carriageways separately.
+
+### Starved Rock correction · December 26, 2026
+
+Supersedes the rank 5 hold above. Start on IL 71 southwest of Oswego to avoid a turnaround on the divided approach. Use distinct waypoints at Ottawa. Follow the shared US 6 segment into the signed IL 23 and IL 71 corridor. Southbound uses La Salle Street after the curve from Columbus. Northbound follows Columbus Street to East Norris Drive. Compare the [city downtown plan](https://www.cityofottawa.org/wp-content/uploads/pdfs/OttawaDowntownPlan.pdf) for street context, and follow current posted signs.
+
+Both OSRM tracks stay on IL 71 until the short IL 178 connection at Starved Rock. No U-turns or interstate legs. Maximum waypoint snap 0.51 m. Outbound 71.3005 km and 937 points, return 71.2103 km and 929 points. Neither direction flagged against 542 public geometries. Retained 287 terrain samples. Reproduce with the forward waypoints in [the draft](../illinois-starved.json) and the matching return in [reverse roads](../../../src/data/reverseRoads.json).

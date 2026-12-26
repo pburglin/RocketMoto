@@ -3105,5 +3105,58 @@
       "distanceKm": 64.72,
       "durationMinutes": 65
     }
+  },
+  {
+    "title": "Illinois 71 to Starved Rock",
+    "waypoints": [
+      {
+        "lat": 41.6533,
+        "lng": -88.39685
+      },
+      {
+        "lat": 41.356283,
+        "lng": -88.83645
+      },
+      {
+        "lat": 41.349023,
+        "lng": -88.842665
+      },
+      {
+        "lat": 41.343719,
+        "lng": -88.841552
+      },
+      {
+        "lat": 41.31335,
+        "lng": -89.010059
+      }
+    ],
+    "hash": "5877a7d0017519df7336bb126112812cd6fcf1b4698af75fa23dbcaa8213e7ca",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.31335,
+          "lng": -89.010059
+        },
+        {
+          "lat": 41.327516,
+          "lng": -88.867703
+        },
+        {
+          "lat": 41.343719,
+          "lng": -88.841552
+        },
+        {
+          "lat": 41.356107,
+          "lng": -88.841064
+        },
+        {
+          "lat": 41.6533,
+          "lng": -88.39685
+        }
+      ],
+      "polyline": "m_d{Fzwg~OrYD@_YA{ICoU?wC@gJ?cD@wCAuC?iMEgZAq@?i@Kya@AeBAmCA}AAUESGQGQIMMMQKSIc@CgD?SAUEOGOKOOKQISG[C[?]@_@@a@Dk@Jw@P{@V}@d@_CJsABkAI}AMy@M[u@iCMw@Ay@Fo@Nw@@[A_@G[IWWo@u@gBe@}AOy@Ii@CQ?M@MBODIDIFGHEFAH?H@H@rAdAx@b@f@Ff@Kh@e@nAmB^w@Ri@DMRyBJuCDsA@iABaODoXB}PEeAEa@Ia@Og@Oe@_@m@a@_AOi@Ae@D_@Vk@\\WTAX@fAN`@?VAPEb@QZSzAcBnB{Bn@qA|@mC`@cBReALwAFmA?sBIcBWkBQy@CMmAsEUoAKmA?mAAcBIoBCwBGc@EOGMIKIIWKm@MMAKBM@KFOTi@bAQ\\MRQNKBIAIAIEOOMUK[G]AU?UNyEDuAHmAb@cFBYBa@DkAA}@EoAu@iNEi@Ca@Iy@S}@c@wAmAwCmAsCM_@Kc@Ie@Gi@MwEGcBK_BK}@CU_DuRuBaLiA_Ey@yDiDsQ_FiWg@qBY}@k@wAwB}Fc@yAEOSiAMeB?aHBeGDmFCgECeAEoAC}@GcCAkBCgIEiZOil@EkOAsIAsU@{CBeD?oBYuHEsAMcDe@qGy@{D_AkCc@wA_F{HeCkDGIqAwB_AuAiJmL{ImK{EoF}@w@y@k@}EqBu@[k@Uo@i@]a@CIa@g@q@eAyDeHs@{@u@u@c@OyKsGs@a@_@k@Yk@gDyJ]m@g@k@kGwDk@q@s@cA{BaFc@}AaAqFcEcWy@kEyBaJe@sBOs@CImBaHK_@W_A_@eAa@eA{@_Cm@oBi@yEGu@QcDGmB@yBTuDDgB_AReRzFu@By@Eo@Uq@UWKe@OMCIA}A@Q?Q?e@?s@@]?}@@Q?Q?gA?s@?q@?Q?Q?s@@a@?gB?}D@S?Q?c@?sA@s@?Q?Q?}B?C?y@?Q?S?_A?W@c@?U?[Bk@?_A?y@Cq@ESEMCAAQAq@Ea@@{@?a@A_@?K?{ACMA?UA{A?_@?iAAm@?c@?gAA{AAsACeH?k@?}@Ac@CqF?cCCiDAyFKa@EcHOwIHc@AcBAuG?uA@sABk@Ds@PaBL_ANy@XmA\\gAd@oAb@cAfCqFbAuBt@aBpBeEpCaGnC}Ft@cBZs@Ne@Ng@\\oAPeARkAr@aG^yC`@aDJgADk@D}@BsA?iCGwAKoAOqAUyAc@iBYaAq@eBe@cAe@y@KOe@o@uBgCsIcKWYs@{@mAuA}AcBSGcIeJ_IqJq@y@}F_HiY{\\eCsCeFwFkBsBuDcEuB_C}AeBc^{`@iAoAs@w@iBoByFuGcBkB}F{G{AuB{@q@y@_AW]QSwE}FeFoGgFsGcAqAeAoAcMcNkKiM{DwE}Zg_@kFqGe@w@IK_KeMaBuBoPcSqCkDyDuEuAaBqAaByAkBwJiL_BmBiDoEiMiOyFeHqWo[uC}EqAoCcCoGyDeMcI{WgGmRgIyW?C}BkHsAgECKiBkFkBgEuAkCwA}BgAwAgAiAqB_C}@gAk@q@sB_C}DsEGG}@cAiAuAi@o@q@y@Y_@mDaE]a@aOkPkDgEqF}GkF}HkHyJeG{IqKcOo@}@oBsCoBwCgAqA}SeZKOU_@yPgVsDiFaNsRqBmCuDcE}DwDkJeIcB}AsAoAwEyDsOcNeCyBmPwNeAgAq@q@c@a@cB{AsC{B[YCAyBoBiD{CiAeAgEmDaCsBkIuHKKwTwRiCeCiHkGgCyBWWsAiA[Yk@k@_@a@qGwGsC}Cq^c`@[]UU[]SSeJoJwBgCwEkEqAaAmCqB_EmC{GeEuRuLEE}AaAA?aGqDwIiFCAeDwBqM}HAAkImFsBaBcF{Ew@}@}@cAw@_A{AuBmC_EcCwEuD_H{F{KuCsFyJiRoCeF}HmNaCoDkHcKGGyKaPeDiF}DoGsCcGaCyEqAaDISeJmSkFyLUe@k@iAoBuEWm@qBiEq@_BSe@gAiCeB}DIQ_@{@{CcHg@kAkA{Cu@uBmBgGw@iCmCwK_AwE[aBi@}Co@}E[eCOsAc@uDKeAGs@Iu@K{@CWAOi@wFQsAS{Ao@iDW_AOi@cB{FcBcEc@}@oAaC{BgDqB}BeAeAmAaAeBqAy@g@{CcBwFkBwOsEiLmDiE}A_GgCsGwCyBeAqBkAmAo@e@[kAs@}E{CsEaDyCgCqFsEmD_DyCaDmJoJy@w@oIsIoBoBMOuDuDcEgEWWsHoHyI_JmGoGgFmFmDaEgAuAuEeGwA}BkD}FiDyFACqC}FaFsLkCaHqA}CGKyAmCqKqOwNuSaE_GgBwBSUoEkGoI_NiAkB}BkEcBkDkAuCaGaNiBoEgEeJeAaCyDcJg@iA[s@a@aAiA_C_GyMo@wAmCkGiBaEmFgMiHyPcEeJ{AgDaBuDYo@cAcCe@iAi@mAMYM[M[k@{AY}@[aA_@oAe@cBo@eC]{AYqA_@sBSmA[iBa@kCc@kC_@yBk@kDk@_Da@kBk@aCe@iB]qAi@eBi@cB_@gA]_Aa@iA[w@c@gAc@_Ag@gA_@w@cAqBk@eA_@q@a@s@a@q@q@eAu@kA_@k@e@s@gAaBg@w@w@kA{@sA]k@EGu@iAW_@GK_AuA{BkDq@eA]g@w@oA{@qAk@{@i@y@Wc@Ya@_@k@_@o@Yg@]k@]s@Yg@Yo@Sa@Wk@Uk@Yq@Wq@Uo@Uo@Uu@Sm@_@sA]qA_@}Ae@}BWuAWaBUaBQoAsAqKAGY_COkAYuBs@sF_@yCSaBQuAY}BIw@Gc@KqAEg@Ec@Ei@Ey@Es@GkAEw@EkA?WO}FIkEEeAA[Cs@Ae@Ca@GyAKuBSqCM_BOyAEg@AOAMSiBQ}AOgAUcBG_@c@oCWaBq@wDFQu@qEKm@]qBi@{CCMQeAcA_GG_@kB{KkAsGeBwJiAqGqDgS]mBeAsFAGQ_AQ}@u@iDSy@e@oBi@wBUUmAmEk@qB{@oC{@mCcB{EYs@]cAYw@GQ}@cCsB_GwBaGUo@Si@q@kBOa@ISM[cAiCCCkBmDwB}C]e@yAiBCE{B}B_CkBsBwAqBeAk@SwB_AiBm@GC}C_Ae@MgAYiEmAcEiAiCs@y@UsF}AoBk@k@OaCq@uK}CgI{B{CkAA?[OMIoBgA_CuAy@k@aBwAgBgBcBqB_C{CoD{Ea@k@aCcD",
+      "distanceKm": 71.21,
+      "durationMinutes": 69
+    }
   }
 ]
