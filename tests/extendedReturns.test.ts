@@ -5,6 +5,9 @@ import { reviewedRoadGuidance } from '../src/lib/roadGuidance.ts';
 interface ExtendedReturnFixture {
   title: string;
   id: string;
+  reviewedAt?: string;
+  sourceCount?: number;
+  landmarks?: readonly string[];
   pins: readonly { lat: number; lng: number }[];
   junction: { lat: number; lng: number };
 }
@@ -45,6 +48,8 @@ const EXTENDED_RETURNS: readonly ExtendedReturnFixture[] = [
   },
   {
     title: 'Colorado River Scenic Byway',
+    reviewedAt: '2026-12-26T01:20:00Z',
+    sourceCount: 3,
     id: '239071f0-77ab-4b21-93f4-321e1668c13a',
     pins: [
       { lat: 38.605039, lng: -109.5737 },
@@ -53,6 +58,31 @@ const EXTENDED_RETURNS: readonly ExtendedReturnFixture[] = [
       { lat: 38.969293, lng: -109.3201 },
     ],
     junction: { lat: 38.81093, lng: -109.30518 },
+  },
+  {
+    title: 'Squaw Pass Road (Mount Blue Sky Byway)',
+    id: '6a2bf043-3c24-45f1-9712-0f6b3aab5411',
+    pins: [
+      { lat: 39.633392, lng: -105.317281 },
+      { lat: 39.678515, lng: -105.488082 },
+      { lat: 39.742512, lng: -105.513602 },
+    ],
+    junction: { lat: 39.67994, lng: -105.47388 },
+    reviewedAt: '2026-12-26T05:43:00Z',
+    sourceCount: 2,
+    landmarks: ['CR 422', 'Echo Lake'],
+  },
+  {
+    title: 'A487 Machynlleth to Dolgellau (Cader Idris)',
+    id: 'cc03dd1c-c946-44cc-a714-758421619b03',
+    pins: [
+      { lat: 52.59, lng: -3.8511 },
+      { lat: 52.6688, lng: -3.8473 },
+      { lat: 52.7429, lng: -3.8842 },
+    ],
+    junction: { lat: 52.66805, lng: -3.86818 },
+    reviewedAt: '2026-12-26T05:43:00Z',
+    landmarks: ['A487', 'B4405'],
   },
 ];
 
@@ -81,8 +111,7 @@ test('Extended return advisories match exact id, title, and pins in both directi
       });
 
       assert.ok(guidance, `Expected guidance for ${ride.title}`);
-      const colorado = ride.id === '239071f0-77ab-4b21-93f4-321e1668c13a';
-      assert.equal(guidance.reviewedAt, colorado ? '2026-12-26T01:20:00Z' : REVIEWED_AT, `${ride.title} reviewedAt mismatch`);
+      assert.equal(guidance.reviewedAt, ride.reviewedAt ?? REVIEWED_AT, `${ride.title} reviewedAt mismatch`);
       assert.equal(guidance.alternative, undefined, `${ride.title} must not attach an alternative geometry`);
 
       assert.ok(
@@ -106,9 +135,15 @@ test('Extended return advisories match exact id, title, and pins in both directi
 
       assert.equal(
         guidance.sources.length,
-        colorado ? 3 : 1,
+        ride.sourceCount ?? 1,
         `${ride.title} must include the junction link and any reviewed road inventories`,
       );
+      for (const landmark of ride.landmarks ?? []) {
+        assert.ok(guidance.text.includes(landmark), `${ride.title} must mention ${landmark}`);
+      }
+      if (ride.id === '6a2bf043-3c24-45f1-9712-0f6b3aab5411') {
+        assert.match(guidance.sources[1].url, /^https:\/\/(?:www\.)?codot\.gov\//);
+      }
       assert.equal(
         guidance.sources[0].url,
         expectedOsmUrl(ride.junction),

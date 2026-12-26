@@ -446,3 +446,12 @@ Rechecked both [listing discrepancies](#listing-and-track-distances--december-25
 - [East Coast Road](https://rocketmoto.us/routes/74274bea-446b-427c-88cc-5a1312d1a676) has 603 samples. Both runs pass the automated grade screen but have three below-sea-level cells each, with two recurring at km 42.71 and 111.90. The minimum is −3 ft in both runs. Check road or bridge heights independently before using this profile.
 
 Withhold both profiles. Do not clamp negative values or smooth the mountain section to make it pass.
+
+## Squaw Pass and A487 returns · December 25, 2026 (Arizona)
+
+Both saved polyline5 strings matched OSRM driving with all three original pins, full overview and steps. Compare the decoded track to the [extended return screen](catalog/research/extended-returns-441.md). Preserve both originals. Repeating the query with only the endpoints changes other road choices too. The difference in total length cannot measure the spur alone.
+
+- [Squaw Pass](https://rocketmoto.us/routes/6a2bf043-3c24-45f1-9712-0f6b3aab5411) runs 39,385.9 m. It leaves CR 103 for CR 422, returns to [the junction](https://www.openstreetmap.org/?mlat=39.67994&mlon=-105.47388#map=16/39.67994/-105.47388) and takes CR 151 toward Idaho Springs. The [CDOT byway description](https://www.codot.gov/travel/coloradobyways/north-central/mount-evans) includes Echo Lake. The saved route skips the lake and summit. The endpoint-only result was 26,495 m.
+- [Machynlleth to Dolgellau](https://rocketmoto.us/routes/cc03dd1c-c946-44cc-a714-758421619b03) runs 35,479.2 m. The middle pin snaps 27.39 m away on an unnamed road. The track leaves and rejoins [the A487](https://www.openstreetmap.org/?mlat=52.66805&mlon=-3.86818#map=16/52.66805/-3.86818). Both the original and the endpoint-only result (26,845.1 m) include B4405 and A470.
+
+No access, road surface or author intent established by routing. Display the return warning only for matching IDs, titles and pin sequences in either direction.

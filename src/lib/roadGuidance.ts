@@ -212,6 +212,23 @@ const loneliestRoadWest: RoadGuidance = {
   ],
 };
 
+const squawPass: RoadGuidance = {
+  reviewedAt: '2026-12-26T05:43:00Z',
+  text: 'The saved track doubles back on CR 422 and returns to the same junction. It skips Echo Lake and the Mount Blue Sky summit. Check access and surface conditions on the county roads and plan fuel for both legs.',
+  sources: [
+    { label: 'OpenStreetMap', url: 'https://www.openstreetmap.org/?mlat=39.67994&mlon=-105.47388#map=16/39.67994/-105.47388' },
+    { label: 'CDOT Mount Blue Sky byway', url: 'https://www.codot.gov/travel/coloradobyways/north-central/mount-evans' },
+  ],
+};
+
+const machynlleth: RoadGuidance = {
+  reviewedAt: '2026-12-26T05:43:00Z',
+  text: 'The middle waypoint takes you off the A487 onto unnamed roads. The track returns to the same junction and also uses the B4405. Check access to the side roads and plan fuel for the return leg.',
+  sources: [
+    { label: 'OpenStreetMap', url: 'https://www.openstreetmap.org/?mlat=52.66805&mlon=-3.86818#map=16/52.66805/-3.86818' },
+  ],
+};
+
 const tazekkaNationalPark: RoadGuidance = {
   reviewedAt: '2026-12-25T22:42:00Z',
   text: 'The mountain detour returns to the same junction. Check access to the middle waypoint and allow fuel for both legs.',
@@ -442,6 +459,20 @@ function existingReviewedRoadGuidance(
   }
   if (route.id === '354a14f1-b459-436e-b044-3d0ce9a7dd54' && route.title === 'Loneliest Road West (Fallon to Austin)') {
     return matchesReviewedWaypoints(route.waypoints, loneliestRoadWestWaypoints) ? loneliestRoadWest : null;
+  }
+  if (route.id === '6a2bf043-3c24-45f1-9712-0f6b3aab5411' && route.title === 'Squaw Pass Road (Mount Blue Sky Byway)') {
+    return matchesReviewedWaypoints(route.waypoints, [
+      { lat: 39.633392, lng: -105.317281 },
+      { lat: 39.678515, lng: -105.488082 },
+      { lat: 39.742512, lng: -105.513602 },
+    ]) ? squawPass : null;
+  }
+  if (route.id === 'cc03dd1c-c946-44cc-a714-758421619b03' && route.title === 'A487 Machynlleth to Dolgellau (Cader Idris)') {
+    return matchesReviewedWaypoints(route.waypoints, [
+      { lat: 52.59, lng: -3.8511 },
+      { lat: 52.6688, lng: -3.8473 },
+      { lat: 52.7429, lng: -3.8842 },
+    ]) ? machynlleth : null;
   }
   if (route.id === '35e6a3e6-7d83-49b9-be37-e8d71a62a9b9' && route.title === 'Tazekka National Park (Taza)') {
     return matchesReviewedWaypoints(route.waypoints, tazekkaNationalParkWaypoints) ? tazekkaNationalPark : null;
