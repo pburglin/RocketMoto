@@ -1,0 +1,597 @@
+[
+  {
+    "state": "US-LA",
+    "highway": "LA 307",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Bayou Boeuf via Kraemer on LA 307",
+    "start": {
+      "lat": 29.756022,
+      "lng": -90.558869
+    },
+    "via": [],
+    "end": {
+      "lat": 29.896554,
+      "lng": -90.737808
+    },
+    "description": "Turn onto LA 307 from LA 182 near Raceland. Follow the bayou bends through Kraemer and stay on LA 307 to the junction with LA 20 near South Vacherie.",
+    "accessNote": "Allow time for the lift bridge at Kraemer. Check Louisiana 511 for restrictions and high water before departure. Plan parking away from both junctions.",
+    "sources": [
+      "https://greatmotorcycleroads.com/louisiana/",
+      "https://www.511la.org/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "LA20 East - LA307 North Signs - South Vacherie (28040193458).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/LA20_East_-_LA307_North_Signs_-_South_Vacherie_%2828040193458%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:LA20_East_-_LA307_North_Signs_-_South_Vacherie_(28040193458).jpg",
+        "attribution": "formulanone from Huntsville, United States",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "LA 307 junction as seen from LA 20 — formulanone from Huntsville, United States, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "Kraemer12.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Kraemer12.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Kraemer12.jpg",
+        "attribution": "Z28scrambler",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Bayou Boeuf settlement in Kraemer — Z28scrambler, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 31.19,
+    "durationMinutes": 26,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "cvrtD|gvgPq@h@oA`AgHdH_Ad@u@JiADe@E[Cq@Ok@Uo@o@uByEwAwEk@aAs@q@y@u@m@]s@[w@WgAYo@Oi@Ig@Gg@Ee@?e@A_@Dy@FoC`@c@JSHSHSJSLSRY^{@nAWXSV_@^k@h@yD`DYTQNSJSJUL[FWDWB]@_@?YC_@CSCWISISKSOSQeAiAOMQKSMSIUE]CiDQ[?Y@[F[JSLSRORKVK\\SpAmEjZK^IVKROPSPUJ[H]DgJ?wEsA}EcBqBEqBf@mBpAqCxBsHbFsChBe@Ne@H_@Do@C{BMaJm@yE]u@Aq@Du@NsFtAgAZaA`@w@b@yA~@eSzN{MxJ{A`Aq@Vw@Rm@Fw@@qAAoH]cESq@?s@B]Ha@Lc@V]X]d@_@n@eG|McDjHc@~@a@n@_@b@k@p@uFfFaR|Pc@d@q@p@g@p@a@r@a@x@Wr@Ul@Sv@Ox@}BbNY`BQt@Wz@Yr@Wl@Wb@]h@w@dAgHlI_@`@[P_@J]BW@c@Ac@EaBWY?YB[HWJUNSPY\\UZUd@Yv@Wj@Q\\OVSRYTSJWHWDk@@aE@{D@wDIkAEo@G_@IYGWI_@MkAk@gBw@yA]gEw@i@O]S[WmAqAa@Qk@QgF{@mAGyBGiB?wA?eDH{FNcZAyEO_AIuEy@mAE{@@oMZ_A?u@C}Q}BuDWyBKy@DwHPeK^_Hn@aALmS~DeEn@wEZ{EPuBS{BKgBq@eFiCaCMeDR{Fp@sGH}BFyBIY?YD[JWTSX[h@{DpH[h@i@x@}@lAQTQ\\KVK\\I^e@hDi@dEK|AWzFSfFMjBc@~GShCSdBQtAOpAWxAUnA_A~GI~@Aj@Fv@PbAd@nB`AtC^|@fA|B`@n@xCrEdAdBx@fB~B~Ft@vBl@rBx@`EFXP|@jA`Hr@dIPhFHfGAhGEzDMbFE|AAtA?pDBV@NVtCDLPr@JXb@~AjBlFh@~A^nBvB`PtEnUn@hB`EfJhAvDh@dC^~Bx@lIfA~GrAjGtCvKzAvDjFtMrB`FdBjFxCtJfCxI\\dBVrBPzAPbBNvD?D@lABnA@^?nA?LM`CWnB]lBiB|G}BxI}BxHu@hDq@bDgAbIq@~Gu@|Go@`GsAlGk@jCo@bD]|BEx@?t@RtKLnHAxCEzCMrBMtAm@nEq@nCe@bAiA|AgAtAu@x@u@r@wC`Ci@\\q@b@q@Ti@DmC@q@Bg@Dg@T_@`@i@|@m@l@aC`Bq@t@k@~@a@hAMp@G~@OjE@r@FpCBpBAvACzAKfDEnAYjLK|BMxBQxB_AlJm@~GQhCUzGQvCYzBa@hBcB`HwBdFkGvKkIbL{BjCuI~HaDfCcFpDqHxEoDhCkFzCiNpHcDvBSJg@\\KF_@XIBwCrBsBvA_CtB}E`FyE~CgBlAiAx@yErD{EtD]Z[VYTg@d@}DpFaHdLQ^Wf@uAjCcA`Bo@x@sFrH",
+      "distanceKm": 31.19,
+      "durationMinutes": 26
+    },
+    "details": {
+      "state": "US-LA",
+      "highway": "LA 307",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Bayou Boeuf via Kraemer on LA 307",
+      "subtitle": "Cane fields and the Kraemer lift bridge",
+      "region": "Bayou Lafourche",
+      "roadNotes": "Allow time for the lift bridge at Kraemer. Check Louisiana 511 for restrictions and high water before departure. Plan parking away from both junctions.",
+      "waypoints": [
+        {
+          "lat": 29.756022,
+          "lng": -90.558869
+        },
+        {
+          "lat": 29.896554,
+          "lng": -90.737808
+        }
+      ],
+      "sources": [
+        "https://greatmotorcycleroads.com/louisiana/",
+        "https://www.511la.org/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "LA 307 at LA 182 near Raceland",
+      "endName": "LA 307 at LA 20 near South Vacherie",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 0.24952,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 0.49904,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 0.74856,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 0.99808,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 1.2476,
+          "elevationFt": 5
+        },
+        {
+          "distanceKm": 1.49712,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 1.74664,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 1.99616,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 2.24568,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 2.4952,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 2.74472,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 2.99424,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 3.24376,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 3.49328,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 3.7428,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 3.99232,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 4.24184,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 4.49136,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 4.74088,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 4.9904,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 5.23992,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 5.48944,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 5.73896,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 5.98848,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 6.238,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 6.48752,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 6.73704,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 6.98656,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 7.23608,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 7.4856,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 7.73512,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 7.98464,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 8.23416,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 8.48368,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 8.7332,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 8.98272,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 9.23224,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 9.48176,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 9.73128,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 9.9808,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 10.23032,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 10.47984,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 10.72936,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 10.97888,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 11.2284,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 11.47792,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 11.72744,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 11.97696,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 12.22648,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 12.476,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 12.72552,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 12.97504,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 13.22456,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 13.47408,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 13.7236,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 13.97312,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 14.22264,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 14.47216,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 14.72168,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 14.9712,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 15.22072,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 15.47024,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 15.71976,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 15.96928,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 16.2188,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 16.46832,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 16.71784,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 16.96736,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 17.21688,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 17.4664,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 17.71592,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 17.96544,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 18.21496,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 18.46448,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 18.714,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 18.96352,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 19.21304,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 19.46256,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 19.71208,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 19.9616,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 20.21112,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 20.46064,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 20.71016,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 20.95968,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 21.2092,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 21.45872,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 21.70824,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 21.95776,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 22.20728,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 22.4568,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 22.70632,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 22.95584,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 23.20536,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 23.45488,
+          "elevationFt": 0
+        },
+        {
+          "distanceKm": 23.7044,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 23.95392,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 24.20344,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 24.45296,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 24.70248,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 24.952,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 25.20152,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 25.45104,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 25.70056,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 25.95008,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 26.1996,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 26.44912,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 26.69864,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 26.94816,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 27.19768,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 27.4472,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 27.69672,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 27.94624,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 28.19576,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 28.44528,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 28.6948,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 28.94432,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 29.19384,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 29.44336,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 29.69288,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 29.9424,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 30.19192,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 30.44144,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 30.69096,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 30.94048,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 31.19,
+          "elevationFt": 4
+        }
+      ]
+    }
+  }
+]

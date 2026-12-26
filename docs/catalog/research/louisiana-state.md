@@ -50,3 +50,16 @@ Rank 14 now follows the [rider's park visit][swamp] from Baldwin to [Cypremort P
 The [new track](../louisiana-pointla.json) starts at Main Street in Baldwin and follows the park's eastern approach on LA 83 via Glencoe. Turn at the LA 319 junction (-91.773974,29.780990 in FHWA HPMS state 22) before the closed section. Both directions stay more than 6 km from the [Bayou Patout launch](https://iberiatravel.com/things-to-do/outdoors/paddling-boating/). Beach Lane leads to the final 187 m of vehicle access beside the [day-use lot](https://www.openstreetmap.org/way/630034926). No beach or footpath travel. Gate hours and admission apply.
 
 OSRM forward 36.6845 km and reverse 36.6814 km. The divided approach requires distinct tracks. Maximum snap 0.57 m. No U-turns, repeated edges or duplicate flags against 593 tracks at 350 m. All 148 terrain samples passed the grade screen. Both photos depict the destination.
+
+## Cane River and Bayou Boeuf · December 26, 2026
+
+FHWA HPMS state 22 highway samples and OpenStreetMap intersection nodes informed OSRM driving trials with full polyline5 and steps. Reproduce with the ordered waypoints in each file.
+
+- [Cane River](../louisiana-riverla.json) starts at Masonic Drive on Keyser Avenue. Endpoint routing skipped the [rider's][cane] lakeside roads in favor of LA 1 and LA 119. Interior anchors preserve LA 494 and LA 484 with a 27 m stagger at LA 493. End at LA 119. Both directions measure 33.60 km with 606 vertices and maximum snap 2.19 m. Oakland Plantation and Badin-Roque House photos illustrate the corridor.
+- [Bayou Boeuf](../louisiana-boeufla.json) follows the [motorcycle guide][la] on LA 307. The southern junction is LA 182. The northern anchor moved 14 m to the LA 20 junction to eliminate travel along LA 20. Both directions measure 31.19 km with 443 vertices and maximum snap 0.39 m. Photos show the junction and the settlement at Kraemer.
+- Both tracks reverse exactly. No repeated edges, U-turns or overlap flags in either direction against 594 live tracks at 350 m. All 136 and 126 terrain samples respectively passed the grade screen. Check Louisiana 511 before riding.
+
+## Ouachita and Bush trials · December 26, 2026
+
+- LA 553. Using the opposite US 165 carriageway added a U-turn. Endpoint-only routing bypassed Horseshoe Lake on US 165 and LA 2. Use -92.07134,32.582541 → -92.093592,32.610037 → -92.125118,32.652067 → -92.078247,32.694293 to stay on LA 553 in both directions. 20.67 km, 329 points. Find two relevant licensed photos.
+- LA 21 and LA 40. The first Bush waypoint overshot the west turn, adding 15 repeated edges. Use -90.085909,30.477182 → -90.045441,30.52213 → -89.940057,30.620461 → -89.9807127,30.6288224 from US 190 Business to J C Williams Road. 29.20 km, 367 points. The turn is west of central Bush. No repeated edges or U-turns on either revised ride in either direction.

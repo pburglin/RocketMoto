@@ -1,0 +1,686 @@
+[
+  {
+    "state": "US-LA",
+    "highway": "LA 494 and LA 484",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Cane River Lake from Natchitoches to Melrose",
+    "start": {
+      "lat": 31.752234,
+      "lng": -93.0573965
+    },
+    "via": [
+      {
+        "lat": 31.718995,
+        "lng": -93.028017
+      },
+      {
+        "lat": 31.687656,
+        "lng": -93.034483
+      },
+      {
+        "lat": 31.663232,
+        "lng": -93.003026
+      },
+      {
+        "lat": 31.638532,
+        "lng": -93.005119
+      },
+      {
+        "lat": 31.612308,
+        "lng": -92.993132
+      },
+      {
+        "lat": 31.581144,
+        "lng": -92.953656
+      }
+    ],
+    "end": {
+      "lat": 31.56394,
+      "lng": -92.963151
+    },
+    "description": "Leave Natchitoches on Keyser Avenue and follow LA 494 past Vienna Bend and Oakland Plantation. Take LA 484 along Cane River Lake. At LA 493, follow the short dogleg back onto LA 484 and continue to LA 119 near Melrose.",
+    "accessNote": "Watch for turning traffic at the staggered LA 493 intersection. Both ends are road junctions. Check Louisiana 511 for bridge work and confirm visiting hours before entering historic sites.",
+    "sources": [
+      "https://ridermagazine.com/louisiana-motorcycle-rides-natchitoches/",
+      "https://www.511la.org/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Natchitoches Parish - Oakland Plantation - 20220728133943.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Natchitoches_Parish_-_Oakland_Plantation_-_20220728133943.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Natchitoches_Parish_-_Oakland_Plantation_-_20220728133943.jpg",
+        "attribution": "Riis2602",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Oakland Plantation along the Cane River corridor — Riis2602, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Badin-Roque House.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Badin-Roque_House.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Badin-Roque_House.jpg",
+        "attribution": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Historic photograph of Badin-Roque House — Unknown authorUnknown author, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Badin-Roque_House.jpg"
+      }
+    ],
+    "distanceKm": 33.6,
+    "durationMinutes": 44,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "mrx`Evg~vPBuH?S?{@?[@wB?Q?sABw@Ds@Ho@@G^sBh@qBFUZgATm@zAoDp@uAZg@\\e@^a@dAaAp@k@ZSt@u@BAfBgAjAq@lAi@pAa@|Bk@lUeF`LgCl@MtD{@~HcBpG{AzBm@pAc@nAi@bEwBhAs@lBwAnBaBZU`BuApAoApDeD~BsB|DsDhG{FDEb@_@nF}Ef\\kZd@c@|CmCdB_BbAaA|@gAx@iAlBaD`AaB`JsOd@u@FI`@s@~MoUbHuL@CtAaCrAyB?A^q@d@q@z@_An@c@r@]XMdAWhDm@bG}@tDm@d@GnEs@tAOtAKtAEvAAvABj@DtALvAR`KbBj@Jh@Pf@Td@Z`@^\\d@fJnOh@`ADp@APE^ENGJMPULmC|AIJEP@PJb@~A~EbHjUvAjE`@|@Xf@Xf@^d@\\b@`A|@b@\\f@\\f@V|GzC`UhKpB~@d@X`@\\`@`@T^Td@Pf@tCdI`AnCf@pAn@tAXh@\\d@^d@^b@h@d@b@^d@Zd@Vf@Vf@TrA`@h@Jj@HhEZvADp@@f@@`AEr@Kz@Qv@Sp@[n@a@n@i@`@e@VW\\i@Vk@h@}Ax@qCdAqDdAmDNi@rTgu@dKk]zBuHXeAt@mC\\uAfBcK\\uBfAwGfH{a@V_CVuANw@ZqAJc@b@yA\\cAH[xAyDvAsEhAoDN]DMNYRUVQZKZEZ@\\FdA\\bDfA`A\\v@XlAf@b@Tp@`@NPbBbCZd@\\n@tAdChBlD|FnKxFlKhJdQZf@Zd@^`@`@^d@VvB`Ad@TvCbBlAj@bE`BrKjE|QnH|QlH~F`Cj@TO}A{A}TU_DAQ@QDQFMJIJGXIlBa@f@Sb@[~@aA~@gA\\c@Zg@Vg@l@wAlEgMb@}ANo@h@oCRm@Vk@|@sAbCeDNUvAiB\\c@`@_@`@[j@_@bAm@rBiAnAk@xB_ApAe@h@O~Bi@f@Of@SvHsDxH{DdEmB`DmAzBy@f@Sd@Wb@[`@_@\\e@v@kArDcF^c@`@_@fDgCTWPYN[X{@V}@ZaBr@sDH_@L_@R[VSZMhAS|@OXCZ?ZFZLTPh@l@Zd@r@pAn@tAr@pAv@nA\\d@^b@b@\\b@ZlAl@nAf@pAb@rA\\dIn@lAWh@Of@Sf@Wb@[b@]hC_CjB{AdB_BfA{@d@YhAu@`@_@lEyDjByADEzA}AhDaD`BcBz@gAdCmDhA_Bx@oAVi@Tk@dBeFRm@bAcCRk@rAmFt@kCT}@d@_CPo@r@wB`AmBJ_@Da@@c@AgC@a@L_AFq@?c@COK_@Y}@I]Ea@?a@B_@Da@Lq@Lo@Hq@Bu@As@EeBCcB@s@Dq@LcBJaBJo@Vi@^e@`BiB`AcAb@]b@[d@Uh@OvAQvAM`CQtAGj@@tANj@Bl@?j@@h@Hh@Nd@VlBrAd@XvB~@rAb@rA\\~B`@rAPj@BvDFN?\\@Uq@V[fA_A`@a@f@q@RYL]L]jA{EN[RWjEcEpJeJl@k@VUbMuLl@g@XOXMdAWh@K~Bg@v@Sf@Ub@]bAaA^a@\\e@Vk@v@cBz@}AN]J_@D_@Da@l@sDH_@PaAFq@VyDPcBRuBDeB@eBCs@EsAQmFAuAIgC@a@HaAx@{CX{@Zc@VSVOZMZIPAHA\\Ar@FRBTF`@Nd@Td@ZZVFD`@^bBzBd@p@d@fANn@Jn@Fp@DbAL`AL\\jAfD^x@Xf@~@pBfBfDl@`Af@p@|AjBdAvArBvCtArBbAxATVTRVPXNZJtAXpBXfALx@Dz@@x@@hFOx@@lCZ`CRZFZJXLJFTVNZb@nADHl@vAJ\\H^B^@`@?`@EdBIdBIp@On@U|@Kn@SbBKp@}@pEk@rDE`@_@jFMfCKpAUrB?`@B`@@BJXTXb@Xr@`@lAj@t@V\\FZ@\\Cf@QJENIjAq@jAu@VSv@u@hAqAd@q@FMDOBO?QEQGMOQCEy@s@_@_@OYK[DMt@iBRk@V}@fAaFJq@ReBJcBHaA~@cFd@sC^oB`@}A^kATk@Vk@|BmETg@",
+      "distanceKm": 33.6,
+      "durationMinutes": 44
+    },
+    "details": {
+      "state": "US-LA",
+      "highway": "LA 494 and LA 484",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Cane River Lake from Natchitoches to Melrose",
+      "subtitle": "Lake bends and historic buildings along LA 494 and LA 484",
+      "region": "Natchitoches Parish",
+      "roadNotes": "Watch for turning traffic at the staggered LA 493 intersection. Both ends are road junctions. Check Louisiana 511 for bridge work and confirm visiting hours before entering historic sites.",
+      "waypoints": [
+        {
+          "lat": 31.752234,
+          "lng": -93.0573965
+        },
+        {
+          "lat": 31.718995,
+          "lng": -93.028017
+        },
+        {
+          "lat": 31.687656,
+          "lng": -93.034483
+        },
+        {
+          "lat": 31.663232,
+          "lng": -93.003026
+        },
+        {
+          "lat": 31.638532,
+          "lng": -93.005119
+        },
+        {
+          "lat": 31.612308,
+          "lng": -92.993132
+        },
+        {
+          "lat": 31.581144,
+          "lng": -92.953656
+        },
+        {
+          "lat": 31.56394,
+          "lng": -92.963151
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/louisiana-motorcycle-rides-natchitoches/",
+        "https://www.511la.org/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Keyser Avenue at Masonic Drive in Natchitoches",
+      "endName": "LA 484 at LA 119 near Melrose",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 116
+        },
+        {
+          "distanceKm": 0.248889,
+          "elevationFt": 117
+        },
+        {
+          "distanceKm": 0.497778,
+          "elevationFt": 117
+        },
+        {
+          "distanceKm": 0.746667,
+          "elevationFt": 117
+        },
+        {
+          "distanceKm": 0.995556,
+          "elevationFt": 117
+        },
+        {
+          "distanceKm": 1.244444,
+          "elevationFt": 115
+        },
+        {
+          "distanceKm": 1.493333,
+          "elevationFt": 116
+        },
+        {
+          "distanceKm": 1.742222,
+          "elevationFt": 115
+        },
+        {
+          "distanceKm": 1.991111,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 2.24,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 2.488889,
+          "elevationFt": 115
+        },
+        {
+          "distanceKm": 2.737778,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 2.986667,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 3.235556,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 3.484444,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 3.733333,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 3.982222,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 4.231111,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 4.48,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 4.728889,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 4.977778,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 5.226667,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 5.475556,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 5.724444,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 5.973333,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 6.222222,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 6.471111,
+          "elevationFt": 116
+        },
+        {
+          "distanceKm": 6.72,
+          "elevationFt": 115
+        },
+        {
+          "distanceKm": 6.968889,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 7.217778,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 7.466667,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 7.715556,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 7.964444,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 8.213333,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 8.462222,
+          "elevationFt": 112
+        },
+        {
+          "distanceKm": 8.711111,
+          "elevationFt": 115
+        },
+        {
+          "distanceKm": 8.96,
+          "elevationFt": 115
+        },
+        {
+          "distanceKm": 9.208889,
+          "elevationFt": 115
+        },
+        {
+          "distanceKm": 9.457778,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 9.706667,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 9.955556,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 10.204444,
+          "elevationFt": 115
+        },
+        {
+          "distanceKm": 10.453333,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 10.702222,
+          "elevationFt": 112
+        },
+        {
+          "distanceKm": 10.951111,
+          "elevationFt": 112
+        },
+        {
+          "distanceKm": 11.2,
+          "elevationFt": 112
+        },
+        {
+          "distanceKm": 11.448889,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 11.697778,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 11.946667,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 12.195556,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 12.444444,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 12.693333,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 12.942222,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 13.191111,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 13.44,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 13.688889,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 13.937778,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 14.186667,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 14.435556,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 14.684444,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 14.933333,
+          "elevationFt": 112
+        },
+        {
+          "distanceKm": 15.182222,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 15.431111,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 15.68,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 15.928889,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 16.177778,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 16.426667,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 16.675556,
+          "elevationFt": 112
+        },
+        {
+          "distanceKm": 16.924444,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 17.173333,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 17.422222,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 17.671111,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 17.92,
+          "elevationFt": 104
+        },
+        {
+          "distanceKm": 18.168889,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 18.417778,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 18.666667,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 18.915556,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 19.164444,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 19.413333,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 19.662222,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 19.911111,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 20.16,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 20.408889,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 20.657778,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 20.906667,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 21.155556,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 21.404444,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 21.653333,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 21.902222,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 22.151111,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 22.4,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 22.648889,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 22.897778,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 23.146667,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 23.395556,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 23.644444,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 23.893333,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 24.142222,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 24.391111,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 24.64,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 24.888889,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 25.137778,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 25.386667,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 25.635556,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 25.884444,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 26.133333,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 26.382222,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 26.631111,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 26.88,
+          "elevationFt": 104
+        },
+        {
+          "distanceKm": 27.128889,
+          "elevationFt": 103
+        },
+        {
+          "distanceKm": 27.377778,
+          "elevationFt": 104
+        },
+        {
+          "distanceKm": 27.626667,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 27.875556,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 28.124444,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 28.373333,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 28.622222,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 28.871111,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 29.12,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 29.368889,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 29.617778,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 29.866667,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 30.115556,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 30.364444,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 30.613333,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 30.862222,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 31.111111,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 31.36,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 31.608889,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 31.857778,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 32.106667,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 32.355556,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 32.604444,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 32.853333,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 33.102222,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 33.351111,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 33.6,
+          "elevationFt": 108
+        }
+      ]
+    }
+  }
+]
