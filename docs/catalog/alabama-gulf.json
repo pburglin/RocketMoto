@@ -1,0 +1,786 @@
+[
+  {
+    "state": "US-AL",
+    "highway": "US 90 and AL 188",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Grand Bay and Bayou La Batre",
+    "start": {
+      "lat": 30.52218,
+      "lng": -88.209982
+    },
+    "via": [
+      {
+        "lat": 30.478939,
+        "lng": -88.336635
+      }
+    ],
+    "end": {
+      "lat": 30.362831,
+      "lng": -88.114753
+    },
+    "description": "Take US 90 west from the Theodore area to Grand Bay. Turn south on AL 188 and follow the Coastal Connection through the fishing community of Bayou La Batre toward Coden.",
+    "accessNote": "Keep the Grand Bay waypoint to stay on US 90. Follow AL 188 signs at the Irvington–Bayou La Batre Highway roundabout. The ride ends at Dauphin Island Parkway before the island crossing. Check ALGO Traffic for closures before departure.",
+    "sources": [
+      "https://greatmotorcycleroads.com/alabama-motorcycle-roads/best-motorcycle-rides-near-mobile/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://algotraffic.com/",
+      "https://alabamascoastalconnection.com/itineraries/connecting-with-the-land-and-the-sea/daily-itinerary/",
+      "https://www.aaroads.com/guides/us-090-east-mobile-al",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Bayou-la-batre-shrimp-boats.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Bayou-la-batre-shrimp-boats.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Bayou-la-batre-shrimp-boats.jpg",
+        "attribution": "Carlton Ward Jr.",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Shrimp boats in Bayou La Batre harbor — Carlton Ward Jr., Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Coden, AL.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Coden%2C_AL.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Coden%2C_AL.jpg",
+        "attribution": "ClayJar.com",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Shoreline near Coden, off the highway — ClayJar.com, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 42.11,
+    "durationMinutes": 45,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "sjhyDjokyO^hA`BfEDHxAzCfFxJr@pAhEjIbDhGnA~BlJrQTb@vEtJTd@fD~G|@nBDLHLBFd@z@zEdJ~@rBr@~AFJDJJTb@fAfDlJxBdGFVfBxGH`@f@nB|@tDpBdIlEpQvAzFx@dDNn@DPv@fD@B`A`FxA`It@~DPvADl@D|@?fAAf@?\\MhG?x@FlA@TJx@Jx@Hb@zAlIHb@Jf@Nv@`@~Bn@jD\\dBBHXnADNNh@Pf@Tl@^~@Rb@Tj@dAfCdAbCVl@jAvC|@fCd@bBfFpXJf@~CxPpG|\\vC`Px@hEjErUvIxd@vB|KhBvJlCxNzA|Ij@zDdFp]rCzQPlArF|^f@fDd@lC`@lCl@fEz@`GLr@`BlKHh@Nz@VbB@Hn@~CR~@ZdAzAbGn@~BBHn@|BTv@VdArAhFl@nCj@jCFVzAzGzDbOPv@Pt@z@|D`@dBjAtExAtFBNL`@DPZtADPVlAh@`Cl@hCXdAt@pCpAe@f@QvBc@f@IdAG|@AFAdCBpDDb@@R?nABrA@`IBAiFAgF?m@AqE?_EAyEAoD?wD?iC?u@?gB?}B@}C?iG@u@?cC@wH@oD@mD@wG?qC?a@?mA?wEAcB?WAgS?{@?uD@yCDyBDqAFk@Ly@ZeA\\}@f@{@V]\\i@`CiDd@m@x@qAl@u@j@w@l@}@nAmBdBkCtCaEPWBGDGx@kAfAcB`@m@|BgDZc@jBwCx@mA`AuA?A|@oA|CwE|@wA^i@Xe@r@cAnBoCfJeNz@qAn@_AHM~@uAxDwFp@aAvB_D`AyAb@q@`BgCdA}AfAaB`CoDFIf@u@jBoCl@_AnBuCf@s@lBuCdBiCpB{CnAgB`BaC^g@jBoCLSfBmCjAgBpBwCt@cAb@w@T]tBuCR[PY^o@hAaBLS`A{AfCiEXe@P[Vc@FKDG|@_B^q@h@{@lCsEFI|BoDHMtAcCt@qAv@sApC_Fb@o@HQR_@jAoBlAqBdEaHTa@jAmB~@aBlAwBz@qA~@cBvAeCfAmBrA}BFKdBwC`AaBtC{Ej@aApCoEdD_GvA}B|@{Ax@qAnAkBpA{BbAiBr@mAr@uAdH_LhBsCz@iBVcAFg@B[LYTy@Nc@DAHCBCDE@Gj@]NMRUf@Yx@WlAYlB_@nAOp@Mv@MlDi@dBOxCWbBKHApAI@?nAIRAvAEnCIvAApACH?hAEx@Ch@?r@?pAFL?T@fAHd@Df@Jr@Lf@NPFZF`@JZHfBb@`ATHB`ATfAXdAVx@Rj@LZHfATjFxApA`@NDd@N\\JnAf@fBn@dA`@fA`@FBVJdDjA|@Vt@NdAHnBJ`ACv@Gx@GhC]tBSz@C`@Fh@ZDBZXFD`BlATN\\HZB\\A|Cq@lFqA~Bi@XGvA]\\Iz@UVGHCNCHCTGlBc@b@M`EaAbEw@vAY`ASr@M`@IdAQv@Sn@OjA[rBs@DCdBs@lAe@JELE|@[dBm@pBo@l@QFCrEwApKgDlFgB`@Mb@WlA_A|@u@HMrAoBl@{@^o@P[`C_Et@oAh@{@FO^}@LYPg@Lc@Lg@R{@tA{Gr@oC^iBvAkHbA{E`@kBTcAvA_Hz@iEhBeJnAcGXwAn@kCn@_EbAuGJuAD{@DeA?{@?_ACmDCcCCeCA}@?sC?]?}AEwEAmAI{LEaG?yCCkCC_EIiHAwBGqNIiLQ_ZA}EYa`@c@iw@CyEGwGIwSQkSE_I?[Qia@GcRBkAFgAH_AJs@ViA\\kAf@mAd@}@f@{@^g@^c@x@}@f@k@|@eAhFmGzAiB~@yAr@oAf@gADMFQn@sBHk@DQ^{Al@}BPo@nBiHtAiFV_APw@xAmFl@wB|CsL|@aD~ByIzAqFbEqOr@uCJ_@VaA\\qAv@wClCoJXeAv@eDj@wB~AmGPs@lCsJ^sAvBoHt@uChBeHPi@^iBPcAJ{@DYNmC@u@DeB@}H?}@?gD?aC?g@@cD@{A@gE?[@iD?qB?_@?q@?kA?[D@",
+      "distanceKm": 42.11,
+      "durationMinutes": 45
+    },
+    "details": {
+      "state": "US-AL",
+      "highway": "US 90 and AL 188",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Grand Bay and Bayou La Batre",
+      "subtitle": "Coastal Connection via the shrimp fleet at Bayou La Batre",
+      "region": "Southwest Alabama",
+      "roadNotes": "Keep the Grand Bay waypoint to stay on US 90. Follow AL 188 signs at the Irvington–Bayou La Batre Highway roundabout. The ride ends at Dauphin Island Parkway before the island crossing. Check ALGO Traffic for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 30.52218,
+          "lng": -88.209982
+        },
+        {
+          "lat": 30.478939,
+          "lng": -88.336635
+        },
+        {
+          "lat": 30.362831,
+          "lng": -88.114753
+        }
+      ],
+      "sources": [
+        "https://greatmotorcycleroads.com/alabama-motorcycle-roads/best-motorcycle-rides-near-mobile/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://algotraffic.com/",
+        "https://alabamascoastalconnection.com/itineraries/connecting-with-the-land-and-the-sea/daily-itinerary/",
+        "https://www.aaroads.com/guides/us-090-east-mobile-al",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 90 west of Theodore",
+      "endName": "AL 193 at Dauphin Island Parkway",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 0.249172,
+          "elevationFt": 98
+        },
+        {
+          "distanceKm": 0.498343,
+          "elevationFt": 91
+        },
+        {
+          "distanceKm": 0.747515,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 0.996686,
+          "elevationFt": 95
+        },
+        {
+          "distanceKm": 1.245858,
+          "elevationFt": 102
+        },
+        {
+          "distanceKm": 1.49503,
+          "elevationFt": 121
+        },
+        {
+          "distanceKm": 1.744201,
+          "elevationFt": 103
+        },
+        {
+          "distanceKm": 1.993373,
+          "elevationFt": 114
+        },
+        {
+          "distanceKm": 2.242544,
+          "elevationFt": 121
+        },
+        {
+          "distanceKm": 2.491716,
+          "elevationFt": 133
+        },
+        {
+          "distanceKm": 2.740888,
+          "elevationFt": 134
+        },
+        {
+          "distanceKm": 2.990059,
+          "elevationFt": 131
+        },
+        {
+          "distanceKm": 3.239231,
+          "elevationFt": 127
+        },
+        {
+          "distanceKm": 3.488402,
+          "elevationFt": 130
+        },
+        {
+          "distanceKm": 3.737574,
+          "elevationFt": 131
+        },
+        {
+          "distanceKm": 3.986746,
+          "elevationFt": 131
+        },
+        {
+          "distanceKm": 4.235917,
+          "elevationFt": 132
+        },
+        {
+          "distanceKm": 4.485089,
+          "elevationFt": 134
+        },
+        {
+          "distanceKm": 4.73426,
+          "elevationFt": 136
+        },
+        {
+          "distanceKm": 4.983432,
+          "elevationFt": 133
+        },
+        {
+          "distanceKm": 5.232604,
+          "elevationFt": 131
+        },
+        {
+          "distanceKm": 5.481775,
+          "elevationFt": 129
+        },
+        {
+          "distanceKm": 5.730947,
+          "elevationFt": 129
+        },
+        {
+          "distanceKm": 5.980118,
+          "elevationFt": 127
+        },
+        {
+          "distanceKm": 6.22929,
+          "elevationFt": 128
+        },
+        {
+          "distanceKm": 6.478462,
+          "elevationFt": 129
+        },
+        {
+          "distanceKm": 6.727633,
+          "elevationFt": 128
+        },
+        {
+          "distanceKm": 6.976805,
+          "elevationFt": 128
+        },
+        {
+          "distanceKm": 7.225976,
+          "elevationFt": 128
+        },
+        {
+          "distanceKm": 7.475148,
+          "elevationFt": 127
+        },
+        {
+          "distanceKm": 7.72432,
+          "elevationFt": 128
+        },
+        {
+          "distanceKm": 7.973491,
+          "elevationFt": 124
+        },
+        {
+          "distanceKm": 8.222663,
+          "elevationFt": 120
+        },
+        {
+          "distanceKm": 8.471834,
+          "elevationFt": 113
+        },
+        {
+          "distanceKm": 8.721006,
+          "elevationFt": 98
+        },
+        {
+          "distanceKm": 8.970178,
+          "elevationFt": 92
+        },
+        {
+          "distanceKm": 9.219349,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 9.468521,
+          "elevationFt": 99
+        },
+        {
+          "distanceKm": 9.717692,
+          "elevationFt": 104
+        },
+        {
+          "distanceKm": 9.966864,
+          "elevationFt": 102
+        },
+        {
+          "distanceKm": 10.216036,
+          "elevationFt": 104
+        },
+        {
+          "distanceKm": 10.465207,
+          "elevationFt": 99
+        },
+        {
+          "distanceKm": 10.714379,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 10.96355,
+          "elevationFt": 78
+        },
+        {
+          "distanceKm": 11.212722,
+          "elevationFt": 102
+        },
+        {
+          "distanceKm": 11.461893,
+          "elevationFt": 104
+        },
+        {
+          "distanceKm": 11.711065,
+          "elevationFt": 90
+        },
+        {
+          "distanceKm": 11.960237,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 12.209408,
+          "elevationFt": 78
+        },
+        {
+          "distanceKm": 12.45858,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 12.707751,
+          "elevationFt": 89
+        },
+        {
+          "distanceKm": 12.956923,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 13.206095,
+          "elevationFt": 94
+        },
+        {
+          "distanceKm": 13.455266,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 13.704438,
+          "elevationFt": 103
+        },
+        {
+          "distanceKm": 13.953609,
+          "elevationFt": 103
+        },
+        {
+          "distanceKm": 14.202781,
+          "elevationFt": 97
+        },
+        {
+          "distanceKm": 14.451953,
+          "elevationFt": 101
+        },
+        {
+          "distanceKm": 14.701124,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 14.950296,
+          "elevationFt": 103
+        },
+        {
+          "distanceKm": 15.199467,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 15.448639,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 15.697811,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 15.946982,
+          "elevationFt": 97
+        },
+        {
+          "distanceKm": 16.196154,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 16.445325,
+          "elevationFt": 103
+        },
+        {
+          "distanceKm": 16.694497,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 16.943669,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 17.19284,
+          "elevationFt": 108
+        },
+        {
+          "distanceKm": 17.442012,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 17.691183,
+          "elevationFt": 94
+        },
+        {
+          "distanceKm": 17.940355,
+          "elevationFt": 102
+        },
+        {
+          "distanceKm": 18.189527,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 18.438698,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 18.68787,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 18.937041,
+          "elevationFt": 104
+        },
+        {
+          "distanceKm": 19.186213,
+          "elevationFt": 102
+        },
+        {
+          "distanceKm": 19.435385,
+          "elevationFt": 100
+        },
+        {
+          "distanceKm": 19.684556,
+          "elevationFt": 100
+        },
+        {
+          "distanceKm": 19.933728,
+          "elevationFt": 99
+        },
+        {
+          "distanceKm": 20.182899,
+          "elevationFt": 97
+        },
+        {
+          "distanceKm": 20.432071,
+          "elevationFt": 96
+        },
+        {
+          "distanceKm": 20.681243,
+          "elevationFt": 86
+        },
+        {
+          "distanceKm": 20.930414,
+          "elevationFt": 85
+        },
+        {
+          "distanceKm": 21.179586,
+          "elevationFt": 91
+        },
+        {
+          "distanceKm": 21.428757,
+          "elevationFt": 90
+        },
+        {
+          "distanceKm": 21.677929,
+          "elevationFt": 90
+        },
+        {
+          "distanceKm": 21.927101,
+          "elevationFt": 93
+        },
+        {
+          "distanceKm": 22.176272,
+          "elevationFt": 87
+        },
+        {
+          "distanceKm": 22.425444,
+          "elevationFt": 84
+        },
+        {
+          "distanceKm": 22.674615,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 22.923787,
+          "elevationFt": 84
+        },
+        {
+          "distanceKm": 23.172959,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 23.42213,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 23.671302,
+          "elevationFt": 63
+        },
+        {
+          "distanceKm": 23.920473,
+          "elevationFt": 58
+        },
+        {
+          "distanceKm": 24.169645,
+          "elevationFt": 60
+        },
+        {
+          "distanceKm": 24.418817,
+          "elevationFt": 41
+        },
+        {
+          "distanceKm": 24.667988,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 24.91716,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 25.166331,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 25.415503,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 25.664675,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 25.913846,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 26.163018,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 26.412189,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 26.661361,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 26.910533,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 27.159704,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 27.408876,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 27.658047,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 27.907219,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 28.156391,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 28.405562,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 28.654734,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 28.903905,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 29.153077,
+          "elevationFt": 43
+        },
+        {
+          "distanceKm": 29.402249,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 29.65142,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 29.900592,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 30.149763,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 30.398935,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 30.648107,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 30.897278,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 31.14645,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 31.395621,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 31.644793,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 31.893964,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 32.143136,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 32.392308,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 32.641479,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 32.890651,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 33.139822,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 33.388994,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 33.638166,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 33.887337,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 34.136509,
+          "elevationFt": 12
+        },
+        {
+          "distanceKm": 34.38568,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 34.634852,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 34.884024,
+          "elevationFt": 12
+        },
+        {
+          "distanceKm": 35.133195,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 35.382367,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 35.631538,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 35.88071,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 36.129882,
+          "elevationFt": 12
+        },
+        {
+          "distanceKm": 36.379053,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 36.628225,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 36.877396,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 37.126568,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 37.37574,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 37.624911,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 37.874083,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 38.123254,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 38.372426,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 38.621598,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 38.870769,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 39.119941,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 39.369112,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 39.618284,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 39.867456,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 40.116627,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 40.365799,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 40.61497,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 40.864142,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 41.113314,
+          "elevationFt": 16
+        },
+        {
+          "distanceKm": 41.362485,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 41.611657,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 41.860828,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 42.11,
+          "elevationFt": 20
+        }
+      ]
+    }
+  }
+]
