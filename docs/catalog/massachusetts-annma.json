@@ -1,0 +1,550 @@
+[
+  {
+    "state": "US-MA",
+    "highway": "MA 127A, MA 127 and MA 128",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Cape Ann coastal loop from Gloucester",
+    "start": {
+      "lat": 42.6172432,
+      "lng": -70.6490346
+    },
+    "via": [
+      {
+        "lat": 42.636653,
+        "lng": -70.607154
+      },
+      {
+        "lat": 42.671357,
+        "lng": -70.62306
+      },
+      {
+        "lat": 42.685034,
+        "lng": -70.64145
+      },
+      {
+        "lat": 42.677939,
+        "lng": -70.653518
+      },
+      {
+        "lat": 42.644494,
+        "lng": -70.672077
+      }
+    ],
+    "end": {
+      "lat": 42.6172432,
+      "lng": -70.6490346
+    },
+    "description": "Take Route 127A from East Main Street toward Rockport. Follow Route 127 north around the cape, then south through Lanesville. Return to Gloucester on Route 128 through the rotaries.",
+    "accessNote": "Expect pedestrians, coastal traffic and merging vehicles at the rotaries. Check Mass511 before departure. The loop starts at a junction. Arrange parking separately.",
+    "sources": [
+      "https://www.newenglandriders.org/route/cape-ann-north-shore-ride/",
+      "https://www.mass.gov/traffic-and-travel-information",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "2013 harbor Gloucester Massachusetts USA 8786853968.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/2013_harbor_Gloucester_Massachusetts_USA_8786853968.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2013_harbor_Gloucester_Massachusetts_USA_8786853968.jpg",
+        "attribution": "Steven Davy",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Gloucester harbor near the loop — Steven Davy, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "Rockport Granite Company building, July 2016.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Rockport_Granite_Company_building%2C_July_2016.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Rockport_Granite_Company_building%2C_July_2016.JPG",
+        "attribution": "Pi.1415926535",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Rockport Granite Company building — Pi.1415926535, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 25.66,
+    "durationMinutes": 30,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "wtbcGnsenLCg@CcBA]CwA?GAaB@a@Jq@BKVaAZiAPu@Ze@^q@RQS{@Kq@I}@EWg@iCOy@{A{HOu@Mm@ESAEUyAGcAKkBCs@Ko@AKONYDWDa@FOBe@J[FE@_BZWBI@E?Y@]A]Ca@GmAWc@O_@Ke@O[MWKMIWQQKm@e@a@c@Y]Sa@Yg@M[Sg@Qm@Qq@Ig@Ii@Ec@AMASCo@Am@Ai@BaADu@HyADeA@WBU@]\\uG@y@@g@CeACk@Ci@Kw@O{@Qy@Me@Uq@Ys@]}@IS_AeCGOi@yAYu@Ma@Wu@aCyHMc@Qc@GMKQUc@U[c@i@qA}A}EcGWUg@a@a@U[QSGME]Iu@Iq@?o@@S@eBJmAFcABWAQ?K?i@GUEWIk@Uo@]c@c@GGk@o@QWQ]Si@K]G]MaAA_@AKAc@@qAFyAD}@B{@@c@Ao@Eu@Eo@SsAe@_Bc@mAc@oAc@gAWs@Qg@o@eBe@oA]cACI]aAi@yACICCo@sAEIIOg@cAISWi@_@{@AEGQ_@_AK[Oe@Oe@Mi@Ma@Ie@G[?AUiAUmAScAIe@EUQ_ACIKi@Ki@Me@Qo@Qe@O[Sa@Wa@Wa@SWGI[][Ua@Ye@WGEWOe@Wc@UKGMKSOSQWUQUU[Q]Q]Oa@Oa@Me@Om@[_Ba@qBUgAOq@Oi@Qi@Q_@S]Wa@UYWWQOIGUQSKIESGMGKEa@Mg@Gi@GIAu@IA?i@E_@Ei@Gc@E_@Gg@Ik@Ki@MGA}@Sa@I[KKEOEYOWOWQ]Ye@_@GGGGMK]WCCAAOI]QIESIa@I_@I[AGAe@AE?g@Bm@Ha@Da@BQBc@@g@@??g@@W?G@o@B_@@WBK@[DE?i@HWBUDs@J_@FGBa@L[PSPC@U\\Yd@UXABOPWRQJ[Nq@RA?_@Lq@TA?c@L_@P[PYP[VWZ]`@U\\IPMXWl@Uf@GPKVEJQb@M^ELSp@Oj@Qv@ShAGb@It@K~AAL?@??Eh@APCZEd@IdAAJC\\Ej@K~@Gr@Gd@E`@Kl@Ib@CJKr@GZEZEZA`@Cf@Av@ARChA?DCt@?B?PC`@?NAl@?p@?`@Ah@?`@Af@Cl@?JAZC\\CPEVM^GHEFQNc@ZA@[RWRWTQPONMTKTAFQ`@K`@Od@ITGLw@jA]j@i@|@KPAB_@~@]p@KNCDY\\Yd@KJD`@DTFTLb@Tn@N`@JVJZBF?@HRd@hAFLj@bB@BDL`@jAHT@BZz@Pd@@F^`ADJBJdAnC@Db@lAp@hBj@xADNTn@X~@P`@NLMZa@lAy@zBk@vACFSl@Wv@Yn@MZMPMNIJKFGDYTSJQJo@Ze@FKBA?}@JYBmAZqA^{@Po@Dk@Dk@?YA[?U?WAa@G[Em@Mi@Ka@K]KWKSKSKUQq@s@]g@_@a@g@]m@Wg@Om@UYOWUQSUQOQe@]IAOAYC_@Ec@Gy@Ia@A]?SA[DWF[Ha@X]Z_@\\e@XYVQJSHSHYDI@a@@K?IAWAUEQEQK_@SUOYMe@Im@Q]Io@O}@Qo@Mg@KgASg@Ia@GyAWa@KYIYSUUe@w@IMSYc@q@OSCCKKOGOEQA_@?M@UHYFIBa@Ha@HC@y@PUDIB_@Lk@XWLGBa@R_@D[?a@AIAi@Au@@SFKHIHUT}@`AOPQVYHU?SAKAWA]?i@Jo@Na@B_@?i@A[AG?]@[DC@SJWJGDy@`@oAt@e@VIDWL_@NGB[NQFA@g@^URMHe@\\YRWJc@NA@q@\\_@`@MVKNSd@e@bA_@~@AFK^Qt@Kj@SdAGd@Ib@GXSn@Wv@Y|@Wv@EHc@t@YV[R[L]Rc@Tg@Ne@Jg@Hc@Bu@Nc@Je@PE@YRk@\\IFYPu@b@s@`@URSTGPEHK`@AFAFCNATAVC|@CfAAXCXCd@Ih@G^SbASr@Y|@Wv@_@|@[x@Sn@Sp@ETGVARAL?J?N?J@L@LDVBLDLBHXp@Xh@\\r@JPXl@^p@BDZl@d@z@Tb@Xd@j@~@V\\T\\\\d@LTJJJJJHJHNHTHNFTFTDVFRDRFLHLFJFHHLNJLJVLVPd@Tr@@F@BJ\\FZDZBZ@X@N?^@f@@J?TBTBNDLDLFNHJNJPJ`@\\JFNN\\`@f@h@`@h@RTNPNRPTjAjBh@|@R\\FLHHFFFDvBhAHHHHDHHJDH@BJVHRhBnEN\\Pf@Xz@n@zBd@dBLb@Rv@Nh@Tv@X|@\\`AVx@H^DVB`@@Z?b@?ZCx@AZAVCTEVEZKd@]xACLCLE^Cp@Ch@AZ?Z?b@@n@@\\Bb@BR@NNHf@Z`@ZHJFHDHBHBL@LDvB@b@LpBFz@@NBL@FBFBFBBBBDFFDr@f@FDFDLTL^L^N`@LZJTJNHJFFFFHFHDJBLBL@TDB?F@JBPHRJb@RxAn@h@TNHPJXVh@f@b@b@LLj@d@t@l@XXNLZ`@f@h@BDLLZXf@^VPPHRF\\JjA`@TJtAr@vCdB~@j@@@zA~@v@\\dAb@xB`Af@TD@LFd@Rl@XnAn@HDx@b@bAf@`@PVHZJJBNDH@H@N?N@\\Ax@?D?XDNFFBTNFFFFJLRVRVPXTXVXd@f@j@n@`@d@\\XXNh@Zn@ZTJRHRHZFNBPFPFBBDDBDHPj@rAX`@FFHBFDD@H@F@F?HA`AIf@GJ@F@LHJHHNLV\\x@HHJLVXf@ZLJjAj@vAl@p@Zv@\\pAf@VHVHp@Jf@JbGz@fE~@ZHh@L`@Fd@FH@P?VBN@RAPAf@IBATGPIPIHERIVONIXODCFETONKNMdAqAhAoAJK@ALI@ANINGNCRAP?D@L@LBFB\\LrBr@pC`AZLnBh@d@NhCv@vATl@@n@CNC\\EjAg@d@[XQr@c@z@g@VMnAm@x@]JG~@k@f@[lAs@pBiA|@i@xAs@TIZ?N?XFl@^PXN\\LPLPPTbA`At@f@JDJF@@rAp@b@TXHPD\\FbAHN@VD^Ln@VrAn@hAj@`A^XDN@n@F^H|BhANH~A|APPHDRN^Pb@PJFTFRFPBn@FPBnC|@NRPVLPTTv@\\RNTRJPNVJZDVBnA@l@@VFXDTPd@Zh@Xd@FHPRNJLH^LVBD?~@HR?hA?R@XDPDPHPHhAn@d@JtBZVD`@NTNn@\\v@^jCrARLbAVR@B?\\@n@IHAPCz@YRMXWVYRUxAaBJKDERWPSPSdAoATWNQRUp@s@n@q@t@_Ar@cAX]\\g@JOr@UVCPBRFPFLPPPTHH@L@LALENILKJOBEDMBK@IBM?M@WE]ESIUMOOOOGOCSSEICGCGCIEUIc@gCwQs@eFu@gFGc@qA}Iq@}E[gCa@sDSsBC[Iw@SmCCe@?O@WBSFYJ]Tg@DIHMDIJ]H_@Dc@?[Cg@Ga@I[MUS[QOIGYi@MYG[Mm@IeA@{@By@DcAFy@NiB^gD\\uBr@kDl@yBf@eBl@}AfBsDxOaV\\a@TUNMTMTMRGRERCj@GPAL?RDrEj@r@LZB\\@L?PANC",
+      "distanceKm": 25.66,
+      "durationMinutes": 30
+    },
+    "details": {
+      "state": "US-MA",
+      "highway": "MA 127A, MA 127 and MA 128",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Cape Ann coastal loop from Gloucester",
+      "subtitle": "Rockport and the granite coast on Routes 127A and 127",
+      "region": "Cape Ann",
+      "roadNotes": "Expect pedestrians, coastal traffic and merging vehicles at the rotaries. Check Mass511 before departure. The loop starts at a junction. Arrange parking separately.",
+      "waypoints": [
+        {
+          "lat": 42.6172432,
+          "lng": -70.6490346
+        },
+        {
+          "lat": 42.636653,
+          "lng": -70.607154
+        },
+        {
+          "lat": 42.671357,
+          "lng": -70.62306
+        },
+        {
+          "lat": 42.685034,
+          "lng": -70.64145
+        },
+        {
+          "lat": 42.677939,
+          "lng": -70.653518
+        },
+        {
+          "lat": 42.644494,
+          "lng": -70.672077
+        },
+        {
+          "lat": 42.6172432,
+          "lng": -70.6490346
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/cape-ann-north-shore-ride/",
+        "https://www.mass.gov/traffic-and-travel-information",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Route 127A at Route 128 in Gloucester",
+      "endName": "Route 127A at Route 128 in Gloucester",
+      "direction": "loop",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 0.249126,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 0.498252,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 0.747379,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 0.996505,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 1.245631,
+          "elevationFt": 18
+        },
+        {
+          "distanceKm": 1.494757,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 1.743883,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 1.99301,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 2.242136,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 2.491262,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 2.740388,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 2.989515,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 3.238641,
+          "elevationFt": 35
+        },
+        {
+          "distanceKm": 3.487767,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 3.736893,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 3.986019,
+          "elevationFt": 18
+        },
+        {
+          "distanceKm": 4.235146,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 4.484272,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 4.733398,
+          "elevationFt": 41
+        },
+        {
+          "distanceKm": 4.982524,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 5.23165,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 5.480777,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 5.729903,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 5.979029,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 6.228155,
+          "elevationFt": 66
+        },
+        {
+          "distanceKm": 6.477282,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 6.726408,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 6.975534,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 7.22466,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 7.473786,
+          "elevationFt": 63
+        },
+        {
+          "distanceKm": 7.722913,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 7.972039,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 8.221165,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 8.470291,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 8.719417,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 8.968544,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 9.21767,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 9.466796,
+          "elevationFt": 60
+        },
+        {
+          "distanceKm": 9.715922,
+          "elevationFt": 41
+        },
+        {
+          "distanceKm": 9.965049,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 10.214175,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 10.463301,
+          "elevationFt": 47
+        },
+        {
+          "distanceKm": 10.712427,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 10.961553,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 11.21068,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 11.459806,
+          "elevationFt": 39
+        },
+        {
+          "distanceKm": 11.708932,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 11.958058,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 12.207184,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 12.456311,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 12.705437,
+          "elevationFt": 103
+        },
+        {
+          "distanceKm": 12.954563,
+          "elevationFt": 85
+        },
+        {
+          "distanceKm": 13.203689,
+          "elevationFt": 44
+        },
+        {
+          "distanceKm": 13.452816,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 13.701942,
+          "elevationFt": 37
+        },
+        {
+          "distanceKm": 13.951068,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 14.200194,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 14.44932,
+          "elevationFt": 58
+        },
+        {
+          "distanceKm": 14.698447,
+          "elevationFt": 91
+        },
+        {
+          "distanceKm": 14.947573,
+          "elevationFt": 104
+        },
+        {
+          "distanceKm": 15.196699,
+          "elevationFt": 87
+        },
+        {
+          "distanceKm": 15.445825,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 15.694951,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 15.944078,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 16.193204,
+          "elevationFt": 18
+        },
+        {
+          "distanceKm": 16.44233,
+          "elevationFt": 46
+        },
+        {
+          "distanceKm": 16.691456,
+          "elevationFt": 48
+        },
+        {
+          "distanceKm": 16.940583,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 17.189709,
+          "elevationFt": 55
+        },
+        {
+          "distanceKm": 17.438835,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 17.687961,
+          "elevationFt": 40
+        },
+        {
+          "distanceKm": 17.937087,
+          "elevationFt": 28
+        },
+        {
+          "distanceKm": 18.186214,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 18.43534,
+          "elevationFt": 46
+        },
+        {
+          "distanceKm": 18.684466,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 18.933592,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 19.182718,
+          "elevationFt": 4
+        },
+        {
+          "distanceKm": 19.431845,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 19.680971,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 19.930097,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 20.179223,
+          "elevationFt": 48
+        },
+        {
+          "distanceKm": 20.42835,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 20.677476,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 20.926602,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 21.175728,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 21.424854,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 21.673981,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 21.923107,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 22.172233,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 22.421359,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 22.670485,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 22.919612,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 23.168738,
+          "elevationFt": 35
+        },
+        {
+          "distanceKm": 23.417864,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 23.66699,
+          "elevationFt": 86
+        },
+        {
+          "distanceKm": 23.916117,
+          "elevationFt": 105
+        },
+        {
+          "distanceKm": 24.165243,
+          "elevationFt": 119
+        },
+        {
+          "distanceKm": 24.414369,
+          "elevationFt": 132
+        },
+        {
+          "distanceKm": 24.663495,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 24.912621,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 25.161748,
+          "elevationFt": 44
+        },
+        {
+          "distanceKm": 25.410874,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 25.66,
+          "elevationFt": 17
+        }
+      ]
+    }
+  }
+]

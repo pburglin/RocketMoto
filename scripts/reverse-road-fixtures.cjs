@@ -17,6 +17,8 @@ module.exports = [
   ...require('../docs/catalog/kentucky-freedom.json'),
   ...require('../docs/catalog/kentucky-harlanky.json'),
   ...require('../docs/catalog/louisiana-boomla.json'),
+  ...require('../docs/catalog/massachusetts-mohawkma.json'),
+  ...require('../docs/catalog/massachusetts-annma.json'),
   ...require('../docs/catalog/louisiana-chicotla.json'),
   ...require('../docs/catalog/louisiana-bayoula.json'),
   ...require('../docs/catalog/louisiana-frenchla.json'),

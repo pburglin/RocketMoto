@@ -1,0 +1,285 @@
+[
+  {
+    "state": "US-MA",
+    "highway": "MA 23",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Berkshire Hills from Otis to Monterey",
+    "start": {
+      "lat": 42.195144,
+      "lng": -73.093133
+    },
+    "via": [],
+    "end": {
+      "lat": 42.1793541,
+      "lng": -73.2124336
+    },
+    "description": "Leave Route 8 in Otis and head west on Route 23. Follow the wooded bends into Monterey and finish at Tyringham Road.",
+    "accessNote": "Check Mass511 for road conditions and watch for turning traffic in the villages. Plan parking away from both junctions.",
+    "sources": [
+      "https://ridermagazine.com/dead-reckoning-touring-western-massachusetts/",
+      "https://www.mass.gov/traffic-and-travel-information",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Captain John Brewer House.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Captain_John_Brewer_House.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Captain_John_Brewer_House.JPG",
+        "attribution": "Crepoudutnysusa",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Captain John Brewer House in Monterey — Crepoudutnysusa, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "West Branch Farmington River, Otis MA.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/West_Branch_Farmington_River%2C_Otis_MA.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:West_Branch_Farmington_River%2C_Otis_MA.jpg",
+        "attribution": "John Phelan",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "West Branch Farmington River in Otis, south of the start — John Phelan, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 11.35,
+    "durationMinutes": 13,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "sfp`G`_c}LAL?LALEPEPGNOZKPCFOXSb@Qd@Qd@Of@Qd@Mh@EPAFGZEXG`@Gb@E`@Gj@Gf@Ip@Gh@K|@Gv@Gh@Gv@MpAQvBGl@El@Gl@Gd@Ef@Ef@CZEZCZCVEVETEREPEPKZAFGRIXK\\I\\KZIVIVGTKXIXKXK`@M^K^I\\I\\I\\IZG\\GZI|@E`AEtAAlACvBCzBC|AG`BGx@ANOdBe@dFO|AM|AOxAOjB?x@@v@Hx@LdAL|@TjALz@Nl@Pf@DNRd@`ArBt@vAv@~Av@zAn@hAb@n@VZ^Z^TRJ`@P`@Pl@Nf@Tf@T~@n@h@b@f@h@`@f@f@n@t@x@n@~@n@jAl@`Ah@~@FNP`@Vx@Jd@Jz@?j@EpAEr@Ip@Kv@Gh@UrAUhAYpA_@`BCNMl@K~@Ab@?p@Bh@Df@Jb@P`APv@h@~BZ~An@`Eb@|CHl@Fd@RlBJvADrA?v@?fACz@An@AtAA`@?p@AVAz@AxAAxAArAAnAAnADtAPhA\\bAf@z@n@j@t@Zt@Nf@DR@v@Bx@Hp@Nn@\\l@t@l@v@l@x@l@v@HL^h@n@x@l@z@l@r@FF\\`@l@t@p@x@p@v@l@t@j@t@h@v@j@v@n@t@n@`Al@~@^h@LRPXVf@b@hAVfAX`AJ\\Ld@\\z@HRb@v@j@n@h@b@j@\\p@b@r@b@`@Xv@f@p@p@n@bAZ|@BJ^rA\\lAXjAZpAXpAFd@Hh@JpAF|A?HB~@?J?H@rAG~AIrAE`@Cf@EnAClA?HClAEbA?JA`AAZ?`A?ZDzAFzA@xAAtAEvACzAEvAC`BCxACzABbET`FBt@j@bDl@pCtAdGbBdH~DjMX~@ZhApChJDNnBxJxAhFdBhEl@h@hEbChDjA^\\Th@J~@IvG@V@dDp@tEDdAInKR~LCx@gCdISdAy@`MqAhMiArLMpACNK|@M`AALShAOdAOr@Kh@EPWlAUfAQ`AWnAUhAERYxAUjAS`BM`BC^Gz@KvAKjBKzAKvAKjBKvAGnAKtAIlACRKdBCPALCPEPo@fAy@bAw@jAi@jAc@dBUvA]tBY~AYfBCV",
+      "distanceKm": 11.35,
+      "durationMinutes": 13
+    },
+    "details": {
+      "state": "US-MA",
+      "highway": "MA 23",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Berkshire Hills from Otis to Monterey",
+      "subtitle": "A short ride through the southern Berkshires on Route 23",
+      "region": "Southern Berkshires",
+      "roadNotes": "Check Mass511 for road conditions and watch for turning traffic in the villages. Plan parking away from both junctions.",
+      "waypoints": [
+        {
+          "lat": 42.195144,
+          "lng": -73.093133
+        },
+        {
+          "lat": 42.1793541,
+          "lng": -73.2124336
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/dead-reckoning-touring-western-massachusetts/",
+        "https://www.mass.gov/traffic-and-travel-information",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Route 23 at Route 8 in Otis",
+      "endName": "Route 23 at Tyringham Road in Monterey",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 1226
+        },
+        {
+          "distanceKm": 0.246739,
+          "elevationFt": 1236
+        },
+        {
+          "distanceKm": 0.493478,
+          "elevationFt": 1251
+        },
+        {
+          "distanceKm": 0.740217,
+          "elevationFt": 1295
+        },
+        {
+          "distanceKm": 0.986957,
+          "elevationFt": 1335
+        },
+        {
+          "distanceKm": 1.233696,
+          "elevationFt": 1395
+        },
+        {
+          "distanceKm": 1.480435,
+          "elevationFt": 1428
+        },
+        {
+          "distanceKm": 1.727174,
+          "elevationFt": 1436
+        },
+        {
+          "distanceKm": 1.973913,
+          "elevationFt": 1420
+        },
+        {
+          "distanceKm": 2.220652,
+          "elevationFt": 1440
+        },
+        {
+          "distanceKm": 2.467391,
+          "elevationFt": 1510
+        },
+        {
+          "distanceKm": 2.71413,
+          "elevationFt": 1525
+        },
+        {
+          "distanceKm": 2.96087,
+          "elevationFt": 1489
+        },
+        {
+          "distanceKm": 3.207609,
+          "elevationFt": 1494
+        },
+        {
+          "distanceKm": 3.454348,
+          "elevationFt": 1522
+        },
+        {
+          "distanceKm": 3.701087,
+          "elevationFt": 1562
+        },
+        {
+          "distanceKm": 3.947826,
+          "elevationFt": 1560
+        },
+        {
+          "distanceKm": 4.194565,
+          "elevationFt": 1556
+        },
+        {
+          "distanceKm": 4.441304,
+          "elevationFt": 1529
+        },
+        {
+          "distanceKm": 4.688043,
+          "elevationFt": 1494
+        },
+        {
+          "distanceKm": 4.934783,
+          "elevationFt": 1464
+        },
+        {
+          "distanceKm": 5.181522,
+          "elevationFt": 1442
+        },
+        {
+          "distanceKm": 5.428261,
+          "elevationFt": 1391
+        },
+        {
+          "distanceKm": 5.675,
+          "elevationFt": 1358
+        },
+        {
+          "distanceKm": 5.921739,
+          "elevationFt": 1380
+        },
+        {
+          "distanceKm": 6.168478,
+          "elevationFt": 1426
+        },
+        {
+          "distanceKm": 6.415217,
+          "elevationFt": 1475
+        },
+        {
+          "distanceKm": 6.661957,
+          "elevationFt": 1471
+        },
+        {
+          "distanceKm": 6.908696,
+          "elevationFt": 1484
+        },
+        {
+          "distanceKm": 7.155435,
+          "elevationFt": 1479
+        },
+        {
+          "distanceKm": 7.402174,
+          "elevationFt": 1474
+        },
+        {
+          "distanceKm": 7.648913,
+          "elevationFt": 1480
+        },
+        {
+          "distanceKm": 7.895652,
+          "elevationFt": 1519
+        },
+        {
+          "distanceKm": 8.142391,
+          "elevationFt": 1495
+        },
+        {
+          "distanceKm": 8.38913,
+          "elevationFt": 1461
+        },
+        {
+          "distanceKm": 8.63587,
+          "elevationFt": 1457
+        },
+        {
+          "distanceKm": 8.882609,
+          "elevationFt": 1424
+        },
+        {
+          "distanceKm": 9.129348,
+          "elevationFt": 1373
+        },
+        {
+          "distanceKm": 9.376087,
+          "elevationFt": 1363
+        },
+        {
+          "distanceKm": 9.622826,
+          "elevationFt": 1368
+        },
+        {
+          "distanceKm": 9.869565,
+          "elevationFt": 1392
+        },
+        {
+          "distanceKm": 10.116304,
+          "elevationFt": 1379
+        },
+        {
+          "distanceKm": 10.363043,
+          "elevationFt": 1354
+        },
+        {
+          "distanceKm": 10.609783,
+          "elevationFt": 1347
+        },
+        {
+          "distanceKm": 10.856522,
+          "elevationFt": 1327
+        },
+        {
+          "distanceKm": 11.103261,
+          "elevationFt": 1305
+        },
+        {
+          "distanceKm": 11.35,
+          "elevationFt": 1265
+        }
+      ],
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+    }
+  }
+]

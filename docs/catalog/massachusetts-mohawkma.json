@@ -1,0 +1,590 @@
+[
+  {
+    "state": "US-MA",
+    "highway": "MA 2",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Mohawk Trail from North Adams to Charlemont",
+    "start": {
+      "lat": 42.7020407,
+      "lng": -73.0961155
+    },
+    "via": [
+      {
+        "lat": 42.708552,
+        "lng": -73.063102
+      },
+      {
+        "lat": 42.640588,
+        "lng": -72.941583
+      }
+    ],
+    "end": {
+      "lat": 42.6280776,
+      "lng": -72.8701762
+    },
+    "description": "Climb east from North Adams on Route 2 through the Hairpin Turn. Continue through Florida and descend through Mohawk Trail State Forest toward the Deerfield River and Charlemont.",
+    "accessNote": "Expect a tight switchback and steep grades. Watch for traffic entering near the Hairpin Turn and check Mass511 for weather and roadwork before departure. Both ends mark junctions.",
+    "sources": [
+      "https://ridermagazine.com/dead-reckoning-touring-western-massachusetts/",
+      "https://www.mass.gov/traffic-and-travel-information",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "From Florida, MA (8118151298).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/From_Florida%2C_MA_%288118151298%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:From_Florida%2C_MA_(8118151298).jpg",
+        "attribution": "KimonBerlin",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "View from Florida, Massachusetts — KimonBerlin, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "Mohawk Park.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Mohawk_Park.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Mohawk_Park.jpg",
+        "attribution": "Elizabeth Thomsen",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Mohawk Park near Charlemont — Elizabeth Thomsen, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 28.99,
+    "durationMinutes": 37,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "wfscGvqc}LJWLUNSPSRSPQRUNUNWd@}@NYNUPUX]DETWTUd@c@ZYPQLONSNUV_@b@k@DIX_@LQBCJMJMBCJIt@y@NMDGVWNMNOROXUPQl@e@n@k@~@u@POXULKBCZWBCRQfA}@BCXWTUTWHKJMRYPYN[P[?A`@y@Ra@FKLST_@T[V[Za@Z[Z[ZYVUXUd@Wb@WtBkAXONIJEZQZM\\M^Kf@Mp@SLCLGNELILGLILKLKLKJMJK@AJMJOLQLOJQLSLSHQJUHQHQ@CDKFOBI@EFQDODQDQBQBSBQBSBS@Q@Q@O@Q?O@O?QAQ?SAQASASAUCSASCQEUGWESEQGSGWM_@GU}AaF_DeKsAkEy@oCQe@M[M[OWQYQUSWSSUSUQUQQMsDeC_@U]SYQOEMG[M_@MyBi@a@I]G[C[AY?u@?YAWAWEYIYIYKYKSMSOUQSSSSSOUOi@[gC_BaAo@[QUMSKUG[ISIQGQKQOQOu@q@]Y_Au@AAiEeDaAu@a@Y_@Y}B}AyEgDUQQQQQOUMWMYSi@M]QYq@gAMUO[]s@KSOSMOOMe@[SOUU[Y_@][W]U]UaAk@yBsAWOoAs@?AA?AAAA??AAA??AAA??AA?A?AA??AAA?A?AAA?A?A?C?A?A?A?A?A?A@A???A@A?A@??A@A??@A?A@?@A??@?@A@?@?@???@?@?@?@?@?@@@???@@@?B@B@TJNFPHHBB@D@\\JPBx@Nl@HVBPBPFTFj@T\\NLDNF^Jh@JPB~APb@FNBLDLD\\Rj@^NHNF^Lh@P\\HbB^~@ThAXp@PXH`@Hl@Ln@JbANPBd@FR@j@BR?T@TAV?n@En@Er@G\\C\\A`@@n@DNB^Df@J|A^\\HZDLBZBx@@Z?X?JAPEDATKTMHKHKHMN_@DMH]B]Di@DiAHcB?GHiB?AFwADqADq@BWFo@Lq@Nm@FWRm@FSJSHULUJSP]P[\\m@\\m@d@y@Xe@Ra@Pa@P_@HUFOPe@Pi@Pg@Le@Jg@Rw@`@iBViADOZuATaAP{@Ns@Je@Hc@F]Fa@Fg@D_@De@Bc@@k@?i@?i@Ao@Ck@Gi@OmAUgA_@}AGUQk@Me@EQu@kC[kAi@oBUaASeAUwAGq@KeACc@EcA?ICm@GcFA{BAmBEmB?O?sCAgBAkCAsBCuEAiD?e@CiCAqBCwG@_CB}A@c@BgAR}F?MBq@HwBB_AP}EHgANyA@GRmAVoA\\oAb@qAb@_AFMr@qAd@s@h@q@fAmA|AcBtAyAh@e@l@e@jAw@bGuDbBoAzAoAlA}@n@s@R]FMF[Fa@Be@@k@BgABa@@SD]J]JWJQVSROl@Ub@Qt@c@h@[|@m@`By@p@WrAa@pAc@x@]zCuAl@UZK`@G\\A^?XHb@Pp@X^Jd@D\\?jDa@|@IjCIb@I`@Kb@YtAcA`@Yf@UrAi@n@Y\\WLMT]Vg@j@oAf@aAZc@TSPMZQRKr@QPCj@GvCQtAUbA[fAg@jAc@x@Qp@K\\EhBORAd@@d@Dx@T|@`@ZLX@P@PC^I^Qj@YZSl@_@n@a@z@m@r@k@f@a@f@g@`@]`@_@RSRWTSPUV]PWRYPYf@q@v@mANULOJOLMLKJINKNIXOVO`@S`Ae@t@_@v@_@nHqDxAu@vAs@fAi@hAi@hAk@\\Qv@a@B?z@e@^Q\\S\\S\\U|@m@\\UTSTQTSRSRWLSRWVc@Xe@Xk@~A_DRc@Tc@T_@Va@j@}@jAkBhBwCx@oA^m@T_@R[T[RWT[VYZ]t@y@Z[NOJKJKNKNMNININGNGRIPGj@QNGLGPGNKPKPODELKTQz@w@|@y@~@}@fAcAf@e@XY\\YZU\\WRMLKNMJKLMLQLULUJUTk@Rc@JULUR]T]V[X[VYTUVUTQXWXSn@c@n@e@dAu@n@c@d@[\\U\\W`@Yd@_@`@[XWTUZ[TWNQNSNWNW^o@HOJOJMLKLKNKPIPGRGVGf@Mh@K~@QfAUd@Kj@O^K\\MZMnBw@lBw@PIRGPERERCPAN?|@AP?NCPAPENEPKNKPQPQh@k@RUPSPURURYLSJQLUJUJYHWJUFOHOLQHOLQJOJQHOHQFQDQDQBQ@O?QAOAOCOCOEOGKIQKQGMIOEOCMCOAOAQAQ?W@SBUD[F[F[ReALm@Jc@Ji@He@F]F_@Da@LaAD_@FYF[F[HUHUHYN_@N[L[Ti@LWLWLSLSLQLOPOz@w@XWZ[|@{@TWTYX]V[V]TYV[VYTSt@u@d@c@^_@Z[Z[TYV[X_@RWVYTWjAoANQJOJOHQDODSBSBU?W?UCYCUEQGQGQIOKMKIMK_Ag@a@SOKOMMKMQKQKUIUGYEWC[?[?]B]F[HYHUNWNUPSRSRSTUVUTUVUTSRQPQPONQPQNQPSLWNYHWHYF[DYB]@]@_@A_@C[G_@Ga@G_@y@kEG[GYIUIUKSMSMUOQOMSMMGECWKWIWIWGUGUGUEUGSCWEWCU?S@SDQDSHSHULsAt@OJOHODKDODOBM@O?Q?S?QCMCSESGUGSGSISIOGOGQIMKMIMKKMKOMSMUMUMYOYMYMWMYMUMUMSMQMQOOOOQOOKQKSKSISGSGOIOIQKOMOOMOMSMSOUMUKUKUMWKWKYIYIYE[GYC[C[A]?_@?a@@c@@c@@g@?e@@[?Y?o@Aq@Aw@Aq@Aw@Aw@Ay@A{@A_@?YAq@Cq@Aq@Cc@A_@Ca@Ca@CSASAUAU?W@U?U@WBYDg@Dk@Fc@De@Dk@Dg@Dg@Fm@Dm@Bo@Du@Du@Bc@Ba@@W?W@W?W?U?QAMCOCOCOCMGOEMIOGMKMKM}AaBQQOSMQKQIQGQGSEUEWEUCYAWAYA[?Y@[?[@[FuBBu@B_@B_@B]D_@F_@F_@H]La@J_@\\aAL_@La@Ha@Ja@Hg@Fg@X}BPyANiAVoBNy@d@}B~@mCd@mAxBeER]R[PWRWTUTU~AuA\\[^]TURW~AuB~@cBJSr@qA`AaBdAyAX[HKd@i@XW\\[hGaFhAaAf@k@h@y@Pi@Rq@Jq@Fs@Bm@AM?OCUCUEWESc@oAqAiD_CwEQm@GQg@_CQc@]k@_@c@gAo@qAk@sA_@cHm@iB?iBBqB@e@EWISMUSWYi@q@uBmCq@cAk@_Ag@cAa@_AYw@_@gAM_@Us@Ww@Su@YeAACKk@Gg@Go@EkA?g@@k@F_AFm@l@wETgBDSBUP_Ad@uAJ]p@mBVu@l@aBpBwFpCgHFQDKd@kAh@sAt@uBh@qB^gBDYxA_IVsAJk@d@wBLc@Xq@\\s@LQZa@n@o@l@c@VKRMnCaBp@e@l@m@p@u@\\c@`@o@^o@Xm@Vo@Ri@Ja@HYBKNg@BOXmALi@XoALi@DSFWh@cCFULm@TaAl@mCVqAb@kBHa@Nm@F[DMXkAR{@Ne@\\y@`@u@P[P[`@o@b@i@BCV[b@g@b@e@`@e@^c@`@i@P[P]Ne@J_@HWF[F]D]P}@^_Ch@aDf@mCTuALo@Py@XsAbAoEt@mDHWHYNo@Ha@DUDQFq@Lw@Fi@Fi@Fe@Hm@LeAZgCPeANg@BIRi@vAoDFMJYJYJ]Ha@BS@W@]ASAQAKCUAEIc@Kc@Ms@UiAQeAI[AGAEOu@UgAUcACQGSGWIk@QcACQKs@Iq@Eg@ACCYAWGk@?EEo@CYIaAGc@CQGu@K{@Im@Cg@?_@?[BUB[@UBw@@I@g@@u@A[?M?w@AYCq@Ci@Ek@ASGs@C[?UAY?a@@S?K@]",
+      "distanceKm": 28.99,
+      "durationMinutes": 37
+    },
+    "details": {
+      "state": "US-MA",
+      "highway": "MA 2",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Mohawk Trail from North Adams to Charlemont",
+      "subtitle": "A mountain switchback and the descent to the Deerfield River",
+      "region": "Northern Berkshires",
+      "roadNotes": "Expect a tight switchback and steep grades. Watch for traffic entering near the Hairpin Turn and check Mass511 for weather and roadwork before departure. Both ends mark junctions.",
+      "waypoints": [
+        {
+          "lat": 42.7020407,
+          "lng": -73.0961155
+        },
+        {
+          "lat": 42.708552,
+          "lng": -73.063102
+        },
+        {
+          "lat": 42.640588,
+          "lng": -72.941583
+        },
+        {
+          "lat": 42.6280776,
+          "lng": -72.8701762
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/dead-reckoning-touring-western-massachusetts/",
+        "https://www.mass.gov/traffic-and-travel-information",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Route 2 at the Route 8 split in North Adams",
+      "endName": "Route 2 at the northern Route 8A turn in Charlemont",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 0.249914,
+          "elevationFt": 915
+        },
+        {
+          "distanceKm": 0.499828,
+          "elevationFt": 957
+        },
+        {
+          "distanceKm": 0.749741,
+          "elevationFt": 973
+        },
+        {
+          "distanceKm": 0.999655,
+          "elevationFt": 1016
+        },
+        {
+          "distanceKm": 1.249569,
+          "elevationFt": 1072
+        },
+        {
+          "distanceKm": 1.499483,
+          "elevationFt": 1124
+        },
+        {
+          "distanceKm": 1.749397,
+          "elevationFt": 1177
+        },
+        {
+          "distanceKm": 1.99931,
+          "elevationFt": 1198
+        },
+        {
+          "distanceKm": 2.249224,
+          "elevationFt": 1214
+        },
+        {
+          "distanceKm": 2.499138,
+          "elevationFt": 1239
+        },
+        {
+          "distanceKm": 2.749052,
+          "elevationFt": 1269
+        },
+        {
+          "distanceKm": 2.998966,
+          "elevationFt": 1328
+        },
+        {
+          "distanceKm": 3.248879,
+          "elevationFt": 1380
+        },
+        {
+          "distanceKm": 3.498793,
+          "elevationFt": 1436
+        },
+        {
+          "distanceKm": 3.748707,
+          "elevationFt": 1491
+        },
+        {
+          "distanceKm": 3.998621,
+          "elevationFt": 1550
+        },
+        {
+          "distanceKm": 4.248534,
+          "elevationFt": 1606
+        },
+        {
+          "distanceKm": 4.498448,
+          "elevationFt": 1670
+        },
+        {
+          "distanceKm": 4.748362,
+          "elevationFt": 1716
+        },
+        {
+          "distanceKm": 4.998276,
+          "elevationFt": 1773
+        },
+        {
+          "distanceKm": 5.24819,
+          "elevationFt": 1839
+        },
+        {
+          "distanceKm": 5.498103,
+          "elevationFt": 1893
+        },
+        {
+          "distanceKm": 5.748017,
+          "elevationFt": 1940
+        },
+        {
+          "distanceKm": 5.997931,
+          "elevationFt": 2011
+        },
+        {
+          "distanceKm": 6.247845,
+          "elevationFt": 2020
+        },
+        {
+          "distanceKm": 6.497759,
+          "elevationFt": 1969
+        },
+        {
+          "distanceKm": 6.747672,
+          "elevationFt": 1940
+        },
+        {
+          "distanceKm": 6.997586,
+          "elevationFt": 1898
+        },
+        {
+          "distanceKm": 7.2475,
+          "elevationFt": 1894
+        },
+        {
+          "distanceKm": 7.497414,
+          "elevationFt": 1905
+        },
+        {
+          "distanceKm": 7.747328,
+          "elevationFt": 1943
+        },
+        {
+          "distanceKm": 7.997241,
+          "elevationFt": 1951
+        },
+        {
+          "distanceKm": 8.247155,
+          "elevationFt": 1976
+        },
+        {
+          "distanceKm": 8.497069,
+          "elevationFt": 2011
+        },
+        {
+          "distanceKm": 8.746983,
+          "elevationFt": 1998
+        },
+        {
+          "distanceKm": 8.996897,
+          "elevationFt": 1987
+        },
+        {
+          "distanceKm": 9.24681,
+          "elevationFt": 1996
+        },
+        {
+          "distanceKm": 9.496724,
+          "elevationFt": 2045
+        },
+        {
+          "distanceKm": 9.746638,
+          "elevationFt": 2099
+        },
+        {
+          "distanceKm": 9.996552,
+          "elevationFt": 2159
+        },
+        {
+          "distanceKm": 10.246466,
+          "elevationFt": 2157
+        },
+        {
+          "distanceKm": 10.496379,
+          "elevationFt": 2096
+        },
+        {
+          "distanceKm": 10.746293,
+          "elevationFt": 2048
+        },
+        {
+          "distanceKm": 10.996207,
+          "elevationFt": 2002
+        },
+        {
+          "distanceKm": 11.246121,
+          "elevationFt": 1961
+        },
+        {
+          "distanceKm": 11.496034,
+          "elevationFt": 1932
+        },
+        {
+          "distanceKm": 11.745948,
+          "elevationFt": 1914
+        },
+        {
+          "distanceKm": 11.995862,
+          "elevationFt": 1891
+        },
+        {
+          "distanceKm": 12.245776,
+          "elevationFt": 1872
+        },
+        {
+          "distanceKm": 12.49569,
+          "elevationFt": 1862
+        },
+        {
+          "distanceKm": 12.745603,
+          "elevationFt": 1873
+        },
+        {
+          "distanceKm": 12.995517,
+          "elevationFt": 1847
+        },
+        {
+          "distanceKm": 13.245431,
+          "elevationFt": 1806
+        },
+        {
+          "distanceKm": 13.495345,
+          "elevationFt": 1767
+        },
+        {
+          "distanceKm": 13.745259,
+          "elevationFt": 1740
+        },
+        {
+          "distanceKm": 13.995172,
+          "elevationFt": 1716
+        },
+        {
+          "distanceKm": 14.245086,
+          "elevationFt": 1678
+        },
+        {
+          "distanceKm": 14.495,
+          "elevationFt": 1641
+        },
+        {
+          "distanceKm": 14.744914,
+          "elevationFt": 1601
+        },
+        {
+          "distanceKm": 14.994828,
+          "elevationFt": 1546
+        },
+        {
+          "distanceKm": 15.244741,
+          "elevationFt": 1500
+        },
+        {
+          "distanceKm": 15.494655,
+          "elevationFt": 1435
+        },
+        {
+          "distanceKm": 15.744569,
+          "elevationFt": 1388
+        },
+        {
+          "distanceKm": 15.994483,
+          "elevationFt": 1324
+        },
+        {
+          "distanceKm": 16.244397,
+          "elevationFt": 1266
+        },
+        {
+          "distanceKm": 16.49431,
+          "elevationFt": 1210
+        },
+        {
+          "distanceKm": 16.744224,
+          "elevationFt": 1170
+        },
+        {
+          "distanceKm": 16.994138,
+          "elevationFt": 1137
+        },
+        {
+          "distanceKm": 17.244052,
+          "elevationFt": 1113
+        },
+        {
+          "distanceKm": 17.493966,
+          "elevationFt": 1080
+        },
+        {
+          "distanceKm": 17.743879,
+          "elevationFt": 1046
+        },
+        {
+          "distanceKm": 17.993793,
+          "elevationFt": 996
+        },
+        {
+          "distanceKm": 18.243707,
+          "elevationFt": 962
+        },
+        {
+          "distanceKm": 18.493621,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 18.743534,
+          "elevationFt": 928
+        },
+        {
+          "distanceKm": 18.993448,
+          "elevationFt": 932
+        },
+        {
+          "distanceKm": 19.243362,
+          "elevationFt": 892
+        },
+        {
+          "distanceKm": 19.493276,
+          "elevationFt": 888
+        },
+        {
+          "distanceKm": 19.74319,
+          "elevationFt": 852
+        },
+        {
+          "distanceKm": 19.993103,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 20.243017,
+          "elevationFt": 834
+        },
+        {
+          "distanceKm": 20.492931,
+          "elevationFt": 818
+        },
+        {
+          "distanceKm": 20.742845,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 20.992759,
+          "elevationFt": 788
+        },
+        {
+          "distanceKm": 21.242672,
+          "elevationFt": 766
+        },
+        {
+          "distanceKm": 21.492586,
+          "elevationFt": 748
+        },
+        {
+          "distanceKm": 21.7425,
+          "elevationFt": 741
+        },
+        {
+          "distanceKm": 21.992414,
+          "elevationFt": 731
+        },
+        {
+          "distanceKm": 22.242328,
+          "elevationFt": 693
+        },
+        {
+          "distanceKm": 22.492241,
+          "elevationFt": 688
+        },
+        {
+          "distanceKm": 22.742155,
+          "elevationFt": 682
+        },
+        {
+          "distanceKm": 22.992069,
+          "elevationFt": 651
+        },
+        {
+          "distanceKm": 23.241983,
+          "elevationFt": 647
+        },
+        {
+          "distanceKm": 23.491897,
+          "elevationFt": 613
+        },
+        {
+          "distanceKm": 23.74181,
+          "elevationFt": 604
+        },
+        {
+          "distanceKm": 23.991724,
+          "elevationFt": 627
+        },
+        {
+          "distanceKm": 24.241638,
+          "elevationFt": 603
+        },
+        {
+          "distanceKm": 24.491552,
+          "elevationFt": 587
+        },
+        {
+          "distanceKm": 24.741466,
+          "elevationFt": 586
+        },
+        {
+          "distanceKm": 24.991379,
+          "elevationFt": 578
+        },
+        {
+          "distanceKm": 25.241293,
+          "elevationFt": 582
+        },
+        {
+          "distanceKm": 25.491207,
+          "elevationFt": 583
+        },
+        {
+          "distanceKm": 25.741121,
+          "elevationFt": 578
+        },
+        {
+          "distanceKm": 25.991034,
+          "elevationFt": 574
+        },
+        {
+          "distanceKm": 26.240948,
+          "elevationFt": 574
+        },
+        {
+          "distanceKm": 26.490862,
+          "elevationFt": 570
+        },
+        {
+          "distanceKm": 26.740776,
+          "elevationFt": 566
+        },
+        {
+          "distanceKm": 26.99069,
+          "elevationFt": 558
+        },
+        {
+          "distanceKm": 27.240603,
+          "elevationFt": 556
+        },
+        {
+          "distanceKm": 27.490517,
+          "elevationFt": 553
+        },
+        {
+          "distanceKm": 27.740431,
+          "elevationFt": 549
+        },
+        {
+          "distanceKm": 27.990345,
+          "elevationFt": 553
+        },
+        {
+          "distanceKm": 28.240259,
+          "elevationFt": 566
+        },
+        {
+          "distanceKm": 28.490172,
+          "elevationFt": 559
+        },
+        {
+          "distanceKm": 28.740086,
+          "elevationFt": 561
+        },
+        {
+          "distanceKm": 28.99,
+          "elevationFt": 582
+        }
+      ],
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "technicalSourceUrl": "https://ridermagazine.com/dead-reckoning-touring-western-massachusetts/",
+      "technicalSections": [
+        {
+          "id": "ma2-hairpin",
+          "label": "Hairpin Turn",
+          "description": "Route 2 folds back on itself between North Adams and Florida. The switchback changes heading by about 146°. Watch for vehicles entering the bend."
+        }
+      ]
+    }
+  }
+]

@@ -118,6 +118,7 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.newenglandriders.org/route/ct-341/',
   'https://www.newenglandriders.org/route/ct-146/',
   'https://www.newenglandriders.org/route/ct-201/',
+  'https://www.newenglandriders.org/route/cape-ann-north-shore-ride/',
   'https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama',
   // Nevada Rider Motorcycle Safety Program reviewed route pages.
   'https://nevadarider.com/rides-secret-pass/',

@@ -29,3 +29,13 @@ Massachusetts chapter 90B recreation registration is required, including for pla
 [dcr]: https://www.mass.gov/info-details/find-a-state-park-ohv-riding-trail
 [sites]: https://www.mass.gov/off-road-vehicles/locations
 [west]: https://ridermagazine.com/dead-reckoning-touring-western-massachusetts/
+
+## Mohawk Trail, Route 23 and Cape Ann · December 26, 2026
+
+Use full OSRM driving polyline5 with steps for the ordered waypoints in each linked file. [FHWA HPMS](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) state 25 uses ROUTE_ID strings here. RouteNumber was empty. Surface code 7 indicates asphalt over jointed concrete in the [field manual](https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/hpms_field_manual_dec2016.pdf). Check [MassDOT traffic information](https://www.mass.gov/traffic-and-travel-information) for current restrictions.
+
+- [Mohawk Trail](../massachusetts-mohawkma.json) follows the [rider account][west] from the Route 8 split to the northern Route 8A turn. Both directions measure 28.99 km with different vertex counts. SR2 EB carries code 7 throughout measures 9.0718–34. Every track vertex is within 14 m of that line. The rider specifically names Hairpin Turn. Near 42.70915, -73.06298 the track and highway inventory independently measure 145.6° and 146.5° of heading change within 4 m of one another. Use a named road note because the bend is near an entrance. No speed recommendation.
+- [Otis to Monterey](../massachusetts-otisma.json) follows the same account west to Tyringham Road. Exact reversal over 347 vertices, 11.35 km. The continuous code 7 portion of SR23 EB ends at the Otis start (measure 23.4499). Track vertices lie within 2.3 m. The null section east of this point is outside the ride.
+- [Cape Ann](../massachusetts-annma.json) uses the Gloucester and Rockport coastal portion of the [New England Riders tour](https://www.newenglandriders.org/route/cape-ann-north-shore-ride/). It excludes the longer inland dirt links and paid attractions. Starting at Route 128 and 127A and removing the Route 133 anchor eliminated backtracking. A Route 127 anchor at -70.653518,42.677939 avoids the Langsford Street shortcut. The final loop includes Washington Street and the Route 128 rotaries. Forward 25.66 km and reverse 25.50 km. No percentage breakdown inferred for the entire loop.
+
+Maximum snap 1.89 m across all three. No U-turns, repeated edges or duplicate flags against 602 full tracks in either direction at 350 m. Terrain profiles retained with 117, 47 and 104 samples respectively. Junctions are routing anchors. Parking is separate.
