@@ -17,7 +17,12 @@ interface UtahWarningCase {
   waypoints: readonly LatLng[];
   requiredPhrases: readonly string[];
   requiredSourceUrls: readonly string[];
+  forbiddenTerms?: RegExp;
+  maxLength?: number;
 }
+
+const DEFAULT_FORBIDDEN_TERMS =
+  /\b(gravel|asphalt|dirt|unpaved|paved|legal|illegal|permitted|prohibited)\b/i;
 
 const CASES: readonly UtahWarningCase[] = [
   {
@@ -30,15 +35,19 @@ const CASES: readonly UtahWarningCase[] = [
       { lat: 38.969293, lng: -109.3201 },
     ],
     requiredPhrases: [
-      'The side trip off SR 128 follows Triangle and Shura and returns to the same junction.',
+      'The SR 128 side trip via Triangle and Shura returns to the same junction.',
+      'Utah Roads lists Triangle as dirt.',
+      'Continuous pavement is unconfirmed',
+      'returns to the same junction',
       'Navigation apps may take a different path.',
-      'Compare directions with the saved track and check access and fuel before leaving the highway.',
+      'Compare with the saved track and check access and fuel before leaving the highway.',
       'Triangle',
       'Shura',
       'SR 128',
-      'Continuous pavement is unconfirmed',
     ],
     requiredSourceUrls: [COLORADO_RIVER_OSM_URL, UTAH_ROADS_URL, UDOT_ALRS_URL],
+    forbiddenTerms: /\b(gravel|asphalt|unpaved|paved|legal|illegal|permitted|prohibited)\b/i,
+    maxLength: 279,
   },
   {
     id: 'd1d4942a-f344-4eeb-8c6a-acf9f3675745',
@@ -101,9 +110,16 @@ for (const entry of CASES) {
       );
     }
 
+    if (entry.maxLength !== undefined) {
+      assert.ok(
+        forward.text.length <= entry.maxLength,
+        `Expected guidance text for ${entry.title} to be at most ${entry.maxLength} characters (got ${forward.text.length})`,
+      );
+    }
+
     assert.doesNotMatch(
       forward.text,
-      /\b(gravel|asphalt|dirt|unpaved|paved|legal|illegal|permitted|prohibited)\b/i,
+      entry.forbiddenTerms ?? DEFAULT_FORBIDDEN_TERMS,
     );
 
     const urls = forward.sources.map((s) => s.url);

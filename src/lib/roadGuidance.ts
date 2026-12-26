@@ -258,7 +258,7 @@ const utahRoadSources = [
 
 const coloradoRiverScenicByway: RoadGuidance = {
   reviewedAt: '2026-12-26T01:20:00Z',
-  text: 'The side trip off SR 128 follows Triangle and Shura and returns to the same junction. Continuous pavement is unconfirmed. Navigation apps may take a different path. Compare directions with the saved track and check access and fuel before leaving the highway.',
+  text: 'The SR 128 side trip via Triangle and Shura returns to the same junction. Utah Roads lists Triangle as dirt. Continuous pavement is unconfirmed. Navigation apps may take a different path. Compare with the saved track and check access and fuel before leaving the highway.',
   sources: [
     {
       label: 'OpenStreetMap',

@@ -401,3 +401,13 @@ Sample each stored forward track roughly every 20 m with auditSurface and gapThr
 | [Moki Dugway](https://rocketmoto.us/routes/ed55d92b-6c39-4930-9d28-e45805a50836) | 3232 | 63.78–64.62 | 397.9 | 397.9 |
 
 Colorado River includes matches to Triangle (D) and Shura (I). Flaming Gorge includes 10020 (P and I), East Park to RCL Road (P) and unclassified sections. The Sheep Creek excursion runs near Swett Ranch Road (I). Flag all three for uncertain pavement. Preserve original geometry and hold surface shares pending continuous evidence. Check state boundaries and missing inventory before retracing any remaining gaps.
+
+### Surface decisions after the Utah review
+
+The [Utah Roads field definition](https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0?f=pjson) defines DOT_SRFTYP codes P as paved, D as dirt and I as improved.
+
+- Colorado River has 965 nearest Triangle dirt samples. Only two samples on the entire route exceed 35 m after supplementation. Highway pavement and the sustained dirt match support mixed surface. Withhold percentages because Shura is classified only as improved.
+- Flaming Gorge and Sheep Creek have improved and unclassified stretches. Remove the continuous pavement assumption and leave surface unknown pending better evidence.
+- Bicentennial Highway has 10,110 asphalt matches on SR 24, SR 95 and US 191 plus 23 paved local matches on Main Street, Center Street and 100 N. All 10,133 samples fall within 25 m. Record 100% paved as an inventory estimate. Roadworks and current condition remain unverified.
+
+Preserve the original four stage records in the private database backup. Only surface, supporting links and the Bicentennial breakdown and source change. Recheck if saved geometry changes.
