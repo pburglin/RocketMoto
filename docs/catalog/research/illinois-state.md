@@ -63,3 +63,7 @@ Rank 6 follows the [Mount Carroll rider directions](https://www.motorcycleroads.
 Rank 10 follows [Elizabeth Scales Mound Road](https://www.motorcycleroads.com/motorcycle-roads/illinois/elizabeth-scales-mound-road). A separate westbound turn check located CR 3 at 42.467975, -90.253089. End there, 555 m before the original Franklin Street transition. CR 4 covers 19.972 km with 451 points and 81 terrain samples. Long Hollow Overlook and the historic district are nearby regional photos, outside the track.
 
 Both routes reversed exactly with zero reported waypoint offset and no U-turns. Neither direction flagged against 543 public tracks at 350 m tolerance. Check county conditions before riding.
+
+### Sahara Woods access · December 26, 2026
+
+[Illinois DNR](https://dnr.illinois.gov/parks/offroad/park.saharawoods.html) accepts off-highway motorcycles and requires trailer arrival. Check open dates before purchasing a permit per vehicle. Bring the printed receipt and complete check-in. The [agency map](https://dnr.illinois.gov/content/dam/soi/en/web/dnr/parks/offroad/saharawoods-ohv-map.pdf) marks all trails two-way. The white D1 approach from the office and D4, D6 and D3 form a candidate return circuit clear of the yellow youth-only area. This is a map review only. The PDF has one 1275 × 1650 raster image and no usable trail coordinates. Hold until the junctions and staging connection can be matched to authorized track data.
