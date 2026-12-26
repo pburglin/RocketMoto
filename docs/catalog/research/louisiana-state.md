@@ -14,7 +14,7 @@ Ranked for riding interest, scenery, variety and evidence. These proposed corrid
 | 8 | Boom or Bust · Vivian toward Homer via LA 2 | Northern Louisiana hills and old oil towns. [Motorcycle guide][la] | Confirm signed byway links and exclude any LA 146 extension until traced. |
 | 9 | Chicot country · Glenmora to Washington via Turkey Creek, US 167, Chicot Park Road and LA 363 | Rolling woodland and small towns. [Motorcycle guide][la] | Check public access through park area and any entrance fee. |
 | 10 | Livingston · Hickman Trail from Hickman trailhead and back | Forest bottoms and stream crossings. [USFS][living] | Confirm wet-weather status and correct yellow-marked loop. |
-| 11 | Bayou Boeuf · Raceland area LA 1 junction to LA 20 via LA 307 | Close bayou bends and cane fields. [Motorcycle guide][la] | Verify terminal intersections and bridge status. |
+| 11 | Bayou Boeuf · Raceland area LA 182 junction to LA 20 via LA 307 | Close bayou bends and cane fields. [Motorcycle guide][la] | Verify terminal intersections and bridge status. |
 | 12 | False River approach · New Roads toward Baton Rouge via LA 415 | Levee country and open floodplain views. [Motorcycle guide][la] | Trace missing connectors. End on west bank before interstate traffic if appropriate. |
 | 13 | Bogue Chitto · Covington area to Bush via LA 21 with LA 40 extension | Northshore woodland turns. [Motorcycle guide][la] | Confirm LA 40 junction and return alignment before calling it a loop. |
 | 14 | Coastal cane country · Baldwin to New Iberia via LA 83 | Low marsh and sugar fields. [Rider][swamp] | Verify branch through Weeks Island and flood advisories. |
