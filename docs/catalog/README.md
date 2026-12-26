@@ -1081,3 +1081,20 @@ Reuse the three sets of [IGN BD TOPO](https://www.data.gouv.fr/datasets/bd-topo-
 | D16 | TRONROUT0000000099559162 | 57.4985 | 165.7° / 165.5° | 2.66 m |
 
 D430 lists Hiver in periode_de_fermeture. Keep the warning seasonal without inferring dates, current access or clearance for the reverse trip.
+
+### French legacy track terrain · December 25, 2026
+
+Nine public road caches with French coordinates lack stage metadata, have aligned endpoints and passed the path screen. Recheck the complete encoded path against the live cache. Use the saved road distance in km and the international terrain procedure at zoom 13 with 820 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Source headers for all retained profiles identify EU-DEM. Produced using Copernicus data and information funded by the European Union - EU-DEM layers. [Attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+| Saved route | Road km | Samples |
+|---|---:|---:|
+| [Route des Grandes Écoles](https://rocketmoto.us/routes/08995e74-b920-4c4d-b4aa-7e8a77f93922) | 70.863 | 285 |
+| [Route des Crêtes](https://rocketmoto.us/routes/2152b6a0-2988-44e9-9899-fa51fc6836f9) | 21.535 | 88 |
+| [Loire Valley Castles](https://rocketmoto.us/routes/50c58d0e-5aa5-415b-88a9-884cb1aabb97) | 233.409 | 935 |
+| [Burgundy Wine Route](https://rocketmoto.us/routes/8909f8dc-a33b-4449-aef7-8f71e6703d99) | 316.055 | 1266 |
+| [Champagne Route](https://rocketmoto.us/routes/9956ee7f-08db-46d8-8c1c-143971087331) | 168.768 | 677 |
+| [Route des Châteaux de la Loire](https://rocketmoto.us/routes/b4392e9b-2277-4bbd-b838-a9d8026f1b1f) | 290.776 | 1165 |
+| [Normandy Coastline](https://rocketmoto.us/routes/b8bc5b10-62d0-4ff9-8aa1-e49bdf519077) | 189.275 | 759 |
+| [Route des Vins d'Alsace](https://rocketmoto.us/routes/cbb48fd3-dbab-4e0e-ada6-4814eb264da4) | 491.456 | 1967 |
+
+Retained 7142 elevation samples. The 3,732-point Route des Grandes Alpes profile had a 17.68% adjacent change beyond the 15% screen. Withhold pending better evidence. No IGN samples were used here. Four IGN comparisons had coverage gaps and five feature sets were incomplete. These estimates describe terrain along the saved approach. They do not validate route names, bridge deck height, tunnels or current access.
