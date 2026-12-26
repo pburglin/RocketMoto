@@ -1,109 +1,128 @@
-import { live } from '../lib/backend';
-import { Link } from 'react-router-dom';
-import { AlertTriangle } from 'lucide-react';
+import { Children, isValidElement, useEffect, useRef, useState, type ReactNode } from 'react';
+import { AlertTriangle, Bike, ChevronDown, Compass, Fuel, MapPinned, NotebookPen, CalendarDays, ShieldCheck, ImageIcon, Search, WifiOff, X, ZoomIn } from 'lucide-react';
+import { discover } from './faq/discover';
+import { plan } from './faq/plan';
+import { ride } from './faq/ride';
+import '../styles/faq.css';
 
-const TAG_GLOSSARY = [
-  { name: 'Scenic', desc: 'Open desert, canyon, or rim vistas worth stopping at pullouts for.' },
-  { name: 'Curves', desc: 'Tight switchbacks or linked sweepers suited to spirited, smooth cornering.' },
-  { name: 'Mountain', desc: 'Sustained elevation gain with sharper temperature drops near the summit.' },
-  { name: 'Desert', desc: 'Sonoran basin roads with cactus benches, heat exposure, and wide sightlines.' },
-  { name: 'Forest', desc: 'High-country ponderosa pine corridors, cooler shade, and possible wildlife.' },
-  { name: 'Street', desc: 'Paved routes suitable for naked, sport, cruiser, and standard motorcycles.' },
-  { name: 'Dirt', desc: 'Unpaved forest roads or desert washes meant for dual-sport and ADV bikes.' },
-  { name: 'Touring', desc: 'Longer connectors best enjoyed with luggage and steady highway pacing.' },
-  { name: 'Water', desc: 'Lakes, reservoirs, or seasonal creek crossings along the corridor.' },
-];
+const icons = { find: Compass, setup: Bike, loops: MapPinned, stops: Fuel, offline: WifiOff, trips: CalendarDays, community: NotebookPen, safety: ShieldCheck };
+
+const captions: Record<string, string> = {
+  units: 'Distance units on the guest profile with miles selected.',
+  explore: 'Explore filters with Wickenburg in the search field.',
+  briefing: 'Ride distance and estimated riding time in the route briefing.',
+  loops: 'A three-hour search from Peoria for paved rides with curves.',
+  result: 'South Mountain Summit Road takes 19 minutes of the 1 hour 54 minute round trip.',
+  stops: 'Two selected stops in route order, with leg and cumulative distances.',
+  download: 'Choose which stops to include before downloading the offline package.',
+  ride: 'Saved ride preview with GPS off and the track available offline.',
+};
+
+function readableText(node: ReactNode): string {
+  return Children.toArray(node).map(child => isValidElement<{ children?: ReactNode }>(child)
+    ? readableText(child.props.children) : String(child)).join(' ');
+}
+
+const topics = [...discover, ...plan, ...ride].map(topic => ({
+  ...topic,
+  icon: icons[topic.id as keyof typeof icons] ?? Compass,
+  items: topic.items.map(item => ({
+    ...item,
+    text: [topic.title, item.question, readableText(item.answer), item.image && captions[item.image]].join(' ').toLowerCase(),
+  })),
+}));
+
+function Example({ name }: { name: string }) {
+  const [zoomed, setZoomed] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const src = '/faq/' + name + '.jpg';
+  const caption = captions[name];
+  return (
+    <figure className="faq-example">
+      <button ref={trigger} type="button" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} aria-label={'Enlarge screenshot. ' + caption}>
+        <img src={src} alt={caption} loading="lazy" decoding="async" />
+        <span><ZoomIn size={16} aria-hidden /> Enlarge</span>
+      </button>
+      <figcaption>{caption}</figcaption>
+      <dialog ref={dialog} onClose={() => { setZoomed(false); trigger.current?.focus({ preventScroll: true }); }} aria-label={caption} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+        <div className="faq-photo-tools">
+          <button type="button" onClick={() => setZoomed(!zoomed)}>{zoomed ? 'Fit to screen' : 'Zoom in'}</button>
+          <button type="button" onClick={() => dialog.current?.close()}><X size={18} aria-hidden /> Close</button>
+        </div>
+        <div className="faq-photo-view" tabIndex={0} role="region" aria-label="Screenshot">
+          <img src={src} alt={caption} loading="lazy" style={{ width: zoomed ? '175%' : '100%', maxWidth: 'none' }} />
+        </div>
+      </dialog>
+    </figure>
+  );
+}
 
 export function FAQ() {
+  const [query, setQuery] = useState('');
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    // Direct help links can arrive before this lazy-loaded page has mounted.
+    function reveal() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target?.closest('.faq-groups')) return;
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    reveal();
+    window.addEventListener('hashchange', reveal);
+    return () => window.removeEventListener('hashchange', reveal);
+  }, []);
+  const words = query.toLowerCase().trim().split(/\s+/);
+  const visible = topics.map(topic => ({
+    ...topic, items: topic.items.filter(item => words.every(word => item.text.includes(word))),
+  })).filter(topic => topic.items.length);
+  const total = visible.reduce((n, topic) => n + topic.items.length, 0);
+  function clear() {
+    setQuery('');
+    search.current?.focus();
+  }
   return (
-    <div className="container section" style={{ maxWidth: 880 }}>
-      <div className="section-header">
+    <div className="container section faq">
+      <header id="faq-start">
         <h1 className="section-title">FAQ &amp; Safety</h1>
-      </div>
-
-      <div className="notice notice-warn" style={{ marginBottom: '2rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-        <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
-        <div>
-          <strong style={{ color: 'var(--ink)', display: 'block', marginBottom: '0.2rem' }}>
-            Ride first, navigate second
-          </strong>
-          <span>
-            Never operate your phone while moving. Pull off safely to check maps or adjust audio. Map lines may only connect endpoints. Verify closures, weather and surface conditions before departing.
-          </span>
+        <p>Find a route, plan your stops and take your ride offline.</p>
+        <div className="faq-search">
+          <Search size={20} aria-hidden />
+          <input type="search" ref={search} aria-label="Search questions and answers" value={query}
+            placeholder="Search fuel, GPX, offline maps…" onChange={event => setQuery(event.target.value)} />
+          {query && <button type="button" aria-label="Clear search" onClick={clear}><X size={20} /></button>}
         </div>
-      </div>
-
-      <div style={{ display: 'grid', gap: '1.5rem' }}>
-        <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>How do I find routes near me?</h2>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Use the Near me button to read your browser GPS location, or type an Arizona city, ZIP code (such as 85331, 86301, or 85701), or a lat,lng pair into the origin field. Distances sort straight-line to each route start point.
-          </p>
-        </section>
-
-        <section className="panel" style={{ display: 'grid', gap: '0.75rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>What do the route tags mean?</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.65rem' }}>
-            {TAG_GLOSSARY.map((item) => (
-              <div key={item.name} style={{ borderLeft: '2px solid var(--course)', paddingLeft: '0.65rem' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{item.name}</div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>{item.desc}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>How do Google Maps directions work?</h2>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Each route page includes two links: one opens the route waypoints in Google Maps as a multi-stop route, and the other routes from your active origin directly to the start point. Always confirm the path Google proposes before leaving—avoid unpaved detours on street tires.
-          </p>
-        </section>
-
-        <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>How do I prepare for offline riding?</h2>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            On your phone while online, open <strong>Offline &amp; Ride Mode</strong>, tap <strong>Download offline package</strong>, and confirm the page is ready. Export the GPX for the exact track.
-          </p>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Optionally, choose <strong>Open area in Google Maps</strong>, then profile picture &gt; Offline maps &gt; Select your own map &gt; Download. Cover the whole ride, including your approach and return. Maps do not download automatically, offline traffic is unavailable, and availability varies (
-            <a href="https://support.google.com/maps/answer/6291838" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--course)', textDecoration: 'underline' }}>
-              Google Maps help
-            </a>
-            ).
-          </p>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Test reopening in airplane mode while parked, and keep location enabled for Ride Mode.
-          </p>
-        </section>
-
-        <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>Where is my data stored?</h2>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            {live ? 'RocketMoto uses Supabase for accounts and ride data. Routes, comments, photos and ride completions can be public. Keep sensitive information out of your profile and ride details.' : 'In demo mode, RocketMoto keeps all app data strictly in memory for the current session (no localStorage). Refreshing resets demo changes. Switch demo riders from the top bar to test author-only editing.'}
-          </p>
-        </section>
-
-        <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>Can I add or edit my own routes?</h2>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Yes. Open <Link to="/routes/new" style={{ color: 'var(--course)', textDecoration: 'underline' }}>Add route</Link>, click points directly on the interactive map or enter cities to seed start and end coordinates, preview straight-line distance and estimated time, and save. Only the creator can edit the route. Linked contributions can prevent deletion.
-          </p>
-        </section>
-
-        <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>How do I report inaccurate or unsafe routes?</h2>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            On any route detail page, open the Report issue section, pick a reason (closure, surface hazard, inaccurate waypoints, or safety), and submit details. {live ? 'Reports are saved for review. For emergencies, contact local emergency services.' : 'In demo mode reports stay in memory only.'}
-          </p>
-        </section>
-
-        <section className="panel" style={{ display: 'grid', gap: '0.5rem' }}>
-          <h2 className="panel-title" style={{ marginBottom: 0 }}>Privacy and terms</h2>
-          <p style={{ margin: 0, color: 'var(--ink-muted)' }}>
-            Avoid placing personal details in route titles, descriptions, comments, or photo captions. Review our <Link to="/terms" style={{ color: 'var(--course)', textDecoration: 'underline' }}>Terms of service</Link> before sharing routes publicly.
-          </p>
-        </section>
+        <div className="faq-status" role="status">{query.trim() && (total ? total + (total === 1 ? ' answer' : ' answers') : 'No matching answers. Try a shorter search.')}</div>
+      </header>
+      <aside className="faq-safety">
+        <AlertTriangle size={20} aria-hidden />
+        <p><strong>Pull over safely before using your phone.</strong> Check weather, closures and road surfaces before you leave. A line on a map doesn’t guarantee access.</p>
+      </aside>
+      <div className="faq-layout">
+        <nav aria-label="FAQ topics">
+          {visible.map(({ id, icon: Icon, title }) => (
+            <a key={id} href={'#faq-' + id}><Icon size={18} aria-hidden />{title}</a>
+          ))}
+          {!total && <button type="button" className="btn btn-secondary" onClick={clear}>Show all topics</button>}
+        </nav>
+        <div className="faq-groups">
+          {visible.map(({ id, title, items, icon: Icon }) => (
+            <section key={id} aria-labelledby={'faq-' + id}>
+              <h2 id={'faq-' + id} tabIndex={-1}><Icon size={22} aria-hidden />{title}</h2>
+              {items.map(({ id: key, question, answer, image }) => (
+                <details key={key} id={key}>
+                  <summary><span>{question}</span><span className="faq-indicators">{image && <ImageIcon size={16} aria-label="Includes screenshot" />}<ChevronDown size={19} aria-hidden /></span></summary>
+                  <div className="faq-body">
+                    {answer}
+                    {image && <Example name={image} />}
+                  </div>
+                </details>
+              ))}
+              <a className="faq-top" href="#faq-start">Back to topics ↑</a>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );

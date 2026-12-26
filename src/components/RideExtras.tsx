@@ -2061,6 +2061,10 @@ export function RideExtras({
               <Compass size={14} aria-hidden="true" />
               {planLoading ? 'Routing connectors…' : 'Suggest up to 3 loops'}
             </button>
+            <a href="/faq#plan-peoria-loop" target="_blank" rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm" aria-label="How loops work (opens in a new tab)">
+              How loops work <ExternalLink size={14} aria-hidden="true" />
+            </a>
             {planResult && planResult.eligibleCount > 1 && (
               <button
                 type="button"
