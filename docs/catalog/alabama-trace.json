@@ -1,0 +1,465 @@
+[
+  {
+    "state": "US-AL",
+    "highway": "Natchez Trace Parkway",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Natchez Trace from Colbert Ferry to Bear Creek",
+    "start": {
+      "lat": 34.83189,
+      "lng": -87.94785
+    },
+    "via": [],
+    "end": {
+      "lat": 34.682352,
+      "lng": -88.071787
+    },
+    "description": "Follow the wooded parkway south from just beyond the Colbert Ferry turnoff. At milepost 320.3, a short walk from the signed pullout leads to Buzzard Roost Spring.",
+    "accessNote": "The track ends on the parkway near milepost 313. Use signed parking only. Bear Creek picnic area can close after heavy rain. Check National Park Service alerts and plan another stop if flooded. Check ALGO Traffic for closures before departure.",
+    "sources": [
+      "https://greatmotorcycleroads.com/alabama-motorcycle-roads/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://algotraffic.com/",
+      "https://www.nps.gov/natr/learn/natr-design-guidelines.htm",
+      "https://www.nps.gov/natr/planyourvisit/conditions.htm",
+      "https://www.nps.gov/places/bear-creek-picnic-area.htm",
+      "https://www.nps.gov/natr/planyourvisit/north-central-trails.htm",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Buzzard Roost Spring - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Buzzard_Roost_Spring_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Buzzard_Roost_Spring_-_panoramio.jpg",
+        "attribution": "Mike Tilley",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Buzzard Roost Spring below the footpath — Mike Tilley, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "Buzzard Roost Spring Run - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Buzzard_Roost_Spring_Run_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Buzzard_Roost_Spring_Run_-_panoramio.jpg",
+        "attribution": "Mike Tilley",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 1,
+        "caption": "Wooded stream below Buzzard Roost Spring — Mike Tilley, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 22.3,
+    "durationMinutes": 21,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "ibrsE`ixwOh@l@RVbC~C^d@f@t@n@|@f@p@^f@x@lApB|Cp@dAxB`ElBxDp@|Al@tAVp@n@vA~@dCvAvDt@|Bv@pCRj@Rr@Pl@Pn@nAbFnA`Fb@`Bt@xCNf@Tn@n@nBjB`FzCvGr@pAv@rAZh@vAtB|@lApA`B~@hArFdFpC|B`BhArA`At@`@dB~@hAl@bAd@v@ZnAf@l@Tj@Rp@Rd@PdAZrAZvDx@vBd@~EfAlE`AdATnDr@rAZjAZj@Lt@Tt@Vt@VlAd@dGjCl@V~CvAtCxAlAf@z@ZtCbAr@Tj@Rv@RbAXnCn@pB`@rARnB^bBVl@HjDXtDL|BLdDHj@BzFP|@Bb@BjAPx@H\\Dh@Fj@Hj@Lj@NnA^nAn@lAh@f@VjAp@d@\\b@Zb@\\b@^`A`Av@v@~@jA\\d@d@t@Zf@Zh@`@v@^x@Vl@j@xAf@~APn@j@dCR`APbAj@vDJr@`BvKH^b@dCLp@Np@Jb@Np@H\\Pp@n@~Bt@xB`AlCXx@N\\N`@^x@P`@~@nBb@v@xAjCjAhBd@p@f@p@h@r@nJlLrErFhBzB|DzEhF|G`ErFf@r@b@p@nBrCbJlNzCrEvArBV\\PTfAtA~AjBlApAt@t@`@`@d@d@fB~AfA|@nCtBlBrAjAt@pBlA|BnA`Ah@`G`D|BtAlDjBjBbAnDpBXNxAx@hAl@|@d@v@b@~@l@z@l@tAdAHDnC|B|@t@r@n@rBtB`AfAtCfDlCpDvAvBHLj@`AdBvC|BhEzB|Dt@nAjAnBlCpDzCzChDlCpDvBzD`B|GpBfQbFbEjA|Al@hAd@fAf@bChAnD~BdDnCzCzCzB`C\\`@pAjApA|@|Az@~Ah@~A`@dBTbBHdBAhAIZCbBY~Ae@rDcBdPoIdDcBv@c@n@[xB{@dAa@bEqA~DcA~TgEbB_@`Ba@~Ak@vDkBfGwD|Au@|Ae@hBS~AEhBLbB\\~Ah@xAr@|Az@vDjBtBt@bARnARdAHbCBbEAjBAfB?~ABdBPbBb@|Ap@zAbAlAlAdAxAz@bBNb@\\hAd@tBTxBFxBCxFAvFJzBLnAVnAVhAVz@Xn@z@`BdAvAnAlAvA~@hGjDvAjAjAnAbAzAz@bBp@jBd@nBb@tBbAhFhB~InAbFzAxEbBrEnBnExBdEbC`EhCrDtChDzC~C`DtCfDbClDbClDbCjDbCnAlAnArAhAvA`AzA~@`Bv@fBr@hBl@nBd@rB\\tBXxBZzD",
+      "distanceKm": 22.3,
+      "durationMinutes": 21
+    },
+    "details": {
+      "state": "US-AL",
+      "highway": "Natchez Trace Parkway",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Natchez Trace from Colbert Ferry to Bear Creek",
+      "subtitle": "Woodland bends past Buzzard Roost Spring",
+      "region": "Northwest Alabama",
+      "roadNotes": "The track ends on the parkway near milepost 313. Use signed parking only. Bear Creek picnic area can close after heavy rain. Check National Park Service alerts and plan another stop if flooded. Check ALGO Traffic for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 34.83189,
+          "lng": -87.94785
+        },
+        {
+          "lat": 34.682352,
+          "lng": -88.071787
+        }
+      ],
+      "sources": [
+        "https://greatmotorcycleroads.com/alabama-motorcycle-roads/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://algotraffic.com/",
+        "https://www.nps.gov/natr/learn/natr-design-guidelines.htm",
+        "https://www.nps.gov/natr/planyourvisit/conditions.htm",
+        "https://www.nps.gov/places/bear-creek-picnic-area.htm",
+        "https://www.nps.gov/natr/planyourvisit/north-central-trails.htm",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Parkway south of Colbert Ferry",
+      "endName": "Parkway near Bear Creek",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 512
+        },
+        {
+          "distanceKm": 0.247778,
+          "elevationFt": 505
+        },
+        {
+          "distanceKm": 0.495556,
+          "elevationFt": 527
+        },
+        {
+          "distanceKm": 0.743333,
+          "elevationFt": 531
+        },
+        {
+          "distanceKm": 0.991111,
+          "elevationFt": 532
+        },
+        {
+          "distanceKm": 1.238889,
+          "elevationFt": 534
+        },
+        {
+          "distanceKm": 1.486667,
+          "elevationFt": 547
+        },
+        {
+          "distanceKm": 1.734444,
+          "elevationFt": 548
+        },
+        {
+          "distanceKm": 1.982222,
+          "elevationFt": 541
+        },
+        {
+          "distanceKm": 2.23,
+          "elevationFt": 531
+        },
+        {
+          "distanceKm": 2.477778,
+          "elevationFt": 531
+        },
+        {
+          "distanceKm": 2.725556,
+          "elevationFt": 535
+        },
+        {
+          "distanceKm": 2.973333,
+          "elevationFt": 538
+        },
+        {
+          "distanceKm": 3.221111,
+          "elevationFt": 541
+        },
+        {
+          "distanceKm": 3.468889,
+          "elevationFt": 547
+        },
+        {
+          "distanceKm": 3.716667,
+          "elevationFt": 551
+        },
+        {
+          "distanceKm": 3.964444,
+          "elevationFt": 563
+        },
+        {
+          "distanceKm": 4.212222,
+          "elevationFt": 567
+        },
+        {
+          "distanceKm": 4.46,
+          "elevationFt": 572
+        },
+        {
+          "distanceKm": 4.707778,
+          "elevationFt": 560
+        },
+        {
+          "distanceKm": 4.955556,
+          "elevationFt": 559
+        },
+        {
+          "distanceKm": 5.203333,
+          "elevationFt": 572
+        },
+        {
+          "distanceKm": 5.451111,
+          "elevationFt": 568
+        },
+        {
+          "distanceKm": 5.698889,
+          "elevationFt": 559
+        },
+        {
+          "distanceKm": 5.946667,
+          "elevationFt": 548
+        },
+        {
+          "distanceKm": 6.194444,
+          "elevationFt": 551
+        },
+        {
+          "distanceKm": 6.442222,
+          "elevationFt": 548
+        },
+        {
+          "distanceKm": 6.69,
+          "elevationFt": 551
+        },
+        {
+          "distanceKm": 6.937778,
+          "elevationFt": 563
+        },
+        {
+          "distanceKm": 7.185556,
+          "elevationFt": 583
+        },
+        {
+          "distanceKm": 7.433333,
+          "elevationFt": 602
+        },
+        {
+          "distanceKm": 7.681111,
+          "elevationFt": 600
+        },
+        {
+          "distanceKm": 7.928889,
+          "elevationFt": 587
+        },
+        {
+          "distanceKm": 8.176667,
+          "elevationFt": 574
+        },
+        {
+          "distanceKm": 8.424444,
+          "elevationFt": 576
+        },
+        {
+          "distanceKm": 8.672222,
+          "elevationFt": 580
+        },
+        {
+          "distanceKm": 8.92,
+          "elevationFt": 554
+        },
+        {
+          "distanceKm": 9.167778,
+          "elevationFt": 547
+        },
+        {
+          "distanceKm": 9.415556,
+          "elevationFt": 532
+        },
+        {
+          "distanceKm": 9.663333,
+          "elevationFt": 520
+        },
+        {
+          "distanceKm": 9.911111,
+          "elevationFt": 518
+        },
+        {
+          "distanceKm": 10.158889,
+          "elevationFt": 509
+        },
+        {
+          "distanceKm": 10.406667,
+          "elevationFt": 506
+        },
+        {
+          "distanceKm": 10.654444,
+          "elevationFt": 507
+        },
+        {
+          "distanceKm": 10.902222,
+          "elevationFt": 488
+        },
+        {
+          "distanceKm": 11.15,
+          "elevationFt": 462
+        },
+        {
+          "distanceKm": 11.397778,
+          "elevationFt": 456
+        },
+        {
+          "distanceKm": 11.645556,
+          "elevationFt": 458
+        },
+        {
+          "distanceKm": 11.893333,
+          "elevationFt": 469
+        },
+        {
+          "distanceKm": 12.141111,
+          "elevationFt": 459
+        },
+        {
+          "distanceKm": 12.388889,
+          "elevationFt": 462
+        },
+        {
+          "distanceKm": 12.636667,
+          "elevationFt": 476
+        },
+        {
+          "distanceKm": 12.884444,
+          "elevationFt": 500
+        },
+        {
+          "distanceKm": 13.132222,
+          "elevationFt": 533
+        },
+        {
+          "distanceKm": 13.38,
+          "elevationFt": 561
+        },
+        {
+          "distanceKm": 13.627778,
+          "elevationFt": 572
+        },
+        {
+          "distanceKm": 13.875556,
+          "elevationFt": 599
+        },
+        {
+          "distanceKm": 14.123333,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 14.371111,
+          "elevationFt": 681
+        },
+        {
+          "distanceKm": 14.618889,
+          "elevationFt": 718
+        },
+        {
+          "distanceKm": 14.866667,
+          "elevationFt": 748
+        },
+        {
+          "distanceKm": 15.114444,
+          "elevationFt": 764
+        },
+        {
+          "distanceKm": 15.362222,
+          "elevationFt": 773
+        },
+        {
+          "distanceKm": 15.61,
+          "elevationFt": 776
+        },
+        {
+          "distanceKm": 15.857778,
+          "elevationFt": 765
+        },
+        {
+          "distanceKm": 16.105556,
+          "elevationFt": 758
+        },
+        {
+          "distanceKm": 16.353333,
+          "elevationFt": 751
+        },
+        {
+          "distanceKm": 16.601111,
+          "elevationFt": 759
+        },
+        {
+          "distanceKm": 16.848889,
+          "elevationFt": 773
+        },
+        {
+          "distanceKm": 17.096667,
+          "elevationFt": 775
+        },
+        {
+          "distanceKm": 17.344444,
+          "elevationFt": 751
+        },
+        {
+          "distanceKm": 17.592222,
+          "elevationFt": 739
+        },
+        {
+          "distanceKm": 17.84,
+          "elevationFt": 746
+        },
+        {
+          "distanceKm": 18.087778,
+          "elevationFt": 744
+        },
+        {
+          "distanceKm": 18.335556,
+          "elevationFt": 737
+        },
+        {
+          "distanceKm": 18.583333,
+          "elevationFt": 734
+        },
+        {
+          "distanceKm": 18.831111,
+          "elevationFt": 730
+        },
+        {
+          "distanceKm": 19.078889,
+          "elevationFt": 726
+        },
+        {
+          "distanceKm": 19.326667,
+          "elevationFt": 716
+        },
+        {
+          "distanceKm": 19.574444,
+          "elevationFt": 710
+        },
+        {
+          "distanceKm": 19.822222,
+          "elevationFt": 708
+        },
+        {
+          "distanceKm": 20.07,
+          "elevationFt": 717
+        },
+        {
+          "distanceKm": 20.317778,
+          "elevationFt": 717
+        },
+        {
+          "distanceKm": 20.565556,
+          "elevationFt": 698
+        },
+        {
+          "distanceKm": 20.813333,
+          "elevationFt": 685
+        },
+        {
+          "distanceKm": 21.061111,
+          "elevationFt": 664
+        },
+        {
+          "distanceKm": 21.308889,
+          "elevationFt": 639
+        },
+        {
+          "distanceKm": 21.556667,
+          "elevationFt": 609
+        },
+        {
+          "distanceKm": 21.804444,
+          "elevationFt": 568
+        },
+        {
+          "distanceKm": 22.052222,
+          "elevationFt": 516
+        },
+        {
+          "distanceKm": 22.3,
+          "elevationFt": 475
+        }
+      ]
+    }
+  }
+]

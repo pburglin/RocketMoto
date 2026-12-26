@@ -239,6 +239,7 @@ const expectedBatches = {
   'alabama-lake.json': { routes: 1, photos: 2, tags: 2 },
   'alabama-rim.json': { routes: 1, photos: 2, tags: 2 },
   'alabama-sky.json': { routes: 1, photos: 2, tags: 2 },
+  'alabama-trace.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-eklutna.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-seward.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-sterling.json': { routes: 1, photos: 2, tags: 2 },
