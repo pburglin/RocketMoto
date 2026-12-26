@@ -61,3 +61,23 @@ All three meet at the same Stanley junction (-114.930008,44.216458). Each OSRM r
 | Ponderosa Pine, Lowman to Stanley | 94.09 | 7.39 | 4,670 / 32 | 378 |
 
 The [motorcycle guide][alps] supports these corridors. The tracks stay on the byways at Galena Summit and Yankee Fork, without inferred pullouts or mine access. Check [Idaho 511](https://511.idaho.gov/) for summit and avalanche closures.
+
+## Idaho highway geometry review · December 26, 2026
+
+Reused the ITD primary and HPMS layers above with active surface events only. Both directions sampled approximately every 20 m. Only paved codes 2 and 6 occurred. No forward overlap flags against 530 public rides. No remaining OSRM U-turns. Independent return tracks are required where the line differs.
+
+| Ride | Forward km | Maximum ITD offset out / back (m) | Return | ITD route suffix |
+| --- | ---: | ---: | --- | --- |
+| Kooskia to Grangeville | 42.42 | 17.65 / 17.70 | Separate | SH013 |
+| ID 13 junction to Elk City | 79.76 | 19.00 / 19.00 | Exact | SH014 |
+| Bovill to Elk River | 27.71 | 5.91 / 5.91 | Exact | SH008 |
+| Kooskia to Lolo Pass | 161.90 | 11.72 / 11.72 | Exact | US012 |
+| Grangeville to White Bird area | 25.26 | 9.76 / 9.82 | Separate | US095 |
+| Salmon to Lost Trail Pass | 74.22 | 21.41 / 8.19 | Separate | US093 |
+| Picabo to Arco | 82.29 | 5.93 / 5.93 | Exact | US020 and US093 |
+| ID 22 junction to Salmon | 168.75 | 8.90 / 8.90 | Exact | SH028 |
+
+- Start White Bird at the US 95 junction (-116.130656,45.926846). The original ID 13 pin caused a U-turn after 3.8 m. Keep the modern highway.
+- US 20 surface events alone leave km 10.98–82.01 uncovered. OSRM identifies the shared US 93, 20 and 26 alignment. ITD US 93 fills this interval. No detour through the monument.
+- ID 3 and 8 share a Bovill junction vertex. ID 22 and 28 share a vertex at -112.731491,43.987951. Keep the actual crossings instead of town approximations.
+- Bend candidates matched in both directions and ITD geometry. ID 13 km 25.7927 out / 16.5939 back (63.5° vs 64.9°, junction 438 m away), ID 14 km 76.019 / 3.617 (64.8° vs 65°, 642 m), US 93 km 66.7794 / 7.4125 (60.6° vs 63.7°, 949 m). Exclude Elk River and Arco matches within 1 m of intersections. No other matched bends. These are heading changes only.
