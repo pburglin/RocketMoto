@@ -1,5 +1,5 @@
 // RM-004: query only the official trail layer, never a URL supplied by a draft.
-import { reviewMvumTrack } from './mvum-track.mjs';
+import { reviewMvumTrack, reviewMvumRoadLink } from './mvum-track.mjs';
 
 export const MVUM_LAYER = 'https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_MVUM_02/MapServer/2';
 
@@ -18,14 +18,30 @@ export function mvumQuery(identity) {
   return url;
 }
 
-export async function fetchMvumTrack(identity, fetchImpl = fetch) {
-  const url = mvumQuery(identity);
+async function getLayer(url, fetchImpl) {
   const response = await fetchImpl(url, {
     headers: { Accept: 'application/json', 'User-Agent': 'RocketMotoTrailReview/1.0 (https://rocketmoto.us)' },
     redirect: 'error', signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) throw new Error('MVUM HTTP ' + response.status);
-  const track = reviewMvumTrack(await response.json(), identity);
+  return response.json();
+}
+
+export async function fetchMvumRoadLink({ trail, road }, fetchImpl = fetch) {
+  const trailUrl = mvumQuery(trail);
+  const roadUrl = mvumQuery(road);
+  roadUrl.pathname = roadUrl.pathname.replace('/2/query', '/1/query');
+  const trailData = await getLayer(trailUrl, fetchImpl);
+  const roadData = await getLayer(roadUrl, fetchImpl);
+  return {
+    ...reviewMvumRoadLink(trailData, roadData, trail, road),
+    sources: [trailUrl.href, roadUrl.href],
+  };
+}
+
+export async function fetchMvumTrack(identity, fetchImpl = fetch) {
+  const url = mvumQuery(identity);
+  const track = reviewMvumTrack(await getLayer(url, fetchImpl), identity);
   return { ...track, source: url.href };
 }
 
@@ -67,9 +83,10 @@ export async function reviewTrails(identities, fetchImpl = fetch) {
 if (import.meta.main) {
   const { readFile } = await import('node:fs/promises');
   const [, , flag, input] = process.argv;
-  if (flag !== '--live' || !input || process.argv.length !== 4) {
-    throw new Error('Usage: node scripts/catalog-mvum.mjs --live identities.json');
+  if (!['--live', '--road-link'].includes(flag) || !input || process.argv.length !== 4) {
+    throw new Error('Usage: node scripts/catalog-mvum.mjs --live identities.json | --road-link pair.json');
   }
-  const reports = await reviewTrails(JSON.parse(await readFile(input, 'utf8')));
+  const data = JSON.parse(await readFile(input, 'utf8'));
+  const reports = flag === '--road-link' ? await fetchMvumRoadLink(data) : await reviewTrails(data);
   console.log(JSON.stringify(reports, null, 2));
 }

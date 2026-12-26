@@ -111,3 +111,52 @@ test('a matching trail remains review-only and changed draft evidence fails', as
   }
   await assert.rejects(reviewTrails([identity], async () => new Response(null, { status: 503 })), /HTTP 503/);
 });
+
+import { reviewMvumRoadLink } from '../scripts/mvum-track.mjs';
+import { fetchMvumRoadLink } from '../scripts/catalog-mvum.mjs';
+
+const fisher = { id: '95479B', adminorg: '081005', rte_cn: '6028010318' };
+const roadPath = [path[0], [-81.499, 34.0015], [-81.5, 34.003004], [-81.5, 34.004]];
+
+function roadFixture(attributes = {}, points = roadPath) {
+  return fixture({
+    ...fisher, mvum_symbol_name: 'Special Designation, Yearlong', routestatus: 'EX - EXISTING', system: 'NFSR - NATIONAL FOREST SYSTEM ROAD',
+    ...attributes,
+  }, [points]);
+}
+
+test('road review measures the curved section only and preserves the unrounded mismatch', async () => {
+  const layers = [];
+  const report = await fetchMvumRoadLink({ trail: identity, road: fisher }, async url => {
+    layers.push(url.pathname.split('/').at(-2));
+    return Response.json(layers.length === 1 ? fixture() : roadFixture());
+  });
+  assert.deepEqual(layers, ['2', '1']);
+  assert.equal(report.status, 'needs_review');
+  assert.equal(report.start.gapM, 0);
+  assert.ok(report.end.gapM > 0.4 && report.end.gapM < 0.5);
+  assert.equal(report.end.index, 2);
+  assert.ok(report.roadSectionM > 375 && report.roadSectionM < 390);
+  assert.equal('polyline' in report, false);
+  const reversed = reviewMvumRoadLink(fixture(), roadFixture({}, [...roadPath].reverse()), identity, fisher);
+  assert.equal(reversed.roadSectionM, report.roadSectionM);
+});
+
+test('road review withholds a section for missing, ambiguous or coincident junctions', () => {
+  for (const points of [roadPath.slice(1), [path[0], ...roadPath], [...roadPath, path.at(-1)]]) {
+    assert.equal(reviewMvumRoadLink(fixture(), roadFixture({}, points), identity, fisher).roadSectionM, null);
+  }
+  const loop = fixture({}, [[...path, path[1], path[0]]]);
+  assert.equal(reviewMvumRoadLink(loop, roadFixture(), identity, fisher).roadSectionM, null);
+});
+
+test('road review rejects highway-only, stale, mismatched and incomplete road records', () => {
+  for (const attrs of [{ mvum_symbol_name: 'Roads open to highway legal vehicles only, Yearlong' },
+    { mvum_symbol_name: null }, { motorcycle: null }, { motorcycle_datesopen: '05/01-09/30' },
+    { routestatus: null }, { system: null }, { rte_cn: 'wrong' }, { seasonal: 'seasonal' }]) {
+    assert.throws(() => reviewMvumRoadLink(fixture(), roadFixture(attrs), identity, fisher));
+  }
+  const other = { ...fisher, adminorg: '081003' };
+  assert.throws(() => reviewMvumRoadLink(fixture(), roadFixture(other), identity, other));
+  assert.throws(() => reviewMvumRoadLink(fixture(), { ...roadFixture(), exceededTransferLimit: true }, identity, fisher));
+});

@@ -6,6 +6,8 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-26
 
+- RM-004. [Arkansas junction review](catalog/research/arkansas-access.md#junction-review--december-26) measured the 259.23 m Fisher Road section from live Forest Service records. All 1,149 tests and typecheck passed. All three trail identities rechecked live. Hold for direction, staging, current restrictions and licensed photos. No navigation changes.
+
 - RM-004. Published [Spring River to Greers Ferry Lake](https://rocketmoto.us/routes/251cd9a7-5fcd-4c49-922c-2a55da0a9564) after [directional highway review](catalog/research/arkansas-state.md#spring-river-to-greers-ferry-lake), backup and rollback verification. Main e62e701, Netlify 6b2f6f2804b70d994a4a665d. All 1,146 tests and typecheck passed. Chrome and WebKit at 390 and 1366 px verified Explore, direct links and both GPX directions. Both browsers displayed both photo credits. Public index 483 distinct routes including 124 verified additions and 218 photos.
 
 - RM-004. Published [Diamond Run side trip](https://rocketmoto.us/routes/0e8ec753-ebf0-41d4-88d0-a3eb627fd5b6) after [tourism map review](catalog/research/arkansas-state.md#diamond-run-side-trip), backup and rollback verification. Main 2219db5, Netlify 6b2f6db307a3a7f4e9a11a6d. All 1,144 tests and typecheck passed. Chrome and WebKit at 390 and 1366 px verified Explore, direct links and both GPX directions. Both browsers displayed both photo credits. Public index 482 distinct routes including 123 verified additions and 216 photos.

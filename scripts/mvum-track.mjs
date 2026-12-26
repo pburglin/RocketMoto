@@ -25,7 +25,7 @@ function isWgs84(reference) {
 
 // Reviews a single USFS MVUM trail query result. Designation does not establish
 // current opening, access to a trailhead, or absence of temporary closure orders.
-export function reviewMvumTrack(response, identity) {
+function reviewFeature(response, identity, designation) {
   if (!response || 'error' in response ||
       (response.exceededTransferLimit !== undefined && response.exceededTransferLimit !== false)) {
     throw new Error('Failed or truncated MVUM response');
@@ -40,7 +40,7 @@ export function reviewMvumTrack(response, identity) {
       throw new Error('Missing or mismatched MVUM identity field ' + key);
     }
   }
-  for (const [key, value] of Object.entries(requiredAttributes)) {
+  for (const [key, value] of Object.entries(designation)) {
     if (attributes[key] !== value) throw new Error('Rejected MVUM designation field ' + key);
   }
   if (!isWgs84(response.spatialReference) ||
@@ -82,4 +82,46 @@ export function reviewMvumTrack(response, identity) {
     endpointGapM: haversineKm(points[0], points.at(-1)) * 1000,
     maxGapM,
   };
+}
+
+export function reviewMvumTrack(response, identity) {
+  return reviewFeature(response, identity, requiredAttributes);
+}
+
+// Compare original source vertices before rounding. A shared encoded vertex
+// does not establish access, direction or permission to close the track.
+export function reviewMvumRoadLink(trailResponse, roadResponse, trailId, roadId) {
+  const trail = reviewMvumTrack(trailResponse, trailId);
+  const road = reviewFeature(roadResponse, roadId, {
+    routestatus: 'EX - EXISTING',
+    system: 'NFSR - NATIONAL FOREST SYSTEM ROAD',
+    jurisdiction: 'FS - FOREST SERVICE',
+    seasonal: 'yearlong',
+    motorcycle: 'open',
+    motorcycle_datesopen: '01/01-12/31',
+  });
+  const symbol = roadResponse.features[0].attributes.mvum_symbol_name;
+  if (!['Special Designation, Yearlong', 'Roads open to all vehicles, Yearlong'].includes(symbol)) {
+    throw new Error('Unsupported or highway-only road designation');
+  }
+  if (trailId.adminorg !== roadId.adminorg) throw new Error('Different administrative units');
+  const nearest = point => {
+    const distances = road.points.map(p => haversineKm(p, point) * 1000);
+    const gapM = distances.reduce((a, b) => Math.min(a, b));
+    const index = distances.indexOf(gapM);
+    const key = encodePolyline5([point]);
+    const matches = road.points.filter(p => encodePolyline5([p]) === key).length;
+    return { index, gapM, uniqueEncodedMatch: matches === 1 && encodePolyline5([road.points[index]]) === key };
+  };
+  const start = nearest(trail.points[0]);
+  const end = nearest(trail.points.at(-1));
+  const report = { status: 'needs_review', start, end, roadSectionM: null };
+  if (!start.uniqueEncodedMatch || !end.uniqueEncodedMatch || start.index === end.index) return report;
+  const first = Math.min(start.index, end.index);
+  const last = Math.max(start.index, end.index);
+  let distance = 0;
+  for (let i = first; i < last; i++) {
+    distance += haversineKm(road.points[i], road.points[i + 1]) * 1000;
+  }
+  return { ...report, roadSectionM: distance };
 }

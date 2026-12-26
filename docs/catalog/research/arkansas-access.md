@@ -30,3 +30,17 @@
 [fees]: https://www.fs.usda.gov/media/260123
 [millmap]: https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/fseprd1221091.pdf
 [brockmap]: https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/fseprd632599.pdf
+
+## Junction review · December 26
+
+Run the read-only [Mill Creek identity pair](mill-creek-road.json) against the [MVUM roads][millroads] and [trails][mv] from the repository root.
+
+```sh
+node scripts/catalog-mvum.mjs --road-link docs/catalog/research/mill-creek-road.json
+```
+
+- **Mill Creek 2508.** Fisher Road 95479B (control 6028010318) is an existing native-material Forest Service road with a yearlong special designation and explicit motorcycle dates. Its vertex 0 coincides with the trail start. Vertex 61 is 0.484 m from the end. Both intersections are unique at polyline5 precision. Following the road vertices measures 259.23 m, compared with a 178 m straight line. These are zero-based indices. The tool leaves the discrepancy visible, produces no navigable track and rejects highway-only roads such as 1509. Confirm the special conditions, direction, current orders and parking access before connecting anything.
+- **Brock Creek 2331.** The end coincides with #40 (2319). No neighboring feature in the local road and trail queries supplied a matching start vertex within 2 m. The Zing location discrepancy remains unresolved.
+- **Black Oak Ridge 2305B.** The start coincides with 2305 (control 5033.006571) and the end with 2328 (control 55898010602). Both list yearlong motorcycle designations. These are trail junctions, not evidence of staging or a complete loop. [Order 08-10-03-22-139](https://www.fs.usda.gov/sites/nfs/files/r08/ozark-stfrancis/publication/alerts/08-10-03-22-139%20Moccasin%20Gap%202022%20Order%20signed%20with%20map.pdf) addresses horses and pack animals in the horse camp. It does not establish current motorcycle access.
+
+All three remain withheld from publication. No closures were cleared and no staging links were added.
