@@ -411,3 +411,18 @@ The [Utah Roads field definition](https://services1.arcgis.com/99lidPhWCzftIe9K/
 - Bicentennial Highway has 10,110 asphalt matches on SR 24, SR 95 and US 191 plus 23 paved local matches on Main Street, Center Street and 100 N. All 10,133 samples fall within 25 m. Record 100% paved as an inventory estimate. Roadworks and current condition remain unverified.
 
 Preserve the original four stage records in the private database backup. Only surface, supporting links and the Bicentennial breakdown and source change. Recheck if saved geometry changes.
+
+## Listing and track distances · December 25, 2026 (Arizona)
+
+Compare public routes.distance to route_road_cache.distance_km before rounding. Of 451 listings, six differed by more than 1 km and more than 5% of the listing. All six have aligned endpoints and no path audit flags. Sum haversine distances along decoded polyline5 vertices as a cross-check. Small differences from routing distances are expected. None of these comparisons establish current access or validate a scenic road name.
+
+| Ride | Previous listing km | Cached road km | Decoded km | Decision |
+|---|---:|---:|---:|---|
+| Route des Vins d'Alsace | 573 | 491.456 | 490.47 | Use cache. Warn that the approach spans Versailles to Colmar. |
+| Angeles Crest Highway | 117 | 92.884 | 92.89 | Use cache. Retain Caltrans warning. |
+| Trail Ridge Road | 65 | 78.196 | 78.17 | Use cache. Retain NPS warning. |
+| Palisades State Park Route | 41 | 37.164 | 37.13 | Use cache. |
+| Delhi to Mussoorie | 279 | 257.638 | 258.13 | Preserve contributor listing. Show both estimates. |
+| East Coast Road (ECR) | 168 | 150.365 | 150.94 | Preserve contributor listing. Show both estimates. |
+
+The guarded update changed only the distance field on four catalog records, with a private backup and rollback trial. Compare full precision endpoint text and original cache pins, identity, title, duration, original distance and complete polyline before writing. Retain the contributor time estimates. Trail Ridge lists 204 minutes versus the cached 98 minutes. The briefing flags this time difference separately. Existing offline packages need a fresh download.

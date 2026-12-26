@@ -536,7 +536,8 @@ test('RM-003/301: Trail Ridge Road and Angeles Crest Highway guidance is scoped 
     assert.match(note.details, /^Reviewed December 25, 2026 \(UTC\)\./);
     assert.match(note.details, tc.detailPattern);
     assert.match(saved.gpxXml, tc.detailPattern);
-    assert.match(note.details, /over 20%.*confirm distance, fuel, and current access before riding/);
+    assert.match(note.details, /Please confirm distance, fuel, and current access before riding\./);
+    assert.doesNotMatch(note.details, /The stored route distance differs from the saved track by over 20%\.|over 20%/i);
     assert.doesNotMatch(note.details, tc.forbiddenPattern);
     assert.doesNotMatch(note.details, /https?:|\b\d+(?:\.\d+)?\s*(?:km|mi|m|ft|miles?|meters?|feet)\b/i);
   }

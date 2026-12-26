@@ -80,7 +80,7 @@ const wheelerPeak: RoadGuidance = {
 
 const trailRidgeRoad: RoadGuidance = {
   reviewedAt: '2026-12-25T08:12:27Z',
-  text: 'Reviewed December 25, 2026 (UTC). NPS reports a seasonal closure to through travel between Many Parks Curve and Colorado River Trailhead. The stored route distance differs from the saved track by over 20%. Please confirm distance, fuel, and current access before riding.',
+  text: 'Reviewed December 25, 2026 (UTC). NPS reports a seasonal closure to through travel between Many Parks Curve and Colorado River Trailhead. Please confirm distance, fuel, and current access before riding.',
   sources: [
     {
       label: 'NPS Rocky Mountain road status',
@@ -91,7 +91,7 @@ const trailRidgeRoad: RoadGuidance = {
 
 const angelesCrestHighway: RoadGuidance = {
   reviewedAt: '2026-12-25T08:12:27Z',
-  text: 'Reviewed December 25, 2026 (UTC). Caltrans reported on December 23, 2026 an SR 2 emergency repair closure east of Newcomb’s Ranch to Islip Saddle. The stored route distance differs from the saved track by over 20%. Please confirm distance, fuel, and current access before riding.',
+  text: 'Reviewed December 25, 2026 (UTC). Caltrans reported on December 23, 2026 an SR 2 emergency repair closure east of Newcomb’s Ranch to Islip Saddle. Please confirm distance, fuel, and current access before riding.',
   sources: [
     {
       label: 'Caltrans SR 2 road conditions',
@@ -280,6 +280,12 @@ const utahStateRoute44SheepCreek: RoadGuidance = {
   sources: utahRoadSources,
 };
 
+const routeDesVinsDAlsace: RoadGuidance = {
+  reviewedAt: '2026-12-26T01:43:00Z',
+  text: 'Saved track is a long approach between Versailles and Colmar. Do not assume it follows the Alsace Wine Route. Compare the track with planned stops and check fuel before departure.',
+  sources: [],
+};
+
 const geigerGradeWaypoints: readonly LatLng[] = [
   { lat: 39.40631, lng: -119.7402 },
   { lat: 39.3571, lng: -119.6694 },
@@ -378,6 +384,11 @@ const utahStateRoute44SheepCreekWaypoints: readonly LatLng[] = [
   { lat: 40.988, lng: -109.7226 },
 ];
 
+const routeDesVinsDAlsaceWaypoints: readonly LatLng[] = [
+  { lat: 48.8087476, lng: 2.124404 },
+  { lat: 48.0771075, lng: 7.3576262 },
+];
+
 function matchesReviewedWaypoints(
   waypoints: readonly LatLng[] | undefined,
   reviewed: readonly LatLng[],
@@ -449,6 +460,9 @@ function existingReviewedRoadGuidance(
   }
   if (route.id === 'd4b71019-bce6-448f-a459-d7e3d52dd0dd' && route.title === 'Utah State Route 44 (Sheep Creek)') {
     return matchesReviewedWaypoints(route.waypoints, utahStateRoute44SheepCreekWaypoints) ? utahStateRoute44SheepCreek : null;
+  }
+  if (route.id === 'cbb48fd3-dbab-4e0e-ada6-4814eb264da4' && route.title === "Route des Vins d'Alsace") {
+    return matchesReviewedWaypoints(route.waypoints, routeDesVinsDAlsaceWaypoints) ? routeDesVinsDAlsace : null;
   }
   const ride = ignBends.find(({ id, title }) => id === route.id && title === route.title);
   if (ride?.winter.length && 'pins' in ride && matchesReviewedWaypoints(route.waypoints, ride.pins)) {

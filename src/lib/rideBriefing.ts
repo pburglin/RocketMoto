@@ -124,13 +124,16 @@ export function reconcileBriefingMetrics(
     Number.isFinite(road!.durationMinutes) &&
     road!.durationMinutes > 0;
 
-  const roadDistanceKm = hasValidRoad ? Number(road!.distanceKm.toFixed(1)) : null;
+  const roadDistanceKm = hasValidRoad ? road!.distanceKm : null;
   const roadDurationMinutes = hasValidRoad ? Math.max(1, Math.round(road!.durationMinutes)) : null;
 
   const distDelta = roadDistanceKm !== null ? Math.abs(roadDistanceKm - storedDistanceKm) : 0;
   const distRel = storedDistanceKm > 0 ? distDelta / storedDistanceKm : 0;
   const hasDistanceDiscrepancy =
-    roadDistanceKm !== null && storedDistanceKm > 0 && distDelta > 1.0 && distRel > 0.1;
+    roadDistanceKm !== null &&
+    storedDistanceKm > 0 &&
+    distDelta > 1.0 &&
+    distRel > 0.05 + 1e-9;
 
   const durDelta = roadDurationMinutes !== null ? Math.abs(roadDurationMinutes - storedDurationMinutes) : 0;
   const durRel = storedDurationMinutes > 0 ? durDelta / storedDurationMinutes : 0;

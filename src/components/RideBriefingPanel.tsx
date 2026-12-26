@@ -176,13 +176,18 @@ export function RideBriefingPanel({
         <div className="rm-deviation-box" role="note">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700 }}>
             <AlertTriangle size={14} color="var(--warn)" aria-hidden="true" />
-            <span>Distance / time mismatch</span>
+            <span>{metrics.hasDistanceDiscrepancy
+              ? (metrics.hasDurationDiscrepancy ? 'Distance and time estimates differ' : 'Distance estimates differ')
+              : 'Time estimates differ'}</span>
           </div>
           <span style={{ color: 'var(--ink-muted)' }} className="tabular">
-            Stored record: {formatDistance(metrics.storedDistanceKm, distanceUnit)} · {formatDuration(metrics.storedDurationMinutes)}.
-            {' '}Cached road path: {metrics.roadDistanceKm !== null ? formatDistance(metrics.roadDistanceKm, distanceUnit) : '—'}
+            Route listing · {formatDistance(metrics.storedDistanceKm, distanceUnit)} · {formatDuration(metrics.storedDurationMinutes)}.
+            {' '}Saved road path · {metrics.roadDistanceKm !== null ? formatDistance(metrics.roadDistanceKm, distanceUnit) : '—'}
             {' '}· {metrics.roadDurationMinutes !== null ? formatDuration(metrics.roadDurationMinutes) : '—'}.
           </span>
+          {metrics.hasDistanceDiscrepancy && (
+            <span>Compare the saved track with your planned route before choosing fuel stops.</span>
+          )}
         </div>
       )}
 

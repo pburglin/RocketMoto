@@ -40,6 +40,98 @@ test('reconcileBriefingMetrics separates travel-to-start and flags stored vs cac
   assert.equal(reconciled.hasDurationDiscrepancy, true);
 });
 
+test('reconcileBriefingMetrics flags distance discrepancies above 1 km and 5% using unrounded input', () => {
+  const geometry = [
+    { lat: 34.0, lng: -112.0 },
+    { lat: 34.3, lng: -112.0 },
+  ];
+
+  // 1. Delhi: 279 km listing vs 257.638 km cached road (~7.66% delta, previously unflagged at >10%)
+  const delhi = reconcileBriefingMetrics(
+    { distanceKm: 279, durationMinutes: 240, surface: 'paved', waypoints: geometry },
+    { geometry, distanceKm: 257.638, durationMinutes: 245 },
+    50,
+  );
+  assert.equal(delhi.hasDistanceDiscrepancy, true);
+  assert.equal(delhi.roadDistanceKm, 257.638);
+  assert.equal(delhi.rideDistanceKm, 279);
+  assert.equal(delhi.rideDurationMinutes, 240);
+  assert.equal(delhi.storedDistanceKm, 279);
+  assert.equal(delhi.storedDurationMinutes, 240);
+  assert.equal(delhi.roadDurationMinutes, 245);
+  assert.equal(delhi.hasDurationDiscrepancy, false);
+  assert.equal(delhi.source, 'route_record');
+  assert.equal(delhi.travelToStartKm, 50);
+  assert.equal(delhi.travelToStartEstMinutes, 40);
+
+  // 2. East Coast Road: 168 km listing vs 150.365 km cached road (~10.50% delta)
+  const eastCoast = reconcileBriefingMetrics(
+    { distanceKm: 168, durationMinutes: 180, surface: 'paved', waypoints: geometry },
+    { geometry, distanceKm: 150.365, durationMinutes: 185 },
+    null,
+  );
+  assert.equal(eastCoast.hasDistanceDiscrepancy, true);
+  assert.equal(eastCoast.roadDistanceKm, 150.365);
+  assert.equal(eastCoast.rideDistanceKm, 168);
+  assert.equal(eastCoast.source, 'route_record');
+  assert.equal(eastCoast.hasDurationDiscrepancy, false);
+  assert.equal(eastCoast.travelToStartKm, null);
+  assert.equal(eastCoast.travelToStartEstMinutes, null);
+
+  // 3. Exactly 5% (including binary64-sensitive 22 vs 23.1) does not flag
+  for (const [listingKm, roadKm] of [
+    [100, 105],
+    [100, 95],
+    [22, 23.1],
+  ]) {
+    const exactFive = reconcileBriefingMetrics(
+      { distanceKm: listingKm, durationMinutes: 60, surface: 'paved', waypoints: geometry },
+      { geometry, distanceKm: roadKm, durationMinutes: 60 },
+      null,
+    );
+    assert.equal(exactFive.hasDistanceDiscrepancy, false, `expected no discrepancy for ${listingKm} vs ${roadKm}`);
+  }
+
+  // 4. Just above 5% flags using unrounded input even when rounded roadDistanceKm is 105.0
+  const justAbove = reconcileBriefingMetrics(
+    { distanceKm: 100, durationMinutes: 60, surface: 'paved', waypoints: geometry },
+    { geometry, distanceKm: 105.04, durationMinutes: 60 },
+    null,
+  );
+  assert.equal(justAbove.hasDistanceDiscrepancy, true);
+  assert.equal(justAbove.roadDistanceKm, 105.04);
+  assert.equal(justAbove.rideDistanceKm, 100);
+
+  // 5. Absolute delta of 1 km or smaller does not flag even when relative delta exceeds 5%
+  for (const [listingKm, roadKm] of [
+    [10, 11],
+    [10, 10.9],
+  ]) {
+    const smallDelta = reconcileBriefingMetrics(
+      { distanceKm: listingKm, durationMinutes: 15, surface: 'paved', waypoints: geometry },
+      { geometry, distanceKm: roadKm, durationMinutes: 15 },
+      null,
+    );
+    assert.equal(smallDelta.hasDistanceDiscrepancy, false, `expected no discrepancy for ${listingKm} vs ${roadKm}`);
+  }
+
+  // 6. No cached road does not flag and preserves primary listing metrics and fallback behavior
+  const noCache = reconcileBriefingMetrics(
+    { distanceKm: 120, durationMinutes: 95, surface: 'paved', waypoints: geometry },
+    null,
+    25,
+  );
+  assert.equal(noCache.hasDistanceDiscrepancy, false);
+  assert.equal(noCache.hasDurationDiscrepancy, false);
+  assert.equal(noCache.roadDistanceKm, null);
+  assert.equal(noCache.roadDurationMinutes, null);
+  assert.equal(noCache.rideDistanceKm, 120);
+  assert.equal(noCache.rideDurationMinutes, 95);
+  assert.equal(noCache.source, 'route_record');
+  assert.equal(noCache.travelToStartKm, 25);
+  assert.equal(noCache.travelToStartEstMinutes, 20);
+});
+
 test('buildRideBriefing suppresses unsupported fields and computes accurate coverage against 95% target', () => {
   assert.equal(BRIEFING_COVERAGE_TARGET_PERCENT, 95);
 
