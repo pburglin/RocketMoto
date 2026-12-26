@@ -971,3 +971,9 @@ Sample each track every 20 m. Count samples beyond 20 m of an eligible road and 
 [CA 94 catalog entry](california-ca94.json). [MotoWhere](https://www.motowhere.com/maps/route/State-Route-94-ride) and a [local rider account](https://www.socalregion.com/ride-to-campo/) document the ride. [Caltrans](https://dot.ca.gov/caltrans-near-me/district-11/current-projects/sr94sr188-assetmanagement) identifies the communities and Tecate branch. Check [current restrictions](https://roads.dot.ca.gov/roadscell.php?roadnumber=94) before departure.
 
 Move the finish from the initial Moore Road snap to Forest Gate Road. Both OSRM requests now have zero endpoint offset, only CA 94 steps and 874 identical vertices in reverse order. Estimate 35.17 km and 29 minutes. No corridor flags against 442 decoded public tracks at 350 m. Both Potrero photos by RightCowLeftCoast are within 15 m of the line, visually reviewed and licensed CC BY 4.0. Difficulty remains unknown.
+
+### Williams to Tusayan on SR 64 · December 25, 2026
+
+[Catalog entry](arizona-sr64.json). [Rider Magazine](https://ridermagazine.com/arizona-motorcycle-adventure-from-prescott-to-the-grand-canyon/) documents the northbound ride. Review [ADOT pavement work](https://azdot.gov/projects/northcentral-district-projects/sr-64-i-40-to-pipeline-road-pavement-preservation), [wildlife study](https://apps.azdot.gov/files/ADOTLibrary/publications/project_reports/pdf/az626.pdf) and [AZ511](https://az511.gov/) before departure. No park entry or parking assumed.
+
+The first alignment included I-40 and doubled back via Coyote Lane. Pins on SR 64 north of Williams and before the Tusayan airport roundabout keep both OSRM tracks on SR 64. Under 0.1 m endpoint offsets, 341 points in exact reverse order, 78.30 km and about 58 minutes. No flagged matches at 350 m against 443 public tracks. Two visually reviewed photos by APK under CC BY-SA 4.0, both within 12 m of a sampled vertex. Difficulty remains unknown.
