@@ -6,6 +6,7 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-26
 
+- RM-107. [Richardson and Sterling terrain](catalog/research/alaska-state.md#terrain-review--december-26) raised verified elevation coverage to 339/488. Glenn and Seward exceeded the grade limit. Main b36fcb7, Netlify 6b2f77917300309b82713052. All 1,163 tests and typecheck passed. Chrome and WebKit verified local and live profiles, reversal, gain and loss, saved preview and offline credits.
 - RM-004/003/107. [Four Alaska highways](catalog/research/alaska-state.md#highway-alignment-review--december-26) published after 1,163 tests, typecheck, backup and four rollback trials. Main 416bc3a, Netlify 6b2f764aa3b537c49dfb5967. Chrome and WebKit checked both directions locally and live at 390 and 1366 px. Live Explore and all eight photo credits verified. 488 distinct public rides, 129 authorized additions with 228 photos. Surface 359, difficulty 302, elevation 337, direction 86, breakdown 83, technical 56.
 
 - RM-004/003. [Mill Creek interior return and Brock Creek segment review](catalog/research/arkansas-access.md#interior-return-review--december-26). Live MVUM review identified a possible shared approach at trail vertex 61. Access and direction remain unresolved. No new navigation tracks. All 1,155 tests and typecheck passed.
