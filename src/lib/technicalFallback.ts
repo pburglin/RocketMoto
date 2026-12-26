@@ -110,6 +110,24 @@ export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
       endKm: 4.4,
     }],
   },
+  '72ca7907-e7a3-4fc6-816c-80561b0e6c60': {
+    hash: 'f8aabce83fd9225b2f0ce52ddf7766f858fb08c0238f98620e391d78eeec20be',
+    reviewedDistanceKm: 42.43,
+    sourceUrl: 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0',
+    sections: [{
+      id: 'in-morgan-bend-1',
+      label: 'Eastern SR 45 bend',
+      description: 'Heading changes by about 71°.',
+      startKm: 19.89,
+      endKm: 20.19,
+    }, {
+      id: 'in-morgan-bend-2',
+      label: 'Western SR 45 bend',
+      description: 'Heading changes by about 63°.',
+      startKm: 26.25,
+      endKm: 26.55,
+    }],
+  },
   // Idaho Transportation Department comparison in docs/catalog/research/idaho-state.md
   '1c19946e-1bdf-4717-b2b0-e27b3e00888c': {
     hash: '7e588ef93d29e392dafebc8d4088b370806a5803588aed09b82b8bc673934e1e',
