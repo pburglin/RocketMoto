@@ -79,3 +79,19 @@ Reproduce with OSRM driving, full polyline5 and steps, longitude,latitude pairs.
 - Eastern Highlands follows the [Elliott County road map](https://transportation.ky.gov/Planning/SPRS%20Maps/Elliott.pdf) near Sandy Hook. Fuel availability remains unverified and the ride note advises planning fuel in Morehead.
 - [Cumberland Falls](https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786) has mapped day-use parking near the falls. The track crosses the bridge on KY 90 without entering a campground or hiking trail. Check GoKY and park notices before departure.
 - Two licensed images per ride. Withheld River Dragon and Eastern Highlands terrain profiles after four and two grade flags respectively. Cumberland Falls retained 132 samples.
+
+## Five highway tracks · December 26, 2026
+
+Reproduce using OSRM driving with steps and full polyline5 geometry, longitude,latitude pairs. Compared each direction with the federal highway inventory and 584 public tracks. The revised paths have no repeated edges, U-turns or flagged overlaps at 350 m. These are review coordinates pending access, imagery and release checks.
+
+10. **Ohio River country** `-85.317464,38.593099;-85.018124,38.754611;-84.750117,38.830648;-84.852871,38.918169;-84.825633,38.98701;-84.723156,39.027752`
+11. **Northern farm roads** `-84.393279,38.957592;-84.351487,38.944666;-84.264882,38.885626;-84.274948,38.818176;-84.224934,38.742254;-84.134681,38.66346;-84.066686,38.682272;-83.962206,38.654739;-83.923574,38.654211;-83.780048,38.685056`
+12. **US 421 to Harlan** `-83.12558,36.761635;-83.32478,36.84225`
+13. **Russell Cave Road** `-84.4752,38.07246;-84.35961,38.328798`
+14. **Country Music Highway** `-82.828887,37.836737;-82.775706,37.671397`
+
+- Bedford to Burlington follows US 42, KY 338 and KY 18. Moving the Big Bone Road point to Beaver Road eliminated 26 repeated edges and a U-turn on the KY 1925 spur. Exact reversal over 3,262 points, 109.00 km. No park entrance assumed.
+- Alexandria to Maysville follows West Main, East Main and Flagg Springs Pike. Avoid KY 1121, which [KYTC](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Campbell.pdf) identifies as a separate connector. The revised points eliminate both local shortcuts and a KY 154 excursion. Follow KY 10 onto the [KY 9 approach](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Mason.pdf), then US 68. Preserve both directions (91.28 and 91.27 km).
+- US 421 from the Virginia line to the KY 38 approach stays on US 421 in both directions (25.06 and 25.08 km). No evidence of an authorized roadside stop at the line. Verify a safe starting location and avoid advertising a Black Mountain overlook without evidence.
+- Russell Cave Road starts beyond the Lexington interchange to avoid a KY 4 ramp diversion and ends at [US 62 in Broadwell](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Harrison.pdf#page=2). Exact reversal over 422 points, 31.80 km on KY 353. No farm driveways.
+- Start near Paintsville on KY 321 instead of the divided US 23 carriageway to eliminate a forced U-turn. Follow US 23 including the US 460 concurrency and enter Prestonsburg on KY 1428. Preserve separate directions (22.38 and 22.33 km). No museum detours assumed.
