@@ -8,7 +8,7 @@ Ranked proposals alone do not establish public access. Verify motorcycle designa
 |---|---|
 | [Alaska](alaska-state.md) | — |
 | [Alabama](alabama-state.md) | — |
-| [Arkansas](arkansas-state.md) | [Mount Magazine](https://rocketmoto.us/routes/4cdfc191-cec5-4f2d-b06f-62fa033708a0), [Petit Jean Mountain](https://rocketmoto.us/routes/2ef8813d-71e1-4cd4-a5fd-9cf2e9491a74), [Pig Trail](https://rocketmoto.us/routes/da6d5bc9-8290-4fa2-bf55-a3fd6c60aa41), [Scenic 7](https://rocketmoto.us/routes/558af16e-0988-4dc9-b4ad-e74caa8135d4), [Talimena](https://rocketmoto.us/routes/8cddde33-319b-48f2-a6f8-52d09b8ca16b) |
+| [Arkansas](arkansas-state.md) | [Mount Magazine](https://rocketmoto.us/routes/4cdfc191-cec5-4f2d-b06f-62fa033708a0), [Petit Jean Mountain](https://rocketmoto.us/routes/2ef8813d-71e1-4cd4-a5fd-9cf2e9491a74), [Pig Trail](https://rocketmoto.us/routes/da6d5bc9-8290-4fa2-bf55-a3fd6c60aa41), [Scenic 7](https://rocketmoto.us/routes/558af16e-0988-4dc9-b4ad-e74caa8135d4), [Talimena](https://rocketmoto.us/routes/8cddde33-319b-48f2-a6f8-52d09b8ca16b), [Scenic US 71](https://rocketmoto.us/routes/7d9534c7-f712-4afb-8866-f0f422b50ffa), [Crowley’s Ridge](https://rocketmoto.us/routes/f6bd2234-5264-4084-b117-b9f6a827682a) |
 | [Connecticut](connecticut-state.md) | — |
 | [Hawaii](hawaii-state.md) | — |
 | [Idaho](idaho-state.md) | — |
