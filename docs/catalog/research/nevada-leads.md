@@ -165,3 +165,11 @@ Checked against [docs/catalog/research/public-2026-12-25.md](public-2026-12-25.m
 2. **Search redirect wrappers:** `search_web` returned `vertexaisearch.cloud.google.com` redirects for rider/agency links, so verbatim deep URLs remain to be resolved before candidate JSON creation.
 3. **Approximate pins:** Coordinates are town/junction approximations and must be snapped to exact NDOT `RouteID` geometry and validated for U-turns/detours in both directions (`--live-osrm`).
 4. **Photo rights & visual QA:** Reported `File:` pages have not been fetched or visually inspected; run `--live-commons` to confirm license, attribution, MIME, `width >= 800`, and landscape orientation.
+
+## Pole Line Road · December 26, 2026
+
+[SR 359](../nevada-sr359.json) follows the Nevada leg of a [fall motorcycle trip](https://www.coyotebroad.com/travel/2026FallMotoTravel/fall2026ii.shtml) from the CA 167 transition to Hawthorne. Use the six saved roadway anchors instead of the preliminary pins above. Both directions measured 53.45 km, all 191 points reversed exactly, and maximum snap was 1.68 m. No repeated edges, U-turns or duplicate flags in either direction against 607 complete tracks at 350 m.
+
+Compared at intervals up to 100 m with [NDOT](https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1) line 77MI. All 824 track samples fell within 6.2 m of the line. All 1,595 agency samples fell within 101 m of the track including the intentional 100 m endpoint offsets. All three [HPMS records](https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) for RouteNumber 359 in Nevada returned null surface codes. Leave surface unknown. Terrain retained 215 samples. Reviewed the SR 359 sign photo and aerial view of Hawthorne with Commons credits.
+
+[Nevada 511](https://www.nvroads.com/list/events/traffic) returned no matching traffic events for 359 or 206. Check current conditions before riding. The 229 search still returned an alternate-route advisory for bridge work. Keep that proposal on hold.
