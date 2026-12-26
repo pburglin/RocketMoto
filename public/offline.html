@@ -563,6 +563,7 @@
           <button id="clear-all-yes" type="button" class="danger">Confirm delete all</button>
           <button id="clear-all-no" type="button" class="ghost">Cancel</button>
         </div>
+        <p id="storage-error" role="alert" hidden></p>
         <div id="offline-packs-container" class="packs-list pack-meta">Checking browser storage…</div>
       </section>
 
@@ -1184,13 +1185,25 @@
           return packs;
         }
 
+        function showStorageError(message) {
+          var error = document.getElementById('storage-error');
+          if (error) {
+            error.textContent = message;
+            error.hidden = !message;
+          }
+        }
+
         function deletePackById(routeId) {
+          showStorageError('');
           try {
             window.localStorage.removeItem(PREFIX + routeId);
             var next = readIndex().filter(function (e) { return e.routeId !== routeId; });
             window.localStorage.setItem(INDEX_KEY, JSON.stringify(next));
           } catch (e) {
-            // Ignore storage removal errors.
+            state.pendingDeleteId = null;
+            refreshPacks();
+            showStorageError('Could not complete deletion. Check browser storage and try again.');
+            return;
           }
           if (state.activePack && state.activePack.routeId === routeId) {
             closeRideMode();
@@ -1201,18 +1214,30 @@
         }
 
         function clearAllPacks() {
+          showStorageError('');
+          var failed = [];
           var index = readIndex();
           for (var i = 0; i < index.length; i++) {
             try {
               window.localStorage.removeItem(PREFIX + index[i].routeId);
             } catch (e) {
-              // Ignore individual errors.
+              failed.push(index[i]);
             }
           }
           try {
-            window.localStorage.removeItem(INDEX_KEY);
+            if (failed.length) window.localStorage.setItem(INDEX_KEY, JSON.stringify(failed));
+            else window.localStorage.removeItem(INDEX_KEY);
           } catch (e) {
-            // Ignore.
+            showStorageError('Could not update the download list. Check browser storage and try again.');
+            refreshPacks();
+            return;
+          }
+          if (failed.length) {
+            if (state.activePack && !failed.some(function (entry) { return entry.routeId === state.activePack.routeId; })) closeRideMode();
+            if (clearAllConfirm) clearAllConfirm.hidden = true;
+            refreshPacks();
+            showStorageError('Some downloads could not be deleted. Check browser storage and try again.');
+            return;
           }
           if (navigator && navigator.serviceWorker && navigator.serviceWorker.controller) {
             try {
@@ -2141,6 +2166,17 @@
               actions.appendChild(gpxBtn);
             }
 
+            if (window.location && window.location.hash === '#downloads' && navigator.onLine !== false) {
+              var routeBtn = document.createElement('button');
+              routeBtn.type = 'button';
+              routeBtn.className = 'ghost';
+              routeBtn.textContent = 'View route';
+              routeBtn.addEventListener('click', function () {
+                window.location.href = '/routes/' + encodeURIComponent(pack.routeId);
+              });
+              actions.appendChild(routeBtn);
+            }
+
             var delBtn = document.createElement('button');
             delBtn.type = 'button';
             delBtn.className = 'danger';
@@ -2268,7 +2304,15 @@
             stopGpsWatch(false);
             stopWakeLock();
           });
+          window.addEventListener('pageshow', function (evt) {
+            if (evt.persisted) refreshPacks();
+          });
           window.addEventListener('storage', function (evt) {
+            if (evt && (evt.key === INDEX_KEY || evt.key === null)) {
+              state.pendingDeleteId = null;
+              if (clearAllConfirm) clearAllConfirm.hidden = true;
+              refreshPacks();
+            }
             if (evt && (evt.key === DISTANCE_UNIT_KEY || evt.key === null)) {
               var nextUnit = readDistanceUnit();
               if (nextUnit !== state.distanceUnit) {
@@ -2280,7 +2324,21 @@
 
         function applySavedRidePreview() {
           var loc = typeof window !== 'undefined' && window.location;
-          if (!loc || loc.pathname !== '/offline.html' || !/^#ride=/.test(loc.hash)) return;
+          if (!loc || loc.pathname !== '/offline.html') return;
+          if (loc.hash === '#downloads') {
+            document.title = 'Offline content — RocketMoto';
+            pageBrandEl.textContent = 'RocketMoto · This device';
+            pageHeadingEl.textContent = 'Offline content';
+            pageIntroEl.textContent = 'Manage rides saved in this browser on this device. Deleting a download keeps your route and list intact. Google Maps downloads are managed separately.';
+            retryConnectionBtn.hidden = true;
+            previewBackBtn.hidden = false;
+            previewBackBtn.textContent = 'Browse routes';
+            previewBackBtn.addEventListener('click', function () {
+              window.location.href = '/';
+            });
+            return;
+          }
+          if (!/^#ride=/.test(loc.hash)) return;
           var id = '';
           try {
             id = decodeURIComponent(loc.hash.slice(6));

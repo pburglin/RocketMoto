@@ -72,7 +72,7 @@ export const ride: FAQTopic[] = [
       {
         id: 'manage-offline',
         question: 'How do I update a download or free up storage?',
-        answer: <p>After changing stops or reversing a ride, open <strong>Offline &amp; Ride Mode</strong> while online. Verify the direction and stop selection, then tap <strong>Update offline package</strong>. Under <strong>Offline storage</strong>, delete individual rides you no longer need. <strong>Clear all packs</strong> removes every saved package in this browser.</p>,
+        answer: <p>After changing stops or reversing a ride, open <strong>Offline &amp; Ride Mode</strong> while online. Verify the direction and stop selection, then tap <strong>Update offline package</strong>. Open your profile menu in the top right and choose <a href="/offline.html#downloads">Offline content</a> to see storage use, open Ride Mode, export GPX or delete downloads. Removing a package affects only this browser. Manage Google Maps downloads separately in Google Maps.</p>,
       },
     ],
   },

@@ -86,7 +86,7 @@ class FakeElement {
   }
 }
 
-function createOfflineHarness(initialStorage: Record<string, string>, initialNowMs: number) {
+function createOfflineHarness(initialStorage: Record<string, string>, initialNowMs: number, hash = '', deniedKey = '') {
   const html = fs.readFileSync(OFFLINE_HTML_PATH, 'utf8');
   const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/i);
   assert.ok(scriptMatch, 'offline.html must contain an inline script block');
@@ -134,9 +134,11 @@ function createOfflineHarness(initialStorage: Record<string, string>, initialNow
 
   const windowListeners = new Map<string, Array<() => void>>();
 
+  const ready: Array<() => void> = [];
+  const downloads: FakeElement[] = [];
   const context = {
     window: {
-      location: { reload: () => {} },
+      location: { pathname: '/offline.html', hash, href: '/offline.html' + hash, reload: () => {} },
       localStorage: {
         getItem: (key: string) => {
           readKeys.push(key);
@@ -147,6 +149,7 @@ function createOfflineHarness(initialStorage: Record<string, string>, initialNow
         },
         removeItem: (key: string) => {
           removedKeys.push(key);
+          if (key === deniedKey) throw new Error('Storage denied');
           storageMap.delete(key);
         },
       },
@@ -158,8 +161,16 @@ function createOfflineHarness(initialStorage: Record<string, string>, initialNow
     },
     document: {
       body,
+      title: '',
+      addEventListener: (type: string, listener: () => void) => {
+        if (type === 'DOMContentLoaded') ready.push(listener);
+      },
       getElementById: (id: string) => elementsById.get(id) ?? null,
-      createElement: (tag: string) => new FakeElement(tag),
+      createElement: (tag: string) => {
+        const el = new FakeElement(tag);
+        if (tag === 'a') el.addEventListener('click', () => downloads.push(el));
+        return el;
+      },
       createElementNS: (_ns: string, tag: string) => new FakeElement(tag),
     },
     navigator: {
@@ -203,9 +214,12 @@ function createOfflineHarness(initialStorage: Record<string, string>, initialNow
   };
 
   runInNewContext(scriptMatch[1], context);
+  for (const listener of ready) listener();
 
   return {
     elementsById,
+    downloads,
+    location: context.window.location,
     storageMap,
     readKeys,
     removedKeys,
@@ -379,6 +393,56 @@ test('RM-301: sw.js upgrades offline cache to v2, evicts v1 and preserves pack c
     cacheName: 'rocketmoto-offline-v2',
     packCacheCount: 1,
   }]);
+});
+
+test('RM-301: #downloads shows Offline content and lets riders browse routes even with no packs', () => {
+  const h = createOfflineHarness({}, Date.now(), '#downloads');
+  assert.equal(h.elementsById.get('page-heading')!.textContent, 'Offline content');
+  assert.equal(h.elementsById.get('retry-connection-btn')!.hidden, true);
+  const browse = h.elementsById.get('preview-back-btn')!;
+  assert.equal(browse.hidden, false);
+  assert.equal(browse.textContent, 'Browse routes');
+  assert.match(h.elementsById.get('offline-packs-container')!.allText(), /No rides saved/);
+  assert.equal(h.getWatchCount(), 0);
+  browse.click();
+  assert.equal(h.location.href, '/');
+});
+
+test('RM-301: #downloads preserves GPX export, opt-in Ride Mode and per-pack delete confirmation', () => {
+  const second = { ...SAMPLE_PACK, routeId: 'second', title: 'Second ride' };
+  const packKey = 'rocketmoto-offline-pack-v1:' + SAMPLE_PACK.routeId;
+  const otherKey = 'rocketmoto-offline-pack-v1:' + second.routeId;
+  const h = createOfflineHarness({
+    'rocketmoto-offline-packs-index-v1': JSON.stringify([{ routeId: SAMPLE_PACK.routeId }, { routeId: second.routeId }]),
+    [packKey]: JSON.stringify(SAMPLE_PACK),
+    [otherKey]: JSON.stringify(second),
+  }, Date.parse(SAMPLE_PACK.downloadedAt), '#downloads');
+  const list = h.elementsById.get('offline-packs-container')!;
+  const panel = h.elementsById.get('ride-mode-panel')!;
+  const card = () => list.children.find(child => child.allText().includes(SAMPLE_PACK.title))!;
+  assert.equal(h.elementsById.get('page-heading')!.textContent, 'Offline content');
+  assert.equal(panel.hidden, true);
+  assert.equal(h.getWatchCount(), 0);
+  card().findButtons('Download GPX')[0].click();
+  assert.equal(h.downloads.length, 1);
+  assert.match(h.downloads[0].download, /^yarnell-hill.*\.gpx$/);
+  card().findButtons('Open Ride Mode')[0].click();
+  assert.equal(panel.hidden, false);
+  assert.equal(h.getWatchCount(), 0);
+  h.elementsById.get('ride-close-btn')!.click();
+
+  card().findButtons('Delete')[0].click();
+  assert.equal(list.findButtons('Confirm delete').length, 1);
+  assert.ok(card().allText().includes('Delete "' + SAMPLE_PACK.title + '"'));
+  card().findButtons('Cancel')[0].click();
+  assert.equal(list.findButtons('Confirm delete').length, 0);
+  assert.equal(h.storageMap.get(packKey), JSON.stringify(SAMPLE_PACK));
+  card().findButtons('Delete')[0].click();
+  card().findButtons('Confirm delete')[0].click();
+  assert.equal(h.storageMap.has(packKey), false);
+  assert.equal(h.storageMap.get(otherKey), JSON.stringify(second));
+  assert.ok(list.allText().includes(second.title));
+  assert.equal(h.getWatchCount(), 0);
 });
 
 test('RM-301: offline Ride Mode supports opt-in GPS, deviation, stale/weak handling, stops, conditions and deletion', () => {
@@ -884,4 +948,27 @@ test('RM-301: saved road guidance preserves >600 chars as safe expandable text, 
   assert.equal(notes.length, 1);
   assert.ok(notes[0].textContent.includes('12,000'));
   assert.equal(h.getWatchCount(), 0);
+});
+
+test('RM-301: Offline content retains packages when the browser refuses deletion', () => {
+  const key = 'rocketmoto-offline-pack-v1:' + SAMPLE_PACK.routeId;
+  const index = 'rocketmoto-offline-packs-index-v1';
+  const h = createOfflineHarness({
+    [index]: JSON.stringify([{ routeId: SAMPLE_PACK.routeId }]),
+    [key]: JSON.stringify(SAMPLE_PACK),
+  }, Date.now(), '#downloads', key);
+  const list = h.elementsById.get('offline-packs-container')!;
+  list.findButtons('View route')[0].click();
+  assert.equal(h.location.href, '/routes/' + SAMPLE_PACK.routeId);
+  list.findButtons('Delete')[0].click();
+  list.findButtons('Confirm delete')[0].click();
+  const error = h.elementsById.get('storage-error')!;
+  assert.equal(error.hidden, false);
+  assert.match(error.textContent, /Could not complete/);
+  h.elementsById.get('clear-all-btn')!.click();
+  h.elementsById.get('clear-all-yes')!.click();
+  assert.match(error.textContent, /could not be deleted/);
+  assert.equal(h.storageMap.has(key), true);
+  assert.equal(JSON.parse(h.storageMap.get(index)!)[0].routeId, SAMPLE_PACK.routeId);
+  assert.equal(h.swMessages.length, 0);
 });

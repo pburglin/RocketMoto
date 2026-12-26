@@ -1287,6 +1287,8 @@ button.tag-chip:hover {
 }
 
 .dropdown-menu {
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
   position: absolute;
   right: 0;
   top: calc(100% + 6px);

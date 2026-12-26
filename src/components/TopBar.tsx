@@ -1,7 +1,7 @@
 import { live, db } from '../lib/backend';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Check, Clock, ListOrdered, Menu, Moon, Plus, Shield, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
+import { Check, Clock, HardDrive, ListOrdered, Menu, Moon, Plus, Shield, Sun, User, X, RotateCcw, ChevronDown } from 'lucide-react';
 import { useApp } from '../context/AppStore';
 
 export function TopBar() {
@@ -33,6 +33,14 @@ export function TopBar() {
     { to: '/leaderboards', label: 'Leaderboards' },
     { to: '/faq', label: 'FAQ' },
   ];
+
+  // Use a document navigation so the service worker can serve the same screen offline.
+  const offlineContent = activeUser && (
+    <a className="dropdown-item" role="menuitem" href="/offline.html#downloads" onClick={() => setRiderOpen(false)}>
+      <HardDrive size={15} aria-hidden="true" />
+      <span>Offline content</span>
+    </a>
+  );
 
   const renderDistanceUnitsMenu = () => (
     <div
@@ -160,6 +168,7 @@ export function TopBar() {
                 <ListOrdered size={15} aria-hidden="true" />
                 <span>My list</span>
               </Link>}
+              {offlineContent}
               {activeUser && <Link className="dropdown-item" role="menuitem" to="/submissions" onClick={()=>setRiderOpen(false)}>
                 <Clock size={15} aria-hidden="true" />
                 <span>My submissions</span>
@@ -220,6 +229,7 @@ export function TopBar() {
                       <span>My list</span>
                     </Link>
                   )}
+                  {offlineContent}
                   <Link to="/profile" className="dropdown-item" role="menuitem">
                     <User size={15} aria-hidden="true" />
                     <span>Profile &amp; preferences</span>
