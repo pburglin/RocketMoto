@@ -31,3 +31,12 @@ Check [Louisiana 511](https://www.511la.org/), local restrictions, duplicates in
 [claiborne]: https://www.fs.usda.gov/media/226784
 [sand]: https://www.fs.usda.gov/media/226787
 [living]: https://www.fs.usda.gov/media/226786
+
+## Bayou rides · December 26, 2026
+
+Compare [FHWA HPMS](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) state 22 intersection samples with OpenStreetMap junctions. The western query hit the feature limit, so use the returned points as anchors only. Reproduce both OSRM driving directions with full polyline5 and steps using the ordered waypoints in each linked file.
+
+- [LA 77](../louisiana-bayoula.json) follows the [rider account][swamp] from Maringouin south and the [guide][la] for the town pair. The first trial crossed to LA 411 twice. Anchors at 30.478811 and 30.430376 keep the line on LA 77. US 190 to LA 1 measures 57.26 km and the return 57.23 km. Maximum snap 1.37 m. The [bridge reopening notice](https://wwwapps.dotd.la.gov/administration/announcements/announcement.aspx?key=37245) records the 2024 repair. Check 511 for present restrictions.
+- [LA 22](../louisiana-frenchla.json) follows the [guide][la] through Springfield and French Settlement. The far carriageway of US 61 caused a U-turn. End on the near side at Main Street and Airline Highway. Measured 63.29 km west and 63.24 km east. Maximum snap 4.87 m.
+- Both have distinct reverse tracks. No U-turns, repeated edges or duplicate flags in either direction against 591 full tracks at 350 m. The two terrain profiles have 231 and 255 samples with no flagged grades. Elevation estimates cannot establish flood clearance.
+- Rank 14 remains on hold. The first trial left LA 83 for US 90 and South Lewis Street. An additional anchor south of the interchange introduced U-turns. Rank 15 follows LA 329 but the island gate boundary still needs checking.
