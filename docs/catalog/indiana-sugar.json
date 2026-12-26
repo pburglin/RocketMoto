@@ -1,0 +1,108 @@
+[
+  {
+    "state": "US-IN",
+    "highway": "SR 234",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Jamestown to Sugar Creek on Indiana 234",
+    "start": {
+      "lat": 39.922795,
+      "lng": -86.633744
+    },
+    "via": [
+      {
+        "lat": 39.924114,
+        "lng": -86.906426
+      },
+      {
+        "lat": 39.967436,
+        "lng": -87.093691
+      }
+    ],
+    "end": {
+      "lat": 39.96752,
+      "lng": -87.24246
+    },
+    "description": "Follow SR 234 west through Ladoga. Beyond SR 47 the open farmland gives way to tighter wooded bends near Shades State Park. Cross Sugar Creek and climb out of the valley to US 41.",
+    "accessNote": "Stay on the highway past the park entrance and covered bridge. Watch for damp pavement in the shaded descent. Check INDOT for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/indiana/west-central-indiana-hwy-234-sugar-creek-canyon",
+      "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+    ],
+    "photos": [
+      {
+        "title": "Welcome to Jamestown.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Welcome_to_Jamestown.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Welcome_to_Jamestown.jpg",
+        "attribution": "ONUnicorn",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "SR 234 and SR 75 signs in Jamestown — ONUnicorn, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Ladoga-downtown.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Ladoga-downtown.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Ladoga-downtown.jpg",
+        "attribution": "AlHart",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Downtown Ladoga — AlHart, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Ladoga-downtown.jpg"
+      }
+    ],
+    "distanceKm": 58.9,
+    "durationMinutes": 64,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "oltrFzswoO?B?dC?vH???|B?fC?fEAfA?J?T?|@GrOCvICnEGbLGfOQzg@AtCAjCNrc@?~ABfD?DDpFJlSB~GBpFDbIFxR@hB@dC?bABxCBp@D^D`@H^H\\J\\L\\NXNZPVRVRRRRVPTNVLx@VfALrABb@?~EChI@X?XBXBVFPF^LVLTNTNTRRTPVPVNXNZL\\J\\J^F^F`@D`@Dn@?zMAvU?`OAzEA\\GnFUzCEb@UnCEdAExA?fH@rB?p@@n@?`B@rH?nAFjVBrO?dG@L@rN@nK@fC?bC@zG?vA?jDDra@@vQ?~G?fAB|Q?v@?vBAzKCfV@rc@AtSAlU?`FB~OBdf@?lACjQ?tF?hB?L?tH?tCBhT@tF?tB?dB?pB?hCCpO?nD?pH?fD?`E@jD?fG?bAAfIA|B?F?lA?hA?F?X@`@?VVjARr@Xl@^j@\\\\NN|@l@r@`@b@b@`@j@JVLXTv@Lx@@HFrA@tEBpG@jD@xE?|@?rB?T?|A?v@?t@?X?|B?~B?jC?~B?`C?jC@dC?nC?bBT|BJfBBr@HzC@`@@NDhB@ZFpB@JD`B@f@JhDBt@h@fS@l@JvE`@~NDfB@vB@~D?vK?zG?dF?HAjU?P?~GHfBDn@JdALz@P`AT|@ZdA~@nCpAxDn@xB`@|BJhAHlAFpD?hA@dA@b@B\\@dCHpGClBGfBKlBMlBIrAi@rIy@vIk@rEE\\u@fG}@~Gk@vE]fCyAvLMhAWxAStAYtAUfAIXWz@Wx@cAzCmCrH_EbLk@|AQh@GRW`AM|@Kx@GfA?p@ClAQjBWfASl@Yr@_@n@]`@g@b@g@Z_@RMDq@Lg@Dm@?kB@kC?uF?uA?gA@k@?k@Dm@L]JQJ]Vi@b@]b@_@j@Wj@Of@Qr@Kh@Eb@Cl@CpNA~J?|E?bQ?dDEvUE~UAdEArg@Enc@C`Q?fBAvLAzRA~A?d@?j@?vBAtQAbM@`FBxTDpVAhA?f@AbAOrDE~@ElACd@A`@CbCAtG?LA~AAbO?`AAvKEt[?lR?tb@CnM@hMCbGAxG@pJA~\\ElLMvSAlDA`HEzI@bFEnLAvE?jF?xAAzACzEAlGA~EBvS?nIG`UA`L?bEApJ?v@@bLAz@ClEAnGElHEjWChHE~NAdD?vJEdFAbBDXFFDDNFh@@|DBjD@X@NHFLBT?r@@`FBrLBfBD\\LXPX^\\\\^d@bAfAhEXz@Jf@Bh@AnAM`HEnAEzCArAEZELKHQBcJ_@_H_@Y@OJI^?lA?jHA|G?pA?rC?`FGbPCdNMtEChCCpCAfJ?|U?hIAxI?fAAxE@z[?nT?fLGnAMdAi@`B_@bAY`@U\\g@b@y@l@k@Ti@Na@DsHF}F?oC@{GDgB?qCAkIFsCBgB@wEBs@?aB@c@C[Io@m@a@a@}@u@a@EiHBgBD{A\\oB`@iBVWH[^SZSVSTYFWD[BQHSL_@\\e@d@OJKD[H[B]CqA]q@Oe@KiE}@KCSIGEKUGOCQCY?{@?aD?C@}CCYIQKIQCwAEg@?a@@a@BSFUJUXSh@WbB_@|BMb@Sv@O^U^[`@Uh@Ob@Q\\WXyBvAW`@Ux@[`@q@n@g@XgAVsDfAs@PsAHUBUPQ^K\\IVe@b@aAVwB^eAHyFBeB?eDA_B@_@BWDQDa@Ni@Re@Tc@d@[^W^]j@Wl@[x@Mt@It@Iv@E|EApAA~BAn@EzDKpJEdG?jA?jO?jCAhEAfL?|I?f@?`B?zAAtI?hCA~R@`JBhF?vBC^KPWHmPDA?O?oO@uHB?jSAfH@`wACrz@C`\\@vLB|bB?zd@K~AMn@Cr@?bELvoAEjCcAjNgApJQnGAxGBpDNbHn@hGd@vDd@tDNtDCzZDlFIdb@A|]?hC?`IEfXCrO?zM@j^@lHBdW?jLD~TBrRBxYF`zA?@",
+      "distanceKm": 58.9,
+      "durationMinutes": 64
+    },
+    "details": {
+      "state": "US-IN",
+      "highway": "SR 234",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Jamestown to Sugar Creek on Indiana 234",
+      "subtitle": "From farm country to the Sugar Creek crossing",
+      "region": "West Central Indiana",
+      "roadNotes": "Stay on the highway past the park entrance and covered bridge. Watch for damp pavement in the shaded descent. Check INDOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 39.922795,
+          "lng": -86.633744
+        },
+        {
+          "lat": 39.924114,
+          "lng": -86.906426
+        },
+        {
+          "lat": 39.967436,
+          "lng": -87.093691
+        },
+        {
+          "lat": 39.96752,
+          "lng": -87.24246
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/indiana/west-central-indiana-hwy-234-sugar-creek-canyon",
+        "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 234 at SR 75 in Jamestown",
+      "endName": "SR 234 at US 41",
+      "direction": "either",
+      "surfaceSourceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "surfaceBreakdown": {
+        "paved": 100
+      }
+    }
+  }
+]
