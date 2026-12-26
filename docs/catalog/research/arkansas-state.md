@@ -1,6 +1,6 @@
 # RM-001 · Arkansas motorcycle shortlist
 
-15 candidates for review, including three designated motorcycle trails. Rank favors distinctive roads, strong access evidence and geographic variety. No imports approved.
+15 candidates for review, including three designated motorcycle trails. Rank favors distinctive roads, strong access evidence and geographic variety. AR 309 and AR 154 cleared for import.
 
 [Arkansas Tourism’s motorcycle guide](https://www.arkansas.com/experiences/discover/all-experiences/motorcycling) supplies the road selections and linked maps. Proposed paved sections below often shorten a larger tour. Check each against the linked map before tracing. Never transfer whole-tour mileage or duration to a section.
 
@@ -62,4 +62,6 @@ On 2026-12-26, compared OSRM driving traces against the [ARDOT on-system invento
 | AR 309 | 35.277077, -93.730623 → 35.110095, -93.530265 | 43.128 km | 1,081 | 1 × 972, 5 × 1,185 | 5.62 m |
 | AR 154 | 35.101229, -92.767653 → 35.112811, -93.169002 | 44.100 km | 908 | 5 × 2,204 | 3.62 m |
 
-All three reverse traces matched point for point. No corridor flags against 472 full public tracks at 350 m tolerance. [ARDOT’s motorcycle feature](https://ardot.gov/wp-content/uploads/2020/10/ARHighwaysMagazine_May2016_web_spreads.pdf) and the inventory support ending Push Mountain at AR 5. Do not join the detached northern section. End Petit Jean at AR 7 in Centerville, before the AR 28 junction. Mount Magazine has a 20.245 km reverse instruction without a route number despite matching geometry. Check that instruction and the Havana junction before release. All three still need licensed photos and final review.
+All three reverse traces matched point for point. No corridor flags against 472 full public tracks at 350 m tolerance. [ARDOT’s motorcycle feature](https://ardot.gov/wp-content/uploads/2020/10/ARHighwaysMagazine_May2016_web_spreads.pdf) and the inventory support ending Push Mountain at AR 5. Do not join the detached northern section. End Petit Jean at AR 7 in Centerville, before the AR 28 junction. Mount Magazine has a 20.245 km reverse instruction without a route number despite matching geometry. The reverse instruction starts on South Main Street at AR 10 in Havana and changes name straight ahead. ARDOT confirms the junction and continuous AR 309 alignment. The [Paris to Havana motorcycle ride](https://www.motorcycleroads.com/motorcycle-roads/arkansas/from-paris-and-havana-on-the-309) starts farther into Paris. This track begins at AR 109. The [Mena loop](https://www.motowhere.com/maps/route/Mena-Arkansas-Loop) confirms the Oppelo to Centerville section.
+
+Reviewed four Commons landscapes and their licenses for AR 309 and AR 154. Both terrain profiles passed diagnostics with 174 and 178 samples respectively. Push Mountain remains on hold. The two geotagged results within 1 km showed a plant and a nearby bridge without a confirmed connection to the ride.
