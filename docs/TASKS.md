@@ -6,6 +6,8 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-26
 
+- RM-107. [Five verified bends in four sections](catalog/research/indiana-state.md#highway-bend-review--december-26-2026) on Sugar Creek, Bass Lake and Lake Monroe. Main 71ae4d7, Netlify 6b2fb1f851bcaf6d6c77e011. All 1,326 tests and typecheck passed. Local and live Chrome and WebKit each verified both directions at 390 and 1366 px, including matching route, offline and Ride Mode GPX downloads. Technical coverage rose from 63 to 66 of 561 rides.
+
 - RM-004/003/107. [Sugar Creek and Bass Lake](catalog/research/indiana-state.md#sugar-creek-and-bass-lake--december-26-2026) published on main 03dcf3a, Netlify 6b2fb1001c61bd941f2c6a0b. Backup and rollback checks passed, 1,325 tests and typecheck passed. Chrome and WebKit verified both directions and GPX locally and live at 390 and 1366 px, live Explore and four credited photos. Public audit found 561 unique rides, 202 authorized additions with 374 photos. Surface 432, difficulty 302, elevation 407, direction 159, breakdown 104, technical sections 63.
 
 - RM-004/003/107. [Three Indiana rides](catalog/research/indiana-state.md#dunes-lake-monroe-and-la-porte--december-26-2026) published on main fc5309f, Netlify 6b2faf9fce1f638d455f4a50. Backup and rollback checks passed, 1,321 tests and typecheck passed. Chrome and WebKit verified both directions and GPX locally and live at 390 and 1366 px, live Explore and six credited photos. Public audit found 559 unique rides, 200 authorized additions with 370 photos. Surface 430, difficulty 302, elevation 406, direction 157, breakdown 102, technical sections 63.
