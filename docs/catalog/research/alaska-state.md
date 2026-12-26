@@ -86,3 +86,7 @@ The [DOT mileposts](https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/ser
 The [Parks Highway motorcycle ride](https://ridermagazine.com/the-final-frontier-how-alaska-stole-this-british-riders-heart/) now ends in Nenana. From west of Wasilla to Nenana, the 3,883-point AK 3 track reverses exactly with no turns onto other roads. Both directions matched asphalt on DOT route 1140000I000 within 16.58 m at 20,116 samples each. No overlap flag against 490 public tracks. The park road is excluded. No inference about current conditions or fuel availability.
 
 The 1,615-sample profile uses 224 Mapzen tiles with NED and ArcticDEM credits. Maximum interval grade was 10.25%. Reviewed both Arthur Chapman photos, Hurricane Gulch Bridge and the Nenana River, under CC BY 2.0.
+
+### Remaining surface checks
+
+The DOT Road_Surface layer lists about 64.7 miles with null Pavement_Desc on Elliott Highway and 0.5 miles of Other on Dalton Highway. Resolve these before describing full-route percentages. The Denali inventory has 110.1 gravel and 23.9 asphalt miles. Taylor's full inventory includes wood and concrete as well as gravel and asphalt. Clip to Chicken before evaluating the selected portion. Inventory lengths are not navigation distances or proof of seasonal access.
