@@ -77,3 +77,5 @@ Rank 15 uses 11 waypoints to avoid I-57 shortcuts around Salem and Watson. All l
 Both tracks reverse exactly with zero reported waypoint offset, no U-turn maneuvers and no corridor flags in either direction against 545 public geometries.
 
 Rank 9 remains on hold. IL 102 routing between CH 20 and CH 7 diverts via West 8000N Road. A forced point produced a U-turn. Verify the park section before accepting the loop. Do not infer a legal closure from the routing result alone.
+
+Rank 8 checked December 26. The [Fox Valley Off Road operator](https://www.foxvalleyoffroad.com/) posted a winter closure on December 2, 2026. That dated notice takes precedence over generic open-track language further down the page. Wait for a public open-ride date, then verify the bike-only course and exclude youth sections. Season membership and riding fees are separate.
