@@ -247,6 +247,7 @@ const expectedBatches = {
   'hawaii-windward.json': { routes: 1, photos: 2, tags: 2 },
   'illinois-alton.json': { routes: 1, photos: 2, tags: 2 },
   'kansas-stone.json': { routes: 1, photos: 2, tags: 2 },
+  'kansas-prairie.json': { routes: 1, photos: 2, tags: 2 },
   'kansas-landsky.json': { routes: 1, photos: 2, tags: 2 },
   'kansas-wetlands.json': { routes: 1, photos: 2, tags: 2 },
   'kansas-glacial.json': { routes: 1, photos: 2, tags: 2 },
