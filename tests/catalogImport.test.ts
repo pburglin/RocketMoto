@@ -168,6 +168,8 @@ test('report rejects unresolved warnings and mismatched OSRM or Commons evidence
 });
 
 const expectedBatches = {
+  'arizona-alpine-north.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-douglas-east.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-cactus-forest.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-highways.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-southeast.json': { routes: 2, photos: 4, tags: 6 },

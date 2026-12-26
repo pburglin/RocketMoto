@@ -1098,3 +1098,12 @@ Nine public road caches with French coordinates lack stage metadata, have aligne
 | [Route des Vins d'Alsace](https://rocketmoto.us/routes/cbb48fd3-dbab-4e0e-ada6-4814eb264da4) | 491.456 | 1967 |
 
 Retained 7142 elevation samples. The 3,732-point Route des Grandes Alpes profile had a 17.68% adjacent change beyond the 15% screen. Withhold pending better evidence. No IGN samples were used here. Four IGN comparisons had coverage gaps and five feature sets were incomplete. These estimates describe terrain along the saved approach. They do not validate route names, bridge deck height, tunnels or current access.
+
+### Alpine and Douglas · December 25, 2026
+
+- [Alpine to the Springerville approach](arizona-alpine-north.json) follows the northern section of [MotoWhere's US 191 ride](https://www.motowhere.com/maps/route/State-Route-191). The Nutrioso segment shares US 180. The endpoint is south of Springerville. The Tal-Wi-Wi Tank photo depicts nearby scenery off the highway.
+- [Douglas outskirts to the state line](arizona-douglas-east.json) follows the northeast continuation mentioned by [Motorcycle Roads](https://www.motorcycleroads.com/motorcycle-roads/arizona/nogales-to-douglas?s=32) and [ADOT historic roads](https://azdot.gov/about/historic-and-scenic-roads/list-historic-roads). The welcome sign is at the border near the end of this track.
+
+Run OSRM driving with the three pins in each direction, steps and full polyline5 geometry. The reversed coordinates match exactly, 585 vertices for Alpine and 988 for Douglas. Neither flagged at 350 m against all 451 public tracks. For ADOT use the Topock method above with mainline U 180 (suffix 2) and S 080 (blank suffix). Each route links the exact network, surface and facility inventories. Sample every 20 m. All 2,044 Alpine samples matched asphalt and two-way roadway within 5.58 m. All 3,737 Douglas samples matched two-way roadway within 2.99 m, including 3,735 asphalt and two bituminous surface treatment samples. Check current restrictions before riding. Use zoom 13 terrain tiles and the Commons author and license records in each batch.
+
+Hold the Safford approach. The first US 191 result used East Lone Star Road. Starting beyond the US 70 split removes that connector. From 32.793498, -109.545858 via 32.815457, -109.489663 to 32.854116, -109.295420 the two directions match at 315 vertices over 25,104.5 m. All 1,255 samples matched asphalt and two-way US 191 within 9.62 m. No corridor flag against 451. Verify ride sourcing and two relevant photos before staging.
