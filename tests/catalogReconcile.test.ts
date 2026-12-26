@@ -416,6 +416,12 @@ test('only the reviewed REVER itinerary supplies Seven Springs motorcycle eviden
     assert.equal(check(['https://www.rever.co/article/phoenix-motorcycle-rides']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-45-lake-waramaug/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-77/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-169/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-198/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-109/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-4/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-97/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-341/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-146/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-201/']), true);
     assert.equal(check(['https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama']), true);

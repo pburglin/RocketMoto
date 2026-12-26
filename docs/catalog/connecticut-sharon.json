@@ -1,0 +1,417 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 4",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Cornwall to Sharon on CT 4",
+    "start": {
+      "lat": 41.848315,
+      "lng": -73.311477
+    },
+    "via": [],
+    "end": {
+      "lat": 41.876296,
+      "lng": -73.477096
+    },
+    "description": "Follow Furnace Brook Road toward the Housatonic River. Cross at Cornwall Bridge and climb west through wooded hills to Sharon.",
+    "accessNote": "Follow CT 4 where it shares US 7. Take the signed turn toward Sharon at Cornwall Bridge. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-4/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Cornwall Bridge from River Road, August 2022.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Cornwall_Bridge_from_River_Road%2C_August_2022.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Cornwall_Bridge_from_River_Road%2C_August_2022.jpg",
+        "attribution": "Pi.1415926535",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Cornwall Bridge from River Road — Pi.1415926535, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "SharonCT EbenezerGayHouse.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/SharonCT_EbenezerGayHouse.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:SharonCT_EbenezerGayHouse.jpg",
+        "attribution": "Doug Kerr",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Ebenezer Gay House in Sharon — Doug Kerr, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 19.82,
+    "durationMinutes": 20,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "}nl~Fvsm~LfBvBpE|FHJ`AnAr@vA\\lARnAJvAG`C[rDAPaAjJMlBBrARtA\\pA@FbA|CXvAHv@AfBGjBE~@M|@Oj@Wt@CD_@fA]lA?@OxB]fFm@`KYxEIbDEtFB`B@`@D`ADn@Jh@Lj@Tp@v@rApBtC^r@b@hA\\`Bp@xEDb@DTRbB`AtHl@tDfAbEdB|Fd@dBHT~BlIdB|Gn@|Bp@vBv@jBb@p@RZRT`@d@dA`An@^TH|Bt@p@Hj@Dx@Gx@Mz@Wx@g@n@m@r@s@~@cAf@i@XWb@_@TKVIRE^EvCWlGa@rDQp@A`@?V@TD^F\\JVJVL`@Tb@`@b@p@`@z@h@xCJfANr@Tn@|BzDb@~@t@tBZt@nSrYVVVLxAp@|BhAvC`BhAj@~@XrCv@^RTTV\\x@rAxC~Ch@f@\\`@Xh@Zr@x@tB^rAv@jEPfA\\vAhA|DNz@JfBRlEP`ELzCJbBHnB@V@x@Ep@Gn@Mn@a@lA{@xBuBpFuAjDkA~CWx@SdAU|AQpAMtAIbAC~@CbAA~@?z@B|AZbP?v@Az@Cv@Gz@Ir@Mt@Sv@_@jASf@Wd@W`@i@|@oAlBk@`Aa@fASx@SfAGb@EdA@jCNzBHv@rBjKLlAHxC?bFG`HC`AGhA[vCMjAOrAIhACf@Al@Bj@JnBVjAPj@Pj@l@xAVv@Pz@FZDXHl@B^@f@?`AGrAIfAKfAGt@IhAOjBQzBQfCQxBMnAIf@SbASj@Qd@Yn@_@l@c@r@mAnB_@z@Yv@Uv@UpAOvASnAYdAYv@]`AOh@Mh@Kr@K|@Cj@Af@BnAHx@RlBJlABh@?l@Ef@C^Ih@Mb@Ob@k@nAu@`BYp@]x@[`AQr@QdAI|@IhAK~BMzCIfBGdAEf@OrAMr@On@Y~@Wn@e@|@m@|@s@p@_CvByFjFy@t@gAbA_Az@uApAqCfCcDxCuApAo@l@{@t@_Av@m@b@w@b@w@^aA\\g@N_@JaB`@}Bj@sA\\oA`@y@\\u@^mAl@qCrAm@ZuAn@{Ax@i@\\_At@u@x@Y\\Yb@]h@e@~@Yt@[x@YhAMh@Ml@Q|@e@|Bi@jCs@hDi@lC_@jB]bBc@vBW|@Sj@Yr@Ud@[f@e@l@e@f@_@XYP]R_@NOFq@P_AJs@Bm@CcAMuA_@y@S{@USGaAYgBe@}Ac@eBc@aAU{@O]C_@CW?[@g@Fa@H[H]Ja@Rg@Vc@XYV]\\_@d@OV[f@Wj@Uh@M`@a@tAe@dBi@nB{@|Cu@lCe@bBe@dBa@xAWbAQx@Mr@Mz@MnBMrBG|@K|@In@Kt@AFIZGZKd@Wz@]`AUl@g@dA_@n@Wb@q@|@_AjAYb@Q\\]v@[`AQt@I`@Ip@IfAIrAOzCYzFMlBKz@UzAKh@Sp@]`AUl@Yn@u@pAq@`A[\\a@b@aAv@}@j@q@Zu@Ve@JeBX}B\\oBVwDd@{ARmAPcDb@eCZcBTsAPwARcEj@eALgDb@_Db@aBRiBVsBXyAPoAPkARg@La@Nq@XULQJi@\\o@f@e@b@[\\e@h@_@j@]j@Yl@c@|@[|@e@`BWjAGb@E\\OlAItAIfCEzBItCInDIrCEtBE|AGlBIlDGtC?h@Ab@",
+      "distanceKm": 19.82,
+      "durationMinutes": 20
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 4",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Cornwall to Sharon on CT 4",
+      "subtitle": "The Housatonic crossing at Cornwall Bridge",
+      "region": "Litchfield Hills",
+      "roadNotes": "Follow CT 4 where it shares US 7. Take the signed turn toward Sharon at Cornwall Bridge. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.848315,
+          "lng": -73.311477
+        },
+        {
+          "lat": 41.876296,
+          "lng": -73.477096
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-4/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CT 43 in Cornwall",
+      "endName": "CT 41 in Sharon",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 1013
+        },
+        {
+          "distanceKm": 0.24775,
+          "elevationFt": 1013
+        },
+        {
+          "distanceKm": 0.4955,
+          "elevationFt": 973
+        },
+        {
+          "distanceKm": 0.74325,
+          "elevationFt": 920
+        },
+        {
+          "distanceKm": 0.991,
+          "elevationFt": 856
+        },
+        {
+          "distanceKm": 1.23875,
+          "elevationFt": 837
+        },
+        {
+          "distanceKm": 1.4865,
+          "elevationFt": 761
+        },
+        {
+          "distanceKm": 1.73425,
+          "elevationFt": 701
+        },
+        {
+          "distanceKm": 1.982,
+          "elevationFt": 692
+        },
+        {
+          "distanceKm": 2.22975,
+          "elevationFt": 669
+        },
+        {
+          "distanceKm": 2.4775,
+          "elevationFt": 675
+        },
+        {
+          "distanceKm": 2.72525,
+          "elevationFt": 679
+        },
+        {
+          "distanceKm": 2.973,
+          "elevationFt": 655
+        },
+        {
+          "distanceKm": 3.22075,
+          "elevationFt": 651
+        },
+        {
+          "distanceKm": 3.4685,
+          "elevationFt": 651
+        },
+        {
+          "distanceKm": 3.71625,
+          "elevationFt": 652
+        },
+        {
+          "distanceKm": 3.964,
+          "elevationFt": 664
+        },
+        {
+          "distanceKm": 4.21175,
+          "elevationFt": 671
+        },
+        {
+          "distanceKm": 4.4595,
+          "elevationFt": 659
+        },
+        {
+          "distanceKm": 4.70725,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 4.955,
+          "elevationFt": 609
+        },
+        {
+          "distanceKm": 5.20275,
+          "elevationFt": 598
+        },
+        {
+          "distanceKm": 5.4505,
+          "elevationFt": 584
+        },
+        {
+          "distanceKm": 5.69825,
+          "elevationFt": 574
+        },
+        {
+          "distanceKm": 5.946,
+          "elevationFt": 574
+        },
+        {
+          "distanceKm": 6.19375,
+          "elevationFt": 562
+        },
+        {
+          "distanceKm": 6.4415,
+          "elevationFt": 556
+        },
+        {
+          "distanceKm": 6.68925,
+          "elevationFt": 533
+        },
+        {
+          "distanceKm": 6.937,
+          "elevationFt": 477
+        },
+        {
+          "distanceKm": 7.18475,
+          "elevationFt": 453
+        },
+        {
+          "distanceKm": 7.4325,
+          "elevationFt": 475
+        },
+        {
+          "distanceKm": 7.68025,
+          "elevationFt": 500
+        },
+        {
+          "distanceKm": 7.928,
+          "elevationFt": 575
+        },
+        {
+          "distanceKm": 8.17575,
+          "elevationFt": 616
+        },
+        {
+          "distanceKm": 8.4235,
+          "elevationFt": 677
+        },
+        {
+          "distanceKm": 8.67125,
+          "elevationFt": 729
+        },
+        {
+          "distanceKm": 8.919,
+          "elevationFt": 745
+        },
+        {
+          "distanceKm": 9.16675,
+          "elevationFt": 776
+        },
+        {
+          "distanceKm": 9.4145,
+          "elevationFt": 799
+        },
+        {
+          "distanceKm": 9.66225,
+          "elevationFt": 834
+        },
+        {
+          "distanceKm": 9.91,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 10.15775,
+          "elevationFt": 891
+        },
+        {
+          "distanceKm": 10.4055,
+          "elevationFt": 921
+        },
+        {
+          "distanceKm": 10.65325,
+          "elevationFt": 964
+        },
+        {
+          "distanceKm": 10.901,
+          "elevationFt": 1000
+        },
+        {
+          "distanceKm": 11.14875,
+          "elevationFt": 1036
+        },
+        {
+          "distanceKm": 11.3965,
+          "elevationFt": 1071
+        },
+        {
+          "distanceKm": 11.64425,
+          "elevationFt": 1117
+        },
+        {
+          "distanceKm": 11.892,
+          "elevationFt": 1180
+        },
+        {
+          "distanceKm": 12.13975,
+          "elevationFt": 1226
+        },
+        {
+          "distanceKm": 12.3875,
+          "elevationFt": 1276
+        },
+        {
+          "distanceKm": 12.63525,
+          "elevationFt": 1297
+        },
+        {
+          "distanceKm": 12.883,
+          "elevationFt": 1307
+        },
+        {
+          "distanceKm": 13.13075,
+          "elevationFt": 1307
+        },
+        {
+          "distanceKm": 13.3785,
+          "elevationFt": 1278
+        },
+        {
+          "distanceKm": 13.62625,
+          "elevationFt": 1312
+        },
+        {
+          "distanceKm": 13.874,
+          "elevationFt": 1289
+        },
+        {
+          "distanceKm": 14.12175,
+          "elevationFt": 1329
+        },
+        {
+          "distanceKm": 14.3695,
+          "elevationFt": 1313
+        },
+        {
+          "distanceKm": 14.61725,
+          "elevationFt": 1253
+        },
+        {
+          "distanceKm": 14.865,
+          "elevationFt": 1195
+        },
+        {
+          "distanceKm": 15.11275,
+          "elevationFt": 1135
+        },
+        {
+          "distanceKm": 15.3605,
+          "elevationFt": 1068
+        },
+        {
+          "distanceKm": 15.60825,
+          "elevationFt": 1029
+        },
+        {
+          "distanceKm": 15.856,
+          "elevationFt": 1018
+        },
+        {
+          "distanceKm": 16.10375,
+          "elevationFt": 990
+        },
+        {
+          "distanceKm": 16.3515,
+          "elevationFt": 932
+        },
+        {
+          "distanceKm": 16.59925,
+          "elevationFt": 884
+        },
+        {
+          "distanceKm": 16.847,
+          "elevationFt": 853
+        },
+        {
+          "distanceKm": 17.09475,
+          "elevationFt": 802
+        },
+        {
+          "distanceKm": 17.3425,
+          "elevationFt": 777
+        },
+        {
+          "distanceKm": 17.59025,
+          "elevationFt": 756
+        },
+        {
+          "distanceKm": 17.838,
+          "elevationFt": 745
+        },
+        {
+          "distanceKm": 18.08575,
+          "elevationFt": 742
+        },
+        {
+          "distanceKm": 18.3335,
+          "elevationFt": 750
+        },
+        {
+          "distanceKm": 18.58125,
+          "elevationFt": 744
+        },
+        {
+          "distanceKm": 18.829,
+          "elevationFt": 748
+        },
+        {
+          "distanceKm": 19.07675,
+          "elevationFt": 772
+        },
+        {
+          "distanceKm": 19.3245,
+          "elevationFt": 760
+        },
+        {
+          "distanceKm": 19.57225,
+          "elevationFt": 715
+        },
+        {
+          "distanceKm": 19.82,
+          "elevationFt": 686
+        }
+      ]
+    }
+  }
+]

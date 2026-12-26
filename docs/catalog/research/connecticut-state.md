@@ -47,3 +47,18 @@ Both candidates cleared the repeat comparison against 505 public tracks. The [CT
 - CT 201 follows the shared CT 2 segment before Mains Crossing. [CTDOT's 2026 chip seal advisory](https://portal.ct.gov/dot/ctdot-construction-advisories/2026/pavement-preservation-in-east-haddam-lyme-old-lyme-and-north-stonington) covers North Stonington. The separate [Griswold resurfacing project](https://portal.ct.gov/dot/ctdot-construction-advisories/2026/milling-and-resurfacing-on-route-201-in-griswold) lies beyond the chosen start. The meadow photo shows nearby scenery only. Do not route onto the hiking trail.
 
 CTDOT bend review across the first four rides identified one non-junction candidate on CT 146 at 7.307 km forward and 7.193 km back. Track heading change 69.8°, agency 70.8°, centers within 3 m, nearest routing junction 339 m away. The Leetes Island Road section spans km 7.16–7.46 forward and km 7.05–7.35 back. Both windows contain their measured bend centers. The heading change describes geometry only. All other matches were within 1 m of routing intersections.
+
+### Second highway batch
+
+The six rider guides above identify paved roads. Compare the 2025 CTDOT state lines with routed samples every 20 m. Each forward track cleared comparison with all 507 public rides. Both directions cleared the U-turn and terrain screens. No surface percentages inferred from alignment. Check [CTroads](https://ctroads.org/) for current conditions.
+
+| Road | Forward km | Maximum offset forward / return (m) | Review |
+|---|---:|---:|---|
+| CT 169 | 47.01 | 6.59 / 6.59 | From CT 197 to CT 138 in Lisbon, west of Jewett City. Keep the Pomfret approach pin. |
+| CT 198 | 25.65 | 2.53 / 2.53 | CT 197 to US 6, including the shared CT 171 segment. |
+| CT 109 | 22.57 | 2.74 / 2.74 | CT 61 to US 202, including CT 47 through Washington Depot. |
+| CT 4 | 19.82 | 4.21 / 4.21 | CT 43 to CT 41, crossing the Housatonic via the US 7 overlap. |
+| CT 97 | 36.78 | 3.06 / 16.30 | Pin Palmer Road at Devotion Road. The first router result cut across Center Street in Scotland, 38.81 m from the state alignment. Preserve the separate northbound fork onto CT 244. |
+| CT 341 | 21.21 | 4.39 / 5.63 | Keep the Warren junction and separate return. CT 45 is shared for only part of the ride. |
+
+CT 169, 198, 109 and 4 reverse exactly. The six terrain profiles in table order contain 190, 104, 92, 81, 149 and 86 samples. Neither the photos nor the elevation models establish current road conditions.

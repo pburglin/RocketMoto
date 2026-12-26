@@ -2664,5 +2664,79 @@
       "distanceKm": 14.51,
       "durationMinutes": 16
     }
+  },
+  {
+    "title": "Pomfret to Baltic on CT 97",
+    "waypoints": [
+      {
+        "lat": 41.895249,
+        "lng": -71.975626
+      },
+      {
+        "lat": 41.698461,
+        "lng": -72.082482
+      },
+      {
+        "lat": 41.619365,
+        "lng": -72.083504
+      }
+    ],
+    "hash": "23ba2025ae471271a48f8e6d087e2cac017e1577606310694d7866bbd3d86f9d",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.619365,
+          "lng": -72.083504
+        },
+        {
+          "lat": 41.698461,
+          "lng": -72.082482
+        },
+        {
+          "lat": 41.895249,
+          "lng": -71.975626
+        }
+      ],
+      "polyline": "ax_}Fzx}vLUMWOeAm@SKA?GECAGAE?EBA@IJQ`@OZGJEJGDIDa@PiAZqBl@eCz@sAf@aA`@i@Pg@Jq@Lw@NcBZ_@Hk@Ls@LwCj@cBVkAHsA?cAGcAIwCUmBOsMgA_CSa@Ew@Aw@Bm@FSB]DiATk@La@Jg@LqCl@aIhBe@JyD|@o@L_AR}@R_E~@i@Jg@LMBuD`A}Al@kAj@m@ZkGfD{@b@s@^gE|B_CnAe@V]Pk@Zq@\\kAl@C@wAv@}DtBu@Za@PuA`@eARWDq@HyABcBDsB?cDAmJAkNA_AMaAW}@i@u@q@qBoCkBiCKMyAoB}@gAm@q@k@i@gAcA}AmAa@WaAo@oBkAg@UUMEAw@[cA]aA[i@OwCo@_CYKAmCU{OiA_CQkDWm@AoBG{@AiDDy@?yAK{@Ou@Uq@[uAo@aAa@gA[cB[uKcBk@Ii@IIACAUASCSAS?sABgAHiFj@kBRaBNeAPwAVsCn@qD`A}DbAmCr@eATc@@_@CSAq@WmCcBqAm@g@OoAY{AW[E}BYgC]}@MmBc@sDcA{C{@sAa@}Aa@y@W}FaBgBc@o@KeAKcBKuAC}A?g@@[@SBmALe@F]BO@?M?U?}ACsA?UAa@AaAAiACmACoBIoFC_D@mHAwCC_EC_BEuI@aC@yI?m@UG_AQeFkAq@SmA_@cAWy@OkAQyCQoAMqKwA_AIqBMu@Gu@GcDe@s@Gw@C{A@E@mER{AD}@DcCTqAJsCVu@FgFd@}@HkAJmBPuI|@qCXkDXg@HYD_AP}Dn@{ALI?{BPeA@aBImAKaAOs@Ow@U_Bc@_@GgAUaASoBa@kB_@q@KeAIk@EuBOe@Cu@CyDG{AGmBSmFo@_@EgFm@iAOgCW{@IcBKaA?oCTkAJw@Bq@CSAiCMc@AoCEuBAyEBqB?k@Ee@Gy@SuD_Aq@OeAUqBWwASi@Oc@Q_@Ws@i@_@Wo@[o@Uy@YICg@M}Ew@g@Gu@M]Eu@KeAYk@QQEi@KwDk@uAWsAYGCq@MsAYq@UoDmA{@Kq@CwABaBAc@Eo@G_AU{@YuAm@iAk@iAq@qAy@gBuA{@m@YOs@c@s@[wAo@[Ie@Os@QKA{@KaAKaBQeCSwBKmESeAM_AOmEs@_AO]GUCcAMi@Ii@S}@k@u@[gAQqAQwAUIAm@K[G[Ee@Ka@OIEECOGaAo@QOQUOWEEkAaAs@e@u@c@w@_@g@MIA}@Mw@McG_@uCGmBIwAOu@GyCYqDWyAKmBA_@Bq@Be@Bo@BG@sABq@B[Ag@CuAOeD[UCy@Im@G_@CgLgAe@Ak@?uJTgABE@s@?e@@eCBiA@wCPa@JmCz@mBfA{AhAgBrA[Z{@t@eBjBkCrCUVmI`JeAfAwEtE_@ZcA`@aAV}@JgA@cBQ}@KsFq@gNcBkBQkAEw@EiJOgACmBCe@Ea@Iq@Oq@Yo@[]Ui@_@w@y@s@aAg@cAYo@IWGSK]K_@Ig@I_@E]EWAI?ICUEc@A]Ac@A[?_@A[@]?W@Q@OBa@JmANiBF}ABcBAo@EkBGkCGeCIwBMeCIeAAKSwASmAUaAg@aBc@iAu@{Aa@s@m@{@a@c@MMm@o@o@i@kAw@{Ay@_A_@iAc@wDuAkAc@eAc@kAk@mAq@mAw@y@o@m@k@i@i@mDoDmBmB{AuAOKq@i@y@m@m@]k@[UKq@[e@Uu@[cDwAiB_A{@g@w@g@}C}BsBcBeKaIyBeB}@s@}BkBm@m@g@o@g@{@_@{@W_AWmAOaAGeAEiA?YA{@C_BC{AEeBIoAKy@UmASy@CG[}@e@gAACs@{AgAsBo@oAm@kAqBaEeAiB[a@c@g@i@e@qA_AmDcCsA}@IGs@k@i@c@i@i@o@w@u@iA[m@q@gBEIw@gCMWSg@g@{@e@k@y@u@eA}@mA}@k@a@y@c@}@[m@Kg@EaACgB?yC?{@AwCSwCc@oD{@GA_@Kw@SkHgBAA{F}AqGsBcEqAiEsAC?aA[UI_AYSGgBm@_HyBeBy@s@i@YSg@_@u@u@cAeAgAkAwB}BYY{B_CoByBCAqCuCw@w@AAiA}@qAm@{@Uk@IQCOAo@EcAGwCOq@EmBKsCQk@G}@OaAW}@[q@Ym@_@[]aAaASOaAc@g@Mk@Gy@@mBJgAJo@DqCZmBJaCF{FCiDMaB_@SIiAc@w@u@m@s@eCeEyI_PcB}C}@{AqBaDgAeBg@o@a@c@QO_@W[MqAm@KGCCEAGEYYQQKOEIGIEKGKEKK[Me@Km@Go@EgAE{EEgFA}F@kBAi@?MAyBCgCEcG?SC{EA{ACoBEcECiDAcCA{BAs@A}A?OOyP?_@@kB@{A?aA?yBG{CK{DAeA?qD?_BAq@c@?c@@e@?gB@qB@sDF_DHiBDmB@_DBo@?mDAw@@kB?eB@oBDyGL{HP_FNyA@g@@C?k@?mEDwABgB@iEDu@@wKHwBDwCDm@AEAOHQFKD?c@@E@GBG",
+      "distanceKm": 36.8,
+      "durationMinutes": 40
+    }
+  },
+  {
+    "title": "Kent to New Preston on CT 341",
+    "waypoints": [
+      {
+        "lat": 41.724643,
+        "lng": -73.477078
+      },
+      {
+        "lat": 41.744509,
+        "lng": -73.34884
+      },
+      {
+        "lat": 41.705211,
+        "lng": -73.293832
+      }
+    ],
+    "hash": "fa68b294fc27e0d542348deac6c8d3e6bc60634f118b315da8a6ca9e85cf4aee",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.705211,
+          "lng": -73.293832
+        },
+        {
+          "lat": 41.744509,
+          "lng": -73.34884
+        },
+        {
+          "lat": 41.724643,
+          "lng": -73.477078
+        }
+      ],
+      "polyline": "qpp}Fjej~LGICCECi@AMF[?S?Y@K@K@SBOBQFOFOHOHKFQLc@f@MNMNKP_@p@i@hAe@~@w@`BMVWn@IRITEPGVEPG\\Ib@Gf@E`@C\\MxAEj@AR?L?L?R@T@VBZDVHd@J`@HZBHL`@Nb@HVDLBNDNBN@N@L@N@T?R?VATCVAPCNEXIXELOd@_@hAK`@KZKf@i@vDId@KZIVM\\KVMTOTMPONSR]VSNeGtDy@j@_@VURWXSRUXQTSXOVOXUd@Sd@KXIVKZ]nAcErOmBjHoBrHWbAETEXE^CPARCb@Cb@AZAn@AlA?x@@f@?N?L@H@JBL@LBJBPFPBNHPFNFLLTHLR\\HNHJFNFPDJBNBLBJ@R?P@N?L?LATATCTGh@G`@Ih@Kd@On@i@tBOj@Mh@G^EPCTIf@Ip@i@tFI|@A\\EdAGhCARARGr@S~BMnAEZENCNGNGJGLMRW\\g@j@aAdAw@~@eAnAyFzG[`@QTUZKPQZUb@Ud@Qd@Un@K\\I\\Qp@Q|@c@lBQp@GRGPITIPQ^[j@]f@OPURSP]Ta@Zq@^aAh@sAt@i@Xm@R{CbAYJOFMDQHURYTUVQXQXS`@O^IXGPEPEXE\\Gd@Cb@]pFW~CE\\GXERELIXGLGROPKLKLKJMJULc@To@X{CpA}B~@y@\\SHSF[FYFWBWBU@Q?Q?SAUAYCUEMCOCSGQGQGUKSKQMUOKKQOUSQSSY_DqESUY]US]]e@]e@]WQ_@UWMa@OYK[I[Im@KoCa@}Fy@[CWAWAW?U?Q@QBi@F}@N]F[FUHUJWLQJQLa@ZQNQPeArA{AzB]`@QPMLmAjAs@l@_CrBsCfCmAjAeCbCmDnDmAnAu@t@]^SVMNOXINGNINGRM^I\\CNETGXE`@CNANARAV?N?L?P@PBv@PpDBXZnGVdFZrGDjAN~BFr@B^VbCXrCJlAD^Bh@DdA@b@B`A?X?V?TAf@Cp@EbCI~CcAve@KzFApA?r@?z@@fABrA@bAJbEF~Ah@fQHlBJpD@b@HfBDx@J~BRtDVpEBR@^FfAp@pLPnCRpDDz@B^Dd@Ft@Hv@Fp@ZbCZbCHl@Jl@PvAJl@Fh@B^BXBb@@d@?^Aj@A\\A`@Eb@Eb@EZG^Kd@Kd@Mf@Qr@UbA_@xAWlAQv@O|@G\\Ef@CZAVAZ?h@@lABf@Dj@Db@F^F\\J`@Nj@HVHVHRNZLTHPHLJLHNLLLPTRNNLLRLTNPJTLPFTHTHLBLBNBTDVBP@P@l@B~AJb@DZD\\F`@Jb@J`@NZJd@TRLRJZRRNXRTP\\Z\\\\TVX^PT\\f@T`@Tb@`@z@Vn@P`@\\dAXfAl@~Bt@rCt@rCPj@Rr@HVl@dB`@dAj@rALXTd@LTR\\`@r@p@dAX`@bApAj@r@pA|AjBxB~BpCdBrBtBdCp@x@l@t@LL~AlBx@~@p@t@nA|Ad@n@j@v@t@jAr@nAn@pAh@pA\\z@`@fAZz@hAxDzA~El@rB^nA`@nAp@zBf@~Ax@hCb@jAd@hAdAxB`@x@h@`An@fAjAdBlB`C|BvCfBxB~@hA|AnBjAxAVZ\\b@p@z@nA~AvBlCdBxB\\b@rBdCzAjB`AnAf@n@`@n@Xh@Pb@Pf@Nn@Jj@Fj@Ft@FjABv@HzBD|@D~AHnBBx@?d@?X?x@C|@A^Ed@Ej@OjAO|@Mj@Mj@m@|Bc@bBe@rBOr@Ox@QvAOzAUhCKdAO`BGh@G~@MhAMlBCf@Ct@Ab@AhA?pBCpCAt@Ah@Ez@Gz@Iz@MbAWxAMn@a@hBe@pBQn@Y`AUh@MVOVQTQRMPOLQLQLQJQHUJQDUF{@NaBTe@Hg@H]HYJQJUPWZS^MXIVId@EZATAN?N?T@V@L@JBN@LFRDPFPDLHLDJFJJLDFPTXZh@h@^`@TTZZLLPR\\^^^NNv@x@f@h@VXHJDHLPLTNZFNDLFLBLDLFRH\\BPBNBPBTBP@LBV?H@LB^@l@Bl@@d@BV@L@L@JDLBJFPBJDJHJHLFFFHLHJHPJPJj@Xr@^n@^b@VVJTJTHRFNBLBN@J@Z@|@@L?J@H@LDLBLDLHJFJHJHJNJJFLJNN^FPHVDT@LBP@T@f@@rA?p@@n@?\\?fC@x@Br@Bb@BZD^Dd@LpALpAFv@Df@@\\?X?X?XATCXG\\EZK\\K\\O\\Wf@{@nAy@lA]d@m@t@g@j@a@`@KJk@h@s@v@[f@Q^Ur@Ov@Iv@ATAd@Av@AJAJENELGLGFGFWTUBW@q@Du@Bk@Bi@B{@D{@D{@Hm@Hq@N{DdA{Bn@o@Rq@PyAb@{@Vw@VSHQHULQLQLWVOLMNSXSZQZEFGNIPCFs@xAEFg@fAo@tAWp@EJ",
+      "distanceKm": 21.21,
+      "durationMinutes": 23
+    }
   }
 ]

@@ -1,0 +1,461 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 109",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Morris to New Milford",
+    "start": {
+      "lat": 41.683615,
+      "lng": -73.199486
+    },
+    "via": [],
+    "end": {
+      "lat": 41.602274,
+      "lng": -73.405933
+    },
+    "description": "Head west on CT 109 from Morris, passing through Washington Depot before climbing Church Hill Road and continuing toward New Milford.",
+    "accessNote": "Stay on CT 109 through the shared CT 47 section. Look for turning vehicles in Washington Depot. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-109/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Saint John's Episcopal Church Washington 101.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Saint_John%27s_Episcopal_Church_Washington_101.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Saint_John's_Episcopal_Church_Washington_101.JPG",
+        "attribution": "Pedro Xing",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "order": 0,
+        "caption": "Saint John’s Episcopal Church in Washington — Pedro Xing, Wikimedia Commons • CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "title": "Washington Depot Post Office 051.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Washington_Depot_Post_Office_051.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Washington_Depot_Post_Office_051.JPG",
+        "attribution": "Pedro Xing",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "order": 1,
+        "caption": "Washington Depot Post Office — Pedro Xing, Wikimedia Commons • CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ],
+    "distanceKm": 22.57,
+    "durationMinutes": 27,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "sil}Fxww}LDRLl@N|@P|@Jl@`AxFp@bEJn@n@zD\\pCXjCT|CF|@\\pFHfADbA?Z?R?HAJCRCJCRq@~CMp@In@CRATA\\AV?R@T@ZBj@HzAD\\`@fH\\dFN|BF`AF|@D`AFz@Bl@@Z?T?d@@l@@\\Bd@B`@BTDX\\nCJdADb@@R@PBd@@n@?rB?\\?V?hAAbAAx@Et@E^CXIt@SnAc@xCa@hCShAG^Kb@ENGPGVKVIRITYj@g@|@}@~A_@x@GPENENCNGVGh@Ir@El@Cz@Ab@?T?P?V@J@RDr@BVLzAN~ANdBBp@B^@R?Z@X?z@?lAAv@?~@?vA@j@@p@@TBVBf@HlAJ|ANvAFt@X|BPhAF`@FTXzATbAd@pBT|@Pl@N\\JVJTDJHNLPPVzBfCxA`Bf@j@LLJJHDFDFBHBJBHBF@F?J@J@rA@N@N@NBJBJBJDNHJHLJPNNRLNHNDLDJFPDJBNDRDTFZD^Hp@BXBTBT@V?P@T?V?PAPA^Af@GvAAb@Ej@Er@Gx@QhBSnBg@tEe@vEe@xEO~AYrCK`AEh@Ch@An@@b@?Z@T?\\Dh@B\\Jv@Fd@Ll@Jb@Pj@N`@JXLXP\\NTT\\XZfArAlGnHdHjIhEzEb@h@LL|CjDfBpBjAtAjAxAbBxBzCxDn@x@n@z@b@h@f@f@XV\\Xf@^v@b@p@Zl@TbCr@`FxAtBl@f@Nd@JTDTD\\DRBT@T@V@^?`@?l@ErESv@Al@@b@Bf@FbARpA\\p@Vr@d@l@b@Z\\`@d@TZT\\R`@R`@L\\L^Jb@Jb@Ln@F`@D`@Dh@Dp@DlA@j@@f@P|GJxERjI@t@Dh@Dn@H`@Hd@Jd@L`@L^Td@\\p@z@tAXf@PXJLJJNLNNd@Zd@Zx@h@nAx@bAt@r@t@Zb@Td@Tb@P`@JXHXHXJf@t@rDJf@Lp@Lp@FX|A~H^jBVpANd@X|@N\\P^NVT\\Z\\VXVVXTXTXR\\RnAt@EP[nAMl@Mj@Kd@G`@EXCXAR?N?Z?V?P@R@N@N@NBPD`@VdBD\\Hn@Fh@J|@Hh@Fh@Z`Cb@|CDXDVHb@FXFTDPHTLVJVNTp@fAjAbBXd@Vd@JTLXPb@d@tAXt@^dAHTFTDLFZLt@NjARzAB\\@L?LAR?LCb@MrBIdAAV?P?R?P@V@ZB`@Fp@Ft@?N@N?H?HATARA\\Ab@?J?`@@T?RBT?F?L?J?N?RA`@APOfFCh@APAVEh@Ef@A\\Cb@ClAC\\APANAHAJObAKbAAN?J?J?J@L@N@NVbDB\\D`@Jt@TfBLx@DXJ\\FPHPHPLPHJLLLJJHLFJFNHh@Rj@Rt@PNDLBTBN@N?VAb@Aj@GfAI|@Er@Ev@EJ?L?H@H@H@HDHDHHRRNRVZLRJRJVP`@Pf@FPHVZlAHVFRDTDTBPB^BV@RBb@@V@X@V@L?L?L?LAH?LC^?N?L?N?L@R@ZLAPAZ?P?P?ZBXBTB^D^FLBVFHBHBLDLFJFJFPNHFFFFHHLPVbAzAJNJP~@vA`A|A@BNTIHCDEFGJS\\EHEHGLIPGNSd@i@rAWt@GLEJIROVMPILMPIJKLMJKHGDKFYLWJ[LQHMFQJYNWLa@T[PWPc@VeAr@[TSNONBJ@V@T?^?^A`A?PCx@?`@?x@@pB?LAN?RAPATAVKrAATCRATA^?\\Ah@?l@?RCTCVARIbAE`@ATAL?L?H?N?N@L@L@JFb@P`AJn@BL`@tBFTH`@HTZbAj@dBJb@JVFPHPFLJLFHd@j@JLZd@JPHPR\\NVJRJLHNHHRTJJJHVRVRv@h@nAt@tFjDv@d@pC`BLHVL|BnAn@Z^R`@PRJRHNDLD^Lp@PTDPFjAXdAXPFLDLDNDNHNFLHNJTRTTPRJNLNJPR`@DLDLJXHTBPDPDTDTBRBTBZ@T?P@b@?bA@x@@^@fC?rB?hC?z@@zD?vA@`C?xB@r@?f@?^?v@?LAL?PALAHCNALCHELENCJGLEHGJGJIHONIFOHOJUJOHGDGDEDEFEHEFEHCLAFAH?J?H?F@H@HBLBLDLFPLVVf@zBfE\\p@NZPb@HTHRHXJb@Jb@FZF\\F^Fb@BZDb@@^B\\?^?r@?p@CbBIhECfAAp@Az@?`@@X@T@L@L@L@LDTDPJ\\FNFRNXR^Vb@Rb@~@pBp@|A^x@Zr@^v@\\z@rAfDRl@Nd@Tt@bB~Ep@|Ap@xAt@dB|@pBTd@Xf@NZFHJNHLJLZ^XXh@h@`C`CnArANNVRTP~@p@ZT^V`@^h@d@XZ`AhAb@j@d@l@l@|@\\l@LVRb@JTHTJVP`@z@|BJVLTJNJLLLLLl@f@rAfA^\\TPx@p@jAdAp@j@RPNNPPTTLNHNPXP\\R`@j@lANZh@hAtAtCj@hA\\n@f@x@HNLPJNLRLPJPHLJRHTDPFVF\\F`@DTH\\H\\HTPf@Xv@h@~Ad@tAj@|AZ|@N`@J\\FPDNDTBP@N@L@P?PCv@?Z?L@PBTBPFTT~@V~@DNFPLVFHDHJLPPNLVT`CfBvBhBBBDBJH`@^p@n@\\ZTRh@ZLFRHPHl@Rn@Pb@NLDHDLDJHNJRPXZRPNRZ\\Zb@RZVf@NVT^JNLNNNh@f@ZV^\\PNLJHFJFNHr@^p@\\VPfBdAjEhCf@Vl@^ZRPN^\\zA`B^`@PTHLHLDHBLBJBJ@N@T@n@@RBRDPFVFNHTTn@HXH`@Fd@Fh@TdCNpBBTDXDPHNT`@DHJPZh@LXLX\\~@`@pABHv@bBv@dBzB~DfBlC`@~@t@tBNdA@P@L@J?@?b@@PThAXz@\\x@d@b@nAZt@Rj@PLLDJBP@^Ir@Kh@CJQrAABATGl@CdADtAB`ACC",
+      "distanceKm": 22.57,
+      "durationMinutes": 27
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 109",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Morris to New Milford",
+      "subtitle": "Lakeside Road and Washington Depot",
+      "region": "Litchfield Hills",
+      "roadNotes": "Stay on CT 109 through the shared CT 47 section. Look for turning vehicles in Washington Depot. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.683615,
+          "lng": -73.199486
+        },
+        {
+          "lat": 41.602274,
+          "lng": -73.405933
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-109/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CT 61 in Morris",
+      "endName": "US 202 in New Milford",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 1118
+        },
+        {
+          "distanceKm": 0.248022,
+          "elevationFt": 1129
+        },
+        {
+          "distanceKm": 0.496044,
+          "elevationFt": 1132
+        },
+        {
+          "distanceKm": 0.744066,
+          "elevationFt": 1056
+        },
+        {
+          "distanceKm": 0.992088,
+          "elevationFt": 1032
+        },
+        {
+          "distanceKm": 1.24011,
+          "elevationFt": 1011
+        },
+        {
+          "distanceKm": 1.488132,
+          "elevationFt": 990
+        },
+        {
+          "distanceKm": 1.736154,
+          "elevationFt": 1026
+        },
+        {
+          "distanceKm": 1.984176,
+          "elevationFt": 1023
+        },
+        {
+          "distanceKm": 2.232198,
+          "elevationFt": 1012
+        },
+        {
+          "distanceKm": 2.48022,
+          "elevationFt": 962
+        },
+        {
+          "distanceKm": 2.728242,
+          "elevationFt": 926
+        },
+        {
+          "distanceKm": 2.976264,
+          "elevationFt": 927
+        },
+        {
+          "distanceKm": 3.224286,
+          "elevationFt": 927
+        },
+        {
+          "distanceKm": 3.472308,
+          "elevationFt": 894
+        },
+        {
+          "distanceKm": 3.72033,
+          "elevationFt": 893
+        },
+        {
+          "distanceKm": 3.968352,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 4.216374,
+          "elevationFt": 867
+        },
+        {
+          "distanceKm": 4.464396,
+          "elevationFt": 857
+        },
+        {
+          "distanceKm": 4.712418,
+          "elevationFt": 855
+        },
+        {
+          "distanceKm": 4.96044,
+          "elevationFt": 867
+        },
+        {
+          "distanceKm": 5.208462,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 5.456484,
+          "elevationFt": 907
+        },
+        {
+          "distanceKm": 5.704505,
+          "elevationFt": 865
+        },
+        {
+          "distanceKm": 5.952527,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 6.200549,
+          "elevationFt": 893
+        },
+        {
+          "distanceKm": 6.448571,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 6.696593,
+          "elevationFt": 912
+        },
+        {
+          "distanceKm": 6.944615,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 7.192637,
+          "elevationFt": 942
+        },
+        {
+          "distanceKm": 7.440659,
+          "elevationFt": 944
+        },
+        {
+          "distanceKm": 7.688681,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 7.936703,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 8.184725,
+          "elevationFt": 808
+        },
+        {
+          "distanceKm": 8.432747,
+          "elevationFt": 759
+        },
+        {
+          "distanceKm": 8.680769,
+          "elevationFt": 751
+        },
+        {
+          "distanceKm": 8.928791,
+          "elevationFt": 786
+        },
+        {
+          "distanceKm": 9.176813,
+          "elevationFt": 742
+        },
+        {
+          "distanceKm": 9.424835,
+          "elevationFt": 702
+        },
+        {
+          "distanceKm": 9.672857,
+          "elevationFt": 708
+        },
+        {
+          "distanceKm": 9.920879,
+          "elevationFt": 747
+        },
+        {
+          "distanceKm": 10.168901,
+          "elevationFt": 722
+        },
+        {
+          "distanceKm": 10.416923,
+          "elevationFt": 678
+        },
+        {
+          "distanceKm": 10.664945,
+          "elevationFt": 632
+        },
+        {
+          "distanceKm": 10.912967,
+          "elevationFt": 617
+        },
+        {
+          "distanceKm": 11.160989,
+          "elevationFt": 591
+        },
+        {
+          "distanceKm": 11.409011,
+          "elevationFt": 597
+        },
+        {
+          "distanceKm": 11.657033,
+          "elevationFt": 603
+        },
+        {
+          "distanceKm": 11.905055,
+          "elevationFt": 566
+        },
+        {
+          "distanceKm": 12.153077,
+          "elevationFt": 521
+        },
+        {
+          "distanceKm": 12.401099,
+          "elevationFt": 491
+        },
+        {
+          "distanceKm": 12.649121,
+          "elevationFt": 487
+        },
+        {
+          "distanceKm": 12.897143,
+          "elevationFt": 490
+        },
+        {
+          "distanceKm": 13.145165,
+          "elevationFt": 530
+        },
+        {
+          "distanceKm": 13.393187,
+          "elevationFt": 552
+        },
+        {
+          "distanceKm": 13.641209,
+          "elevationFt": 606
+        },
+        {
+          "distanceKm": 13.889231,
+          "elevationFt": 702
+        },
+        {
+          "distanceKm": 14.137253,
+          "elevationFt": 769
+        },
+        {
+          "distanceKm": 14.385275,
+          "elevationFt": 855
+        },
+        {
+          "distanceKm": 14.633297,
+          "elevationFt": 929
+        },
+        {
+          "distanceKm": 14.881319,
+          "elevationFt": 973
+        },
+        {
+          "distanceKm": 15.129341,
+          "elevationFt": 988
+        },
+        {
+          "distanceKm": 15.377363,
+          "elevationFt": 967
+        },
+        {
+          "distanceKm": 15.625385,
+          "elevationFt": 964
+        },
+        {
+          "distanceKm": 15.873407,
+          "elevationFt": 963
+        },
+        {
+          "distanceKm": 16.121429,
+          "elevationFt": 886
+        },
+        {
+          "distanceKm": 16.369451,
+          "elevationFt": 880
+        },
+        {
+          "distanceKm": 16.617473,
+          "elevationFt": 833
+        },
+        {
+          "distanceKm": 16.865495,
+          "elevationFt": 765
+        },
+        {
+          "distanceKm": 17.113516,
+          "elevationFt": 849
+        },
+        {
+          "distanceKm": 17.361538,
+          "elevationFt": 891
+        },
+        {
+          "distanceKm": 17.60956,
+          "elevationFt": 874
+        },
+        {
+          "distanceKm": 17.857582,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 18.105604,
+          "elevationFt": 899
+        },
+        {
+          "distanceKm": 18.353626,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 18.601648,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 18.84967,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 19.097692,
+          "elevationFt": 894
+        },
+        {
+          "distanceKm": 19.345714,
+          "elevationFt": 873
+        },
+        {
+          "distanceKm": 19.593736,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 19.841758,
+          "elevationFt": 685
+        },
+        {
+          "distanceKm": 20.08978,
+          "elevationFt": 657
+        },
+        {
+          "distanceKm": 20.337802,
+          "elevationFt": 631
+        },
+        {
+          "distanceKm": 20.585824,
+          "elevationFt": 606
+        },
+        {
+          "distanceKm": 20.833846,
+          "elevationFt": 583
+        },
+        {
+          "distanceKm": 21.081868,
+          "elevationFt": 541
+        },
+        {
+          "distanceKm": 21.32989,
+          "elevationFt": 451
+        },
+        {
+          "distanceKm": 21.577912,
+          "elevationFt": 416
+        },
+        {
+          "distanceKm": 21.825934,
+          "elevationFt": 408
+        },
+        {
+          "distanceKm": 22.073956,
+          "elevationFt": 339
+        },
+        {
+          "distanceKm": 22.321978,
+          "elevationFt": 374
+        },
+        {
+          "distanceKm": 22.57,
+          "elevationFt": 374
+        }
+      ]
+    }
+  }
+]

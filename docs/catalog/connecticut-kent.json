@@ -1,0 +1,446 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 341",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Kent to New Preston on CT 341",
+    "start": {
+      "lat": 41.724643,
+      "lng": -73.477078
+    },
+    "via": [
+      {
+        "lat": 41.744509,
+        "lng": -73.34884
+      }
+    ],
+    "end": {
+      "lat": 41.705211,
+      "lng": -73.293832
+    },
+    "description": "Climb Segar Mountain Road out of Kent toward Warren. Follow Lake Road south before turning east toward the US 202 junction.",
+    "accessNote": "CT 341 briefly shares CT 45 through Warren. Follow the CT 341 signs onto Woodville Road. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-341/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Kent station (2), August 2022.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kent_station_%282%29%2C_August_2022.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Kent_station_(2)%2C_August_2022.JPG",
+        "attribution": "Pi.1415926535",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Former Kent railway station — Pi.1415926535, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Bantam River 087.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Bantam_River_087.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Bantam_River_087.JPG",
+        "attribution": "Pedro Xing",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "order": 1,
+        "caption": "Bantam River in the surrounding hills, off the route — Pedro Xing, Wikimedia Commons • CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ],
+    "distanceKm": 21.21,
+    "durationMinutes": 23,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "_jt}Fv~m_MDKVq@n@uAf@gADGr@yABGHQFODGP[R[RYLONMVWPMPMTMPIRIv@Wz@WxAc@p@Qn@SzBo@zDeAp@Ol@Iz@Iz@Ez@Eh@Cj@Ct@Cp@EVATCVUFGFGFMDMDO@K@K@w@@e@@UHw@Nw@Ts@P_@Zg@r@w@j@i@JK`@a@f@k@l@u@\\e@x@mAz@oAVg@N]J]J]D[F]BY@U?Y?Y?YA]Eg@Gw@MqAMqAEe@E_@C[Cc@Cs@Ay@?gC?]Ao@?q@AsAAg@AUCQAMEUIWGQO_@KOGMKKKOKIKIKGMIMEMCMEIAKAM?}@A[AKAOAMCOCSGUIUKWKc@Wo@_@s@_@k@YQKQKKIMIGIGGIMIKEKCKGQCKEMAKAMAMCWAe@Cm@Am@C_@AM?ICWAMCQCUCQCOCQI]GSEMCMGMEMGOO[MUMQEIIKWYg@i@w@y@OO_@_@]_@QSMM[[UU_@a@i@i@Y[QUEGKMGKEKIMEMGQEQGSAMCOAKAMAW?U?O@O@UD[He@HWLYR_@V[TQPKXK\\If@Id@I`BUz@OTGPETKPIPKPMPMNMLQPSPUNWLWTi@XaAPo@d@qB`@iBLo@VyALcAH{@F{@D{@@i@@u@BqC?qB@iA@c@Bu@Bg@LmBLiAF_AFi@NaBJeATiCN{APwANy@Ns@d@sBb@cBl@}BLk@Lk@N}@NkADk@De@@_@B}@?y@?Y?e@Cy@IoBE_BE}@I{BCw@GkAGu@Gk@Kk@Oo@Qg@Qc@Yi@a@o@g@o@aAoA{AkBsBeC]c@eByBwBmCoA_Bq@{@]c@W[kAyA}AoB_AiAgByB}BwCmBaCkAeBo@gAi@aAa@y@eAyBe@iAc@kAy@iCg@_Bq@{Ba@oA_@oAm@sB{A_FiAyD[{@a@gA]{@i@qAo@qAs@oAu@kAk@w@e@o@oA}Aq@u@y@_A_BmBMMm@u@q@y@uBeCeBsB_CqCkByBqA}Ak@s@cAqAYa@q@eAa@s@S]MUUe@MYk@sAa@eAm@eBIWSs@Qk@u@sCu@sCm@_CYgA]eAQa@Wo@a@{@Uc@Ua@]g@QUY_@UW]]][UQYSSO[SSKSMe@U[Ka@Oc@Ka@K]G[Ec@E_BKm@CQAQAWCUEOCMCMCUIUIQGUMQKUOSMMMOOUSMQMMIOKMIMIQMUO[ISIWIWOk@Ka@G]G_@Ec@Ek@Cg@AmA?i@@[@WB[Dg@F]N}@Pw@VmA^yATcAPs@Lg@Je@Je@F_@D[Dc@Dc@@a@@]@k@?_@Ae@Cc@CYC_@Gi@Km@QwAKm@Im@[cC[cCGq@Iw@Gu@Ee@C_@E{@SqDQoCq@qLGgAA_@CSWqESuDK_CEy@IgBAc@KqDImBi@gQG_BKcEAcACsAAgA?{@?s@@qAJ{FbAwe@H_DDcCBq@@g@?U?W?YCaAAc@EeACi@E_@KmAYsCWcCC_@Gs@O_CEkA[sGWeF[oGCYQqDCw@AQ?Q?M?O@W@S@OBODa@FYDUBOH]L_@FSHOFOHONYLORW\\_@t@u@lAoAlDoDdCcClAkArCgC~BsBr@m@lAkALMPQ\\a@zA{BdAsAPQPO`@[PMPKVMTKTIZG\\G|@Oh@GPCPAT?V?V@V@ZB|Fx@nC`@l@JZHZHXJ`@NVL^TVPd@\\d@\\\\\\TRX\\RT~CpERXPRTRPNJJTNPLRJTJPFPFRFNBLBTDXBT@R@P?P?TAVCVCXGZGRGRIx@]|B_AzCqAn@Yb@UTMLKJKJMJMNQFSFMHYDMDSFYD]V_D\\qFBc@Fe@D]DYDQFQHYN_@Ra@PYPYTWXUTSPILENGXKzCcAl@Sh@YrAu@`Ai@p@_@`@[\\URQTSNQ\\g@Zk@P_@HQHUFQFSPq@b@mBP}@Pq@H]J]To@Pe@Te@Tc@P[JQT[PUZa@xF{GdAoAv@_A`AeAf@k@V]LSFMFKFOBODOD[LoAR_CFs@@S@SFiCDeA@]H}@h@uFHq@Hg@BUDQF_@Li@Nk@h@uBNo@Je@Hi@Fa@Fi@BU@U@U?M?MAO?QASCKCMCOEKGQGOIKIOS]IMMUGMGOIQCOGQCQCKAMCMAKAI?M?OAg@?y@@mA@o@@[Bc@Bc@@SBQD_@DYDUVcAnBsHlBkHbEsO\\oAJ[HWJYRe@Te@NYNWRYPUTYRSVYTS^Wx@k@dGuDRO\\WRSNOLQNULUJWL]HWJ[He@h@wDJg@J[Ja@^iANe@DMHYDYBO@QBW@U?W?SAUAOAMAOCOEOCOEMIWOc@Ma@CII[Ka@Ie@EWC[AWAU?S?M?M@SDk@LyAB]Da@Fg@Hc@F]DQFWDQHUHSVo@LWv@aBd@_Ah@iA^q@JQLOLOb@g@PMJGNININGPGNCRCJAJAXAR?Z?NJPBRBD?BAHE",
+      "distanceKm": 21.21,
+      "durationMinutes": 23
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 341",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Kent to New Preston on CT 341",
+      "subtitle": "Segar Mountain Road and Warren",
+      "region": "Litchfield Hills",
+      "roadNotes": "CT 341 briefly shares CT 45 through Warren. Follow the CT 341 signs onto Woodville Road. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.724643,
+          "lng": -73.477078
+        },
+        {
+          "lat": 41.744509,
+          "lng": -73.34884
+        },
+        {
+          "lat": 41.705211,
+          "lng": -73.293832
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-341/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 7 in Kent",
+      "endName": "US 202 near New Preston",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 390
+        },
+        {
+          "distanceKm": 0.249529,
+          "elevationFt": 389
+        },
+        {
+          "distanceKm": 0.499059,
+          "elevationFt": 398
+        },
+        {
+          "distanceKm": 0.748588,
+          "elevationFt": 409
+        },
+        {
+          "distanceKm": 0.998118,
+          "elevationFt": 422
+        },
+        {
+          "distanceKm": 1.247647,
+          "elevationFt": 434
+        },
+        {
+          "distanceKm": 1.497176,
+          "elevationFt": 465
+        },
+        {
+          "distanceKm": 1.746706,
+          "elevationFt": 500
+        },
+        {
+          "distanceKm": 1.996235,
+          "elevationFt": 537
+        },
+        {
+          "distanceKm": 2.245765,
+          "elevationFt": 551
+        },
+        {
+          "distanceKm": 2.495294,
+          "elevationFt": 566
+        },
+        {
+          "distanceKm": 2.744824,
+          "elevationFt": 576
+        },
+        {
+          "distanceKm": 2.994353,
+          "elevationFt": 596
+        },
+        {
+          "distanceKm": 3.243882,
+          "elevationFt": 683
+        },
+        {
+          "distanceKm": 3.493412,
+          "elevationFt": 744
+        },
+        {
+          "distanceKm": 3.742941,
+          "elevationFt": 821
+        },
+        {
+          "distanceKm": 3.992471,
+          "elevationFt": 901
+        },
+        {
+          "distanceKm": 4.242,
+          "elevationFt": 944
+        },
+        {
+          "distanceKm": 4.491529,
+          "elevationFt": 978
+        },
+        {
+          "distanceKm": 4.741059,
+          "elevationFt": 1031
+        },
+        {
+          "distanceKm": 4.990588,
+          "elevationFt": 1067
+        },
+        {
+          "distanceKm": 5.240118,
+          "elevationFt": 1085
+        },
+        {
+          "distanceKm": 5.489647,
+          "elevationFt": 1126
+        },
+        {
+          "distanceKm": 5.739176,
+          "elevationFt": 1182
+        },
+        {
+          "distanceKm": 5.988706,
+          "elevationFt": 1193
+        },
+        {
+          "distanceKm": 6.238235,
+          "elevationFt": 1188
+        },
+        {
+          "distanceKm": 6.487765,
+          "elevationFt": 1219
+        },
+        {
+          "distanceKm": 6.737294,
+          "elevationFt": 1206
+        },
+        {
+          "distanceKm": 6.986824,
+          "elevationFt": 1189
+        },
+        {
+          "distanceKm": 7.236353,
+          "elevationFt": 1217
+        },
+        {
+          "distanceKm": 7.485882,
+          "elevationFt": 1258
+        },
+        {
+          "distanceKm": 7.735412,
+          "elevationFt": 1267
+        },
+        {
+          "distanceKm": 7.984941,
+          "elevationFt": 1194
+        },
+        {
+          "distanceKm": 8.234471,
+          "elevationFt": 1167
+        },
+        {
+          "distanceKm": 8.484,
+          "elevationFt": 1184
+        },
+        {
+          "distanceKm": 8.733529,
+          "elevationFt": 1204
+        },
+        {
+          "distanceKm": 8.983059,
+          "elevationFt": 1169
+        },
+        {
+          "distanceKm": 9.232588,
+          "elevationFt": 1168
+        },
+        {
+          "distanceKm": 9.482118,
+          "elevationFt": 1231
+        },
+        {
+          "distanceKm": 9.731647,
+          "elevationFt": 1246
+        },
+        {
+          "distanceKm": 9.981176,
+          "elevationFt": 1258
+        },
+        {
+          "distanceKm": 10.230706,
+          "elevationFt": 1250
+        },
+        {
+          "distanceKm": 10.480235,
+          "elevationFt": 1264
+        },
+        {
+          "distanceKm": 10.729765,
+          "elevationFt": 1246
+        },
+        {
+          "distanceKm": 10.979294,
+          "elevationFt": 1220
+        },
+        {
+          "distanceKm": 11.228824,
+          "elevationFt": 1252
+        },
+        {
+          "distanceKm": 11.478353,
+          "elevationFt": 1264
+        },
+        {
+          "distanceKm": 11.727882,
+          "elevationFt": 1245
+        },
+        {
+          "distanceKm": 11.977412,
+          "elevationFt": 1242
+        },
+        {
+          "distanceKm": 12.226941,
+          "elevationFt": 1217
+        },
+        {
+          "distanceKm": 12.476471,
+          "elevationFt": 1215
+        },
+        {
+          "distanceKm": 12.726,
+          "elevationFt": 1226
+        },
+        {
+          "distanceKm": 12.975529,
+          "elevationFt": 1214
+        },
+        {
+          "distanceKm": 13.225059,
+          "elevationFt": 1183
+        },
+        {
+          "distanceKm": 13.474588,
+          "elevationFt": 1215
+        },
+        {
+          "distanceKm": 13.724118,
+          "elevationFt": 1160
+        },
+        {
+          "distanceKm": 13.973647,
+          "elevationFt": 1121
+        },
+        {
+          "distanceKm": 14.223176,
+          "elevationFt": 1100
+        },
+        {
+          "distanceKm": 14.472706,
+          "elevationFt": 1082
+        },
+        {
+          "distanceKm": 14.722235,
+          "elevationFt": 1078
+        },
+        {
+          "distanceKm": 14.971765,
+          "elevationFt": 1077
+        },
+        {
+          "distanceKm": 15.221294,
+          "elevationFt": 1055
+        },
+        {
+          "distanceKm": 15.470824,
+          "elevationFt": 1067
+        },
+        {
+          "distanceKm": 15.720353,
+          "elevationFt": 1058
+        },
+        {
+          "distanceKm": 15.969882,
+          "elevationFt": 1041
+        },
+        {
+          "distanceKm": 16.219412,
+          "elevationFt": 1003
+        },
+        {
+          "distanceKm": 16.468941,
+          "elevationFt": 942
+        },
+        {
+          "distanceKm": 16.718471,
+          "elevationFt": 921
+        },
+        {
+          "distanceKm": 16.968,
+          "elevationFt": 899
+        },
+        {
+          "distanceKm": 17.217529,
+          "elevationFt": 870
+        },
+        {
+          "distanceKm": 17.467059,
+          "elevationFt": 873
+        },
+        {
+          "distanceKm": 17.716588,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 17.966118,
+          "elevationFt": 885
+        },
+        {
+          "distanceKm": 18.215647,
+          "elevationFt": 897
+        },
+        {
+          "distanceKm": 18.465176,
+          "elevationFt": 927
+        },
+        {
+          "distanceKm": 18.714706,
+          "elevationFt": 955
+        },
+        {
+          "distanceKm": 18.964235,
+          "elevationFt": 985
+        },
+        {
+          "distanceKm": 19.213765,
+          "elevationFt": 978
+        },
+        {
+          "distanceKm": 19.463294,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 19.712824,
+          "elevationFt": 924
+        },
+        {
+          "distanceKm": 19.962353,
+          "elevationFt": 928
+        },
+        {
+          "distanceKm": 20.211882,
+          "elevationFt": 904
+        },
+        {
+          "distanceKm": 20.461412,
+          "elevationFt": 868
+        },
+        {
+          "distanceKm": 20.710941,
+          "elevationFt": 816
+        },
+        {
+          "distanceKm": 20.960471,
+          "elevationFt": 767
+        },
+        {
+          "distanceKm": 21.21,
+          "elevationFt": 749
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,509 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 198",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Woodstock to Chaplin on CT 198",
+    "start": {
+      "lat": 41.982321,
+      "lng": -72.082145
+    },
+    "via": [],
+    "end": {
+      "lat": 41.770988,
+      "lng": -72.134375
+    },
+    "description": "Take Eastford Road south from Woodstock. Follow Black Pond Road through the woods and continue past Phoenixville to US 6 in Chaplin.",
+    "accessNote": "CT 198 briefly shares CT 171. Follow signs for CT 198 south at the split. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-198/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "CT Route 198 North, Woodstock CT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/CT_Route_198_North%2C_Woodstock_CT.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:CT_Route_198_North%2C_Woodstock_CT.jpg",
+        "attribution": "John Phelan",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "CT 198 and CT 171 junction looking north — John Phelan, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "Stoggy Hollow, Woodstock CT.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Stoggy_Hollow%2C_Woodstock_CT.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Stoggy_Hollow%2C_Woodstock_CT.jpg",
+        "attribution": "John Phelan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Stoggy Hollow in Woodstock — John Phelan, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 25.65,
+    "durationMinutes": 29,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "otf_Glp}vL@?b@TLF~@j@RLxFtDfFhDhFdD|@d@hATf@Fz@@b@AJA`@Gp@MlBg@rEqAhA[NErA_@~Bq@t@WjAa@rAo@r@a@v@a@dAq@BCr@e@bDsBhEkCvAq@LENGn@Ux@UhCw@|@WvEwAxDiAh@QrDeA`@Kp@OrAQfAIhBKP?zBGZAdHQlDKrAEfBG`AO`Bc@\\Kh@Sz@_@x@g@tAaA|AiAl@i@dA{@l@c@z@m@HGz@k@`@QTKn@OpAQz@Oj@IfAKNChA?x@Lz@V\\Ll@Pl@Tb@NrAXr@LZDlBRdDZzANzBRjBNh@?n@EhAWl@Uj@Yn@i@`@_@`@k@|@{A\\k@`@g@h@g@h@a@hAk@b@Qx@Y\\Kd@MxHaBnDo@`An@LHfJdGlCdBz@ZHDTFnA^bCt@bBp@LDlAt@pAfAJJTRh@f@xB`CbAzAfBlCrAvBb@p@fB`Dp@pA|BvEV^\\`@TP\\T\\P^Nh@Dj@BdAAlAEtBI|I[`BMfA[`Ai@vAoA|C_Dr@q@l@e@r@g@FGjAo@rAq@fBs@rDqA`Bm@jC}@fFiBl@Uh@QJCbAWv@M`C[|AQdBElABzBLfFGbELlDLz@DD?L?J@nFLvBDpDHh@Bn@Jf@N\\JzAr@j@VB@t@Vp@Lx@NtCh@b@HnDn@D@v@Nv@LLB`@Jf@Jd@HTFRBLBv@NRDH@L@H@R@b@@d@?Z?\\Aj@AzFOnBGd@GRETErAc@dBs@lA_@nA]v@KfAGH?p@@rFPv@FbALfANp@HfBJrALvC|@xA^bF`An@LjA`@rJpDXLpAn@jAh@dDdBp@\\PHl@ZdAn@zCjAz@Zz@j@|ApAbAl@fB`Av@^d@Jb@A^Gh@MTCZ?b@Dr@Hn@HpAJx@Lb@F~Cv@nBn@p@Lj@@dABnAJRd@Tb@JPT`@l@r@LNPPh@Vf@Vt@VjBr@`EtATHvRvGxBbAh@Zl@`@v@f@v@n@r@n@hAfA|BvB`@^j@j@p@n@z@z@vArADDp@d@n@\\THHBp@V|A\\bAFd@B|@C~@Kh@Ml@Ot@YpAo@zAw@zA{@hCqAnBcA|@a@x@[`B[tAGdA?j@Ft@LHBb@Jv@T|@f@v@h@hAhAp@~@b@r@hCnEn@jAj@v@p@n@n@f@d@Vz@^~D~@hEbA`B^HBbATnAXjARzAPVBJ@H@H?`@BhAD~@@hAAlAGhAKtAOnDc@pAUvA[p@SLE|Bs@HCh@KhAQtAMh@CXAlB@`AF|BX|Cj@TDz@Ln@Nz@LdBZfB\\fBXxAV`BT~BBfAEvAQvDs@rCk@|Be@d@Ih@Ex@Az@Dz@PbA`@j@X~AhAZX`Ax@FFbDjC~AjAnA|@`CxAxAz@XPbEfCpA|@lA~@rAlAdFjGvAdBVXhFdG^^RRHFrApAv@n@TR`BpAtAfAh@`@xAdAt@d@jAl@|@f@~At@dCdAjBp@hC|@r@V^LdJfDRFx@X|@\\l@Xx@b@^VlCfBrAhAt@v@jAxAbAtAn@fAf@|@Zn@Tb@hAhCv@nB`A~BtAfDbEzJrB~E^|@bA~B`@z@lArBhA~AZ^FFx@~@vArArBxAJF|BpA`D`BdDjApCv@HBB@VHnAb@j@P@@n@NnBh@~A\\nSxCvIhAzDj@~C`@bDf@v@J~@Lh@FjARXD|BZlATfATtDt@vA^h@LbBb@rG`Bd@LvB`@`@DH@fAFnBAdCIlAC~ALt@Nr@V|Av@vA~@zFtDfBbA`AZlALZ@^@f@?|AAtC?T?b@Dx@HHBjATHBnBp@`Bj@THvBr@PFp@\\x@d@nAbAJJ`A~@lAtAXZRVXZTLHDLDXDZA^Gh@I",
+      "distanceKm": 25.65,
+      "durationMinutes": 29
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 198",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Woodstock to Chaplin on CT 198",
+      "subtitle": "Woodstock Valley and Phoenixville",
+      "region": "Quiet Corner",
+      "roadNotes": "CT 198 briefly shares CT 171. Follow signs for CT 198 south at the split. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.982321,
+          "lng": -72.082145
+        },
+        {
+          "lat": 41.770988,
+          "lng": -72.134375
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-198/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CT 197 in Woodstock",
+      "endName": "US 6 in Chaplin",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 712
+        },
+        {
+          "distanceKm": 0.249029,
+          "elevationFt": 696
+        },
+        {
+          "distanceKm": 0.498058,
+          "elevationFt": 679
+        },
+        {
+          "distanceKm": 0.747087,
+          "elevationFt": 679
+        },
+        {
+          "distanceKm": 0.996117,
+          "elevationFt": 689
+        },
+        {
+          "distanceKm": 1.245146,
+          "elevationFt": 722
+        },
+        {
+          "distanceKm": 1.494175,
+          "elevationFt": 732
+        },
+        {
+          "distanceKm": 1.743204,
+          "elevationFt": 717
+        },
+        {
+          "distanceKm": 1.992233,
+          "elevationFt": 699
+        },
+        {
+          "distanceKm": 2.241262,
+          "elevationFt": 688
+        },
+        {
+          "distanceKm": 2.490291,
+          "elevationFt": 671
+        },
+        {
+          "distanceKm": 2.73932,
+          "elevationFt": 673
+        },
+        {
+          "distanceKm": 2.98835,
+          "elevationFt": 662
+        },
+        {
+          "distanceKm": 3.237379,
+          "elevationFt": 649
+        },
+        {
+          "distanceKm": 3.486408,
+          "elevationFt": 635
+        },
+        {
+          "distanceKm": 3.735437,
+          "elevationFt": 625
+        },
+        {
+          "distanceKm": 3.984466,
+          "elevationFt": 598
+        },
+        {
+          "distanceKm": 4.233495,
+          "elevationFt": 587
+        },
+        {
+          "distanceKm": 4.482524,
+          "elevationFt": 583
+        },
+        {
+          "distanceKm": 4.731553,
+          "elevationFt": 583
+        },
+        {
+          "distanceKm": 4.980583,
+          "elevationFt": 560
+        },
+        {
+          "distanceKm": 5.229612,
+          "elevationFt": 570
+        },
+        {
+          "distanceKm": 5.478641,
+          "elevationFt": 607
+        },
+        {
+          "distanceKm": 5.72767,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 5.976699,
+          "elevationFt": 648
+        },
+        {
+          "distanceKm": 6.225728,
+          "elevationFt": 634
+        },
+        {
+          "distanceKm": 6.474757,
+          "elevationFt": 609
+        },
+        {
+          "distanceKm": 6.723786,
+          "elevationFt": 594
+        },
+        {
+          "distanceKm": 6.972816,
+          "elevationFt": 590
+        },
+        {
+          "distanceKm": 7.221845,
+          "elevationFt": 601
+        },
+        {
+          "distanceKm": 7.470874,
+          "elevationFt": 602
+        },
+        {
+          "distanceKm": 7.719903,
+          "elevationFt": 575
+        },
+        {
+          "distanceKm": 7.968932,
+          "elevationFt": 563
+        },
+        {
+          "distanceKm": 8.217961,
+          "elevationFt": 573
+        },
+        {
+          "distanceKm": 8.46699,
+          "elevationFt": 555
+        },
+        {
+          "distanceKm": 8.716019,
+          "elevationFt": 553
+        },
+        {
+          "distanceKm": 8.965049,
+          "elevationFt": 552
+        },
+        {
+          "distanceKm": 9.214078,
+          "elevationFt": 544
+        },
+        {
+          "distanceKm": 9.463107,
+          "elevationFt": 508
+        },
+        {
+          "distanceKm": 9.712136,
+          "elevationFt": 503
+        },
+        {
+          "distanceKm": 9.961165,
+          "elevationFt": 497
+        },
+        {
+          "distanceKm": 10.210194,
+          "elevationFt": 498
+        },
+        {
+          "distanceKm": 10.459223,
+          "elevationFt": 495
+        },
+        {
+          "distanceKm": 10.708252,
+          "elevationFt": 490
+        },
+        {
+          "distanceKm": 10.957282,
+          "elevationFt": 505
+        },
+        {
+          "distanceKm": 11.206311,
+          "elevationFt": 505
+        },
+        {
+          "distanceKm": 11.45534,
+          "elevationFt": 500
+        },
+        {
+          "distanceKm": 11.704369,
+          "elevationFt": 500
+        },
+        {
+          "distanceKm": 11.953398,
+          "elevationFt": 499
+        },
+        {
+          "distanceKm": 12.202427,
+          "elevationFt": 486
+        },
+        {
+          "distanceKm": 12.451456,
+          "elevationFt": 477
+        },
+        {
+          "distanceKm": 12.700485,
+          "elevationFt": 487
+        },
+        {
+          "distanceKm": 12.949515,
+          "elevationFt": 487
+        },
+        {
+          "distanceKm": 13.198544,
+          "elevationFt": 459
+        },
+        {
+          "distanceKm": 13.447573,
+          "elevationFt": 419
+        },
+        {
+          "distanceKm": 13.696602,
+          "elevationFt": 419
+        },
+        {
+          "distanceKm": 13.945631,
+          "elevationFt": 431
+        },
+        {
+          "distanceKm": 14.19466,
+          "elevationFt": 426
+        },
+        {
+          "distanceKm": 14.443689,
+          "elevationFt": 417
+        },
+        {
+          "distanceKm": 14.692718,
+          "elevationFt": 403
+        },
+        {
+          "distanceKm": 14.941748,
+          "elevationFt": 413
+        },
+        {
+          "distanceKm": 15.190777,
+          "elevationFt": 410
+        },
+        {
+          "distanceKm": 15.439806,
+          "elevationFt": 404
+        },
+        {
+          "distanceKm": 15.688835,
+          "elevationFt": 424
+        },
+        {
+          "distanceKm": 15.937864,
+          "elevationFt": 412
+        },
+        {
+          "distanceKm": 16.186893,
+          "elevationFt": 428
+        },
+        {
+          "distanceKm": 16.435922,
+          "elevationFt": 432
+        },
+        {
+          "distanceKm": 16.684951,
+          "elevationFt": 445
+        },
+        {
+          "distanceKm": 16.933981,
+          "elevationFt": 458
+        },
+        {
+          "distanceKm": 17.18301,
+          "elevationFt": 460
+        },
+        {
+          "distanceKm": 17.432039,
+          "elevationFt": 462
+        },
+        {
+          "distanceKm": 17.681068,
+          "elevationFt": 456
+        },
+        {
+          "distanceKm": 17.930097,
+          "elevationFt": 464
+        },
+        {
+          "distanceKm": 18.179126,
+          "elevationFt": 426
+        },
+        {
+          "distanceKm": 18.428155,
+          "elevationFt": 432
+        },
+        {
+          "distanceKm": 18.677184,
+          "elevationFt": 413
+        },
+        {
+          "distanceKm": 18.926214,
+          "elevationFt": 384
+        },
+        {
+          "distanceKm": 19.175243,
+          "elevationFt": 405
+        },
+        {
+          "distanceKm": 19.424272,
+          "elevationFt": 413
+        },
+        {
+          "distanceKm": 19.673301,
+          "elevationFt": 403
+        },
+        {
+          "distanceKm": 19.92233,
+          "elevationFt": 396
+        },
+        {
+          "distanceKm": 20.171359,
+          "elevationFt": 375
+        },
+        {
+          "distanceKm": 20.420388,
+          "elevationFt": 404
+        },
+        {
+          "distanceKm": 20.669417,
+          "elevationFt": 437
+        },
+        {
+          "distanceKm": 20.918447,
+          "elevationFt": 393
+        },
+        {
+          "distanceKm": 21.167476,
+          "elevationFt": 388
+        },
+        {
+          "distanceKm": 21.416505,
+          "elevationFt": 385
+        },
+        {
+          "distanceKm": 21.665534,
+          "elevationFt": 377
+        },
+        {
+          "distanceKm": 21.914563,
+          "elevationFt": 366
+        },
+        {
+          "distanceKm": 22.163592,
+          "elevationFt": 350
+        },
+        {
+          "distanceKm": 22.412621,
+          "elevationFt": 344
+        },
+        {
+          "distanceKm": 22.66165,
+          "elevationFt": 334
+        },
+        {
+          "distanceKm": 22.91068,
+          "elevationFt": 365
+        },
+        {
+          "distanceKm": 23.159709,
+          "elevationFt": 391
+        },
+        {
+          "distanceKm": 23.408738,
+          "elevationFt": 389
+        },
+        {
+          "distanceKm": 23.657767,
+          "elevationFt": 411
+        },
+        {
+          "distanceKm": 23.906796,
+          "elevationFt": 382
+        },
+        {
+          "distanceKm": 24.155825,
+          "elevationFt": 368
+        },
+        {
+          "distanceKm": 24.404854,
+          "elevationFt": 344
+        },
+        {
+          "distanceKm": 24.653883,
+          "elevationFt": 316
+        },
+        {
+          "distanceKm": 24.902913,
+          "elevationFt": 296
+        },
+        {
+          "distanceKm": 25.151942,
+          "elevationFt": 292
+        },
+        {
+          "distanceKm": 25.400971,
+          "elevationFt": 304
+        },
+        {
+          "distanceKm": 25.65,
+          "elevationFt": 306
+        }
+      ]
+    }
+  }
+]
