@@ -3,7 +3,8 @@ import test from 'node:test';
 import { ignBends } from '../src/data/ignBends.ts';
 import { formatDistance } from '../src/lib/geo.ts';
 import type { TechnicalSection } from '../src/lib/routeConfidence.ts';
-import { encodePolyline5 } from '../src/lib/polyline.ts';
+import { readFileSync } from 'node:fs';
+import { decodePolyline5, encodePolyline5 } from '../src/lib/polyline.ts';
 import {
   formatTechnicalFallbackSections,
   loadTechnicalFallback,
@@ -258,7 +259,17 @@ const EXPECTED_IGN_IDS = [
   'fc6d2315-b8f0-4cda-88d0-39189f59be29',
 ];
 
-test('TECHNICAL_FALLBACK_DATA defines only the thirty-nine expected public roads with distinct labels and no mileposts or difficulty', () => {
+const arkansasIds = {
+  "ar154": "2ef8813d-71e1-4cd4-a5fd-9cf2e9491a74",
+  "ar23": "da6d5bc9-8290-4fa2-bf55-a3fd6c60aa41",
+  "ar309": "4cdfc191-cec5-4f2d-b06f-62fa033708a0",
+  "ar7": "558af16e-0988-4dc9-b4ad-e74caa8135d4",
+  "ar88": "8cddde33-319b-48f2-a6f8-52d09b8ca16b",
+  "spring": "251cd9a7-5fcd-4c49-922c-2a55da0a9564",
+  "st-francis": "94e3d146-d49b-48c0-bf59-c6c33fb5f990"
+};
+
+test('TECHNICAL_FALLBACK_DATA defines only the expected public roads with distinct labels and no mileposts or difficulty', () => {
   const routeIds = Object.keys(TECHNICAL_FALLBACK_DATA).sort();
   assert.deepEqual(
     routeIds,
@@ -268,6 +279,7 @@ test('TECHNICAL_FALLBACK_DATA defines only the thirty-nine expected public roads
       ...EXPECTED_ALL_ROADS_ENTRIES.map((e) => e.id),
       ...EXPECTED_NDOT_ENTRIES.map((e) => e.id),
       ...EXPECTED_IGN_IDS,
+      ...Object.values(arkansasIds),
       ...EXPECTED_UDOT_ENTRIES.map((e) => e.id),
     ].sort(),
   );
@@ -903,6 +915,32 @@ test('IGN registers two measured bends per reviewed ride and mirrors offsets fro
           assert.ok(text.startsWith(`Est. ${formatDistance(start, unit)}–${formatDistance(end, unit)} from current start.`), text);
           assert.ok(text.includes(`${bend.angle}°`), text);
           assert.equal(/winter closure/i.test(text), bend.winter, bend.label);
+        }
+      }
+    }
+  }
+});
+
+test('Arkansas bends match the saved tracks and follow rider direction and units', async () => {
+  for (const [name, id] of Object.entries(arkansasIds)) {
+    const path = new URL('../docs/catalog/arkansas-' + name + '.json', import.meta.url);
+    const [draft] = JSON.parse(readFileSync(path, 'utf8'));
+    const geometry = decodePolyline5(draft.roadCache.polyline);
+    const distance = draft.distanceKm;
+    const entry = await loadTechnicalFallback(id, geometry, distance);
+    assert.ok(entry, name);
+    assert.equal(entry.sourceUrl, draft.details.surfaceSourceUrl);
+    assert.equal(await loadTechnicalFallback(id, geometry, distance + 1), null);
+    assert.equal(await loadTechnicalFallback(id, geometry.slice(1), distance), null);
+    for (const reversed of [false, true]) {
+      const ordered = reversed ? [...entry.sections].reverse() : entry.sections;
+      for (const unit of ['km', 'mi'] as const) {
+        const result = formatTechnicalFallbackSections(entry, distance, unit, reversed);
+        assert.ok(result);
+        for (const [i, bend] of ordered.entries()) {
+          const section = result.technicalSections[i];
+          assert.equal(section.label, bend.label);
+          assert.ok(section.description?.includes(formatDistance(reversed ? distance - bend.endKm : bend.startKm, unit)));
         }
       }
     }

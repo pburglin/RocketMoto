@@ -1,3 +1,4 @@
+import { arkansasBends } from "../data/arkansasBends.ts";
 import { ignBends } from '../data/ignBends.ts';
 import { formatDistance } from './geo.ts';
 import { encodePolyline5 } from './polyline.ts';
@@ -41,6 +42,7 @@ export interface ResolvedTechnicalFallback {
 }
 
 export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
+  ...arkansasBends,
   ...Object.fromEntries(ignBends.map(({ id, hash, distance, sections }) => [
     id,
     {
