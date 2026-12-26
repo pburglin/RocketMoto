@@ -948,6 +948,16 @@ test('domestic numbered highways require exact refs covering at least 75% of OSR
     const steps = parts.map(([distance, ref]) => ({ distance, ref, name: highway, maneuver: { type: 'continue' } }));
     return simulateOsrm({ routes: [{ ...osrmRoute, legs: [{ steps }] }] }, state, highway);
   };
+  for (const postal of ['ID', 'MA', 'OR', 'WA', 'AR', 'TX', 'PA']) {
+    const state = 'US-' + postal;
+    const good = await check(state, postal + '-12', [100, 'SR 12']);
+    assert.equal(good.osrmCheck.highwayCoverage.ref, postal + '-12');
+    assert.equal(good.osrmCheck.highwayCoverage.share, 1);
+    assert.equal((await check(state, 'SR 12', [100, 'US 12'])).status, 'needs_review');
+  }
+  for (const country of ['MA', 'ID']) {
+    assert.equal((await check(country, 'SR 12', [100, 'US 12'])).osrmCheck.highwayCoverage, null);
+  }
   const bagdad = await check('AZ', 'AZ-97', [17525, 'AZ 97'], [17970, 'AZ 96']);
   assert.equal(bagdad.status, 'needs_review');
   assert.deepEqual(bagdad.blockers, []);

@@ -12,8 +12,10 @@ import { reviewTerrainProfile } from './catalog-terrain.mjs';
 import { buildElevationStats } from '../src/lib/rideBriefing.ts';
 import { isTerrainEstimate } from '../src/lib/terrainEstimate.ts';
 
+import { DOMESTIC_CODES } from './catalog-us-states.mjs';
+
 const PHOTO_MINIMUM = {
-  AZ: 2, CA: 2, CO: 2, NV: 2, UT: 2,
+  ...Object.fromEntries(DOMESTIC_CODES.map(code => [code, 2])),
   FR: 1, GB: 1, NL: 1, MA: 1, TR: 1, CN: 1, ID: 1,
 };
 

@@ -185,6 +185,7 @@ const expectedBatches = {
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr95.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-us60-east.json': { routes: 1, photos: 2, tags: 3 },
+  'oregon-us101.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-echo-cliffs.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-us93-south.json': { routes: 2, photos: 4, tags: 6 },
@@ -387,11 +388,11 @@ test('only supported international codes allow a single photo and unsupported co
     assert.equal(generate(code, 1).counts.photos, 1);
     assert.throws(() => generate(code, 0), /Invalid photos/);
   }
-  for (const code of ['AZ', 'CA', 'CO', 'NV', 'UT']) {
+  for (const code of ['AZ', 'CA', 'CO', 'NV', 'UT', 'US-ID', 'US-MA', 'US-OR', 'US-AR', 'US-WA']) {
     assert.equal(generate(code, 2).counts.photos, 2);
     assert.throws(() => generate(code, 1), /Invalid photos/);
   }
-  for (const code of ['ZZ', 'UK', 'US', 'DE', 'gb', 'constructor', '__proto__']) {
+  for (const code of ['ZZ', 'UK', 'US', 'DE', 'US-ZZ', 'US-DC', 'US-IDaho', 'gb', 'constructor', '__proto__']) {
     assert.throws(() => generate(code, 1), /Invalid state/);
     assert.throws(() => generate(code, 2), /Invalid state/);
   }

@@ -24,13 +24,15 @@ import { decodePolyline5 } from './catalog-corridors.mjs';
 import { evaluateExtremeDetour } from './catalog-detour.mjs';
 import { PATH_AUDIT_EXCESSIVE_GAP_KM, projectPointToSegment } from './catalog-reconcile.mjs';
 
+import { DOMESTIC_CODES, US_POSTAL } from './catalog-us-states.mjs';
+
 const DEFAULT_INPUT = '/tmp/rm24-catalog-research-queue.json';
 const DEFAULT_RECONCILE = '/tmp/rm24-catalog-reconcile-live.json';
 const DEFAULT_BASELINE = '/tmp/rm151.csv';
 const DEFAULT_OUT = '/tmp/rm24-candidates-validated.json';
 const DUP_ENDPOINT_METERS = 100;
 const MAX_OSRM_SNAP_METERS = 250;
-const DOMESTIC_HIGHWAY_STATES = new Set(['AZ', 'CA', 'CO', 'NV', 'UT']);
+const DOMESTIC_HIGHWAY_STATES = new Set(DOMESTIC_CODES);
 const OSRM_ACCESS_CLASSES = new Set(['ferry', 'motorway', 'restricted', 'toll']);
 const MAX_CACHE_ENDPOINT_METERS = 250;
 const MIN_PHOTO_WIDTH = 800;
@@ -1049,10 +1051,10 @@ function reversesAtVia(before, after) {
 function domesticHighwayRef(label, state) {
   if (!DOMESTIC_HIGHWAY_STATES.has(state) || typeof label !== 'string') return null;
   // Require the entire label to identify one highway. Preserve suffixes such as US 89A.
-  const match = /^(AZ|CA|CO|NV|UT|SR|US|I)\s*-?\s*(\d+[A-Z]?)$/.exec(label.trim().toUpperCase());
-  if (!match) return null;
+  const match = /^(I|[A-Z]{2})\s*-?\s*(\d+[A-Z]?)$/.exec(label.trim().toUpperCase());
+  if (!match || (!US_POSTAL.includes(match[1]) && !['I', 'SR', 'US'].includes(match[1]))) return null;
   // OSRM uses generic state-route references such as SR 278 for NV-278.
-  return `${match[1] === 'SR' ? state : match[1]}-${match[2]}`;
+  return `${match[1] === 'SR' ? state.replace(/^US-/, '') : match[1]}-${match[2]}`;
 }
 
 function domesticHighwayRefs(label, state) {

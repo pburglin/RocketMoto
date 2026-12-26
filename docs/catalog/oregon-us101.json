@@ -1,0 +1,96 @@
+[
+  {
+    "state": "US-OR",
+    "highway": "US 101",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Waldport to Florence via Yachats on US 101",
+    "start": {
+      "lat": 44.4259,
+      "lng": -124.067435
+    },
+    "via": [
+      {
+        "lat": 44.310347,
+        "lng": -124.102382
+      }
+    ],
+    "end": {
+      "lat": 43.996928,
+      "lng": -124.10144
+    },
+    "description": "Follow the Oregon Coast Highway south from Waldport. Cross the Yachats River, round Cape Perpetua and pass Heceta Head before reaching 35th Street in Florence.",
+    "accessNote": "Check TripCheck for lane restrictions at Cummins Creek Bridge and along US 101. Expect coastal fog and wind. Use designated pullouts for ocean views.",
+    "sources": [
+      "https://ridermagazine.com/a-whilrwind-motorcycle-tour-in-oregon/",
+      "https://www.oregon.gov/odot/projects/pages/project-details.aspx?project=23126",
+      "https://www.tripcheck.com/"
+    ],
+    "photos": [
+      {
+        "title": "Choppers on Hwy 101.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Choppers_on_Hwy_101.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Choppers_on_Hwy_101.jpg",
+        "attribution": "Visitor7",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Motorcyclists on US 101 in Waldport — Visitor7, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Heceta Head Lighthouse (5853302314).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Heceta_Head_Lighthouse_%285853302314%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Heceta_Head_Lighthouse_(5853302314).jpg",
+        "attribution": "John Fowler from Placitas, NM, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Heceta Head Lighthouse from the Oregon coast — John Fowler from Placitas, NM, USA, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 52.49,
+    "durationMinutes": 49,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "polyline": "{|cnGn|ftVLBB@VFr@ZVP\\Tj@f@PTHHLPd@r@@B`@|@\\bARv@VlA`@fAd@`AR\\hC`DVj@z@vAnAzBzA~C~DfIdCtEt@jARZX^f@l@b@f@TXTVd@h@tA`BxAdBPRvAbB~BnCn@t@vAbBb@f@FHJJv@`Ad@f@f@h@b@b@f@b@~@x@JFtBjA~EtB`@Lb@JfATt@LN@pGv@|Ht@l@FzDb@tD`@bBPfFh@xC\\|CZp@HfBNn@Dv@D`BFbCHP@d@@fBFhAB~HRR@N?xADZ@fABn@Bl@@fCF`BD|CJZ@|ADH?jABT@T@z@DV@XB^F\\Hr@RdBj@pDnAb@NbBh@~@XFBPDD@HBPDl@Nb@JZFVHxA\\tBf@|A^RDn@Lb@H`@D`@Bb@@`@Ad@A|Hi@zFe@xCU`AIx@EjDSzAEh@?`A@n@Bl@Dv@H`ALlBVnDd@z@JnDd@lAPb@FVBdANpBVr@Jn@Hb@F`@FjAN^FVBv@J`@Fb@Fp@HvARx@Jf@Fd@Fj@Hj@HzEn@H@l@H|BZfBTbIdAhMbB^DbEj@r@HD@fC\\XBj@HF@rDd@f@Hr@JbBRd@HF?hAPdDb@nBVL@ZDnEl@xBXF@zBXjC\\nAPp@JhANp@HJ@r@JD@n@HfBTlBVd@FpAPj@Hj@Hr@HH@D@h@HN@j@H`CZb@FxC`@b@FtAPd@FPBt@JhANlC\\LBfBTTDv@H|@LlC^@?`BRXDv@Jf@HZDfAN~@LzC^|BZH@VDTBjC\\h@Hd@FjC\\z@L`ALD?jEl@\\Dx@JxAR|En@TBbC\\PBD@`ANr@JJ@nBT\\FPDfB\\v@PfAZB@v@TXHz@VHD|Ab@JDTFbBf@h@NjA\\JB|@VRF^LrCx@h@Nd@LZJp@PxBn@d@N`@Jl@PLD~@XjA\\jBf@x@Vp@RLDB?zAb@pBl@NDb@Lj@NXJ\\JJBb@LRFf@N^JdD~@l@P^LRDx@V`Cr@lCv@pDdAr@Tz@T\\JHBd@Lf@Hf@JZF\\Dj@FPBR@l@Bt@@H?Z@`@AH?p@AdAK`AKB?t@OlAa@LGVIZMj@STIPGTK`@Q@AZULIHIHG@CPMJMNUBEJQBGN]Rg@H[VcADOZmB`AwFDWF[HYFSFQHSRYLSLOJINIRKRIZGVELAL?L?PBRDPFJDJFNJNLLLPVp@`Af@t@HJBFbAvAZd@HLvAvBh@x@t@hAXb@j@z@d@r@h@x@l@~@rApBb@p@d@p@T^V^X\\h@p@PTPRj@l@HHRP\\ZRRVRHFZT\\V^V`@Vh@Zn@Xp@\\d@T\\N|BfAnAl@`ChAvAn@RJxBbA^Pb@NRFPBNBL@L@L?J?LCNELEJIJGJKNQj@u@NQFGHGFEHEJEJAHCJ?H?J@J@JBJDHFJHJLHLJPHRFXF\\Jr@Fb@DZBVFTFVFTHRHRNTT\\PRLLNLNHLHNBLBN@LAPC\\GdA[^K|Aa@v@W`@QTONQNSHSDUDU@U@UBgB@U@U@OBUBSFSDQHOHMJKJIJEJEREJAL?J@HBFBJFLJJHHJJPb@x@p@tAZr@z@lBXj@P\\NXPb@Ld@HZFZNnAFj@D^FZFTFPFLJLLJfAv@PLTJNFJBJBJ?H?LALCHCNEFCHCZINErD{@r@SPGPKPORUNWpB{DNc@Pg@Hc@BSBSL{AB[DWDSFOHQFKHIHIHEHCHEHAJ?J?H@JBHBFDFHHJJHLHRJNDJ@L?JAJALGLGLKJMTa@Ra@t@qBRc@LUJMJMJGJELCJAL@J@LBJDHFJHHLHPHRDRDPBNH^J`@HXDLHNJTLRLPNPPLTLPFNDPBN@R?ZANAXEZERCP?L@PDNFHFDBNNNR|CvFPXRXX\\ZXZZf@b@VPjBtAz@n@VPTNZNNHPF^Vt@Lt@B^A\\Ev@Qp@Ud@Ub@]\\]Za@tBsCbGsHbD{DnA_Bj@o@v@}@t@m@n@g@|@i@v@[`AYfAO~BSxBMdGYfAG`AIxBMnAG`AFjA`@j@\\l@f@b@f@d@x@d@tA`@bBZhBf@pAf@t@l@Zr@Hj@I|@S~Bg@nFmAhAWzAUhA?hABbAH`ARfA\\vAr@`DvBtAz@xAh@dARnATlBTxB^hHfAbEl@hC^b@Bl@@p@AjBMtAIvCSrG_@dAIlBON?tF_@tFYj@CvDSz@Ch@Bz@LlAXbAT`@Bt@C^Cp@Qd@Q|@m@|AkAbAw@v@i@p@Ud@MFAz@Qf@IXCr@EN?hBI|ACXAt@E`BED?n@C~AED?n@CRAR?RArAEVA|@CbAARAVAh@CP?RA~@GTAdBIVAzBGfAEfBGdDK~AGR?zACbBEd@?H?X@f@D\\FVHb@Nb@TzA|@dCvAHD`@TdAl@b@V|A~@x@d@r@`@VNp@^~A|@jBbAlBdAzAx@pAr@\\N`@Rx@Tp@Ft@@fAClBGX?RAVAn@AnCIpFOpEKjDK`AA~A@dBTPBpAN~AZpAf@zAn@x@\\bA^h@XjAj@`Ab@t@Pt@JjABh@Gn@A|@MnAOf@Ed@?h@?t@Cr@Gn@Sf@_@Xa@bAmAr@k@n@c@p@Yz@MbA?dAL|ANzAP|@F|@Ip@Sl@i@`AaAj@_@r@_@v@Ox@A|@J~AVr@JvBZ|@T|@^dB|@`Af@x@Pr@Fz@Er@Or@Ur@Sj@OZ?P?H?n@Jd@Vv@f@r@j@z@h@j@Nz@DxEHtACx@Ex@M`AWv@]v@]~@Op@@p@Rj@Zh@f@`@p@h@xA`@l@ZZ`Af@b@DhCIlGM|AAlAEjDKjc@w@rAEp@B|@N`AZ|Br@jA^p@N`ARrBNfA@lAEnAKlAWfAY|@Y~@[lSyHtAg@dAOr@CX@^Bn@Jn@LfFfArTdFjB`@jDt@~A`@z@RxB^dAPh@HL@l@HvALrBLxOjA|AHT@pCTlVfBnBNbDT~AJrAH~BFlC@vBBR?x@AD?LAlBIpCOzBOrAI|AMl@@R@b@Dh@Lp@Pr@\\l@d@t@p@d@j@\\f@LZTd@Tp@Nl@Lh@Hj@Hl@Fx@Fv@@n@@j@Cf@Cp@k@jNAb@A^@^DZHVJPNPNFRBRAPCNILKLQJWJq@Du@BwBBq@B]B_@DSNc@JSRUTOj@]p@[n@Wv@Sf@Mj@Kp@Ed@CrALzC\\rEh@dKdAbAHhANlBRdALd@Jd@Nn@Rl@TfBv@v@\\h@Xp@f@TXNVXX^Z^RRRRZTj@Ln@Hj@Lj@RPTF^B\\AXKl@@^PTT\\X\\N\\Hb@Dh@Ap@Cj@HZPj@T`@Rf@Ft@AXAXGZI`@S\\Wb@c@V]b@_AVs@b@qAFMj@oBPm@bC}Hb@wAl@sAh@{@lAoCLg@F_@Bc@@i@Ew@Ks@SgBEs@@[DWP[NQPOPGLAJ?LBLF`@VRb@Td@b@nAj@|@JJJLPZHZJf@PbANp@Rb@xAdCh@lAh@rA^r@j@n@f@H|@IlAOf@Dj@Tb@f@r@jA`@d@h@Vv@Lj@@hAQbAUf@In@?r@Hp@Hn@@v@Ir@KfC[lAMNGt@[bAw@p@o@d@Yb@IfA?jAD|@Mr@_@z@k@x@e@|@Mp@BbAD`AArAMbAOx@W|@i@lBiAj@W\\I`@E`@?ZB`@F\\H`@J^Db@@`@EVITKTKROd@g@^k@Zq@b@}@^k@d@q@dAmAv@_Ad@aARg@HSFM^sA^iA\\}@d@m@f@e@r@c@zCkBtB{A|BiBrFkFjFgFpEgEnB}AbBeAd@UdAg@`Bm@vGkBfF_BdEoAnIeC|EwA~^wKnBy@vAeAbAcAfAuA`CeDtAeB`BeBfAy@tAc@xAOt@AlAPvAb@fAf@h@Fl@?j@Kf@QzFsCpCqAzFuCz@a@jFcCp@YxBeAdAY`AOdAElA@hAJbB^bBh@|A^lAVp@Dv@B~@ApAKhBKjAC~@@x@Hz@PlGrBhBl@|@Vj@Ph@Fh@?f@Gd@Mb@Ab@]p@q@hAwAd@o@jAqAp@k@TS`@_@d@KHA^CrAD\\@D?pAJvGVpJr@dAHbHj@bPx@lTr@lSjAhLl@nHf@x@D~RbAnAFjBJT@nIf@~CPlAFjG\\fJd@nGj@hLf@dEPvCPV@~AJp@?N?hFC|C?lA?hJCbDCj@?zA?B?dAA~HC`CCjBCzNCL?|B?Z?h@?t@?PArB?lBA??H?hCAnA?pAAf@?lCC^?Z?nGCb@?rBApAAlA?tAAH?`A?bBA",
+      "distanceKm": 52.49,
+      "durationMinutes": 49
+    },
+    "details": {
+      "state": "US-OR",
+      "highway": "US 101",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Waldport to Florence via Yachats on US 101",
+      "subtitle": "Cape Perpetua and Heceta Head",
+      "region": "Oregon Coast",
+      "roadNotes": "Check TripCheck for lane restrictions at Cummins Creek Bridge and along US 101. Expect coastal fog and wind. Use designated pullouts for ocean views.",
+      "waypoints": [
+        {
+          "lat": 44.4259,
+          "lng": -124.067435
+        },
+        {
+          "lat": 44.310347,
+          "lng": -124.102382
+        },
+        {
+          "lat": 43.996928,
+          "lng": -124.10144
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/a-whilrwind-motorcycle-tour-in-oregon/",
+        "https://www.oregon.gov/odot/projects/pages/project-details.aspx?project=23126",
+        "https://www.tripcheck.com/"
+      ],
+      "startName": "US 101 in Waldport",
+      "endName": "US 101 at 35th Street, Florence",
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)"
+    }
+  }
+]
