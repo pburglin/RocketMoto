@@ -179,6 +179,7 @@ test('resolveReviewedMapPins handles pre-abort, mid-digest abort, missing crypto
 
 test('reviewedRoutePins manifest entries guard road guidance by title and bidirectional waypoints', () => {
   const existingExpectedSources = new Map<string, string>([
+    ['7338b7e8-e97d-4eaa-8f8f-9cb0146100c1', 'https://www.data.gouv.fr/datasets/bd-topo-r'],
     ['7ff8e544-a103-467c-89b8-60b2852fe3ae', 'https://www.nps.gov/grba/planyourvisit/conditions.htm?fullweb=1'],
     ['6061844f-82e1-4ad3-b67b-af32f10c3855', 'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1'],
     ['8edec430-a892-460b-abbe-6ddacf19a1c8', 'https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1'],

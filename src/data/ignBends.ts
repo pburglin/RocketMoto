@@ -278,6 +278,96 @@ export const ignBends = [
     ]
   },
   {
+    "title": "Route des Cretes (Vosges Mountains)",
+    "id": "7338b7e8-e97d-4eaa-8f8f-9cb0146100c1",
+    "hash": "24c794a4e0db5bc169095a28d549c3003cada19543b151b10d88b1ee0fe7691e",
+    "distance": 87.59,
+    "sections": [
+      {
+        "road": "D148",
+        "startKm": 22.8,
+        "endKm": 23.1,
+        "angle": 160,
+        "winter": false,
+        "label": "Vosges · D148 hairpin",
+        "feature": "TRONROUT0000000048126717",
+        "km": 22.9612,
+        "trackTurn": 160.3,
+        "roadTurn": 159.4,
+        "offsetM": 0.3
+      },
+      {
+        "road": "D430",
+        "startKm": 44.6,
+        "endKm": 44.9,
+        "angle": 90,
+        "winter": true,
+        "label": "Vosges · D430 bend",
+        "feature": "TRONROUT0000000043531281",
+        "km": 44.7322,
+        "trackTurn": 92,
+        "roadTurn": 94.2,
+        "offsetM": 1.6
+      }
+    ],
+    "winter": [
+      "D430"
+    ],
+    "pins": [
+      {
+        "lat": 48.2466,
+        "lng": 7.1846
+      },
+      {
+        "lat": 48.0628,
+        "lng": 7.0229
+      },
+      {
+        "lat": 47.9022,
+        "lng": 7.0992
+      },
+      {
+        "lat": 47.8109,
+        "lng": 7.1027
+      }
+    ]
+  },
+  {
+    "title": "Gorges du Tarn (Florac to Millau)",
+    "id": "9597968c-e170-42d9-b0a5-002e553542b4",
+    "hash": "d971e979002b743f07eb1cf7398cefbda1c4ef6723d6dd64a80611214d153080",
+    "distance": 92.79,
+    "sections": [
+      {
+        "road": "D986",
+        "startKm": 32.4,
+        "endKm": 32.7,
+        "angle": 170,
+        "winter": false,
+        "label": "Gorges du Tarn · D986 hairpin",
+        "feature": "TRONROUT0000000353802294",
+        "km": 32.5662,
+        "trackTurn": 172,
+        "roadTurn": 171.5,
+        "offsetM": 1.69
+      },
+      {
+        "road": "D16",
+        "startKm": 57.3,
+        "endKm": 57.7,
+        "angle": 165,
+        "winter": false,
+        "label": "Gorges du Tarn · D16 hairpin",
+        "feature": "TRONROUT0000000099559162",
+        "km": 57.4985,
+        "trackTurn": 165.7,
+        "roadTurn": 165.5,
+        "offsetM": 2.66
+      }
+    ],
+    "winter": []
+  },
+  {
     "title": "Gorges de la Nesque & Mont Ventoux",
     "id": "bccf6ba5-5231-41ba-bbf8-8bf4f326ae13",
     "hash": "c062c54bcd742c7895277ab734de225528d9052bd29cdb66a7c791e28fa33201",

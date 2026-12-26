@@ -248,6 +248,8 @@ const EXPECTED_IGN_IDS = [
   '3405b3d8-bdb8-43e8-bda3-3a896f9f7600',
   '4ed48587-4b51-428a-82a3-bfc7a679794d',
   '577e28e0-0067-4e07-9073-5f6097bdfe66',
+  '7338b7e8-e97d-4eaa-8f8f-9cb0146100c1',
+  '9597968c-e170-42d9-b0a5-002e553542b4',
   'bccf6ba5-5231-41ba-bbf8-8bf4f326ae13',
   'c57a8368-a017-4da0-a210-85d56a71bd6d',
   'e1136515-6d78-4d1a-af85-8819ba5f174a',
@@ -256,7 +258,7 @@ const EXPECTED_IGN_IDS = [
   'fc6d2315-b8f0-4cda-88d0-39189f59be29',
 ];
 
-test('TECHNICAL_FALLBACK_DATA defines only the thirty-seven expected public roads with distinct labels and no mileposts or difficulty', () => {
+test('TECHNICAL_FALLBACK_DATA defines only the thirty-nine expected public roads with distinct labels and no mileposts or difficulty', () => {
   const routeIds = Object.keys(TECHNICAL_FALLBACK_DATA).sort();
   assert.deepEqual(
     routeIds,

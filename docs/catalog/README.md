@@ -1068,3 +1068,16 @@ For three French tracks, use the [IGN BD TOPO](https://www.data.gouv.fr/datasets
 | [Route des Cretes (Vosges Mountains)](https://rocketmoto.us/routes/7338b7e8-e97d-4eaa-8f8f-9cb0146100c1) | 352 | ign-bdtopo |
 
 2974 samples. Set RM_TERRAIN_IDS to the comma-separated route IDs above and RM_PREVIEW to the site origin for scripts/test-terrain.cjs. Repeat with RM_WEBKIT=1.
+
+### Vosges and Tarn bend review · December 25, 2026
+
+Reuse the three sets of [IGN BD TOPO](https://www.data.gouv.fr/datasets/bd-topo-r) road features from the reviewed pin terrain check, December 2026, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Apply the French bend and winter method above to named carriageways marked non-private and Libre. The Dordogne track had no qualifying pairs. Of eight Vosges and eleven Tarn pairs, retain two per ride, separated by at least 3 km. These positions follow the saved line even when an original pin lies elsewhere.
+
+| Road | IGN feature | Forward km | Track / road angle | Offset |
+|---|---|---:|---:|---:|
+| D148 | TRONROUT0000000048126717 | 22.9612 | 160.3° / 159.4° | 0.30 m |
+| D430 | TRONROUT0000000043531281 | 44.7322 | 92.0° / 94.2° | 1.60 m |
+| D986 | TRONROUT0000000353802294 | 32.5662 | 172.0° / 171.5° | 1.69 m |
+| D16 | TRONROUT0000000099559162 | 57.4985 | 165.7° / 165.5° | 2.66 m |
+
+D430 lists Hiver in periode_de_fermeture. Keep the warning seasonal without inferring dates, current access or clearance for the reverse trip.

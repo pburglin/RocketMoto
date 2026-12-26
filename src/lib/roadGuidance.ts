@@ -454,7 +454,7 @@ function existingReviewedRoadGuidance(
   if (ride?.winter.length && 'pins' in ride && matchesReviewedWaypoints(route.waypoints, ride.pins)) {
     const dates = ride.winter[0] === 'D974' ? ' from November 15 to April 30 each year' : '';
     return {
-      reviewedAt: '2026-12-26T00:16:00Z',
+      reviewedAt: ride.id === '7338b7e8-e97d-4eaa-8f8f-9cb0146100c1' ? '2026-12-26T01:39:00Z' : '2026-12-26T00:16:00Z',
       text: `IGN records a winter closure on parts of ${ride.winter.join(' and ')}${dates}. Check local restrictions before riding. Do not assume the road is open or bypass closures.`,
       sources: [{ label: 'IGN BD TOPO', url: 'https://www.data.gouv.fr/datasets/bd-topo-r' }],
     };
