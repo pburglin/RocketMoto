@@ -86,3 +86,15 @@ Query the [USFS motor vehicle trail layer](https://apps.fs.usda.gov/arcx/rest/se
 - [Hickman][living]. Both 1005 and 1004 designate motorcycles January–December. The 1,161-point 1005 line has endpoints 1.93 km apart. Both match Little Creek (1004) exactly on its 3,207-vertex path at zero-based indices 668 and 963 respectively. Following 1005 then 1004 indices 962 down through 668 gives 1,456 points with only the start repeated. The estimate of 12.84 miles differs from the leaflet's 12.5. Check the shared section, yellow markings, staging off LA 3130, travel direction and wet-weather status before publishing.
 - [Boy Scout][claiborne]. Trail 2011 permits motorcycles January–December. The 22 parts have eight ends more than a meter from any other end. Check junctions against Woodworth and North before assembling a loop.
 - [Sandstone][sand]. Trail 3007 has motorcycle dates May 1–December 31 and one 33.361-mile line with endpoints about 6.46 km apart. Resolve the leaflet's different seasonal dates and isolate North Loop and Lotus Camp access. Do not draw a direct connector.
+
+## Chicot Park Road · December 26, 2026
+
+[Rank 9](../louisiana-chicotla.json) follows the [motorcycle guide][la] through Turkey Creek, Ville Platte and Washington. The original US 167 anchor caused a U-turn. Dropping the town anchor introduced a shortcut through Chemin Lincoln Estate. Use the LA 3042 junction at -92.283493,30.692108 to retain the divided through roads and the separate North Thompson Street return. The [park bridge notice](https://wwwapps.dotd.la.gov/administration/announcements/announcement.aspx?key=38885) lists LA 106 and LA 3042 as the detour. This track follows those roads and does not enter the park.
+
+[Onyx Road](https://www.openstreetmap.org/way/12641892) is mapped unpaved from -92.449733,30.935540 to -92.404370,30.941984. The OSRM step between these points is 4.795 km. FHWA HPMS state 22 lists the local road names but has null surface codes on these connectors. Use mixed surface and avoid an unsupported paved percentage. The Lake Chicot photo shows an off-route park view. The Washington photo shows the finish.
+
+Full OSRM polyline5 forward 90.43 km and reverse 90.61 km. Maximum snap 3.26 m. No repeated edges, U-turns or duplicate flags against 601 tracks at 350 m. All 363 elevation samples passed grade screening.
+
+## Avery Island Road alternatives · December 26, 2026
+
+Rank 15 stays on hold. The first Rynella return reused 29 edges. A 19.25 km alternative via Hayes Road, Lee Station Road and LA 14 avoided the gate with no repeated edges. The [parish flood notice](https://iberiaparishgovernment.com/road-closures-due-to-rainfall/) named Hayes Road in June 2025. Verify reopening before using this option. A short loop from Creighton Broussard Road via LA 329, Rynella Road and Derouen Road reversed exactly (6.16 km, 75 points) but omits the New Iberia approach. FHWA HPMS lists all five local roads without surface codes.

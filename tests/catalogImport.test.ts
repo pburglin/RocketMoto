@@ -260,6 +260,7 @@ const expectedBatches = {
   'louisiana-grandla.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-leveela.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-boomla.json': { routes: 1, photos: 2, tags: 2 },
+  'louisiana-chicotla.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-bayoula.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-frenchla.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-pointla.json': { routes: 1, photos: 2, tags: 2 },
