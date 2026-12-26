@@ -108,3 +108,17 @@ The [organizer map](https://backroadsofappalachia.org/routes/hills-and-valleys-s
 For comparison only, route every twelfth overview point starting at index zero plus the last point with OSRM driving, full polyline5 and steps. The forward trial measures 187.81 km (7,368 points) and the reverse 187.75 km (7,364 points). Every overview point lies within approximately 120 m of a trial vertex. Neither direction flagged a duplicate against 588 live rides or the candidate KY 587 track at 350 m. All 25 repeated edges in each direction have zero length at polyline5 precision. No U-turn instructions.
 
 Hold publication. The forward trial starts with 48 m of Cox Cemetery Road. Check whether the trailhead actually requires this spur. Compare KY 3328 and the return connector near KY 52 against a detailed source. Verify the intervening roads independently before treating this as a closed loop. The organizer’s 118-mile description alone cannot resolve these differences.
+
+## Freedom Ridge highway alignment · December 26, 2026
+
+The revised loop starts and ends on US 421 at Cox Cemetery Road, outside the spur. This replaces the two separate overview endpoints above. It does not designate the intersection as parking. The [Estill County inventory](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Estill.pdf#page=3) confirms KY 3328 between KY 499 and KY 594. Preserve the 46 m reverse connector from KY 52 to KY 89 near Irvine.
+
+Use OSRM driving, full polyline5 and steps with the following longitude,latitude pairs. Intermediate points were projected onto federal highway geometry. Retain both KY 2002 points. The shorter trials diverted via Nichols Branch Road or KY 1228 and missed overview points by up to 5.31 km.
+
+```
+-84.200073,37.521108;-84.140976,37.428127;-84.202173,37.293176;-84.081940,37.336621;-84.052609,37.297513;-83.924753,37.344607;-83.971557,37.431806;-83.964512,37.573450;-83.991462,37.690285;-84.086901,37.600519;-84.200073,37.521108
+```
+
+- Forward 187.75 km (7,351 vertices), reverse 187.69 km (7,347 vertices). Both close exactly. Maximum snap 2.20 m. No U-turns, repeated nonzero edges or flagged overlaps with KY 587 or 588 live tracks at 350 m.
+- Against [FHWA HPMS](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0), queried for route numbers 421, 1955, 490, 89, 2002, 3630, 52, 499, 3328 and 594, maximum nearest-segment distances rounded to 7 m forward and 14 m reverse. Every organizer overview vertex was within about 120 m of each independent track.
+- Use the highway-derived loop for candidate testing. Still verify road conditions, licensed photos, loop handling and GPX in both directions before publication.
