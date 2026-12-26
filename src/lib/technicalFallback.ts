@@ -43,6 +43,19 @@ export interface ResolvedTechnicalFallback {
 }
 
 export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
+  // CTDOT comparison in docs/catalog/research/connecticut-state.md
+  '044f2c5d-3630-4216-b291-a61c1d4db0d1': {
+    hash: '54b663b61873046a63f94ed57d9db5d6594f24c69afe0743faf8b406a1fe8914',
+    reviewedDistanceKm: 14.51,
+    sourceUrl: 'https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0',
+    sections: [{
+      id: 'ct-146-leetes',
+      label: 'Leetes Island Road bend',
+      description: 'Heading changes by about 70°.',
+      startKm: 7.16,
+      endKm: 7.46,
+    }],
+  },
   ...alabamaBends,
   ...arkansasBends,
   ...Object.fromEntries(ignBends.map(({ id, hash, distance, sections }) => [
