@@ -1,0 +1,414 @@
+[
+  {
+    "state": "US-IN",
+    "highway": "US 12",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Indiana Dunes corridor on US 12",
+    "start": {
+      "lat": 41.62826,
+      "lng": -87.10982
+    },
+    "via": [
+      {
+        "lat": 41.648425,
+        "lng": -87.049239
+      },
+      {
+        "lat": 41.695129,
+        "lng": -86.93353
+      }
+    ],
+    "end": {
+      "lat": 41.706823,
+      "lng": -86.923575
+    },
+    "description": "Follow US 12 east from Burns Harbor through the wooded dunes corridor and the Town of Pines to Michigan City. The highway stays inland from the beach.",
+    "accessNote": "Beach access requires a side trip. Watch for turning traffic at park entrances. Check INDOT for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/indiana/us-hwy-12-through-the-indiana-dunes",
+      "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "US 12 west at IN 149 south - Burns Harbor, IN - September 2026.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/US_12_west_at_IN_149_south_-_Burns_Harbor%2C_IN_-_September_2026.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:US_12_west_at_IN_149_south_-_Burns_Harbor%2C_IN_-_September_2026.jpg",
+        "attribution": "AlphaBeta135",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "Nearby US 12 west at SR 149 in Burns Harbor — AlphaBeta135, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "US 12 west becoming a divided highway - Burns Harbor, IN - September 2026.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/US_12_west_becoming_a_divided_highway_-_Burns_Harbor%2C_IN_-_September_2026.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:US_12_west_becoming_a_divided_highway_-_Burns_Harbor%2C_IN_-_September_2026.jpg",
+        "attribution": "AlphaBeta135",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "Westbound US 12 near the divided section in Burns Harbor — AlphaBeta135, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 18.45,
+    "durationMinutes": 20,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "soa}FjstrOCQe@iC_@sAs@iCkAuEe@{B_EqRIg@Om@Mg@{@qDiBoH{@iE_AiFaCkMiAqG_AmFi@iCm@}BsAgFs@wC_BkHaAsE]_BSaAOcAKeAKyAQmDKgBMkAKy@UyAk@sCm@aDUoAQkAUaBe@oDOgAS_Ae@{Ag@oAWq@Si@Om@Ki@Km@QqA[yCYeCg@uD]eCOcAQkAi@sDSiAQo@_@{AyBaIi@iBWu@Uc@Yc@W[gAaAyBqB_A}@e@c@[a@Wg@Uo@g@mB}AyGi@}Bk@eC_@aBSiAKw@SoBWsBSiA[{AkAeFgCsLk@iCc@{Au@cCsAaE_DiJ}BeGs@iBcBqEmBeFaBmESk@Uw@g@oBIYoCsKS{@M_AI_AEqAA}ECgAEcAIw@i@{BaBqFuMwc@cAcDU{@[mA]gBe@qCKo@S_Ac@aBsAwEq@{Bi@aBo@yAi@gA{@oB_@aA[eA]uAsSkw@iAiEmBwG_DkLaBqGm@}BOk@GWg@eBa@uAo@eBiBsEaAoCoA_E}BsIaAqD{@{D}BeMg@mCo@{Bc@oAyBgG}BiGiFsOgAcDgAcDCGEOsFkPGSoAcEMc@{@_DyBoICMg@mBOg@a@uAK[}@iC_@cAu@wB[w@oAoDuCcI?CaAiCmBkFWu@sA_EmBuGk@cB{@}BsCsHiCaH}@_CO_@}AsEoA{DkAyDoBoGuAwEu@cCWw@AGGQEOCEe@}AGUOe@SiAAM]mCQqAEWYyBQiA?C[aBWcAOk@Us@_@aAm@qAo@oAu@kAKOa@q@y@oAUc@a@s@]}@_@}@CIM_@oAqDs@wB_BwEq@qBu@}Be@qAk@eB}AsE}AwEuAgEy@}Be@sA_AsC[{@{AoE}AuESm@gAaD{AoE{AsE{AoE}@kCGUu@wBa@mA_@eAIQEIGMGIOSGIEGOOOMOMOK[OYMWIWGg@E{@AmLDO?{A@qA@sRHmB?G?}@GUESGSGYMYO]UYUUUMOOOOUQYUe@Si@Mc@Kc@Im@Ge@Gq@Q}CQcDScCc@kCg@cCIo@D]E]A]KQAYAkA?oA?q@Ca@Cc@Kc@Me@O[U]",
+      "distanceKm": 18.45,
+      "durationMinutes": 20
+    },
+    "details": {
+      "state": "US-IN",
+      "highway": "US 12",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Indiana Dunes corridor on US 12",
+      "subtitle": "An inland ride along Lake Michigan",
+      "region": "Northwestern Indiana",
+      "roadNotes": "Beach access requires a side trip. Watch for turning traffic at park entrances. Check INDOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.62826,
+          "lng": -87.10982
+        },
+        {
+          "lat": 41.648425,
+          "lng": -87.049239
+        },
+        {
+          "lat": 41.695129,
+          "lng": -86.93353
+        },
+        {
+          "lat": 41.706823,
+          "lng": -86.923575
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/indiana/us-hwy-12-through-the-indiana-dunes",
+        "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 12 in Burns Harbor",
+      "endName": "US 12 in Michigan City",
+      "direction": "either",
+      "surfaceSourceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 626
+        },
+        {
+          "distanceKm": 0.249324,
+          "elevationFt": 627
+        },
+        {
+          "distanceKm": 0.498649,
+          "elevationFt": 634
+        },
+        {
+          "distanceKm": 0.747973,
+          "elevationFt": 629
+        },
+        {
+          "distanceKm": 0.997297,
+          "elevationFt": 627
+        },
+        {
+          "distanceKm": 1.246622,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 1.495946,
+          "elevationFt": 642
+        },
+        {
+          "distanceKm": 1.74527,
+          "elevationFt": 638
+        },
+        {
+          "distanceKm": 1.994595,
+          "elevationFt": 633
+        },
+        {
+          "distanceKm": 2.243919,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 2.493243,
+          "elevationFt": 647
+        },
+        {
+          "distanceKm": 2.742568,
+          "elevationFt": 647
+        },
+        {
+          "distanceKm": 2.991892,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 3.241216,
+          "elevationFt": 648
+        },
+        {
+          "distanceKm": 3.490541,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 3.739865,
+          "elevationFt": 644
+        },
+        {
+          "distanceKm": 3.989189,
+          "elevationFt": 626
+        },
+        {
+          "distanceKm": 4.238514,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 4.487838,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 4.737162,
+          "elevationFt": 626
+        },
+        {
+          "distanceKm": 4.986486,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 5.235811,
+          "elevationFt": 622
+        },
+        {
+          "distanceKm": 5.485135,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 5.734459,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 5.983784,
+          "elevationFt": 615
+        },
+        {
+          "distanceKm": 6.233108,
+          "elevationFt": 614
+        },
+        {
+          "distanceKm": 6.482432,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 6.731757,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 6.981081,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 7.230405,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 7.47973,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 7.729054,
+          "elevationFt": 623
+        },
+        {
+          "distanceKm": 7.978378,
+          "elevationFt": 622
+        },
+        {
+          "distanceKm": 8.227703,
+          "elevationFt": 622
+        },
+        {
+          "distanceKm": 8.477027,
+          "elevationFt": 623
+        },
+        {
+          "distanceKm": 8.726351,
+          "elevationFt": 622
+        },
+        {
+          "distanceKm": 8.975676,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 9.225,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 9.474324,
+          "elevationFt": 622
+        },
+        {
+          "distanceKm": 9.723649,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 9.972973,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 10.222297,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 10.471622,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 10.720946,
+          "elevationFt": 622
+        },
+        {
+          "distanceKm": 10.97027,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 11.219595,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 11.468919,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 11.718243,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 11.967568,
+          "elevationFt": 617
+        },
+        {
+          "distanceKm": 12.216892,
+          "elevationFt": 617
+        },
+        {
+          "distanceKm": 12.466216,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 12.715541,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 12.964865,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 13.214189,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 13.463514,
+          "elevationFt": 617
+        },
+        {
+          "distanceKm": 13.712838,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 13.962162,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 14.211486,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 14.460811,
+          "elevationFt": 602
+        },
+        {
+          "distanceKm": 14.710135,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 14.959459,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 15.208784,
+          "elevationFt": 617
+        },
+        {
+          "distanceKm": 15.458108,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 15.707432,
+          "elevationFt": 621
+        },
+        {
+          "distanceKm": 15.956757,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 16.206081,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 16.455405,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 16.70473,
+          "elevationFt": 613
+        },
+        {
+          "distanceKm": 16.954054,
+          "elevationFt": 610
+        },
+        {
+          "distanceKm": 17.203378,
+          "elevationFt": 602
+        },
+        {
+          "distanceKm": 17.452703,
+          "elevationFt": 600
+        },
+        {
+          "distanceKm": 17.702027,
+          "elevationFt": 603
+        },
+        {
+          "distanceKm": 17.951351,
+          "elevationFt": 604
+        },
+        {
+          "distanceKm": 18.200676,
+          "elevationFt": 604
+        },
+        {
+          "distanceKm": 18.45,
+          "elevationFt": 603
+        }
+      ]
+    }
+  }
+]

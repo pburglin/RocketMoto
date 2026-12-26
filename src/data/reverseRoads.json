@@ -3534,5 +3534,95 @@
       "distanceKm": 92.42,
       "durationMinutes": 94
     }
+  },
+  {
+    "title": "Indiana Dunes corridor on US 12",
+    "waypoints": [
+      {
+        "lat": 41.62826,
+        "lng": -87.10982
+      },
+      {
+        "lat": 41.648425,
+        "lng": -87.049239
+      },
+      {
+        "lat": 41.695129,
+        "lng": -86.93353
+      },
+      {
+        "lat": 41.706823,
+        "lng": -86.923575
+      }
+    ],
+    "hash": "c286800066ba78fb1ec1f64370a8c83b6442c1ffe678bcbb73836ee9671fd098",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.706823,
+          "lng": -86.923575
+        },
+        {
+          "lat": 41.695129,
+          "lng": -86.93353
+        },
+        {
+          "lat": 41.648425,
+          "lng": -87.049239
+        },
+        {
+          "lat": 41.62826,
+          "lng": -87.10982
+        }
+      ],
+      "polyline": "szp}FjgpqOT\\NZLd@Jb@Bb@B`@?p@?nA@jA@XGTBZB^LXHn@f@bCb@jCRbCPbDP|CFp@Fd@Hl@Jb@Lb@Rh@Td@PXNTNNLNTTXT\\TXNXLRFRFTD|@FF?lB?rRIpAAzAAN?lLEz@@f@DVFVHXLZNNJNLNLNNDFFHNRFHFLDHHP^dA`@lAt@vBFT|@jCzAnEzArEzAnEfA`DRl@|AtEzAnEZz@~@rCd@rAx@|BtAfE|AvE|ArEj@dBd@pAt@|Bp@pB~AvEr@vBnApDL^BH^|@\\|@`@r@Tb@x@nA`@p@JNt@jAn@nAl@pA^`ATr@Nj@VbAZ`B?BPhAXxBDVPpA\\lC@LRhANd@FTd@|ABDDNFP@FVv@t@bCtAvEnBnGjAxDnAzD|ArEN^|@~BhC`HrCrHz@|Bj@bBlBtGrA~DVt@lBjF`AhC?BtCbInAnDZv@t@vB^bA|@hCJZ`@tANf@f@lBBLxBnIz@~CLb@nAbEFRrFjPDNBFfAbDfAbDhFrO|BhGxBfGb@nAn@zBf@lC|BdMz@zD`ApD|BrInA~D`AnChBrEn@dB`@tAf@dBFVNj@l@|B`BpG~CjLlBvGhAhErSjw@\\tAZdA^`Az@nBh@fAn@xAh@`Bp@zBrAvEb@`BR~@Jn@d@pC\\fBZlATz@bAbDtMvc@`BpFh@zBHv@DbABfA@|EDpAH~@L~@Rz@nCrKHXf@nBTv@Rj@`BlElBdFbBpEr@hB|BdG~ChJrA`Et@bCb@zAj@hCfCrLjAdFZzARhAVrBRnBJv@RhA^`Bj@dCh@|B|AxGf@lBTn@Vf@Z`@d@b@~@|@xBpBfA`AVZXb@Tb@Vt@h@hBxB`I^zAPn@RhAh@rDPjANbA\\dCf@tDXdCZxCPpAJl@Jh@Nl@Rh@Vp@f@nAd@zAR~@NfAd@nDT`BPjATnAl@`Dj@rCTxAJx@LjAJfBPlDJxAJdANbAR`A\\~A`ArE~AjHr@vCrAfFl@|Bh@hC~@lFhApG`CjM~@hFz@hEhBnHz@pDLf@Nl@Hf@~DpRd@zBjAtEr@hC^rAd@hCBP",
+      "distanceKm": 18.45,
+      "durationMinutes": 20
+    }
+  },
+  {
+    "title": "Valparaiso to La Porte on Indiana 2",
+    "waypoints": [
+      {
+        "lat": 41.476919,
+        "lng": -86.998305
+      },
+      {
+        "lat": 41.546467,
+        "lng": -86.89709
+      },
+      {
+        "lat": 41.562929,
+        "lng": -86.896903
+      },
+      {
+        "lat": 41.606592,
+        "lng": -86.730169
+      }
+    ],
+    "hash": "65daff552634a0a57f021dc802103299dd6d9c9c23f5509d17831d48c58ae03b",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.606592,
+          "lng": -86.730169
+        },
+        {
+          "lat": 41.562929,
+          "lng": -86.896903
+        },
+        {
+          "lat": 41.546467,
+          "lng": -86.89709
+        },
+        {
+          "lat": 41.476919,
+          "lng": -86.998305
+        }
+      ],
+      "polyline": "eh}|FpnjpOBBDBD@N?B@d@?F?D?b@?j@@L?J?fA@nA?L?J?tA@`A@L?J?r@?D?f@@V?\\?L?J?|ABH?V?X?J?VBPBJ@\\Lb@TFFPNZ^PXFNP`@JZ@FHb@Dj@Bl@@R?V?r@AT?t@?F?VAP?dAAzAA~D?t@?V@xA@d@Br@Bb@H|@@FJt@BT@HJf@Hh@BFXbAX|@Xn@Tb@HPXd@d@t@hAtAvBlCPVb@j@n@fA~@`BfBfDdBbDtAbCNVj@|@x@hAd@j@bDdEtDfF|@pABDHLn@`AXd@X`@BDBFHLbBrCnB`Dl@`A\\n@Rd@Pj@BLH^Hf@DhA@r@CjC?RAv@SbP?XM~J?dCChOIraA?dB?t@?fBEr_@AbSAzLBnY?FA`CAxWA|E?lHAtDA~E?bCEjEGvEIhG?DMrIEtCAfB?tABvAFzAL|ANlAPjAP`AvBhKjFdWdAjFh@lBn@bBn@rAh@dA|@tA^d@^h@h@t@pKjNbEdFtBfCrBdC~EbGz@fAfArAx@nApAtBvHzLl@~@d@x@j@jAl@pA~@zBfUvh@z@pBpB~EjFhMtEnKrI|R~ApDJV|AnDl@rAfEtJ|BhFlBjEfC|Fp@zAlFxL~@vB~@rBZv@Xz@Jf@DVJdAD`A@lAHdKHdR@|A@zABlO@vW?dJ?z@?xA?v@D`RAhF?fD?vA?`DAvC?tG?dIApF?`C?`E?r@AtV?lAAbC?tJ?z@?dC?~@?F?`E?Z?tAz@@~C?bLBpM@rA?pL@hRHdGBx@@tGB|C@pA@~@?h@@hB@@P@J@HJNNNNLBBZ^NTFJTj@Nf@Nn@Hz@JpAZ`Fd@zHZjFNjCPhBR|AX|AXhA`@rAf@tAj@rAXb@f@x@`AtA|@bALLb@`@x@n@r@b@t@`@|Az@x@d@XRVRV`@PXNZPb@FLHJNPDFFNBJ@V@PDHDHDBFDFBD?@?THLFNHHFHJJLFLFNLLDLHZNh@Hd@LbAHv@JfARnCXhEPnBPdBNtA@HPnAXdBXzAZvAXnATz@Jb@d@bBXx@DLN`@Rl@h@tAd@fAd@dADHr@xAd@`AjA~B\\p@jBtDbTnb@z@fBxArClBzDtAbDlAxC~@hCFPtAdEfH|TbEpMVt@dC`IfDnKhEzM|BjHp@jB`ApBx@vAx@jA`AjAbAbA~@t@dAx@hAp@vAl@tAb@p@Px@Nt@JjAJvCHzB@hQRtOPnA@t@@fBC~@A\\Bx@Ll@J`BZHBnATtA\\nA^xAl@hBv@lAr@fBfAlAz@pAfAfA`AbG~GJJ^d@vErFnEfFpB|BBD`DtDfBrBx@`Ax@~@vAhB`BbCdAfBpA`CfAbCZt@Tj@v@xBz@lCh@lB`@`B`@hBVvAXhBx@nFn@bEpAxIhBnLRz@Tp@Td@\\h@dA~AbB`CzClE|DzFDFNRh@t@`AvAp@dA`@r@LT`@z@xBfFz@nBDL@BnCnGVj@|AdE`B`FjBdGPn@L`@v@fCJ^n@pB^tAVv@z@fCpCnI`@nA\\x@R\\`@f@d@b@xBdBf@\\h@T~@ZtKzCfElAHBNBFBTFjBh@~@X",
+      "distanceKm": 30.09,
+      "durationMinutes": 28
+    }
   }
 ]
