@@ -215,6 +215,7 @@ const expectedBatches = {
   'california-j41.json': { routes: 1, photos: 2, tags: 3 },
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-coal-creek.json': { routes: 1, photos: 2, tags: 3 },
+  'colorado-grand-mesa.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-cumbres.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-foothills.json': { routes: 2, photos: 4, tags: 6 },
   'colorado-highways.json': { routes: 1, photos: 2, tags: 3 },

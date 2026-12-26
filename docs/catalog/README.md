@@ -1127,3 +1127,9 @@ From 453 public IDs select 25 aligned legacy caches in India and Brazil with no 
 | [BR Hills (Biligiriranga Hills)](https://rocketmoto.us/routes/fae2a6a7-ae04-4b37-b724-6eae5ab5fbbc) | 172.476 | 691 |
 
 All 9,077 retained samples come from zoom 12. The graph follows the stored road cache and can differ in length from the listing. No route names, restrictions, road access or bridge heights inferred from terrain.
+
+### Grand Mesa correction · December 25, 2026
+
+Replaced the December 24 draft with [six highway pins](colorado-grand-mesa.json). The [motorcycle account](https://www.motorcycleroads.com/motorcycle-roads/colorado/grand-mesa-colorado-state-route-65) rides the opposite way. The [CDOT byway](https://www.codot.gov/travel/coloradobyways/northwest/grand-mesa) lists 63 miles. This specific track stays on CO 65 from just north of CO 92 to just south of I-70, excluding the Lands End spur. Moving the start onto CO 65 eliminated a 628 m excursion on CO 92.
+
+The [CDOT detailed segments](https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2/query?where=ROUTE%3D%27065A%27&outFields=ROUTE,REFPT,ENDREFPT,SEG_LENGTH,PRISURF,DESCRIPTION&orderByFields=REFPT&outSR=4326&f=geojson) include 547 asphalt records. Match PRISURF to SurfaceType_Value and LineString coordinates to a single Esri path. All 4,888 samples in each direction were within 15.47 m. OSRM driving returned 97,748.1 m, matching all 2,283 points reversed, with every step referencing CO 65. No corridor flag against 466 complete tracks at 350 m. Reviewed Jeffrey Beall’s highway photo and Tony Webster’s winter pond. Withhold zoom 13 elevation after a 15.24% estimate near km 42. Difficulty unverified.

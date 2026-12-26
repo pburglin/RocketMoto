@@ -1,0 +1,127 @@
+[
+  {
+    "state": "CO",
+    "highway": "CO 65",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Grand Mesa Scenic Byway on CO 65",
+    "start": {
+      "lat": 38.76154,
+      "lng": -108.004023
+    },
+    "via": [
+      {
+        "lat": 38.903621,
+        "lng": -107.923792
+      },
+      {
+        "lat": 39.042083,
+        "lng": -107.986388
+      },
+      {
+        "lat": 39.068825,
+        "lng": -108.096732
+      },
+      {
+        "lat": 39.188486,
+        "lng": -108.140267
+      }
+    ],
+    "end": {
+      "lat": 39.178004,
+      "lng": -108.27851
+    },
+    "description": "Climb north from the CO 92 junction through Cedaredge. Follow CO 65 past high lakes and forest, descend through Mesa and finish in the canyon just south of I-70. The track stays on the highway and skips the Lands End spur.",
+    "accessNote": "Check COtrip for restrictions, snow and ice before crossing the mesa. Plan fuel in town. The last pin is on CO 65 before the interstate. Use a designated pullout to stop.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/colorado/grand-mesa-colorado-state-route-65",
+      "https://www.codot.gov/travel/coloradobyways/northwest/grand-mesa",
+      "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
+      "https://www.cotrip.org/"
+    ],
+    "photos": [
+      {
+        "title": "Colorado State Highway 65.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Colorado_State_Highway_65.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Colorado_State_Highway_65.JPG",
+        "attribution": "Jeffrey Beall",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "CO 65 through canyon country — Jeffrey Beall, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Freezing Pond on the Grand Mesa Scenic Byway - Colorado in Winter (52745315862).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Freezing_Pond_on_the_Grand_Mesa_Scenic_Byway_-_Colorado_in_Winter_%2852745315862%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Freezing_Pond_on_the_Grand_Mesa_Scenic_Byway_-_Colorado_in_Winter_(52745315862).jpg",
+        "attribution": "Tony Webster",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "A pond freezing along the Grand Mesa Scenic Byway — Tony Webster, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 97.75,
+    "durationMinutes": 104,
+    "tags": [
+      "street",
+      "scenic",
+      "mountains"
+    ],
+    "roadCache": {
+      "polyline": "srqkFbperS_@?}DCmA?eG?m@?oIA}IB{GCm@IWEe@Ie@Ke@OmAc@mB}@eDeB}DmB_Ak@iCqAaBy@mOcHgBo@i@[}@g@k@a@yB{AsAgA_Ag@uAc@kJcDiAg@g@W_Ac@[I[Ya@W]]_@_@[YmBqB_CuCaGoHoIqK{AsBeBeCu@cAUWEE]]]YCA[Ua@Ue@Ua@Mc@MSEQCe@Gg@CaBE{EEC?aDC_HIiKKkCCuAAiBEiAEaBIUCsBKg@EgHa@s@E_AIKAWCsCYkAMm@IyBYqAU{Ba@{Bc@cDu@iHgB_AUoA]y@Y}@YWKqAe@k@WkAi@iAi@cEuBaIcEWMaAg@aHoDuTcLkFoCi@We@We@Yc@[c@_@a@_@_@c@_@e@}@mAwHiKcBkBgBeBa@a@kB}Ac@_@iAy@iAw@iAs@eNeImBkA{BuA}GwDyImEYO{I_EeBw@qAm@aBw@[Oa@U}@i@e@[QMu@o@_GoFaA}@GEYUYS[Qs@a@u@]oKsEqBu@qFaCwAw@sA{@oAu@_BqAsA{@gBsAoCqB{@m@}@k@_B_AyDiB_DsA{DwA_@OECkAg@gAm@iAo@iAu@MIQMa@[c@_@sP}Nc@YWOo@[cJeDeDmAoEkBeCqA_EwBiI}EOKAAkIkF}DkC_As@yAuA]][][a@qAcB}BqDs@aA[_@]]]Y]Y_@UQKo@]e@M}@]o@UiAc@yAs@[S[Uw@s@u@q@iBeBqAeA[Uw@g@u@e@mBcA}@e@cCqAu@a@s@e@m@e@k@g@w@w@yBiCSYeH}H][}@q@gLqIWQwAgAGE_Aq@_@Ya@Y_@Ya@Ya@W[QGCc@Ua@Se@Qc@Og@Me@K}XsF{@UwAa@k@Uc@Qc@Ui@UqCcBYQoBoAoAy@mCgBy@k@mCeBqA{@{AaAuBwAgBkASMaAo@gAk@y@]aDaAiA[sEqAgD_AkA[SCMAqA?yBBY?sGBw@?U?cA@uB?gCEgF?yGCmUCE@cBA_E@aE?yF@{UFgh@PuJ?q[SsA@sADqAFcKl@iABiB@}FCkLGmA@g@@g@BaAJM@g@Fe@Fg@Hg@Jg@LoA^c@NoLbEUHQF_Cp@sA\\sAXwAVuATyANwANy@D]BuAFwADuA?wA?uACuAGmCQuAIyN}@s@E_BEsACuA?mA@{ABI?kADi@Bg@Hi@Je@Pe@RIFYPMJSNa@\\_IdJ{EzFoAdBY`@mBjCw@bA[^y@|@{@x@cJfI[ZW\\Y^U`@CFOXQd@Qb@Md@Mf@c@|BUlA}@jFi@nCK^I`@I\\Uv@[z@Sh@e@dA[j@mB~DCBO\\yE~ImCdFo@~@WV{@z@aAj@q@VgAVkAJk@AgAKw@Sq@Uo@]m@e@s@s@g@w@Sa@Oe@Kg@Gg@Ci@?S@UDi@Jg@L]@ENYBGT_@n@y@T_@R_@Lc@Je@Dg@Bi@?i@?i@CaC?k@GuAMaCEk@Ek@KsAAi@?i@Bg@Fe@Je@Pc@R_@@?V[ZW\\O^K`@GbAE^C^G^KZSZWV]Rc@Ne@Jg@Dk@@i@Ci@MsAKi@Ii@WuAYwAa@mBS{@[qA{@aDKg@Ii@Ci@?i@Bm@Hg@^kAf@eANa@Nc@Hc@Fe@@e@Ag@Ec@Gc@Ka@O]O[SWUSYQYM[G[E]?]B[H[PYRWXUZQ`@Mb@Id@If@QnAGh@YzBIh@Mh@Of@Sb@W`@Y^[Z_@Tc@Pc@Lc@HoMjBc@Je@Lc@Nc@T_@V_@Z]\\[`@Y`@Wd@Uf@gH`RQd@Ub@W`@W^Y\\]V]T}@b@iYzLa@Na@Pc@Na@Jc@Fc@?c@Ac@Ia@K_@Q]W[[Y]Wc@Se@Qi@aE_NQk@qFyQQg@Qc@Ua@W[YW[S]M_@I]GiPkBa@Ea@Aa@@a@Da@J_@N]Py@j@]T]P_@Na@Ja@Ha@Ba@BgDAuBAa@?a@@]B_@F]H]L]P[RMJKHWXWZU\\S^Q`@Ob@Md@Kd@Kf@If@OpAItAErAAj@@h@DtAJrAFh@RrAxAfHJj@Hh@Hj@Dj@Bl@?j@Aj@Eh@Ih@Kf@Mf@Ob@Qb@U^U\\WXYX[R[PYLWJUFc@FkDZo@LWHWLSNURSVQZADKXI^Ib@Cd@?f@@d@Dh@jCvSzA`MNzAJj@Jj@Nh@Rf@Tb@V`@Z\\ZZx@t@\\Zv@t@XZX^V^T`@Rd@l@`BHPPh@Pd@n@fAX\\ZZ^V`@R^PfBp@^N`@P^T\\VZXJHPRX^V`@Rd@Rd@Lj@Lh@Hl@Hl@F~@FjABl@Bl@Dl@Hh@Lh@p@rBNf@Jf@Fh@Bh@Ah@Gf@Kd@Q`@S^m@|@S\\S^Qb@Md@Gd@Cf@Af@Db@H`@L`@RfARhAFb@Db@@d@Ad@Eb@Ib@M`@Q^Q\\UZo@p@UXUZUZO\\M^I`@Gb@?b@@b@Db@H`@Lb@L`@N`@l@nB^jAJh@Jh@Fj@Fj@Dl@@l@Al@An@El@Ef@M|@k@~Cq@rDk@lDWtAUtAGj@Ij@Ej@Cj@Cl@?l@@j@DbC@j@Aj@Cj@Ej@Ij@Kh@Oh@Qd@qAvCi@lAiB`EUd@g@hAk@hAk@fAo@bAkAbBY\\u@x@u@v@iD~Cw@x@[\\Y^q@bAyBvDiApBiIzNk@dASb@Sd@Of@Of@Kh@Kj@Gj@Cl@Cn@Al@Bn@Bn@Bp@Fl@Db@Fz@Bl@Bn@An@Ij@Mj@Od@Ub@W^[Z]T]N_@Ja@Da@B_C@}A@_BHaAFaAJeBTgBVa@Ja@FmDl@a@JyOpCqBb@kAXiAZqA\\wA`@eCt@IB{Br@gA\\mY~IkAZg@Hc@Fe@Bg@@c@Cc@Ee@Kc@Ka@OcAg@{@w@Y]Y_@Ua@Uc@Sc@a@gAcAsCQc@Sa@Ua@W][[[[y@o@[YuJmHsCwB]U]S_@Q]K_@Gc@Ga@Ce@AsC@]?_@C_@C]E]GYK[Q_@_@U[W]S_@Sc@a@kASe@oBkFSg@Sg@Sg@e@oA{@uBSg@eAkBu@cAY_@]]y@y@_As@_@Y_@Ua@Uc@Sa@Qa@Oc@Ma@Oc@IqAe@_@KYK{@Yc@Wo@k@}AuBKQIMIS[Y_@S]Ma@I]Ac@D_@J]P[VYZU^Qb@Mf@Gf@Cj@?j@HvCNrFBt@Bl@@j@N`FDzAHxADl@Fj@Fl@Jj@Jh@Lj@\\rA`AfD^rArBbH^vA^xALn@Lp@Lp@|@bGVjBd@bDLt@Jn@Hl@\\vBNt@Jr@`@fBPr@Pj@@DRp@Tp@l@|ApBdFbAbCTj@Rj@Th@Rj@Rh@Th@Rd@Vj@Th@|BxFd@rAVd@Rd@`AlBVb@dAdBfA`BnB|CnBbDT`@j@fA|@nB|BfFRf@jCbGPd@h@fAl@dAn@`AX\\r@z@XZjAtAV\\X\\n@~@Tb@Rd@LZPf@Vr@n@zBTn@L`@Pf@Pf@f@nATf@j@hAXb@vBtDn@fAVd@Rf@Rh@Rh@Nj@Lj@Ll@Jn@Hl@Fp@Dn@Bn@@n@@p@An@Cl@Cn@El@UrC]bEYxDg@lG}HlbAcAbMSlC{@lK?DUbC[bEKlAYbDY~Bi@`EUtAc@bCm@jCc@jB_@nAuAnEcBbFsM|^mAdDaAhBm@bA}@hAmApAq@h@kAt@_@XwAj@wA`@cAT{@Ju@Fg@BeAB_AA_BA_DE_CJ{@N{A^IBaA^kAf@oC~@mAV{@Fi@Em@Kq@SkAk@mDsBqAs@}A{@yAu@{@[}@QuAQiAUwA]cBgAo@g@][e@e@]i@U]U_@OU{@oB_@aAYy@[mBIu@Ie@MwAYiBe@}CUwA[_CSqAc@{Bc@aBi@gBg@}Am@aBiCqEkAaCeHuMoAmBWYSSYW[Qk@S]Ik@E[?m@Da@Jg@TYRYTMN]d@Yf@Y~@Mv@Gv@Cp@?t@JbAPp@Tx@Zz@N`@Xt@rD`KbCbHd@tAf@hBV~@j@|DNxAPzEJ|CLbGLnEFxBJzAPpA`@fB^jA\\v@b@z@^h@^b@d@`@hAv@nBfAdBbA^Xn@f@v@|@V^^p@`AjBh@|AXpA^tBdI|o@zA|L\\dE@RFlCB|BAjBGtBIrAMfAOz@Uv@Qf@Sj@Un@KZ[h@g@p@MNg@b@o@h@YRi@Xe@Pa@Ja@Ji@FmAJmBNWDE?g@L[Lm@Vc@V]VKHa@^Y`@U\\W`@Yn@Ul@gA`DePre@e@~@i@n@q@h@s@d@k@Ve@LmABu@?cCGu@EsCGaAA{AEm@KaAMmAIy@Fi@T_@Ju@Jk@BuBAiAA}@G_@G[K{Ai@cCy@}B_As@W}Am@{@c@]_@OYQq@MaA?k@Fy@Xu@d@y@Ra@tAiCn@gBf@sBTuANoABc@@a@AOCYGWKYGQO[OSYYUMQG[GU?O?YFYNQTWd@Qd@UtAc@fEKnAK`CE`@G^IRITOLONOFc@LYAWKIGQOWc@Im@Eg@Ci@Eu@Ge@Q{ACqAC_AC}@Eq@Eo@GSKYOQOOa@S]C[?SF[P[^Sd@G\\Gb@?R@RDt@Db@Fh@Dj@?p@Ed@Ib@K^Sh@U`@UZo@t@Y\\eArAMRQ`@K\\Kh@GZEd@C\\Af@@^Bb@LdAHd@Ld@FNLXJNNR|@~@~@`A^\\TPXP\\L`AX\\LJDJNNTLZL`@L\\JRPRpD~Dx@dAnCpEx@r@r@l@x@`@vAp@d@R`@d@\\b@Xj@Nd@Hd@Dj@Bn@AzAA^Cj@Ev@Eb@Gp@WxAWpAmA|Ee@xBgA`Fa@vA{@tBeEdIo@rAi@|Ao@pBUz@O|@EXSfBM|AANEbAChA?tANbElAzWF`AFb@LhATfAXfAPn@nCtITbAR`Af@hCJx@D`@@f@?b@Cd@Gv@MbAGl@Gh@Cj@?|@BzA@nA@n@Cn@Af@Eh@E`@Gj@Ib@Mj@Uv@Wv@eB`EWl@Wj@}@~Bi@tBKv@En@Cv@?tGAbACz@IfAMp@Sj@]`Ag@r@y@v@y@h@g@Tg@Jq@JY@e@?m@EWEUIo@Y]Y[UiRqTg@s@[c@Wi@Um@EQIa@Ea@G}@AQGcBIsDKoAOaAWaAWs@]q@g@y@kLeRe@cAqDeIWg@[q@[a@a@e@i@g@}@m@YMa@Ok@Ou@Im@Eq@@U@a@D_@Dq@Nm@LuATkAL]?i@E[ESC_@Km@QcK_DsA[m@KwAUwYwEy@MYAa@Cc@CcAF{AJsL~@m@La@Lc@Vg@b@c@j@Wn@Sd@UbAI|@?`ADbAJbA`@hBjAzFXfBPhBFzAV~I?~@EbAKx@S~@W~@i@`Am@v@u@j@cAb@y@Py@LqQzBcAP}@RoAj@u@`@o@f@YRqAtAaB~BmAbBkAxAgAbAgA`AwCpBeB|@}Aj@{Ah@gI~AsB`@w@H_A?w@CwAUaA[}@a@_As@_AeA]i@k@{@i@_A_@k@a@k@m@k@q@a@i@Uq@Qy@Kq@CsLDeB?kAMm@O[OUKSO_@Uk@c@q@m@s@g@e@We@Si@K]Kc@CE?iJGcQEcL?cJ?S?}DD}BDmERoEZuLjAaMlAwFh@oIx@mGl@gKbAqALw@Di@DsBFoA@oABm@?eAEy@CkAG}@Ea@CwBQuDYq@AOAk@Ek@AqACuGAiJAG?aHE_A?_CIcLAiFA}FFsMPK?{@?yF?Q?oGIiKSiAKo@GmAMgAMw@KiBSa@Cc@Ee@Aa@AY?q@Bc@D[D[FYFC?qAZUHC@gAZoA\\y@Pu@Hm@DkA?{JQO@c@@_@Bk@F_@Dm@LWFe@NYL]To@^e@^{AzAaA`Am@j@s@h@s@`@e@R]Jw@R{@Le@Fc@D{A@mAAwAEqBKaCa@{Ai@e@Wi@U_@Sm@_@iAk@y@a@_@K[Gi@Eg@@a@B[F{@PE@wA^qCp@a@Jg@R]TKJURe@r@Yn@Uj@UnAIx@GdACjC?hEBrADlAPhBLx@n@dDt@hDtA~ETbAF`@Fd@Fv@Bv@LpFDx@Fh@Pt@Tp@N\\pAhCZr@Ld@Lf@Fb@B`@@j@A|@Iv@Mh@Sn@O\\}AbDSl@Sv@Oz@Gj@IbAGz@IfAEdB@jAF|DFhBF|@JdANfAb@fCJb@ZlARl@t@xAx@|AN\\Nf@Ln@F^Bf@?V?XC\\C`@Kh@Qj@Sj@uD|I_@x@a@z@u@lAs@`A{FpH}@fAo@j@YRWPc@P{@VeEz@}A\\k@P]PQJIFSNWXc@p@c@~@{@~BQj@U~@Kr@Gr@?`AB`Af@pIf@tHFbA?p@?f@Ch@Gx@qBjPIdAArAFbH?n@Ep@Gn@G^Kb@Sl@Wf@]j@_@b@OLSNe@VsH|CqAn@e@Zq@h@q@r@u@hAi@dA[z@Uz@S|@oAvHMz@Ix@Ah@Bh@Fj@Pz@pDbNZ~@fBrDTn@Nj@Jn@B\\@d@Cf@Eb@Kj@k@lCEb@If@Ex@E|C?t@FlATfCHj@Nh@P`@RXPPVPbEzB\\V\\\\Zb@LXJXHZF\\Fn@@t@?p@MlF@fABl@D^Fb@J`@L`@LXLV\\b@f@b@nBlAPNRTTb@Nb@Hh@B^@\\A\\C\\QpBIz@?ZA^@\\B^F^F^J\\Pb@~@nBL\\Pf@Ld@Hj@Db@Bb@@l@An@El@Ip@Mt@Ux@Y`AmFfNYz@Mp@Ef@Cv@Dt@BZJd@Pv@zAxETdAHj@Fl@FbA@t@EjK?hA@x@D~@F`ALdAPbAZhAXr@Zj@V^RV^\\\\Vp@\\l@V~DrA`@VTRPTLTPb@Jj@D`@@h@EpEBhADl@Fn@NfAPv@Tv@Vn@Xl@pAdCXn@Pj@Ff@Bf@?d@Ef@Kd@Sf@U`@WV[R_@Le@JqFr@a@NULc@^e@f@i@p@]d@SXQ`@Od@Mx@Cr@@b@Hh@Jb@P^X`@NNRNTLd@PlGbB^RZRTTV^N`@H\\H^Fl@NtDLbCLp@Nh@Vd@^`@h@Xj@J\\@j@@hE@h@@h@F^LXPZXX`@Zt@NbABt@Et@Kn@Qf@]n@c@b@]Ro@TwLfDaA\\c@VYXWZS^Qb@Kd@Gn@El@@t@Hz@Pz@Pl@Vl@`@v@l@`AbDlEZh@Pd@Nd@Jn@Fh@?l@Al@Gh@Mv@eCzJM~@Gj@Aj@?x@Dn@Jn@Tz@\\r@^h@f@b@ZR\\NjMpEPJRLPNNRLTRf@H^Ht@?h@Eh@I`@K`@}@tBOj@GZEZC\\?Z@j@Dd@Hh@Lb@Rb@T^TVXTVNZLVFZF`@Dj@@z@AzDS\\?^B\\Hh@X`@d@R^Pf@Hj@Bl@AXC`@Gl@k@vEMnACb@Ab@BbADp@Jp@Ll@Ld@Th@LZTZb@l@`BdB`@d@t@fA`@t@xAhDXl@f@t@h@t@t@fAt@bAZ\\h@^r@Zr@RfEhA|DjAb@T`@ZRRPTPZL\\L`@H`@Fb@B`@@X?^C`@E^G\\I^M^OZSZUVGF",
+      "distanceKm": 97.75,
+      "durationMinutes": 104
+    },
+    "details": {
+      "state": "CO",
+      "highway": "CO 65",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Grand Mesa Scenic Byway on CO 65",
+      "subtitle": "From Cedaredge over the mesa to Plateau Creek",
+      "region": "Western Colorado",
+      "roadNotes": "Check COtrip for restrictions, snow and ice before crossing the mesa. Plan fuel in town. The last pin is on CO 65 before the interstate. Use a designated pullout to stop.",
+      "waypoints": [
+        {
+          "lat": 38.76154,
+          "lng": -108.004023
+        },
+        {
+          "lat": 38.903621,
+          "lng": -107.923792
+        },
+        {
+          "lat": 39.042083,
+          "lng": -107.986388
+        },
+        {
+          "lat": 39.068825,
+          "lng": -108.096732
+        },
+        {
+          "lat": 39.188486,
+          "lng": -108.140267
+        },
+        {
+          "lat": 39.178004,
+          "lng": -108.27851
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/colorado/grand-mesa-colorado-state-route-65",
+        "https://www.codot.gov/travel/coloradobyways/northwest/grand-mesa",
+        "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
+        "https://www.cotrip.org/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CO 65 north of CO 92",
+      "endName": "CO 65 south of I-70",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
+      "direction": "either"
+    }
+  }
+]
