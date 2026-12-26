@@ -965,3 +965,9 @@ Sample each track every 20 m. Count samples beyond 20 m of an eligible road and 
 | Col de Peyresourde (Bagneres-de-Luchon to Loudenvielle) | 1488 | 0 | 30 | — |
 | Col d'Aubisque & Cirque du Litor | 2542 | 15 | 79 | D918 [{"cycle": "Hiver"}] |
 | Route des Grandes Alpes (North: Thonon to Briancon) | 17537 | 3542 | 813 | D1090 [{"cycle": "Hiver"}], D902 [{"cycle": "Hiver"}] |
+
+### Dulzura to Campo · December 25, 2026
+
+[CA 94 catalog entry](california-ca94.json). [MotoWhere](https://www.motowhere.com/maps/route/State-Route-94-ride) and a [local rider account](https://www.socalregion.com/ride-to-campo/) document the ride. [Caltrans](https://dot.ca.gov/caltrans-near-me/district-11/current-projects/sr94sr188-assetmanagement) identifies the communities and Tecate branch. Check [current restrictions](https://roads.dot.ca.gov/roadscell.php?roadnumber=94) before departure.
+
+Move the finish from the initial Moore Road snap to Forest Gate Road. Both OSRM requests now have zero endpoint offset, only CA 94 steps and 874 identical vertices in reverse order. Estimate 35.17 km and 29 minutes. No corridor flags against 442 decoded public tracks at 350 m. Both Potrero photos by RightCowLeftCoast are within 15 m of the line, visually reviewed and licensed CC BY 4.0. Difficulty remains unknown.

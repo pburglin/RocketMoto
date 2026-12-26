@@ -192,6 +192,7 @@ const expectedBatches = {
   'arizona-us89.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-white-mountains.json': { routes: 2, photos: 4, tags: 6 },
   'california-ca25.json': { routes: 1, photos: 2, tags: 3 },
+  'california-ca94.json': { routes: 1, photos: 2, tags: 3 },
   'california-highways.json': { routes: 1, photos: 2, tags: 3 },
   'california-j41.json': { routes: 1, photos: 2, tags: 3 },
   'california-palomar.json': { routes: 1, photos: 2, tags: 3 },
