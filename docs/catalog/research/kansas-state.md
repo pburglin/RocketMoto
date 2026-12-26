@@ -83,3 +83,17 @@ OSRM driving, full polyline5 geometry and steps, longitude,latitude:
 ```
 
 Keep the start on K-7 and the Everest point on South 5th Street. Earlier snaps routed via 180th Road or 195th Access Road and Sunflower Road. Keep the K-148 point to avoid Granite Road. Maximum snap 1.63 m. Westbound 190.12 km (778 points), eastbound 190.04 km (789 points). Save separate tracks for the Fairview ramps, 470 m westbound and 560 m eastbound. No U-turns, repeated edges or flagged overlaps against 576 tracks at 350 m. The [motorcycle account](https://leonkingfish.wordpress.com/2022/09/21/motorcycle-museum-st-francis/) covers US 36 through Seneca and Marysville. [Road Sorties](https://roadsorties.com/scenic-roads/kansas/pony-express-historic-byway) identifies the byway as paved. No segment percentages inferred. Photos show the US 36 junction and Hollenberg Station. Terrain retained 762 samples.
+
+## Frontier Military geometry · December 26, 2026
+
+Rank 15 follows the [state itinerary](https://www.travelks.com/things-to-do/byways-and-highways/byways/frontier-military/) north from Fort Scott. Start on East Wall Street west of the US 69 ramps, take US 69 north to I-435 west and north, then K-5 via Wolcott Road and K-7 to Metropolitan Avenue at North 4th Street. Finish at the public intersection. Do not direct riders onto [Fort Leavenworth](https://home.army.mil/leavenworth/my-fort/all-services/gate-information). The southern Route 66 section is excluded.
+
+OSRM driving with full polyline5 geometry and steps, longitude,latitude:
+
+```
+-94.704,37.84192;-94.869664,39.240929;-94.915994,39.328623
+```
+
+A point on southbound I-435 sent northbound traffic through Parallel Parkway twice. Removing it kept both directions on the beltway. Moving the endpoint from the divided US 69 carriageway to East Wall Street eliminated the return ramp loop. Northbound 181.93 km (1,633 points), southbound 180.71 km (1,686 points). Preserve both tracks. Maximum snap under 0.35 m. No repeated edges, U-turns or flagged overlap against 577 full tracks at 350 m.
+
+[KDOT 69Express](https://www.ksdot.gov/travel/express-travel-lanes/u-s-69-express) distinguishes toll-free general-purpose lanes from optional express lanes. No express maneuver appeared by name. Road names alone cannot establish lane choice. Advise following general-purpose lane signs to avoid express tolls. Pending lane review, motorcycle source, surface and photos.
