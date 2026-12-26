@@ -47,3 +47,17 @@ Queried BLM GTLF in the WGS84 envelope west -116.88, south 43.00, east -116.35, 
 | [Limited public motorized roads](https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_GTLF_Limited_Public_Motorized_Roads/FeatureServer/0) | 41 | 2 | S440 and S441 each list a March 1 to June 15 closure. Check current orders before considering either connector. |
 
 Use layer and feature ID together. A join on route number alone drops or merges distinct road and trail sections. Hold publication until each mapped turn is matched to connected geometry in arrow order, the staging point and return are verified, and applicable road use and closure rules are confirmed. Do not enable reverse routing from a directional map.
+
+## Stanley byways · December 26, 2026
+
+Used the [ITD primary network](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Primary/FeatureServer/6) and [HPMS surface events](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/FeatureServer/21) for routes 02230ASH075 and 02140ASH021. Active events have continuous measures across the three corridors. Code 2 denotes bituminous pavement and 6 denotes asphalt over asphalt. Both are paved. These classifications describe road construction, not snow cover or present access.
+
+All three meet at the same Stanley junction (-114.930008,44.216458). Each OSRM return reversed exactly, with no U-turns or forward overlap flags against 527 public rides. Approximately 20 m sampling produced the same results both ways. No qualifying bends matched the independent surface geometry and both route directions. No technical markers added.
+
+| Byway | km | Max offset (m) | Code 2 / 6 samples per direction | Terrain samples |
+| --- | ---: | ---: | ---: | ---: |
+| Sawtooth, Stanley to Ketchum | 98.18 | 8.34 | 3,301 / 1,607 | 394 |
+| Salmon River, US 93 to Stanley | 88.41 | 13.71 | 4,417 / 0 | 355 |
+| Ponderosa Pine, Lowman to Stanley | 94.09 | 7.39 | 4,670 / 32 | 378 |
+
+The [motorcycle guide][alps] supports these corridors. The tracks stay on the byways at Galena Summit and Yankee Fork, without inferred pullouts or mine access. Check [Idaho 511](https://511.idaho.gov/) for summit and avalanche closures.
