@@ -20,7 +20,8 @@
       "https://ridermagazine.com/arizona-motorcycle-adventure-from-prescott-to-the-grand-canyon/",
       "https://apps.azdot.gov/CNSAWS/planholders/2021008",
       "https://az511.gov/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
     ],
     "photos": [
       {
@@ -80,11 +81,16 @@
         "https://ridermagazine.com/arizona-motorcycle-adventure-from-prescott-to-the-grand-canyon/",
         "https://apps.azdot.gov/CNSAWS/planholders/2021008",
         "https://az511.gov/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Northern Chino Valley",
       "endName": "East Lewis Avenue, Ash Fork",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
       "elevationProfile": [
         {
           "distanceKm": 0,

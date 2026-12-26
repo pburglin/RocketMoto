@@ -996,3 +996,15 @@ Both OSRM tracks reverse exactly, with endpoint offsets under 0.1 m and no flags
 For new runs, use `--tile-paths` for both listing and reading tiles. Omit `--world` for contiguous US coverage. For legacy flat caches, omit `--tile-paths` and keep separate directories per zoom. The generator withholds all-zero profiles for manual review, including potential sea-level routes.
 
 Replaying Cedar Canyon with mismatched zoom tiles now withholds the profile. Correctly keyed tiles reproduced all 1,221 elevation samples across Cedar Canyon, Chino Valley, Flagstaff to Valle, Williams to Tusayan and Dulzura to Campo. No empty or all-zero profiles found among 201 bundled and 73 public database profiles. These checks do not establish road deck height or detect every possible source mismatch.
+
+### Northern Arizona travel lanes · December 25, 2026
+
+Use [ADOT 2025 TravelSurfaceType](https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54) with WGS84 geometry and [auditSurface](../../scripts/audit-surface.mjs). Match the exact 32-character RouteId with two leading spaces. The U 180 record here has 1 in the last position. The blank suffix missed this corridor by up to 24.3 km. Exclude ramps and unrelated branches.
+
+| Route | RouteId | Samples at approximately 20 m | Maximum offset rounded up |
+| --- | --- | ---: | ---: |
+| [Williams to Tusayan](arizona-sr64.json) | S 064 | 3,924 | 6.6 m |
+| [Chino Valley to Ash Fork](arizona-sr89.json) | S 089 | 2,599 | 5.9 m |
+| [Flagstaff to Valle](arizona-us180.json) | U 180 ending in 1 | 3,676 | 10.2 m |
+
+All 10,199 samples matched asphaltic concrete. Report 100% paved for the reviewed tracks. This inventory does not establish present lane conditions or shoulder material. Apply only against matching originals, including title, owner, stage details, pins, encoded track and distance.

@@ -20,7 +20,8 @@
       "https://www.motorcycleroads.com/motorcycle-roads/arizona/grand-canyon-south-rim?s=52",
       "https://azdot.gov/sites/default/files/media/2022/09/US180CMP-FinalReport.pdf",
       "https://az511.gov/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
     ],
     "photos": [
       {
@@ -80,11 +81,16 @@
         "https://www.motorcycleroads.com/motorcycle-roads/arizona/grand-canyon-south-rim?s=52",
         "https://azdot.gov/sites/default/files/media/2022/09/US180CMP-FinalReport.pdf",
         "https://az511.gov/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "Hidden Hollow Road, Flagstaff",
       "endName": "SR 64 junction, Valle",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
       "elevationProfile": [
         {
           "distanceKm": 0,

@@ -21,7 +21,8 @@
       "https://azdot.gov/projects/northcentral-district-projects/sr-64-i-40-to-pipeline-road-pavement-preservation",
       "https://apps.azdot.gov/files/ADOTLibrary/publications/project_reports/pdf/az626.pdf",
       "https://az511.gov/",
-      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
     ],
     "photos": [
       {
@@ -82,11 +83,16 @@
         "https://azdot.gov/projects/northcentral-district-projects/sr-64-i-40-to-pipeline-road-pavement-preservation",
         "https://apps.azdot.gov/files/ADOTLibrary/publications/project_reports/pdf/az626.pdf",
         "https://az511.gov/",
-        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54"
       ],
       "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
       "startName": "North of Williams",
       "endName": "Tusayan approach",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/ADOT_2025_Highway_Performance_Monitoring_System_%28HPMS%29_Roadway_Data/FeatureServer/54",
       "elevationProfile": [
         {
           "distanceKm": 0,
