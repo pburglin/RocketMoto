@@ -83,3 +83,16 @@ All four initial tracks cleared the comparison against 494 published rides, but 
 - Gordo. The AL 159 trace reverses exactly but departs by 181 m near the beginning. Inspect the Gordo junctions and freeway changes before accepting the route.
 - Camden. The quickest route between Monroeville and Camden follows AL 21, AL 47 and AL 265, reaching 18.5 km from the selected AL 41 centerline. Require intermediate points on the intended highway.
 - Bankhead. The AL 33 and AL 195 inventory alone cannot validate a transfer via US 278 and Old Cheatham Road in Double Springs. Verify the intervening roads independently and compare alternatives.
+
+### Revised tracks for ranks 6, 8, 10 and 12
+
+Both directions now match exactly in reverse point order with no routed U-turns or corridor flags against 494 tracks. Maximum offsets below compare samples at 20 m intervals with the 2024 federal HPMS inventory in each draft. These checks establish alignment, not current access. Check ALGO before riding.
+
+| Track | Adjustment | Distance | Maximum offset | Missing surface samples |
+|---|---|---:|---:|---:|
+| Paint Rock | Start on AL 65 past the divided junction. Follow the state road to the Tennessee line north of Francisco, excluding the local Estillfork connector. | 44.31 km | 3.84 m | 9 of 2,219 |
+| Gordo | Omit the southern approach through the US 82 changes. Finish at [AL 171 in Fayette](https://www.aaroads.com/guides/al-159). | 44.10 km | 3.29 m | 0 of 2,210 |
+| Camden | Pin AL 41 west of the faster alternative and trim the town approaches. | 64.30 km | 3.80 m | 1,338 of 3,221 |
+| Bankhead | Pin AL 195 in Double Springs to avoid the Old Cheatham Road diversion. | 79.76 km | 13.94 m | 18 of 3,995 |
+
+Only Gordo has a complete surface breakdown. All four terrain profiles passed the 15% grade screen. The eight Commons photos include nearby landmarks and approach roads, not additional waypoints.
