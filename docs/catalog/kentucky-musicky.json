@@ -1,0 +1,91 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "KY 321, US 23 and KY 1428",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Country Music Highway from Paintsville to Prestonsburg",
+    "start": {
+      "lat": 37.836737,
+      "lng": -82.828887
+    },
+    "via": [],
+    "end": {
+      "lat": 37.671397,
+      "lng": -82.775706
+    },
+    "description": "Join US 23 south from KY 321 near Paintsville. Follow the valley south on the shared US 460 section and take KY 1428 into Prestonsburg on North Lake Drive.",
+    "accessNote": "Expect divided highway traffic and merging vehicles. The ride ends in Prestonsburg. Local historic sites are separate stops. Check GoKY for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/coal-country-curves-eastern-kentucky-motorcycle-tour/",
+      "https://www.recreation.gov/gateways/13621",
+      "https://goky.ky.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://www.jadomoto.com/blogs/guides/best-motorcycle-roads-kentucky"
+    ],
+    "photos": [
+      {
+        "title": "West Prestonsburg Bridge from east.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/West_Prestonsburg_Bridge_from_east.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:West_Prestonsburg_Bridge_from_east.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 0,
+        "caption": "West Prestonsburg Bridge near the finish — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:West_Prestonsburg_Bridge_from_east.jpg"
+      },
+      {
+        "title": "Samuel May House.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samuel_May_House.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Samuel_May_House.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Samuel May House in Prestonsburg — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Samuel_May_House.jpg"
+      }
+    ],
+    "distanceKm": 22.38,
+    "durationMinutes": 17,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "m~|eF~opxNOFOLONOPe@r@U^QVPHh@Zf@ZpAt@tAr@xBnAd@\\h@Zf@\\f@`@d@`@d@d@d@d@`@j@`@j@^n@^n@x@bBvArC\\l@^l@^j@`@f@b@d@d@b@d@`@h@\\h@Z`@Tr@Xj@Rj@Pl@Jl@Hl@Fn@Bl@@n@?|AEnCIl@A|DInCEjBGnDAjCCn@A|AAfF@xABj@Dj@Hj@Lh@Nj@Tf@Vh@Xf@\\f@^d@`@`@b@lAjAd@d@f@`@d@`@f@^h@Zh@Vj@Tj@Pj@Ll@Jj@Fl@Dl@@l@A~ACpCIzBITAxDM~J]j@Eh@El@Kd@Kh@Mh@Qf@Uf@Uf@[f@[`EuCf@]f@[f@Wh@Uh@Qj@Oj@Ij@Gl@ExAIvAIj@Gh@Ih@Mh@Mf@Sh@Ud@Wd@[b@_@`@c@^e@^g@Zi@Zm@Xo@l@sApA_Dn@}A\\}@R_@Vo@Zm@Zk@\\i@`@g@`@c@d@c@f@]h@Y\\OLGj@Qn@Ol@In@En@An@@n@D|AN|ARj@HvDd@xANl@Fj@Bl@@j@?n@Cl@Ij@K\\Kf@SnAk@lAu@hBy@fAa@|@[h@Sh@Oj@Oj@Mj@Kl@IzAObAGdAEhCItGSzAEbFOzAEj@E|BIx@Gj@Kj@Kj@Qj@Uf@Wf@[d@_@b@_@n@y@`A{AFKXo@To@Rq@Ps@Nu@XmBXoBVqBjBcNz@cGVqBJy@Hy@Fy@D{@B{@@{@?{@GqF?wB@{@B{@D{@Fy@H{@PsBHy@F{@Jy@PuB\\mDHy@Jy@Jw@Lw@Nw@Pu@Pu@Ru@Rs@Ts@To@Tq@Vo@Vm@Xm@Xk@r@uAZi@Zg@\\e@\\c@`@c@b@_@d@]`@Y~@m@|AiAf@Yd@Yf@Wf@Sj@Qh@Kl@Il@El@Cl@@n@Dn@Hl@Jn@N~A\\n@Ln@Ln@Jn@Jp@Fn@Bn@An@Cn@IPCZIl@Qj@Uj@Yf@]f@_@f@a@nBkBd@a@d@a@d@_@d@[f@Yh@Uh@Qj@Oj@Il@Gz@C^AhCCl@Cl@Aj@Ej@Gj@Kh@Mh@Qf@Uf@UpAq@pAo@f@Uf@WrAe@j@Oj@Kj@Kj@Il@ExAIl@Aj@AbCKXAX?bFOl@AtBCv@?z@@tBF~ENn@?p@?n@An@Gn@Kl@Ol@Sl@Uj@YvAw@~BwAtC}AjAm@j@[tEiCrAw@f@[d@_@b@a@b@a@`@g@\\e@^q@Zo@Xs@Rq@T{@n@kDhA_Hb@kBJe@BKNc@L_@L[\\s@f@y@j@w@f@g@j@e@^Y\\UxAi@`@Od@Kd@If@Ef@Cf@ApA?dDDhGJrJFrC@`CEj@El@Gj@Ij@Ij@Mj@Mj@OvAa@lH_C`Cu@tAc@j@Ol@Mj@Ml@Il@Il@Gl@Cl@EjCGrGIjHKpA@f@@f@Dd@Fb@HbAR~Bl@`Bb@|@V`@L^N`@R`@R^V`@X^\\`@\\dFbF`@^`@^b@^jAz@d@Zv@b@LHp@\\pAj@h@Rh@Ph@NtAZtATb@FfCZnAPzAVbB\\VFzA\\h@NvAb@j@PtAh@pDzAxAh@j@Rl@Pn@NhAVbALn@Hn@DR@ZBn@@t@@h@?n@Al@Cn@El@El@Il@Gn@Kx@OzB_@rGeAhF{@`IsAbAOtEu@fC]vDa@zAMzDY~DObEIbHM~AG~AGn@E~AQ~AQp@K~AYn@M`B]|PaEl@MdAQC_@CYMoAOyAMu@CMCMo@sDY}ACSe@iCI[Ss@Oc@{@cCEOEMK]E_@?a@Da@Ja@Pk@rCqJFWNc@N[PSNMRMt@Y|@KbADRD~ATb@Fj@BL@bAAfAI`Ee@bD]jAKjBQnAMvC[lAOZAVIVIXWNYRm@@]BuAlA?t@Ar@EJ?d@CDAh@GfBWpA[XIXM^OHEf@Up@[`@StAq@~EkClGkD`B{@pC{AJGTKDC",
+      "distanceKm": 22.38,
+      "durationMinutes": 17
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "KY 321, US 23 and KY 1428",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Country Music Highway from Paintsville to Prestonsburg",
+      "subtitle": "A short ride along the Levisa Fork valley",
+      "region": "Eastern Kentucky",
+      "roadNotes": "Expect divided highway traffic and merging vehicles. The ride ends in Prestonsburg. Local historic sites are separate stops. Check GoKY for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 37.836737,
+          "lng": -82.828887
+        },
+        {
+          "lat": 37.671397,
+          "lng": -82.775706
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/coal-country-curves-eastern-kentucky-motorcycle-tour/",
+        "https://www.recreation.gov/gateways/13621",
+        "https://goky.ky.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://www.jadomoto.com/blogs/guides/best-motorcycle-roads-kentucky"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "KY 321 near US 23 outside Paintsville",
+      "endName": "North Lake Drive in Prestonsburg",
+      "direction": "either"
+    }
+  }
+]

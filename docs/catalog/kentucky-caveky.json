@@ -1,0 +1,611 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "KY 353",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Russell Cave Road from Lexington to Broadwell",
+    "start": {
+      "lat": 38.07246,
+      "lng": -84.4752
+    },
+    "via": [],
+    "end": {
+      "lat": 38.328798,
+      "lng": -84.35961
+    },
+    "description": "Follow KY 353 north out of Lexington. Stay on Russell Cave Road through Bourbon County and continue to Georgetown Pike at US 62 in Broadwell.",
+    "accessNote": "Watch for horse trailers and farm equipment. Keep clear of private gates and driveways. Farm visits are separate from the ride. Check GoKY for closures before departure.",
+    "sources": [
+      "https://greatmotorcycleroads.com/kentucky/",
+      "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Harrison.pdf",
+      "https://goky.ky.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Spendthrift Farm (28380511168) (cropped).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Spendthrift_Farm_%2828380511168%29_%28cropped%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Spendthrift_Farm_(28380511168)_(cropped).jpg",
+        "attribution": "Erin Aiken from Lexington, Ky",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Spendthrift Farm near Russell Cave Road — Erin Aiken from Lexington, Ky, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "Beholder (42255879921).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Beholder_%2842255879921%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Beholder_(42255879921).jpg",
+        "attribution": "Erin Aiken from Lexington, Ky",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Beholder in Kentucky horse country — Erin Aiken from Lexington, Ky, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 31.8,
+    "durationMinutes": 33,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "{_kgF~`rbO]Ui@Wa@Sg@SQGk@WQG}@_@i@UsAm@wDaBeB_A_@Uw@g@mAy@{@w@ECy@q@]YAA{@q@_@YOIMIQMy@m@[SwAaAk@[SISG_AWSC{@Q_AQuA]_@M]OgEmBw@_@g@UwEmBo@UKEiKeDKEyBq@cA_@{Ai@aCs@WIoC{@cA[oBo@KEwH_CqE}A_D{A_LoFaIyDgCoAiCoAcBy@wEyCgJ}FwEwCCAmBiAc@YgC{AaDiBoGqDw@e@cF}C_Am@}CqBUQgIaG}R}MyAaAwB_ByC}BuCwBcGqEgB{Am@m@gFwEoBgByAsA}CsCuK{JkC_CKS]o@cGcN}AiD{BgFYq@iF_M_HyNm@qAYk@_AqBwCkHq@eBsAeDuAgDm@kAsC_HgBgF]cBqAmJk@gDSq@Yg@]e@k@g@mF}CSKsC{AYQsA{@qCqBqB_BuAaAmLyF}C{A{NeHcBy@gI{DqE{BkG}CiAc@YAa@D_@LgMlHaFtCgDnBeAB_ACgFS[CuIc@mEUaG[aAEcLo@_TiAgAGaLs@_Kq@gNs@sIc@gFcAi@O_@O}@m@YY}AuBwCgEAAKMCEiAgBcA{AuCiEoFaIcDuEMQQSw@s@aAi@GCOGQGEAQG_ASuZ}H_D{@}EsAkDeAoBm@{G_DMGmLqFeD}AKEMGwAo@g@UYMIC_DuAsB_Ak@SmCcAA?_A[cDiAyBs@mE{AeFeBm@SoAc@gBo@wBw@[KaA[_A[i@QuDmA}IuC_Bc@iBS{@OgCs@_AWYGCAWIu@GSAuFM]C_BE_CIWAaCQmBO}BOuAAY?kELwEP]BqBHaA@cETgBf@eBp@iCx@QFwA\\{F`@aDJ{@AcCg@oBaA}BqAk@_@i@[_Ac@g@WwDqB[O_@SsEgCgAo@kCuAy@]gG}AaRwEaOwDsBi@aA[oBw@oAq@qA{@oB_B_Au@gGaF[WqAoA}D_Fc@WcGoDqBmAiMiHg@[iBeAyNaLiBiAc@UkAk@qB{@kCu@aMiCyAWo@I}AMeAGeBM_Fy@uAUgCa@kDk@s@CY@]D{@TE@aD|@wA`@e@T[PuAt@_Af@IDu@^QHeA\\w@TeDx@y@Pu@P_@FW@Y?U?YEYGYOYSW[{FqGyAaBkCqCkBwBqDgEiBmBgBiBcAeAYYu@g@_Bw@]Oa@Ka@Ic@GcJo@wBO]?qBAo@@q@?iEB_GFoFRe@?y@?g@EmAYyIiCkAYkAWk@IsIeA}@IkFgA_Do@aA]k@[gBiAaKaH_EkCgAm@aAa@eA[gAUeAMw@G{@Cw@?u@@uALcAPWDe@LcEfAuB^kAJq@D}@?cBCqHWu@C{f@gBeGUeCImK_@mI[]Ai@CqLa@mAEiBIuGUaNg@E?iBKg@EgBO_@GeDe@_Cg@eAWQEmA]mBo@kJwDk@I[?S@KBOFMFQLMJa@f@",
+      "distanceKm": 31.8,
+      "durationMinutes": 33
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "KY 353",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Russell Cave Road from Lexington to Broadwell",
+      "subtitle": "Horse farms and gentle curves north of Lexington",
+      "region": "Bluegrass region",
+      "roadNotes": "Watch for horse trailers and farm equipment. Keep clear of private gates and driveways. Farm visits are separate from the ride. Check GoKY for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 38.07246,
+          "lng": -84.4752
+        },
+        {
+          "lat": 38.328798,
+          "lng": -84.35961
+        }
+      ],
+      "sources": [
+        "https://greatmotorcycleroads.com/kentucky/",
+        "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Harrison.pdf",
+        "https://goky.ky.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Russell Cave Road north of New Circle Road in Lexington",
+      "endName": "KY 353 at US 62 in Broadwell",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 938
+        },
+        {
+          "distanceKm": 0.248438,
+          "elevationFt": 961
+        },
+        {
+          "distanceKm": 0.496875,
+          "elevationFt": 988
+        },
+        {
+          "distanceKm": 0.745313,
+          "elevationFt": 1005
+        },
+        {
+          "distanceKm": 0.99375,
+          "elevationFt": 1003
+        },
+        {
+          "distanceKm": 1.242188,
+          "elevationFt": 1004
+        },
+        {
+          "distanceKm": 1.490625,
+          "elevationFt": 991
+        },
+        {
+          "distanceKm": 1.739062,
+          "elevationFt": 975
+        },
+        {
+          "distanceKm": 1.9875,
+          "elevationFt": 963
+        },
+        {
+          "distanceKm": 2.235937,
+          "elevationFt": 951
+        },
+        {
+          "distanceKm": 2.484375,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 2.732813,
+          "elevationFt": 930
+        },
+        {
+          "distanceKm": 2.98125,
+          "elevationFt": 933
+        },
+        {
+          "distanceKm": 3.229688,
+          "elevationFt": 948
+        },
+        {
+          "distanceKm": 3.478125,
+          "elevationFt": 934
+        },
+        {
+          "distanceKm": 3.726563,
+          "elevationFt": 954
+        },
+        {
+          "distanceKm": 3.975,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 4.223438,
+          "elevationFt": 944
+        },
+        {
+          "distanceKm": 4.471875,
+          "elevationFt": 948
+        },
+        {
+          "distanceKm": 4.720313,
+          "elevationFt": 971
+        },
+        {
+          "distanceKm": 4.96875,
+          "elevationFt": 962
+        },
+        {
+          "distanceKm": 5.217188,
+          "elevationFt": 949
+        },
+        {
+          "distanceKm": 5.465625,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 5.714062,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 5.9625,
+          "elevationFt": 958
+        },
+        {
+          "distanceKm": 6.210938,
+          "elevationFt": 943
+        },
+        {
+          "distanceKm": 6.459375,
+          "elevationFt": 961
+        },
+        {
+          "distanceKm": 6.707813,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 6.95625,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 7.204688,
+          "elevationFt": 891
+        },
+        {
+          "distanceKm": 7.453125,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 7.701563,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 7.95,
+          "elevationFt": 890
+        },
+        {
+          "distanceKm": 8.198438,
+          "elevationFt": 912
+        },
+        {
+          "distanceKm": 8.446875,
+          "elevationFt": 911
+        },
+        {
+          "distanceKm": 8.695313,
+          "elevationFt": 905
+        },
+        {
+          "distanceKm": 8.94375,
+          "elevationFt": 918
+        },
+        {
+          "distanceKm": 9.192188,
+          "elevationFt": 894
+        },
+        {
+          "distanceKm": 9.440625,
+          "elevationFt": 893
+        },
+        {
+          "distanceKm": 9.689063,
+          "elevationFt": 916
+        },
+        {
+          "distanceKm": 9.9375,
+          "elevationFt": 930
+        },
+        {
+          "distanceKm": 10.185937,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 10.434375,
+          "elevationFt": 916
+        },
+        {
+          "distanceKm": 10.682813,
+          "elevationFt": 901
+        },
+        {
+          "distanceKm": 10.93125,
+          "elevationFt": 923
+        },
+        {
+          "distanceKm": 11.179688,
+          "elevationFt": 932
+        },
+        {
+          "distanceKm": 11.428125,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 11.676563,
+          "elevationFt": 958
+        },
+        {
+          "distanceKm": 11.925,
+          "elevationFt": 965
+        },
+        {
+          "distanceKm": 12.173438,
+          "elevationFt": 971
+        },
+        {
+          "distanceKm": 12.421875,
+          "elevationFt": 963
+        },
+        {
+          "distanceKm": 12.670312,
+          "elevationFt": 952
+        },
+        {
+          "distanceKm": 12.91875,
+          "elevationFt": 938
+        },
+        {
+          "distanceKm": 13.167188,
+          "elevationFt": 924
+        },
+        {
+          "distanceKm": 13.415625,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 13.664063,
+          "elevationFt": 920
+        },
+        {
+          "distanceKm": 13.9125,
+          "elevationFt": 892
+        },
+        {
+          "distanceKm": 14.160938,
+          "elevationFt": 922
+        },
+        {
+          "distanceKm": 14.409375,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 14.657813,
+          "elevationFt": 900
+        },
+        {
+          "distanceKm": 14.90625,
+          "elevationFt": 909
+        },
+        {
+          "distanceKm": 15.154687,
+          "elevationFt": 926
+        },
+        {
+          "distanceKm": 15.403125,
+          "elevationFt": 928
+        },
+        {
+          "distanceKm": 15.651563,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 15.9,
+          "elevationFt": 952
+        },
+        {
+          "distanceKm": 16.148438,
+          "elevationFt": 945
+        },
+        {
+          "distanceKm": 16.396875,
+          "elevationFt": 940
+        },
+        {
+          "distanceKm": 16.645312,
+          "elevationFt": 950
+        },
+        {
+          "distanceKm": 16.89375,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 17.142188,
+          "elevationFt": 961
+        },
+        {
+          "distanceKm": 17.390625,
+          "elevationFt": 973
+        },
+        {
+          "distanceKm": 17.639063,
+          "elevationFt": 981
+        },
+        {
+          "distanceKm": 17.8875,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 18.135938,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 18.384375,
+          "elevationFt": 949
+        },
+        {
+          "distanceKm": 18.632813,
+          "elevationFt": 932
+        },
+        {
+          "distanceKm": 18.88125,
+          "elevationFt": 926
+        },
+        {
+          "distanceKm": 19.129687,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 19.378125,
+          "elevationFt": 920
+        },
+        {
+          "distanceKm": 19.626563,
+          "elevationFt": 890
+        },
+        {
+          "distanceKm": 19.875,
+          "elevationFt": 932
+        },
+        {
+          "distanceKm": 20.123438,
+          "elevationFt": 912
+        },
+        {
+          "distanceKm": 20.371875,
+          "elevationFt": 889
+        },
+        {
+          "distanceKm": 20.620313,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 20.86875,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 21.117188,
+          "elevationFt": 890
+        },
+        {
+          "distanceKm": 21.365625,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 21.614062,
+          "elevationFt": 864
+        },
+        {
+          "distanceKm": 21.8625,
+          "elevationFt": 852
+        },
+        {
+          "distanceKm": 22.110938,
+          "elevationFt": 856
+        },
+        {
+          "distanceKm": 22.359375,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 22.607813,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 22.85625,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 23.104688,
+          "elevationFt": 854
+        },
+        {
+          "distanceKm": 23.353125,
+          "elevationFt": 835
+        },
+        {
+          "distanceKm": 23.601563,
+          "elevationFt": 834
+        },
+        {
+          "distanceKm": 23.85,
+          "elevationFt": 849
+        },
+        {
+          "distanceKm": 24.098437,
+          "elevationFt": 878
+        },
+        {
+          "distanceKm": 24.346875,
+          "elevationFt": 879
+        },
+        {
+          "distanceKm": 24.595313,
+          "elevationFt": 869
+        },
+        {
+          "distanceKm": 24.84375,
+          "elevationFt": 898
+        },
+        {
+          "distanceKm": 25.092188,
+          "elevationFt": 876
+        },
+        {
+          "distanceKm": 25.340625,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 25.589063,
+          "elevationFt": 885
+        },
+        {
+          "distanceKm": 25.8375,
+          "elevationFt": 903
+        },
+        {
+          "distanceKm": 26.085938,
+          "elevationFt": 903
+        },
+        {
+          "distanceKm": 26.334375,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 26.582812,
+          "elevationFt": 857
+        },
+        {
+          "distanceKm": 26.83125,
+          "elevationFt": 830
+        },
+        {
+          "distanceKm": 27.079688,
+          "elevationFt": 833
+        },
+        {
+          "distanceKm": 27.328125,
+          "elevationFt": 837
+        },
+        {
+          "distanceKm": 27.576563,
+          "elevationFt": 832
+        },
+        {
+          "distanceKm": 27.825,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 28.073438,
+          "elevationFt": 817
+        },
+        {
+          "distanceKm": 28.321875,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 28.570313,
+          "elevationFt": 863
+        },
+        {
+          "distanceKm": 28.81875,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 29.067187,
+          "elevationFt": 877
+        },
+        {
+          "distanceKm": 29.315625,
+          "elevationFt": 897
+        },
+        {
+          "distanceKm": 29.564063,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 29.8125,
+          "elevationFt": 914
+        },
+        {
+          "distanceKm": 30.060938,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 30.309375,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 30.557813,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 30.80625,
+          "elevationFt": 883
+        },
+        {
+          "distanceKm": 31.054688,
+          "elevationFt": 892
+        },
+        {
+          "distanceKm": 31.303125,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 31.551562,
+          "elevationFt": 908
+        },
+        {
+          "distanceKm": 31.8,
+          "elevationFt": 912
+        }
+      ]
+    }
+  }
+]

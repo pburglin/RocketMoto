@@ -1,0 +1,154 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "KY 10, KY 9 and US 68",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Northern farm roads from Alexandria to Maysville",
+    "start": {
+      "lat": 38.957592,
+      "lng": -84.393279
+    },
+    "via": [
+      {
+        "lat": 38.944666,
+        "lng": -84.351487
+      },
+      {
+        "lat": 38.885626,
+        "lng": -84.264882
+      },
+      {
+        "lat": 38.818176,
+        "lng": -84.274948
+      },
+      {
+        "lat": 38.742254,
+        "lng": -84.224934
+      },
+      {
+        "lat": 38.66346,
+        "lng": -84.134681
+      },
+      {
+        "lat": 38.682272,
+        "lng": -84.066686
+      },
+      {
+        "lat": 38.654739,
+        "lng": -83.962206
+      },
+      {
+        "lat": 38.654211,
+        "lng": -83.923574
+      }
+    ],
+    "end": {
+      "lat": 38.685056,
+      "lng": -83.780048
+    },
+    "description": "Leave Alexandria on KY 10 and follow Flagg Springs Pike into the rolling farmland. Continue through the bends toward Germantown, then follow the AA Highway and US 68 into Maysville.",
+    "accessNote": "Watch for slow farm traffic over blind crests. Expect a change of pace where KY 10 joins the AA Highway. Check GoKY for closures before departure.",
+    "sources": [
+      "https://greatmotorcycleroads.com/kentucky/",
+      "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Mason.pdf",
+      "https://goky.ky.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+    ],
+    "photos": [
+      {
+        "title": "Main Street, Alexandria, KY (50227077176).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Main_Street%2C_Alexandria%2C_KY_%2850227077176%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Main_Street%2C_Alexandria%2C_KY_(50227077176).jpg",
+        "attribution": "Warren LeMay from Covington, KY, United States",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "order": 0,
+        "caption": "Main Street in Alexandria — Warren LeMay from Covington, KY, United States, Wikimedia Commons • CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      },
+      {
+        "title": "Maysville overview picture.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Maysville_overview_picture.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Maysville_overview_picture.jpg",
+        "attribution": "Shaethompson",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Road cut near Maysville — Shaethompson, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 91.28,
+    "durationMinutes": 90,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "}{wlF~`bbOM]Kg@C]Ec@AQ?OAg@?I?]?YAQ?W?UAMAICMESGWGWWaAQo@CKWeAKYIUGMIM[u@KUUk@kAmCEMc@cAGMGO{@uBSe@CIGOCKCKAK?_@?M@]A]AOAOCMEQK[HUBEP_@P[@EDGVe@FIXg@HQNYLU@CXi@DKBEHOLWHUBO@K?KCMG[CGI_@G]AEEWEUESAQAU?U@QBMBI@A@GDKFMT[LSRYJOBCFIZ]RSXWTWb@g@NULOZ_@X_@V]HOFIFKFQLY?CHYJ]HYH[JYHUJWFMTa@JUDGHQJO@?FKJMLMJKRSNQRUNQJQBEJUJSDMHQDOPe@@CDMHOFO@CLWLSDIBENWHOFGLUDEBGLQHOFIJODERYLUPUJODEHKLQHKHKNQ@CHIJMVWLQLMPQRSXY`@a@PSVUb@g@f@i@`@a@TWHMb@k@JQLUVe@Va@R_@b@s@\\i@LURWf@}@Ta@b@w@LST_@Zk@Xm@FSNa@DOLa@L[JUPWNSXSPMJILIb@[`@_@XYLQJMTa@^s@z@eBn@wAZm@PSNMPKd@Wl@Wh@Qz@OVGn@Kf@Kn@OVMTOHODGFMFSJi@FYDSBMXoA@CFWPy@B_@@[?e@CUCWGg@Ik@Eg@CS?K?K?o@@[B[Bc@D]D]DWDWBIDIBGFINSLOTQLGLGJEJAHAHAPAd@?\\@X?N?NAZE`@IZIZMPIRILIVQPQJMDGJS@GFQBM@O@M@QAQAQAQEQIUEKMSMOSW[_@i@k@SYMMGKIKGKMSK[GKAGAEK_@Ka@I_@CKK_@M_@K_@Mi@Im@CQAQ?OAa@?I@O@a@De@B]Ba@D[D]@SB[?[?a@AYAQE]CQCOCMEOIYIUGOGOGKGIS]OUWa@QWQWQUCE}@uAQWIKOU[e@KQCEIMGMGSOi@GWCOAMASAQ?S?UBY@O@MBQDSFQFQFQHQJOHOHKPSPOPQPMFGTSLMNOT[JOBEBEFKJSLYTg@`@{@n@}AJQDIFMLSJMBCJMFG?ADCFIHGJKJGJGLGBARKHCXK^KbAYHCFCNEb@MNEHCHCPGTGTITIPGNIVIz@c@|@a@b@WFC^U^Sv@e@ZQ^Uz@g@d@Y^QRIZIf@In@GL?^C|@CxAErAGr@E`AGr@KLAh@KPEFARGNEl@Sj@Uz@YnAe@h@Sh@SRINELGj@Ob@KPCd@CV?V@ZBXDTDVDTFPFRHXRPLXVZX\\XHDFDHFb@XTJZNVJHDVLf@T^T\\TRLTN\\V`@Vj@^RL`@Xh@ZLHLFNHHDXLDBPH^PNFRHTBH?LARCNGPIPKNKLKNOHKBCPUb@m@Z_@X]l@o@x@_ALO\\]d@k@RU@AHKd@k@LMZa@h@q@`@g@LULYVs@FOPi@Nc@ZcANg@HQX}@DIJ_@Rm@Xw@FSVu@FSNc@^_AN]\\w@Tg@FORg@Vi@HQRg@Vg@HSJQBGRYRW^_@XWXURQDEZ[TWTe@\\s@Xo@N_@HUJ_@lAsEFWJ]H_@R_AJc@Lg@Nu@F_@@MD[Ba@@[Be@?_@?O?S?QC_@CWAMI}@C_@?IAO?Y?q@AeA?eAA}@?[?Y@a@?_@BgAB[BMBODML]^u@Rc@Te@Na@HYF[BS@O@a@?g@CeAAo@?QA}@CoAA_@A[C_@AYEk@Ac@A]?M@O@OBOBMFWDQDMFODIDMDIDKBGFKT_@T_@n@y@PWHKJMNSZ_@NSTYn@{@T[X]HIDEHGHCFAF?DAD?L@L@ZDTD`@Bt@Jr@Fr@H^BzARVDl@Dl@BJ@P?XA^A\\C^G\\Il@Kf@ILCJAb@I^Gl@Gd@IPCDCTETI\\Oj@S^KPEVGVCNAd@?F?T?RAPCVKNKROTQPSJMPSTYDGV]JMFINSNUHMBELOXe@NYVe@NWNUPYPYLSHMDIPWPYPSLSLSHMHMHMFMDKJUDSDSDSDWFm@Hu@J{@J}@Ba@Ba@?]Ae@C_@CWAUAO?EAQCa@Cc@Ce@Ci@C[Cm@Gk@ASCUIc@CWEQCQIq@M{@OiAUuAW{AMu@My@Ee@Gi@AUKcAMiAEg@Gm@CYI}@A[AW?YA_@?I?Q?i@?c@?I?k@?U?WA]?e@?Y?IAk@Ai@?q@Ae@?[AS?W?]Ag@?i@?i@?[?M?I@_A@s@@a@@Q@c@@a@@W?M@K@[@UBe@@a@Fk@BWPgAHg@@AJi@Lm@Jg@Li@H[Je@Jc@Ha@Jk@F_@H_@H_@Jk@Jg@DWBOLi@Ls@T{@H_@FUHYFWL_@N_@N[N]Zy@f@qAXu@HQLYVi@Xe@Xe@Zi@T_@Zm@Xi@h@kAFOL_@Na@J_@Ja@Lg@He@Jg@RoAHc@Fg@H{@BUJqAFs@B_@D]H_AJiAFm@Dg@@WFg@Fy@Hm@@OF[DUDQHSBIFIBCFKJIXSXOd@WrAk@VK~@]rC}@XIhBi@rBk@v@Wp@UbAe@f@Yd@]b@[LMdAw@p@i@\\Y~@u@Z]HIDEFKVa@LWLSN_@HUb@qAr@uBV{@Tk@Ro@Pe@Tq@^cAVw@j@eB`@mAZcANe@N[FKFMNURYNOTSPKTOv@c@VK\\S~A{@vAu@n@a@TOh@e@VYPS`AiAV]t@{@^g@l@u@bAmA`@e@NQf@m@~@oAHONU\\m@HSTe@P]P]Vi@N]f@cAZm@@C`@{@Zq@h@eAZo@n@uAz@kBPa@Te@Vc@R[Xc@NUz@gAJMDGFGFGRYRWV[j@u@\\_@^]NKXOd@Qj@QtAU@?fAOVCj@Gb@Ar@Gb@A`@AFAdEQpBK@?tAG`BId@CL?h@CBAtAG^A`BIr@E\\At@EXAXCt@Cj@Eh@C~@EpBItBKtBMN?DAJ?`@Cl@Cz@Gh@Cp@CNAPAj@?X@^DLBVDLDZLZN\\Tp@b@jAz@p@f@nAz@fAt@nA|@vBvAtBvAd@ZBBd@XPLNHd@Zj@^`@XzAdAp@b@t@b@NLTPb@XZTNJd@ZRLLFRPTL`@TZLt@Xb@NhA^NDt@Tj@RZNXLn@`@PLFFNJLHLJFDDDZR^XZV\\VTPHFZTZT`@ZRLVNXLPDPB`@DP?T?b@C\\A\\?XAV?NAN?HAT?f@@T@TBXFZH\\L`@PdAn@ZRZR^PTJRFZFXBZ?ZAHCD?HCXIr@YBATIXGZEV@XB`@JNF`@RJHVZT^HPL`@Nl@Fl@Fx@@r@A^Cj@Cf@C`@Q|BAn@?T?F@h@@JBZT|ARtADf@@f@?f@Ab@CPCXMfACh@Cd@?v@@v@@z@?X?J@nBCh@AT?PI`AEf@YpCMhA?DGb@Gp@Ir@CPKbACVAPAREr@Ch@AHAb@EbACp@E|@AZAXCh@AREdAIjCCf@?PE~@A`@Cf@?X?X@LDb@BRBHFPHPFJHJFHDDFDBBDBBBD@FBHBJBNDZDb@Hr@L`ANh@Jl@JfAPv@P\\FZJRFD@f@Rh@V^PRHB@VJFBPDXFXBPB^AXCD?v@IPAJA`AIv@IXCtD_@PCjBQ|@KJ?RCF?d@AV@NBF@B?B@D@HBVJ\\Nt@b@DD\\RzA|@dEfCFBb@XFBp@b@\\Pt@\\FBf@RZHTFZBR?PAPARGXQNMROLIj@g@NMDE~@u@TOTKFCPEXEXAZ@\\DZFZHx@T^JpCr@`A\\n@RF@\\JTHZHXJ|@XRFb@Lf@Jj@J`@Ff@Fv@FnCHdA@n@@Z?z@Br@DH@ZBxAN`@DTDZD~@JvAN^BX@^?`@GZEHCNEXIn@SDAFC`@OXKx@Yz@]LENGPKnAs@PKl@]r@_@x@a@^Q|@c@VMHERIFCb@URMROPQPSJSBEFQHWF[HaAB]?EDa@BKDWD[JYLYNURSRQh@a@RSPWHK@EBGJ[H]BKBUFWD[J[JWNUPSLIDEROZOf@Wd@WHEj@YBAf@WJGTM`@Sl@]JGPKPKHGHIf@a@~A_BRUPWJO?ABEPYN]b@aAFOLYNYNYRSHIJIVOJEJEXEXCV?V@NBL@h@HRBL?P@LAJALCJEVKTOZSn@a@d@YVQTSRUPYNYJ]H_@@ML}@Lw@F_@H_@V}@h@}AHWH]H]BQ@KB_@@O@O?w@?gA?IEkDA{@?_A@]B[FWJYLQLMBAPKTETAVBXFjA\\XJJBL@XBXCXEj@UVOJG`@SPI`EsBn@YVIVIVE\\CTCXAZ@XBXBXFXJVHRJPJFDd@ZPJxAlARRPRRTLVLVJVP^N\\LV@BFJHJHJ@@FFLJXNFBTFXBJALAJCJEXM\\Q~Ay@DC|BiAl@]TOf@a@v@o@FETOVMXKZEXAXBJ@LBVJTNTRRTRVNXNXLXJZp@pBL^NXFLHLRRTLVLRB@?N@R?ZCLAr@KnAOZAX@XHVLVPVRfAnADFTRRPTLVHPDJ?B?J@D?TCVIXMTORUPU`@o@r@iANWRUTUNKFEXOJG|@a@VOTORQTSBELMX_@HKp@eAfByCVc@JQT_@h@}@dAmBRY^i@RSROVKVGVAX@VD|@XFBr@Rn@NVDVDV@J@LATEJEHEPO@ANUJYVu@H[DKDMLYPURSTOXKZEL?L?L@LBZHnA^d@Lf@JVFVBT@P?H?Z?`@?f@Ab@Ad@GjAQXEV?XBVDVJNHFBTPd@ZXTTLPJPJRFP@R?H?HCPKPMNMPUb@e@TWPOPMRKxAs@bAe@~@a@t@a@XQVSVURWjA_BRURQTOVMVKdAa@LETIx@Yn@SXGVCXAXBVFXJn@\\VJFBPFXFXF`BNN@rALB?v@DX?ZAXAp@IXGVGVIVKbAg@ZQZIXGBAJALAZAnBAz@@~@?dC@XAf@EFAVCTGPG@Al@UjEuBp@]VOVQTQPQBAx@{@RSTOTOVK`Aa@PKNOJOHS?EDO@WAUC[E]UsBGe@Cc@Ae@@a@@a@D_@Fc@PcAPoATwA`@uCDa@B[?i@?]Ce@A]GcAEc@Ea@G_@I_@CGQo@c@sAI[EQG[G]M}@O}AAe@?a@@]B[H_@FWHODMNWPYPUTUTSTQVOVMdD}AlCsADEn@g@t@iABEx@oAt@mAHQb@aATw@ZyAFWPw@DKDMLYNUPQVSPKl@Wr@Mp@Kr@IdF_@PAnBQbAIBA~AWr@OVIVKfAc@VKXIXGZCPADA@?`@?dA?x@Ef@Gb@GvAQ`@EbCYfAIbBEDARAPAF?n@?r@DhFf@XBZ?XCVEVKTK`Aq@NKTMVMVIXGXCjAAdAAtBKXCXGXIVMVOl@a@^W^UfBoAn@c@jCmBtAcAb@[BAf@a@RQPSNUNWf@gAXm@LUNUPSPUVYn@m@PMPKRETAT@TDTHTHl@Vj@VTLRNf@`@TLTJXBVCVIn@[hAm@TKjAg@LCDC`@GZGDALEJGJKFMFQ@IBMBYHgA@a@?a@EwAA_@@YDo@P}AB]@]?a@C_@OeBIaAG_@a@{BKq@Ec@A]@SBMDUJWNUPSRQpAkARSRUPWNYJ]J[F[TsAH]H[JYJYLWFMBGLSNSb@i@V[R[NYDKBMHi@@U@W@}@?Q?}@?qAAiAEu@CYCYI]I_@K_@Ss@Ma@EOQq@E[ESCe@Ag@?g@BqABaB?_@@y@@[?k@@W@]BU@IH]L]r@mA\\g@JUHSHWHYFYD[JsAD]DYHWHUJSXe@\\_@NQLILGNGVGVA\\@L@\\FF@JBR@F@D?J@FAH?PCLCJEZQ`@Y\\UBADEDCLM@ABCNSBCFGHON[HSFOFODKXu@FMJSJ[FMHMFKDGLMHIFEDCBANEPEB?DAHAFAVAVC`AMh@EZCJALALCJCLEJEJIJGTUP[FMDOJa@Nw@\\cBDSJg@FSLc@HQFQHOHOHOJMT[VYJKPQn@o@PQHGXYLKJKd@YHETOHENIDA^O^K^ILENELGLGLIJKLKJKHMJOHOHOFQFQRw@Lc@Lc@Pq@@EFQLe@`@_BFSDSFSDSLi@Le@Nc@HOHOV]XWZULILIRKDCROVSNKPQRQRQPURS^_@RSh@i@XY^Y`@]`@[^Y^Y^Y|@m@\\YXYVYT[JOHKV[XWZWXYZ[V_@Xa@Vc@BGP[Rg@Pi@Nk@^{Ah@uBXmAJc@@CZ{Ar@uCNm@Nm@J[DMRg@Rg@d@mAJYFMJYDMDMPi@DMBMPi@Lk@ZqADSFSF[Ns@DSN{@He@@S@S?S@UASASCk@Ek@G{@A]Ck@ASEs@?IEg@Cg@CSCSKoAGc@Ka@M_@GMIMIMIMKKyAkBGIOQMOq@y@iA{AKOKMKOAEGIIQGQEQEQESCSEUCUa@aDAOOgAQmAGi@CUCSAUAS?U?U@UBS@UHg@Hg@Rw@Nu@ToALg@Lg@ZqAFQ^kADMDOL_@DQFOL_@DSd@cBNg@FSFQFSHQHQHQTc@HQRc@HQPa@FQL_@DO@ADOJa@Nu@Pw@Hg@DQLg@FQDSFQFS^iANc@Lc@Je@Jc@Ja@BQJo@FW@EJ[N[LW`@m@V]DGJMZWPKPMx@c@PKVMjF}ChAq@|BwA\\Q^O^K`@E`@CN?h@?V@n@Dp@Jb@JdAXNBRDTBl@Dr@Bp@Bp@@`@AN?\\GNCLEXM@?DCRMPK`@WbB_A\\ULIXYr@s@V[d@i@`@m@bAcBV_@p@{@V]T_@Zi@bBuCjCwEzAqCTe@Te@vAqDXs@Pe@b@qAPg@Te@Te@Vc@X_@PUxAcBnAyAnA_BpAcBJKTSTMXIXAx@D|BL`AF^FF@D@LDNFJD^NNDNFNDNDb@Jb@H|@Pn@Ln@LVBNBP@N@P?NALANCNENE\\KNENENENCPC`@G\\CRCPATAJ?`@?b@?`@?P@P@`@Dp@HN@P@N@P?PAJATCJAx@OJAVCb@Cd@CXCp@CbAGf@CXCr@E~@G|@E`@CNAPCNCNENELG^O\\OZO\\OZMVKVKJGHGPUHKFKFMFMFMFO`@aAFQHONc@Ti@^_ATm@BGHONa@Pa@b@cAPa@La@FQDODQBQHc@NgAFc@Hc@DSDQLg@Lg@Ng@Ni@Nc@Pg@Ro@DMDMDMJY?Ah@_BBKZaANa@DOFODKFKFIHIDAFCFADAD?H@F@HB^LTHHDVBH?H?JAJCHCJEHGFGHIFKDKDKBGFSV_ALa@N_@JOHMNQHGPOFERMFERMPMHGFGPOFGFIFIDIFIDKDIJWDKPe@JYPg@d@}AbA{CNc@Rk@JWHOHMDGFEFCHEJCJCJAJ?JAJAJAJCJEHEJGJGHIHITYRYT]JMJKNQFGLKBAHGRKHCHETGHCTG`@GvAUTCJAHAR?J?H?T@TBH?T?J?TA^CJ?TAH?V@H@JBJ@HB`@J^LJBJDTDTFJ@TDb@D^BJ@T@J@T?J?T?JATCHCTEJETGp@WZKfBm@HCVITIx@Wj@Q^M^K^INANC\\AL@N?L@L@NBLBNBLDLB\\JLFLDLFJHJHJJJLHLHLHN\\n@f@|@HLHLHJJHJFJFVNJF`@TJDHDLBJ@J@LALALCLCbAWLEZI\\IZGLEh@MRG^KHEHEHEFEPOHGNQFGNSj@w@n@y@FIFIn@y@DG`@i@FIRSHKJIJIHE@?JELCJCLALC\\Cj@CNA\\A^@^@^@V?JA`@CJAVCb@GLCTEJAb@KVGb@KJCVEJAJAJAJAJ?VAVAf@A~AAb@A`@?J@V?J@V@J@TBb@FVBVBz@LdAP`@H`@HTDd@HZF^HH@N@L@B@J?N?LANA\\G\\ENCLELEXKJERMHGJIJKVWVWHKHMJMDGBEFOHOXo@Xo@DKXq@b@eATg@FOLa@FWBQBQ@M@O@Q?Q@W?g@?]@OBc@D[BMF[Lc@Ne@Lc@Le@Le@H]Lo@Jk@DQDODMDMFMFKHIJIJGJEJEJEd@OZKd@QXKJGJEHGFEFKDIDI@K@K@K?KC[C]MeAQ{ASgBUsBCQCOCOCMEMEIGKGIIIIIUOMGe@[WQWSWUKIIKIMIMGMGOEQCQCOASAQ?Q@Q@SFc@He@BMl@sC^iBR}@h@gC^}ABMJ_@\\wAF[BMDY@MBQ@S?S?Q?GAKASCYCKGi@OcAIg@CQQiAMy@G]My@AIGa@E[C[AMAMC[?MA[?M?M@Y@M@MBK@MBKFYFYJe@Lc@DO@AHUDMDKLWLWr@wALYFMJU@Cj@kAd@iATg@DM|@qBr@aBTi@b@cAFMRg@JYLWLWP[n@oAb@aA`CmFjAiCXo@Le@FWFYFe@?MDi@BgAByBDe@Fa@DOFORYTSp@i@VUp@o@|AyARWPWL]J_@Ha@p@yEh@{CJq@Hi@Hi@Hy@Bk@FiABm@@m@Am@C}ASiFa@wLE}@C_@K?KAKAMCKCKCUIKCQIOGKEKGKEKIIGKISSKOKOMOM]M[I]Oi@Ka@Om@CQEMMm@I]Km@COCQOuACQAIEYSqBQ}AWgCKmAMgAGk@Gg@Ge@ESEQMc@GQGQGOIQGO[q@GOGOGOEOCOCQCQAO?Q?QBO@QDQBMLYNWPWLWLWBKBMBM@K?M?M?MCMAMEMCMEMM[[y@m@}AUo@GMCGKYWo@O]GMGMGMGMIMSWIIIIKIKIMGKG[QEAKGWKMG]Q_@Q}@c@OI}DmBOI]QOGm@[]S_@SMIm@_@[S[WMI??[WMM[YMOKMY_@Ya@QWGIQUIIQSIISQi@a@eBuAi@c@MKMMMKKMKMKOKOIOIOGQQc@GQGQGUAACKEQEQKc@ESCSCSCSASAS?UAS@U?S@UBS@UBSBUBSDSDSLg@Ne@`@kANe@Ne@Le@FQHQFOBIDEFOHOHOFMFODODOBQBQBO@Q?I?GDiABe@BQBQHc@L_@FOFOP_@P]P]f@_AP]N_@FODODMBODM@MBO@M?M?MA]CMAMCMEKCMEMEMK[GKM]O[GMIKGMYi@Q[Q]O]O_@GOGQKa@Ma@Ka@Ka@GOEOGMGMGKIMQSSQKEIGKEKCs@UMEMEMGMGYSYWKKKMU]IMKQSa@Sc@Qe@k@_BGSSg@[{@Se@Um@[s@Sg@u@wBIQISISIQIQKO_@o@KOQ_@M_@EQCQAQCQ?QAQ?I?Y@[?k@?Q?QCa@AQCOI_@M[MYQYGK??GMSWSUUOWKKCMCYCK@K?M@mAN[D]BO@_@DO?O@_@@Q@o@@a@A]AI?EAOA]EMCOEIAQG[IOGME[OYSAAWUUYGGOQUYKMMO??Y[WWKKMKIGQOSKCCGC[OWMa@S{@c@]Sc@S[Q[Qk@Yi@WQKk@YKE]QsBuAWQGEe@[MOKKIQM]Y}@ISEOEKIUGSMSKS_@s@OYO[GKGKS]Q[a@u@OYYi@a@s@o@kAWc@KSMSKUMUMU??a@q@EGOUCEIMDK\\q@b@eAVm@b@gAJg@Hi@BuACyA?O?M@W@SBODSFOL[P]HKpAyBFKf@{@NWBCHSJWJYDQHYF]Jc@Nw@RgAJi@@IPgAJm@Lg@Ne@Ri@N_@Pe@FSDMFQFSLc@Ni@Ni@J_@XgABIXiAf@wBTw@FQRa@T[l@_AHOJQHQN]@E`@kAT{@Nk@Jc@He@Jg@BSDQRmA\\}BRwAHk@DUBQ?C@CFi@DUHo@Jm@DWDUFUNk@Nk@Ng@FSHSHQHQHOR_@JOHMJOT[V[nCkD`@k@BEFG`@k@hAwAX_@v@cArAkBn@y@HKjA_Bx@gAHKPWV[LOTWHMPUHKNOLO\\_@\\]\\]^[\\YLMl@i@zBoBz@w@lAeAt@o@X[LMV_@Rc@HUFQLi@Lk@Z{AP_AJs@F[\\yBLgAFq@Do@FaBB{@BsADaBDo@Dm@Hm@`@gCT}ARsBNyANeBLiAf@gEd@}DDe@d@gED_@Bi@@i@CY?MGe@Ie@Ou@Ma@Um@GMKUEICIM[GOEQEOCOCQAQAQ?Q?S@QD}@?UBk@?k@@k@@m@@m@?U@UF{ABm@Bk@Dc@?G@I@IBUTyBDe@Fg@Hc@BQDODOFOFOFMLOLMLOLGJIZQZQZOJE^SLGLKLILILIXSJKHKJKHMFMFOFODOBQBQ@Q@Q@c@Bs@FoC@k@@k@?m@?C?QAU?MA_@Ck@Em@Co@Ao@?W?W?a@@O@o@@a@HcCF}ALkEBi@Bi@BS@SDSBSFQDSFQFQHQPa@Zs@Pe@Ne@FSDSJi@Dk@Bk@?i@?U?}@AwAAm@AU?WCWCUCWCUIm@U{AIm@OeACWCUCWAWCW?WAW?W?]@wAAo@Cm@CUCWKk@Qi@Qi@Ue@KQKOY][[_Aq@YSuAkA]W_Ac@]S{@o@q@_@uAq@a@Qa@Mc@Ic@EuHc@UAEAKCGEGCGGEGEICIAKCK?K?O@]Da@TiD@IF_ADk@Fu@@Q@OJwA@WDm@Ds@Bu@@O@Q@QFwBBs@Ds@Ba@@ODa@JiAB[Ho@DUBUDUFSDQFQHQDI@CJMHMJMf@i@X_@JQJSJSHSTk@DODMFODMFMDMRo@DOFQDODODOL]DOFORk@DQL_@DOL_@f@yARm@Rq@`@kA\\}@X}@t@uBv@cCHUJ[dAaDRi@FSHSHSJQHQJQV_@Z]Z[h@i@h@i@^a@~@aA`AcAVUtA{A|CkDbAoAlCeDdC{CbCyCf@i@R[n@y@p@w@fAqA|@eAJOJMJOHQBEL]Li@X{ANm@n@qCNo@F_@Ha@Jq@Z_CJm@Lk@Ni@V_AZ_ARg@Rg@Re@d@eAZs@JOHM\\g@N[DODODW?IBe@FcBBeABy@Bq@DiBB_AJuCHkCFoBJ_E@_@HmC@QLaD@YJaC?Q?OAG?IGMEEEEMEa@KQEg@Ig@KsAWiAUq@MYGaAQWG_@KYKWMWQUQUUSUKOSWOYWc@_@w@]w@M]GUOi@Ia@EWCQC[Ec@AWAo@?o@@}A@eABoFFwL?yCAqAAa@GgBmAyXGsACUEg@Gg@G_@Kk@K_@Mk@}@gDIa@Qw@Km@OcAEa@Eg@Ce@Ey@?W?a@?c@@o@DgADeAFm@Da@BWF_@DUNi@J]d@yA`F_O~AaFb@oAj@_B^aAf@kAnDeIf@oAPe@Pe@Ps@Li@nA{GZeBTiAxA{HdBkJNy@Fc@Fe@Dc@D_ADwABm@BoALyF@o@?o@?c@Ac@Cc@Em@Cc@Im@Kk@EUGUKa@K_@Sg@]aAqAeD[}@Si@Oi@Ka@Ok@Mk@WmAOy@Oy@Io@Gc@Ec@Ee@Eq@E_A[oG_@kHGmAqBcZGeACy@A{@@]?_@D}@J}AP}B\\uFPiDDaAFy@B_@D[Jw@b@qDDc@@_@?[EWCOGQCGMWQUa@e@`@u@Ta@p@{ARg@Xy@Xy@Pg@Lg@Ng@T}@XqAFa@Lq@XiBVkBFe@hAeI`@sCF_@Jy@|A_Ld@eDd@aDd@gDb@cDp@sEXkBZiB`@}BP_Aj@oC\\}AbAuEpB_Jb@oBv@oDTaAJi@Ja@v@mDz@yDLm@n@uC~FyWlBwIXsAR}@ZiBZiBJi@XiBTiBTkBZsCLuAH_ANaCLkBDw@lAyUJqB`@eI~@cQNsCFgAdBi]XqF|@kQH}AJyB\\mHVsENaB`@mGBk@FkBNkDRoDFoA`@mHNcDHuAXsFFgALkCJiBa@Ee@EqCWg@Ak@Hi@R_@Xc@b@{CvC_A|@e@j@YXMLYPe@NUK]SUOYSe@]w@q@MMOOk@o@_@e@e@q@aCoDWa@aBeCKQk@}@Wa@{BkDaAyAwKsPqDuFwEkHgGmJiAcB{HwLwBaDoKiPcOiU}MuSsBaDg@w@kBsC}C{Ey@oAi@y@Ya@c@k@o@s@[[][_@Y]Y_@U_@Uw@a@uAu@wKeFaD{A_KaFc`@mR_@Wk@_@]][a@[a@a@o@OWUg@Ug@ISIUQi@Ok@ESo@oDw@{Ee@}Cg@cDSmAg@gDw@_FiGia@",
+      "distanceKm": 91.28,
+      "durationMinutes": 90
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "KY 10, KY 9 and US 68",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Northern farm roads from Alexandria to Maysville",
+      "subtitle": "Country lanes and the approach to Maysville",
+      "region": "Northern Kentucky",
+      "roadNotes": "Watch for slow farm traffic over blind crests. Expect a change of pace where KY 10 joins the AA Highway. Check GoKY for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 38.957592,
+          "lng": -84.393279
+        },
+        {
+          "lat": 38.944666,
+          "lng": -84.351487
+        },
+        {
+          "lat": 38.885626,
+          "lng": -84.264882
+        },
+        {
+          "lat": 38.818176,
+          "lng": -84.274948
+        },
+        {
+          "lat": 38.742254,
+          "lng": -84.224934
+        },
+        {
+          "lat": 38.66346,
+          "lng": -84.134681
+        },
+        {
+          "lat": 38.682272,
+          "lng": -84.066686
+        },
+        {
+          "lat": 38.654739,
+          "lng": -83.962206
+        },
+        {
+          "lat": 38.654211,
+          "lng": -83.923574
+        },
+        {
+          "lat": 38.685056,
+          "lng": -83.780048
+        }
+      ],
+      "sources": [
+        "https://greatmotorcycleroads.com/kentucky/",
+        "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Mason.pdf",
+        "https://goky.ky.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "West Main Street in Alexandria",
+      "endName": "US 68 in Maysville",
+      "direction": "either"
+    }
+  }
+]
