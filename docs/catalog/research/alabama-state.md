@@ -118,3 +118,9 @@ Compared both directions with 779 AL 69 and AL 154 inventory records plus the AL
 ### Coffeeville release alignment
 
 Moved the Jackson start onto AL 69 at (-87.896984, 31.521946) to remove the College Avenue and West Cleveland Street approach. This supersedes the trial start. Retained the three shaping pins and separate US 84 return. Both directions cleared the U-turn check. The 86.97 km forward route cleared comparison with 498 live tracks. Maximum offsets were 19.62 m forward and 19.65 m back. Both directions lacked surface codes at 36 of 4,352 samples. The 349-point terrain estimate passed the grade screen. The bridge photo shows a nearby landmark west of the route.
+
+### Lake Guntersville to Scottsboro
+
+The first trace looped through downtown Guntersville. Starting on Lake Guntersville Park Drive removes that detour. Follow [AL 227 toward South Sauty](https://www.lakeguntersville.info/POI/Boat-Ramps/South-Sauty-Creek-Camp/167/) and [CR 67 through Langston to AL 35](https://www.lakeguntersville.info/POI/Boat-Ramps/Langston-Road/228/). The county inventory uses IV0005220095 and IV0000670071. Searching only for route number 67 omitted the first section.
+
+The initial return comparison found two gaps up to 43.66 m from the forward bridge centerline. The [FHWA inventory](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) records separate AL 35 carriageways. Using AL0000350000 outbound and AL0000351000 on return, maximum offsets were 21.24 and 21.14 m respectively. Preserve the dedicated return. No routed U-turns or forward overlap flags against 499 tracks. Surface codes missing at 1,596 of 2,680 outbound samples and 1,747 of 2,678 return samples. Omit percentages. Terrain profile passed the grade screen with 216 samples.

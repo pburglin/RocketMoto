@@ -2500,5 +2500,50 @@
       "distanceKm": 86.96,
       "durationMinutes": 88
     }
+  },
+  {
+    "title": "Lake Guntersville to Scottsboro",
+    "waypoints": [
+      {
+        "lat": 34.347351,
+        "lng": -86.291418
+      },
+      {
+        "lat": 34.519134,
+        "lng": -86.104605
+      },
+      {
+        "lat": 34.582019,
+        "lng": -86.016672
+      },
+      {
+        "lat": 34.658613,
+        "lng": -86.005647
+      }
+    ],
+    "hash": "788d1c745fa133c42c98c24c83db695d22a12b3d0e0b3e319555c2b7e17662ce",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 34.658613,
+          "lng": -86.005647
+        },
+        {
+          "lat": 34.582019,
+          "lng": -86.016672
+        },
+        {
+          "lat": 34.519134,
+          "lng": -86.104605
+        },
+        {
+          "lat": 34.347351,
+          "lng": -86.291418
+        }
+      ],
+      "polyline": "igprEf~|kO^{@p@aBlE_KxBgFHWlF_MhCeGjCeGbAaCt@iBx@gBZs@dAcCjE_Kd@iAtCyG`@_AnA_Dp@uAd@gAVk@b@eA~@uBr@aBbCyFRKvAaDVo@d@_Ad@}@d@}@^o@b@q@p@gAt@iAp@}@nA_BrEqFpa@uf@vBkB`CsBdDoBh@_@r@]XMt@Yt@Sv@QZGVE^Gv@Ix@EV?`@CZ?j@@`@@p@FH@RDhCf@|@HOb@?P@NBNDLPVHJ\\`@j@j@bA~@|@t@DDz@n@z@j@tCfBb@Zb@Vd@ZrCdBb@ZzAnAjBtATRTTTVf@p@rBvC`FrHjAfBb@t@N\\NZX|@Pl@f@nBJ\\L\\L\\PXNXRXr@x@zI|J|HxI|ClDrB|Bh@j@l@h@TTn@b@n@b@p@`@XNr@ZvDzA|ClA`A^fBt@vBx@d@Tp@^p@d@l@f@TTh@n@RVPXnAxBdAlBb@t@f@n@t@v@bC~B`@^nBhBnAhAzAnAtDhC|DtCVPr@\\vHhDr@XhBt@XLXNVPVRj@h@h@n@RVx@lAb@r@r@rANZL\\vApDNZ`@t@d@r@nAbBf@n@t@v@bDdDRTTTx@p@vB~AVNVTTVPX^v@N\\`@v@PXRVxDtEfBrBh@l@|AhBXZn@t@RVrAzAt@v@`@\\XLXJLBh@DZ@~BEhDIh@A\\@nBH\\?Z?nBGtAGzCQv@C\\AZ@ZBZDZFlBh@tAb@jDlAtGvBh@LtAXZJXNVRPZL\\H^VpAp@dExBjMF^bE~UNn@Nn@\\lAL\\f@xA~DtKh@xAfHpRz@rB^v@`@v@b@t@d@p@d@r@f@n@h@l@h@l@fC|BtDbD`@^b@\\hDzCl@f@n@b@tA|@nBjAb@X|BpAjLpGhCtAr@\\r@Vv@TrCv@zBn@r@Tt@Xr@\\VPVPl@f@j@j@h@n@RVb@r@PZdBdDlEfIXh@fA|Bp@rAhA~BnC~FfA`C`BfDdB`DtCfFr@pAlCtEXh@nAxBlAxBrG`Lh@dAVf@P\\n@rA`ClFfElJ\\x@v@dBbCtFTj@dCtFrCpGv@`Br@pAnAzBZd@FL\\f@v@lArBvCXf@nC~D|EbHRVRVTTTRn@n@~ItH|BlBpBdBx@v@f@^dInH\\Xf@d@xEfERTNRTb@^x@FNFJ^x@NXHLFJNd@lEjJnC|FJRN\\`BhDdA~BVh@L\\J^H\\H^H`@NbB@~@?~BAbD@t@AfBCdPAt@?dB?J?hAAhB?xD@dA@p@@r@?PLr@BPL\\L\\PZPXTVTTVPXPXLxB|@TFnAh@nAb@hDrAb@Rp@TpCfA`MxE`Bl@^NtBx@lAh@d@VjAp@~AhAb@\\`@\\ZZd@d@TT|@fAdAvAxChEPZRTjV|]BBlBrC~J|NpF|HTVtA|@jAj@XJZJf@LXFL@B@x@Hh@BlCB^?\\@H?h@FjCh@XHzAf@nAf@p@\\l@d@VXn@|@r@nAZf@f@p@\\b@`@\\VPNFXLb@RhCrAt@^NNDDRVfAfBZ^h@v@|@~Av@dB`AxAhApArC`DlAjApAdAn@`@hKtFdGlDnAdAvE|DXVfFfFPRv@x@fArA`AvAZd@R^\\p@NZHNx@bBx@`Bz@|ABDvA~B\\b@TRXNXJ`@L|@XnBd@|@VZLf@TpAbA`AvAv@bBx@`Bt@xADHv@~A~@zAfApA~CjD|@fAlAnBNTRVTTb@ZlDtBjAv@tD~B|AdAZRVN|@d@NHxAn@pAbAlDdHhEjGpEfFJLrE|FdAtAlAjApA`AdArAx@`Br@fBL^Lb@Nf@r@fBjBjEzCrHn@fBNXXn@T\\JLTVjF~E~EhF^b@`@b@pA|Ap@x@NXL^Lr@JbA\\rBVh@TVVRpBhAtA~@|AjAbIxG~AhAxAt@r@Vf@Nh@Jx@HbB?`BAjCE~EKjBEx@Ax@Bb@FD@f@Lf@Tb@Vb@\\^^\\d@PXVj@z@tBzE~L^`ApFlNbAfCtAjDl@`BbHnQ^bA|@rBZf@Zd@TV`@\\`@^lAhAn@|@RVPZPX|E|HZd@^b@TTVRVPnAf@pAZtCn@dGlARFlDr@zBd@bANh@DZ?h@?ZCj@Gf@Of@Of@SnB}@bQ}HlCmAXMDAr@[`@QZOVKNIZIZGZAh@@f@JLDXLb@XrAdA~@v@NL~BjBzIbHzNlLvFjErA~@xAt@zAl@|Af@vAr@pAbAl@f@b@\\pAfAbItGVR|@j@hAp@lAj@r@ZbAZt@TpAZLB~G|Al@Nn@NrDz@LD`E|@dAP`BTpBNx@BvDDfACzCMvAGv@Cl@C`@CxAGlBIbBI`BQ`Bc@xAs@pAeAlMmMjAmARW\\e@d@q@|BiFx@wBxB{FN]Ti@Zg@`@k@TWXW`@]XOp@_@f@Ut@Uf@Mx@Kr@CnBUxAK|AGNAj@Eh@Bh@DXFh@PlAh@f@PL@NDZ@\\?ZAzCQv@?x@Dv@Fv@NbARv@TpIbC~A`@h@JLBx@FzCP`BPZFf@Jh@Nf@Nr@Zd@Tp@`@b@Z`@\\j@h@`FjFxEtF|B|CpAdBlDbF^`@`@^d@XXLh@NRDF@ZDZBj@Bh@@h@@ZBZBh@HXH??j@H|Bp@~GfB|Ad@b@Vn@d@f@n@b@r@Zz@T|@L`A@bAItBmA`IGXmAzIIvB@vBJvBx@jM@PLpADd@F\\FXH^L^DHR^\\d@LJRPXPXNXJZFZDh@FZDh@Fh@Hf@Lt@Tp@Zd@XNLPN^`@RVZd@Xh@\\x@Pl@T|@fBrIb@lBPn@Tj@P\\DJRVTVTRh@\\hFfD`Av@NJjAjAf@h@`@f@`AvAzAlCvAvCpAvCjDxHhAbCr@dBn@fBj@jB`@nBz@bFPjANbAj@bDJ^J^lCjJnA`EnAlEj@pB`@vAh@hBRp@`AxCXf@RVb@\\XPXLf@RpCfAZFh@D\\?h@CZEh@Eh@@ZFXJVL`@\\JHt@x@^`@NXL\\DNJp@L`AH^J^F\\B^E^MX[f@_@x@cAtCSl@Qp@EZQvAc@nBI\\G`@@d@J^L\\F\\A^I^M\\M\\G`@?P?r@Ep@E`@CLG`@I^I`@E`@?b@BbA@`@Ep@?P@b@H`@L\\J^F^LrALh@R\\VVn@d@b@XVRRVBFJRH\\F^Dx@HjBFfAHvBF|@@f@JtBVlFRnFHdA@DBh@XrBNn@T~@n@fBP^Td@lAnBx@`ATVhDzCp@j@nB`B|CnC\\`@Zd@NZTj@Pl@^|ALp@t@`EF^Dp@@bA?jDBfBFbAJr@ZnAn@fBNn@L~@Fp@XjFPtBBPH^Pl@BLVl@RZRVn@f@~@d@hDtAXLVNRTRVLT@BRj@ZnADNFLHLHJVRh@Rj@@ZCh@Gh@AJ@N@ZDt@RhBf@d@Pb@XTRRVNXRl@Nl@Hp@@n@Ap@O`AgAnCy@~AQn@G`@A`@Bb@F`@L^NZRV^`@p@l@zGhGbA|@fC|BNLNPTVRXXf@Rj@Pn@Lp@Dr@PrGDr@H`A@HTjBl@rEPpAZxCJz@fAfJ^`DPzAD~@@`@N~BT~DFbAHdABj@@d@@h@@p@?TEnBCbAEdAIpAIfAIp@E\\c@dD[`CqAtJe@pDq@lF]xCe@lD",
+      "distanceKm": 53.52,
+      "durationMinutes": 70
+    }
   }
 ]
