@@ -1,0 +1,27 @@
+# RM-004 · Indiana motorcycle shortlist
+
+Rider reports identify road candidates. Agency and operator sources cover dirt bike access. No trail network mileage is assigned to a proposed circuit. Rank favors scenery, distinct corridors and documented motorcycle access. Endpoints are proposals pending track review.
+
+| Rank | Ride and source | Proposed endpoints | Open check |
+| --- | --- | --- | --- |
+| 1 | [White River and SR 450](https://www.motorcycleroads.com/motorcycle-roads/indiana/indiana-sr450) | Bedford at SR 158 via Williams to Shoals | Check Dover Hill turns and avoid covered bridge spur. |
+| 2 | [Brown County](https://www.motorcycleroads.com/motorcycle-roads/indiana/the-nashville-brown-county-loop) | Nashville via Salt Creek, Gatesville and Clay Lick roads back to Nashville | Check current pavement and Old SR 46 turn. |
+| 3 | [Ohio River](https://www.motorcycleroads.com/motorcycle-roads/indiana/southeastern-indiana-ohio-river-run) | Aurora via Rising Sun and Vevay to Madison | Resolve missing highway instruction after Rising Sun. End before inland leg. |
+| 4 | [Interlake single track](https://www.in.gov/dnr/state-parks/files/outdoor-recreation/or-Interlake_SingleTrackMap.pdf) | Lynnville staging at 200 E State Road 68 back to staging | Check single-track markings, shared users and legal return. |
+| 5 | [McCormick’s Creek](https://www.motorcycleroads.com/motorcycle-roads/indiana/southern-indianas-hwy-43) | Spencer near park entrance to SR 54 on SR 43 | Confirm junction and safe stopping point. |
+| 6 | [Sugar Creek](https://www.motorcycleroads.com/motorcycle-roads/indiana/west-central-indiana-hwy-234-sugar-creek-canyon) | North Salem at SR 236 and SR 75 via SR 234 back to town | Check canyon roads and park entries. |
+| 7 | [Dunes corridor](https://www.motorcycleroads.com/motorcycle-roads/indiana/us-hwy-12-through-the-indiana-dunes) | Portage at SR 249 to Michigan City via US 12 | Correct rider’s westbound instruction. Destination is east. |
+| 8 | [Redbird](https://www.in.gov/dnr/state-parks/parks-lakes/redbird-state-recreation-area/) | Dugger staging at 15470 W County Road 350 N back to staging | Verify signed dirt bike trails and reclamation closures. |
+| 9 | [Lake Monroe](https://www.motorcycleroads.com/motorcycle-roads/indiana/the-old-sr-37-to-route-446-run) | SR 46 at SR 446 to Freetown via Heltonville and SR 58 | Check causeway and eastbound turn. |
+| 10 | [Morgan–Monroe](https://www.motorcycleroads.com/motorcycle-roads/indiana/morgan-monroe-loop) | Morgantown via SR 135 and New Unionville to Morgantown | Reconcile old SR 37 junctions with I-69 construction. |
+| 11 | [Lost River country](https://www.motorcycleroads.com/motorcycle-roads/indiana/highway-150-between-shoals-and-paoli) | Paoli to Shoals via US 150 | Pin town turns and avoid SR 450 overlap. |
+| 12 | [Wabash country](https://www.motorcycleroads.com/motorcycle-roads/indiana/lafayette-to-battle-ground-to-delphi) | West Lafayette near Purdue via Battle Ground to Delphi | Check River Road turns and bridge access. |
+| 13 | [Brown County approach](https://www.motorcycleroads.com/motorcycle-roads/indiana/franklin-to-nashville-indiana) | Franklin at US 31 and SR 44 via Nineveh to Nashville | Screen against Salt Creek circuit before accepting both. |
+| 14 | [Bass Lake](https://www.motorcycleroads.com/motorcycle-roads/indiana/route-10-to-kerstings-harley-and-motorcycle-museum) | SR 10 south of Bourbon via Culver to North Judson | Verify US 35 concurrency. Exclude museum spur. |
+| 15 | [Farm bends](https://www.motorcycleroads.com/motorcycle-roads/indiana/winding-route-in-2) | Valparaiso via Westville to La Porte on SR 2 | Check US 421 transition and urban approaches. |
+
+## Access checks
+
+[Interlake](https://www.in.gov/dnr/state-parks/parks-lakes/interlake-state-recreation-area/) and [Redbird](https://www.in.gov/dnr/state-parks/parks-lakes/redbird-state-recreation-area/) explicitly accept dirt bikes. Indiana DNR lists sunrise-to-sunset use subject to closures, $15 daily per ORV including entrance or $95 annual trail use. A general annual entrance pass alone does not cover riding. Indiana vehicles require registration or street licensing. Check the separate $20 provision for unregistered out-of-state ORVs, which gives no county road rights. Confirm helmet rules and access at each gate.
+
+Before import, compare both directions with live tracks, independently confirm every road and trail segment, check closures, surface and vehicle rules, secure two licensed photos per ride and test map, GPX, offline and navigation handoffs. No imports approved.

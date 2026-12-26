@@ -1,0 +1,38 @@
+# Nationwide ride research · RM-004
+
+The [baseline](us-coverage-455.md) covers all 50 states. These 30 states had no public track. Each linked shortlist ranks 15 proposals. The rankings reflect editorial judgment. An entry may be replaced if access, overlap, track quality or photo licensing prevents publication.
+
+Ranked proposals alone do not establish public access. Verify motorcycle designations on every off-road segment, any permit or staging conditions and current closures before publication. The live links below count only after a successful import and browser verification.
+
+| State and shortlist | Reviewed live entries |
+|---|---|
+| [Alaska](alaska-state.md) | — |
+| [Alabama](alabama-state.md) | — |
+| [Arkansas](arkansas-state.md) | — |
+| [Connecticut](connecticut-state.md) | — |
+| [Hawaii](hawaii-state.md) | — |
+| [Idaho](idaho-state.md) | — |
+| [Illinois](illinois-state.md) | — |
+| [Indiana](indiana-state.md) | — |
+| [Kansas](kansas-state.md) | — |
+| [Kentucky](kentucky-state.md) | — |
+| [Louisiana](louisiana-state.md) | — |
+| [Massachusetts](massachusetts-state.md) | — |
+| [Maine](maine-state.md) | — |
+| [Michigan](michigan-state.md) | — |
+| [Missouri](missouri-state.md) | — |
+| [Mississippi](mississippi-state.md) | — |
+| [Montana](montana-state.md) | — |
+| [North Dakota](north-dakota-state.md) | — |
+| [Nebraska](nebraska-state.md) | — |
+| [New Hampshire](new-hampshire-state.md) | — |
+| [Ohio](ohio-state.md) | — |
+| [Oklahoma](oklahoma-state.md) | — |
+| [Oregon](oregon-state.md) | [US 101](https://rocketmoto.us/routes/3106767f-b1e8-4611-886e-48f6052fd366), [Alsea River](https://rocketmoto.us/routes/8f8664fb-4108-4381-b471-bc3910f09231) |
+| [Pennsylvania](pennsylvania-state.md) | — |
+| [Rhode Island](rhode-island-state.md) | — |
+| [South Carolina](south-carolina-state.md) | — |
+| [Texas](texas-state.md) | — |
+| [Vermont](vermont-state.md) | — |
+| [Washington](washington-state.md) | [Chuckanut Drive](https://rocketmoto.us/routes/976124ca-e884-4660-be06-0409e6f1243f), [Columbia Gorge](https://rocketmoto.us/routes/444dfa96-8f22-48b2-9988-3c44e6b5cfa2) |
+| [Wisconsin](wisconsin-state.md) | — |
