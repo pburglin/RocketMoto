@@ -1,0 +1,106 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "KY 77, KY 715 and FR 245",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Red River Gorge through Nada Tunnel to Sky Bridge",
+    "start": {
+      "lat": 37.814773,
+      "lng": -83.718836
+    },
+    "via": [
+      {
+        "lat": 37.834403,
+        "lng": -83.647179
+      },
+      {
+        "lat": 37.823338,
+        "lng": -83.581217
+      }
+    ],
+    "end": {
+      "lat": 37.817566,
+      "lng": -83.582673
+    },
+    "description": "From KY 11 near Slade, take KY 77 through Nada Tunnel and across the Red River. Turn onto KY 715, then follow Forest Road 245 to the Sky Bridge parking area. The arch is a separate walk.",
+    "accessNote": "Nada Tunnel is unlit and only one lane wide. Use headlights and wait for oncoming traffic to clear before entering. Winter maintenance is limited. Obey gates and posted closures. Check GoKY for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/hills-and-hollers-lee-county-kentucky-motorcycle-ride/",
+      "https://z93country.com/archives/572346/state-news/",
+      "https://goky.ky.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+    ],
+    "photos": [
+      {
+        "title": "Nada tunnel (4943235887) (2).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Nada_tunnel_%284943235887%29_%282%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Nada_tunnel_(4943235887)_(2).jpg",
+        "attribution": "Patrick Mueller from apex, usa",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Nada Tunnel on KY 77 — Patrick Mueller from apex, usa, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "20190627-FS-BC-001 (53199024269).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/20190627-FS-BC-001_%2853199024269%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:20190627-FS-BC-001_(53199024269).jpg",
+        "attribution": "US Forest Service - Southern Region",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Red River Gorge in Daniel Boone National Forest — US Forest Service - Southern Region, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:20190627-FS-BC-001_(53199024269).jpg"
+      }
+    ],
+    "distanceKm": 22.71,
+    "durationMinutes": 32,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "iuxeFti~}NSWi@w@We@Uk@E]AW?[@_AAa@AYCWGg@Ka@IUM[S_@kBgDYk@Qg@K_@Ic@Ge@Cs@AQ?G?S?EBo@Dy@Bk@Hs@d@iDPs@Ro@Xo@d@aAN]L[BKBQ@[?]MyAE_@Eq@Ak@@Y@a@By@BYDSHWLYR]JMFOJ[Pq@Rg@HQVe@HQFUDYF]J]f@aBPw@D[Dy@Fs@^gCB[@QAMGy@Gk@Ew@Ci@?EIwC?U@SBWDSTq@Ni@^uAPo@F[@IBQJeA@[@a@?_@CQGk@Im@COA_@AY@W@KVgABUDkA@o@AUEw@CWAICOMi@k@{AOa@[q@Uc@W]uAyAMQS_@O[Qi@GSCQC]AWAuAG{@MiBMmAOoAMq@aA}Ds@mCe@sBOy@My@UiCOgBCi@Cm@Bk@D_AHkAPkBB_@Bq@?SAaAKkCOiAQeAOm@a@mACMAKCKm@sNIuBBg@@OFq@Dk@?c@CQEWK]EYGO?S@SHSDGJEHCJAn@?T?LANCNCPILIxAoALMHOJW?I@I?OAKCMGYQc@Sc@IUEMCM?I?e@@]?SCUCKEKEIMOKEME[Ii@GGAIICEAM@KBENOXODEDEDOBI@Q?UAWGc@QeACMSm@Mg@Mm@Im@Mo@I[Qk@GMu@mAYi@Ye@q@}@g@k@MQWi@M]Mg@g@{BG_@Km@GWM_@O_@[c@GGMQY[CCaB}Ao@m@MMe@e@_@e@]g@Sa@Ua@kBeDa@o@g@m@q@q@kDuDUWm@m@s@s@q@m@WO}Ao@y@WcBo@sAg@o@WSGSCSAS?W@y@H{@Je@Hs@LsA^WJ]PaAb@qB`AWFSBe@Bm@EOCe@OsAc@uAu@UGQCSAoB?a@AeAIMAQGYMKGIIGKEMCKG_@AKAS@u@AOEMKYEGGISOaC_BOKGOCK?KBWBUj@wDNw@Ru@H]DYB[@_@?]Aq@Cu@Ec@Ca@Ge@G_@Mk@M]KUSc@S[{@qAe@q@k@{@g@_AQ_@Qa@qAyDMc@Ma@Ie@Ic@Ee@@a@?CBe@Hy@XsBDUx@aERkAFe@Dc@N}AFg@H[J[NY^i@BO?KZEB?vAc@VI`Bk@z@_@l@U\\Qp@YhDeBlC{A`@U`@Qf@QpBk@bAW`@Kj@Mf@MPI|@k@b@Q|B{@\\QVQFGLONUVaANuADw@Ds@DcADwC@}@?iBGkFAm@KkBGgBCiAAcAAoB?a@Ey@QcBKwAGmACc@?i@Bq@J}ADc@JaAHo@JoAJuC@m@Aa@C[E[EOCSGUIUMQ]Ug@WUOMOEIGWCQ@I?EBSDMDKDEDGDEJETGTEX?T@nANX@f@@`@CNCREVMv@[RK~@q@bAaAl@q@vAmAJOHOFQBS?S?ICYEYESQg@OWW]s@{@OOOO_@Uw@SkGy@i@EmBEa@EUGe@Mi@Ss@Og@GSEIAo@KKCSESIMGe@Yc@YKKUUKQ[y@OM[O_@QQQMQKSOYUq@OYY[MMe@[c@SSGu@WgA_@UGYKYIm@MWGs@M[Eg@As@BM@]AkAEQCMC_@S_@]WSW]Q[Qe@GQCMOq@_@_BiA}EUoAKq@Go@Gs@C]ASAg@AiBG_DEyCE_ACiA?[Bu@B}@DQF_@DUL[Zw@Rc@\\q@Ra@FQBUBc@@iAAg@ASAOEQEQQ]a@q@y@iAe@k@WYOKa@SMMMUAS?SDSDMLYP_@Rc@N[LUXa@NOb@_@JIXU^UrAy@d@[b@e@LIHC^KDATAJ@R?N@nATj@HN@LCJGRY@EHUR}BPaBNcANc@FWHUFQJOPIXMPEf@OZKNCNA|ATNFB@NFjAx@bBvA\\THBF@FAFEBGBM?OAOCSSkAu@{CYwAEQGo@MoBQoB?AG}@QaCEc@O_AEUAS?S?I@QDQL[z@sAjA_An@c@f@Yj@UTGTCd@ELCfBk@`@K|AGVELEd@UJIxAqAd@]b@_@b@WFCJCPEf@GPAL?bB@N@l@?p@@b@?^DfCh@h@JZBN@f@Ed@Gp@Mv@Yv@_@HEJKpCuCh@g@NONSF[F]Fo@Li@L_@P_@L]Pg@DSDQHYL[JULWDI\\s@DOJa@Fw@FqAHwABqA?[BYFWXy@`AwBHOFSBS@WAa@CQIYIWWq@a@aAOa@c@wAo@{BKSGKSOOGoAc@_@M[Gm@EyH_@WAoBMaAO}AYgAEm@Cm@OSOe@]SQOQKSKSEOIYEUEUESCi@@i@Dc@Js@TaBTqAf@aCL}@LmAHkADm@DSDOJQHIJK^ULG`@Id@Mj@KZCd@@l@FJ@|@NVD`@NTNVP\\T^X`Ar@h@d@TTNLLHJBL?LALEJIJMLQLQLWLWFYBW@[?UAUIk@G]Ea@A[Ae@Aw@?yACaB?OAa@Cg@Eg@K}AEeAKcCI}ACm@?[?YBUBWDUJULUNQLMPORMVMTIVKVItB}@f@ULCJAH?HFFFJL`@r@f@fAr@fBt@rBFRNb@Hv@D`@BVDRJ^FPBF\\l@^x@JPVj@HNFFJDJ?JCjB_AZQPG\\AH@VNPRNRR`@Vh@Rt@Pl@FVFVFPJj@Fd@@`@GnBE~@CXAV@T?JF\\HPFN\\XTPd@^\\X\\VNJPJb@TPHl@PVBV?l@@J@^Nj@\\FBB@B@VBf@?JBJFJFJLHPFVBN@P@RAZIz@A\\@RBRFPHN`@f@NLLPNX@R?VIp@I`A?d@Bb@Df@DT@T@HBV@RBPLx@Px@Dd@BNJJPNb@FPDHHDJJZHl@DTJRLNJH`@Rb@RRF`@HJDNFHJHL@L@PAJCNIHMJWJUDODCDADUIOE_@CyBUKAUBI@g@TKFMDKDMBM@m@?YCMCYIYMMGSQIKQ]Oa@CQASK_BASGaAOkBCSCk@Q{AIg@ESOa@SYMI_@O_@Kk@YMKKM_@u@u@wBK_@COAOAOAKEQEKSUIG]Q]O]Ky@CM?a@Pq@\\KDWDI?KCSMSUeAoAKO[k@g@iAMc@GOK[KYCE",
+      "distanceKm": 22.71,
+      "durationMinutes": 32
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "KY 77, KY 715 and FR 245",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Red River Gorge through Nada Tunnel to Sky Bridge",
+      "subtitle": "A single-lane rock tunnel and forest bends above the Red River",
+      "region": "Eastern Kentucky",
+      "roadNotes": "Nada Tunnel is unlit and only one lane wide. Use headlights and wait for oncoming traffic to clear before entering. Winter maintenance is limited. Obey gates and posted closures. Check GoKY for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 37.814773,
+          "lng": -83.718836
+        },
+        {
+          "lat": 37.834403,
+          "lng": -83.647179
+        },
+        {
+          "lat": 37.823338,
+          "lng": -83.581217
+        },
+        {
+          "lat": 37.817566,
+          "lng": -83.582673
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/hills-and-hollers-lee-county-kentucky-motorcycle-ride/",
+        "https://z93country.com/archives/572346/state-news/",
+        "https://goky.ky.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "KY 77 at KY 11 near Slade",
+      "endName": "Sky Bridge parking area on Forest Road 245",
+      "direction": "either"
+    }
+  }
+]

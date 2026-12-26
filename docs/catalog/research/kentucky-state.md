@@ -42,4 +42,8 @@ OSRM driving, full polyline5 geometry with steps. Both directions checked agains
 - **Rattlesnake** runs west from southwest of London. The [state road inventory](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Pulaski.pdf#page=2) identifies KY 80 Business as the Somerset terminus. End on East Mount Vernon Street just east of that junction. The original endpoint caused a KY 80 and KY 914 bypass on return. Moving the eastern start off the divided approach removed a U-turn. Both directions now stay on KY 192 for 57.16 km across 2,321 points, exact reversal.
 - **Black Mountain** runs from East Main Street at KY 1254 in Cumberland via Benham and Lynch to the Kentucky side of the pass. The mapped gravel parking point snapped to VA 160. Shortened the approach by 53 m. Both directions remain on KY 160 for 18.69 km, 930 points each. One point differs by about 0.88 m. No summit road. The endpoint is a track limit, not a confirmed stopping place. Verify safe parking before release.
 
-All three still need current access, photo and release checks.
+## Gorge and Rattlesnake · December 26, 2026
+
+The [winter notice](https://z93country.com/archives/572346/state-news/) excludes KY 77, KY 715 and Sky Bridge Road from the seasonal gravel-road closures. All three have low winter maintenance priority. The [KY 192 ride guide][guide] covers the paved run through to Somerset. Check [GoKY](https://goky.ky.gov/) and posted restrictions before departure. No real-time opening guarantee. Two licensed photos per ride. KY 192 retained 230 terrain samples. The Gorge profile failed two grade checks, peaking at 20.15% near km 3.74, and is withheld.
+
+Black Mountain still needs parking and access review before release.
