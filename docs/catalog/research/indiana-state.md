@@ -62,3 +62,17 @@ Rank 1 cleared after comparison with [FHWA 2024 HPMS](https://services.arcgis.co
 ### Redbird review · December 26, 2026
 
 Rank 8. The [DNR property map](https://www.in.gov/dnr/state-parks/files/outdoor-recreation/sp-redbird_property.pdf) identifies Trail 6 as 1.75 miles of difficult single track starting behind the main parking shelter. Trail 4 starts elsewhere off Trail 0. The [property rules](https://www.in.gov/dnr/state-parks/parks-lakes/redbird-state-recreation-area/) require marked routes and a motorized trail pass or permit. Confirm current conditions with the property. Hold Trail 6 until the full track and exit can be checked against georeferenced geometry.
+
+### Highway bend review · December 26, 2026
+
+Compared both directions of six tracks with the [FHWA 2024 centerlines](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) using the 20 m sampling and 60 m look distance in scripts/catalog-bends.mjs. Matched centers within 8 m and heading changes within 10°. Excluded centers within 150 m of intersections reported by either routing response. No qualifying sections on US 12, SR 2 or SR 450.
+
+| Highway | Forward km | Return km | Track / FHWA turn | Offset m | Nearest reported junction m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SR 234 | 33.6874 | 25.1023 | 77.7° / 74.8° | 7.1 | 906 |
+| SR 234 | 33.9557 | 24.8340 | 78.0° / 76.3° | 3.6 | 805 |
+| SR 234 | 45.0126 | 13.7771 | 76.7° / 76.5° | 2.5 | 324 |
+| SR 10 | 18.4402 | 42.2126 | 77.0° / 77.6° | 2.0 | 396 |
+| SR 58 | 37.9827 | 18.8301 | 75.3° / 75.6° | 1.7 | 225 |
+
+The first two measurements share one section. Each displayed interval covers the measured center from either start despite small differences between sampled length and routing distance. No difficulty or speed inferred.

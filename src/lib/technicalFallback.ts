@@ -43,6 +43,49 @@ export interface ResolvedTechnicalFallback {
 }
 
 export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
+  // FHWA comparison in docs/catalog/research/indiana-state.md
+  'cd4fbefc-a33f-48dd-bf2a-ee47a3899f3d': {
+    hash: '297b2ad9b9991274fb2d37aeb79c75520a37b6869486c00a295a8540fbfecd80',
+    reviewedDistanceKm: 58.9,
+    sourceUrl: 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0',
+    sections: [{
+      id: 'in-sugar-bend-1',
+      label: 'SR 234 paired bends',
+      description: 'Two heading changes of about 78° each.',
+      startKm: 33.55,
+      endKm: 34.14,
+    }, {
+      id: 'in-sugar-bend-2',
+      label: 'Sugar Creek approach bend',
+      description: 'Heading changes by about 77°.',
+      startKm: 44.89,
+      endKm: 45.22,
+    }],
+  },
+  '874de169-038e-4441-9913-3c8695112ea4': {
+    hash: '3d68f53fc5e21efe0dfdd7c55527306b88d93c02b346291c3b83cb2b4b679908',
+    reviewedDistanceKm: 60.78,
+    sourceUrl: 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0',
+    sections: [{
+      id: 'in-bass-bend-1',
+      label: 'SR 10 bend west of Argos',
+      description: 'Heading changes by about 77°.',
+      startKm: 18.34,
+      endKm: 18.58,
+    }],
+  },
+  '0217e489-bcb6-440b-927f-5b37f4fe1edf': {
+    hash: '773d78bc93f5f6b1e41311c268d471d866fef9d05c498809c6d0de6a21b60296',
+    reviewedDistanceKm: 56.83,
+    sourceUrl: 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0',
+    sections: [{
+      id: 'in-monroe-bend-1',
+      label: 'SR 58 bend',
+      description: 'Heading changes by about 75°.',
+      startKm: 37.88,
+      endKm: 38.11,
+    }],
+  },
   // Idaho Transportation Department comparison in docs/catalog/research/idaho-state.md
   '1c19946e-1bdf-4717-b2b0-e27b3e00888c': {
     hash: '7e588ef93d29e392dafebc8d4088b370806a5803588aed09b82b8bc673934e1e',

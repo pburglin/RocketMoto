@@ -44,9 +44,11 @@ async function download(page, button, sections, sourceUrl) {
   const browser = await (safari ? webkit.launch() : chromium.launch({ channel: 'chrome' }));
   try {
     for (const [id, { sections, sourceUrl }] of Object.entries(TECHNICAL_FALLBACK_DATA)) {
+      const indiana = sections[0].id.startsWith('in-');
+      if (process.env.RM_INDIANA && !indiana) continue;
       if (process.env.RM_IDAHO && new URL(sourceUrl).hostname !== 'gisp.itd.idaho.gov') continue;
       if (process.env.RM_CONNECTICUT && !sourceUrl.includes('/CTDOT_State_Routes_and_Local_Roads/')) continue;
-      if (alabama && !sourceUrl.includes('/HPMS_National_2024_FullJoin_FHWA/')) continue;
+      if (alabama && (indiana || !sourceUrl.includes('/HPMS_National_2024_FullJoin_FHWA/'))) continue;
       if (arkansas && new URL(sourceUrl).hostname !== 'gis.ardot.gov') continue;
       for (const width of arkansas ? [safari ? 390 : 1366] : [390, 1366]) {
         let forward;

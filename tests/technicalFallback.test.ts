@@ -259,6 +259,11 @@ const EXPECTED_IGN_IDS = [
   'fc6d2315-b8f0-4cda-88d0-39189f59be29',
 ];
 
+const indianaIds = {
+  "sugar": "cd4fbefc-a33f-48dd-bf2a-ee47a3899f3d",
+  "bass": "874de169-038e-4441-9913-3c8695112ea4",
+  "monroe": "0217e489-bcb6-440b-927f-5b37f4fe1edf"
+};
 const idahoIds = {
   elkcity: '07404e0c-4551-40ed-8ba1-8b70fcbe536e',
   clearwater: '1c19946e-1bdf-4717-b2b0-e27b3e00888c',
@@ -291,6 +296,7 @@ test('TECHNICAL_FALLBACK_DATA defines only the expected public roads with distin
       ...EXPECTED_ALL_ROADS_ENTRIES.map((e) => e.id),
       ...EXPECTED_NDOT_ENTRIES.map((e) => e.id),
       ...EXPECTED_IGN_IDS,
+      ...Object.values(indianaIds),
       ...Object.values(idahoIds),
       ...Object.values(connecticutIds),
       ...Object.values(alabamaIds),
@@ -936,7 +942,7 @@ test('IGN registers two measured bends per reviewed ride and mirrors offsets fro
   }
 });
 
-for (const [state, ids] of Object.entries({ idaho: idahoIds, connecticut: connecticutIds, alabama: alabamaIds, arkansas: arkansasIds })) {
+for (const [state, ids] of Object.entries({ indiana: indianaIds, idaho: idahoIds, connecticut: connecticutIds, alabama: alabamaIds, arkansas: arkansasIds })) {
   test(state + ' bends match the saved tracks and follow rider direction and units', async () => {
     for (const [name, id] of Object.entries(ids)) {
       const path = new URL('../docs/catalog/' + state + '-' + name + '.json', import.meta.url);
@@ -945,7 +951,21 @@ for (const [state, ids] of Object.entries({ idaho: idahoIds, connecticut: connec
       const distance = draft.distanceKm;
       const entry = await loadTechnicalFallback(id, geometry, distance);
       assert.ok(entry, name);
-      assert.equal(entry.sourceUrl, state === 'arkansas' ? draft.details.surfaceSourceUrl : draft.sources[1]);
+      assert.equal(entry.sourceUrl, state === 'arkansas' || state === 'indiana' ? draft.details.surfaceSourceUrl : draft.sources[1]);
+      if (state === 'indiana') {
+        const centers: Record<string, [number, number][][]> = {
+          sugar: [[[33.6874, 25.1023], [33.9557, 24.834]], [[45.0126, 13.7771]]],
+          bass: [[[18.4402, 42.2126]]],
+          monroe: [[[37.9827, 18.8301]]],
+        };
+        assert.equal(entry.sections.length, centers[name].length);
+        for (const [index, section] of entry.sections.entries()) {
+          for (const [km, reverseKm] of centers[name][index]) {
+            assert.ok(section.startKm < km && km < section.endKm);
+            assert.ok(distance - section.endKm < reverseKm && reverseKm < distance - section.startKm);
+          }
+        }
+      }
       if (state === 'idaho') {
         const centers: Record<string, [number, number]> = {
           clearwater: [25.7927, 16.5939],
