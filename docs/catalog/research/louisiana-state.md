@@ -68,3 +68,13 @@ Both final alignments follow signed state highways and reverse exactly. No dupli
 
 - [Horseshoe Lake Road](../louisiana-horsela.json) uses the [rider account][monroe] for the bends and rough pavement. The Sterlington sign illustrates the destination. The [Black Bayou Lake refuge](https://www.fws.gov/locations/black-bayou-lake-national-wildlife-refuge) photo is identified as off-route near US 165. No refuge paths or gravel levee tracks are included.
 - [Covington to LA 40](../louisiana-bushla.json) uses the western LA 40 turn near Bush. The [guide][la] describes the wider Northshore region. The park and house photos show nearby Covington. Neither is a waypoint.
+
+## Pierre Part, River Road and Vivian · December 26, 2026
+
+Use the ordered anchors in the linked files with OSRM driving, full polyline5 and steps. Compare FHWA HPMS state 22 samples with OpenStreetMap junctions. The northern Louisiana query reached the feature limit, so the samples alone do not establish highway continuity.
+
+- [White Castle to Morgan City](../louisiana-grandla.json) follows the [rider account][swamp] through Pierre Part. Ending at the divided US 90 approach introduced an 88 m return segment on US 90 Business. End at Victor II Boulevard instead. Both directions stay on LA 69 and LA 70 and reverse exactly over 822 points, 61.95 km, zero snap. See [DOTD monitoring near Bayou Corne](https://wwwapps.dotd.la.gov/administration/public_info/projects/home.aspx?key=47) for the heavy truck warning.
+- [LA 415](../louisiana-leveela.json) covers the paved rural portion of the [guide ride][la] from LA 413 to LA 986. It ends north of Port Allen and does not cross the Mississippi into Baton Rouge. Junction anchors on LA 982 and LA 620 caused 16 repeated edges. Interior highway anchors removed both excursions. Exact reversal over 414 points, 34.25 km, maximum snap 2.16 m.
+- [Vivian to Homer](../louisiana-boomla.json) follows LA 2 through the [byway towns](https://boomorbustbyway.com/tour-the-towns/) and continues to the US 79 bypass junction. The initial LA 2 Spur and LA 160 detours caused 27 repeated edges. The revised line stays on LA 2 including signed concurrencies. Forward 933 vertices and reverse 936, each 100.19 km with separate return geometry. Maximum snap 1.49 m. The [Plain Dealing crossing work](https://wwwapps.dotd.la.gov/administration/announcements/announcement.aspx?key=53030) was scheduled for October 26–28.
+
+No repeated edges, U-turns or duplicate flags against 598 tracks at 350 m in either direction. Terrain grade checks passed on 249, 138 and 402 samples respectively. Check Louisiana 511 before riding. Historic and downtown photos illustrate the area without promising site access.
