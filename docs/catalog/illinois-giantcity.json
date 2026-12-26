@@ -1,0 +1,466 @@
+[
+  {
+    "state": "US-IL",
+    "highway": "Spillway Road and Giant City Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Spillway Road to Makanda via Giant City",
+    "start": {
+      "lat": 37.701084,
+      "lng": -89.114525
+    },
+    "via": [
+      {
+        "lat": 37.657418,
+        "lng": -89.098313
+      },
+      {
+        "lat": 37.643904,
+        "lng": -89.162505
+      },
+      {
+        "lat": 37.603083,
+        "lng": -89.188308
+      }
+    ],
+    "end": {
+      "lat": 37.617325,
+      "lng": -89.208143
+    },
+    "description": "Start near Crab Orchard Lake and take Spillway Road south. Follow Grassy Road west to Giant City Road and ride through the wooded park. South Church Road and Baptist Hill Road lead into Makanda.",
+    "accessNote": "Check Giant City State Park hours and closures. Watch for walkers near trailheads. The sandstone paths in the photos are for exploring on foot. Check Getting Around Illinois for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/illinois/the-giant-city-and-tunnel-hill-run",
+      "https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html",
+      "https://dnr.illinois.gov/parks/park.giantcity.html",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Giant City SP 20140809-081.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Giant_City_SP_20140809-081.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Giant_City_SP_20140809-081.jpg",
+        "attribution": "Kbh3rd",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "Sandstone passage on a Giant City walking trail — Kbh3rd, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "Nature trail rockshelter at Giant City.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Nature_trail_rockshelter_at_Giant_City.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Nature_trail_rockshelter_at_Giant_City.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Rock shelter along the Giant City Nature Trail — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Nature_trail_rockshelter_at_Giant_City.jpg"
+      }
+    ],
+    "distanceKm": 21.35,
+    "durationMinutes": 32,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "wnbeFxd|~OPa@R_@R]TYVUVSTOZKXIXEHAPAZ?n@?hSDpEApDA~GAnOA~D?lC?n@?^A^A^E^E^GXG\\Iz@WZK\\OZOPKJGZUZYZYZ[X[n@y@fAaBlDsF~@{ANSBEtM_TnJgOlAoBpEmHfE{G|C_Fz@qApBcDbDiFLSLQLOVSFEJGVMLENEPCTCV?nGDdM?pD?r@?x@AxEBrM?tCBj@?dB@^@`ADXB\\FZHZJXNTRRPj@l@|BpCj@n@TVVRTN^VPFXHXFXBVB|I?|@Ah@?`AAL@P?XAh@?pAAz@@Z@Z@RBZF`@J^L\\Pb@VZXd@^HHvBrBbA|@HF^Vh@\\jAp@f@TJF~B`A~FfC\\NpB|@tAh@r@Xd@Vd@\\^Xd@d@X\\Z`@\\p@Xr@n@xArAdD|@zBZv@Rn@Pf@Pr@Lp@Jp@Hr@XhCLfANr@Np@Tf@Tj@b@l@VZ^`@d@b@lCzBnAdA~@~@r@n@t@v@Zf@Td@Tl@Pp@Jn@Hn@Dx@?l@Cr@Eh@Gl@[jDM~AG|@IjACfAG|CQhKCpBI|EA|CAjBAxAClAAzBErCK|DIpCAf@EhB?tB?tC?nBA`BAfBAtACnCEbCA~@Ez@Gp@Kp@I\\GVSn@Yp@Wd@W^_@`@a@^kA`AiAbA_@b@]b@Yf@Uh@Yp@cCxFUd@Sd@Yp@e@bASj@Ut@Kj@Ib@Gb@Gd@Cl@C~@C`AEvBCz@Et@K`AKr@Op@Kh@Qn@IXUl@[r@uCnGYp@Qh@On@Ij@Ep@Ap@?p@Bl@Hr@Hd@DRJZNh@Xh@Xd@\\^`@`@rBfBtBhBfA~@bAx@b@Zn@b@jAv@jAr@fBbAdAl@^Vb@ZXZV\\LVR`@LXJVH\\FXBPHf@D`@Bj@?zBCzB?dBAbCAhBChFEzDOlNAtB?BAzBfBCB?nB@rEBbPF|D?d@?hB@h@ApF@bF@pDBnD@tTB|DB|@HxARtA\\~@`@dAn@jAbAdAnAnAnBv@rAf@z@hAfB|@~Ah@pA\\lATv@F\\L|@Jz@Fv@Dv@NlELdEJpBNdB\\nBXnA\\hAb@fAdCnGpAdD~B~FnAzCpA`DfAvCv@fBj@lA^l@Zb@n@p@XTn@d@d@Pb@Lv@Pz@DjIPzGDr@@jEDr@FvABj@BbAVp@P^N`@N~@f@x@l@BBb@d@LJFJzBdC|FdGRPn@d@`EdC~Az@jG`D~BfAnCvAhB`Aj@Vn@TAnAApI?\\D`J?h@CVEXGTQZ_@^m@p@e@`@EB[Ro@n@MNOTIPIRERI^Eh@Cb@@\\D^FTd@rBNr@D\\@`@?Z@zC?XAvDCZEPEDIFSJe@Jm@HmInBcJhE{@Z}@PqAL_@@M?K?S?Y?[C_@Gi@M[K[EyAIqFAsGCQBGDEBGHCHCL@tCAr@Gn@Gf@Kh@Ol@}@jDw@|CENGJEFGDKBI@S?Q?K?iAA}@BQD[ROTOXWt@m@pCQ|@Kb@M`@Qb@M\\MZKt@MnAObA",
+      "distanceKm": 21.35,
+      "durationMinutes": 32
+    },
+    "details": {
+      "state": "US-IL",
+      "highway": "Spillway Road and Giant City Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Spillway Road to Makanda via Giant City",
+      "subtitle": "Wooded bends through Giant City State Park",
+      "region": "Southern Illinois",
+      "roadNotes": "Check Giant City State Park hours and closures. Watch for walkers near trailheads. The sandstone paths in the photos are for exploring on foot. Check Getting Around Illinois for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 37.701084,
+          "lng": -89.114525
+        },
+        {
+          "lat": 37.657418,
+          "lng": -89.098313
+        },
+        {
+          "lat": 37.643904,
+          "lng": -89.162505
+        },
+        {
+          "lat": 37.603083,
+          "lng": -89.188308
+        },
+        {
+          "lat": 37.617325,
+          "lng": -89.208143
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/illinois/the-giant-city-and-tunnel-hill-run",
+        "https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html",
+        "https://dnr.illinois.gov/parks/park.giantcity.html",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Spillway Road at Broken Handle Lane",
+      "endName": "Baptist Hill Road at Crackers Neck Street in Makanda",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 437
+        },
+        {
+          "distanceKm": 0.248256,
+          "elevationFt": 447
+        },
+        {
+          "distanceKm": 0.496512,
+          "elevationFt": 449
+        },
+        {
+          "distanceKm": 0.744767,
+          "elevationFt": 436
+        },
+        {
+          "distanceKm": 0.993023,
+          "elevationFt": 444
+        },
+        {
+          "distanceKm": 1.241279,
+          "elevationFt": 444
+        },
+        {
+          "distanceKm": 1.489535,
+          "elevationFt": 434
+        },
+        {
+          "distanceKm": 1.737791,
+          "elevationFt": 436
+        },
+        {
+          "distanceKm": 1.986047,
+          "elevationFt": 461
+        },
+        {
+          "distanceKm": 2.234302,
+          "elevationFt": 454
+        },
+        {
+          "distanceKm": 2.482558,
+          "elevationFt": 432
+        },
+        {
+          "distanceKm": 2.730814,
+          "elevationFt": 417
+        },
+        {
+          "distanceKm": 2.97907,
+          "elevationFt": 416
+        },
+        {
+          "distanceKm": 3.227326,
+          "elevationFt": 414
+        },
+        {
+          "distanceKm": 3.475581,
+          "elevationFt": 414
+        },
+        {
+          "distanceKm": 3.723837,
+          "elevationFt": 425
+        },
+        {
+          "distanceKm": 3.972093,
+          "elevationFt": 462
+        },
+        {
+          "distanceKm": 4.220349,
+          "elevationFt": 496
+        },
+        {
+          "distanceKm": 4.468605,
+          "elevationFt": 514
+        },
+        {
+          "distanceKm": 4.71686,
+          "elevationFt": 560
+        },
+        {
+          "distanceKm": 4.965116,
+          "elevationFt": 574
+        },
+        {
+          "distanceKm": 5.213372,
+          "elevationFt": 579
+        },
+        {
+          "distanceKm": 5.461628,
+          "elevationFt": 557
+        },
+        {
+          "distanceKm": 5.709884,
+          "elevationFt": 549
+        },
+        {
+          "distanceKm": 5.95814,
+          "elevationFt": 533
+        },
+        {
+          "distanceKm": 6.206395,
+          "elevationFt": 535
+        },
+        {
+          "distanceKm": 6.454651,
+          "elevationFt": 566
+        },
+        {
+          "distanceKm": 6.702907,
+          "elevationFt": 576
+        },
+        {
+          "distanceKm": 6.951163,
+          "elevationFt": 573
+        },
+        {
+          "distanceKm": 7.199419,
+          "elevationFt": 578
+        },
+        {
+          "distanceKm": 7.447674,
+          "elevationFt": 584
+        },
+        {
+          "distanceKm": 7.69593,
+          "elevationFt": 591
+        },
+        {
+          "distanceKm": 7.944186,
+          "elevationFt": 597
+        },
+        {
+          "distanceKm": 8.192442,
+          "elevationFt": 559
+        },
+        {
+          "distanceKm": 8.440698,
+          "elevationFt": 524
+        },
+        {
+          "distanceKm": 8.688953,
+          "elevationFt": 516
+        },
+        {
+          "distanceKm": 8.937209,
+          "elevationFt": 516
+        },
+        {
+          "distanceKm": 9.185465,
+          "elevationFt": 491
+        },
+        {
+          "distanceKm": 9.433721,
+          "elevationFt": 473
+        },
+        {
+          "distanceKm": 9.681977,
+          "elevationFt": 507
+        },
+        {
+          "distanceKm": 9.930233,
+          "elevationFt": 503
+        },
+        {
+          "distanceKm": 10.178488,
+          "elevationFt": 494
+        },
+        {
+          "distanceKm": 10.426744,
+          "elevationFt": 502
+        },
+        {
+          "distanceKm": 10.675,
+          "elevationFt": 510
+        },
+        {
+          "distanceKm": 10.923256,
+          "elevationFt": 533
+        },
+        {
+          "distanceKm": 11.171512,
+          "elevationFt": 558
+        },
+        {
+          "distanceKm": 11.419767,
+          "elevationFt": 561
+        },
+        {
+          "distanceKm": 11.668023,
+          "elevationFt": 578
+        },
+        {
+          "distanceKm": 11.916279,
+          "elevationFt": 564
+        },
+        {
+          "distanceKm": 12.164535,
+          "elevationFt": 547
+        },
+        {
+          "distanceKm": 12.412791,
+          "elevationFt": 568
+        },
+        {
+          "distanceKm": 12.661047,
+          "elevationFt": 588
+        },
+        {
+          "distanceKm": 12.909302,
+          "elevationFt": 582
+        },
+        {
+          "distanceKm": 13.157558,
+          "elevationFt": 566
+        },
+        {
+          "distanceKm": 13.405814,
+          "elevationFt": 572
+        },
+        {
+          "distanceKm": 13.65407,
+          "elevationFt": 588
+        },
+        {
+          "distanceKm": 13.902326,
+          "elevationFt": 576
+        },
+        {
+          "distanceKm": 14.150581,
+          "elevationFt": 575
+        },
+        {
+          "distanceKm": 14.398837,
+          "elevationFt": 600
+        },
+        {
+          "distanceKm": 14.647093,
+          "elevationFt": 554
+        },
+        {
+          "distanceKm": 14.895349,
+          "elevationFt": 521
+        },
+        {
+          "distanceKm": 15.143605,
+          "elevationFt": 591
+        },
+        {
+          "distanceKm": 15.39186,
+          "elevationFt": 608
+        },
+        {
+          "distanceKm": 15.640116,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 15.888372,
+          "elevationFt": 625
+        },
+        {
+          "distanceKm": 16.136628,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 16.384884,
+          "elevationFt": 655
+        },
+        {
+          "distanceKm": 16.63314,
+          "elevationFt": 625
+        },
+        {
+          "distanceKm": 16.881395,
+          "elevationFt": 653
+        },
+        {
+          "distanceKm": 17.129651,
+          "elevationFt": 652
+        },
+        {
+          "distanceKm": 17.377907,
+          "elevationFt": 677
+        },
+        {
+          "distanceKm": 17.626163,
+          "elevationFt": 677
+        },
+        {
+          "distanceKm": 17.874419,
+          "elevationFt": 675
+        },
+        {
+          "distanceKm": 18.122674,
+          "elevationFt": 688
+        },
+        {
+          "distanceKm": 18.37093,
+          "elevationFt": 688
+        },
+        {
+          "distanceKm": 18.619186,
+          "elevationFt": 668
+        },
+        {
+          "distanceKm": 18.867442,
+          "elevationFt": 650
+        },
+        {
+          "distanceKm": 19.115698,
+          "elevationFt": 634
+        },
+        {
+          "distanceKm": 19.363953,
+          "elevationFt": 669
+        },
+        {
+          "distanceKm": 19.612209,
+          "elevationFt": 663
+        },
+        {
+          "distanceKm": 19.860465,
+          "elevationFt": 677
+        },
+        {
+          "distanceKm": 20.108721,
+          "elevationFt": 680
+        },
+        {
+          "distanceKm": 20.356977,
+          "elevationFt": 665
+        },
+        {
+          "distanceKm": 20.605233,
+          "elevationFt": 651
+        },
+        {
+          "distanceKm": 20.853488,
+          "elevationFt": 626
+        },
+        {
+          "distanceKm": 21.101744,
+          "elevationFt": 578
+        },
+        {
+          "distanceKm": 21.35,
+          "elevationFt": 468
+        }
+      ]
+    }
+  }
+]

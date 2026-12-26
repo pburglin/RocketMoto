@@ -79,3 +79,11 @@ Both tracks reverse exactly with zero reported waypoint offset, no U-turn maneuv
 Rank 9 remains on hold. IL 102 routing between CH 20 and CH 7 diverts via West 8000N Road. A forced point produced a U-turn. Verify the park section before accepting the loop. Do not infer a legal closure from the routing result alone.
 
 Rank 8 checked December 26. The [Fox Valley Off Road operator](https://www.foxvalleyoffroad.com/) posted a winter closure on December 2, 2026. That dated notice takes precedence over generic open-track language further down the page. Wait for a public open-ride date, then verify the bike-only course and exclude youth sections. Season membership and riding fees are separate.
+
+### Cobden and Giant City · December 26, 2026
+
+Rank 12 closes at Walnut Street and South Fifth in Murphysboro. Take IL 127 south, stay on IL 146 at Jonesboro and use Old Highway 51 through Cobden. Rejected the Bell Hill shortcut, the Jonesboro overshoot and Bee Tree Lane spur. Carbondale differs by direction, including South Oakland Avenue and West Mill Street on the return. Store separate geometries of 86.772 km (1,736 points) and 86.649 km (1,749 points). Retained 349 terrain samples.
+
+Rank 13 covers the first part of the rider account. Use Spillway Road at Broken Handle Lane, Grassy Road, Giant City Road, South Church Road and Baptist Hill Road to the Crackers Neck junction. Removed the campground spur. Ends before the shared IL 127 corridor. The 21.348 km track reverses exactly with 490 points and 87 terrain samples. Photos show walking destinations only. Check [park hours](https://dnr.illinois.gov/parks/park.giantcity.html) and [DNR closures](https://dnr.illinois.gov/closures/currentclosuresofdnrsitesandareas.html).
+
+All four directional checks had zero reported waypoint offset and no U-turn maneuvers or corridor flags against 547 public tracks.
