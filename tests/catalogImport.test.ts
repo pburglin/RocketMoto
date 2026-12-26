@@ -227,6 +227,7 @@ const expectedBatches = {
   'arkansas-ar154.json': { routes: 1, photos: 2, tags: 3 },
   'arkansas-us71.json': { routes: 1, photos: 2, tags: 3 },
   'arkansas-ar309.json': { routes: 1, photos: 2, tags: 3 },
+  'arkansas-ar341.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-co134.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-co139.json': { routes: 1, photos: 2, tags: 3 },
   'colorado-cumbres.json': { routes: 1, photos: 2, tags: 3 },

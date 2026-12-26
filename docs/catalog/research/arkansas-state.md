@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | 1 | [Pig Trail](https://drive.google.com/open?id=1VXHC_VFRL9Pv1Q2JGswRemzHkB8yqH_S) | Ozark to Brashears via AR 23 | Retain the Mulberry River crossing. Exclude the Oark spur. |
 | 2 | [Talimena ridge](https://drive.google.com/open?id=1ioCdRiq0uM2C44qHPqgxQvM5j0U) | Mena to Queen Wilhelmina State Park via AR 88 | Check ridge closures and legal parking before the Oklahoma border. |
-| 3 | [Push Mountain](https://drive.google.com/open?id=15WleHpxTVrmCcYp3XcDczL3WBmY) | AR 14 junction near Big Flat to AR 5 near Norfork via AR 341 | Use only the contiguous southern section. Check White River crossing photos. |
+| 3 | [Push Mountain](https://drive.google.com/open?id=15WleHpxTVrmCcYp3XcDczL3WBmY) | AR 14 junction near Big Flat to Norfork via AR 341 and AR 5 | Use only the contiguous southern section of AR 341. See the Norfork extension below. |
 | 4 | Mill Creek Blue Loop · USFS 2508 | 35.761936, -93.861892 to 35.762320, -93.859977 | Endpoints differ. Resolve the short link to staging without closing the gap automatically. |
 | 5 | [Mount Magazine](https://drive.google.com/open?id=1exB12f1V3gKkI4p0lr7PWOpfzzk7u3Ec) | Paris to Havana via AR 309 | Check park through road and avoid lodge driveways. |
 | 6 | [Scenic 7](https://drive.google.com/open?id=1MrdAQEjTA5G92WKFa-RgMWn7RyU) | Harrison to Jasper via AR 7 and Pruitt | Verify the Buffalo River bridge approach and compare with Grand Canyon tours. |
@@ -64,7 +64,7 @@ On 2026-12-26, compared OSRM driving traces against the [ARDOT on-system invento
 
 All three reverse traces matched point for point. No corridor flags against 472 full public tracks at 350 m tolerance. [ARDOT’s motorcycle feature](https://ardot.gov/wp-content/uploads/2020/10/ARHighwaysMagazine_May2016_web_spreads.pdf) and the inventory support ending Push Mountain at AR 5. Do not join the detached northern section. End Petit Jean at AR 7 in Centerville, before the AR 28 junction. Mount Magazine has a 20.245 km reverse instruction without a route number despite matching geometry. The reverse instruction starts on South Main Street at AR 10 in Havana and changes name straight ahead. ARDOT confirms the junction and continuous AR 309 alignment. The [Paris to Havana motorcycle ride](https://www.motorcycleroads.com/motorcycle-roads/arkansas/from-paris-and-havana-on-the-309) starts farther into Paris. This track begins at AR 109. The [Mena loop](https://www.motowhere.com/maps/route/Mena-Arkansas-Loop) confirms the Oppelo to Centerville section.
 
-Reviewed four Commons landscapes and their licenses for AR 309 and AR 154. Both terrain profiles passed diagnostics with 174 and 178 samples respectively. Push Mountain remains on hold. The two geotagged results within 1 km showed a plant and a nearby bridge without a confirmed connection to the ride.
+Reviewed four Commons landscapes and their licenses for AR 309 and AR 154. Both terrain profiles passed diagnostics with 174 and 178 samples respectively. The initial Push Mountain proposal lacked photos. The two geotagged results within 1 km showed a plant and a nearby bridge without a confirmed connection to the ride.
 
 ## Second mainline review
 
@@ -91,3 +91,9 @@ Compared three additional routes with 477 public geometries. No corridor flags. 
 The [motorcycle ride](https://motorcycleroads.com/motorcycle-roads/arkansas/highway-125) extends beyond Bull Shoals Lake. This version ends at the [Highway 125 Park access road](https://www.recreation.gov/camping/poi/232603), about half a kilometre before the landing. The park entrance is a navigation endpoint. No stopping, turnaround or ferry availability is assumed there. Riders must follow signs for parking. Neither the ramp nor the crossing is part of the GPX.
 
 Reviewed the junction and south landing against [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer). The rejected trace cut across a side lane at the triangular junction. Pin the main intersection at 36.361138, -92.786101, retain the Summit approach to avoid a US 62 shortcut and end at 36.490248, -92.778171. Both OSRM directions matched exactly across 1,133 vertices on AR 14 and AR 125 with no U-turns. All 2,185 ARDOT samples were asphalt (2,026 type 1 and 159 type 5) within 4.55 m of a main lane. No corridor flags against 479 public routes. Terrain retained 176 samples. Two Semipaw images of the lake and cove passed visual and CC BY 3.0 checks.
+
+## Push Mountain and Norfork
+
+The [motorcycle route](https://motorcycleroads.com/motorcycle-roads/arkansas/push-mountain-road) follows the contiguous southern section of AR 341. Extend it 1.11 km south on AR 5 to the [Jacob Wolf House Historic Site](https://www.arkansasheritage.com/arkansas-preservation/properties/jacob-wolf-house). The final pin at 36.210509, -92.286572 stays on the highway. Removed a 7.6 m driveway stub. The historic North Fork Bridge photograph belongs to this added stretch, distinct from the White River crossing on AR 341. Both crossings and the site approach were checked against Esri World Imagery.
+
+Both OSRM directions matched across 1,037 vertices. All 2,154 samples fell within 5.44 m of ARDOT main lanes (30 asphalt, 21 reinforced concrete, 2,103 asphalt overlay). No corridor flags against 480 tracks. Terrain diagnostics retained 174 samples. Verified Skullrik’s house photo and Louise T. Taft’s historic bridge photo against Commons.
