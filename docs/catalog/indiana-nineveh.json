@@ -1,0 +1,606 @@
+[
+  {
+    "state": "US-IN",
+    "highway": "Nineveh Road and Sweetwater Trail",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Franklin to Gatesville via Nineveh",
+    "start": {
+      "lat": 39.46897,
+      "lng": -86.05986
+    },
+    "via": [
+      {
+        "lat": 39.459858,
+        "lng": -86.070504
+      },
+      {
+        "lat": 39.343819,
+        "lng": -86.102844
+      },
+      {
+        "lat": 39.335444,
+        "lng": -86.109301
+      },
+      {
+        "lat": 39.336369,
+        "lng": -86.138038
+      }
+    ],
+    "end": {
+      "lat": 39.261862,
+      "lng": -86.143527
+    },
+    "description": "Leave Franklin south of US 31 and follow the county roads toward Nineveh. Turn west on Beech Tree Road, then follow Sweetwater Trail through the wooded hills to Gatesville Road.",
+    "accessNote": "Look for loose gravel around junctions and bends. The ride ends at Gatesville Road. Plan a stop clear of the intersection. Check INDOT for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/indiana/franklin-to-nashville-indiana",
+      "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Princes Lakes water tower and town hall.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Princes_Lakes_water_tower_and_town_hall.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Princes_Lakes_water_tower_and_town_hall.jpg",
+        "attribution": "Stickman42",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Water tower and town hall in nearby Princes Lakes — Stickman42, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Franklin Farmers Market.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Franklin_Farmers_Market.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Franklin_Farmers_Market.jpg",
+        "attribution": "Missvain",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "Farmers market in downtown Franklin near the start — Missvain, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 29.52,
+    "durationMinutes": 44,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "ax{oFbqglOrDCrA@X@N@TFXNLJvBlB|AnAzGvFNL`DnChA`ApAjAxCnCdApAn@dA~@|Av@dB^dAhAdDHRhA|DVbA@lCLjE`J\\tDJxADbBGtPuAp@Mj@Qn@QzAUjAIxBMdBQzNoAJfUFfL?X@tB@x@Hv@Pb@VVhDlC|CjApJxD`@Pb@FfEC|GAp@?j@?J?p@?PJDJFl@?n@@~F?jB@rA@lBB`@B`@Jb@Nb@^l@JRP\\dB`Dx@vAVVb@BnAAja@?BtFdN@lGF`ABvA@lVD|QE|@?|I?dI?dD?jFA|b@_@v_Am@pLMn@?dDKjCC|DCzBAz@AR?|AAdAAH?N?tDCd@?pAAnAA^?d@AP?xAAjBAjHElKAV?bCAxB?b@?R?pA?fGAf@?nHCjHCrBA~ICzAAfFCp@?vHE|ECP?H?F?J?pNDV?\\?lB@D?dD@D?F?nC?~B?nA?T?|G@bG?hG@`A?b@?pG?B?|D@d@?n@@NDTTHLBd@@nA?bD?z@@bDBfBBd@Fd@J^Xp@PVPPn@d@bF|CtAt@pBdAnBnAXPRLHDZN\\Nr@Vz@PLBD@D@JBdCd@bCh@XHXLRNRNRRd@f@FF`@f@d@h@p@t@b@`@BBVP^THBb@PhAXj@NB@l@L^JFBXNJFVPNLbErD|DlDNLz@b@ZRr@b@tA|@RNRRVXNTNRLRJTJTHVDPDPL|@PjAP|@N^Nl@Hb@Hf@Bl@Ct@Et@C`@Bd@J`@`@h@fAfAFF`@f@PZFVDPNz@DVHf@`A`DP^~@xBbCbErCzEr@hBj@|A|AvDvA~C`@RnCrAdBv@jAHf@BP@~AFTAf@MdBw@|@k@jCyCZoAJYBEHxA@LDDFJDd@BhAMhCApARtENhBhAzGJt@Bb@Ah@EXs@bCOl@CV?|AH|ECjAEd@Gd@s@dDa@xBMr@Gn@?NAVD`@?rAKvAMlAq@tCQ~@WfAk@zCI`@Yr@k@~@Qf@G\\Iv@IbCEf@GVMZi@n@wA`AEBg@`@_@f@_AjBGPi@vAg@|BSrAm@|CMfA?XDp@Nv@L`@`@bADb@HXh@pAZ`@H^Xr@vAvC`@tA~@fEN`@ZZ~Av@VP`@n@H\\?NEhADl@^hBL`AD?FCz@GrDCfADXFf@LVJpMhIvAv@zDzBv@Xl@Pj@L^Hb@FhAHv@FpEArFOv@AxB?zAPl@b@`@fAbAhBl@d@FDz@NfFJ`@@`BYb@KfAWrA[dAWfEGh@FpAPfBd@t@R~@`@tAl@l@Xt@hAZzA~B`Eb@^v@JhK\\tAoApA[nBe@rBu@vAa@lA]hBg@p@Qd@M|@q@JGp@eAr@iB~@wC@G^yArAkFf@{@~@m@|Ao@bBWzBAhF`AbAPx@Br@KfAi@RMzAaAlAYrEBv@OjFgFdBgCpAeArFwBlDsBh@W\\Ox@Up@SrBFxBKvBF~Es@jKaC~AMz@LfHdGlA|@jBf@bLr@nJN|AVjAn@`FvHp@j@`ARJ@nDRbLgA~C?lAVlCh@hDv@xAj@pBtAlBdAbRrJVJx@\\tCfAbBl@pDr@nDZzBRf@N~E~CLBx@Nx@C`J`@|@Db@A`@Qj@q@POZIn@@xAD",
+      "distanceKm": 29.52,
+      "durationMinutes": 44
+    },
+    "details": {
+      "state": "US-IN",
+      "highway": "Nineveh Road and Sweetwater Trail",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Franklin to Gatesville via Nineveh",
+      "subtitle": "From Johnson County farmland to the hills of Brown County",
+      "region": "South Central Indiana",
+      "roadNotes": "Look for loose gravel around junctions and bends. The ride ends at Gatesville Road. Plan a stop clear of the intersection. Check INDOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 39.46897,
+          "lng": -86.05986
+        },
+        {
+          "lat": 39.459858,
+          "lng": -86.070504
+        },
+        {
+          "lat": 39.343819,
+          "lng": -86.102844
+        },
+        {
+          "lat": 39.335444,
+          "lng": -86.109301
+        },
+        {
+          "lat": 39.336369,
+          "lng": -86.138038
+        },
+        {
+          "lat": 39.261862,
+          "lng": -86.143527
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/indiana/franklin-to-nashville-indiana",
+        "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "South 200 East just south of US 31 in Franklin",
+      "endName": "Sweetwater Trail at Gatesville Road",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 761
+        },
+        {
+          "distanceKm": 0.248067,
+          "elevationFt": 757
+        },
+        {
+          "distanceKm": 0.496134,
+          "elevationFt": 745
+        },
+        {
+          "distanceKm": 0.744202,
+          "elevationFt": 743
+        },
+        {
+          "distanceKm": 0.992269,
+          "elevationFt": 742
+        },
+        {
+          "distanceKm": 1.240336,
+          "elevationFt": 741
+        },
+        {
+          "distanceKm": 1.488403,
+          "elevationFt": 752
+        },
+        {
+          "distanceKm": 1.736471,
+          "elevationFt": 741
+        },
+        {
+          "distanceKm": 1.984538,
+          "elevationFt": 735
+        },
+        {
+          "distanceKm": 2.232605,
+          "elevationFt": 728
+        },
+        {
+          "distanceKm": 2.480672,
+          "elevationFt": 739
+        },
+        {
+          "distanceKm": 2.728739,
+          "elevationFt": 732
+        },
+        {
+          "distanceKm": 2.976807,
+          "elevationFt": 737
+        },
+        {
+          "distanceKm": 3.224874,
+          "elevationFt": 737
+        },
+        {
+          "distanceKm": 3.472941,
+          "elevationFt": 736
+        },
+        {
+          "distanceKm": 3.721008,
+          "elevationFt": 738
+        },
+        {
+          "distanceKm": 3.969076,
+          "elevationFt": 741
+        },
+        {
+          "distanceKm": 4.217143,
+          "elevationFt": 741
+        },
+        {
+          "distanceKm": 4.46521,
+          "elevationFt": 746
+        },
+        {
+          "distanceKm": 4.713277,
+          "elevationFt": 747
+        },
+        {
+          "distanceKm": 4.961345,
+          "elevationFt": 751
+        },
+        {
+          "distanceKm": 5.209412,
+          "elevationFt": 750
+        },
+        {
+          "distanceKm": 5.457479,
+          "elevationFt": 750
+        },
+        {
+          "distanceKm": 5.705546,
+          "elevationFt": 748
+        },
+        {
+          "distanceKm": 5.953613,
+          "elevationFt": 740
+        },
+        {
+          "distanceKm": 6.201681,
+          "elevationFt": 728
+        },
+        {
+          "distanceKm": 6.449748,
+          "elevationFt": 732
+        },
+        {
+          "distanceKm": 6.697815,
+          "elevationFt": 750
+        },
+        {
+          "distanceKm": 6.945882,
+          "elevationFt": 756
+        },
+        {
+          "distanceKm": 7.19395,
+          "elevationFt": 762
+        },
+        {
+          "distanceKm": 7.442017,
+          "elevationFt": 761
+        },
+        {
+          "distanceKm": 7.690084,
+          "elevationFt": 761
+        },
+        {
+          "distanceKm": 7.938151,
+          "elevationFt": 760
+        },
+        {
+          "distanceKm": 8.186218,
+          "elevationFt": 773
+        },
+        {
+          "distanceKm": 8.434286,
+          "elevationFt": 801
+        },
+        {
+          "distanceKm": 8.682353,
+          "elevationFt": 791
+        },
+        {
+          "distanceKm": 8.93042,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 9.178487,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 9.426555,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 9.674622,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 9.922689,
+          "elevationFt": 839
+        },
+        {
+          "distanceKm": 10.170756,
+          "elevationFt": 835
+        },
+        {
+          "distanceKm": 10.418824,
+          "elevationFt": 810
+        },
+        {
+          "distanceKm": 10.666891,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 10.914958,
+          "elevationFt": 810
+        },
+        {
+          "distanceKm": 11.163025,
+          "elevationFt": 783
+        },
+        {
+          "distanceKm": 11.411092,
+          "elevationFt": 798
+        },
+        {
+          "distanceKm": 11.65916,
+          "elevationFt": 778
+        },
+        {
+          "distanceKm": 11.907227,
+          "elevationFt": 785
+        },
+        {
+          "distanceKm": 12.155294,
+          "elevationFt": 783
+        },
+        {
+          "distanceKm": 12.403361,
+          "elevationFt": 758
+        },
+        {
+          "distanceKm": 12.651429,
+          "elevationFt": 754
+        },
+        {
+          "distanceKm": 12.899496,
+          "elevationFt": 795
+        },
+        {
+          "distanceKm": 13.147563,
+          "elevationFt": 791
+        },
+        {
+          "distanceKm": 13.39563,
+          "elevationFt": 777
+        },
+        {
+          "distanceKm": 13.643697,
+          "elevationFt": 778
+        },
+        {
+          "distanceKm": 13.891765,
+          "elevationFt": 798
+        },
+        {
+          "distanceKm": 14.139832,
+          "elevationFt": 772
+        },
+        {
+          "distanceKm": 14.387899,
+          "elevationFt": 767
+        },
+        {
+          "distanceKm": 14.635966,
+          "elevationFt": 756
+        },
+        {
+          "distanceKm": 14.884034,
+          "elevationFt": 747
+        },
+        {
+          "distanceKm": 15.132101,
+          "elevationFt": 770
+        },
+        {
+          "distanceKm": 15.380168,
+          "elevationFt": 783
+        },
+        {
+          "distanceKm": 15.628235,
+          "elevationFt": 761
+        },
+        {
+          "distanceKm": 15.876303,
+          "elevationFt": 737
+        },
+        {
+          "distanceKm": 16.12437,
+          "elevationFt": 746
+        },
+        {
+          "distanceKm": 16.372437,
+          "elevationFt": 751
+        },
+        {
+          "distanceKm": 16.620504,
+          "elevationFt": 764
+        },
+        {
+          "distanceKm": 16.868571,
+          "elevationFt": 767
+        },
+        {
+          "distanceKm": 17.116639,
+          "elevationFt": 777
+        },
+        {
+          "distanceKm": 17.364706,
+          "elevationFt": 800
+        },
+        {
+          "distanceKm": 17.612773,
+          "elevationFt": 886
+        },
+        {
+          "distanceKm": 17.86084,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 18.108908,
+          "elevationFt": 886
+        },
+        {
+          "distanceKm": 18.356975,
+          "elevationFt": 911
+        },
+        {
+          "distanceKm": 18.605042,
+          "elevationFt": 900
+        },
+        {
+          "distanceKm": 18.853109,
+          "elevationFt": 916
+        },
+        {
+          "distanceKm": 19.101176,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 19.349244,
+          "elevationFt": 945
+        },
+        {
+          "distanceKm": 19.597311,
+          "elevationFt": 952
+        },
+        {
+          "distanceKm": 19.845378,
+          "elevationFt": 977
+        },
+        {
+          "distanceKm": 20.093445,
+          "elevationFt": 973
+        },
+        {
+          "distanceKm": 20.341513,
+          "elevationFt": 1023
+        },
+        {
+          "distanceKm": 20.58958,
+          "elevationFt": 1034
+        },
+        {
+          "distanceKm": 20.837647,
+          "elevationFt": 1010
+        },
+        {
+          "distanceKm": 21.085714,
+          "elevationFt": 995
+        },
+        {
+          "distanceKm": 21.333782,
+          "elevationFt": 991
+        },
+        {
+          "distanceKm": 21.581849,
+          "elevationFt": 981
+        },
+        {
+          "distanceKm": 21.829916,
+          "elevationFt": 971
+        },
+        {
+          "distanceKm": 22.077983,
+          "elevationFt": 966
+        },
+        {
+          "distanceKm": 22.32605,
+          "elevationFt": 980
+        },
+        {
+          "distanceKm": 22.574118,
+          "elevationFt": 979
+        },
+        {
+          "distanceKm": 22.822185,
+          "elevationFt": 968
+        },
+        {
+          "distanceKm": 23.070252,
+          "elevationFt": 953
+        },
+        {
+          "distanceKm": 23.318319,
+          "elevationFt": 964
+        },
+        {
+          "distanceKm": 23.566387,
+          "elevationFt": 974
+        },
+        {
+          "distanceKm": 23.814454,
+          "elevationFt": 969
+        },
+        {
+          "distanceKm": 24.062521,
+          "elevationFt": 968
+        },
+        {
+          "distanceKm": 24.310588,
+          "elevationFt": 973
+        },
+        {
+          "distanceKm": 24.558655,
+          "elevationFt": 961
+        },
+        {
+          "distanceKm": 24.806723,
+          "elevationFt": 912
+        },
+        {
+          "distanceKm": 25.05479,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 25.302857,
+          "elevationFt": 856
+        },
+        {
+          "distanceKm": 25.550924,
+          "elevationFt": 830
+        },
+        {
+          "distanceKm": 25.798992,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 26.047059,
+          "elevationFt": 800
+        },
+        {
+          "distanceKm": 26.295126,
+          "elevationFt": 771
+        },
+        {
+          "distanceKm": 26.543193,
+          "elevationFt": 748
+        },
+        {
+          "distanceKm": 26.791261,
+          "elevationFt": 732
+        },
+        {
+          "distanceKm": 27.039328,
+          "elevationFt": 731
+        },
+        {
+          "distanceKm": 27.287395,
+          "elevationFt": 709
+        },
+        {
+          "distanceKm": 27.535462,
+          "elevationFt": 697
+        },
+        {
+          "distanceKm": 27.783529,
+          "elevationFt": 700
+        },
+        {
+          "distanceKm": 28.031597,
+          "elevationFt": 697
+        },
+        {
+          "distanceKm": 28.279664,
+          "elevationFt": 687
+        },
+        {
+          "distanceKm": 28.527731,
+          "elevationFt": 676
+        },
+        {
+          "distanceKm": 28.775798,
+          "elevationFt": 690
+        },
+        {
+          "distanceKm": 29.023866,
+          "elevationFt": 673
+        },
+        {
+          "distanceKm": 29.271933,
+          "elevationFt": 660
+        },
+        {
+          "distanceKm": 29.52,
+          "elevationFt": 655
+        }
+      ]
+    }
+  }
+]

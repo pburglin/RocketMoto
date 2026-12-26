@@ -1,0 +1,506 @@
+[
+  {
+    "state": "US-IN",
+    "highway": "Salt Creek Road and Clay Lick Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Salt Creek and Clay Lick loop",
+    "start": {
+      "lat": 39.194779,
+      "lng": -86.202966
+    },
+    "via": [
+      {
+        "lat": 39.24935,
+        "lng": -86.14577
+      },
+      {
+        "lat": 39.255728,
+        "lng": -86.170464
+      },
+      {
+        "lat": 39.247614,
+        "lng": -86.185405
+      },
+      {
+        "lat": 39.202123,
+        "lng": -86.220692
+      }
+    ],
+    "end": {
+      "lat": 39.194779,
+      "lng": -86.202966
+    },
+    "description": "From SR 46 east of Nashville, follow Salt Creek Road north through the wooded valley. Turn west on Gatesville Road, then south on Clay Lick Road. Take Old State Road 46 back to the highway and return to Salt Creek Road.",
+    "accessNote": "Watch for gravel in bends on the county roads. The covered bridge and Ogle Lake are separate visits inside Brown County State Park. Check INDOT for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/indiana/the-nashville-brown-county-loop",
+      "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Brown County Ogle Lake (2982445503).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Brown_County_Ogle_Lake_%282982445503%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Brown_County_Ogle_Lake_(2982445503).jpg",
+        "attribution": "Serge Melki from Indianapolis, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 0,
+        "caption": "Ogle Lake in nearby Brown County State Park — Serge Melki from Indianapolis, USA, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "title": "Portal 023 21 (Brown Cty SP).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Portal_023_21_%28Brown_Cty_SP%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Portal_023_21_(Brown_Cty_SP).jpg",
+        "attribution": "Chris Light",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Covered bridge at the nearby park entrance — Chris Light, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 23.44,
+    "durationMinutes": 35,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "kffnFpocmOyDeCeAuCaAqCkAeCe@eAoAmCsFyOy@}@kF_Fi@_A[}@y@cC_AiBWs@}@}EQ}@sB{G}BiIa@wA]oAeBiE[y@iAqCM[CGaFuLmD_Jy@sBY{@{@wDYoAgEoHm@yAoAwEmA_DcAqBUk@[iAUaBSc@_@WmHaB}Ac@kB_A{FkEaAcBmCaNq@gEaAeCoA}@oPqB_I}B}@]_Ag@o@m@eAgAsHwHaAy@gAEm@Fm@VmAfAcCrCcCfDkAtAiAh@aDlAe@Fe@QSYO}@qAwJ_BsLYaCMW]k@_CoCwByB}ByA}GcEoEsAyEqAo@D{@RcBtAcCpCkB`AgB^m@Jw@J}@FkBDcBGg@G}AUwB{@yAeAaAmA}AgCq@gAUe@Oe@S_AyDkZOsBIqCGcAIs@Ws@a@o@{@m@y@_@yEgBoCy@yE{CsA_@aGv@a@MQc@_@aDGiA@oAL{@X_@^UP_@He@E{@w@aHo@kF]mBCK]}@_@q@eCkDmAcAwAk@s@Aq@XsBtA{@^w@T_Fx@}Dx@eAh@}AjAgB~AqAr@iDz@aAf@q@v@aAbBsCrJm@bBw@tA}@nA[VQDI@_BAa@?mCCNlGJjBJh@Pv@ZbAb@dA~A~BhCtCb@x@Dz@AH_@hCgBrCgAx@]b@[`@Ih@Cn@XdAvA|ADDLl@JpBPlAZt@h@|@zBzCrCdDhAbBlA|BP\\vAlDnBfFZ|A`@rDH`ANx@l@fBfBxDNd@Jb@D^v@dT?TEdCCh@Ev@Mr@Yt@e@p@jAjB`DvDdCpDFJdEnK`AbA|CbExArGd@bA~@b@|Ax@Vv@g@hFDhCl@dCv@~CrDpMb@dANPt@z@vAp@dARzAVh@LbB`@tBNlA\\nAp@T\\p@v@PHtPjHf@d@pC~Dz@f@bDhB|DxB`CZb@PbB|@jA~@~A~AHDb@RbChAhA`ArB`FJRZl@h@b@xEbBvCpAjL|FfD~@fARrB\\bBXlBVjC?bANr@nA`AxAjBpBfAl@zAn@zBdBvBtBvBbCzBdEbBlBvE`D~Av@~A\\fBF`@BtCLP@TFhATvCpBHFrElBxAl@~CzAx@l@d@z@~AxEf@xBd@n@l@`@jBpApA~@|J`LRPNNd@b@`@f@h@v@f@jAn@`C|BvD|@~AfFhFlG|IbDlF~ArBvBrAjCbAxBbA@?hE@nEGHCPGLKVm@l@qCz@cCR]Va@l@u@b@w@b@u@tAaD\\s@h@iAHKFGFCf@@LmC^yJt@wMTeFT{DJuBFyAV}DXiCZgBx@oDp@}BpBgFb@cA",
+      "distanceKm": 23.44,
+      "durationMinutes": 35
+    },
+    "details": {
+      "state": "US-IN",
+      "highway": "Salt Creek Road and Clay Lick Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Salt Creek and Clay Lick loop",
+      "subtitle": "A short circuit through the hills near Gatesville",
+      "region": "Brown County",
+      "roadNotes": "Watch for gravel in bends on the county roads. The covered bridge and Ogle Lake are separate visits inside Brown County State Park. Check INDOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 39.194779,
+          "lng": -86.202966
+        },
+        {
+          "lat": 39.24935,
+          "lng": -86.14577
+        },
+        {
+          "lat": 39.255728,
+          "lng": -86.170464
+        },
+        {
+          "lat": 39.247614,
+          "lng": -86.185405
+        },
+        {
+          "lat": 39.202123,
+          "lng": -86.220692
+        },
+        {
+          "lat": 39.194779,
+          "lng": -86.202966
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/indiana/the-nashville-brown-county-loop",
+        "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Salt Creek Road at SR 46",
+      "endName": "Salt Creek Road at SR 46",
+      "direction": "loop",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 0.249362,
+          "elevationFt": 619
+        },
+        {
+          "distanceKm": 0.498723,
+          "elevationFt": 626
+        },
+        {
+          "distanceKm": 0.748085,
+          "elevationFt": 632
+        },
+        {
+          "distanceKm": 0.997447,
+          "elevationFt": 625
+        },
+        {
+          "distanceKm": 1.246809,
+          "elevationFt": 615
+        },
+        {
+          "distanceKm": 1.49617,
+          "elevationFt": 615
+        },
+        {
+          "distanceKm": 1.745532,
+          "elevationFt": 616
+        },
+        {
+          "distanceKm": 1.994894,
+          "elevationFt": 617
+        },
+        {
+          "distanceKm": 2.244255,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 2.493617,
+          "elevationFt": 631
+        },
+        {
+          "distanceKm": 2.742979,
+          "elevationFt": 631
+        },
+        {
+          "distanceKm": 2.99234,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 3.241702,
+          "elevationFt": 625
+        },
+        {
+          "distanceKm": 3.491064,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 3.740426,
+          "elevationFt": 626
+        },
+        {
+          "distanceKm": 3.989787,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 4.239149,
+          "elevationFt": 639
+        },
+        {
+          "distanceKm": 4.488511,
+          "elevationFt": 647
+        },
+        {
+          "distanceKm": 4.737872,
+          "elevationFt": 646
+        },
+        {
+          "distanceKm": 4.987234,
+          "elevationFt": 631
+        },
+        {
+          "distanceKm": 5.236596,
+          "elevationFt": 634
+        },
+        {
+          "distanceKm": 5.485957,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 5.735319,
+          "elevationFt": 635
+        },
+        {
+          "distanceKm": 5.984681,
+          "elevationFt": 635
+        },
+        {
+          "distanceKm": 6.234043,
+          "elevationFt": 652
+        },
+        {
+          "distanceKm": 6.483404,
+          "elevationFt": 660
+        },
+        {
+          "distanceKm": 6.732766,
+          "elevationFt": 645
+        },
+        {
+          "distanceKm": 6.982128,
+          "elevationFt": 645
+        },
+        {
+          "distanceKm": 7.231489,
+          "elevationFt": 642
+        },
+        {
+          "distanceKm": 7.480851,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 7.730213,
+          "elevationFt": 651
+        },
+        {
+          "distanceKm": 7.979574,
+          "elevationFt": 648
+        },
+        {
+          "distanceKm": 8.228936,
+          "elevationFt": 657
+        },
+        {
+          "distanceKm": 8.478298,
+          "elevationFt": 643
+        },
+        {
+          "distanceKm": 8.72766,
+          "elevationFt": 674
+        },
+        {
+          "distanceKm": 8.977021,
+          "elevationFt": 663
+        },
+        {
+          "distanceKm": 9.226383,
+          "elevationFt": 666
+        },
+        {
+          "distanceKm": 9.475745,
+          "elevationFt": 661
+        },
+        {
+          "distanceKm": 9.725106,
+          "elevationFt": 665
+        },
+        {
+          "distanceKm": 9.974468,
+          "elevationFt": 657
+        },
+        {
+          "distanceKm": 10.22383,
+          "elevationFt": 658
+        },
+        {
+          "distanceKm": 10.473191,
+          "elevationFt": 664
+        },
+        {
+          "distanceKm": 10.722553,
+          "elevationFt": 653
+        },
+        {
+          "distanceKm": 10.971915,
+          "elevationFt": 659
+        },
+        {
+          "distanceKm": 11.221277,
+          "elevationFt": 657
+        },
+        {
+          "distanceKm": 11.470638,
+          "elevationFt": 661
+        },
+        {
+          "distanceKm": 11.72,
+          "elevationFt": 676
+        },
+        {
+          "distanceKm": 11.969362,
+          "elevationFt": 768
+        },
+        {
+          "distanceKm": 12.218723,
+          "elevationFt": 796
+        },
+        {
+          "distanceKm": 12.468085,
+          "elevationFt": 829
+        },
+        {
+          "distanceKm": 12.717447,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 12.966809,
+          "elevationFt": 862
+        },
+        {
+          "distanceKm": 13.21617,
+          "elevationFt": 873
+        },
+        {
+          "distanceKm": 13.465532,
+          "elevationFt": 924
+        },
+        {
+          "distanceKm": 13.714894,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 13.964255,
+          "elevationFt": 948
+        },
+        {
+          "distanceKm": 14.213617,
+          "elevationFt": 921
+        },
+        {
+          "distanceKm": 14.462979,
+          "elevationFt": 904
+        },
+        {
+          "distanceKm": 14.71234,
+          "elevationFt": 884
+        },
+        {
+          "distanceKm": 14.961702,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 15.211064,
+          "elevationFt": 800
+        },
+        {
+          "distanceKm": 15.460426,
+          "elevationFt": 803
+        },
+        {
+          "distanceKm": 15.709787,
+          "elevationFt": 900
+        },
+        {
+          "distanceKm": 15.959149,
+          "elevationFt": 906
+        },
+        {
+          "distanceKm": 16.208511,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 16.457872,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 16.707234,
+          "elevationFt": 735
+        },
+        {
+          "distanceKm": 16.956596,
+          "elevationFt": 719
+        },
+        {
+          "distanceKm": 17.205957,
+          "elevationFt": 705
+        },
+        {
+          "distanceKm": 17.455319,
+          "elevationFt": 695
+        },
+        {
+          "distanceKm": 17.704681,
+          "elevationFt": 685
+        },
+        {
+          "distanceKm": 17.954043,
+          "elevationFt": 674
+        },
+        {
+          "distanceKm": 18.203404,
+          "elevationFt": 673
+        },
+        {
+          "distanceKm": 18.452766,
+          "elevationFt": 658
+        },
+        {
+          "distanceKm": 18.702128,
+          "elevationFt": 653
+        },
+        {
+          "distanceKm": 18.951489,
+          "elevationFt": 667
+        },
+        {
+          "distanceKm": 19.200851,
+          "elevationFt": 652
+        },
+        {
+          "distanceKm": 19.450213,
+          "elevationFt": 644
+        },
+        {
+          "distanceKm": 19.699574,
+          "elevationFt": 636
+        },
+        {
+          "distanceKm": 19.948936,
+          "elevationFt": 638
+        },
+        {
+          "distanceKm": 20.198298,
+          "elevationFt": 639
+        },
+        {
+          "distanceKm": 20.44766,
+          "elevationFt": 612
+        },
+        {
+          "distanceKm": 20.697021,
+          "elevationFt": 611
+        },
+        {
+          "distanceKm": 20.946383,
+          "elevationFt": 606
+        },
+        {
+          "distanceKm": 21.195745,
+          "elevationFt": 607
+        },
+        {
+          "distanceKm": 21.445106,
+          "elevationFt": 600
+        },
+        {
+          "distanceKm": 21.694468,
+          "elevationFt": 602
+        },
+        {
+          "distanceKm": 21.94383,
+          "elevationFt": 638
+        },
+        {
+          "distanceKm": 22.193191,
+          "elevationFt": 610
+        },
+        {
+          "distanceKm": 22.442553,
+          "elevationFt": 607
+        },
+        {
+          "distanceKm": 22.691915,
+          "elevationFt": 611
+        },
+        {
+          "distanceKm": 22.941277,
+          "elevationFt": 610
+        },
+        {
+          "distanceKm": 23.190638,
+          "elevationFt": 613
+        },
+        {
+          "distanceKm": 23.44,
+          "elevationFt": 618
+        }
+      ]
+    }
+  }
+]
