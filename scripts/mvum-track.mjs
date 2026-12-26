@@ -88,6 +88,28 @@ export function reviewMvumTrack(response, identity) {
   return reviewFeature(response, identity, requiredAttributes);
 }
 
+// Flag possible shared approaches without snapping or joining the trail.
+// Keep every plausible interior return, including ambiguous crossings.
+function interiorReturns(points) {
+  const offsets = [0];
+  for (let i = 1; i < points.length; i++) {
+    offsets.push(offsets[i - 1] + haversineKm(points[i - 1], points[i]) * 1000);
+  }
+  const total = offsets.at(-1);
+  const returns = [];
+  for (const endpoint of ['start', 'end']) {
+    const target = endpoint === 'start' ? points[0] : points.at(-1);
+    for (let index = 1; index < points.length - 1; index++) {
+      const loopM = endpoint === 'start' ? offsets[index] : total - offsets[index];
+      // Ignore adjacent sampling noise. These thresholds only select review leads.
+      if (loopM < 100) continue;
+      const gapM = haversineKm(target, points[index]) * 1000;
+      if (gapM <= 2) returns.push({ endpoint, index, gapM, loopM, tailM: total - loopM });
+    }
+  }
+  return returns;
+}
+
 // Compare original source vertices before rounding. A shared encoded vertex
 // does not establish access, direction or permission to close the track.
 export function reviewMvumRoadLink(trailResponse, roadResponse, trailId, roadId) {
@@ -115,7 +137,7 @@ export function reviewMvumRoadLink(trailResponse, roadResponse, trailId, roadId)
   };
   const start = nearest(trail.points[0]);
   const end = nearest(trail.points.at(-1));
-  const report = { status: 'needs_review', start, end, roadSectionM: null };
+  const report = { status: 'needs_review', start, end, interiorReturns: interiorReturns(trail.points), roadSectionM: null };
   if (!start.uniqueEncodedMatch || !end.uniqueEncodedMatch || start.index === end.index) return report;
   const first = Math.min(start.index, end.index);
   const last = Math.max(start.index, end.index);

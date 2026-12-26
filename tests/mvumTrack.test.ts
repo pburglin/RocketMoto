@@ -160,3 +160,27 @@ test('road review rejects highway-only, stale, mismatched and incomplete road re
   assert.throws(() => reviewMvumRoadLink(fixture(), roadFixture(other), identity, other));
   assert.throws(() => reviewMvumRoadLink(fixture(), { ...roadFixture(), exceededTransferLimit: true }, identity, fisher));
 });
+
+test('road audit flags a possible shared approach in either direction without closing the track', () => {
+  const line = [...path, [-81.499, 34.002], [-81.5, 34.001004]];
+  for (const reverse of [false, true]) {
+    const report = reviewMvumRoadLink(fixture({}, [reverse ? [...line].reverse() : line]), roadFixture(), identity, fisher);
+    assert.equal(report.status, 'needs_review');
+    assert.equal(report.roadSectionM, null);
+    assert.equal(report.interiorReturns.length, 1);
+    const hit = report.interiorReturns[0];
+    assert.equal(hit.endpoint, reverse ? 'start' : 'end');
+    assert.equal(hit.index, reverse ? 3 : 1);
+    assert.ok(hit.gapM > 0.4 && hit.gapM < 0.5);
+    assert.ok(hit.loopM > 500 && hit.loopM < 520);
+    assert.ok(hit.tailM > 111 && hit.tailM < 112);
+    assert.equal('polyline' in report, false);
+  }
+});
+
+test('road audit retains multiple interior matches and ignores nearby consecutive samples', () => {
+  const line = [...path, path[1], path[2], path[1], [-81.5, 34.001001]];
+  const report = reviewMvumRoadLink(fixture({}, [line]), roadFixture(), identity, fisher);
+  assert.deepEqual(report.interiorReturns.map(hit => hit.index), [1, 3]);
+  assert.deepEqual(reviewMvumRoadLink(fixture(), roadFixture(), identity, fisher).interiorReturns, []);
+});

@@ -44,3 +44,11 @@ node scripts/catalog-mvum.mjs --road-link docs/catalog/research/mill-creek-road.
 - **Black Oak Ridge 2305B.** The start coincides with 2305 (control 5033.006571) and the end with 2328 (control 55898010602). Both list yearlong motorcycle designations. These are trail junctions, not evidence of staging or a complete loop. [Order 08-10-03-22-139](https://www.fs.usda.gov/sites/nfs/files/r08/ozark-stfrancis/publication/alerts/08-10-03-22-139%20Moccasin%20Gap%202022%20Order%20signed%20with%20map.pdf) addresses horses and pack animals in the horse camp. It does not establish current motorcycle access.
 
 All three remain withheld from publication. No closures were cleared and no staging links were added.
+
+## Interior return review · December 26
+
+The road-link command above now checks both trail endpoints against all interior vertices at least 100 m away along the track and within 2 m geographically. These are screening thresholds. It reports multiple matches without snapping points or inferring connectivity.
+
+**Mill Creek.** The live query found exactly one candidate. The last trail vertex is 0.484 m from **trail vertex 61** as well as road vertex 61. The trail itself measures 259.234 m to that junction and another 41,404.030 m to the end. The apparent missing connection may be a return along the initial approach. Ask the district whether riders should retrace the approach and whether the lot has an authorized entrance to it. Do not append a new trail or assume identical road geometry from equal lengths. The two 62-point prefixes differ by up to 8 m at corresponding indices.
+
+**Parking and Brock Creek.** Checked perpendicular distances to individual line segments, clamping projections to segment endpoints in local metric coordinates. The Mill Creek site point is about 25 m from 1509 but 94 m from the blue trail. The two Zing locations fall about 2 m and 731 m respectively from #40 in the [local trail extract][mv]. This favors the site inventory for further investigation only. At the start of #20 the nearest segment of Liberty Springs 1334 is about 50 m away and #41 remains 109 m away. Sparse vertices do not account for the gap. No cross-country link, parking pin or automatic reversal approved.
