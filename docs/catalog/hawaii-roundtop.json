@@ -1,0 +1,165 @@
+[
+  {
+    "state": "US-HI",
+    "highway": "Round Top Drive",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Round Top Drive above Honolulu",
+    "start": {
+      "lat": 21.308689,
+      "lng": -157.83035
+    },
+    "via": [],
+    "end": {
+      "lat": 21.316511,
+      "lng": -157.818963
+    },
+    "description": "Climb from Makiki through residential bends into the trees. The short ride ends at Nutridge Street, the turn for Puʻu ʻUalakaʻa State Wayside.",
+    "accessNote": "Stay on Round Top Drive past private side roads. Check park hours before continuing through the gate for the city view. Check Hawaiʻi DOT for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/moto-aloha-motorcycle-touring-on-oahu/",
+      "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/3",
+      "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8",
+      "https://dlnr.hawaii.gov/dsp/parks/Oahu/puu-ualakaa-state-wayside/",
+      "https://hidot.hawaii.gov/highways/roadwork/oahu/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "2023-04-22, Puʻu ʻUalakaʻa State Wayside, Honolulu, Hawaii, 022.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/2023-04-22%2C_Pu%CA%BBu_%CA%BBUalaka%CA%BBa_State_Wayside%2C_Honolulu%2C_Hawaii%2C_022.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2023-04-22%2C_Pu%CA%BBu_%CA%BBUalaka%CA%BBa_State_Wayside%2C_Honolulu%2C_Hawaii%2C_022.jpg",
+        "attribution": "Steven Pavlov",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Honolulu and Diamond Head from Puʻu ʻUalakaʻa — Steven Pavlov, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "View towards the Airport from Round Top Lookout (6206065997).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/View_towards_the_Airport_from_Round_Top_Lookout_%286206065997%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:View_towards_the_Airport_from_Round_Top_Lookout_(6206065997).jpg",
+        "attribution": "Daniel Ramirez from Honolulu, USA",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Looking west toward Honolulu airport from Round Top — Daniel Ramirez from Honolulu, USA, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 3.9,
+    "durationMinutes": 6,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "iz`aCtfib]SAI@O@S?S@QBU@Q@_@Ae@E[I[Ic@M{@O}@QaAOaAQMCOEKGMGIIOMQK[Mc@UMKEIAK?IDGFAF?F?D@NDZJb@P\\PXRPFPFV?h@A`@C\\KRGj@c@ZYd@c@PSFOBMH[FMHGRMZQFENOFMLUL_@D]@Y@W@C@EHGHAF?R@RDZDL@N@HAHCDI@KCGIEG?IAMAICKCMEYIe@OQIMGMAGAGBEFCJEVENEVIVMPIFKHMHMDI@G?M?SCMCMCMAK@GDGJCHENELGJIHMDQB_@Da@@q@Ay@MWGSEUKQQc@c@q@e@cAs@aAcAcBaBaBaBcA{@q@o@UOSGMEOCAAA?CAAAAA?AAC?AAC@A?C?A@A@C@A@?@AB?@AJBHBLBHBRJ`@Vr@`@r@b@hAn@rDlBr@\\|@\\b@JX@JAHCPMRSj@u@t@aANa@\\m@TWn@i@VUZYNSHSDMBU@SCQAOIYSa@QYYa@c@g@i@g@]YWQs@m@i@k@yAwAo@q@c@c@m@o@c@g@[_@QYO[Oe@Mk@Ok@Om@Qg@Qc@U_@k@s@o@q@o@y@_@g@_@k@Ue@Oa@Q]GKKKIEGCIAK?UBUFe@Ns@T[FW@C@C@CBCBCBADAPB^Jr@D\\DTAPGN",
+      "distanceKm": 3.9,
+      "durationMinutes": 6
+    },
+    "details": {
+      "state": "US-HI",
+      "highway": "Round Top Drive",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Round Top Drive above Honolulu",
+      "subtitle": "Hillside bends above Makiki",
+      "region": "Honolulu, Oʻahu",
+      "roadNotes": "Stay on Round Top Drive past private side roads. Check park hours before continuing through the gate for the city view. Check Hawaiʻi DOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 21.308689,
+          "lng": -157.83035
+        },
+        {
+          "lat": 21.316511,
+          "lng": -157.818963
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/moto-aloha-motorcycle-touring-on-oahu/",
+        "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/3",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8",
+        "https://dlnr.hawaii.gov/dsp/parks/Oahu/puu-ualakaa-state-wayside/",
+        "https://hidot.hawaii.gov/highways/roadwork/oahu/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Lower Makiki Street junction",
+      "endName": "Nutridge Street junction",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · NASA SRTM, NOAA ETOPO and USGS NED · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 146
+        },
+        {
+          "distanceKm": 0.24375,
+          "elevationFt": 211
+        },
+        {
+          "distanceKm": 0.4875,
+          "elevationFt": 250
+        },
+        {
+          "distanceKm": 0.73125,
+          "elevationFt": 284
+        },
+        {
+          "distanceKm": 0.975,
+          "elevationFt": 362
+        },
+        {
+          "distanceKm": 1.21875,
+          "elevationFt": 379
+        },
+        {
+          "distanceKm": 1.4625,
+          "elevationFt": 445
+        },
+        {
+          "distanceKm": 1.70625,
+          "elevationFt": 507
+        },
+        {
+          "distanceKm": 1.95,
+          "elevationFt": 548
+        },
+        {
+          "distanceKm": 2.19375,
+          "elevationFt": 570
+        },
+        {
+          "distanceKm": 2.4375,
+          "elevationFt": 627
+        },
+        {
+          "distanceKm": 2.68125,
+          "elevationFt": 695
+        },
+        {
+          "distanceKm": 2.925,
+          "elevationFt": 754
+        },
+        {
+          "distanceKm": 3.16875,
+          "elevationFt": 786
+        },
+        {
+          "distanceKm": 3.4125,
+          "elevationFt": 817
+        },
+        {
+          "distanceKm": 3.65625,
+          "elevationFt": 900
+        },
+        {
+          "distanceKm": 3.9,
+          "elevationFt": 956
+        }
+      ]
+    }
+  }
+]

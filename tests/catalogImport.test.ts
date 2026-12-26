@@ -237,6 +237,7 @@ const expectedBatches = {
   'connecticut-marsh.json': { routes: 1, photos: 2, tags: 2 },
   'connecticut-northern.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-shore.json': { routes: 1, photos: 2, tags: 2 },
+  'hawaii-roundtop.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-waimea.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-windward.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-makapuu.json': { routes: 1, photos: 2, tags: 2 },
