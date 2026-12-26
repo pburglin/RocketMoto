@@ -72,3 +72,10 @@ Reproduce with OSRM driving, full polyline5 and steps, longitude,latitude pairs.
 - Eastern highlands begins on the US 60 and KY 32 concurrency in Morehead. It follows KY 32 including shared pavement with KY 7 through Sandy Hook, KY 201 and KY 2565 toward Louisa. Removing a redundant county-line waypoint resolved the one-point discrepancy. Exact reversal over 4,102 points, 104.51 km. Fuel availability unverified.
 - Cumberland Falls follows KY 90 from US 27 to just before US 25W. Removed the turn onto US 25W. Exact reversal over 1,222 points, 32.70 km. Check day-use parking separately from the campground.
 - Ridge Runner follows KY 587 and shared KY 399. The [KY 1209 junction](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Owsley.pdf#page=2) waypoint caused a spur and 15 repeated edges. Endpoint-only routing abandoned KY 587 entirely for KY 11 and KY 30. Two interior points preserve the intended highway. Exact reversal over 1,675 points, 36.95 km.
+
+## River Dragon, Eastern Highlands and Cumberland Falls · December 26, 2026
+
+- River Dragon ends at the mapped KY 1833 terminus in [Buckhorn Lake State Resort Park](https://parks.ky.gov/explore/buckhorn-lake-state-resort-park-7784). Follow posted parking signs. No specific lodge space or service availability assumed. Preserve the separate return around Booneville courthouse.
+- Eastern Highlands follows the [Elliott County road map](https://transportation.ky.gov/Planning/SPRS%20Maps/Elliott.pdf) near Sandy Hook. Fuel availability remains unverified and the ride note advises planning fuel in Morehead.
+- [Cumberland Falls](https://parks.ky.gov/explore/cumberland-falls-state-resort-park-7786) has mapped day-use parking near the falls. The track crosses the bridge on KY 90 without entering a campground or hiking trail. Check GoKY and park notices before departure.
+- Two licensed images per ride. Withheld River Dragon and Eastern Highlands terrain profiles after four and two grade flags respectively. Cumberland Falls retained 132 samples.

@@ -1,0 +1,98 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "KY 11, KY 28 and KY 1833",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "River Dragon from Beattyville to Buckhorn Lake",
+    "start": {
+      "lat": 37.56844,
+      "lng": -83.70715
+    },
+    "via": [
+      {
+        "lat": 37.412446,
+        "lng": -83.53743
+      }
+    ],
+    "end": {
+      "lat": 37.307033,
+      "lng": -83.432028
+    },
+    "description": "Ride south on KY 11 from Beattyville to Booneville. Follow KY 28 through Buckhorn past the log church, then turn onto KY 1833 for the winding approach to Buckhorn Lake State Resort Park.",
+    "accessNote": "Expect tight switchbacks on the park approach. Follow posted parking signs. On the return through Booneville, follow the one-way streets around the courthouse. Check GoKY for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/hills-and-hollers-lee-county-kentucky-motorcycle-ride/",
+      "https://parks.ky.gov/explore/buckhorn-lake-state-resort-park-7784",
+      "https://goky.ky.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+    ],
+    "photos": [
+      {
+        "title": "Buckhorn Presbyterian Church.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Buckhorn_Presbyterian_Church.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Buckhorn_Presbyterian_Church.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 0,
+        "caption": "Buckhorn Presbyterian Church on KY 28 — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Buckhorn_Presbyterian_Church.jpg"
+      },
+      {
+        "title": "Owsley County Courthouse from southwest.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Owsley_County_Courthouse_from_southwest.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Owsley_County_Courthouse_from_southwest.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Owsley County Courthouse in Booneville — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Owsley_County_Courthouse_from_southwest.jpg"
+      }
+    ],
+    "distanceKm": 63.23,
+    "durationMinutes": 68,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "wqhdFt`|}NLj@rA~Gv@fEr@nDNh@HRJRRXHFJFPHRDJ@V@H?^Ej@Ut@[~@WvGgBVOXOTUTWN[L_@H_@d@iCFWDIN_@NSLUn@q@hCaC\\UXOZKRGJA\\Cb@AZA|@?^?\\B^BPDf@N\\NZPb@\\XXNRV\\vAtBhBrCfAdBjAhBp@dAx@pArAtBrAtBnChEvBhD~C|E`CvD`BhChAhBv@lA`@n@jE~GdCzDj@|@bA~AZh@pApBzCxE~AfCd@t@NT~AfCpCjEzDhGhAtArAz@|Al@xAVv@AdC?pBBrFJzFXbFf@`Fn@jCd@hB^`EbAd@P`LtCfCn@dBh@lGdBjDz@fNzDxGfBrFpAbIzA|Dn@vDb@nAPjDVnCVvDPpDPzC@`AH`HLjEDfEGr@InAQrD_AxOqGxEoBrCqAfCcAxCiAdEsBpIuE`P}I~FaDjDkBrUsMxEiCb@QlAg@lBi@rB]`N}@tDQfBGnA@|@D~@JdAR|@TzCeOlEoTr@qD|A_IJe@fCeMZ{AXqAR}@Jc@FYT{@X{@Xy@Xy@\\w@\\u@vDcI\\w@Xu@Vy@R{@N{@H}@F}@@a@@c@?y@C_AG_AQ}BG}@W}DG}@E}@E}@C_AC}@?}@A}@@{@@}@@{@B}@FeABo@Fy@Fy@Fy@bAiK|AoO`BePRuB^yCXyBh@_Eh@_ENcAhB_NTcBb@kDJs@RkBRmBRmBRaCZiEBQXeEXeEFaADg@B_@H}@Fi@BUPeBp@oGNkBL_Bj@yH@]A_@?EEm@CSMoAC_@?S?S@s@Bm@Fo@Lw@Nm@l@_CTu@N[LYZi@TWRSVWTOTOfA]`Bi@`@O^O|@g@\\WZYlC_Cr@k@hAw@`Am@vAy@r@c@r@c@b@W`@Wp@g@^]\\[\\_@LOLOZc@h@u@Xe@Zg@JSVk@Tm@Rm@lAaE^eAHUVm@Vk@JSLSLQZc@l@s@tB_C\\_@X_@X_@Xa@Xa@rAwBb@u@j@aAXc@d@w@Vc@^g@T[JKPO`@Y`@Ub@Qb@ObA]\\OZUXWT]Ne@Ng@rDaORu@Tw@Ts@Vu@Xq@Zq@LWNWR]j@w@^g@`@e@d@]PMf@Yd@]x@g@dEuCf@[h@[~@i@jBcAbCoAtAu@`CmAh@]rAq@h@Wh@YrBcAz@_@\\Oh@Qj@Mj@Ml@Ij@Gj@EvAGh@Aj@Ah@@h@Fh@Hf@LpAZf@Jb@Jb@BNAP?`@K^Q\\Y\\]z@aA^a@`@a@PORO`BiAXSxCuBLKh@a@XYV]R_@Na@Le@Fe@Dg@@g@Ai@Ei@U}BMwAEk@Em@Eo@Co@Aq@EyC@s@@u@NqE@q@?W?YCm@Gm@Ik@Mi@Qg@Ug@Yg@[g@k@_AgA_BgDeFy@sAu@uAYi@Wk@Ui@Si@Oi@Ii@Em@?m@Bm@Fm@Lk@Pi@f@sARi@Pk@FWNm@dA{E^eBPq@Rq@Ro@To@Vo@z@uBj@oA\\s@v@yA`@o@f@q@z@iA^m@l@{@jAgB~@qAl@_AvAuBd@u@Vc@Ng@Lg@Fk@Dm@F{ABo@Fq@Jk@`AkF\\{APk@Pk@JSL]Ra@Ze@LS\\e@LO^c@`@_@`@]b@[d@Wf@Wf@Qh@Oh@Kh@Ij@Ej@Cl@A`A?`A@tABh@Fh@Fh@Jf@Lf@Pd@Rr@^b@TPHd@Nb@Nf@Ld@Hd@Hf@BR@R?dBC|@C|@A`BCd@Ab@Cb@Ib@Ib@O^SXSFE^[^_@^]`@[`@_@`@c@b@[d@[d@Yf@Uh@OTGRERCf@E|@If@Id@Kb@Qb@U^Y\\[\\a@Xa@JSJSHQJUPg@Nk@Jm@Ho@Do@@o@@q@As@MuPAiA?{@@[?WBs@HgABc@ZgBVqARiAhCsMdAwFh@iCr@gDHYH[^oAVs@Ts@bA}Cj@iBJYd@kAVq@d@iAfAeCHUHU@ENe@Lk@Fo@JyBBWFq@DWDW\\{Az@}DrB_JRs@Rs@Tq@Xo@Zo@|@{A^k@\\k@^m@LU^s@r@}A`AwBp@}ATm@`@gAHWHYFWHYt@wDPs@Rs@To@Xm@Zk@^e@bAiAd@]~@cALQh@y@Xi@Vi@`BsDz@mBVi@JUTk@HUPm@FULo@Lm@Jm@Nm@Nm@Rg@Vg@Xa@Xc@\\a@x@_AtA_Bv@aAjBeCfA{Aj@s@P[L]BKFSDc@Bg@Ai@Gk@[gCyAuLYgCIo@Gq@Eq@Eo@Aq@Ao@@q@DaB@q@FcBBcB@s@?q@@cBAq@Co@Co@OaBWmCGm@UoCIo@Q_BKk@YwAKk@Im@Em@Em@Ao@Am@Bq@Bo@^aGLwBNiCDk@@m@@m@?o@?m@Cm@AWAWGm@Go@Ko@Km@EUGUQk@Qg@Qg@Se@g@kAmBeEqBiEYq@Sg@Oi@Kk@Gi@Cm@?m@?k@D}ABm@@k@?i@Ag@Ei@Ge@Kg@Oc@Oc@Oe@Ie@Eg@?g@Bg@HiABa@?c@Ac@Gc@Ka@Q_@UYWUYSYUUWS[e@{@UYWU[Q]KUIYKWMQSKWEk@?SFYLURQTGVAXDZJXLZP\\PvAv@ZP\\NZJZFX@ZCZGx@W\\K`@C^@`@H\\N\\NXRVTRRZRDDRNt@h@PJ^PTFVFd@DL?X@fABz@BZB\\Ft@HV@JAFCNMLKHOHSDKBI?Q?OAOKYGKIK[_@IKIKGMEMGOCOCQAO?Q?c@Ec@Hi@BMBQFQJQd@k@JOVYf@g@j@_@\\S\\Qd@QJEJGHEHIFGJUFY@Y?MCg@?M?MB]BMBKJ[FMHMRWZU\\Qz@a@\\On@GrAId@ChDYb@G~@K\\G^ILELGVSRYP[P_@P]T[VYl@m@PUx@{@JMTYR[R_@P_@FSVy@d@cBV{@Pe@Re@JQHQV]JOd@k@ZYd@]b@Yh@[\\OhBq@\\Ml@O~@Sh@M`BUnCYb@Cd@Ab@Ad@@b@@d@Bd@DfAN`@D`@@`@C^E^M`@Q\\S\\YZ[Z_@Z_@X_@f@o@d@s@Va@NWLYLYL[h@}ANg@DSFSBSDUDg@@S?U?SASEg@Ei@CUEU_@kBKi@UwAIk@Ik@CUEe@C_@CW?MA_@?O@_@?WBYDm@R_BJm@Lm@J]Pk@rA_Ef@wARm@f@wAZw@`@cATg@l@mAnCmFVg@j@qALYRg@Vw@Pk@J[d@aBH]xAiGP{@pAyFRy@HWV{@Vo@JU^u@Na@Ja@Hc@Fe@De@@S@S?UAS?OC]Ee@Ii@Ik@yAaJUyAm@kDIk@CUEUCm@Ei@AWAk@?U?k@Bk@Bk@@UBSHi@Hi@Li@Lg@FSZy@Zy@n@yAPc@Le@Je@NeADe@Be@@c@@aB@E@EBCJGHAZCPCl@MXGv@U\\G\\G`@E`@Cr@C|DGnCGbCElGMd@Af@CpBCnBCb@A`@ED?ZI^M\\Sn@a@~@m@`@U|AeANINIPINEPCNAPA^DNDNFLHNHLJh@f@ZV\\R^R`@L^Jb@HJ?VBd@@d@AhAChAE`@C^EXOTSPY`@y@P[VYVYXW\\S\\O^M^K`@G`@?P?NBPBPDNFNF`@RRNJFj@f@\\VNHLHNDND^FL@N?N?`@ENANEb@I`AW`@Ib@Ib@E`@A`@?P@P@TDvAZ^FL@\\?\\A\\GZMZQt@e@\\OPGJE\\G^C^?|@FZ?LAJALCLEVMVUVYHMHOR_@^cAFOHMJKHKXOh@Mv@OLCt@S\\MZOZOZQZS`Aw@b@g@T[JMR_@JMVYJILKLGLG\\G|@M\\E^G\\K|@W^K`@G`AKrAK`@G^Cn@G^C\\@\\DJDXJJDTNl@b@`@VPLfAf@HDJBJBJ@L@VANAHCVIVMNIPONMfAmAXYNODCz@g@JGHCRGTGXEXCVA\\@H@bANH@L?V?VGNIFCLKFGXa@Zi@zD{GR_@NWLYN]N_@J[L_@J]T{@bAwDH]Ne@Nc@Pc@P_@f@aAN[Zu@HYHYPo@d@oBLg@JYPc@P_@bAmBl@eALWJYH[@EDYBSBSHcAB_@BKBSFYDIJ[FMFI^e@TQTMXKPED?d@AL?XBXFl@LVDTBVARCRGRKJITQNSFIHUBGAKAGCCMGMGMEIEKEIEECIICCKKKUKYGYGYEc@AEA[Go@CQEk@CUG_@ESAKCIGOGMIQKQOYKWCEEOCKEMCQAICUC[?C?S?G?C@M@K@C?CFS@CHOBCJKFGFEJEHCHCJCVE@?z@OTEBAPG@?TMPQ?AJKFMDKFS@O@M@OC[C[AGIOAAEMAACEQUWUAAOMIGKIAAgAw@AAEESMKIAAKIUOa@[e@]OMIEm@e@WSYU_@_@OQKMKOMQEGU_@Q_@O_@EMISESEOI]ESE[CMEa@?GEg@Cq@Am@?i@Bo@Fm@Dk@Jq@Jk@Hc@Lo@Ro@Ja@?A@A??La@La@N[?AR_@N[@AP[V_@RW??@CRU@?@C@ADCJK^_@PO@?DEPMHG??PKHGNI@?HEPIZMLE??LENELE@?ZI@Al@O@?z@U\\Gd@KVC\\E@?@AXAz@G\\C\\A\\A\\C~@C@?\\C@?@???\\E\\E\\G@?BATG@?HCNG@AJELGNIHEVOTO@Ar@g@x@k@@APOHEpA_A@ANKt@i@t@g@d@_@NIb@]VSJK@AVUFG@CJKHKHOPYFMHOFQDM@CDKFUBODSBOBOHy@@m@B}A?C@c@BqA?{AAOGo@Gi@CYMo@GYAIIYM_@CKKYEKIQGMACGMGM]k@s@qAYe@OYU_@AEMQaAgBQ[AAAAc@s@Q]GKGKq@gAOYIMEKa@q@O[Q[M[EIGSCI?CI_@E]AKCU?MA[?c@Bi@BSTaDb@oFBSt@eK@]?k@Ac@AEEWGUCGM[MQS[_AmAOUgAgBc@u@a@u@M[EGGWU{@u@gDK]GQQc@Sa@CEOSc@m@m@w@{@qAQ[QY]o@OWKQQQIIGCMGEAOAUAC?Q@WD]JcAZs@PUD_C`@YDW@I?O?KAKCME_@Qq@a@m@_@_B_ASQOQKQCGGQCKAMC[AWAa@@c@Dc@DOFYJWHONWDGPQROPIDCVGVIfASVGPERIFEHEHIDGFMFWBY?WEWIUMUa@[g@]e@[SKMGUKu@SQGECQKUSOSQYOYs@wAQ_@M[Mc@Mg@SmAQgASiBIi@Y}BOyAQqAWwBEe@y@sGIy@WkBMcAC_@Eq@Ac@@c@Dc@FW@GL[LYJONSTQVQVKVGtBi@NCVED?VAV@RFTHRJRFRBRADAJCFEFGHMLYH]DUFc@Jw@HcADw@Da@Fc@^eBHc@BWD]@M@_@?QAO?KEWGa@Ia@c@cBWgAc@uBIe@Ig@Ig@Go@K_AMuAGgAGwAQoDEgA?KAW@a@?K@K?KJa@DSN[HQLQNONMNOb@YJIPOLOPYJWFSJc@HYHQ@CLOJMDEJGRKd@QXKPEHAZCp@ETCFA\\C^APCVEFCRMNOJSJ[@C?O@Y?YAUGSKWY_@k@e@m@g@m@c@]U_@I]G]Aw@@o@FsAXc@D_@CWO[QUQUEm@J[Fi@H[Vc@N_@@i@Fc@Be@G_@KSM]Yo@i@UGWCYA_@Ei@KSU[Wo@u@QMMCc@C[G_@QQKMSEMEO?O?SJu@DOFKLWPYFIRSHGLEDAJ?H?DBPDNLNNT\\PVPXNPPPRNTJTHVDX@F@pCAzCAtBCvB?hABj@@xAJvAN`@Fv@Lx@NrCn@rAVVDZDx@HfCRlBRl@Bj@D\\A\\Cf@EPEZG\\MpC}@l@Ob@In@IZE\\EPEREPGZOZOVSPOLONOP[P_@HS`@kADIHSPYLQFGTUd@c@^[TUl@g@VQFENIXIVGXCX?XBVFXJTNTPTTFJHJVh@d@jAXl@XZRJN@L?TARKNOLSHWBYAYE[Ww@[w@cE{JKUWu@IWGWKc@Ic@MaA_@_EEu@A]?[Bg@FUHWLWZYTITCV@b@NTN`@\\n@h@h@`@^XVRXLVDL?H?VGPOLSNWDMPk@z@{CJYDKFKFIFGHEJETCTBHBHDHFFHNTJVLXJZH\\D^@\\?NANGZIZYx@K\\g@|AK\\CNCNA\\?^D\\FZJZNVHJFHVNVJh@TXHTDLBJ?L?t@Cp@GJAHCTITKPQPQANGLORGHQHKDUFK@eAFw@FU@a@?IAQAYEc@Ky@UWEMAKAIBEBCBGHCLAH?J@LDHBJHNJNJNNJ`@TVLNFPFp@Tn@Lx@LlBVTDh@J~@PVHv@V|@Vz@Xd@Pz@^`@THBVLRFNFZHRHBBPLLNX`@JTTf@h@hAXr@\\fATn@FNRb@n@jARd@JTRn@Tj@^fAVh@LPLPNJLJRNNJNLLJLNLNLPFLNVHTLVp@~ALXNf@Lj@F^PhA@J@d@@^@j@?r@@p@@L@J@DDPDPLXLRBBX^LPj@v@LRJRJTFTDXD`@@f@@|@?hBAXC\\QjBI~@OtBCVAVCZAn@B|C?`@@ZF`BDtADl@JvARjBHt@Fb@RnBLbAr@lGBP@DDJBJHNHLJJNLNFNBN@NANCNEr@U^KLERCLA\\AZ?V@P@PBPB`@HT@T@NAHCB?LGNIFEPQf@k@LMNK\\WRMNITIzBy@NGNEPCNAJAN@d@HH@T@B?PAJCHEDCNMJQFOBKRy@JYHOBCNQDCLGNGNCL?N@LBLBLHJJd@f@NJHFJHPHPFXHPFjATtB^fAThATr@NNDNFLHHDBDJLJNHVHRFPJNDDJHLH\\NxAd@PDb@LPBN@NCJCBAHG@AJMDMFS@O?U?OAKEYQy@EWCWAO?Q@IBSFSJUJOJMh@o@PMVOPKTKf@Qd@KTGRKPMHGLOd@u@LMJGLGFAHAN?N@`@Fh@LPDRDRFVFTF^FRBTBh@Bx@Bn@B`A@f@@^@L@h@A\\CRCJERGl@[ZMVGPE`BGL?\\C^?RBNDJDDBHHHLFHHTDRBP@R@TAPIh@GZKj@GRIZKZk@lAe@|@Yj@g@t@Yb@y@~@g@n@SZu@dAOTMVEJOb@Mf@G`@Kr@CVE\\SvBIdA?`@?L@VBVBR@FDPFPFNHNHLRZJNVVLJLHFBD@H@P@R?NC`@KPCPAN@JBB@LFJJJJFLDRBR?DAPAFEJIVEH[f@OXIPIRELGXEXAV?X@V",
+      "distanceKm": 63.23,
+      "durationMinutes": 68
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "KY 11, KY 28 and KY 1833",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "River Dragon from Beattyville to Buckhorn Lake",
+      "subtitle": "River bends and a twisting climb to Buckhorn Lake",
+      "region": "Eastern Kentucky",
+      "roadNotes": "Expect tight switchbacks on the park approach. Follow posted parking signs. On the return through Booneville, follow the one-way streets around the courthouse. Check GoKY for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 37.56844,
+          "lng": -83.70715
+        },
+        {
+          "lat": 37.412446,
+          "lng": -83.53743
+        },
+        {
+          "lat": 37.307033,
+          "lng": -83.432028
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/hills-and-hollers-lee-county-kentucky-motorcycle-ride/",
+        "https://parks.ky.gov/explore/buckhorn-lake-state-resort-park-7784",
+        "https://goky.ky.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "KY 11 south of Broadway in Beattyville",
+      "endName": "KY 1833 at Buckhorn Lake State Resort Park",
+      "direction": "either"
+    }
+  }
+]

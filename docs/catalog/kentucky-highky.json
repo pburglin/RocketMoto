@@ -1,0 +1,98 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "KY 32",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Eastern Highlands from Morehead to Louisa",
+    "start": {
+      "lat": 38.18971,
+      "lng": -83.424804
+    },
+    "via": [
+      {
+        "lat": 38.158473,
+        "lng": -83.218192
+      }
+    ],
+    "end": {
+      "lat": 38.11186,
+      "lng": -82.60832
+    },
+    "description": "Start on East Main Street in Morehead and turn onto Christy Creek Road. Follow KY 32 through the hills, sharing KY 7 near Sandy Hook. Stay on KY 32 through Blaine to Louisa.",
+    "accessNote": "Plan fuel before leaving Morehead. Station locations and hours along this rural stretch are unconfirmed. Watch for hidden driveways and farm traffic. Check GoKY for closures before departure.",
+    "sources": [
+      "https://greatmotorcycleroads.com/kentucky/",
+      "https://transportation.ky.gov/Planning/SPRS%20Maps/Elliott.pdf",
+      "https://goky.ky.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+    ],
+    "photos": [
+      {
+        "title": "Main Cross in downtown Louisa.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Main_Cross_in_downtown_Louisa.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Main_Cross_in_downtown_Louisa.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 0,
+        "caption": "Main Cross Street in downtown Louisa — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Main_Cross_in_downtown_Louisa.jpg"
+      },
+      {
+        "title": "Elliott County Courthouse from northeast.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Elliott_County_Courthouse_from_northeast.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Elliott_County_Courthouse_from_northeast.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Elliott County Courthouse in Sandy Hook — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Elliott_County_Courthouse_from_northeast.jpg"
+      }
+    ],
+    "distanceKm": 104.51,
+    "durationMinutes": 97,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "u|ahF~{d|Ny@sBkA{C_@_AaIiSGOqAgD{@{B_DoIm@_BsCaHw@kBg@iAi@gA[k@i@{@q@_Am@w@o@s@u@s@u@m@s@i@o@c@gC{@G]Zg@TWFIdAiA`FsFv@{@NQnCwCZ_@~AeB^c@T]Zg@\\q@Zs@Vs@FSFOZiAPu@XmAd@_Cr@qDNs@VmADUR{@f@sB~@_EFSN]`@y@|AmCTa@P_@Pc@La@Jc@Fe@Da@B_@?a@?WCmA]oJAi@?{@?k@?iBAuHAeC?_@A_@GcAGw@QmAg@yCOiAEg@A]?]@]@]B_@Fe@Fc@Ly@jAwGN_A@GLw@Fu@Be@@e@Ac@Cc@Cc@G_@SiAi@yBcAuDKc@Ie@Ie@Eg@Gw@C}@?g@?e@Bm@Ba@Dc@BIB[He@Jc@Ng@V{@jAgD~AsEd@uAbBuFrCgJ`@wAHY@KBOFWBa@Ba@?a@?c@C[Eg@Ge@Ki@UmAIg@Ii@I{@Ci@EwA?}@BeANeEFuADw@JqAv@sILiB@]^mKBe@De@Fg@Li@La@L_@b@_AfByD`@gAh@}Az@oCXgAVcAJg@ZaBp@oEFe@Fg@Bg@@_@Cq@Cg@Ei@[oBY{BIq@?GEc@Aa@?W?i@Be@De@Fc@j@yC|FyYhA_GDSLs@Hg@Da@De@Be@@c@?e@AiAQgI_@sPCe@Ca@E]Ga@K_@K_@O]Q[QWeCmCgAoAOSQ[O]Mg@I]Eg@Aa@?W@e@FeA`@}GZkFBo@@a@?]?e@Eg@AOG[Ia@Yy@Uk@mAsCa@_AOa@KYI]K]G_@Gi@C]Cs@?k@@_B?gA?o@EsAa@mJSsFQaEWsGI{AKyAGk@Gk@Is@Ie@[}A}@eEWoAUsACKEYMu@Mu@i@uDc@{CE]UwBS{BIsAMiAIe@Ic@M_@Oa@e@}@w@wAQa@M_@Kc@Ia@kAcHk@oDMu@Ii@Oy@cAkGM_AMkAK{@IgACc@?MASAe@CiD?w@?i@AoECkGCuHAqF?aA@a@?S@OB]Ba@Hm@Hc@He@Le@Nc@Nc@Ra@Ta@Va@V_@bB{BhA}Ap@eAb@w@Zg@bJwQ@CdCcFd@}@f@iAVk@Pg@L_@XcAl@aC`@gBBGlAmFv@aDNg@Pc@Re@Ra@f@s@n@}@P]N_@J]Ji@f@cDVsAt@cEp@yD`@wBTeAx@mD^eBPy@Jg@Hq@@K@QBe@@g@?{@BgD?{A@_@Do@B[@EF_@Lk@La@L_@Xy@Vo@Vm@P]^k@JKTYf@a@h@_@b@Wh@YHE^M^K`@GVEpAO|Ju@v@Gx@Ef@@f@B^D^Dv@Nd@JLD^Lj@Tb@Tl@^^VbAv@VPVNXFX@VELENGJIPS\\g@NORONAP@PHLNLTFTNp@HVLTRRVJPB\\B^@x@@r@?RAXCXMRQNSJWXmAJUNORMRGl@MdB[r@Op@Wj@WZOTQRORQPQNULSN]Lc@R{@F[l@wDJ}@De@?_@A]E_@I[MYMUe@o@QWIQK[CMCUAU@]D[H[LWLMLMRMVIRGdAQXGLERMFGHIDKDKDKD[B[A]IyAA[?[@U@UDUTcAP}@Ha@Dc@Bc@@e@Am@E_AEiA?e@@U@_@BUDg@Jc@Tu@`@kAJ_@@MF]@S?QA[AME][qAEYGa@C_@CQCk@CyDAe@Ac@C_@AKCMI_@KWMSUUMIUM_Bo@YMWQSO[YSYS[e@y@a@y@Q]M]I_@G_@C_@@e@@_@BW\\cDFw@?M@[Ck@Ea@QgAs@aDu@{CMm@CSCQ?Q@W@GBMDOHMDGHGHEJEHCdAOTETGNGRMHIJMJQHYBKD]@Y?_@CWAMUqAE_@Ea@?Y@i@Hm@Po@Tw@DMDOF]D[@]A]C[GWMWSQOMSIYIUEaAMi@K_@ISI]Q]UWSq@o@i@i@oC}Cc@i@QW_@q@[u@[s@e@uAO]Q]U_@MSYYkB_BMMOWKYE]?O@MD]JWLWzAkCR_@LYH[D]@[Cc@Ko@[qAG[A]A]@]B]F]LYNWPUZUd@Y|B}@VKl@]TQNQP]L[D_@D]JuBFy@BYDYT{AFe@B]Bw@?g@@_@@MBOHYFMDKHIXQDCJCRCPAV?jBHV?VCRGPKLOFSDU@W?WCYg@kEE]A[@]DYDMHMHINKPGZKTM`@]NSdA{A~D_Gl@y@XUVQZQZMZIVGd@Ez@KfDYXCXGXKTORQTYj@aANWTQPKNIPEd@I^CVGVKVOPOzAuAZWXWhAy@hAu@t@a@j@Yp@YlBo@VOPMLQHSH]Fc@@i@@]BYDGV[bA}@HEHQDMBQ@O?Q?MAQCKGSOe@Ui@OWYm@e@aAc@cAUm@Kq@Ao@@q@XiBLeBHq@D]D[Hq@Do@Bu@Iq@Qo@cAiCYi@]g@m@{@OUUm@Mq@Cu@Hs@Po@Zk@^c@`AeAPQPQPQRORMRMTIVITITGTIRM^a@Ri@Fq@Gw@E[Sw@S{@I]G]I[A]Ay@Js@Tm@Zi@^e@^e@\\e@LSLULWHWFYD[By@A}A?a@A]?c@A[?]@_@BYDOJ_@^c@RMRMTKl@Ul@STKTKRKPOZg@Pm@Jq@D[F[F[F[Rw@JYd@kAJWJWNq@Bs@Is@So@MYKYMYg@mAKUK]IWIm@A[@UDYHYFOJOLMHGRKTGTEj@Ij@KhAMZCp@Kt@IZEXEXAv@Kt@IXEVETETKPMZi@Lq@Jw@F]HYJ[Zs@J[J[FYD_@D]D[F[H[Zm@PWPURWb@q@PYRYPWTSRMTIXGTAX?TD|@NJ@XDT@XCVEVKTKVKVOfAm@dAu@l@_@VOVOTQRQTSPUPUNWPWNYJYJYH]De@AUC[E]K[KWOYQUSUSQg@a@QSOUKYKYI]G_@G_@G_@I_@I[K[MYMWQWQUUSUUWSWUUSWSYQWKWIWGWEYCUCWAWGWGUISKUQQSQUOYM[I]I_@E_@C_@C_@C_@C]C]G_@G[U{@O]M]SYQYSYg@s@QYQ[Q[O[MYM]I_@E_@C_@AI?U?]@YBe@D_@F_@D]D_@H]H]J]N]PYPUVWTQVQVOVQXOXSXMlAs@XQXO`BaA|A_ATORORQRUPUPWNYL[J]J]H_@RaAH_@NaANy@D[ZgB`@aCl@aDLu@z@yEf@qCLq@j@{CToALo@`AmFHe@VyA^mBN}@P}@H_@N_AH_@XcBPaAD]FYFYJy@Hg@VaBJu@Js@@EJo@Fq@Bw@?]AYC]Gw@E_@E[EYE[Ms@So@IWMW[o@OWMWo@mA_AkBMYO[[y@k@wAM]i@yAw@{BO]M_@M]K]M]K]K]S{@I_@G_@G[G_@G]G_@K]W{@m@qAOYOWMYOWMUSk@Em@Hi@V_@^Q`@I^Q^_@Vi@HWJYj@cBl@iBXw@Xu@b@qAVu@JYF[F[B[B]?w@E_@E[G]I[KWMU]a@GC_@WSMSKUOSKSOQQWg@Is@Bq@@MHi@To@LWPYNUPSPSRQHIFGNSNULWHYDYDw@Eu@C]M}@G_@OkAGs@Mm@So@KY]u@MWOYMYK[I[E]C_@@[@]D[FYJYJYLW^o@NWPUNWNWJSBCJWLYHYHYF[F[D[D[D]F{@J{AB_@?]Ks@Oq@_@qAI[G]G[C]A]?]@]B[DO@KFYFYRo@To@JULWHYp@cBXo@b@kAXq@H[F[D]@[?]A]M{AC]?]@]B[Hc@DQJWLUNSPSPQ^a@Ze@Pm@Ds@A]C[G]I[I]K[Ww@e@sAgAgDOq@@m@Ni@Xg@`@a@d@c@PSPSNUNWBKFMJYH[J[F[H]F[Pq@Vg@NSNSNIRMf@Kj@C`A?VATEf@S^c@Xi@Xq@Xk@TW^Yb@WDANEh@Kj@Eh@Ef@Ib@S\\e@Nq@?s@Om@Yi@[g@]k@]i@o@aAMW]k@MUUk@GYAGE]@]Pk@XY`@Ed@Hb@Tb@TVPd@Td@BPWJe@Ck@Qg@Ui@Uo@IWG]GYC[Iw@?]AU?g@?}@@_AB_A@a@DeBBk@?a@BcA@k@?W@c@@c@?a@@a@B_@@_@B_@D_@F[LYNYLULULWHYFYB[?]?[C]E[E[C[C[?u@Ls@Zi@PQRMTKTITKfA_@fAa@p@UlAc@XMXMXOr@_@p@_@fAs@xCcBp@a@PK^WVQVSl@i@j@i@TS~@}@jBcBf@c@f@c@t@k@`@Yz@i@d@g@Li@Di@?e@`@CVCVEXE~Ag@`A]XI\\IXIp@G\\?d@?^?VB\\DVFTFVHVJ`@NVNPLZTVTVTPRJLZ`@lAbBpAzAb@f@X\\VZf@p@RVX`@HNNZLZNZh@nABFn@~A|@tBn@~AFNh@pA`@~@P^P\\R\\HLJNRZVXVVVVXTXTZRZPZP\\L\\L^JTDHB~@PbAN`Ft@jNrBfHhA`AN`@F^H^J^L`@N^P\\RZRZVZVXVJLJLX\\T\\T\\T`@R`@d@dARb@f@fAd@fARb@Rd@f@fAz@nBpHtPFNTf@Th@bA|Bj@pA`AvBTd@Td@Tb@Vb@X^Z^Z\\\\ZDDVT^V`@T`@R`@N`@L|@Rl@Hb@D`AFB?^BZBpAH`@@^?\\CZGZMXMVQXOtBkAdAYz@Sf@Kt@MhAO|CGL?fGRtA@l@B\\D^HZDXJXNRTRVN\\JRRn@h@dCNr@Lj@bA`FR`AHXFVJ`@L`@L`@Vf@JRDDNRd@^HHB@VN\\NZNZNdAb@ZLt@\\jBz@VNZLx@^B@\\Pp@ZpBp@d@RRJZL\\LLDh@NjAVtAZVFXFVFTHVJVLr@Vb@HvANXD`@@t@Un@]t@u@n@aBl@wAp@qALWFKn@mA~@gBNWNSRWTUVSVQp@[XKZGZG\\CTAj@?VAVAdA?T?\\CTERGTIRKVSP]FQBEF[D_@Ba@F_DD{@F}@XuCJ{@Ly@Nw@Nw@Pu@FYPs@H[JWHYTo@V_AJ_@J[T_AJ_@N}@PcADc@@[Cc@G_@MYSWi@g@QUI_@?[JWRMZCVDXJV@ZCXKVWN[L_@DYNcB?c@?[G]M[SOUMUKWIm@SUKSOMUEYD]NQVGV@VBl@Jp@FXBXBZAfAIZGVKRKPOj@m@PWd@m@NWJWH]F[D[D]Dc@@[B]D[J[L[h@wAJWJc@Ha@HwA@]A[@uB@aA?a@Ac@@y@Dc@D{@JwAHy@F]B]Hy@Ba@D[Ba@HaB@]HwALsCDwAD{@B_@B]J{@RyA`AyGD[XmB\\aCD[Lw@Hc@J]LYNURQTKTGXCX?XBZBrBThAJn@FbAFv@Bt@@X?rCCn@CTCVETGTITKROVQVQh@c@|AqApAgAxBgBbBkAp@c@RSTUp@u@Vy@Ru@Ni@Ji@Pi@Tm@Pg@FQXo@\\[XWd@[b@YHCLGLOHEZ[NQR_@JSf@kAN[^s@v@wALSZo@Zo@L[DOBMDMBW?WAWEYGWO_@GO]w@_@_AYo@a@eAMa@Qk@CGMs@GOO_@MSOQq@m@OQIMAGEOAGCO?G@Q@WJm@Da@@W@Y@[Au@AYCYIWKSCEOOKGKGm@YMGWSMQKUEWAY@YFUJ[N_@FS@UASEUCKEICCQc@MSKSIWEOEYGc@C[A[Ce@E}ACiAA[?Y@QBO@GDOLSBENMPIRCJAJ?n@BV?JCNENILMJODIBI@IBKBU@YCWAQAIGYe@sBEc@Cc@Aw@?Q@c@@[@[@MFo@NmAJq@Ny@BS@GB[A]EYG[GOCMGWSw@IWIe@Ac@?S@S@GDQBGHOBEJMLILIFCLCFATALBLDb@LfAXdAXTDT@TCFAJGRKTOlBqBTWFILWBI@I@K?IAKCIEGEGEGGEQG_@IG?MAMA[GWE]GUEi@UKICCEICICIAI?K@K@GDKJQDCJERCLAZ?l@?V@XAx@?RAVAFCNCTIDELMN[Jq@D_@PuB^kF@e@?[?SA]Gg@Ee@Ie@u@oFu@oFCSEg@Eg@Cg@Ag@@g@@g@@e@@SAUAe@?SASGo@[oDK_AASCmAA[?g@Ae@@[@SB[Dc@LeAPiAD_@@KDg@@U?I?_@Ay@AWCo@A}@EwB@w@@GDSF]JYNYPUTUxD{DXYTYV[T]T]dCcEz@sAnBcDx@sAR]R]P_@FOHQPa@J]BEX{@Z{@l@gBNa@P_@R[T[VWVUZSZQv@a@d@WPKZOJGNIx@a@x@a@|@g@|@i@dBeARQRMZSt@c@x@o@v@i@v@k@XUhB}AXSXUZQZSZQZOZQnBiA\\Qt@i@ZQv@e@z@a@n@W\\K^G^En@Eb@AbAGrFg@r@Kn@Of@Ih@M`@Oh@QTIRORQNUNWJ[Na@n@_CXcAlAkEr@gCH_@Ha@Fc@NqADe@D_@RgBDa@JcAJcANsAPsA`@oDLiADc@Hu@Pq@J_@L]P]P[R[h@y@`AwAdAuAhD_El@y@rBuCh@w@N[N]H_@D_@B_@?a@?c@AeAEgAEiAA_AGwACe@Ce@WuCMcAEa@I_@I]M]KWcB_DMW[m@MWMWGSGUQs@Iq@Ce@Ae@?e@?kA@e@?eD@eF?e@@e@?i@FoADg@Fg@`@mDTmBLs@`@uBHWFYLe@Pa@Pa@LUh@}@LUf@{@f@_AP_@P_@b@aAP_@R]t@wAb@u@P_@L[J]H_@Ha@Da@LgABa@JgAHc@F_@J_@Xq@b@w@R[VY~CeDPQzAuAv@i@hByAXW|CqCh@k@h@k@RUV]PSPSVYr@w@HEVOTIVI\\EZEd@I^KJGJGNMZe@pAuBjAiBVe@Pa@Ri@r@qBj@_BfA_DzCaJN_@N_@P_@Vc@V_@X]`BiBX_@Ta@N_@Tk@`@qAJc@`@yAn@qCLi@^gARa@b@s@`@i@vE{FpA{Al@m@\\[x@k@lCgBHGRQNOPUP_@HSFYBOBQ?Q@KASCa@MgAm@iGEo@Em@E}@?g@@ONuADy@Bm@Am@A]C]i@{Fc@cFAyA?UA_BC}BCy@AYE[E[COo@wBg@{AYkAG[Mi@aAgEUgAc@yBIm@C[A[@Y?w@BwCB}@?_AAsACs@AKCWGu@Gs@KcAGa@Ca@}AaNCOCa@Cs@?c@Dk@Fq@NgAN}@Ns@J_@La@vE{MlAeDZy@f@iAL]Ja@F_@Fc@Hq@^kEB_@n@yHVuCDk@JiADk@@[?g@?[C[Eg@Ig@qDgSWaBW}Ak@mDIi@Gg@?i@De@BOJc@DQZaAFWLo@Hq@B[Dg@BgAHuCBuAA]A[A[Gk@[sBO{@a@cCSwAGm@Em@Ao@?o@BmH?o@Bs@Bq@Dq@x@kLHeAn@cJZcEReCP_BVyBJs@Jc@L_@HQDIRWVUXQZKf@MnASZKZOXUV[FKLQZm@x@_BfAyBVg@Ti@Rk@dAaDr@kB\\w@hC_Gr@}ALYTs@HYJi@NiAVqBz@eHNgAF_@H[LYFINQJITMTIXEXEh@EZ?\\@LB\\F\\L\\N~Az@j@ZXHXBX?JAVIJETSPUdAkBR]V[XYZU^S~@a@`@M~Aa@ZMZSXYT]~@aBhAoB~CsFVa@V]XWZS^ORGj@GlAG`@ETC\\I\\KZQVWR[P]Na@`@_B^_BD[Hg@NoARkBHcA`AsIl@wFFk@JaADi@?g@Ae@Gc@EQEOIOGKKMIIYSMG]O]Q_@OOGa@Kc@Ik@Kk@KkCc@y@IQAq@C}AIu@Ge@IkASa@Ic@Ca@?c@Fa@HgAVe@Ho@J[Be@DgADc@Ca@Go@WOGMKMKY]W_@Se@]iAi@oBEQIm@CUIaAAk@Ak@@k@Fg@Jc@Vy@FU?WEUIQOKQK]MiBq@[K[SYU[[]q@k@sAS_@Q]g@s@m@_AU_@Qa@Qc@_@gAI]Oi@Ic@Ge@Ae@@e@Dc@DQDQN_@R]h@y@T_@lBwCR]N]La@Da@Ba@Aa@Ca@QgAeC{LKm@G_@IaAEo@GaBC}A?m@Bk@Fk@Je@Pc@R_@RYd@q@NULWDY?UEUEQSQME{@U]MYSUSGMS_@GSa@uAUwAWuBO{@So@Um@aAqBiByD[s@c@kAYy@_@qAaC{IiA}Dq@yB_AoCc@wAGSMi@CSGi@CS?UA_A@k@JwDTkIB{A?i@Ci@Gi@Ii@Ki@]qAg@iBy@wCu@mCm@yBQi@Si@Sc@q@gAu@eAaAuAcDqEkEiGm@}@a@u@Ui@Sk@a@yAw@yCQu@u@wCMm@Mo@Io@Co@Aq@@q@Bq@Do@L}AFm@Jk@Lk@HSTe@HSXa@Za@Z]b@a@t@s@lDoDZ]X_@Tc@Pe@Ng@Hi@Hi@NoBBOFg@Je@Na@HWx@eBFQBS?SCUEUIUmByEi@kAi@qAe@sAK[K_@Om@]}A{AwHc@wBeA{FoAkGEa@A]B[BMPa@JUp@w@h@s@HQBIBIDUBUH_BHmA@_@@i@@_@?_AAM?EACGIKI]Mg@MUKUMKMYYGIc@q@KWO_@yAqEOa@KUOWU[KKWYcDoCw@s@W]k@aAQ_@Oa@Ia@CQGc@IgAIa@GYQg@O_@]q@gAuBo@sASa@Oa@Kc@Ge@Cc@CiAGs@AOI]KYOUa@i@s@_Ay@cAS]GQESCQC_@AY?u@Cg@E[WoAC]Ey@C[E]K[M[EIWa@k@aAO]w@{BK_@Ga@AOAO@a@@OF_@^mBF]B]?YEYIWEIGEQKKCUEe@?kC?o@Aa@CSEQKOOEIEKEY?]B[F_@XaBJa@L]FMFMh@o@RSPSNULUFY@YCYGYY}@CMEa@?ODWHSNORGTCfAKVIPMNQJWTm@LUPKRGJ?H@THd@VPFRBRCPINQFIDIFWDWHSJONMTG`@IPKFEFGPQL_@BODY?YCYKq@CW@UDQJOLINAP@PBh@LPDp@DP?TKRQRUNYPUd@a@h@_@j@a@jBiA\\UrAy@VSVQRUPYL[DU@G@c@?QAQU}CGi@Gg@Ki@Ke@Wq@Wo@gA{BSe@[{@Y{@m@cCw@oD_@{AqB{IWeAQo@O[QUUSWMWIMCM?M@MB[JYNw@b@YRYTUVUZ[p@Uj@}@|BQb@Sb@W^WZ[V]P_@NsBt@u@Ra@Ha@D_@@a@?MAOE[M[QWUU[CEQY]s@oAsCwAeDISOg@Mg@Gk@Ck@@m@Fk@NiANy@t@aED]@]CYGWMSOKSEQAUDSFgElBo@T_@JSBKBc@Da@@c@Ce@Gc@Ic@Oc@SeDiBoBkAcCsAe@YkDqBc@Yc@[a@]a@_@i@o@SW]e@Yg@Yi@e@eAaA}BeAiCQk@Qm@Mm@Io@Eo@Co@@q@Bo@Do@Fm@VyB\\aDFo@Bq@DaA@cA?q@AcAGsAEq@IaAEa@Ig@YeBS{@Ok@Qm@IYIQSi@Ui@Ug@Wg@Ye@c@q@eBkCkKsOiDcFi@{@We@Sg@Yu@K]Mk@Mo@Go@E_@EcA?aA@a@Bs@FcAZoEFsABo@?q@Co@E_@E_@G_@Qm@[y@Wi@a@u@wCyEo@cAi@u@i@u@s@}@gHqIqCeD[c@We@O[O[Qk@Mo@Kq@Co@Aa@?Q@q@Dq@Jo@Jm@ViA`@aBZeARk@Ra@d@u@LWHWBM@KAWCUMe@Oe@Ug@Q[[i@k@{@u@eAc@s@Q]IMQWGI[M[I_@Ee@EUEQOOQEIKWW{@MUCCMKSKm@OUKSQOUEKO[M[Qm@UaAGa@Ca@Aa@B_@D_@F]Ry@D[@[C[G[MWQQq@k@QSIIIMGIM[M]Ia@QgAGe@ImAEg@Ic@M_@Q]SY{B{BYWYU[Q]Om@SyF{AYMGCMKQSKWCMAO?M?MF]LYRUnBuBPUNWJ[H_@@c@?g@@uA@uI?o@AkA@uBAU@qB@wD@gADyADu@HyAHeAHu@NsAl@qET}AJk@H]J[J[LYPWNU\\]\\W`@U`@O|Aa@XKTONQJUHYD[B_@@cABOFa@Ps@XwADc@Fw@@g@?qAIkE@i@@g@Fe@Je@L_@R]^g@pAwAx@aAb@k@X_@h@{@n@cA`@m@X_@Z[ZWXQd@UTOHGFIHIDKDKDW?M?YCw@?]@]Do@N_AJ]^aA^y@NSNORIREP?HB|@VH@TBV@TCTE`@S^Uf@a@b@e@LUJWF[B[CwA?]B]D[VoAL{@Da@FcA@u@@w@?oE@w@H}A?YC[EWGMIMQSUQ{@m@KIUUSYQ]M]Ka@Ie@Ig@Ei@C]A{@A}C?SCc@EWCQEQSq@M]Oc@Ga@UmCEc@G_@G_@I]MYO]SUQQUOa@USOIGOUMYI[E]C]@_@BOBKJ[j@eAFQJc@B_@@M?OC_@G{@@]B[F]DO^oABMB]?_@A_@G]Y_AI_@QcAMaAE]A]A]@_@D]\\oATq@j@}ALa@Hc@Fc@De@@qA@g@Fg@Fc@Le@Pc@^m@HMX]XYd@c@rB_Bj@g@`@e@LQLUFODQBQ?QCWG[M[EIUi@aBuDoBwEOa@M_@Ic@Ec@?c@Dc@H_@Ja@N]Tm@j@_ALUFY@Y?[E[COCMM[O]qB_Eg@eAg@kAQi@Oi@Mm@Km@E]O}AWyCMyAAKE]Ik@Qw@Mg@IYi@iAUa@s@cA_D}D[_@[c@QWQYO[Ui@M[M]EQI]COI_@Io@Gq@AUA[Co@C{E?K?SA[Ak@Ek@Gi@Ik@Ki@Og@Qe@Sc@Ua@U_@eAuAyAqBkBgCoFgH_AoA]a@Y]e@c@q@i@]Ui@[w@[a@Oa@Mc@Ky@MeAO{Ek@}@Oo@Q]K]Om@Y[UOIg@e@[[W[a@k@_@m@Qa@Qa@Wu@Uw@Kg@CSEUIi@CWG}@Am@Ak@A}A@gNAwAA]Ci@AMC]Gi@Ii@Ii@Mg@Kg@y@{C[oAKg@Ii@Ek@Ck@?k@Bk@Di@@EBWFYF[HWJYRe@P_@R[T]~@sAx@wAP_@La@Jc@Nu@H{@Bc@?e@?i@Ac@Ee@OuBUuCGu@Ky@Mu@YmA]eAO_@Sa@Uc@OUS[Y[]_@SSWS]WgAo@e]{R}Ay@aAi@u@e@[Wa@[[]iCkCeHyGm@m@Y[UWg@g@c@[e@]i@[m@We@Ou@Ou@I}@IqBMc@CaGWa@Co@Ce@Gg@Ia@Me@W_@Ww@m@YY[_@]k@g@iAmBwEo@{A_@y@_@w@IMSYa@e@]_@m@e@aN_Kc@]][YYc@k@k@_AmDsF{@qA_@k@g@{@a@y@Uk@Qm@YeAQ_AOkAMgAKeAI}@MeAgAyHOaAMq@Oe@K[Uk@Yk@SYUYc@c@KIa@W]Q[Ke@MYCa@E_@AaGCyBCcAAq@Cs@Kg@Ma@O]Qk@[]UoCuBgAw@q@_@UKYMc@Mc@Ga@Cc@CcBASCQA[G]K]MYMUQWQSQY[MMSYOWS_@MYK[I[Km@Ii@Ca@i@uJOkCAW?[AU?S@]@]@WDq@PyBj@eHBm@@_@?]A]C_@C]E_@OaAUsAs@yDMk@Ge@Cc@CaAAa@@a@De@D_@Jq@NaAF]F[jEwUDSRiAFe@Fo@?o@?q@E{@OwBqAmSCs@?k@@c@Be@Hg@Lm@Ps@Re@i@]MIuFqD[S]WYUIIi@g@m@o@SYQU]g@Wc@o@mAWk@Se@Qc@Qe@Oe@[oA_AsDU{@Qg@Qe@OWEM[c@WWUU[SYQ]M[IWEEA]CSA]@k@Dc@J[Ja@RWPOL]^SXMRWd@]r@wAhD",
+      "distanceKm": 104.51,
+      "durationMinutes": 97
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "KY 32",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Eastern Highlands from Morehead to Louisa",
+      "subtitle": "Wooded ridges and open farmland on KY 32",
+      "region": "Eastern Kentucky",
+      "roadNotes": "Plan fuel before leaving Morehead. Station locations and hours along this rural stretch are unconfirmed. Watch for hidden driveways and farm traffic. Check GoKY for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 38.18971,
+          "lng": -83.424804
+        },
+        {
+          "lat": 38.158473,
+          "lng": -83.218192
+        },
+        {
+          "lat": 38.11186,
+          "lng": -82.60832
+        }
+      ],
+      "sources": [
+        "https://greatmotorcycleroads.com/kentucky/",
+        "https://transportation.ky.gov/Planning/SPRS%20Maps/Elliott.pdf",
+        "https://goky.ky.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 60 and KY 32 in Morehead",
+      "endName": "Old US 23 in Louisa",
+      "direction": "either"
+    }
+  }
+]
