@@ -101,6 +101,8 @@ const EXPECTED_TASKS_MD = {
 
 // Reviewed individual ride descriptions. Keep the hosts outside the domain list.
 const EXACT_RIDER_SOURCES = new Set([
+  // Firsthand motorcycle trip on US 36 through Seneca and Marysville.
+  'https://leonkingfish.wordpress.com/2022/09/21/motorcycle-museum-st-francis/',
   // REVER's Carefree dual-sport itinerary follows Seven Springs Road north.
   'https://www.rever.co/article/phoenix-motorcycle-rides',
   'https://www.newenglandriders.org/route/ct-45-lake-waramaug/',

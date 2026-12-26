@@ -411,8 +411,10 @@ test('hasRiderSource allows only the exact reviewed PNW Moto Arizona trip report
   }
 });
 
-test('only the reviewed REVER itinerary supplies Seven Springs motorcycle evidence', () => {
+test('both catalog checks accept reviewed ride articles and exclude unrelated pages', () => {
   for (const check of [hasRiderSource, hasValidatorRiderSource]) {
+    assert.equal(check(['https://leonkingfish.wordpress.com/2022/09/21/motorcycle-museum-st-francis/']), true);
+    assert.equal(check(['https://leonkingfish.wordpress.com/']), false);
     assert.equal(check(['https://www.rever.co/article/phoenix-motorcycle-rides']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-45-lake-waramaug/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-77/']), true);

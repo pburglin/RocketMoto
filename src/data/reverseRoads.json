@@ -3778,5 +3778,74 @@
       "distanceKm": 21.27,
       "durationMinutes": 28
     }
+  },
+  {
+    "title": "Pony Express from Troy to Hollenberg Station",
+    "waypoints": [
+      {
+        "lat": 39.7975,
+        "lng": -95.14313
+      },
+      {
+        "lat": 39.740369,
+        "lng": -95.26412
+      },
+      {
+        "lat": 39.673165,
+        "lng": -95.424623
+      },
+      {
+        "lat": 39.667445,
+        "lng": -95.684323
+      },
+      {
+        "lat": 39.789154,
+        "lng": -95.729392
+      },
+      {
+        "lat": 39.884354,
+        "lng": -96.862321
+      },
+      {
+        "lat": 39.900076,
+        "lng": -96.844045
+      }
+    ],
+    "hash": "71176597c5919f875da87feea6b5be5abee950cb41f3b19bfb95b430651a1daf",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 39.900076,
+          "lng": -96.844045
+        },
+        {
+          "lat": 39.884354,
+          "lng": -96.862321
+        },
+        {
+          "lat": 39.789154,
+          "lng": -95.729392
+        },
+        {
+          "lat": 39.667445,
+          "lng": -95.684323
+        },
+        {
+          "lat": 39.673165,
+          "lng": -95.424623
+        },
+        {
+          "lat": 39.740369,
+          "lng": -95.26412
+        },
+        {
+          "lat": 39.7975,
+          "lng": -95.14313
+        }
+      ],
+      "polyline": "o~orFhzanQE~GMdOAtCG|EG~GC~FAzE?pEBrG@`HDrL@|E@pC@vBxJ@`JBzU@hR@pC@J?vT?rA?dA@pAAxA?v^B`Y@z]?hG?lK?l@?rJ@dEAj@@dC@f@A`H?vA?vG@xFAxF?xECzJ@bD@fFDhL?lT?nGFtF?lA?nB?X?V?j@?NAB_|@Ew^AiVAcN@oN?oQAuHAuHCoPEqX?mGA{HIym@AqH?o@A}C?gJG_[?uIAyJAwHE{YAcQAaGCqJAkB?iC@wH?kLAoN@}B?aJ?qJ@yBAuB?uH?{B?ua@@oC@sSAiJ?iY?aFAcGBwR?a^?sD?un@?sG?m@@oRAgP?yO?uC@_GAeK@gO?sP?uJ?iC?cM?cb@@cs@@sgAGid@BuQEeJDaQAaJEyO?{AAmA@sCAiAMiM?wB?}J@eF@_CBqB@aAJeFFiF?sCImNMiS?cL?Y?uF?wF?sF@uF@oFAsF@}F?qF?uF@sF?uF@sC@o@?kABuF@oA@mA@_B?{@?yB?w@F_E?}A?g@@c@@QDiD?sA?}Q?aF?iA?sBF_J?mA@qF@iF@{C@wE@qE?kA?sD@gC?kB?cG@oC?uA?w@?}@?aAByM@eFA}C@iA?kA?yA?m@BeH?uH@}I@}A@cEHoNHmMD{HT_t@F_X@cK?_PEkMU}R[e]?uA?cF@gH?kH@wBDsR?_F?yODmLDsh@FiU@sN?yB?{B@_PBsRF{[?sE?}@@kI?}C?iEAuE?wFAkF@{A@eDAiA@y@?yD@mR@mE@oJ@kBJoHNoJHmH@aI@aQ?kX@wP?qJ?}H?{IGaGGoGMuICkF?}A?{C?sE@{SAeb@?iIAoMBec@EiTCkx@EsQ?cGAwPAiE?wE?cQ?kCCo^Awb@AiZEs^@eBAoI?w@?_GCkJE}N?gIA{AEuEAcBSaRIiHK_JCoJA{HCyh@AgEAmGA}HCwI@_IAsJAoCAgJAcDBeGDwDRqXXq\\J_P@iABmT?uU?_FAeF?cIAsiAA{b@BcMAkN?cD?kSUgf@QqV]{b@Ak@?kFIey@@gN?sc@?}Q?yO?qB@_M@kNBuM@w@FeI@}@FyEF_Ev@}t@J}N?yOAgI?qP@sK?oJ?wA@u^?oBAm[?sBAoi@@uMAc_@@uY?uA?_C?kW@_NFmKHsLHcYIwQCyEKy^?m\\C}P?mDAsBB{FEmM?qJ?eEA_C?{W?c@?uH?qV?oC?aJEoT?eDCqbAEam@CcgB?mB?qHBmL@qJByS?UBaGBoRDw\\@eGHe_@DiY@{FDgZ?eA@{B@wD@gK?Q?aD@kG@iD@kGBsO?O@eC?i@@_CAu@@wB@gHDuU@yQ@sA?gC?iG?{CAoB?mA@_E?w@?uE@eG?sG?cG@uGAqE?y@?aD?qBAkC@{C@uC?_A?sBAo@@sJ?wK?oCBuYA}OBaH?iF?}B@eNAoTD_dA?{F?]@sn@Aop@@ez@@sQCaR@uX@eH@oKC}[Cmc@EetA@ctBG{pB?cCAysAA}^AuWUk|AYktBCiv@?a~@?{vA?u\\Bm\\Bad@Dcr@LciB?oF@iC?qY?eBFg_A@kQAiKLom@Fiy@FiqApABb@Cf@I`@K`@SVWn@u@nDaIXe@^q@\\e@b@i@|C}ClAc@lIoC`HgBrI_BvEaA|VkFfCk@~PoDvIeBlFaAfCY`CQpCGle@Avs@Dh\\BjB?fF@x@A|`@BnQ?|c@@jl@Pdl@H|f@FnUFn[FfYMjJ@|B?tp@\\fLOdH@z_Ab@lXLd`AXva@RpOBrRHX@jRDvUF|KDhFB`UH~RJlB@x{Ab@@uBE}KAkvANguBHgbADup@FmdB?yC@wH@kH?wB?cNB{aACuT?{sBAqi@EmiACytBFitBHadB?aB?{GBqf@?gK?kM@mC?cB?iB?{A?c@?gB?wB?g@@kA?uB?eB?aC?mB?y@?cA?kB?}B?mH?_C?iD@oG?_@?_H@gF?kA?sF?q@?g@?qB?m@@QAeM?wECeFQqY?WGmJEyJEsGGkO?_OAsYAqO?iC?cC@_F?m@@aABiDRyNTgRD{FFci@@}B?wBB_PAkMQup@I_\\BePBaLBo]@_Y@kj@A}JAsCOmWGqP[?}Y@{FDM?y@?yD@aE@aE@}A?oA@O?A{A?eB?q@?iFAeF?aF?sXE[IWGOIMMMWMUE_@AkPHg@Cm@Sg@W]W]a@Yi@Sc@Qg@QaACe@AsGAsbB?oT?}a@Aqn@?gM@mu@Fop@AmLA{AIsrBH{v@Bmz@?{n@CaaABk@Nc@NOPILEfc@LpC@TGNINQLYH]Du@Awf@@o[Ael@FkpBCg@KUIUMKMG_@EsfBS}\\E_UAk^Gsd@Iyh@Fu@?in@DsTDgGAiE@gE@iG@ad@Re@E]MUOSYOc@Ik@?a@HkoBAw\\?qH?qK?wE?_BB}v@JwqADo]@uS@yd@Lev@Bgd@BeXBwFBkGAmGDe|@JmyAH}u@?u@g`@JsE@_WDaZDcC@eCAmBGwAE{AIaCQcFi@iJkAsEe@aEKoe@Cg^@sV@wb@?ul@Zwg@ZY?",
+      "distanceKm": 190.04,
+      "durationMinutes": 155
+    }
   }
 ]
