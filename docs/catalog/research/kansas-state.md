@@ -1,0 +1,30 @@
+# RM-001 · Kansas motorcycle shortlist
+
+Thirteen road rides and two public dirt bike areas. Rider perspectives include [Flint Hills](https://www.motorcycleroads.com/motorcycle-roads/kansas/the-flint-hills-run), [Gypsum Hills](https://www.motorcycleroads.com/motorcycle-roads/kansas/gyphills-scenic-tour), [K-4](https://www.motorcycleroads.com/motorcycle-roads/kansas/pick-your-kansas-on-hwy-k4) and [K-7](https://www.motorcycleroads.com/motorcycle-roads/kansas/k-7-to-rulo). Use state alignments where rider tours extend farther. Rank favors scenery, distinct corridors and documented motorcycle access. Endpoints are proposals pending track review.
+
+| Rank | Ride and source | Proposed endpoints | Open check |
+| --- | --- | --- | --- |
+| 1 | [Flint Hills](https://www.travelks.com/things-to-do/byways-and-highways/byways/flint-hills/) | Council Grove to Cassoday via K-177 | Check Strong City turns and preserve prairie section. |
+| 2 | [Gypsum Hills](https://www.travelks.com/things-to-do/byways-and-highways/byways/gypsum-hills/) | Medicine Lodge to Coldwater via US 160 | Exclude unsurfaced ranch detours. |
+| 3 | [Native Stone](https://www.travelks.com/things-to-do/byways-and-highways/byways/native-stone/) | K-4 at Glick Road east of Dover to I-70 exit 313 via Eskridge | Verify K-177 approach. |
+| 4 | [School Creek ORV][school] | Milford Lake ORV staging lot back to lot | Obtain a designated trail trace. Keep out of campground. |
+| 5 | [Glacial Hills](https://www.travelks.com/things-to-do/byways-and-highways/byways/glacial-hills/) | K-7 at K-92 outside Fort Leavenworth to Nebraska line near White Cloud | Avoid base gates and check river closures. |
+| 6 | [Post Rock](https://www.travelks.com/things-to-do/byways-and-highways/byways/post-rock/) | Lucas to Wilson via K-232 | Check dam approach and I-70 crossing. |
+| 7 | [Western Vistas](https://www.travelks.com/things-to-do/byways-and-highways/byways/western-vistas/) | Scott City to Sharon Springs via US 83 and Oakley | Separate park detours and paid entries. |
+| 8 | [Perry Lake motorcycle trail][perry] | Perry Lake ATV and Motorcycle Trail staging area back to staging | Verify legal perimeter, entrance and trail direction. |
+| 9 | [Land and Sky](https://www.travelks.com/things-to-do/byways-and-highways/byways/land-and-sky/) | Sharon Springs to Nebraska border via K-27 | Check fuel and exclude county road spurs. |
+| 10 | [Wetlands and Wildlife](https://www.travelks.com/things-to-do/byways-and-highways/byways/wetlands-and-wildlife/) | Hoisington to US 281 at NE 70th north of St. John | Check pavement, refuge closures and K-156 turns. |
+| 11 | [Prairie Trail](https://www.travelks.com/things-to-do/byways-and-highways/byways/prairie-trail/) | I-70 exit 225 via Ellsworth to Canton | Confirm town turns and rock formation access. |
+| 12 | [Smoky Valley](https://www.travelks.com/things-to-do/byways-and-highways/byways/smoky-valley/) | WaKeeney to Ogallah via Brownell | Verify highway number east of Brownell independently. The guide lists K-177. |
+| 13 | [Historic Route 66](https://www.travelks.com/things-to-do/byways-and-highways/byways/route-66/) | Missouri line at Galena to Oklahoma line via Baxter Springs | Check old bridges and US 69 Alternate overlap. |
+| 14 | [Pony Express](https://www.travelks.com/things-to-do/byways-and-highways/byways/pony-express/) | Troy area to Hollenberg station near Hanover via Horton and Marysville | Resolve guide’s Highway 26 versus US 36 references. |
+| 15 | [Frontier Military](https://www.travelks.com/things-to-do/byways-and-highways/byways/frontier-military/) | Fort Scott to K-7 at K-92 outside Fort Leavenworth | Keep to public roads and omit southern Route 66 overlap. |
+
+## Access checks
+
+The [Corps brochure][school] explicitly addresses dirt bikes in the ORV area. It requires helmets, riding only in designated areas and keeping bikes loaded in the campground. [Perry Lake’s manager][perry] identifies a motorcycle and ATV trail. Neither trail proposal has verified loop geometry. Recheck hours, permits, fees, lake levels and closures directly with each project office. Do not apply unrelated campground or swimming fees to riding.
+
+[school]: https://www.nwk.usace.army.mil/Portals/29/siteimages/Lake%20Sites/milford/Milford%20docs/School%20Creek%20Park%20%20ORV%20Area%20Brochure%202021.pdf?ver=SuChIEWJBL-Q5n-Tsqn2Qw%3D%3D
+[perry]: https://www.nwk.usace.army.mil/Locations/District-Lakes/Perry-Lake/CurrentEvents/
+
+Before import, compare both directions with live tracks, independently confirm every road and trail segment, check closures, surface and vehicle rules, secure two licensed photos per ride and test map, GPX, offline and navigation handoffs. No imports approved.

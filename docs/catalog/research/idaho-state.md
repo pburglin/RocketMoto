@@ -1,0 +1,35 @@
+# RM-001 · Idaho motorcycle shortlist
+
+Ranked for scenery, riding interest, variety and source quality. Proposed endpoints isolate sections of longer motorcycle journeys. Three dirt candidates carry different levels of route evidence. No current opening or exported track has been verified.
+
+| Rank | Ride and proposed endpoints | Appeal and evidence | Unresolved checks |
+|---|---|---|---|
+| 1 | Sawtooth Scenic Byway · Stanley to Ketchum on ID 75 | Sawtooth skyline and Galena Summit. [Rider][alps] | Verify summit conditions and legal overlook pin. |
+| 2 | Lochsa River · Kooskia to Lolo Pass visitor center on US 12 | Long chain of forested river bends. [Rider][three] | Check fuel, pass conditions and end pin before Montana. |
+| 3 | Elk City · ID 13 junction near Harpster to Elk City on ID 14 | Continuous South Fork Clearwater corners. [Rider][elk] | Confirm junction, debris advisories and fuel for return. |
+| 4 | Diamond Basin Corrals · Owyhee Front Motorcycle Trail back to the same trailhead | BLM maps a complete directional dirt circuit. [Motorcycle map][diamond] | Match arrows and segment IDs against current orders, including road connectors. |
+| 5 | Ponderosa Pine · Lowman to Stanley via ID 21 | River canyon and high forest approach. [Rider][alps] | Check avalanche closures and fire impacts. |
+| 6 | Salmon River · Challis area US 93 junction to Stanley on ID 75 | Canyon narrows and mining country. [Rider][alps] | Verify Yankee Fork junction and exclude unsigned mine spurs. |
+| 7 | Bullion Connector · Croy Trailhead to Bullion Gulch Road | Banked singletrack, saddle and exposed ridge. [BCRD motorcycle listing][bullion] and [BLM][croy] | Verify crossings of motocross track and return direction. Road access needs separate review. |
+| 8 | Banks–Lowman Road · Banks to Lowman along the South Fork Payette | River bends between ID 55 and ID 21. [Rider][three] | Verify county road alignment and slide repairs. |
+| 9 | White Bird Grade · Grangeville to White Bird via US 95 | Sweeping descent off the plateau. [Rider][elk] | Keep modern grade. Reporter turned back on the historic alignment. |
+| 10 | Lost Trail · Salmon to the Idaho side of Lost Trail Pass via US 93 | Climb from river valley to the state line. [Rider][three] | Verify safe summit stop and winter conditions. |
+| 11 | Elk River · Bovill to Elk River via ID 8 | Forest corners into a small mountain town. [Rider][elk] | Check terminal pavement and turnaround. |
+| 12 | Fossil Creek · OHV trailhead to a signed motorcycle junction and back | Owyhee sand washes and rocky singletrack. [BLM][fossil] | System evidence only. Select numbered two-way trail, verify access and rule out Diamond Basin overlap. |
+| 13 | Sacagawea Memorial Highway · ID 22 junction near Lone Pine to Salmon via ID 28 | Open basin and long mountain views. [Rider][alps] | Confirm south junction, fuel spacing and road work. |
+| 14 | Clearwater ascent · Kooskia to Grangeville via ID 13 | River valley climbs to wheatfields. [Rider][elk] | Keep plateau approach and check overlap near ID 14. |
+| 15 | Craters of the Moon · Picabo to Arco via US 20 | Lava fields contrast with open desert. [Rider][alps] | Keep highway separate from the park loop. Verify viewpoint access. |
+
+## Release checks
+
+For ranks 4, 7 and 12, [Idaho Parks and Recreation](https://parksandrecreation.idaho.gov/wp-content/uploads/requirements-1.pdf) lists an IDPR OHV recreational permit sticker for resident and visiting trail riders. Check equipment, rider requirements and separate road rules for each connector. Reconcile map dates, closures and posted directions before publishing any dirt line.
+
+Compare each proposed path with catalog geometry in both directions. Check [Idaho 511](https://511.idaho.gov/) and local orders. Verify map, GPX and navigation against the intended route and clear two relevant photo licenses per ride.
+
+[alps]: https://ridermagazine.com/riding-the-alps-of-idaho/
+[three]: https://ridermagazine.com/three-state-motorcycle-ride-montana-idaho-washington/
+[elk]: https://ridermagazine.com/an-elky-summer-journey-from-elk-city-to-elk-river-in-idaho/
+[diamond]: https://www.blm.gov/sites/default/files/docs/2021-11/Owyhee-Front-motorcycle-trail_508.pdf
+[bullion]: https://summertrailink2.bcrd.org/bullionconnector.php
+[croy]: https://www.blm.gov/visit/croy-creek-recreation-area-and-trailhead
+[fossil]: https://www.blm.gov/visit/fossil-creek-ohv-trail

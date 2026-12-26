@@ -1,0 +1,32 @@
+# Hawaiʻi · 15 motorcycle ride candidates
+
+Research only · December 25, 2026 (Hawaiʻi). Ranked for turns, scenery, island variety and motorcycle access evidence. Eleven road rides and four designated off-road options. Each ride stays on one island. Proposed endpoints require track validation. No claim of current opening or publication.
+
+| Rank | Island, ride and proposed endpoints | Appeal and checks | Evidence |
+| --- | --- | --- | --- |
+| 1 | Maui · Hāna Highway, Peʻahi area to Hāna via 36/360 | Rainforest corners and narrow bridges. Verify public starting pullout, weather and rental terms. Exclude private Jaws access and the backside loop. | [Motorcycle Roads, Hāna Highway](https://www.motorcycleroads.com/motorcycle-roads/hawaii/from-jaws-to-hana-the-hana-highway?s=32) |
+| 2 | Kauaʻi · Waimea town to Kalalau Lookout via Waimea Canyon Drive and Kōkeʻe Road | Canyon climb to a high coastal overlook. Check fog, park hours and nonresident entry and parking charges. | [Rider, ride 7](https://ridermagazine.com/35-bucket-list-motorcycle-rides/) · [State Parks](https://dlnr.hawaii.gov/dsp/parks/kauai/kokee-state-%20park/) |
+| 3 | Hawaiʻi · Kohala Mountain Road, Waimea to Hāwī on 250 | Long pasture views and linked bends. Verify wind and low cloud conditions. | [Rider, Route 250][big] |
+| 4 | Oʻahu · Kalanianaʻole Highway, Hawaiʻi Kai to Kailua via Makapuʻu and Waimānalo | Volcanic headlands open into coastal sweepers. Check beach traffic and legal stopping areas. | [Rider, southeast coast][oahu] |
+| 5 | Oʻahu · Off-road, Kahuku Motocross Park staging area back to staging area | Choose a signed one-way trail circuit. Confirm event closures, admission, day pass and rider class with HMA. No reverse route. | [DLNR][ohv] · [park record](https://hawaiitrails.hawaii.gov/trails/#/trail/kahuku-motocross-park/173) · [HMA map](https://ridehma.org/pages/map) · [visitor rules](https://ridehma.org/pages/new) |
+| 6 | Hawaiʻi · Hāmākua Coast, Honokaʻa to Hilo on 19 | Gorge turns, bridges and coastal views. Check landslide notices. Exclude private waterfall approaches. | [Rider, Hāmākua][big] |
+| 7 | Oʻahu · Round Top Drive, Makiki Street junction to Puʻu ʻUalakaʻa State Wayside entrance | Tight forest hairpins above Honolulu. Verify junction, residential access and park gate hours before adding a lookout stop. | [Rider, Round Top Drive][oahu] |
+| 8 | Hawaiʻi · Off-road, Upper Waiākea ATV & Dirt Bike Park check-in back to check-in | Designated forest riding area. Confirm signed dirt-bike circuit, gate, logging closures and operating days. Exclude surrounding haul roads. | [DLNR][ohv] · [park record](https://hawaiitrails.hawaii.gov/trails/#/trail/upper-waikea-atvdirt-bike-park/267) |
+| 9 | Hawaiʻi · Route 190, Kailua-Kona to Waimea | Climb from lava fields to ranch country. Check upland visibility and wind. | [Rider, Kona ascent][big] |
+| 10 | Oʻahu · North Shore, Haleʻiwa to Kahuku on Kamehameha Highway | Surf coast and rural towns. Check high surf, flooding and beach parking congestion. | [Rider, North Shore][oahu] |
+| 11 | Hawaiʻi · Off-road, Puʻu Lāʻau Road R-1 entry back to the same entry | Mauna Kea riding area. Restrict to the named R-1 section. Verify check station, turn limit, two-way use and hunting closures before mapping. | [DLNR][ohv] · [R-1 record](https://hawaiitrails.hawaii.gov/trails/#/trail/puu-lau-road-r-1/7) · [Unit A map][unit] |
+| 12 | Hawaiʻi · Route 11, Hilo to Hawaiʻi Volcanoes National Park entrance junction | Rainforest ascent to the volcano district. End on the highway. Check eruption notices and air quality. No crater loop implied. | [Rider, Hilo ascent][big] |
+| 13 | Oʻahu · Windward coast, Kahuku to Kāneʻohe via 83 | Mountain walls and sheltered bays. Check roadway restrictions, rain and side-road traffic. | [Rider, windward return][oahu] |
+| 14 | Hawaiʻi · Off-road, Skyline Road R-10 entrance back to the same entrance | Distinct high-country route. Hold until DLNR verifies approach, turnaround, direction and closures. Exclude summit roads and any unapproved connector. | [DLNR][ohv] · [R-10 record](https://hawaiitrails.hawaii.gov/trails/#/trail/skyline-road-r-10/279) · [Unit A map][unit] |
+| 15 | Hawaiʻi · Route 11, Nāʻālehu to Captain Cook | Wind-exposed southern lava country into coffee-growing hills. Check fuel and weather. Omit side tracks to South Point. | [Rider, southern return][big] |
+
+## Off-road conditions
+
+[DLNR’s motorcycle table][ohv] names ranks 5, 8, 11 and 14. For recreational use of an unlicensed dirt bike, every rider must obtain and carry the riding permit linked there and stay on designated routes. DLNR lists licensed dirt bikes on established open forest roads without that riding permit. Confirm park-specific admission separately. All OHVs require a USFS-approved spark arrestor. Sign in and out at check stations, check posted fire and animal-control closures and expect hunters.
+
+The agency table gives no blanket annual riding season. Its individual trail links require JavaScript. Verify operating dates, local notices, signed boundaries, directions and exact tracks before import. The Unit A hunting map provides geographic context only. Treat all return paths as proposals. Review road conditions, public stopping points, existing catalog overlap and rights-cleared images before publication.
+
+[ohv]: https://dlnr.hawaii.gov/recreation/nah/off-highway-vehicles-ohv/
+[unit]: https://dlnr.hawaii.gov/recreation/files/2025/10/UnitA_MaunaKeaGMA.pdf
+[big]: https://ridermagazine.com/hawaii-motorcycle-rides-big-island/
+[oahu]: https://ridermagazine.com/moto-aloha-motorcycle-touring-on-oahu/

@@ -1,0 +1,35 @@
+# RM-001 · Arkansas motorcycle shortlist
+
+15 candidates for review, including three designated motorcycle trails. Rank favors distinctive roads, strong access evidence and geographic variety. No imports approved.
+
+[Arkansas Tourism’s motorcycle guide](https://www.arkansas.com/experiences/discover/all-experiences/motorcycling) supplies the road selections and linked maps. Proposed paved sections below often shorten a larger tour. Check each against the linked map before tracing. Never transfer whole-tour mileage or duration to a section.
+
+| Rank | Ride and evidence | Proposed endpoints and alignment | Specific check before import |
+| --- | --- | --- | --- |
+| 1 | [Pig Trail](https://drive.google.com/open?id=1VXHC_VFRL9Pv1Q2JGswRemzHkB8yqH_S) | Ozark to Brashears via AR 23 | Retain the Mulberry River crossing. Exclude the Oark spur. |
+| 2 | [Talimena ridge](https://drive.google.com/open?id=1ioCdRiq0uM2C44qHPqgxQvM5j0U) | Mena to Queen Wilhelmina State Park via AR 88 | Check ridge closures and legal parking before the Oklahoma border. |
+| 3 | [Push Mountain](https://drive.google.com/open?id=15WleHpxTVrmCcYp3XcDczL3WBmY) | AR 14 junction near Big Flat to AR 201 near Mountain Home via AR 341 | Verify both junctions and White River crossing. |
+| 4 | Mill Creek Blue Loop · USFS 2508 | 35.761936, -93.861892 to 35.762320, -93.859977 | Endpoints differ. Resolve the short link to staging without closing the gap automatically. |
+| 5 | [Mount Magazine](https://drive.google.com/open?id=1exB12f1V3gKkI4p0lr7PWOpfzzk7u3Ec) | Paris to Havana via AR 309 | Check park through road and avoid lodge driveways. |
+| 6 | [Scenic 7](https://drive.google.com/open?id=1MrdAQEjTA5G92WKFa-RgMWn7RyU) | Harrison to Jasper via AR 7 and Pruitt | Verify the Buffalo River bridge approach and compare with Grand Canyon tours. |
+| 7 | Brock Creek #20 · USFS 2331 | 35.491038, -92.807722 to 35.489440, -92.814566 | Identify legal approach from staging and check connected trail numbers and stream crossings. |
+| 8 | [Petit Jean Mountain](https://drive.google.com/open?id=143BS2i_TDuyYFGonn8yM6tZ0PTW5CMFy) | Oppelo to Centerville via AR 154 | Check west descent and exclude hiking access paths. |
+| 9 | [Scenic 71](https://drive.google.com/open?id=1Yvw7Sc8cd60d2aMjq4jz-BrTlrE1P9M5) | Alma to West Fork via US 71 and Artist Point | Reject I-49 substitutions. |
+| 10 | Moccasin Gap Black Oak Ridge Loop · USFS 2305B | 35.552446, -93.094241 to 35.553928, -93.084938 | Confirm junctions with other designated trails. The mapped feature alone does not close. |
+| 11 | [Crowley’s Ridge](https://drive.google.com/open?id=1ngjRPbWulWeOA2XyVLbi_TugSt7V9Dph) | Jonesboro to Crowley’s Ridge State Park via AR 141 and Lake Frierson | Check signed byway turns and park entrance. |
+| 12 | [Peel Ferry approach](https://drive.google.com/open?id=1dfaOVm2J3Wk2_g6OUvaUauEtkNf2Fso5) | Yellville to the south ferry landing via AR 14 and AR 125 | Verify turnaround space and ferry service. End GPX on land. |
+| 13 | [Spring River to Greers Ferry Lake](https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak) | Hardy to Heber Springs via the foothills | Reconcile map turns and lake endpoint. Check overlap with Push Mountain. |
+| 14 | [Diamond Run](https://drive.google.com/open?id=1ZiUB4supIbfiA7tlPmO2R9jWonS8zESF) | Murfreesboro to Historic Washington State Park via Nashville | Verify paved side trip and public visitor parking. |
+| 15 | [Great River Road](https://drive.google.com/open?id=1kS5kK-Q0PjOSkHHYwPD5ywu8QZTDwt2d) | Helena-West Helena to Lake Village via the Delta | Confirm signed road sequence, flood restrictions and paved alternatives to levee tracks. |
+
+## Motorcycle designations and fees
+
+The [Forest Service MVUM trail layer](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_MVUM_02/MapServer/2) lists motorcycle access separately from ATV use. The [feature query](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_MVUM_02/MapServer/2/query?where=id%20in%20%28%272308%27,%272508%27,%272331%27,%272305B%27%29&outFields=id,name,motorcycle,motorcycle_datesopen&outSR=4326&f=json) returned motorcycle=open and motorcycle_datesopen=01/01-12/31 for 2508, 2331 and 2305B. Coordinates above are first and last vertices in latitude, longitude order. They do not establish parking, legal direction, a complete loop or current conditions.
+
+The [2026 Forest Service fee schedule](https://www.fs.usda.gov/media/260123) lists no special recreation permit fee for these uses.
+
+- **Mill Creek** costs $3 per vehicle for day use or $30 annually. [RiderPlanet staging notes](https://www.riderplanet-usa.com/atv/trails/info/arkansas_08530/ride_8b75.htm) describe payment at the trailhead.
+- **Brock Creek** lists free OHV use. [RiderPlanet](https://www.riderplanet-usa.com/atv/trails/info/arkansas_08949/ride_56d4.htm) describes mixed rock and water crossings across the network.
+- **Moccasin Gap** charges $3 per OHV parking vehicle including one OHV pass. The trail fee is $3 per OHV. Verify additional units at the kiosk.
+
+Before approval, check district orders, posted closures, trailhead access, state registration and equipment requirements, plate requirements on connectors and current fees. Preserve designated trail vertices and prevent road snapping. For every candidate, compare against live catalog geometry in both directions, confirm endpoints and surface independently, obtain two licensed photos with attribution and verify map, GPX, offline and navigation handoffs.
