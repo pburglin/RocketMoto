@@ -27,6 +27,7 @@ import connecticutMarsh from '../docs/catalog/connecticut-marsh.json' with { typ
 import connecticutNorthern from '../docs/catalog/connecticut-northern.json' with { type: 'json' };
 import hawaiiWindward from '../docs/catalog/hawaii-windward.json' with { type: 'json' };
 import illinoisAlton from '../docs/catalog/illinois-alton.json' with { type: 'json' };
+import indianaOhioRiver from '../docs/catalog/indiana-ohioin.json' with { type: 'json' };
 import illinoisKankakee from '../docs/catalog/illinois-kankakee.json' with { type: 'json' };
 import illinoisPeruLoop from '../docs/catalog/illinois-peruil.json' with { type: 'json' };
 import illinoisOrchards from '../docs/catalog/illinois-orchards.json' with { type: 'json' };
@@ -487,6 +488,7 @@ const catalogDrafts = [
   ...connecticutNorthern,
   ...hawaiiWindward,
   ...illinoisAlton,
+  ...indianaOhioRiver,
   ...illinoisKankakee,
   ...illinoisPeruLoop,
   ...illinoisOrchards,
@@ -549,6 +551,7 @@ const REQUIRED_REVERSE_TITLES = [
   connecticutNorthern[0].title,
   hawaiiWindward[0].title,
   illinoisAlton[0].title,
+  indianaOhioRiver[0].title,
   illinoisKankakee[0].title,
   illinoisPeruLoop[0].title,
   illinoisOrchards[0].title,

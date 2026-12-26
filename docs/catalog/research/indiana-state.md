@@ -29,3 +29,15 @@ Before import, compare both directions with live tracks, independently confirm e
 ### Interlake review · December 26, 2026
 
 Rank 4. The [Indiana DNR single-track map](https://www.in.gov/dnr/state-parks/files/outdoor-recreation/or-Interlake_SingleTrackMap.pdf) identifies trail G, Big Kate, as a 3.09-mile beginner loop with three access points at or near the main parking lot. Avoid confusing it with connectors J (Rabbit) and H (Turkey). The map describes multi-use crossings, hairpins, rocks and ravines. The 2024 map gives neither a verified GPX nor a georeferenced track for the chosen parking access. A public ArcGIS search for Interlake, Indiana and trails returned no matching feature service. Hold for authoritative geometry, confirmation of the staging return and current closures.
+
+### Southern Indiana highways · December 26, 2026
+
+Compared OSRM full tracks against [Census secondary roads](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/6) at approximately 20 m intervals. This checks alignment, not pavement composition. No surface percentages inferred.
+
+- Rank 3. SR 156 resolves the rider account’s missing highway between SR 56 south of Rising Sun and Vevay. Removed the North Branch Road and Wade Hill Road shortcuts by following the scenic centerline through Patriot. The river segment aligns from approximately km 17.2 to 61.1. End in Madison before the inland leg. Separate approaches use 2,141 and 2,145 points over 92.422 km. Retained 371 terrain samples.
+- Rank 5. Use the SR 46 and SR 54 intersections. SR 43 remains within 20.79 m of the federal line. Exact reverse, 37.617 km, 786 points and 152 terrain samples.
+- Rank 11. Start on the west side of Paoli square. End at Second Street in Shoals before SR 450. US 150 stays on the named route, with a single sample beyond 35 m near the SR 56 split (43.04 m maximum). Exact reverse, 35.574 km, 773 points and 144 terrain samples.
+
+All six directional checks reported zero waypoint offset, U-turns, repeated exact undirected edges or flagged corridors against 552 live tracks. Check [INDOT restrictions](https://www.in.gov/indot/travel-conditions/restrictionsclosings/) before departure.
+
+Rank 1 held for secondary review. OSRM stays on SR 450 but the federal centerline diverges by up to 481 m between km 25.79 and 27.39. Check independent highway geometry before accepting this section.
