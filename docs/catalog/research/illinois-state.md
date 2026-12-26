@@ -91,3 +91,9 @@ All four directional checks had zero reported waypoint offset and no U-turn mane
 Rank 14. [Census local roads](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8) gives a 154-point River Rd centerline. Endpoint-only routing took Wheeler Road instead. Adding interior controls produced 6.919 km and 94 points, exact reverse, no U-turns or corridor flags against 549 rides. OSRM labels the northern endpoint Genoa Road. Reconcile that name with the rider account and confirm surface and access before publication.
 
 - River Road controls (longitude, latitude) `-88.939853,42.174089;-88.946450,42.184605;-88.954699,42.203678;-88.942813,42.224946`
+
+### Cherry Valley correction · December 26, 2026
+
+Supersedes the rank 14 preliminary controls. The [IDOT Cherry Valley Township sheet](https://idot.illinois.gov/content/dam/soi/en/web/idot/documents/travel-and-maps/highway-maps/highway/township/township__cherry%20valley%20twp.pdf) shows bituminous surfacing from Sweeny Road north to the Genoa Road junction. The southern approach from Bloods Point uses the unspecified road symbol, so omit that section. [TIGERweb local roads](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8) spells the southern cross street Sweeney. Genoa Road changes name at the Boone County line southeast of the northern junction.
+
+The final [three controls](../illinois-belvidere.json) remove the 3.5 m Genoa Road tail. Both directions stay on River Road, 4.663 km with 59 points, no reported waypoint offset or U-turns and no matches against 549 rides. All 235 samples lie within 5.75 m of the Census River Rd centerline. Surface classification comes from the IDOT map legend. Retained 20 terrain samples. The river and water tower photos depict the nearby area.

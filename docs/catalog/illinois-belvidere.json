@@ -1,0 +1,186 @@
+[
+  {
+    "state": "US-IL",
+    "highway": "River Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "River Road bends near Cherry Valley",
+    "start": {
+      "lat": 42.188543,
+      "lng": -88.946706
+    },
+    "via": [
+      {
+        "lat": 42.203676,
+        "lng": -88.954691
+      }
+    ],
+    "end": {
+      "lat": 42.224911,
+      "lng": -88.942804
+    },
+    "description": "Follow River Road north from Sweeney Road past farms and the South Branch of the Kishwaukee River. Continue across Burton Road to the Genoa Road junction near Cherry Valley.",
+    "accessNote": "Watch for gravel near the shoulder and wildlife on narrow bends. This short ride starts north of the Bloods Point Road approach. Check Getting Around Illinois for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/illinois/river-road-belvidere",
+      "https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html",
+      "https://idot.illinois.gov/content/dam/soi/en/web/idot/documents/travel-and-maps/highway-maps/highway/township/township__cherry%20valley%20twp.pdf",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "South Branch of the Kish - Flickr - David Jakes.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/South_Branch_of_the_Kish_-_Flickr_-_David_Jakes.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:South_Branch_of_the_Kish_-_Flickr_-_David_Jakes.jpg",
+        "attribution": "David Jakes from Naperville, USA",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "South Branch of the Kishwaukee at nearby Deer Run Forest Preserve — David Jakes from Naperville, USA, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "Cherry Valley Tower 1 - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Cherry_Valley_Tower_1_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Cherry_Valley_Tower_1_-_panoramio.jpg",
+        "attribution": "Corey Coyle",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 1,
+        "caption": "Cherry Valley water tower beyond the north junction — Corey Coyle, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 4.66,
+    "durationMinutes": 11,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "k}n`G|k{}OyCjBiB~A}EzG_@l@wKzQ{ApBaC`A}HpAcDpA_A~@oF~EWNsAp@yANg@DQ?UAmBWsGuA_ASmBa@_Du@cAY_@OOGm@YWUi@e@MKGGmR}QuAsAe@e@uDmDyEsESSeBuAiA_AsBi@yBD}Bj@aEt@uAViLlAgBF}EPC?}C[kDaCeBcBmAkAKMcAaAkBiBoCkCcBaBwBsBcHgH",
+      "distanceKm": 4.66,
+      "durationMinutes": 11
+    },
+    "details": {
+      "state": "US-IL",
+      "highway": "River Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "River Road bends near Cherry Valley",
+      "subtitle": "A short stretch of sweeping bends near the Kishwaukee",
+      "region": "Northern Illinois",
+      "roadNotes": "Watch for gravel near the shoulder and wildlife on narrow bends. This short ride starts north of the Bloods Point Road approach. Check Getting Around Illinois for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 42.188543,
+          "lng": -88.946706
+        },
+        {
+          "lat": 42.203676,
+          "lng": -88.954691
+        },
+        {
+          "lat": 42.224911,
+          "lng": -88.942804
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/illinois/river-road-belvidere",
+        "https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html",
+        "https://idot.illinois.gov/content/dam/soi/en/web/idot/documents/travel-and-maps/highway-maps/highway/township/township__cherry%20valley%20twp.pdf",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "River Road at Sweeney Road",
+      "endName": "River Road at Genoa Road",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://idot.illinois.gov/content/dam/soi/en/web/idot/documents/travel-and-maps/highway-maps/highway/township/township__cherry%20valley%20twp.pdf",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 721
+        },
+        {
+          "distanceKm": 0.245263,
+          "elevationFt": 720
+        },
+        {
+          "distanceKm": 0.490526,
+          "elevationFt": 719
+        },
+        {
+          "distanceKm": 0.735789,
+          "elevationFt": 719
+        },
+        {
+          "distanceKm": 0.981053,
+          "elevationFt": 719
+        },
+        {
+          "distanceKm": 1.226316,
+          "elevationFt": 720
+        },
+        {
+          "distanceKm": 1.471579,
+          "elevationFt": 717
+        },
+        {
+          "distanceKm": 1.716842,
+          "elevationFt": 739
+        },
+        {
+          "distanceKm": 1.962105,
+          "elevationFt": 734
+        },
+        {
+          "distanceKm": 2.207368,
+          "elevationFt": 732
+        },
+        {
+          "distanceKm": 2.452632,
+          "elevationFt": 741
+        },
+        {
+          "distanceKm": 2.697895,
+          "elevationFt": 744
+        },
+        {
+          "distanceKm": 2.943158,
+          "elevationFt": 734
+        },
+        {
+          "distanceKm": 3.188421,
+          "elevationFt": 743
+        },
+        {
+          "distanceKm": 3.433684,
+          "elevationFt": 743
+        },
+        {
+          "distanceKm": 3.678947,
+          "elevationFt": 743
+        },
+        {
+          "distanceKm": 3.924211,
+          "elevationFt": 748
+        },
+        {
+          "distanceKm": 4.169474,
+          "elevationFt": 745
+        },
+        {
+          "distanceKm": 4.414737,
+          "elevationFt": 731
+        },
+        {
+          "distanceKm": 4.66,
+          "elevationFt": 748
+        }
+      ]
+    }
+  }
+]

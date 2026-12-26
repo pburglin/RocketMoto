@@ -250,6 +250,7 @@ const expectedBatches = {
   'illinois-giantcity.json': { routes: 1, photos: 2, tags: 2 },
   'illinois-starved.json': { routes: 1, photos: 2, tags: 2 },
   'illinois-blackjack.json': { routes: 1, photos: 2, tags: 2 },
+  'illinois-belvidere.json': { routes: 1, photos: 2, tags: 2 },
   'illinois-salem.json': { routes: 1, photos: 2, tags: 2 },
   'illinois-bluffil.json': { routes: 1, photos: 2, tags: 2 },
   'illinois-derinda.json': { routes: 1, photos: 2, tags: 2 },
