@@ -386,3 +386,27 @@ test('hasRiderSource allows only the exact reviewed HDForums Quartzsite–Parker
     }
   }
 });
+
+test('hasRiderSource allows only the exact reviewed PNW Moto Arizona trip report', () => {
+  const reviewedUrl = 'https://pnwmoto.com/t/so-i-went-to-arizona-last-summer-2015.179/';
+  const rejectedUrls = [
+    'https://pnwmoto.com/t/unrelated-thread.99999/',
+    'https://pnwmoto.com/t/',
+    'https://pnwmoto.com/',
+    'https://www.pnwmoto.com/t/so-i-went-to-arizona-last-summer-2015.179/',
+    `${reviewedUrl}?page=2`,
+    `${reviewedUrl}#post-1`,
+    'https://pnwmoto.com/t/so-i-went-to-arizona-last-summer-2015.179',
+    'http://pnwmoto.com/t/so-i-went-to-arizona-last-summer-2015.179/',
+  ];
+
+  for (const [label, check] of [
+    ['catalog-reconcile', hasRiderSource],
+    ['catalog-validate-candidates', hasValidatorRiderSource],
+  ] as const) {
+    assert.equal(check([reviewedUrl]), true, `${label} should accept exact reviewed URL`);
+    for (const url of rejectedUrls) {
+      assert.equal(check([url]), false, `${label} should reject ${url}`);
+    }
+  }
+});

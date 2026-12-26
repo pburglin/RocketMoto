@@ -107,6 +107,8 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://nevadarider.com/rides-jiggs/',
   // Reviewed HDForums rider account mentioning refueling at Quartzsite and riding back up to Parker (SR 95).
   'https://www.hdforums.com/forum/road-trips/1453638-3-20-to-yuma.html',
+  // Reviewed PNW Moto motorcycle trip report covering Arizona (2015).
+  'https://pnwmoto.com/t/so-i-went-to-arizona-last-summer-2015.179/',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [
