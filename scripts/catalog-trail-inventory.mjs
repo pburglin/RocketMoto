@@ -74,16 +74,56 @@ export function inspectJunctions(main, branch) {
   return { indices, sectionM, junctionOffsetsM, arcsM, branchPlusArcM: arcsM.map(m => branchM + m) };
 }
 
+// RoadBasic describes maintenance and geometry, not legal motorcycle access.
+// Keep split records separate even when the same road number spans a gap.
+export function inspectRoadSegments(data, adminOrg, roadId) {
+  checkReference(data?.spatialReference);
+  if (!/^\d{6}$/.test(adminOrg) || !roadId || data.error || data.exceededTransferLimit ||
+      data.transform || data.geometryType !== 'esriGeometryPolyline' || !Array.isArray(data.features)) {
+    throw Error('Expected complete road inventory');
+  }
+  const segments = data.features.filter(({ attributes: a }) =>
+    a?.admin_org === adminOrg && a.id === roadId);
+  if (!segments.length) throw Error('Missing road ' + roadId);
+  const records = segments.map(feature => {
+    const a = feature.attributes;
+    if (!a.rte_cn || ![a.bmp, a.emp].every(Number.isFinite) || a.bmp < 0 || a.emp <= a.bmp) {
+      throw Error('Invalid road measures');
+    }
+    const line = readLine(feature);
+    const lengthM = distance(line);
+    if (!(lengthM > 0)) throw Error('Empty road segment');
+    return { line, record: {
+      id: roadId, control: a.rte_cn, status: 'needs_review',
+      fromMi: a.bmp, toMi: a.emp, lengthM, vertices: line.length,
+      surface: a.surface_type, maintenance: a.oper_maint_level,
+    } };
+  }).sort((a, b) => a.record.fromMi - b.record.fromMi);
+  return records.map(({ line, record }, i) => {
+    if (!i) return record;
+    const prior = records[i - 1];
+    if (prior.record.toMi > record.fromMi) throw Error('Overlapping road measures');
+    return { ...record, measureGapMi: record.fromMi - prior.record.toMi,
+      endpointGapM: haversineMeters(prior.line.at(-1), line[0]) };
+  });
+}
+
 if (import.meta.main) {
-  const url = new URL(layer + '/query');
+  const road = process.argv.includes('--skyway');
+  const url = new URL((road ? layer.replace('EDW_TrailNFSPublish_01', 'EDW_RoadBasic_01') : layer) + '/query');
   url.search = new URLSearchParams({
-    where: "security_id='0801' AND trail_no IN (" + Object.keys(alabama).map(id => "'" + id + "'").join(',') + ')',
+    where: road ? "admin_org='080106' AND id IN ('600-1','600-2')" :
+      "security_id='0801' AND trail_no IN (" + Object.keys(alabama).map(id => "'" + id + "'").join(',') + ')',
     outFields: '*', outSR: '4326', f: 'json', returnGeometry: 'true',
   }).toString();
   const res = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw Error('TrailNFS HTTP ' + res.status);
   const data = await res.json();
-  const records = reviewTrailInventory(data, alabama);
-  const get = id => data.features.find(f => f.attributes.trail_cn === alabama[id] && f.attributes.trail_no === id);
-  console.log(JSON.stringify({ records, flintCreek: inspectJunctions(get('268A'), get('268B')) }, null, 2));
+  if (road) {
+    console.log(JSON.stringify(['600-1', '600-2'].flatMap(id => inspectRoadSegments(data, '080106', id)), null, 2));
+  } else {
+    const records = reviewTrailInventory(data, alabama);
+    const get = id => data.features.find(f => f.attributes.trail_cn === alabama[id] && f.attributes.trail_no === id);
+    console.log(JSON.stringify({ records, flintCreek: inspectJunctions(get('268A'), get('268B')) }, null, 2));
+  }
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inspectJunctions, reviewTrailInventory } from '../scripts/catalog-trail-inventory.mjs';
+import { inspectRoadSegments, inspectJunctions, reviewTrailInventory } from '../scripts/catalog-trail-inventory.mjs';
 
 const line = [[-87, 34], [-87, 34.001], [-87.001, 34.001], [-87.001, 34]];
 const feature = (path = line, attributes = {}) => ({
@@ -67,4 +67,29 @@ test('nearby junctions retain their offsets without inventing connecting roads',
   assert.ok(result.junctionOffsetsM[0] > 0.4 && result.junctionOffsetsM[0] < 0.5);
   assert.equal(result.junctionOffsetsM[1], 0);
   assert.doesNotMatch(JSON.stringify(result), /geometry|polyline|paths/);
+});
+
+const road = (bmp, emp, path = line) => feature(path, {
+  admin_org: '080106', id: '600-2', rte_cn: '42', bmp, emp, openforuseto: 'ALL',
+});
+
+test('road inventory reports gaps in measure order without conferring access', () => {
+  const features = [road(1.4, 10.6), road(0.2, 1.2)];
+  const report = inspectRoadSegments({ ...data(), features }, '080106', '600-2');
+  assert.equal(report.length, 2);
+  assert.equal(report[0].fromMi, 0.2);
+  assert.ok(Math.abs(report[1].measureGapMi - 0.2) < 1e-8);
+  assert.ok(report[1].endpointGapM > 90 && report[1].endpointGapM < 93);
+  assert.ok(report.every(row => row.status === 'needs_review'));
+  assert.doesNotMatch(JSON.stringify(report), /geometry|polyline|paths|ALL/);
+});
+
+test('road inventory rejects truncated, overlapping, empty or mismatched records', () => {
+  const input = { ...data(), features: [road(0, 1)] };
+  for (const bad of [{ exceededTransferLimit: true }, { transform: {} }, { features: [road(0, 0)] },
+    { features: [road(0, 1), road(0.5, 2)] }, { features: [road(0, 1, [line[0], line[0]])] }]) {
+    assert.throws(() => inspectRoadSegments({ ...input, ...bad }, '080106', '600-2'));
+  }
+  assert.throws(() => inspectRoadSegments(input, '080107', '600-2'));
+  assert.throws(() => inspectRoadSegments(input, '080106', '600-1'));
 });
