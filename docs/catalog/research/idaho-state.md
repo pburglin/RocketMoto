@@ -33,3 +33,17 @@ Compare each proposed path with catalog geometry in both directions. Check [Idah
 [bullion]: https://summertrailink2.bcrd.org/bullionconnector.php
 [croy]: https://www.blm.gov/visit/croy-creek-recreation-area-and-trailhead
 [fossil]: https://www.blm.gov/visit/fossil-creek-ohv-trail
+
+## Diamond Basin Corrals · December 26, 2026
+
+The [BLM motorcycle map][diamond] gives the staging point and directional arrows. The 2021 PDF contains a 623 by 751 pixel map image. Use it for direction review only. Do not draw a GPS line from it.
+
+Queried BLM GTLF in the WGS84 envelope west -116.88, south 43.00, east -116.35, north 43.36. None of the three responses reported truncation. All S-prefixed ROUTE_PLAN_ID records in this window identify TMP - Murphy in COORD_SRC2. These are inventory counts, not an itinerary.
+
+| BLM layer | Features in window | S-series features | Implication |
+| --- | ---: | ---: | --- |
+| [Managed trails](https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_GTLF_Public_Managed_Trails/FeatureServer/2) | 701 | 16 | Motorcycle shared and motorcycle/ATV/UTV shared designations. S100 includes trail object 29740 (3.56 mi). |
+| [Public motorized roads](https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_GTLF_Public_Motorized_Roads/FeatureServer/3) | 1,737 | 72 | S100 also includes road object 160712 (0.53 mi). S200 spans seven records, S310 spans 17 and S400 spans 22. |
+| [Limited public motorized roads](https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_GTLF_Limited_Public_Motorized_Roads/FeatureServer/0) | 41 | 2 | S440 and S441 each list a March 1 to June 15 closure. Check current orders before considering either connector. |
+
+Use layer and feature ID together. A join on route number alone drops or merges distinct road and trail sections. Hold publication until each mapped turn is matched to connected geometry in arrow order, the staging point and return are verified, and applicable road use and closure rules are confirmed. Do not enable reverse routing from a directional map.
