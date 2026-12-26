@@ -1,0 +1,3026 @@
+[
+  {
+    "state": "US-KS",
+    "highway": "US 69, I-435, K-5 and K-7",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Frontier Military from Fort Scott to Leavenworth",
+    "start": {
+      "lat": 37.84192,
+      "lng": -94.704
+    },
+    "via": [
+      {
+        "lat": 39.240929,
+        "lng": -94.869664
+      }
+    ],
+    "end": {
+      "lat": 39.328623,
+      "lng": -94.915994
+    },
+    "description": "From East Wall Street, take US 69 north through Overland Park. Follow I-435 west and north, then turn onto K-5 at Wolcott. Watch for curves and stops over hillcrests before joining K-7 north to Metropolitan Avenue.",
+    "accessNote": "US 69 has optional tolled express lanes between 151st and 103rd streets. Follow general-purpose lane signs to avoid express tolls. The track ends at North 4th Street outside Fort Leavenworth. Stay on public roads. Check KanDrive for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/kansas/the-racetrack-road-of-terror",
+      "https://www.travelks.com/things-to-do/byways-and-highways/byways/frontier-military/",
+      "https://www.kandrive.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://www.ksdot.gov/travel/express-travel-lanes/u-s-69-express",
+      "https://home.army.mil/leavenworth/my-fort/all-services/gate-information",
+      "https://lawtigers.com/riding-the-frontier-military-historic-byway/"
+    ],
+    "photos": [
+      {
+        "title": "Fort Scott NHS - side view, quartermaster's storehouse.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Fort_Scott_NHS_-_side_view%2C_quartermaster%27s_storehouse.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Fort_Scott_NHS_-_side_view%2C_quartermaster's_storehouse.jpg",
+        "attribution": "Ser Amantio di Nicolao",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Quartermaster’s storehouse at Fort Scott — Ser Amantio di Nicolao, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "AXA Building, Leavenworth, Kansas.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/AXA_Building%2C_Leavenworth%2C_Kansas.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:AXA_Building%2C_Leavenworth%2C_Kansas.JPG",
+        "attribution": "Makuakane",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "AXA Building in Leavenworth — Makuakane, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 181.93,
+    "durationMinutes": 132,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "__~eF~z_aQ?[?wB?oB?_ByE?{Hb@e@?_A?sE?oA?cK?uDCiA?wC?qGMiPIsB@eGIwGLiJDuBPyD`@sB`@{LdBsAPcDl@oEb@cTxCeF\\mDPqEJmkAa@aIJ}FXiEX{Fd@_EXaDBcCCyBOqEk@sGw@cv@eI{E]yDCoBBow@dEqNr@on@RwCPqC\\yCd@aR~EmJtCsFlA{Dd@qADmRf@ydClG{C?qEg@wEw@eFgAeDyAsLwFyBgAoJeFsDuAkDm@iD]}CIuiAxAi^p@cS^{ABuOHcfAsDsAG_CKwEOsJ[i]MyYHgPMeETiDh@uFbBqE`BgCbAiE~AqAh@_E|AyC|@{Cv@sEh@oDPs{@v@qI`@cJh@kcAtHyU`BeU|AoBP_R|A{G\\iRbB_LjA{ZnDkGh@gK`@ePFaYJamAHug@RwiAOgj@Lcb@?{CKuEa@wDo@oCm@_Cm@oAc@wGgCwFgD_JmHiFiEyZoYk[eYuBoBuFaFwFaEsCuAkDmAyCs@iDc@sD[yCEuC@kF@gICgI@{F?}H@iMDwBDyCN{ANmC^wB^aAReCn@aBd@}Bv@uNbGmNzFiBv@}MnFwOpGgKrEqFnBwIfC}B\\sBVgAJaAJ}CJ}O@_YG{IF{WEiG]_Fm@oCg@eASuCs@sCmA_DsAgJyEcHqDsJwE{I}DeIyDsGmCeH_DyFkCkH_DuCyAuCaB}CsBiFoDkDwBwFqC_DkA]KgEmAkCo@gCi@cAQsMoCuIyAkKgBaMgC_GqA{A[aDiA{A{@y@[yEkDoBuAgBwBaFkH_K{PiCaEuFsIqGgHqE}DkIsFuRgKaEkCyGwDsDoBoDcBeFqBwEeA}GoAoCQkESyE?}Ib@iFz@uGxAkCz@is@bY}N`GsLjEaGzBcFlAyHjA}Cl@mDEsHAuBAkDAoIAyTM}LLyPb@_Y@}^GcY?mQAeQCiL?wCHqBHmBPyC`@oDl@mCp@kBh@aDdAuDvAgU`J}F~BmJxDiAb@ePlGwHlC}KtEwEfBuDdAkDr@}D`@_CLsDDsEDuJ@yd@Ace@DiK@_B?sU@sd@Aa[BuH@aWLoNPyDFyb@XgA@mICsJKcTUmYFeTO{OU}d@cAaa@m@cBIwc@}@s]w@o`@aAwBEcC@gCDqGNeVp@qGLaGDcH@qLEeFEoEEgEMiEQkEWuEUaEOwECcE@kCFuHZ}Kx@cAFuH`@qEReFJ_IFwMAiPGwE?sGH{IT_GXoERwE\\wHl@oF^_EXqDToENiDHgDD{BB{BCeFKgG]yGq@iGaAaCa@kU{DoGu@kD_@wCS_BMgI_@eHGoICqKD}NO}GSoLw@kIe@eJc@eDQgDCaAAmH?}FLiGV}I^_HXqG\\qD`@yDp@iDx@_DdAiCdAaD|A}GlD}IzE}CvAuFzB{E`BmElAmItB{GdBgFrAcPhE}OtDqEpAwD~@kKhCuCn@qCf@cD`@_DNsCHuCByCEcCKcCMkJ_AgAMwOwAuNuAkJ}@_Gi@}Go@_DWcGQaEE}FFmJAiBAgOCeLAcA@aCAeIEeJGaHDsGNmN\\qQt@uHXaTv@mCJ{BHmCFmED_EByEC}JIkFQc@A{YqA{FO}I]}Ie@iBMaCSuBUoB[aCe@iBi@gBe@gA_@eA]mBy@_CgAcGsCcEkBcJgE}C}AgCkAqPkHoJqEmJgEmEgBcA]y@Sw@M_AIeAG_AIeAEaBCwAAiBFgXl@eJLgJRqGJqGBsBBoJ\\mJPwB?{ACyAGaAG{AKsHw@gFo@_b@iF{Eg@kAQsCa@iAOoB]{AUwA[aBe@sAa@aBk@qAi@aBu@{Aq@wBkAmCwA_B}@yQcKoCwA{B}@wAg@qA]iBc@gAQeAOuAOcAEs@EgB?yBAmTHcD?gDEgCEkB?sL@_B@uSAyL?md@@_J@yZAqA?sDAqHCmm@@qZAoC@cCFeCLqLp@mCNmZhBmBHcBF_B@yFBy@@iv@X{NF}B?iLFmB@mJDwG@wGBcTJuSHiB?_BE}AGyFYyAImMo@wJe@i_@kBk^gBq[}AcBIwJc@cBIcLi@gBEuA?q@?kBDcBFoPx@aDNsDRsPv@aCJoBFsBBuTP}A@wABcGVkBP_J`AyAP{Db@wC\\uBZqBRkAJsAFgADqABsA@wA?gACw@CaAMaBKaUeBgLk@qDWaCOcBGqAGmAAsA@y@@u@@gDJev@tB_ELwHRqCHqFLkBFeDHqN^gBFw@B{@B_A?u@?}@AiAAs@CqAIyLu@s@IGAIAuSmAgBKcHa@_CMoCQcBIsAEoACqAAeAAo@?yE@wC@u@?_A@}L@yT?yC?kB@gA?}B?wC?q@?g@?}@EeKFmH@cWDyJ@}KBwCNy@H{@Nu@NkAXaA\\{@^m@X[RQL{@r@m@f@}@x@e@j@i@p@k@z@o@dAe@z@_@t@]z@a@jAWt@c@`BoBpHa@tAc@zAgBrGaAzDcAzD[hAi@lBi@dB}@lCg@tAcBhE}@zB_AtBeA|By@`Bw@vAk@dA_AdBkBzCeBlC}AvBmA`BmA|A{@~@eAlA_AbAuBpBoBlBoAbAeAz@aAv@}@p@gAx@gAp@kBjAwA|@yAv@yAt@cBx@_A`@gBt@qCdAgA`@gBh@iCz@o@Po@PyAZsCj@mBZoBZiC\\eAJqALgBJmBLoBFqADq@@{@B{C?}AA{BGqFSqAG}GY}AI{BKaBGWC_DK{@Ca@KMEMIKIKMKMGMGQCQCQAS@SBQBSFQJOJOLINGNEJAL?JBLBLFJJJJHLDLDRN|@AdB?`ACjAIpAc@xHK|BGx@Ct@C|@@r@@n@FlBn@xPBpA@vDAd\\NhCJfCN~@HdPFlILdTb@nn@AnEEvAIrAK|AQ|AOrAUtAYzAa@dBg@bBg@xAi@tAmAnC_MzYWn@yAhDcInRa@~@Sj@Sj@Wz@Ux@u@~CUrAOfAQrAKlAGbAGzAEbBSnYAxAAnA?n@CtICnCC`BIfBGbAG|@MlAMhAQpASfAWtAWhAYfAYbA]`A]|@e@jAa@~@k@hAe@z@m@|@u@dAi@p@q@p@o@j@y@n@}@h@uAr@_A^y@X}@Tw@Pc@D_ALmEd@sHl@{H|@o\\zCuYzC_D^oBTiCVsBRsAJ]ByAHyADeA@iA?uA?{AAeCCi@AuA?iJCiDAcMC{FCaEAyhA_@yA?kA@gAD{@F}@Jw@JgATy@RmA\\mAd@cAd@iAl@cAp@uA`AyArAyCvCMLsElEmAhAm@h@}@r@kAp@w@^y@\\sAh@y@RkB`@aB`@wCj@qCl@aHxAaDp@YFoAX}K|Bk@JsCl@oAVoARaANcAJkAJiAH{@DaABwADkCBqGFuKNqKL}OPkBBkLFwLf@yPfAcPbBqIdAkWlEsFv@kEn@{Cb@eC\\aGf@iKt@eLd@qa@dBcLb@qBJoBLgOp@yDT{Gn@eHv@gQjCqF`AqCl@yOhDoPhEiVzG_Cr@mh@dNmCn@}KvCmD~@mGfBwEdBuDjBeHrEyD|CkDnD}A~A{K`N{CjCaDhCcDpBwDnBq@Xi@TaDlA}Bp@wCl@G@yCf@sCXgDXcPd@{CHyBFwCHgAD{DHM?yFR}DNeTl@sSj@uBHeCHwDVqD^wBVqAZu@NeCl@cC|@iFnBsBt@iFpBkQ~GwBz@cDnAw@\\kI|CmBj@iE~@eDh@cLbAsBRaNrAmSxByDX{CRoCJwSr@mNf@wZz@wGPG?iC?uAIyAYiCs@_Bw@eBiAgB_BmB{Bs@gA[e@gAwBcEcIaAcBcBqBsAqAyBqA}Aq@{Bs@_CYwKs@_Ca@}Cw@}B_AmCcBaCeBcBeBcAmAmAcBmE}HmI_OqAcCyLwTOiA[iA]cBMgAKkAOeCQkASaA_@mASk@SUyCjEaBbCsCbEeA|AuAlBa@d@o@p@y@p@WZq@d@aAd@aA^sA^y@N_ALsAHmE?}BAgAA]@]@SeAi@uCQs@q@kBQ_@Ye@S_@}BfDeClD_D`EsBxC}ArBc@l@cB|BiFnHi@r@}@pAmBrCcHzJiBbCaFdH{B`DcAvAgDzESZQXQZIPGPQd@KRMXQVmAjBsA|Bo@fAS`@Q`@Q`@Oh@If@Ih@Gp@Eh@Al@?fAA`D?r@?j@Aj@Cp@Er@O`AMfAET_@rBSnBKf@Gl@Ev@AjAB~I?ZBnDCr@En@G\\Ob@CHCDGNOLgAjAw@dAe@j@e@d@QPWTqExCgA|@q@l@mBhBiIvHo@t@e@t@_BpCqA`C[f@g@l@kAzAsAjB_@h@]`@g@d@kAv@_@Xg@d@}@`Ao@|@k@z@g@z@m@hA[b@[Ta@Rk@Tm@Lo@Jg@JUHKFGFMPSTa@T_@Ng@Xa@`@_CbD}@nAs@`Aq@bAU\\OZKTQj@Kr@E\\?`@@n@D|@HrABv@EjDAd@@p@@p@Fn@Hl@z@zDFn@@T?j@GnEEtH?xIApCGhH?zB?p@@jJAV@rKC~A@jBBbGAvA@r@g@@]BwB?c@?{RE{GAi@A_@?aGAA?aJCU?K?oBAg@?gAA[?yIGuHEmCAcBAsJMS?M@_@FMDQF[TwFlEwB~A_CxA_Aj@_A`@cA^{ErASHQJIFKHIJMLa@n@cAlBKNOPSRoBbBg@d@}@fA_@b@KNMPIRIRSj@I^Ot@{@lEe@`C[~AOVQPMHWHSBaBCkBAkABiAF_AHiAHYBKBODKDMFMHML_GfFc@\\iB~AeA|@C@ONqAfAA@sBfBQLA?i@`@OJKFQDC@YDWBu@BiED]D[HYLmA|@oGjFqFzEQPw@p@s@p@o@l@kApAc@j@a@n@cApBUTULYF_B@oEAmC?wADs@BcA@u@?kC@_CCs@AoA?WB]HMFMFMJONq@n@q@t@g@z@MZKZ{@|D[rAG^Id@EXGdAIxACfA?r@?L?hA?H?pB?X?zCC`@K\\SZUToC|A_@TiBjAaAh@_BfAaBdAUFi@?mP@yBAU?sFCyC@M?a@Ba@F_@J_@Na@T]ZY^Yd@]~@UdAGr@AhAA|B?`@?jAAbC@|DApE?~@@|G?bIoJAyECkABWBSBQBWFQFYLIDkCzAcE~BaCpA}A~@}Az@mAt@YNc@TMFa@TgH~DYPIBwC`ByBjAcAh@EBEBo@\\gAl@E@_DdBWLc@Tq@\\o@Ze@VmAn@wDpAuDfAy@VMDw@To@RuDhAmBf@iAZk@Nk@P[JODs@RUFYDKBq@FeAAiBAm@?OAO?k@?Y?_BAcCAs@?eBA{BAM?OAg@?q@?SAu@?S?Y?oAAsAAmA?wDCa@@o@@G@g@Fk@LIBiBh@kBl@iA^{Ah@]Je@Pa@LcBr@aBp@aBh@aBf@gBf@aBb@mGvB}@Ni@FeBVcBTC?eBTcBT]DkAPc@Fe@FWDkBT_@Fu@JOB}AT_@Hm@H{BZmANoAPG?yARwANuAP_BRC@sAPsAPM@iAN}@L[DyAPsARc@Fq@J]Bg@FUDuANyAP{ARuATwARuANiANOBoANG@K@mAN}C`@OBeALOB]Dy@NWCK@yAL]B@H",
+      "distanceKm": 181.93,
+      "durationMinutes": 132
+    },
+    "details": {
+      "state": "US-KS",
+      "highway": "US 69, I-435, K-5 and K-7",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Frontier Military from Fort Scott to Leavenworth",
+      "subtitle": "A long freeway stretch followed by the bends of Wolcott Road",
+      "region": "Eastern Kansas",
+      "roadNotes": "US 69 has optional tolled express lanes between 151st and 103rd streets. Follow general-purpose lane signs to avoid express tolls. The track ends at North 4th Street outside Fort Leavenworth. Stay on public roads. Check KanDrive for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 37.84192,
+          "lng": -94.704
+        },
+        {
+          "lat": 39.240929,
+          "lng": -94.869664
+        },
+        {
+          "lat": 39.328623,
+          "lng": -94.915994
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/kansas/the-racetrack-road-of-terror",
+        "https://www.travelks.com/things-to-do/byways-and-highways/byways/frontier-military/",
+        "https://www.kandrive.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://www.ksdot.gov/travel/express-travel-lanes/u-s-69-express",
+        "https://home.army.mil/leavenworth/my-fort/all-services/gate-information",
+        "https://lawtigers.com/riding-the-frontier-military-historic-byway/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "East Wall Street west of US 69 in Fort Scott",
+      "endName": "North 4th Street at Metropolitan Avenue in Leavenworth",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 819
+        },
+        {
+          "distanceKm": 0.249904,
+          "elevationFt": 809
+        },
+        {
+          "distanceKm": 0.499808,
+          "elevationFt": 812
+        },
+        {
+          "distanceKm": 0.749712,
+          "elevationFt": 817
+        },
+        {
+          "distanceKm": 0.999615,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 1.249519,
+          "elevationFt": 803
+        },
+        {
+          "distanceKm": 1.499423,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 1.749327,
+          "elevationFt": 827
+        },
+        {
+          "distanceKm": 1.999231,
+          "elevationFt": 843
+        },
+        {
+          "distanceKm": 2.249135,
+          "elevationFt": 855
+        },
+        {
+          "distanceKm": 2.499038,
+          "elevationFt": 868
+        },
+        {
+          "distanceKm": 2.748942,
+          "elevationFt": 876
+        },
+        {
+          "distanceKm": 2.998846,
+          "elevationFt": 872
+        },
+        {
+          "distanceKm": 3.24875,
+          "elevationFt": 862
+        },
+        {
+          "distanceKm": 3.498654,
+          "elevationFt": 854
+        },
+        {
+          "distanceKm": 3.748558,
+          "elevationFt": 846
+        },
+        {
+          "distanceKm": 3.998462,
+          "elevationFt": 837
+        },
+        {
+          "distanceKm": 4.248365,
+          "elevationFt": 828
+        },
+        {
+          "distanceKm": 4.498269,
+          "elevationFt": 825
+        },
+        {
+          "distanceKm": 4.748173,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 4.998077,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 5.247981,
+          "elevationFt": 854
+        },
+        {
+          "distanceKm": 5.497885,
+          "elevationFt": 854
+        },
+        {
+          "distanceKm": 5.747788,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 5.997692,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 6.247596,
+          "elevationFt": 846
+        },
+        {
+          "distanceKm": 6.4975,
+          "elevationFt": 842
+        },
+        {
+          "distanceKm": 6.747404,
+          "elevationFt": 840
+        },
+        {
+          "distanceKm": 6.997308,
+          "elevationFt": 838
+        },
+        {
+          "distanceKm": 7.247212,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 7.497115,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 7.747019,
+          "elevationFt": 839
+        },
+        {
+          "distanceKm": 7.996923,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 8.246827,
+          "elevationFt": 845
+        },
+        {
+          "distanceKm": 8.496731,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 8.746635,
+          "elevationFt": 849
+        },
+        {
+          "distanceKm": 8.996538,
+          "elevationFt": 852
+        },
+        {
+          "distanceKm": 9.246442,
+          "elevationFt": 855
+        },
+        {
+          "distanceKm": 9.496346,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 9.74625,
+          "elevationFt": 865
+        },
+        {
+          "distanceKm": 9.996154,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 10.246058,
+          "elevationFt": 890
+        },
+        {
+          "distanceKm": 10.495962,
+          "elevationFt": 901
+        },
+        {
+          "distanceKm": 10.745865,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 10.995769,
+          "elevationFt": 912
+        },
+        {
+          "distanceKm": 11.245673,
+          "elevationFt": 911
+        },
+        {
+          "distanceKm": 11.495577,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 11.745481,
+          "elevationFt": 908
+        },
+        {
+          "distanceKm": 11.995385,
+          "elevationFt": 905
+        },
+        {
+          "distanceKm": 12.245288,
+          "elevationFt": 896
+        },
+        {
+          "distanceKm": 12.495192,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 12.745096,
+          "elevationFt": 879
+        },
+        {
+          "distanceKm": 12.995,
+          "elevationFt": 870
+        },
+        {
+          "distanceKm": 13.244904,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 13.494808,
+          "elevationFt": 851
+        },
+        {
+          "distanceKm": 13.744712,
+          "elevationFt": 852
+        },
+        {
+          "distanceKm": 13.994615,
+          "elevationFt": 866
+        },
+        {
+          "distanceKm": 14.244519,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 14.494423,
+          "elevationFt": 870
+        },
+        {
+          "distanceKm": 14.744327,
+          "elevationFt": 857
+        },
+        {
+          "distanceKm": 14.994231,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 15.244135,
+          "elevationFt": 854
+        },
+        {
+          "distanceKm": 15.494038,
+          "elevationFt": 863
+        },
+        {
+          "distanceKm": 15.743942,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 15.993846,
+          "elevationFt": 880
+        },
+        {
+          "distanceKm": 16.24375,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 16.493654,
+          "elevationFt": 886
+        },
+        {
+          "distanceKm": 16.743558,
+          "elevationFt": 880
+        },
+        {
+          "distanceKm": 16.993462,
+          "elevationFt": 874
+        },
+        {
+          "distanceKm": 17.243365,
+          "elevationFt": 868
+        },
+        {
+          "distanceKm": 17.493269,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 17.743173,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 17.993077,
+          "elevationFt": 835
+        },
+        {
+          "distanceKm": 18.242981,
+          "elevationFt": 826
+        },
+        {
+          "distanceKm": 18.492885,
+          "elevationFt": 817
+        },
+        {
+          "distanceKm": 18.742788,
+          "elevationFt": 818
+        },
+        {
+          "distanceKm": 18.992692,
+          "elevationFt": 799
+        },
+        {
+          "distanceKm": 19.242596,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 19.4925,
+          "elevationFt": 813
+        },
+        {
+          "distanceKm": 19.742404,
+          "elevationFt": 811
+        },
+        {
+          "distanceKm": 19.992308,
+          "elevationFt": 813
+        },
+        {
+          "distanceKm": 20.242212,
+          "elevationFt": 823
+        },
+        {
+          "distanceKm": 20.492115,
+          "elevationFt": 833
+        },
+        {
+          "distanceKm": 20.742019,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 20.991923,
+          "elevationFt": 853
+        },
+        {
+          "distanceKm": 21.241827,
+          "elevationFt": 839
+        },
+        {
+          "distanceKm": 21.491731,
+          "elevationFt": 855
+        },
+        {
+          "distanceKm": 21.741635,
+          "elevationFt": 854
+        },
+        {
+          "distanceKm": 21.991538,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 22.241442,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 22.491346,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 22.74125,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 22.991154,
+          "elevationFt": 843
+        },
+        {
+          "distanceKm": 23.241058,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 23.490962,
+          "elevationFt": 840
+        },
+        {
+          "distanceKm": 23.740865,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 23.990769,
+          "elevationFt": 845
+        },
+        {
+          "distanceKm": 24.240673,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 24.490577,
+          "elevationFt": 851
+        },
+        {
+          "distanceKm": 24.740481,
+          "elevationFt": 857
+        },
+        {
+          "distanceKm": 24.990385,
+          "elevationFt": 865
+        },
+        {
+          "distanceKm": 25.240288,
+          "elevationFt": 870
+        },
+        {
+          "distanceKm": 25.490192,
+          "elevationFt": 867
+        },
+        {
+          "distanceKm": 25.740096,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 25.99,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 26.239904,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 26.489808,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 26.739712,
+          "elevationFt": 861
+        },
+        {
+          "distanceKm": 26.989615,
+          "elevationFt": 870
+        },
+        {
+          "distanceKm": 27.239519,
+          "elevationFt": 881
+        },
+        {
+          "distanceKm": 27.489423,
+          "elevationFt": 891
+        },
+        {
+          "distanceKm": 27.739327,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 27.989231,
+          "elevationFt": 911
+        },
+        {
+          "distanceKm": 28.239135,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 28.489038,
+          "elevationFt": 911
+        },
+        {
+          "distanceKm": 28.738942,
+          "elevationFt": 905
+        },
+        {
+          "distanceKm": 28.988846,
+          "elevationFt": 905
+        },
+        {
+          "distanceKm": 29.23875,
+          "elevationFt": 922
+        },
+        {
+          "distanceKm": 29.488654,
+          "elevationFt": 953
+        },
+        {
+          "distanceKm": 29.738558,
+          "elevationFt": 980
+        },
+        {
+          "distanceKm": 29.988462,
+          "elevationFt": 997
+        },
+        {
+          "distanceKm": 30.238365,
+          "elevationFt": 1000
+        },
+        {
+          "distanceKm": 30.488269,
+          "elevationFt": 993
+        },
+        {
+          "distanceKm": 30.738173,
+          "elevationFt": 972
+        },
+        {
+          "distanceKm": 30.988077,
+          "elevationFt": 948
+        },
+        {
+          "distanceKm": 31.237981,
+          "elevationFt": 925
+        },
+        {
+          "distanceKm": 31.487885,
+          "elevationFt": 906
+        },
+        {
+          "distanceKm": 31.737788,
+          "elevationFt": 898
+        },
+        {
+          "distanceKm": 31.987692,
+          "elevationFt": 889
+        },
+        {
+          "distanceKm": 32.237596,
+          "elevationFt": 879
+        },
+        {
+          "distanceKm": 32.4875,
+          "elevationFt": 866
+        },
+        {
+          "distanceKm": 32.737404,
+          "elevationFt": 852
+        },
+        {
+          "distanceKm": 32.987308,
+          "elevationFt": 840
+        },
+        {
+          "distanceKm": 33.237212,
+          "elevationFt": 840
+        },
+        {
+          "distanceKm": 33.487115,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 33.737019,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 33.986923,
+          "elevationFt": 838
+        },
+        {
+          "distanceKm": 34.236827,
+          "elevationFt": 842
+        },
+        {
+          "distanceKm": 34.486731,
+          "elevationFt": 845
+        },
+        {
+          "distanceKm": 34.736635,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 34.986538,
+          "elevationFt": 852
+        },
+        {
+          "distanceKm": 35.236442,
+          "elevationFt": 865
+        },
+        {
+          "distanceKm": 35.486346,
+          "elevationFt": 865
+        },
+        {
+          "distanceKm": 35.73625,
+          "elevationFt": 853
+        },
+        {
+          "distanceKm": 35.986154,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 36.236058,
+          "elevationFt": 840
+        },
+        {
+          "distanceKm": 36.485962,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 36.735865,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 36.985769,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 37.235673,
+          "elevationFt": 840
+        },
+        {
+          "distanceKm": 37.485577,
+          "elevationFt": 845
+        },
+        {
+          "distanceKm": 37.735481,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 37.985385,
+          "elevationFt": 853
+        },
+        {
+          "distanceKm": 38.235288,
+          "elevationFt": 856
+        },
+        {
+          "distanceKm": 38.485192,
+          "elevationFt": 860
+        },
+        {
+          "distanceKm": 38.735096,
+          "elevationFt": 863
+        },
+        {
+          "distanceKm": 38.985,
+          "elevationFt": 860
+        },
+        {
+          "distanceKm": 39.234904,
+          "elevationFt": 856
+        },
+        {
+          "distanceKm": 39.484808,
+          "elevationFt": 853
+        },
+        {
+          "distanceKm": 39.734712,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 39.984615,
+          "elevationFt": 846
+        },
+        {
+          "distanceKm": 40.234519,
+          "elevationFt": 843
+        },
+        {
+          "distanceKm": 40.484423,
+          "elevationFt": 838
+        },
+        {
+          "distanceKm": 40.734327,
+          "elevationFt": 819
+        },
+        {
+          "distanceKm": 40.984231,
+          "elevationFt": 798
+        },
+        {
+          "distanceKm": 41.234135,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 41.484038,
+          "elevationFt": 811
+        },
+        {
+          "distanceKm": 41.733942,
+          "elevationFt": 818
+        },
+        {
+          "distanceKm": 41.983846,
+          "elevationFt": 824
+        },
+        {
+          "distanceKm": 42.23375,
+          "elevationFt": 824
+        },
+        {
+          "distanceKm": 42.483654,
+          "elevationFt": 813
+        },
+        {
+          "distanceKm": 42.733558,
+          "elevationFt": 798
+        },
+        {
+          "distanceKm": 42.983462,
+          "elevationFt": 795
+        },
+        {
+          "distanceKm": 43.233365,
+          "elevationFt": 798
+        },
+        {
+          "distanceKm": 43.483269,
+          "elevationFt": 789
+        },
+        {
+          "distanceKm": 43.733173,
+          "elevationFt": 799
+        },
+        {
+          "distanceKm": 43.983077,
+          "elevationFt": 795
+        },
+        {
+          "distanceKm": 44.232981,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 44.482885,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 44.732788,
+          "elevationFt": 796
+        },
+        {
+          "distanceKm": 44.982692,
+          "elevationFt": 794
+        },
+        {
+          "distanceKm": 45.232596,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 45.4825,
+          "elevationFt": 795
+        },
+        {
+          "distanceKm": 45.732404,
+          "elevationFt": 795
+        },
+        {
+          "distanceKm": 45.982308,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 46.232212,
+          "elevationFt": 801
+        },
+        {
+          "distanceKm": 46.482115,
+          "elevationFt": 766
+        },
+        {
+          "distanceKm": 46.732019,
+          "elevationFt": 808
+        },
+        {
+          "distanceKm": 46.981923,
+          "elevationFt": 815
+        },
+        {
+          "distanceKm": 47.231827,
+          "elevationFt": 826
+        },
+        {
+          "distanceKm": 47.481731,
+          "elevationFt": 847
+        },
+        {
+          "distanceKm": 47.731635,
+          "elevationFt": 860
+        },
+        {
+          "distanceKm": 47.981538,
+          "elevationFt": 852
+        },
+        {
+          "distanceKm": 48.231442,
+          "elevationFt": 827
+        },
+        {
+          "distanceKm": 48.481346,
+          "elevationFt": 813
+        },
+        {
+          "distanceKm": 48.73125,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 48.981154,
+          "elevationFt": 818
+        },
+        {
+          "distanceKm": 49.231058,
+          "elevationFt": 822
+        },
+        {
+          "distanceKm": 49.480962,
+          "elevationFt": 825
+        },
+        {
+          "distanceKm": 49.730865,
+          "elevationFt": 828
+        },
+        {
+          "distanceKm": 49.980769,
+          "elevationFt": 830
+        },
+        {
+          "distanceKm": 50.230673,
+          "elevationFt": 827
+        },
+        {
+          "distanceKm": 50.480577,
+          "elevationFt": 823
+        },
+        {
+          "distanceKm": 50.730481,
+          "elevationFt": 819
+        },
+        {
+          "distanceKm": 50.980385,
+          "elevationFt": 815
+        },
+        {
+          "distanceKm": 51.230288,
+          "elevationFt": 808
+        },
+        {
+          "distanceKm": 51.480192,
+          "elevationFt": 815
+        },
+        {
+          "distanceKm": 51.730096,
+          "elevationFt": 819
+        },
+        {
+          "distanceKm": 51.98,
+          "elevationFt": 818
+        },
+        {
+          "distanceKm": 52.229904,
+          "elevationFt": 810
+        },
+        {
+          "distanceKm": 52.479808,
+          "elevationFt": 805
+        },
+        {
+          "distanceKm": 52.729712,
+          "elevationFt": 808
+        },
+        {
+          "distanceKm": 52.979615,
+          "elevationFt": 811
+        },
+        {
+          "distanceKm": 53.229519,
+          "elevationFt": 808
+        },
+        {
+          "distanceKm": 53.479423,
+          "elevationFt": 803
+        },
+        {
+          "distanceKm": 53.729327,
+          "elevationFt": 803
+        },
+        {
+          "distanceKm": 53.979231,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 54.229135,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 54.479038,
+          "elevationFt": 807
+        },
+        {
+          "distanceKm": 54.728942,
+          "elevationFt": 811
+        },
+        {
+          "distanceKm": 54.978846,
+          "elevationFt": 815
+        },
+        {
+          "distanceKm": 55.22875,
+          "elevationFt": 824
+        },
+        {
+          "distanceKm": 55.478654,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 55.728558,
+          "elevationFt": 843
+        },
+        {
+          "distanceKm": 55.978462,
+          "elevationFt": 846
+        },
+        {
+          "distanceKm": 56.228365,
+          "elevationFt": 850
+        },
+        {
+          "distanceKm": 56.478269,
+          "elevationFt": 855
+        },
+        {
+          "distanceKm": 56.728173,
+          "elevationFt": 860
+        },
+        {
+          "distanceKm": 56.978077,
+          "elevationFt": 863
+        },
+        {
+          "distanceKm": 57.227981,
+          "elevationFt": 865
+        },
+        {
+          "distanceKm": 57.477885,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 57.727788,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 57.977692,
+          "elevationFt": 881
+        },
+        {
+          "distanceKm": 58.227596,
+          "elevationFt": 896
+        },
+        {
+          "distanceKm": 58.4775,
+          "elevationFt": 908
+        },
+        {
+          "distanceKm": 58.727404,
+          "elevationFt": 913
+        },
+        {
+          "distanceKm": 58.977308,
+          "elevationFt": 916
+        },
+        {
+          "distanceKm": 59.227212,
+          "elevationFt": 920
+        },
+        {
+          "distanceKm": 59.477115,
+          "elevationFt": 927
+        },
+        {
+          "distanceKm": 59.727019,
+          "elevationFt": 945
+        },
+        {
+          "distanceKm": 59.976923,
+          "elevationFt": 962
+        },
+        {
+          "distanceKm": 60.226827,
+          "elevationFt": 980
+        },
+        {
+          "distanceKm": 60.476731,
+          "elevationFt": 990
+        },
+        {
+          "distanceKm": 60.726635,
+          "elevationFt": 985
+        },
+        {
+          "distanceKm": 60.976538,
+          "elevationFt": 979
+        },
+        {
+          "distanceKm": 61.226442,
+          "elevationFt": 974
+        },
+        {
+          "distanceKm": 61.476346,
+          "elevationFt": 969
+        },
+        {
+          "distanceKm": 61.72625,
+          "elevationFt": 964
+        },
+        {
+          "distanceKm": 61.976154,
+          "elevationFt": 957
+        },
+        {
+          "distanceKm": 62.226058,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 62.475962,
+          "elevationFt": 934
+        },
+        {
+          "distanceKm": 62.725865,
+          "elevationFt": 923
+        },
+        {
+          "distanceKm": 62.975769,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 63.225673,
+          "elevationFt": 949
+        },
+        {
+          "distanceKm": 63.475577,
+          "elevationFt": 955
+        },
+        {
+          "distanceKm": 63.725481,
+          "elevationFt": 958
+        },
+        {
+          "distanceKm": 63.975385,
+          "elevationFt": 961
+        },
+        {
+          "distanceKm": 64.225288,
+          "elevationFt": 974
+        },
+        {
+          "distanceKm": 64.475192,
+          "elevationFt": 989
+        },
+        {
+          "distanceKm": 64.725096,
+          "elevationFt": 989
+        },
+        {
+          "distanceKm": 64.975,
+          "elevationFt": 979
+        },
+        {
+          "distanceKm": 65.224904,
+          "elevationFt": 966
+        },
+        {
+          "distanceKm": 65.474808,
+          "elevationFt": 954
+        },
+        {
+          "distanceKm": 65.724712,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 65.974615,
+          "elevationFt": 960
+        },
+        {
+          "distanceKm": 66.224519,
+          "elevationFt": 977
+        },
+        {
+          "distanceKm": 66.474423,
+          "elevationFt": 984
+        },
+        {
+          "distanceKm": 66.724327,
+          "elevationFt": 980
+        },
+        {
+          "distanceKm": 66.974231,
+          "elevationFt": 965
+        },
+        {
+          "distanceKm": 67.224135,
+          "elevationFt": 949
+        },
+        {
+          "distanceKm": 67.474038,
+          "elevationFt": 933
+        },
+        {
+          "distanceKm": 67.723942,
+          "elevationFt": 904
+        },
+        {
+          "distanceKm": 67.973846,
+          "elevationFt": 942
+        },
+        {
+          "distanceKm": 68.22375,
+          "elevationFt": 963
+        },
+        {
+          "distanceKm": 68.473654,
+          "elevationFt": 971
+        },
+        {
+          "distanceKm": 68.723558,
+          "elevationFt": 965
+        },
+        {
+          "distanceKm": 68.973462,
+          "elevationFt": 960
+        },
+        {
+          "distanceKm": 69.223365,
+          "elevationFt": 953
+        },
+        {
+          "distanceKm": 69.473269,
+          "elevationFt": 948
+        },
+        {
+          "distanceKm": 69.723173,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 69.973077,
+          "elevationFt": 938
+        },
+        {
+          "distanceKm": 70.222981,
+          "elevationFt": 945
+        },
+        {
+          "distanceKm": 70.472885,
+          "elevationFt": 952
+        },
+        {
+          "distanceKm": 70.722788,
+          "elevationFt": 958
+        },
+        {
+          "distanceKm": 70.972692,
+          "elevationFt": 964
+        },
+        {
+          "distanceKm": 71.222596,
+          "elevationFt": 975
+        },
+        {
+          "distanceKm": 71.4725,
+          "elevationFt": 992
+        },
+        {
+          "distanceKm": 71.722404,
+          "elevationFt": 1010
+        },
+        {
+          "distanceKm": 71.972308,
+          "elevationFt": 1026
+        },
+        {
+          "distanceKm": 72.222212,
+          "elevationFt": 1043
+        },
+        {
+          "distanceKm": 72.472115,
+          "elevationFt": 1057
+        },
+        {
+          "distanceKm": 72.722019,
+          "elevationFt": 1060
+        },
+        {
+          "distanceKm": 72.971923,
+          "elevationFt": 1054
+        },
+        {
+          "distanceKm": 73.221827,
+          "elevationFt": 1044
+        },
+        {
+          "distanceKm": 73.471731,
+          "elevationFt": 1034
+        },
+        {
+          "distanceKm": 73.721635,
+          "elevationFt": 1026
+        },
+        {
+          "distanceKm": 73.971538,
+          "elevationFt": 1017
+        },
+        {
+          "distanceKm": 74.221442,
+          "elevationFt": 1008
+        },
+        {
+          "distanceKm": 74.471346,
+          "elevationFt": 999
+        },
+        {
+          "distanceKm": 74.72125,
+          "elevationFt": 992
+        },
+        {
+          "distanceKm": 74.971154,
+          "elevationFt": 982
+        },
+        {
+          "distanceKm": 75.221058,
+          "elevationFt": 972
+        },
+        {
+          "distanceKm": 75.470962,
+          "elevationFt": 968
+        },
+        {
+          "distanceKm": 75.720865,
+          "elevationFt": 976
+        },
+        {
+          "distanceKm": 75.970769,
+          "elevationFt": 986
+        },
+        {
+          "distanceKm": 76.220673,
+          "elevationFt": 998
+        },
+        {
+          "distanceKm": 76.470577,
+          "elevationFt": 1008
+        },
+        {
+          "distanceKm": 76.720481,
+          "elevationFt": 1017
+        },
+        {
+          "distanceKm": 76.970385,
+          "elevationFt": 1022
+        },
+        {
+          "distanceKm": 77.220288,
+          "elevationFt": 1022
+        },
+        {
+          "distanceKm": 77.470192,
+          "elevationFt": 1018
+        },
+        {
+          "distanceKm": 77.720096,
+          "elevationFt": 1021
+        },
+        {
+          "distanceKm": 77.97,
+          "elevationFt": 1027
+        },
+        {
+          "distanceKm": 78.219904,
+          "elevationFt": 1033
+        },
+        {
+          "distanceKm": 78.469808,
+          "elevationFt": 1038
+        },
+        {
+          "distanceKm": 78.719712,
+          "elevationFt": 1043
+        },
+        {
+          "distanceKm": 78.969615,
+          "elevationFt": 1045
+        },
+        {
+          "distanceKm": 79.219519,
+          "elevationFt": 1043
+        },
+        {
+          "distanceKm": 79.469423,
+          "elevationFt": 1037
+        },
+        {
+          "distanceKm": 79.719327,
+          "elevationFt": 1034
+        },
+        {
+          "distanceKm": 79.969231,
+          "elevationFt": 1042
+        },
+        {
+          "distanceKm": 80.219135,
+          "elevationFt": 1050
+        },
+        {
+          "distanceKm": 80.469038,
+          "elevationFt": 1057
+        },
+        {
+          "distanceKm": 80.718942,
+          "elevationFt": 1063
+        },
+        {
+          "distanceKm": 80.968846,
+          "elevationFt": 1077
+        },
+        {
+          "distanceKm": 81.21875,
+          "elevationFt": 1089
+        },
+        {
+          "distanceKm": 81.468654,
+          "elevationFt": 1100
+        },
+        {
+          "distanceKm": 81.718558,
+          "elevationFt": 1103
+        },
+        {
+          "distanceKm": 81.968462,
+          "elevationFt": 1096
+        },
+        {
+          "distanceKm": 82.218365,
+          "elevationFt": 1080
+        },
+        {
+          "distanceKm": 82.468269,
+          "elevationFt": 1066
+        },
+        {
+          "distanceKm": 82.718173,
+          "elevationFt": 1063
+        },
+        {
+          "distanceKm": 82.968077,
+          "elevationFt": 1060
+        },
+        {
+          "distanceKm": 83.217981,
+          "elevationFt": 1056
+        },
+        {
+          "distanceKm": 83.467885,
+          "elevationFt": 1052
+        },
+        {
+          "distanceKm": 83.717788,
+          "elevationFt": 1046
+        },
+        {
+          "distanceKm": 83.967692,
+          "elevationFt": 1045
+        },
+        {
+          "distanceKm": 84.217596,
+          "elevationFt": 1042
+        },
+        {
+          "distanceKm": 84.4675,
+          "elevationFt": 1050
+        },
+        {
+          "distanceKm": 84.717404,
+          "elevationFt": 1055
+        },
+        {
+          "distanceKm": 84.967308,
+          "elevationFt": 1050
+        },
+        {
+          "distanceKm": 85.217212,
+          "elevationFt": 1037
+        },
+        {
+          "distanceKm": 85.467115,
+          "elevationFt": 1014
+        },
+        {
+          "distanceKm": 85.717019,
+          "elevationFt": 993
+        },
+        {
+          "distanceKm": 85.966923,
+          "elevationFt": 973
+        },
+        {
+          "distanceKm": 86.216827,
+          "elevationFt": 969
+        },
+        {
+          "distanceKm": 86.466731,
+          "elevationFt": 981
+        },
+        {
+          "distanceKm": 86.716635,
+          "elevationFt": 999
+        },
+        {
+          "distanceKm": 86.966538,
+          "elevationFt": 1015
+        },
+        {
+          "distanceKm": 87.216442,
+          "elevationFt": 1027
+        },
+        {
+          "distanceKm": 87.466346,
+          "elevationFt": 1030
+        },
+        {
+          "distanceKm": 87.71625,
+          "elevationFt": 1032
+        },
+        {
+          "distanceKm": 87.966154,
+          "elevationFt": 1037
+        },
+        {
+          "distanceKm": 88.216058,
+          "elevationFt": 1040
+        },
+        {
+          "distanceKm": 88.465962,
+          "elevationFt": 1051
+        },
+        {
+          "distanceKm": 88.715865,
+          "elevationFt": 1060
+        },
+        {
+          "distanceKm": 88.965769,
+          "elevationFt": 1054
+        },
+        {
+          "distanceKm": 89.215673,
+          "elevationFt": 1043
+        },
+        {
+          "distanceKm": 89.465577,
+          "elevationFt": 1034
+        },
+        {
+          "distanceKm": 89.715481,
+          "elevationFt": 1028
+        },
+        {
+          "distanceKm": 89.965385,
+          "elevationFt": 1040
+        },
+        {
+          "distanceKm": 90.215288,
+          "elevationFt": 1061
+        },
+        {
+          "distanceKm": 90.465192,
+          "elevationFt": 1066
+        },
+        {
+          "distanceKm": 90.715096,
+          "elevationFt": 1091
+        },
+        {
+          "distanceKm": 90.965,
+          "elevationFt": 1083
+        },
+        {
+          "distanceKm": 91.214904,
+          "elevationFt": 1076
+        },
+        {
+          "distanceKm": 91.464808,
+          "elevationFt": 1069
+        },
+        {
+          "distanceKm": 91.714712,
+          "elevationFt": 1064
+        },
+        {
+          "distanceKm": 91.964615,
+          "elevationFt": 1055
+        },
+        {
+          "distanceKm": 92.214519,
+          "elevationFt": 1049
+        },
+        {
+          "distanceKm": 92.464423,
+          "elevationFt": 1043
+        },
+        {
+          "distanceKm": 92.714327,
+          "elevationFt": 1046
+        },
+        {
+          "distanceKm": 92.964231,
+          "elevationFt": 1053
+        },
+        {
+          "distanceKm": 93.214135,
+          "elevationFt": 1061
+        },
+        {
+          "distanceKm": 93.464038,
+          "elevationFt": 1056
+        },
+        {
+          "distanceKm": 93.713942,
+          "elevationFt": 1045
+        },
+        {
+          "distanceKm": 93.963846,
+          "elevationFt": 1033
+        },
+        {
+          "distanceKm": 94.21375,
+          "elevationFt": 1034
+        },
+        {
+          "distanceKm": 94.463654,
+          "elevationFt": 1038
+        },
+        {
+          "distanceKm": 94.713558,
+          "elevationFt": 1045
+        },
+        {
+          "distanceKm": 94.963462,
+          "elevationFt": 1053
+        },
+        {
+          "distanceKm": 95.213365,
+          "elevationFt": 1058
+        },
+        {
+          "distanceKm": 95.463269,
+          "elevationFt": 1064
+        },
+        {
+          "distanceKm": 95.713173,
+          "elevationFt": 1070
+        },
+        {
+          "distanceKm": 95.963077,
+          "elevationFt": 1075
+        },
+        {
+          "distanceKm": 96.212981,
+          "elevationFt": 1083
+        },
+        {
+          "distanceKm": 96.462885,
+          "elevationFt": 1090
+        },
+        {
+          "distanceKm": 96.712788,
+          "elevationFt": 1096
+        },
+        {
+          "distanceKm": 96.962692,
+          "elevationFt": 1101
+        },
+        {
+          "distanceKm": 97.212596,
+          "elevationFt": 1101
+        },
+        {
+          "distanceKm": 97.4625,
+          "elevationFt": 1086
+        },
+        {
+          "distanceKm": 97.712404,
+          "elevationFt": 1071
+        },
+        {
+          "distanceKm": 97.962308,
+          "elevationFt": 1062
+        },
+        {
+          "distanceKm": 98.212212,
+          "elevationFt": 1055
+        },
+        {
+          "distanceKm": 98.462115,
+          "elevationFt": 1055
+        },
+        {
+          "distanceKm": 98.712019,
+          "elevationFt": 1063
+        },
+        {
+          "distanceKm": 98.961923,
+          "elevationFt": 1068
+        },
+        {
+          "distanceKm": 99.211827,
+          "elevationFt": 1062
+        },
+        {
+          "distanceKm": 99.461731,
+          "elevationFt": 1046
+        },
+        {
+          "distanceKm": 99.711635,
+          "elevationFt": 1046
+        },
+        {
+          "distanceKm": 99.961538,
+          "elevationFt": 1055
+        },
+        {
+          "distanceKm": 100.211442,
+          "elevationFt": 1064
+        },
+        {
+          "distanceKm": 100.461346,
+          "elevationFt": 1072
+        },
+        {
+          "distanceKm": 100.71125,
+          "elevationFt": 1072
+        },
+        {
+          "distanceKm": 100.961154,
+          "elevationFt": 1067
+        },
+        {
+          "distanceKm": 101.211058,
+          "elevationFt": 1076
+        },
+        {
+          "distanceKm": 101.460962,
+          "elevationFt": 1091
+        },
+        {
+          "distanceKm": 101.710865,
+          "elevationFt": 1095
+        },
+        {
+          "distanceKm": 101.960769,
+          "elevationFt": 1089
+        },
+        {
+          "distanceKm": 102.210673,
+          "elevationFt": 1086
+        },
+        {
+          "distanceKm": 102.460577,
+          "elevationFt": 1108
+        },
+        {
+          "distanceKm": 102.710481,
+          "elevationFt": 1129
+        },
+        {
+          "distanceKm": 102.960385,
+          "elevationFt": 1138
+        },
+        {
+          "distanceKm": 103.210288,
+          "elevationFt": 1135
+        },
+        {
+          "distanceKm": 103.460192,
+          "elevationFt": 1111
+        },
+        {
+          "distanceKm": 103.710096,
+          "elevationFt": 1096
+        },
+        {
+          "distanceKm": 103.96,
+          "elevationFt": 1086
+        },
+        {
+          "distanceKm": 104.209904,
+          "elevationFt": 1078
+        },
+        {
+          "distanceKm": 104.459808,
+          "elevationFt": 1069
+        },
+        {
+          "distanceKm": 104.709712,
+          "elevationFt": 1063
+        },
+        {
+          "distanceKm": 104.959615,
+          "elevationFt": 1054
+        },
+        {
+          "distanceKm": 105.209519,
+          "elevationFt": 1059
+        },
+        {
+          "distanceKm": 105.459423,
+          "elevationFt": 1065
+        },
+        {
+          "distanceKm": 105.709327,
+          "elevationFt": 1072
+        },
+        {
+          "distanceKm": 105.959231,
+          "elevationFt": 1078
+        },
+        {
+          "distanceKm": 106.209135,
+          "elevationFt": 1082
+        },
+        {
+          "distanceKm": 106.459038,
+          "elevationFt": 1078
+        },
+        {
+          "distanceKm": 106.708942,
+          "elevationFt": 1072
+        },
+        {
+          "distanceKm": 106.958846,
+          "elevationFt": 1066
+        },
+        {
+          "distanceKm": 107.20875,
+          "elevationFt": 1049
+        },
+        {
+          "distanceKm": 107.458654,
+          "elevationFt": 1029
+        },
+        {
+          "distanceKm": 107.708558,
+          "elevationFt": 1009
+        },
+        {
+          "distanceKm": 107.958462,
+          "elevationFt": 991
+        },
+        {
+          "distanceKm": 108.208365,
+          "elevationFt": 984
+        },
+        {
+          "distanceKm": 108.458269,
+          "elevationFt": 1003
+        },
+        {
+          "distanceKm": 108.708173,
+          "elevationFt": 1016
+        },
+        {
+          "distanceKm": 108.958077,
+          "elevationFt": 1017
+        },
+        {
+          "distanceKm": 109.207981,
+          "elevationFt": 1016
+        },
+        {
+          "distanceKm": 109.457885,
+          "elevationFt": 1005
+        },
+        {
+          "distanceKm": 109.707788,
+          "elevationFt": 992
+        },
+        {
+          "distanceKm": 109.957692,
+          "elevationFt": 965
+        },
+        {
+          "distanceKm": 110.207596,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 110.4575,
+          "elevationFt": 927
+        },
+        {
+          "distanceKm": 110.707404,
+          "elevationFt": 939
+        },
+        {
+          "distanceKm": 110.957308,
+          "elevationFt": 958
+        },
+        {
+          "distanceKm": 111.207212,
+          "elevationFt": 964
+        },
+        {
+          "distanceKm": 111.457115,
+          "elevationFt": 955
+        },
+        {
+          "distanceKm": 111.707019,
+          "elevationFt": 959
+        },
+        {
+          "distanceKm": 111.956923,
+          "elevationFt": 968
+        },
+        {
+          "distanceKm": 112.206827,
+          "elevationFt": 977
+        },
+        {
+          "distanceKm": 112.456731,
+          "elevationFt": 988
+        },
+        {
+          "distanceKm": 112.706635,
+          "elevationFt": 998
+        },
+        {
+          "distanceKm": 112.956538,
+          "elevationFt": 1012
+        },
+        {
+          "distanceKm": 113.206442,
+          "elevationFt": 1031
+        },
+        {
+          "distanceKm": 113.456346,
+          "elevationFt": 1044
+        },
+        {
+          "distanceKm": 113.70625,
+          "elevationFt": 1045
+        },
+        {
+          "distanceKm": 113.956154,
+          "elevationFt": 1035
+        },
+        {
+          "distanceKm": 114.206058,
+          "elevationFt": 1019
+        },
+        {
+          "distanceKm": 114.455962,
+          "elevationFt": 1005
+        },
+        {
+          "distanceKm": 114.705865,
+          "elevationFt": 1006
+        },
+        {
+          "distanceKm": 114.955769,
+          "elevationFt": 1025
+        },
+        {
+          "distanceKm": 115.205673,
+          "elevationFt": 1040
+        },
+        {
+          "distanceKm": 115.455577,
+          "elevationFt": 1047
+        },
+        {
+          "distanceKm": 115.705481,
+          "elevationFt": 1051
+        },
+        {
+          "distanceKm": 115.955385,
+          "elevationFt": 1058
+        },
+        {
+          "distanceKm": 116.205288,
+          "elevationFt": 1059
+        },
+        {
+          "distanceKm": 116.455192,
+          "elevationFt": 1049
+        },
+        {
+          "distanceKm": 116.705096,
+          "elevationFt": 1036
+        },
+        {
+          "distanceKm": 116.955,
+          "elevationFt": 1030
+        },
+        {
+          "distanceKm": 117.204904,
+          "elevationFt": 1021
+        },
+        {
+          "distanceKm": 117.454808,
+          "elevationFt": 998
+        },
+        {
+          "distanceKm": 117.704712,
+          "elevationFt": 975
+        },
+        {
+          "distanceKm": 117.954615,
+          "elevationFt": 956
+        },
+        {
+          "distanceKm": 118.204519,
+          "elevationFt": 944
+        },
+        {
+          "distanceKm": 118.454423,
+          "elevationFt": 899
+        },
+        {
+          "distanceKm": 118.704327,
+          "elevationFt": 921
+        },
+        {
+          "distanceKm": 118.954231,
+          "elevationFt": 926
+        },
+        {
+          "distanceKm": 119.204135,
+          "elevationFt": 939
+        },
+        {
+          "distanceKm": 119.454038,
+          "elevationFt": 945
+        },
+        {
+          "distanceKm": 119.703942,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 119.953846,
+          "elevationFt": 945
+        },
+        {
+          "distanceKm": 120.20375,
+          "elevationFt": 957
+        },
+        {
+          "distanceKm": 120.453654,
+          "elevationFt": 978
+        },
+        {
+          "distanceKm": 120.703558,
+          "elevationFt": 1004
+        },
+        {
+          "distanceKm": 120.953462,
+          "elevationFt": 1016
+        },
+        {
+          "distanceKm": 121.203365,
+          "elevationFt": 1028
+        },
+        {
+          "distanceKm": 121.453269,
+          "elevationFt": 1045
+        },
+        {
+          "distanceKm": 121.703173,
+          "elevationFt": 1055
+        },
+        {
+          "distanceKm": 121.953077,
+          "elevationFt": 1056
+        },
+        {
+          "distanceKm": 122.202981,
+          "elevationFt": 1039
+        },
+        {
+          "distanceKm": 122.452885,
+          "elevationFt": 1010
+        },
+        {
+          "distanceKm": 122.702788,
+          "elevationFt": 976
+        },
+        {
+          "distanceKm": 122.952692,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 123.202596,
+          "elevationFt": 923
+        },
+        {
+          "distanceKm": 123.4525,
+          "elevationFt": 920
+        },
+        {
+          "distanceKm": 123.702404,
+          "elevationFt": 922
+        },
+        {
+          "distanceKm": 123.952308,
+          "elevationFt": 920
+        },
+        {
+          "distanceKm": 124.202212,
+          "elevationFt": 930
+        },
+        {
+          "distanceKm": 124.452115,
+          "elevationFt": 924
+        },
+        {
+          "distanceKm": 124.702019,
+          "elevationFt": 913
+        },
+        {
+          "distanceKm": 124.951923,
+          "elevationFt": 940
+        },
+        {
+          "distanceKm": 125.201827,
+          "elevationFt": 944
+        },
+        {
+          "distanceKm": 125.451731,
+          "elevationFt": 953
+        },
+        {
+          "distanceKm": 125.701635,
+          "elevationFt": 945
+        },
+        {
+          "distanceKm": 125.951538,
+          "elevationFt": 949
+        },
+        {
+          "distanceKm": 126.201442,
+          "elevationFt": 945
+        },
+        {
+          "distanceKm": 126.451346,
+          "elevationFt": 953
+        },
+        {
+          "distanceKm": 126.70125,
+          "elevationFt": 944
+        },
+        {
+          "distanceKm": 126.951154,
+          "elevationFt": 926
+        },
+        {
+          "distanceKm": 127.201058,
+          "elevationFt": 934
+        },
+        {
+          "distanceKm": 127.450962,
+          "elevationFt": 939
+        },
+        {
+          "distanceKm": 127.700865,
+          "elevationFt": 958
+        },
+        {
+          "distanceKm": 127.950769,
+          "elevationFt": 982
+        },
+        {
+          "distanceKm": 128.200673,
+          "elevationFt": 1006
+        },
+        {
+          "distanceKm": 128.450577,
+          "elevationFt": 1028
+        },
+        {
+          "distanceKm": 128.700481,
+          "elevationFt": 1046
+        },
+        {
+          "distanceKm": 128.950385,
+          "elevationFt": 1052
+        },
+        {
+          "distanceKm": 129.200288,
+          "elevationFt": 1057
+        },
+        {
+          "distanceKm": 129.450192,
+          "elevationFt": 1042
+        },
+        {
+          "distanceKm": 129.700096,
+          "elevationFt": 1082
+        },
+        {
+          "distanceKm": 129.95,
+          "elevationFt": 1081
+        },
+        {
+          "distanceKm": 130.199904,
+          "elevationFt": 1060
+        },
+        {
+          "distanceKm": 130.449808,
+          "elevationFt": 1047
+        },
+        {
+          "distanceKm": 130.699712,
+          "elevationFt": 1008
+        },
+        {
+          "distanceKm": 130.949615,
+          "elevationFt": 1014
+        },
+        {
+          "distanceKm": 131.199519,
+          "elevationFt": 1004
+        },
+        {
+          "distanceKm": 131.449423,
+          "elevationFt": 998
+        },
+        {
+          "distanceKm": 131.699327,
+          "elevationFt": 994
+        },
+        {
+          "distanceKm": 131.949231,
+          "elevationFt": 991
+        },
+        {
+          "distanceKm": 132.199135,
+          "elevationFt": 990
+        },
+        {
+          "distanceKm": 132.449038,
+          "elevationFt": 993
+        },
+        {
+          "distanceKm": 132.698942,
+          "elevationFt": 997
+        },
+        {
+          "distanceKm": 132.948846,
+          "elevationFt": 999
+        },
+        {
+          "distanceKm": 133.19875,
+          "elevationFt": 1005
+        },
+        {
+          "distanceKm": 133.448654,
+          "elevationFt": 1010
+        },
+        {
+          "distanceKm": 133.698558,
+          "elevationFt": 1013
+        },
+        {
+          "distanceKm": 133.948462,
+          "elevationFt": 1017
+        },
+        {
+          "distanceKm": 134.198365,
+          "elevationFt": 1022
+        },
+        {
+          "distanceKm": 134.448269,
+          "elevationFt": 1026
+        },
+        {
+          "distanceKm": 134.698173,
+          "elevationFt": 1028
+        },
+        {
+          "distanceKm": 134.948077,
+          "elevationFt": 1018
+        },
+        {
+          "distanceKm": 135.197981,
+          "elevationFt": 1003
+        },
+        {
+          "distanceKm": 135.447885,
+          "elevationFt": 994
+        },
+        {
+          "distanceKm": 135.697788,
+          "elevationFt": 991
+        },
+        {
+          "distanceKm": 135.947692,
+          "elevationFt": 985
+        },
+        {
+          "distanceKm": 136.197596,
+          "elevationFt": 977
+        },
+        {
+          "distanceKm": 136.4475,
+          "elevationFt": 960
+        },
+        {
+          "distanceKm": 136.697404,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 136.947308,
+          "elevationFt": 928
+        },
+        {
+          "distanceKm": 137.197212,
+          "elevationFt": 903
+        },
+        {
+          "distanceKm": 137.447115,
+          "elevationFt": 856
+        },
+        {
+          "distanceKm": 137.697019,
+          "elevationFt": 878
+        },
+        {
+          "distanceKm": 137.946923,
+          "elevationFt": 862
+        },
+        {
+          "distanceKm": 138.196827,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 138.446731,
+          "elevationFt": 940
+        },
+        {
+          "distanceKm": 138.696635,
+          "elevationFt": 966
+        },
+        {
+          "distanceKm": 138.946538,
+          "elevationFt": 981
+        },
+        {
+          "distanceKm": 139.196442,
+          "elevationFt": 981
+        },
+        {
+          "distanceKm": 139.446346,
+          "elevationFt": 971
+        },
+        {
+          "distanceKm": 139.69625,
+          "elevationFt": 959
+        },
+        {
+          "distanceKm": 139.946154,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 140.196058,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 140.445962,
+          "elevationFt": 954
+        },
+        {
+          "distanceKm": 140.695865,
+          "elevationFt": 956
+        },
+        {
+          "distanceKm": 140.945769,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 141.195673,
+          "elevationFt": 943
+        },
+        {
+          "distanceKm": 141.445577,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 141.695481,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 141.945385,
+          "elevationFt": 915
+        },
+        {
+          "distanceKm": 142.195288,
+          "elevationFt": 886
+        },
+        {
+          "distanceKm": 142.445192,
+          "elevationFt": 857
+        },
+        {
+          "distanceKm": 142.695096,
+          "elevationFt": 838
+        },
+        {
+          "distanceKm": 142.945,
+          "elevationFt": 755
+        },
+        {
+          "distanceKm": 143.194904,
+          "elevationFt": 736
+        },
+        {
+          "distanceKm": 143.444808,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 143.694712,
+          "elevationFt": 772
+        },
+        {
+          "distanceKm": 143.944615,
+          "elevationFt": 786
+        },
+        {
+          "distanceKm": 144.194519,
+          "elevationFt": 783
+        },
+        {
+          "distanceKm": 144.444423,
+          "elevationFt": 784
+        },
+        {
+          "distanceKm": 144.694327,
+          "elevationFt": 794
+        },
+        {
+          "distanceKm": 144.944231,
+          "elevationFt": 777
+        },
+        {
+          "distanceKm": 145.194135,
+          "elevationFt": 832
+        },
+        {
+          "distanceKm": 145.444038,
+          "elevationFt": 857
+        },
+        {
+          "distanceKm": 145.693942,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 145.943846,
+          "elevationFt": 883
+        },
+        {
+          "distanceKm": 146.19375,
+          "elevationFt": 890
+        },
+        {
+          "distanceKm": 146.443654,
+          "elevationFt": 893
+        },
+        {
+          "distanceKm": 146.693558,
+          "elevationFt": 897
+        },
+        {
+          "distanceKm": 146.943462,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 147.193365,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 147.443269,
+          "elevationFt": 924
+        },
+        {
+          "distanceKm": 147.693173,
+          "elevationFt": 940
+        },
+        {
+          "distanceKm": 147.943077,
+          "elevationFt": 956
+        },
+        {
+          "distanceKm": 148.192981,
+          "elevationFt": 970
+        },
+        {
+          "distanceKm": 148.442885,
+          "elevationFt": 980
+        },
+        {
+          "distanceKm": 148.692788,
+          "elevationFt": 986
+        },
+        {
+          "distanceKm": 148.942692,
+          "elevationFt": 991
+        },
+        {
+          "distanceKm": 149.192596,
+          "elevationFt": 982
+        },
+        {
+          "distanceKm": 149.4425,
+          "elevationFt": 962
+        },
+        {
+          "distanceKm": 149.692404,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 149.942308,
+          "elevationFt": 898
+        },
+        {
+          "distanceKm": 150.192212,
+          "elevationFt": 912
+        },
+        {
+          "distanceKm": 150.442115,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 150.692019,
+          "elevationFt": 964
+        },
+        {
+          "distanceKm": 150.941923,
+          "elevationFt": 981
+        },
+        {
+          "distanceKm": 151.191827,
+          "elevationFt": 996
+        },
+        {
+          "distanceKm": 151.441731,
+          "elevationFt": 1002
+        },
+        {
+          "distanceKm": 151.691635,
+          "elevationFt": 1007
+        },
+        {
+          "distanceKm": 151.941538,
+          "elevationFt": 1012
+        },
+        {
+          "distanceKm": 152.191442,
+          "elevationFt": 1014
+        },
+        {
+          "distanceKm": 152.441346,
+          "elevationFt": 1016
+        },
+        {
+          "distanceKm": 152.69125,
+          "elevationFt": 1022
+        },
+        {
+          "distanceKm": 152.941154,
+          "elevationFt": 1023
+        },
+        {
+          "distanceKm": 153.191058,
+          "elevationFt": 1024
+        },
+        {
+          "distanceKm": 153.440962,
+          "elevationFt": 1023
+        },
+        {
+          "distanceKm": 153.690865,
+          "elevationFt": 1016
+        },
+        {
+          "distanceKm": 153.940769,
+          "elevationFt": 1009
+        },
+        {
+          "distanceKm": 154.190673,
+          "elevationFt": 1001
+        },
+        {
+          "distanceKm": 154.440577,
+          "elevationFt": 988
+        },
+        {
+          "distanceKm": 154.690481,
+          "elevationFt": 968
+        },
+        {
+          "distanceKm": 154.940385,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 155.190288,
+          "elevationFt": 925
+        },
+        {
+          "distanceKm": 155.440192,
+          "elevationFt": 904
+        },
+        {
+          "distanceKm": 155.690096,
+          "elevationFt": 881
+        },
+        {
+          "distanceKm": 155.94,
+          "elevationFt": 861
+        },
+        {
+          "distanceKm": 156.189904,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 156.439808,
+          "elevationFt": 835
+        },
+        {
+          "distanceKm": 156.689712,
+          "elevationFt": 831
+        },
+        {
+          "distanceKm": 156.939615,
+          "elevationFt": 825
+        },
+        {
+          "distanceKm": 157.189519,
+          "elevationFt": 820
+        },
+        {
+          "distanceKm": 157.439423,
+          "elevationFt": 815
+        },
+        {
+          "distanceKm": 157.689327,
+          "elevationFt": 809
+        },
+        {
+          "distanceKm": 157.939231,
+          "elevationFt": 805
+        },
+        {
+          "distanceKm": 158.189135,
+          "elevationFt": 801
+        },
+        {
+          "distanceKm": 158.439038,
+          "elevationFt": 773
+        },
+        {
+          "distanceKm": 158.688942,
+          "elevationFt": 812
+        },
+        {
+          "distanceKm": 158.938846,
+          "elevationFt": 831
+        },
+        {
+          "distanceKm": 159.18875,
+          "elevationFt": 825
+        },
+        {
+          "distanceKm": 159.438654,
+          "elevationFt": 824
+        },
+        {
+          "distanceKm": 159.688558,
+          "elevationFt": 803
+        },
+        {
+          "distanceKm": 159.938462,
+          "elevationFt": 782
+        },
+        {
+          "distanceKm": 160.188365,
+          "elevationFt": 771
+        },
+        {
+          "distanceKm": 160.438269,
+          "elevationFt": 765
+        },
+        {
+          "distanceKm": 160.688173,
+          "elevationFt": 760
+        },
+        {
+          "distanceKm": 160.938077,
+          "elevationFt": 760
+        },
+        {
+          "distanceKm": 161.187981,
+          "elevationFt": 759
+        },
+        {
+          "distanceKm": 161.437885,
+          "elevationFt": 759
+        },
+        {
+          "distanceKm": 161.687788,
+          "elevationFt": 759
+        },
+        {
+          "distanceKm": 161.937692,
+          "elevationFt": 758
+        },
+        {
+          "distanceKm": 162.187596,
+          "elevationFt": 759
+        },
+        {
+          "distanceKm": 162.4375,
+          "elevationFt": 770
+        },
+        {
+          "distanceKm": 162.687404,
+          "elevationFt": 786
+        },
+        {
+          "distanceKm": 162.937308,
+          "elevationFt": 751
+        },
+        {
+          "distanceKm": 163.187212,
+          "elevationFt": 768
+        },
+        {
+          "distanceKm": 163.437115,
+          "elevationFt": 789
+        },
+        {
+          "distanceKm": 163.687019,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 163.936923,
+          "elevationFt": 831
+        },
+        {
+          "distanceKm": 164.186827,
+          "elevationFt": 837
+        },
+        {
+          "distanceKm": 164.436731,
+          "elevationFt": 868
+        },
+        {
+          "distanceKm": 164.686635,
+          "elevationFt": 925
+        },
+        {
+          "distanceKm": 164.936538,
+          "elevationFt": 872
+        },
+        {
+          "distanceKm": 165.186442,
+          "elevationFt": 837
+        },
+        {
+          "distanceKm": 165.436346,
+          "elevationFt": 788
+        },
+        {
+          "distanceKm": 165.68625,
+          "elevationFt": 780
+        },
+        {
+          "distanceKm": 165.936154,
+          "elevationFt": 783
+        },
+        {
+          "distanceKm": 166.186058,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 166.435962,
+          "elevationFt": 838
+        },
+        {
+          "distanceKm": 166.685865,
+          "elevationFt": 840
+        },
+        {
+          "distanceKm": 166.935769,
+          "elevationFt": 900
+        },
+        {
+          "distanceKm": 167.185673,
+          "elevationFt": 866
+        },
+        {
+          "distanceKm": 167.435577,
+          "elevationFt": 872
+        },
+        {
+          "distanceKm": 167.685481,
+          "elevationFt": 831
+        },
+        {
+          "distanceKm": 167.935385,
+          "elevationFt": 860
+        },
+        {
+          "distanceKm": 168.185288,
+          "elevationFt": 833
+        },
+        {
+          "distanceKm": 168.435192,
+          "elevationFt": 807
+        },
+        {
+          "distanceKm": 168.685096,
+          "elevationFt": 880
+        },
+        {
+          "distanceKm": 168.935,
+          "elevationFt": 888
+        },
+        {
+          "distanceKm": 169.184904,
+          "elevationFt": 896
+        },
+        {
+          "distanceKm": 169.434808,
+          "elevationFt": 888
+        },
+        {
+          "distanceKm": 169.684712,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 169.934615,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 170.184519,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 170.434423,
+          "elevationFt": 908
+        },
+        {
+          "distanceKm": 170.684327,
+          "elevationFt": 906
+        },
+        {
+          "distanceKm": 170.934231,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 171.184135,
+          "elevationFt": 887
+        },
+        {
+          "distanceKm": 171.434038,
+          "elevationFt": 897
+        },
+        {
+          "distanceKm": 171.683942,
+          "elevationFt": 885
+        },
+        {
+          "distanceKm": 171.933846,
+          "elevationFt": 872
+        },
+        {
+          "distanceKm": 172.18375,
+          "elevationFt": 859
+        },
+        {
+          "distanceKm": 172.433654,
+          "elevationFt": 815
+        },
+        {
+          "distanceKm": 172.683558,
+          "elevationFt": 773
+        },
+        {
+          "distanceKm": 172.933462,
+          "elevationFt": 771
+        },
+        {
+          "distanceKm": 173.183365,
+          "elevationFt": 764
+        },
+        {
+          "distanceKm": 173.433269,
+          "elevationFt": 779
+        },
+        {
+          "distanceKm": 173.683173,
+          "elevationFt": 785
+        },
+        {
+          "distanceKm": 173.933077,
+          "elevationFt": 821
+        },
+        {
+          "distanceKm": 174.182981,
+          "elevationFt": 857
+        },
+        {
+          "distanceKm": 174.432885,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 174.682788,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 174.932692,
+          "elevationFt": 884
+        },
+        {
+          "distanceKm": 175.182596,
+          "elevationFt": 877
+        },
+        {
+          "distanceKm": 175.4325,
+          "elevationFt": 875
+        },
+        {
+          "distanceKm": 175.682404,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 175.932308,
+          "elevationFt": 849
+        },
+        {
+          "distanceKm": 176.182212,
+          "elevationFt": 842
+        },
+        {
+          "distanceKm": 176.432115,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 176.682019,
+          "elevationFt": 849
+        },
+        {
+          "distanceKm": 176.931923,
+          "elevationFt": 845
+        },
+        {
+          "distanceKm": 177.181827,
+          "elevationFt": 826
+        },
+        {
+          "distanceKm": 177.431731,
+          "elevationFt": 824
+        },
+        {
+          "distanceKm": 177.681635,
+          "elevationFt": 789
+        },
+        {
+          "distanceKm": 177.931538,
+          "elevationFt": 780
+        },
+        {
+          "distanceKm": 178.181442,
+          "elevationFt": 786
+        },
+        {
+          "distanceKm": 178.431346,
+          "elevationFt": 802
+        },
+        {
+          "distanceKm": 178.68125,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 178.931154,
+          "elevationFt": 814
+        },
+        {
+          "distanceKm": 179.181058,
+          "elevationFt": 800
+        },
+        {
+          "distanceKm": 179.430962,
+          "elevationFt": 816
+        },
+        {
+          "distanceKm": 179.680865,
+          "elevationFt": 825
+        },
+        {
+          "distanceKm": 179.930769,
+          "elevationFt": 807
+        },
+        {
+          "distanceKm": 180.180673,
+          "elevationFt": 824
+        },
+        {
+          "distanceKm": 180.430577,
+          "elevationFt": 788
+        },
+        {
+          "distanceKm": 180.680481,
+          "elevationFt": 792
+        },
+        {
+          "distanceKm": 180.930385,
+          "elevationFt": 803
+        },
+        {
+          "distanceKm": 181.180288,
+          "elevationFt": 818
+        },
+        {
+          "distanceKm": 181.430192,
+          "elevationFt": 843
+        },
+        {
+          "distanceKm": 181.680096,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 181.93,
+          "elevationFt": 842
+        }
+      ]
+    }
+  }
+]
