@@ -1,0 +1,446 @@
+[
+  {
+    "state": "US-LA",
+    "highway": "LA 553",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Horseshoe Lake Road to Sterlington",
+    "start": {
+      "lat": 32.582541,
+      "lng": -92.07134
+    },
+    "via": [
+      {
+        "lat": 32.610037,
+        "lng": -92.093592
+      },
+      {
+        "lat": 32.652067,
+        "lng": -92.125118
+      }
+    ],
+    "end": {
+      "lat": 32.694293,
+      "lng": -92.078247
+    },
+    "description": "From US 165 north of Monroe, follow LA 553 west into Ouachita River farm country. Stay on Horseshoe Lake Road as it winds north, then follow Old Highway 2 to LA 2 near Sterlington.",
+    "accessNote": "Expect narrow pavement and rough patches. Stay on LA 553 and leave the gravel levee tracks alone. Check Louisiana 511 for high water and repairs. Both ends are junctions.",
+    "sources": [
+      "https://ridermagazine.com/favorite-ride-cajun-curves-and-catfish-in-louisiana/",
+      "https://www.511la.org/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Sterlington, LA, welcome sign IMG 2838.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Sterlington%2C_LA%2C_welcome_sign_IMG_2838.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sterlington%2C_LA%2C_welcome_sign_IMG_2838.JPG",
+        "attribution": "Billy Hathorn",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Sterlington welcome sign near the destination — Billy Hathorn, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Black Bayou Lake National Wildlife Refuge.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Black_Bayou_Lake_National_Wildlife_Refuge.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Black_Bayou_Lake_National_Wildlife_Refuge.jpg",
+        "attribution": "Timothy Holdiness",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Black Bayou Lake National Wildlife Refuge, off the route near US 165 — Timothy Holdiness, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 20.67,
+    "durationMinutes": 31,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "{wzeEzt}pPAj@Ah@?|B@|@?fA?P?b@?x@?d@?rUCjAGt@Kl@Wv@GJ[l@q@x@cBlB_A`Ag@j@oAnAaBrAyA~@eMtH_ItEeA\\m@JgANw@DaAEoAMkBU{Dc@_BQq@Oe@MYSk@g@oAqAk@g@o@[o@Os@Is@Bg@Dy@PgARcAXs@Pg@Ra@Tq@f@s@r@_BdBeEdEkAdAoAbAwI`HuFrEcD|BiHhFgAz@a@`@c@j@q@bAoAxBw@tAc@n@_@j@WXe@VeATwCh@}Dv@O@wAR}@Lo@Bo@@}@Ay@Is@IaPsBsCSwBGmB@qADsD@y@Fm@Lg@Ti@Ty@j@iJ`HoIjG_Al@w@ZcATcALkAFk@Bo@Cq@G}E_AeAUcB_@kA[gBk@aGoBs@Qy@Oy@K}@IeCGsJKoBAuAFsCPeBPi@L_@VQVUb@eA|B}@zAaC~DeDrFwA~BgAhBQX}A`CaA~AgDhEoE|FiB`Cg@`Aa@xAK|@E|AB|@Fx@Rz@^jA^x@jAxAnAlA~FfF`AhAhArBfAfCx@jC|E~Q`@tBHnAArAWtA_@|@o@~@iEpFoAvAeAt@cAn@eA`@cAZ{Bf@aARi@D}@?qASq@CaADg@DaAVeHvBq@`@[XwA|Ak@j@a@TaAf@aFvCkHxDqAj@oAb@eFdBiC`Ag@XEBe@`@s@t@mChCaBdBs@~@Uj@Qh@]rAkAlFQ`@]n@[h@aDzE{CzEcAlAo@h@g@XmAd@gKlDaAXaAPq@HY@[Ac@Cc@E_@ISGa@MQIQKc@WUQOOQQOQi@w@[k@Wk@yA{CyN}YsGyM{EuJwAuCa@}@O_@YsAiGo[qB{JyCyNgAmFcC}MgAkJuEea@u@yGOoASgAg@uBe@mAM[qBeFgIkSYeAWJaKfGcAn@eBbAc@XQDKB[B]A]EWKQMKKGIKOYg@oL{TiGuLe@}@]q@Ui@Og@GYa@sCMk@Ma@Qa@QWg@q@g@q@cByBe@e@QOIEIAI@IDKFKL_@l@o@~AgAtD_@lAEFEFIDI@IAOEwBkAu@[uAc@mBo@{@YqEsA_AQwAS{A[uEcAyDs@[IQKd@oCl@gDLu@^yB^sBlAiH`@cCH_@|@eFDe@AMEQKOQKYO",
+      "distanceKm": 20.67,
+      "durationMinutes": 31
+    },
+    "details": {
+      "state": "US-LA",
+      "highway": "LA 553",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Horseshoe Lake Road to Sterlington",
+      "subtitle": "Levee bends and farmland along the Ouachita River",
+      "region": "Ouachita Parish",
+      "roadNotes": "Expect narrow pavement and rough patches. Stay on LA 553 and leave the gravel levee tracks alone. Check Louisiana 511 for high water and repairs. Both ends are junctions.",
+      "waypoints": [
+        {
+          "lat": 32.582541,
+          "lng": -92.07134
+        },
+        {
+          "lat": 32.610037,
+          "lng": -92.093592
+        },
+        {
+          "lat": 32.652067,
+          "lng": -92.125118
+        },
+        {
+          "lat": 32.694293,
+          "lng": -92.078247
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/favorite-ride-cajun-curves-and-catfish-in-louisiana/",
+        "https://www.511la.org/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "LA 553 at US 165 north of Monroe",
+      "endName": "LA 553 at LA 2 near Sterlington",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 0.249036,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 0.498072,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 0.747108,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 0.996145,
+          "elevationFt": 70
+        },
+        {
+          "distanceKm": 1.245181,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 1.494217,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 1.743253,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 1.992289,
+          "elevationFt": 73
+        },
+        {
+          "distanceKm": 2.241325,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 2.490361,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 2.739398,
+          "elevationFt": 73
+        },
+        {
+          "distanceKm": 2.988434,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 3.23747,
+          "elevationFt": 70
+        },
+        {
+          "distanceKm": 3.486506,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 3.735542,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 3.984578,
+          "elevationFt": 68
+        },
+        {
+          "distanceKm": 4.233614,
+          "elevationFt": 73
+        },
+        {
+          "distanceKm": 4.482651,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 4.731687,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 4.980723,
+          "elevationFt": 73
+        },
+        {
+          "distanceKm": 5.229759,
+          "elevationFt": 70
+        },
+        {
+          "distanceKm": 5.478795,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 5.727831,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 5.976867,
+          "elevationFt": 71
+        },
+        {
+          "distanceKm": 6.225904,
+          "elevationFt": 70
+        },
+        {
+          "distanceKm": 6.47494,
+          "elevationFt": 72
+        },
+        {
+          "distanceKm": 6.723976,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 6.973012,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 7.222048,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 7.471084,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 7.72012,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 7.969157,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 8.218193,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 8.467229,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 8.716265,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 8.965301,
+          "elevationFt": 79
+        },
+        {
+          "distanceKm": 9.214337,
+          "elevationFt": 79
+        },
+        {
+          "distanceKm": 9.463373,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 9.71241,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 9.961446,
+          "elevationFt": 78
+        },
+        {
+          "distanceKm": 10.210482,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 10.459518,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 10.708554,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 10.95759,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 11.206627,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 11.455663,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 11.704699,
+          "elevationFt": 79
+        },
+        {
+          "distanceKm": 11.953735,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 12.202771,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 12.451807,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 12.700843,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 12.94988,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 13.198916,
+          "elevationFt": 79
+        },
+        {
+          "distanceKm": 13.447952,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 13.696988,
+          "elevationFt": 78
+        },
+        {
+          "distanceKm": 13.946024,
+          "elevationFt": 79
+        },
+        {
+          "distanceKm": 14.19506,
+          "elevationFt": 83
+        },
+        {
+          "distanceKm": 14.444096,
+          "elevationFt": 83
+        },
+        {
+          "distanceKm": 14.693133,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 14.942169,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 15.191205,
+          "elevationFt": 84
+        },
+        {
+          "distanceKm": 15.440241,
+          "elevationFt": 83
+        },
+        {
+          "distanceKm": 15.689277,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 15.938313,
+          "elevationFt": 79
+        },
+        {
+          "distanceKm": 16.187349,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 16.436386,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 16.685422,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 16.934458,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 17.183494,
+          "elevationFt": 82
+        },
+        {
+          "distanceKm": 17.43253,
+          "elevationFt": 83
+        },
+        {
+          "distanceKm": 17.681566,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 17.930602,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 18.179639,
+          "elevationFt": 79
+        },
+        {
+          "distanceKm": 18.428675,
+          "elevationFt": 80
+        },
+        {
+          "distanceKm": 18.677711,
+          "elevationFt": 81
+        },
+        {
+          "distanceKm": 18.926747,
+          "elevationFt": 85
+        },
+        {
+          "distanceKm": 19.175783,
+          "elevationFt": 89
+        },
+        {
+          "distanceKm": 19.424819,
+          "elevationFt": 91
+        },
+        {
+          "distanceKm": 19.673855,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 19.922892,
+          "elevationFt": 87
+        },
+        {
+          "distanceKm": 20.171928,
+          "elevationFt": 83
+        },
+        {
+          "distanceKm": 20.420964,
+          "elevationFt": 78
+        },
+        {
+          "distanceKm": 20.67,
+          "elevationFt": 77
+        }
+      ]
+    }
+  }
+]

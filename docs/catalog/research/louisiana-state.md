@@ -61,5 +61,10 @@ FHWA HPMS state 22 highway samples and OpenStreetMap intersection nodes informed
 
 ## Ouachita and Bush trials · December 26, 2026
 
-- LA 553. Using the opposite US 165 carriageway added a U-turn. Endpoint-only routing bypassed Horseshoe Lake on US 165 and LA 2. Use -92.07134,32.582541 → -92.093592,32.610037 → -92.125118,32.652067 → -92.078247,32.694293 to stay on LA 553 in both directions. 20.67 km, 329 points. Find two relevant licensed photos.
+- LA 553. Using the opposite US 165 carriageway added a U-turn. Endpoint-only routing bypassed Horseshoe Lake on US 165 and LA 2. Use -92.07134,32.582541 → -92.093592,32.610037 → -92.125118,32.652067 → -92.078247,32.694293 to stay on LA 553 in both directions. 20.67 km, 329 points.
 - LA 21 and LA 40. The first Bush waypoint overshot the west turn, adding 15 repeated edges. Use -90.085909,30.477182 → -90.045441,30.52213 → -89.940057,30.620461 → -89.9807127,30.6288224 from US 190 Business to J C Williams Road. 29.20 km, 367 points. The turn is west of central Bush. No repeated edges or U-turns on either revised ride in either direction.
+
+Both final alignments follow signed state highways and reverse exactly. No duplicate flags in either direction against 596 tracks at 350 m. Maximum snaps 1.91 m and 1.35 m respectively. Terrain checks passed for 84 and 118 samples. Check Louisiana 511 before departure.
+
+- [Horseshoe Lake Road](../louisiana-horsela.json) uses the [rider account][monroe] for the bends and rough pavement. The Sterlington sign illustrates the destination. The [Black Bayou Lake refuge](https://www.fws.gov/locations/black-bayou-lake-national-wildlife-refuge) photo is identified as off-route near US 165. No refuge paths or gravel levee tracks are included.
+- [Covington to LA 40](../louisiana-bushla.json) uses the western LA 40 turn near Bush. The [guide][la] describes the wider Northshore region. The park and house photos show nearby Covington. Neither is a waypoint.
