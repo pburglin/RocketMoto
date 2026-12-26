@@ -56,11 +56,22 @@ export function reviewTrailInventory(data, identities) {
 export function inspectJunctions(main, branch) {
   const line = readLine(main);
   const spur = readLine(branch);
+  // The repeated first vertex of a ring is one junction, not two.
+  const closed = line[0].lng === line.at(-1).lng && line[0].lat === line.at(-1).lat;
+  const vertices = closed ? line.slice(0, -1) : line;
   const matches = [spur[0], spur.at(-1)].map(p =>
-    line.flatMap((q, index) => haversineMeters(p, q) <= 1 ? [index] : []));
+    vertices.flatMap((q, index) => haversineMeters(p, q) <= 1 ? [index] : []));
   if (matches.some(m => m.length !== 1) || matches[0][0] === matches[1][0]) return null;
   const indices = matches.map(m => m[0]);
-  return { indices, sectionM: distance(line.slice(Math.min(...indices), Math.max(...indices) + 1)) };
+  const sectionM = distance(line.slice(Math.min(...indices), Math.max(...indices) + 1));
+  if (!closed) return { indices, sectionM };
+
+  // Neither arc implies signed traffic flow. Report both, without adding a chord
+  // or silently bridging any sub-meter discrepancies at the junctions.
+  const branchM = distance(spur);
+  const arcsM = [sectionM, distance(line) - sectionM].sort((a, b) => a - b);
+  const junctionOffsetsM = indices.map((index, i) => haversineMeters(line[index], i ? spur.at(-1) : spur[0]));
+  return { indices, sectionM, junctionOffsetsM, arcsM, branchPlusArcM: arcsM.map(m => branchM + m) };
 }
 
 if (import.meta.main) {
