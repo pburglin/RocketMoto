@@ -376,3 +376,11 @@ test('Artist removes only the paired trailing Wikimedia talk and uploads control
     assert.equal(credit(`${name} ${suffix}`)?.author, stripHtmlToPlainText(`${name} ${suffix}`));
   }
 });
+
+test('Commons duplicate unknown author placeholder is collapsed during import', () => {
+  const result = normalizeExtMetadata('House.jpg', { extmetadata: {
+    Artist: { value: '<span>Unknown author</span><span>Unknown author</span>' },
+    LicenseShortName: { value: 'Public domain' },
+  } }, 'https://commons.wikimedia.org/wiki/File:House.jpg');
+  assert.equal(result.credit?.author, 'Unknown author');
+});

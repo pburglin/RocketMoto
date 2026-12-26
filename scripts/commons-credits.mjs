@@ -520,7 +520,8 @@ function normalizeExtMetadata(fileKey, imageInfo, sourceFallbackUrl) {
 
   const artistText = extractMetaText(ext, 'Artist');
   const attributionText = extractMetaText(ext, 'Attribution');
-  const rawAuthor = artistText || attributionText;
+  // Commons sometimes emits the same translated placeholder twice.
+  const rawAuthor = (artistText || attributionText)?.replace(/^Unknown authorUnknown author\b/, 'Unknown author');
   const author =
     rawAuthor && !NON_AUTHOR_CREDIT_VALUES.has(rawAuthor.toLowerCase())
       ? rawAuthor

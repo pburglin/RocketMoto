@@ -275,3 +275,18 @@ test('legacy caption credit disappears only when matching structured attribution
   });
   assert.equal(commonsCaption('Pass — A. Smith (2020), Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0', other), 'Pass');
 });
+
+test('public domain captions keep the source until the same credit is displayed', () => {
+  const name = 'Badin-Roque_House.jpg';
+  const url = 'https://upload.wikimedia.org/wikipedia/commons/2/27/' + name;
+  const sourceUrl = 'https://commons.wikimedia.org/wiki/File:' + name;
+  const caption = 'House — Unknown authorUnknown author, Wikimedia Commons • Public domain ' + sourceUrl;
+  const credit = resolveCommonsCredit(url, { [name]: {
+    author: 'Unknown authorUnknown author', license: 'Public domain', sourceUrl, licenseUrl: null,
+  } });
+  assert.equal(credit?.author, 'Unknown author');
+  assert.equal(commonsCaption(caption, credit), 'House');
+  assert.equal(commonsCaption(caption, null), caption.replace('Unknown authorUnknown author', 'Unknown author'));
+  assert.ok(commonsCaption(caption + ' other', credit).endsWith(' other'));
+  assert.ok(commonsCaption(caption.replace(name, 'Other.jpg'), credit).endsWith('Other.jpg'));
+});

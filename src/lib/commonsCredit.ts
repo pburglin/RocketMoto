@@ -226,7 +226,7 @@ export function validateCreditRecord(raw: unknown, fallbackFileKey: string): Com
   const license = sanitizePlainText(raw.license);
   if (!license || NON_FREE_LICENSE_RE.test(license)) return null;
 
-  const rawAuthor = sanitizePlainText(raw.author);
+  const rawAuthor = sanitizePlainText(raw.author)?.replace(/^Unknown authorUnknown author\b/, 'Unknown author');
   const author =
     rawAuthor && !NON_AUTHOR_CREDIT_VALUES.has(rawAuthor.toLowerCase())
       ? rawAuthor
@@ -277,12 +277,16 @@ export function resolveCommonsCredit(
 
 /** Keep legacy attribution until the same author, license and link are displayed. */
 export function commonsCaption(caption: string, credit: ResolvedCommonsCredit | null): string {
-  if (credit?.status !== 'credited' || !credit.author || !credit.license || !credit.licenseUrl) {
+  // Previously imported captions may contain the duplicated Commons placeholder.
+  caption = caption.replace(/ — Unknown authorUnknown author(?=(?: or not provided)?, Wikimedia Commons • )/, ' — Unknown author');
+  if (credit?.status !== 'credited' || !credit.author || !credit.license) {
     return caption;
   }
 
   // Legacy captions and the catalog differ on the final slash of Creative Commons links.
-  const link = credit.licenseUrl.replace(/\/$/, '');
+  const displayedLink = credit.licenseUrl ?? (credit.license === 'Public domain' ? credit.sourceUrl : null);
+  if (!displayedLink) return caption;
+  const link = displayedLink.replace(/\/$/, '');
   const suffix = ` — ${credit.author}, Wikimedia Commons • ${credit.license} ${link}`;
   if (caption.endsWith(suffix)) return caption.slice(0, -suffix.length);
   if (caption.endsWith(suffix + '/')) return caption.slice(0, -suffix.length - 1);
