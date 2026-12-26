@@ -426,3 +426,14 @@ Compare public routes.distance to route_road_cache.distance_km before rounding. 
 | East Coast Road (ECR) | 168 | 150.365 | 150.94 | Preserve contributor listing. Show both estimates. |
 
 The guarded update changed only the distance field on four catalog records, with a private backup and rollback trial. Compare full precision endpoint text and original cache pins, identity, title, duration, original distance and complete polyline before writing. Retain the contributor time estimates. Trail Ridge lists 204 minutes versus the cached 98 minutes. The briefing flags this time difference separately. Existing offline packages need a fresh download.
+
+## New York duplicate tracks · December 25, 2026 (Arizona)
+
+Compare the full, unmodified route_road_cache.polyline strings for all 451 public IDs. There are 449 distinct encodings. The two baseline pairs from [catalog review](catalog-review.md) share complete forward geometry.
+
+| Listings | Vertices per track | Cached km | SHA-256 of UTF-8 polyline5 |
+|---|---:|---:|---|
+| Hudson River Bridge Tour and Escape from New York City on Route 22 | 1,245 | 37.772 | a613f55a31ac7440ba14bd1684efc154786615e35416e95c2e1ee34d6f58d339 |
+| Upper Delaware Scenic Byway and Hawk's Nest Highway | 2,662 | 117.996 | f984bb1c0cb9336dfd26c567f9ac99fac365fba8824ab4d6f4da0de614cfa83c |
+
+Preserve both listings and their associated activity for each pair. Shared geometry does not establish which road the author intended. Do not count these baseline listings toward new-route targets.
