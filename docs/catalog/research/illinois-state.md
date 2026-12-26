@@ -67,3 +67,13 @@ Both routes reversed exactly with zero reported waypoint offset and no U-turns. 
 ### Sahara Woods access · December 26, 2026
 
 [Illinois DNR](https://dnr.illinois.gov/parks/offroad/park.saharawoods.html) accepts off-highway motorcycles and requires trailer arrival. Check open dates before purchasing a permit per vehicle. Bring the printed receipt and complete check-in. The [agency map](https://dnr.illinois.gov/content/dam/soi/en/web/dnr/parks/offroad/saharawoods-ohv-map.pdf) marks all trails two-way. The white D1 approach from the office and D4, D6 and D3 form a candidate return circuit clear of the yellow youth-only area. This is a map review only. The PDF has one 1275 × 1650 raster image and no usable trail coordinates. Hold until the junctions and staging connection can be matched to authorized track data.
+
+### Bluff Road and Illinois 37 · December 26, 2026
+
+Rank 7 starts at the Palmer Road transition to Bluff Road to avoid a slip road near IL 3. Use Third and East Main to South Mitchell in Valmeyer, the short Chalfin Bridge Road connection near Maeystown and Market Street through Prairie du Rocher. Finish at Roots Road and IL 3. This follows the valley rather than the inland IL 156 / IL 3 shortcut. Review [Monroe County highway information](https://monroecountyil.gov/departments/highway-department/) and current flood closures before riding. The rider source describes asphalt and chip seal without proportions. 73.921 km, 1,391 points, 297 terrain samples.
+
+Rank 15 uses 11 waypoints to avoid I-57 shortcuts around Salem and Watson. All legs use IL 37 or the US 45 connection into Effingham. 106.402 km, 1,040 points, 427 terrain samples.
+
+Both tracks reverse exactly with zero reported waypoint offset, no U-turn maneuvers and no corridor flags in either direction against 545 public geometries.
+
+Rank 9 remains on hold. IL 102 routing between CH 20 and CH 7 diverts via West 8000N Road. A forced point produced a U-turn. Verify the park section before accepting the loop. Do not infer a legal closure from the routing result alone.
