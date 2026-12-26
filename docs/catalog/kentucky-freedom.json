@@ -1,0 +1,166 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "US 421, KY 1955, KY 490, KY 89 and KY 594",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Freedom Ridge loop from McKee",
+    "start": {
+      "lat": 37.521108,
+      "lng": -84.200073
+    },
+    "via": [
+      {
+        "lat": 37.428127,
+        "lng": -84.140976
+      },
+      {
+        "lat": 37.293176,
+        "lng": -84.202173
+      },
+      {
+        "lat": 37.336621,
+        "lng": -84.08194
+      },
+      {
+        "lat": 37.297513,
+        "lng": -84.052609
+      },
+      {
+        "lat": 37.344607,
+        "lng": -83.924753
+      },
+      {
+        "lat": 37.431806,
+        "lng": -83.971557
+      },
+      {
+        "lat": 37.57345,
+        "lng": -83.964512
+      },
+      {
+        "lat": 37.690285,
+        "lng": -83.991462
+      },
+      {
+        "lat": 37.600519,
+        "lng": -84.086901
+      }
+    ],
+    "end": {
+      "lat": 37.521108,
+      "lng": -84.200073
+    },
+    "description": "From US 421 at Cox Cemetery Road, follow US 421 to KY 1955. Take KY 490 across the Rockcastle River, then KY 89 and KY 2002 toward Annville. Return through McKee on US 421 and continue on KY 89 toward Irvine. Follow KY 52, KY 499 and Red Lick Road back toward US 421.",
+    "accessNote": "Expect tight bends and narrow bridges. The start marks a junction. Arrange parking separately and keep the cemetery entrance clear. Check GoKY for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/hills-and-hollers-lee-county-kentucky-motorcycle-ride/",
+      "https://backroadsofappalachia.org/routes/hills-and-valleys-scenic-ride",
+      "https://goky.ky.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Estill.pdf",
+      "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Jackson.pdf"
+    ],
+    "photos": [
+      {
+        "title": "Rockcastle River bridge on KY490.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Rockcastle_River_bridge_on_KY490.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Rockcastle_River_bridge_on_KY490.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 0,
+        "caption": "Rockcastle River bridge on KY 490 — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Rockcastle_River_bridge_on_KY490.jpg"
+      },
+      {
+        "title": "Second Barn - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Second_Barn_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Second_Barn_-_panoramio.jpg",
+        "attribution": "verygreen",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Quilt barn near the Freedom Ridge loop — verygreen, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 187.75,
+    "durationMinutes": 216,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "}i_dFli|`OLWZa@j@s@fAmAbAeAbCkCrC}CV[T]T_@Pa@Ne@Le@Jg@n@wDX_BnAmHHk@n@mD@Gd@iCJm@Li@Rm@b@cAT_@pCaEp@cAt@cAVe@PSPWX[RQRM^QPGvJaEtAm@jCaA`Bq@VMXUNMPUb@q@x@cB\\k@`CgEt@iAtD_GhJsNLQr@kATe@Re@Ni@FYDMHi@VaC\\uDBYBQJi@Ne@Pc@jEwJFMf@qAV}@Fc@Da@Bo@Bm@JmFDgCFqCDo@B[F[R_AJ]dAwCt@_B`@s@b@w@RWRS`B_BVSJI`@W\\QXKv@WZMXOJKJMFGFMDKDM@I@IBS?IAWE_AWuCU_C[cDSoBGk@ScBO_BMwAImACaA@]B_@DYJa@HYNWT]TWPO|@g@bB_AVOZSZUfA}@d@YjA{@dD_ChA{@v@s@RY\\o@L[R{@Di@LcBd@qI?KHyAJwBn@QXORKTQPQRUPWJQ@CPa@Xc@JONOh@c@JKRYTe@FGHGFAF?V?H@LDRLNLTVRTPTVXPNVLXJZH^F^D`@@^?`@Ar@KTGTG\\OPKp@a@ZMVGXERCTAv@D\\FzAZ\\H\\J\\LrAp@v@^v@XrAd@d@PLDVNHFJHRRFJFLDNDNHb@Ld@FNHPJL`@f@RZb@z@HJJJJF^LdAXLFXNLHVRTRXRJF\\JLBL@L?ZCx@K\\A^?\\?z@Bh@Dh@HVHXLTPTVRXP^N^~@tCPb@l@~Aj@zAXn@P^TZ^`@ZRJDLDN@J@NAZCdAMh@CZArADX?XEXIn@Ut@[XOXQ~AgAt@e@PKVSRSPULWLWTq@`@yAZu@LWRURSTOTOr@a@b@UhAi@jAe@jDmAf@QJGTQRSDIFMJYH]RaCBOH_@L[FMPWlAaBRSHGHGJCVGLAr@?XCLCHCRKHIDGDIDK@M@K?MGwAAa@B]D[JWDKNUb@k@FIFMBKDOP}@H_@J_@HQVa@HGJITMn@WVKHGHINUDMDMBO@MDq@D_@DOL_@N]b@y@L_@HUPgAH_@DQDMN[x@oAP[L[BGPq@J[NWRSTOvAw@v@_@j@U|A_@ZKXMXQfBmAdAw@XQZOTQHGHKDKDKBK@M?[G[IY[aAWg@Ua@EICKAK?K?I@MDKX}@X_AVw@LUJQvAsBXc@JSl@uAlB_EPa@Pc@Nc@Le@Jg@TmAVkBN_AH[L]N[PYRYLM\\[f@]x@i@NMNONQl@iANWb@k@TUTUVQJGZOv@Yj@Q\\GxASl@Kt@Qz@O`@CL?Z?D@TBZF\\Jh@TdAl@\\PRHRDLBH?D@|CB|BFh@DJ@XJTNJHHJPXZh@PXRVVXPLFDJDF@H@P?RCPCNEJGPOPULUXi@h@}@FKJGj@c@VSVWn@s@VWVQJEHCJA^Gj@E|@Cv@G\\?RBF@FBDB`AlAXVPJZF^Ft@Fp@Bj@BhBB~AC^C\\G`Cs@j@KL?H?HBTH`B~@\\RzBnAh@^f@^ZZNRfAhAVVPLHBPBL?JCJEj@]~AyAfAcAZUNGHCHAHAH@HBZHtBhAhBv@fBv@r@\\RLXRTTTVNVFLJXBLB\\?\\ANALGZa@vAIZANALAZ?d@@v@FbBDx@D^Db@Lh@LZLXX`@DFTXHJ\\\\h@h@\\Z^XJFNFJBZDXBX@VFXHVJn@ZTPVP^\\\\^PTHJJPHTFT@H@J?H?HCLEX?F@F@FDFFDFDRDj@HXFVHpAh@RNZTRTd@l@R`@b@p@^d@\\\\RLRFRDPBPBPARAVCn@OD?TCJAZBZDl@JL@N?L?LATG^OFEf@_@VWLOHKJOh@iARe@h@cANSNOPONGb@KTARBPHNLJPFTFXHl@Fv@FhBDpAFdBLvBDjADr@BXd@dEVpBJj@Ld@Nd@Jb@Hd@LfA`@nDHf@VpAJf@Pz@Nf@Nb@FRFNb@bAT^XZZXd@`@b@d@t@dAfAzA`@r@f@fApAzCdB~DT\\Z`@Z\\j@^XLXJlAZTJVLtA~@r@j@l@j@^\\NRNRNTLVHVHZDZP|AB^N`BJ|@DZFXr@bDHh@@R@R@RAf@Ch@KtBKhBEnAAr@@jB@fA@^@NFTXWJIHIZYRQf@g@pAwAnA{APWPW~@aB`@o@PUPSRQTMRIVC@?RBPDB@TJzAz@VJ@?LD@???FBB???NB~@Lh@F|APt@FVBj@DJ@XDZFXFjA\\RF??t@RTHTLPLPPFHFH^j@p@fATV^l@bAvAlAxABBDF^^TPVLB?B@NFXDhCTr@Jr@PpA`@hBl@XFB@????????@?????????@?????????@?????????@?????????@?????????@?????????@???????FBZ?ZC@?PC??@???x@KZC`FSTAr@Cd@@L@\\@^BjBHX@ZBTD@?B@@?FBNFVPn@j@j@j@tAxARVd@p@bAdBPVRRTLB@RH@???????@???TDX?Z?XCt@K\\G??@?PEVCV?TDVJRNPTPVPXz@jBDJBDd@~@PXPVDHJJTPRNl@ZVJVHTLhAZfBd@XJVLVLl@XbA^j@PB@XDV@t@?nACr@AZ@p@BX@n@HhC`@t@Jt@F\\Bz@?|ACpCArAC@?tAAD?`@C??h@CPEh@Yz@i@f@YFERIRITCTAVAfAJfBBX?r@AV@XDXHXJ~CpAXJZHTDXBP?^?XCVEVIVKFCJGPQLUJY^qAFO@GJUFKDGJMJKLGB?FALBJD`Ax@v@l@p@f@l@`@l@`@VLVLVFVBV?bAFbAHbAFRBRDv@VNLz@fALRHRHV`@fBDXHl@DRFPJNLLNHf@RTHRNTPRPTPhAn@VNRPPPNT\\h@JTJTx@~BVt@HXFZD\\D\\@\\@\\BxBBz@@XFVHVLPNPnBfBf@d@PRd@h@f@n@fAzAhA`BdArA\\f@\\j@LTh@lALXNVf@h@PNTLTL|@^bCfAfAd@bBn@l@RTDTDT?TARCTERGf@OTGREpBUrBWVCTAV@V@XDr@LnB`@nAZ^Jt@VXJn@VrBdA|@f@d@Vd@Rf@N~AXXFXHVHn@Zl@^TPrAdARNTLVHXHXDXDt@FX@Z@r@?XCXCVEp@OxBm@r@OfC_@hAQTGj@Uh@Wf@]POPQNSLUVi@LSLOPKRIRETCH?J?bAFX?n@?|ACTCf@KTIPMh@_@z@s@j@a@bAk@TITGTETCR?j@BhALp@LVFHBLBVHXLNJRLPNNPNP^h@NVn@fAXj@JVJTHVDRDZHt@BZ?XCZAHALKr@OrAGx@Ex@?XIpC?~@B\\Fx@FZLXNT`@f@RRRNVLNH\\LjA\\t@PpA\\t@Tn@ZdAd@tAx@TLTHTHzA`@|Ad@VFdAPRFTJNPLPZf@`@d@NNZPHBL@jA@VBVDl@Ph@VVHTFl@FTDTJJF\\Tf@^NRNRLVHTPn@JPLPNNPHRDTBR@jABb@BT@TDLDD@PJNLJLJNHPBR?D@NATKfAE|@C~@?^?^B^B^BP@JNz@FXJZJVJXj@jANT`@l@`@j@NTJXFXD\\BXBrA?x@?XAZEr@?X?VFp@PrALz@DXFRBJJXLX~@bBXv@Xv@JZNZNXRZLTRXd@p@tCfEtAvBd@l@RRPNTLRHTFRDRBb@Bb@?pCCrCBP?PCPCLGJGDGFKFQDU@U@Q?q@@UDU@GDKJSNQNMRMTGTGfB]pCg@RGtBo@PAPANBNBNJNLJLV^JLNFN?NANG`@S^MPAJ?D?LBLH^VPJd@NJ@H@ZAz@O~@Wh@Sf@Ud@WTKb@OLCLAD@D?JBHDHHPVJHLF\\H^DT@L@N?NCLCJIJKJOTc@JOLMLINGv@QFCHENILMHOBIBGBS@S?m@BiABo@BUBSFSHSJQZa@`@e@p@q@r@o@PMFE\\SPIRIRG^ELCR?P?T@RB^HXF`@J\\Ln@Z`@XJJl@l@PLXNVHl@P|@^HFp@^NFNDRBr@Dv@BR?b@CPAb@OpDuAn@UbA_@VMf@YRMp@k@^WNG`ASJEJGVOdAgAdBcBvAoARSb@e@b@k@^i@NQPMHEHARCRBRF`@VPRHNDPDVBVJn@FXVdATx@z@nCTn@`@bAHRLR^d@`@b@X^DF`BnBhCrCLPJNJRHRFVBV@VGrAIpAEx@A\\?x@?ZIrA?Z@L@NDZRx@BHDPJ\\Pb@Rn@f@lALVb@p@LV@BLVJTf@hAhAzBt@hBXt@HZXzAHZJZJXFJFLfAfBh@t@NTRXPVTTTRJHJHlC~Al@b@`ClBd@f@v@x@~BvBb@\\PLt@d@|BpAbAl@\\Xf@b@JHRHB@NBR?LANGRGRINCP?`@?VAHAFCLOTYLSRa@NYd@w@`A{At@qAPWX]XU\\Wj@[xAq@~DiBtDuAVMRGf@UROPOPQJQ`@s@`AkBXm@P]^q@\\o@j@cA^k@^e@`@e@bAcARUNMBCf@k@\\c@Xc@Ve@HQ\\qAn@qBFWDYB[@[A]Gu@Ku@Ms@[iA[gAYiAOq@Ko@CWAK?GCY?U?U?UBQFa@BOBOFQJQNSLOr@m@fA}@`@_@`As@\\OHCZGL?b@DRBPFRHVJl@\\t@f@TPZZj@n@VZb@p@R\\N\\Xp@n@`BbArC`A~CHXb@xA~@xCfBjFPd@|@xCL\\l@|Ax@|BJd@Jn@Hl@Dd@BlAFzCDx@H~AHbAHj@R`AJZJXJP^f@PP`@b@d@^RP`@ZRLf@Xh@Tj@TXHXHXBl@?RC^GXIh@Uf@[PMPO`@c@\\i@LULWHWPo@F]D[B[Do@Bq@D{@F_@Jq@No@z@yCX}@b@qABEPm@Po@P_AJq@?KDg@Dw@@MFeB?O@s@CcAAc@IeAYoC_@wD[{COeB[uCq@sHGg@Ie@EQK[O[KMOMUMi@OUCm@GUAW?kABkADUAU?UCo@GWEu@Sk@S_A_@YQWSUS_@g@y@oAiAcBe@oAMi@SgACMM{@IaAM{BKmAGq@Kg@YgAk@gBUu@KSMSOQOQuAiA_@_@IMGGOW]o@GKEKKWIWEOMc@g@mBGYg@wB[sAI[Oe@CIKSIQWa@WWKIi@_@_@Ug@Wy@]}Bs@qE{Am@UCAk@YWMk@_@UQSSe@g@_@i@KS]g@SWy@u@wAiAc@_@EEe@k@MSACOWMYM[EOCKG_@Ie@CWC_@GeCC]C]E_@G]Qy@Ss@IWIYMUKWOSOUQSSQi@_@gCcBk@a@aC{Ay@g@g@UUGSGUESAUAm@?{@DuANQBQFMH_BbAu@b@QJOJ{@`@e@NQDm@Lm@FcAJU@WAo@CWCm@IUGUGg@YSO_@_@MOKSKSUq@k@sBS{@S_AM_AE_@Gq@Cm@Ci@UcLAk@EgDAYEs@CWGWIUKUMQQQOMQMu@c@g@Ym@[c@S]Mu@SOEi@C_A@U@aAN{@RUFi@RQHe@X}@r@QN[ZGJ]j@KJGBC@KDO@MAQCMEKIGIOUGSESCS?SDe@DSFS`@s@\\e@v@gAd@y@Vg@vAaFXs@NUPORMj@Yj@UtEgBrAe@h@ORCRCPAD@L@PBPFNJTJtAv@j@XVJl@Pn@RVJ|ErAlAXx@Lp@Ln@Jp@LxB\\b@FV?HAJGHIRYHOJ[F[BW@[?]?_@EiAc@_MGsAC[C[Os@[qAOu@GYE[CYCY?[@]@WD[Lu@Nu@Pq@HWVm@LW^e@b@g@POzAcANMLOHOHQBS?QCQCQGMKMKIYQa@QkAi@q@]UUKIG@GAK?oAKUGaBMw@Im@Gk@Ie@GeAW{@Sa@OKEWQQOW]IQCEEOWmAQgAGy@C[AeA?i@DsCHsBJoAF_@Jc@FQHSHOJQ`BuBj@o@Z_@V_@R]NYNe@Fc@Fk@?c@AqBMiEE}AC_@EiBMmI?SE_@EWI]IOOUQQYQa@Ok@Sg@Kg@GYAW?]DKBa@LYL[Pe@`@mAlAWZMP[h@Yh@k@jAmApCyAdDS\\]j@KNQRa@f@qArAq@n@g@b@{@j@mAl@]L_@Lq@PuA^[HSB[?M?WIMG[]OWMWO]So@Sq@Qs@a@kBMq@Mg@Ea@?OAQDW@EL_@L[^g@HMVm@Pe@Te@JYp@uBJYL[^q@NYl@qAN]L_@L}@XoAJk@XmCFm@RiDRiCLuB@e@?aCAu@?m@GoAAWAo@OsBEc@@a@LiAF{@Ay@A[AUIa@Kc@GSGSOYuBuDi@u@QOm@_@e@UWIgAWy@Kk@Is@OMCg@Kc@Mu@_@QGOAOAy@Bg@Hq@Lu@Tm@Ry@^wDlBk@R_AVo@N{AXeAN]Da@HmA^q@Xu@\\o@ZWHWB_@?c@AWCoBSe@Ew@KWGo@Y]U{AaAw@i@yB{A_Aq@{A{@[M_D_Aw@OuAKOCMEyAm@o@_@yA_A_@Y[[]_@aBiBY_@c@w@a@{@a@aA]aA]kAw@uCUcAWmBMcAG_AGeACWCMEKWc@yAcB]]SQQMQGSCQ?YB_B`@s@RoBd@w@Nu@J}@FqABmCCa@C_@KKGWO[[cAuAMUm@w@Wc@Wc@Sk@Uo@S}@YyA_@gBK_@i@uBK_@i@}AGUIi@Eq@@w@B]PoI@m@?m@AWCYE[W}@QaAIu@AWK{@EWGUISEKGIGG]Y_@W]QeAg@oAg@cC_AqAi@YK]I}@MmBKMCUGUIQKUSSWQYSa@Sg@GSCU?M?OD_@PeA`AaF`@wBP_A\\iBB[@Y@gACuCKsEGkAOcBKu@Oq@Mk@}@wBGQCQCQAQ?U@UBaAHyBHwADk@RoADe@HiABi@Dk@Hk@Hi@Ji@Lg@Nc@Pc@d@cAR]P[RUTSRKJCVAJ?r@HX?ZANCXILGZOXSXWTYl@w@V[JKJKZM\\Kz@]ZMx@c@rBwA`@U`Ag@\\S|@g@z@_@ZMLCn@Kr@I~@Eh@KXG\\O\\QZSZUVWTW^g@FGPKVKHAJA\\AHAHCLIDGHUBYAYAGEQCIiAoBM[S[U[q@w@c@c@yC}CcAiA{DuDmCmCu@cAUa@IWGUEWCWA]?_ABSDUBIFQ\\g@TQTOVMVIt@WxC}@~Bs@rBm@zAi@`@M`@Qz@c@tAeAZYX[j@_Ab@eANe@P]P_@f@{@N[J[F[@[?SASEc@I[KUOUSSSOaBo@kAg@yAi@aAYeAQgAKy@EiACkCEE?gERkCDaB@u@As@EqAGi@Mc@Mo@McCKkBQ}Cc@o@KoAMk@Me@Oc@Wi@c@eAgAWa@Ue@{@sBQ]SYUWg@a@e@a@SQQUQYUc@}@oBQ[S]q@eAr@AtA?~C?`@Al@B^B\\Fv@Rv@Vx@\\dBx@`Aj@XPZVZXRNXNNF^FbALn@N\\LhAf@\\L\\H\\D^?\\E\\K\\QZWd@g@rAaBLOh@o@^_@r@s@`BuAVWT[R]z@eBTc@Vc@jA_BVa@HQf@cAn@{At@qBNc@Jg@TeBF]Lk@Li@^mAFUBOHc@De@JgCBQBSDQNa@P_@HQN_@JYH[BKXuA^_CRoANoAHe@Le@DQPa@Vq@Na@Jc@Fc@Bc@@e@AiA?c@@e@De@Fe@Hc@Ha@Ja@N]P]RYzAeBR]HOP_@La@~@eDNe@Ra@R_@VYXWZQ~@[`A[j@MTEb@EfBC`@A`@E`@Kj@SnCqAZSXWVYR_@P_@Jc@Jc@Fg@D}@B_A@{@?wB@k@@m@Bk@Fk@Fg@N{@Le@DQFOHOHMJMVWf@[lAo@TKJCLCL?LBLFDFPRd@n@FHJJLFJBLBJ@N?LCZIvBu@^I\\GNCn@C^A\\?^B`@Bl@Ll@LZJPHRJ`@Vl@b@f@VxBlAXP`@\\HJv@`ATPTLRHTDTBR?R?ZCvASj@EN?\\@\\DZF\\HXHd@Pb@RVPTPn@ZHDN@J?J?JCLCVM|A}@h@Yv@_@v@[fBk@LEXOVQTSRY^o@PWRUJIJEXGVEXAXBXHXNXRhA|@`BnAv@d@TPTXT^p@dBb@~@R\\RXRZRVTTJJHDJDNDL@P@J?NAJC\\K|Ak@fAW\\EnBa@zBWZG`@KVMZOnAs@HIJIHMHKN_@Ja@d@uBLe@Ji@d@}BLe@Jc@Je@Na@R]T]X[xByBd@c@ZS\\Q\\K^E^CzAGz@G\\G`@IXIRKNOP[HOLa@jBiIPy@TiALk@FMDKHKHGHGXKx@KvAQfAO\\AZAXDTDHBHDJJDFDHJTFXJXFHFHFFPHHBH@RAfFeAhAQh@KlA_@XEZ?ZDXFhAXfBb@LB^Bh@@Z?hAC\\@L@ZHlDd@XBN@NAJAJEHCPMHIHMFODM@]?KC}C?mBJeE@WBU@IBGBGDEDEFCPEdAEW_KCo@Em@Im@Ki@Og@Se@KOe@w@mAgB}IqMeA{AOUeEiGiBkCCC]g@gEkGoAiBcA{Aw@mAYi@Wi@Uo@[s@_@s@S[QQUS[WWO[MaAa@_@SYSk@q@KMgAgBcC_EaAcBsAwBmBeDS]gBwCyDuGkByCq@qAUi@aA{BWg@Ye@]a@]_@yCiCmAgAeB_Bo@q@o@u@]c@U[GIi@{@MSYg@Yi@q@wAc@iAy@sBuBoFkBwE{E{LgEuKISgHwQkBwEgAeCyA_D]y@Og@Kg@SqAQsAMaAMaAkA}Ia@yCa@aDQqAM{@Go@Eq@Cq@?q@@q@l@cQBk@Bs@As@?EE}AWaEIcBCq@GiG@_@Co@IuACi@UcDGs@eAiNKsBg@qRKiECi@EcBC[EYKe@Qe@Qc@_@w@Ye@s@iA[a@a@g@i@k@}@_A]a@}@gA[e@OSa@u@EEcAqBUc@Oe@GUEOIg@Ei@Ai@Bk@Di@@GJy@|@uFLm@RyADo@Bm@@o@@o@BiFAuAAm@Aw@Ck@EcAG{@AUQ{BK{AGi@SuAKq@m@aDIi@Gi@Ei@Ck@Cm@@wAB}CB_CBcCByCFgG@eA?y@A[AWEa@Ek@_@eC]}Bg@cDCUm@_EQkAMu@G_@QcAG]WaAMc@Oc@Qa@}AqDsEsJuFsLqAoCcAyBgBsDwCoGa@}@Si@e@sAc@uA_BsF_CkI_@qAe@qASg@Ue@Wa@MO[_@cAeAY_@Wa@We@Oa@Sq@Ok@o@mCYqAmA{EOe@Sc@Sa@W_@Y][[_@WqA{@c@UMISMs@c@yBqA}D}BqAw@gBcAyIkFqBgA{CmBm@c@m@i@[_@e@i@yBwC}E_Hy@gAsC_EWc@Uc@w@gB_DcIgAuCEIQe@Ue@MYEI[i@SW][][[S_BcA[UYUWWIOGMEOEUAICg@?WB[B[RyAViBzA}Ln@eFJw@b@yDN{ABWBm@BcAJ}KByFB_EHuJ@u@?qAAk@Ai@Q}EEqBEaAEk@Em@Ii@Mi@Oi@Og@Wm@K[Q_@Q]UYWUWUYS]S{@i@IIGKIOO_@[mACGOs@IQGOQPk@j@qC`CURsBbB}@l@u@f@iC|A]P_@N[L]Ha@FkAD}ADyFHc@?a@Ce@EOGQGaAc@_@O_@K_@G_@A]?_@Da@FcAVc@Lc@P_@Ta@X_Av@uDdDq@n@]\\WZW^k@bAW^W\\WV[R]PC?YH_@Fa@@a@Ca@Ia@M_Bs@aAg@iDaBoDeBc@Qa@Oc@Kc@Gc@Ce@?mBBc@Ae@Cg@GUEUI_@MuCkAe@Oc@Me@Ig@Ag@?yBF{BFmADcAD[B[DWFWJWJULUNURm@n@gFzF]\\]Zc@XOFOFQFSDg@HmANaANYHMD_@N]R]V[\\[`@qCxD]f@]d@sElGkBjCiClDU^O`@O`@Kf@Ij@Gl@i@rGc@lFGn@Kl@Mh@Qb@Y^YX]TeEpCcAn@a@Tc@Pc@NsBd@e@Lc@Nc@Rc@Vc@VkAx@qEfDgAv@_BnA_@Z]\\[\\mCxC}AfBaGrG}IxJoAvAgAnA[^W^ININO`@KZAFKd@ALEVGh@El@YbE]zFEl@Gh@Ih@Md@Qb@KPMNKJMJ_@Ta@Pm@TcL`Ea@NUJ_@Te@\\GFOLMNSXaAhAY\\W^WZeApAoH`JSXOT]h@[l@eEnIwDrHYf@[f@GJiA|As@hAYd@Wd@m@nAq@vAMXEHMXSf@I\\GZEXEh@KrAO|@M^MXSVSRSLQLMDQHSDQBS?KAK?OAa@K_EmAg@O{Bq@yBo@[Ia@Ka@I]Ai@?c@Dc@J_@P_@T_@X{ArA_@X]RCBc@PiA^eA\\a@HQ@Q@Q?OAQCmA]aD_A]QYU[Yu@{@{AgBa@i@QYKSIQM_@IUIQg@s@SWMIIGuAc@SKOIKIIMIKS_@s@qB[u@g@aA_@q@wAyBW]YY[Yo@g@kA{@uJcH_@U_@Qc@Oa@KwAUSC{Cc@e@COBMBMFKFIHGJELK\\EPCTEn@C^c@pFGf@Id@Ql@OTWZYXu@l@m@n@SXMZI^EXCT?VBtB?r@ANE^G\\MZILGJSVSR_BfASNQRGHEHGNCPAL?R@JDTBJJVLVTd@Vd@NXLZJ^Fb@BP?P?d@Ed@IjAALIv@CHEVK^GNILUZYXqAfAYXY^UZS^Ob@M`@Kd@Gb@CXAJAf@?`C@~A@f@Ff@Hh@Lf@Nb@V`@d@l@tAlBV`@Td@Rj@Ln@Lp@VbBHp@Hn@Bl@@Z?RAj@Gl@Gj@kCnMOj@Sj@Sh@Wf@[f@Yb@o@z@UVWRYLO@M@O?MA_@GoA]]GY@SHGDGDIPELK^K^Gb@YpBKf@Md@Of@Qd@cB|DS^SZQTIFIDKBMBYBY@W?iAI_EOQ?QBI@E@KFUTe@l@WXIFUF_@DQ@g@?I@OFMJILCFKv@ETGNIPKNKJKHKDODe@F_ALQDQFIDGFILILe@x@oAbCSf@Qf@Mj@i@vC?BGXKZIVYr@k@rASf@Ql@EVCZGdA?V?XHjCB|AJzD?l@Bl@JfFFtCJlE@h@Ah@CtAKnEA^@VBZJz@H^VlAbAjEf@nBXhAN`@N^P\\rAlBPXn@hALZHZB\\?^CdAOxCOrBI|AMzBGfAEd@OpCGbACh@KdBUnCC\\AV?VBt@BrAB`@B`@@RHr@DXD^\\xAH\\DNLd@BHt@rCFXHb@D\\@NAt@AHCn@CfACrAC~A}BGaACs@CC@Q?G?_@B]H_@L}@^_@La@Ha@DU@]AWKyAi@oDaBSGYKe@Oy@Qu@IUCmAQe@Ie@Mc@Oy@a@s@e@u@q@uBwB}CsCe@e@cB}A}EsEkFeF]]][kDyCWU_Aw@gB}AKGg@c@s@m@q@m@GGc@]g@e@c@g@Y_@U_@i@_A]g@]k@[e@SWOOQOQIq@a@wAw@q@c@WSWWWYq@}@]c@CEy@eAwAgB{@_A{B{By@}@]_@Ya@Ye@}@}A[m@u@yAQ]MYw@cB]o@Sc@Qc@Yy@]iAUaAKq@}@eEe@_CSgACU?S@UBSZwA\\mAf@wAHa@Fa@Fk@Bk@?o@Es@?[?q@Bo@L}@Py@Nm@\\kAHg@@_@AQCMKa@Sm@Wo@[m@gCmEe@y@U[WYYUYQ]O_@I_@I_BU_BW_@I]M_@O]QoCeBCC{@e@[O[IYG[AYAY?u@By@Dy@H{@D]?[AYEYEWKUKaAm@SIOEMAM?M@MBKDIFMNGHMVQh@Sn@iA`EI`@G`@CNAPAR@^@x@Ab@ANCPG^M\\EJGNSTURWNWJ[DY?[C[IMEKGmAs@}ByAWOKCYGWC[BKBkA\\G@E@]DM?]?}AKQAM?eACiB@sDDgADa@BiE\\]Dw@Jc@B[?_@?]E]I_@K{Ak@_@K_@GOCQ?a@?_@Ba@Ja@N_@R]V]Z[ZqDfEyClDiApA[VYPYJ[D[A[EYKu@]}EaCc@QWIKAMCK?M?K@UDQFQJMHKNMRITELCPABAJAP?VG|GCx@Ev@It@s@xEa@|BOz@OhAQbAOdAC`@?b@@f@Df@Hd@H`@L`@N^PXl@n@ZXz@p@`@V`@TbBfAb@T|@l@ZXZZPRNXL\\HXHVJj@BVBZ@^?`@Ab@Ir@W`ASx@q@xCMh@Kj@Gl@Gn@KjB[jGEr@IfB]rEIz@Mv@IXGVKVOV[h@[Z_@T[P[L]F_@Be@@aA?gAAkAEqBIm@DwARk@Pi@Lc@NgAd@i@XuAlA[V}@n@_@Ta@Pa@Pc@LIB_ATcF|@sDv@[JYPWPUVQZQ^Wn@Op@Iv@UdCGXK\\_@v@SV_@`@WNuB|@qB`A]J]J_@D]@_FGYA[GYMUUS[O]M_@S_Ao@}DSeAOkAIc@Kc@M[MWQSMIKEOCG?G?[@gANWBo@B]A_@Ea@E_@KcBe@_Be@yA_@kAWQG[Kk@YWKwA_@IEGEWMUSg@k@IIOKMGKCSCM?E?S@OBQF{@d@OHQDODO@Q?_@AuAIg@Cs@@g@Cc@Ec@I}Ag@_@Gi@Ek@Cu@@m@DYF_@JmAd@YF]B_@?[EWKa@QiAw@QM]Oo@WiB{@YKUESAM?Q@K@I@UH[J{@^_Bz@eBx@c@Pa@Nc@Jc@Jc@Dc@DiABe@Ba@Fa@J_@P_@RcAn@eAp@eAp@c@Ts@b@s@`@c@RgA^c@LiBb@c@He@He@DqADaA@S@UBgAFk@@gBI[?q@Fi@JWFo@LcAHg@Na@N_@Ro@ZOBQ?}@CsAQiASmAYa@M_@O[Q[KGCMAI?K@GBGFGDEJCFAJ?H?D@TFXL`@\\n@p@lAP\\Zr@DJDL@NBP@N?PC\\Ef@QlAQx@[xAGXCLUvAKj@Kf@Mb@Ob@O\\SZUTaAt@UPYLIDQFsBl@[F[B]?sB@c@CKA]KQI[W]]q@_Au@_Aq@}@uB_DW_@W][YKIi@a@SQQQ]g@]i@i@iA}AwCSc@kBoDuBaEQ[IKIIGEMKKG]KMC]G_@CaBA}CD[?OAMA[IYOKIa@a@eAoAW[YY[W[S[Q[O[O]K[G]EyAK]A]@YHWLUPSTy@lAUXWT[P]L]H_@Da@@c@?a@CcCQa@A_@@a@@aBL_BJ_@@a@@}@A[AYEYI[OYUw@o@wDcDiA_Ag@_@wAy@]UYYU]Uc@Qg@c@sAc@qAQe@[m@IKIIMIQGSEQAQA[B}@HcD^o@Fe@?c@Ca@Ia@Ma@S}@m@]W]WeB}AYSYM[KWEIA]CoDMaAA_@Ba@B{@LcAV_@F]D_@?]A]G[KUSSUM]EWAGEa@KgBEa@QaACa@Cu@@WFi@He@Na@Xo@`C}EJa@Hg@Ds@@u@CaBQcCCk@Am@Am@@m@DgCBk@Dk@Fm@Hk@XyALi@Lo@Jk@Fk@Fk@Dk@?o@?g@Ea@Ia@M_@S[WW[S]Oa@Kc@GcCY}@Q]I_@K[M]Q[Uy@o@qBaBYYWWS[O]I]C_@?]@_@F_@RaA^eBFc@Bc@@c@?c@CmAAe@@c@@e@Be@D_@B]?O?GAe@CKCIo@}AOc@G[Kk@_@qBIc@M_@Q_@S]_AyAU[g@o@SWUSUQo@c@UQSSCEKOIUe@qAOe@]cAK_@Oa@Ue@m@kAc@u@c@y@]y@M[M]K]G_@Gc@Ee@Ci@Ai@?qA@e@D}A?KCSAKGQIO[]QQSO[OSKGAM?E@KDEBIJEFOb@Y~@c@jBq@jD_@lBm@`C_@dAQ`@Wl@_@j@[j@yAdCORSRQJODOBO?MAMCOC[Mw@_@CAGCe@W_@WIIOU]o@MUY_@KIWOYOm@YWIYEY?Y@KAKAYEWIOCMCy@Ek@AS@MBSDSHWLc@Xa@Xk@f@m@n@wAfB{AlBWX]Zi@\\i@XgA`@g@Ji@Ju@FY@YAa@GyCq@sAWWCWAo@Bi@BI@QFGDKHUX}BpCwAhBSZQ\\M^O`@i@tA]v@CDEDGJEBG@E@G?EAGCIIGMEM?U@KDUF[R{@Po@@O@M?M?MCQAKEKEIEGEGCGEIACCEAE?EAE?E?G@I@IBGBKBGBEb@k@n@}@LWJYFYDY@S?OC_@Ea@E[Mm@GKQSs@o@o@q@SWS[Q_@Oe@Me@Ie@Ok@K]Oe@Qc@Ue@W_@U[]]_CuBUQUOUKSIUCUAWAo@Bo@HWHWJYLUNWP}AdA_@Vi@b@SVSVQVQZO\\]~@I\\GZEb@Ep@C~@En@ALCJGJCBC@K@OESGg@WSIQCG?I@e@JUHc@TMHKJIJEJEJK\\CNAPAj@?P@P@P@NJx@B\\@Z?\\?R?^C`@C`@E^I^K^MZQ\\GFIFKJULUJi@RwCx@{Ad@q@Pu@P{@Nm@HWBa@@YCQE]Mg@[wBuASO]QYMYKYGk@MqAS]IWGQI[QMMMQGKMYM[IYgAiE_@iAM]MYm@kAMYK[I]My@UqBGa@QcAWaAY_AQc@Yu@m@qAM]Oc@c@wAM]M]MWMUc@k@e@e@YSSGEAS?Q@QFIHKHKPITMd@GTKPOHIBG?OAm@IUASBQDCBEBOJCDGPERCT?VBp@?l@GTIPMJe@VUPQVINABERE^AXC`ACd@EVKROLOFE?KAKEEACEGIGQCSAW@UBU?UAUESISS_@_AwAMQKISOQGIAE?QDOJ[`@MNSNSFIBI@I@KASEQIy@_@KEIAICW?KBQFCBMNKPO`@Kh@AVAL?f@B^VxABT@N?PCTIRKRMLQJSDUBo@Be@BQAWAQGQIMOMSOc@Ma@KUOQOQk@c@qA{@k@e@cBcBu@o@OKOCMBMHCBIPGRKd@]jCIb@IRKV]n@i@z@]b@u@|@KNMTSf@Mh@a@hB[vAa@lBI\\M\\]`ASh@u@`Bw@zAc@v@QXc@j@QPSLUJUFW@W@e@Ag@Cg@Gc@Gs@KiAUgCk@mA_@YKw@]e@Um@c@c@c@_@w@Wm@i@uAoBaFK_@Qw@Ik@e@cFG_@G[KYMUOSa@e@e@e@{@y@WQQI_@KUCOAa@?W@o@@W?WAUCWGQGSMUOSQKQU_@a@}@O[QYOUUYSS}@_ASSOSOWKUUm@MWMWIKSUUQq@a@WMYKYIGAQCYAeBEYAUC[IWIuDoAo@Wo@Yc@Yu@c@WKWKWGWGkAOWG[KOISMSOUUkAwAMOKMMQwEcGwFkHq@y@Y[WUo@i@YSWO]Qe@Uc@Oe@Ok@M_@Gs@KgAOcAIy@E]?c@?YB]Bg@HOBUB[He@LYJs@ZYL_@T[T]TUPWVe@h@eAtAuBnCe@h@_@`@SPURYP_@Rs@Z}@Zu@TYFc@H}@H]@Y?[A]Ay@IyAO{@G]A]?]@]D]H[LWPEBC@OLUTY\\OVQ\\M\\M`@EZGf@C`@A^A`@@^B~@?h@?`@Cb@CXG`@K^Qh@]z@{DbIe@~@]l@]l@_@l@o@z@u@dAiA`BMTSZQ\\e@~@Wp@_@|@gBdFQ^Q\\SXWZe@f@a@\\WTYNYNs@ZqAd@u@\\a@VOJYRUTWVSVMPSZCDQ\\M\\O^K`@ABI\\Kb@UhA[pByBpNKp@K`@K`@ITOXQXURWNWLqAh@qC`AwAj@{Ap@g@Vg@Xm@`@_@VqAbAEDi@f@i@f@a@b@k@r@i@t@]f@c@p@a@r@i@fAo@rAs@hBWn@qAtDc@rAKXMb@S|@e@tCK`@GVITEJITQ`@S^KRu@fAmAfBi@p@a@b@i@h@m@d@e@Xo@\\i@TcBh@GB}F|AMBaATg@Hg@D_@@W?E?]C]Ee@IUE[M[Me@S[QCCUO_BkAiBwAg@c@]]SWS[IQSi@Ka@I_@Gc@Cc@Ca@E}AAECg@Ga@CIEUK_@M[Uc@MQSWUUWQYOYKa@K[GQA[?c@BQBQDc@LMHKDYRWTOPSXMRKTO`@M^mC`JAB_@jAYx@gA|CUj@S\\{CtEoAlBk@`AmAtBMTS\\y@bBoBdEe@~@S\\k@|@i@x@eA|AiCtD]d@e@j@WVWRa@Ta@P[J[H]Fs@J{ATg@Hq@Dg@B_@?_@Aa@A_AI}AS]G]KYOWQUSQWOYM[I]Ga@]yCM}@O{@Io@Mc@_@}A]qAYcAk@aB{A}D_@{@e@{@S]SWACWYkCiCm@q@QUMSk@cAe@gAk@yA_@gA[cAuAmEMa@Ia@My@Ee@Gw@G_@I[Oa@eAsBIOMUu@}AIOKIKAM@KFUVMDG?EAICKKIMaAwAmAeBuByCw@eAQSIGKGMAOBMFOHWRi@d@OHGDE?E?E?CAECGGEIMWmBoEu@gB]w@_AuB[q@oBkE_AuBMWOUGEGCKAIBMFi@\\QJMDKBY@iFUqAE]@[@]B[DsTvDyEx@cF|@aAP_IrAc@HgCd@m@Hc@JC?KBGBG@OH`@n@BFNTVj@NXLZBHFRJ\\@DLj@Jh@@FDVHp@Fp@Df@@\\@f@?^?b@C`AC^Gn@Eb@Kt@Kp@wAnHuApHcAfFs@tDxBTL@jAHvMr@ZBdAFb@FZHPF\\TPLTVRX\\h@@@hC`Ep@fALR`BdCv@lAz@vAd@p@V\\NL\\b@lAlAnApAFFn@n@`@ZXTd@Z@?^TZLb@Pv@VbDdAn@Vf@VZTXTJLTTX\\NZLZFTF`@DX@HJz@@FHn@Nl@@BZfAfAjDVr@Rb@Rb@T`@fCbEbA~AhAbBdA~ApFtInDvFnClEvCtEXMVOlBsAbJqGLG@Cd@SRGRCj@?lDJr@@n@?XAVCXERG^Ml@YtHcE|@c@h@Uj@Sb@K\\EDAz@G|KM~OKZAvBC`ACxES`DQn@E~@If@Gx@Op@QtBi@`Ba@zD}@f@OVKRKRKPOPSd@k@fAyA`BgCV_@r@kAh@s@b@c@jAaAnAaAh@_@pBmAx@k@pDmCvGaFpEaDdDcC|EmD`CgBbCeBjByABAt@k@XS|B}AfDeCtDkCz@k@rAy@r@a@FCj@Y~Ao@f@S~Aw@l@WVKTCPAPBp@NP?PENIHMLUBO@]?WMaFCYQkACk@@UBUDWDOtAqDJWNYd@s@RYz@_A~@_Ad@]|@o@VQ|@o@RMdBu@XITEVGRAVAVAV@VBTDNDXHzAx@dAf@RNXVHJJTN\\^dA`@~@~@vBzAzDd@xA\\dAFVH^H^F^J|@TjCL~@Hj@Nl@FRJVLTLNJHHHTLbA`@`Ah@ZL\\NXJdCfA\\LTHl@JbALX?p@A^?L@hBLLBNBj@LzA^`Cr@XL~Ad@XLPLVRNNPVBBPXPZLZJ\\H^F^NhBJbCFp@BNFXHZLXLZ`@r@rA|B|@bBNVNRLNHFFFPHh@TPJJFJF^XFHHHLPLVTf@f@xAt@nBfBjEHP`@n@d@n@fAnAhArAX`@NVLVJXFVP~@dAnGLx@\\rBNz@HZPh@LZ`BvD\\x@L`@DVVrATnAJb@HTHNPXNR|@lAf@p@h@x@bBjClAdBj@r@z@dA`BfBh@l@PVRXNXNVN^Rj@V~@TbATbA`@rBl@hCDVBVBT?TCVCPGXK`@Mh@Sl@KZMX]n@aBnCo@fAeA~AMPIRIVOv@U|@u@nCq@pCg@bBI\\G\\E\\A\\@j@Bv@?XA^Cv@Cr@@\\Bj@Fl@FVFVNh@Vz@h@|AHVLXNVPVPRRTVVf@`@nB|Ah@b@RRd@f@rD`ELN\\\\LN`@`@PLZRTJTH`@Jb@HLB\\Fn@FrAHVDVHXNp@`@dAx@|HrGnCvBnDnCRPNLZPf@RhA\\jA`@NHRNPPJNP\\Xn@Rf@Tn@L`@Nn@Hj@Jv@Lt@VtAHn@Bf@?\\A\\A\\Gl@Eb@GXC\\CZA\\Ax@@d@@j@B`@BNDVFTJTPVNPVPtEbDh@^z@l@`BfAlDhC^Tj@ZvB~@dAd@RLTNLJVVPTVd@P`@Lb@Ph@l@`Cj@pBNp@Rz@TrANt@H^J\\N\\RZxArBr@hAVl@Ld@F\\D\\V|Bb@pDJr@DPJ`@L^JVPb@Rb@j@jA~@fB`@x@JXBDL^XdAdAfExAjG|AnGThAj@xCRvAJv@Hl@FhABl@@`ACzBIfECbAE`AG~@Mz@g@|CO`ACPEp@Cj@A\\?x@@j@DfBBb@DZDXFZL`@N^\\v@`AfBl@dAz@xA~ArCn@rADJPd@\\bAPj@b@nAtA`EdAdDfAbDHXF`@BN@XAVCNGTITSj@OVMLMJo@\\[TEDEFCFAHAF?H@RJl@BV?\\@`@CdCOtIAz@Gt@G^GNIVOTYd@_@f@S\\MVKZGXOr@E`@Ir@OfBE^I^K\\OZGLILSVWTWTi@\\GDc@ZURML]\\UZS\\Wd@Q^m@xAQ^Q\\Q\\UZUXWVWTm@b@a@RYN[JSFa@H[DYB_@BgA?YBWHUNSTQVGLM\\]rAO`@ABUj@INSZ[`@}AjByAfBaAlA}CjDcAbAeA~@mAbA{@p@SNi@^}@l@sBrA}@f@uA|@SP_@\\WXe@l@U\\INGNYp@M`@Ml@Kd@[lBc@rC{@jFWrAMl@WfASt@KZIXOb@Wr@a@bAYn@e@fAsElKYp@Ur@IXETCLEZEb@Ad@?b@?d@B`@B`@?DFb@F`@Hb@Vv@^dA\\bAd@zAl@pBx@hC\\|@Xn@T\\RXVTVTRL`@P\\LrA`@ZLXL`At@^Zd@b@f@`@\\T\\PzI~DxAr@j@XdChAx@Z`Cv@`@LZNRJNHFDHFPLPNrAfATRLL\\XRRLL\\\\RPb@\\PLTNTNJHNFPFPDZ@XDV@N@x@D`@@r@BD?R@B?T@B?H@N?J@N?D?J@N?X@T@bBFB?\\@H@t@BZ@N@J?B?Z@z@FF?zAFJ@^@N@D?H@zBHH?B?^@ZBJ?N@B?XBD?V@V@B?NBD?NDFBDBB@B@BBFFBBBBDHBBHL@DFNBJBJ?D@J@D?R?F?D?FAL?DADAPALIp@ERMjAMz@Gf@M|@CXG\\Gj@GZOhAIv@ADE\\Gd@CT]fC?DUbBE`@ADK|@G^E`@E^CRAPCX?RAL?R@J?R@L@R@J@D@R@D@DBJ@JFVHV@DLXN`@NZ^z@N^P^P^Rd@LXNZBDRb@FLfAfCj@pAFNFPRf@\\z@FLDHFPNZPb@DNFPDN@J@D@D@DBPBT?L@L?ZATGlBADAf@EjAEhACv@Ch@GpAIvCCf@Ad@AX?FARIdCMzC?LAZErACh@ALEdAAb@GhBAZAHAP?DIrB?NAHCp@?FC`@AZE~AAZ?@GrAA\\ALAT?D?JAVIhB?DEdA?DAf@AZIbC?FK~BMrDAf@G|A?LEbAAd@KpCCn@Cx@GlA?NAXA^?H@Z?B@^D\\D^H\\?@JXJ^@@JVN\\NZ@DNZ@@LXBD\\t@LX@BDFHR@B@DJRNZLZFNBHHXBHFTBNDPFb@B\\Fp@HjA@LBZ@NFh@BVBd@BZ@RD`@Dd@Dd@Dh@Bb@Db@?BDj@BVD`@D`@F`@H^HXLZP\\LTHJFJTRTVh@d@@@RPNNHFPNZXj@j@B@FFLJ@@fAbAr@n@B@f@d@FFt@p@@@XXB@FFr@p@dB|A|CrC^ZTVTVPXPZN\\L^FTBJF`@DXFv@p@lKNnB^jGPbCJrAFj@D`@Hb@DPDTNd@rBpFPf@L`@`@nA|BrHh@|ARd@HTLT`@p@bCvDjBvCp@dAPXb@r@HJV`@Xb@vBjDnApBR`@LTTh@N\\Pd@`@nAX`AZpALf@Nj@Jh@RbALn@^vBTpAbA~Fb@dCd@dCb@hCj@dDLt@j@`Db@dCVzAR`AXnAT|@ZjAb@tAPv@J^j@fBl@rBn@xBrBnHPn@J\\FZDRD`@D`@?b@?LA`@ATEd@OfAu@vFId@It@Ix@GdACf@EhAIxBKlDGfBAp@Ab@?R?PBd@Db@BT@LHd@FRBNj@nBhAvDLf@Jd@F\\Hh@B^Dh@@^?b@?j@A^EpAa@hJEv@OtCAZa@lJIlBCv@?`@?P?l@FnA@^Za@RYTYZ_@JMDCDELIDCFCNEFAFANAJ?N?F?\\Bb@DTBL@F@`BN|BVb@DF@^DjCVf@FN@v@HF@fAJF@J@@?f@FF@dAJPB|@HF@^Dd@DF@~@JF?^DfAJb@DRB~APF@N@v@Hz@Jj@DF@f@F^D^DH?f@FnALF@pBRb@Dp@FnBRf@Ff@FVBF@x@Hf@F|@HfAJt@HVBN@|@HVDbEb@rALbALD?@?XB^B`@BF?VA^?HAD?X?p@C@?hAEPAr@CjBEPAH?F?j@CfACXAn@An@Cj@CX?`@AN@V?n@B`@B|@H\\DZBRBVB~@JTB~@HdBPVBVBb@DPBZBtBRfBPlALv@Jh@FZD|@LhARpDj@j@Jh@Hh@HrATxATpBZhG`At@Ld@L`@L\\Lb@RXNNHNJJHPNNLJJPNJLPRJNLNXb@R^Td@Tb@Vh@P^h@dAR`@Tb@Xd@V`@X^XXNNHHTPJJXR^RPJRHd@RZJ`@Nb@LlBl@nDfAlA^d@Nb@Nd@Nf@NZJ\\HPBPDPBPBR@V@J?R@PAPARAPCRCNCRENETIHCRININGLIXQZYZ[XYXc@R[DIP[N]DOHUFUFOFUBQH[Ji@`@gCJk@Lq@Li@Li@Ng@DKL[BIP_@R[FKNSJMLQJKJKXWVQNMTM`@S`@OTKZKr@Up@Ux@UTI\\K|CeAf@Q\\ONGVKZQ`@S\\U`@Y^[f@e@n@w@b@o@b@w@^w@Zy@V}@XiARiAzAgLd@kDZiBVqAFWLk@^kA\\eAXy@Zs@b@{@d@w@",
+      "distanceKm": 187.75,
+      "durationMinutes": 216
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "US 421, KY 1955, KY 490, KY 89 and KY 594",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Freedom Ridge loop from McKee",
+      "subtitle": "River crossings and wooded ridges between McKee and Irvine",
+      "region": "Eastern Kentucky",
+      "roadNotes": "Expect tight bends and narrow bridges. The start marks a junction. Arrange parking separately and keep the cemetery entrance clear. Check GoKY for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 37.521108,
+          "lng": -84.200073
+        },
+        {
+          "lat": 37.428127,
+          "lng": -84.140976
+        },
+        {
+          "lat": 37.293176,
+          "lng": -84.202173
+        },
+        {
+          "lat": 37.336621,
+          "lng": -84.08194
+        },
+        {
+          "lat": 37.297513,
+          "lng": -84.052609
+        },
+        {
+          "lat": 37.344607,
+          "lng": -83.924753
+        },
+        {
+          "lat": 37.431806,
+          "lng": -83.971557
+        },
+        {
+          "lat": 37.57345,
+          "lng": -83.964512
+        },
+        {
+          "lat": 37.690285,
+          "lng": -83.991462
+        },
+        {
+          "lat": 37.600519,
+          "lng": -84.086901
+        },
+        {
+          "lat": 37.521108,
+          "lng": -84.200073
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/hills-and-hollers-lee-county-kentucky-motorcycle-ride/",
+        "https://backroadsofappalachia.org/routes/hills-and-valleys-scenic-ride",
+        "https://goky.ky.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Estill.pdf",
+        "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Jackson.pdf"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 421 at Cox Cemetery Road near McKee",
+      "endName": "US 421 at Cox Cemetery Road near McKee",
+      "direction": "loop"
+    }
+  }
+]

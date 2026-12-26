@@ -14,6 +14,7 @@ module.exports = [
   ...require('../docs/catalog/illinois-alton.json'),
   ...require('../docs/catalog/kansas-glacial.json'),
   ...require('../docs/catalog/kansas-pony.json'),
+  ...require('../docs/catalog/kentucky-freedom.json'),
   ...require('../docs/catalog/kentucky-tenky.json'),
   ...require('../docs/catalog/kentucky-musicky.json'),
   ...require('../docs/catalog/kentucky-riverky.json'),

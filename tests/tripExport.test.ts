@@ -29,6 +29,7 @@ import hawaiiWindward from '../docs/catalog/hawaii-windward.json' with { type: '
 import illinoisAlton from '../docs/catalog/illinois-alton.json' with { type: 'json' };
 import kansasGlacial from '../docs/catalog/kansas-glacial.json' with { type: 'json' };
 import kansasPony from '../docs/catalog/kansas-pony.json' with { type: 'json' };
+import kentuckyFreedom from '../docs/catalog/kentucky-freedom.json' with { type: 'json' };
 import kentuckyTenky from '../docs/catalog/kentucky-tenky.json' with { type: 'json' };
 import kentuckyMusicky from '../docs/catalog/kentucky-musicky.json' with { type: 'json' };
 import kentuckyRiver from '../docs/catalog/kentucky-riverky.json' with { type: 'json' };
@@ -499,6 +500,7 @@ const catalogDrafts = [
   ...illinoisAlton,
   ...kansasGlacial,
   ...kansasPony,
+  ...kentuckyFreedom,
   ...kentuckyTenky,
   ...kentuckyMusicky,
   ...kentuckyRiver,
@@ -571,6 +573,7 @@ const REQUIRED_REVERSE_TITLES = [
   illinoisAlton[0].title,
   kansasGlacial[0].title,
   kansasPony[0].title,
+  kentuckyFreedom[0].title,
   kentuckyTenky[0].title,
   kentuckyMusicky[0].title,
   kentuckyRiver[0].title,
