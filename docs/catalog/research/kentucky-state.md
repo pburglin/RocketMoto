@@ -29,3 +29,17 @@ Check local orders, seasonal status and duplicate paths in both directions. Veri
 [coal]: https://ridermagazine.com/coal-country-curves-eastern-kentucky-motorcycle-tour/
 [white]: https://www.fs.usda.gov/Internet/FSE_DOCUMENTS/stelprdb5371252.pdf#page=2
 [pass]: https://www.recreation.gov/activitypass/AP26131
+
+## First three road tracks · December 26, 2026
+
+OSRM driving, full polyline5 geometry with steps. Both directions checked against 578 full public paths at 350 m. No flagged overlaps, repeated edges or U-turns on the revised tracks. Reproduce with these ordered longitude,latitude pairs.
+
+1. **Red River Gorge** `-83.718836,37.814773;-83.647179,37.834403;-83.581217,37.823338;-83.582673,37.817566`
+2. **Rattlesnake** `-84.115803,37.097966;-84.239909,37.025206;-84.328936,37.027844;-84.58034,37.09961`
+3. **Black Mountain** `-82.988642,36.977932;-82.953193,36.963862;-82.87109,36.91493`
+
+- **Gorge** follows KY 77 from KY 11 through Nada Tunnel, turns onto KY 715 and takes FR 245 to the Sky Bridge parking area. No hiking trail. 22.71 km, 1,108 points, exact reversal. The [rider account][lee] describes an unlit, single-lane tunnel. Check tunnel, bridge and spur status before release.
+- **Rattlesnake** runs west from southwest of London. The [state road inventory](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Pulaski.pdf#page=2) identifies KY 80 Business as the Somerset terminus. End on East Mount Vernon Street just east of that junction. The original endpoint caused a KY 80 and KY 914 bypass on return. Moving the eastern start off the divided approach removed a U-turn. Both directions now stay on KY 192 for 57.16 km across 2,321 points, exact reversal.
+- **Black Mountain** runs from East Main Street at KY 1254 in Cumberland via Benham and Lynch to the Kentucky side of the pass. The mapped gravel parking point snapped to VA 160. Shortened the approach by 53 m. Both directions remain on KY 160 for 18.69 km, 930 points each. One point differs by about 0.88 m. No summit road. The endpoint is a track limit, not a confirmed stopping place. Verify safe parking before release.
+
+All three still need current access, photo and release checks.
