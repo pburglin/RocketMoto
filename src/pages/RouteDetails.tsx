@@ -89,7 +89,7 @@ import {
   isVerifiedTrailTrack,
   sanitizeGpxFilename,
 } from '../lib/trailFidelity';
-import { normalizeMediaSource, youTubeThumbnailUrl } from '../lib/video';
+import { canonicalYouTubeUrl, extractYouTubeVideoId, normalizeMediaSource, youTubeThumbnailUrl } from '../lib/video';
 import {
   createMissingRouteLookupManager,
   isValidRouteId,
@@ -816,6 +816,7 @@ export function RouteDetails() {
     ? buildGoogleDirectionsUrl([activeRoute.startPoint], activeLocation.coords)
     : `https://www.google.com/maps/dir/?api=1&destination=${activeRoute.startPoint.lat},${activeRoute.startPoint.lng}&travelmode=driving`;
 
+  const videoReference = displayProvenance.sources?.map(extractYouTubeVideoId).find(Boolean);
   const normalizedRoadNotes = normalizeDisplayText(route.roadNotes).trim();
   const guidanceText = guidance?.text.trim() ?? '';
   const baseNavigationWarning = confidenceAssessment.trackWarning
@@ -1042,7 +1043,7 @@ export function RouteDetails() {
                 </p>
               )}
 
-              {(normalizedRoadNotes || guidance || returnNotice) && (
+              {(normalizedRoadNotes || guidance || returnNotice || videoReference) && (
                 <div className="notice notice-warn" style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
                   <AlertTriangle size={17} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
                   <div className="detail-wrap">
@@ -1051,6 +1052,13 @@ export function RouteDetails() {
                     </strong>
                     {returnNotice && <p>{returnNotice}</p>}
                     {normalizedRoadNotes && <span>{normalizedRoadNotes}</span>}
+                    {videoReference && (
+                      <p style={{ margin: '0.65rem 0 0' }}>
+                        <a href={canonicalYouTubeUrl(videoReference)} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                          Watch the route video on YouTube
+                        </a>
+                      </p>
+                    )}
                     {guidance && (
                       <>
                         <p style={{ margin: normalizedRoadNotes ? '0.65rem 0' : '0 0 0.65rem' }}>{guidance.text}</p>

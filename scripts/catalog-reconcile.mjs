@@ -101,6 +101,8 @@ const EXPECTED_TASKS_MD = {
 
 // Reviewed individual ride descriptions. Keep the hosts outside the domain list.
 const EXACT_RIDER_SOURCES = new Set([
+  // REVER's Carefree dual-sport itinerary follows Seven Springs Road north.
+  'https://www.rever.co/article/phoenix-motorcycle-rides',
   // Nevada Rider Motorcycle Safety Program reviewed route pages.
   'https://nevadarider.com/rides-secret-pass/',
   'https://nevadarider.com/rides-paradise-valley/',
