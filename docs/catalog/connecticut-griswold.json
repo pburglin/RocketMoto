@@ -1,0 +1,480 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 201",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Griswold to Stonington on CT 201",
+    "start": {
+      "lat": 41.582039,
+      "lng": -71.899871
+    },
+    "via": [
+      {
+        "lat": 41.490973,
+        "lng": -71.902122
+      }
+    ],
+    "end": {
+      "lat": 41.40432,
+      "lng": -71.944189
+    },
+    "description": "Take Glasgo Road south from CT 138. Follow the wooded bends of Cossaduck Hill Road through North Stonington and continue toward the CT 184 junction.",
+    "accessNote": "CT 201 briefly shares CT 2. Follow the CT 201 signs at Mains Crossing. Stay on the paved road past the Narragansett Trail. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-201/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://portal.ct.gov/dot/ctdot-construction-advisories/2026/pavement-preservation-in-east-haddam-lyme-old-lyme-and-north-stonington",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Cogswell, Edward House (New London County, CT).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Cogswell%2C_Edward_House_%28New_London_County%2C_CT%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Cogswell%2C_Edward_House_(New_London_County%2C_CT).jpg",
+        "attribution": "Thundersnow",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Edward Cogswell House near the route — Thundersnow, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Narragansett Trail - \"Shelter Cave Field\" meadow with barn adjacent to \"Trolley Pasture\" meadow.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Narragansett_Trail_-_%22Shelter_Cave_Field%22_meadow_with_barn_adjacent_to_%22Trolley_Pasture%22_meadow.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Narragansett_Trail_-_%22Shelter_Cave_Field%22_meadow_with_barn_adjacent_to_%22Trolley_Pasture%22_meadow.jpg",
+        "attribution": "Morrow Long",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 1,
+        "caption": "Meadow beside the nearby Narragansett hiking trail — Morrow Long, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 23.05,
+    "durationMinutes": 25,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "wnx|Fd}yuLnAaABC|AkAl@]l@[`@Qj@Od@M^M^OXKTMdCwAVQb@Wz@g@BC\\S`@URKNGj@UdAYf@Uj@YjBaAbAk@LGl@]n@]h@_@x@g@\\U^YBCp@k@nA}@xC}Bf@[t@Wx@Yf@OlDiAlAe@BARKLGJGZO`@Y`B{@DCn@]ZM\\IzASr@Ip@Gx@G`BI\\?p@?pA@~@@vABdABbABv@DhADpCJ\\@T?V@ZBr@HR@lAPrALh@?ZCXEl@MRGbAYVIXGb@Qx@Y\\Kd@QhAc@b@Kp@YvDqBZQHEx@e@VQHEb@[HGv@o@\\Yl@i@`@]FGXUVQVQDCZQTMRKJGBCf@Yf@]x@k@f@c@j@i@nBsBdAmAt@{@b@g@hAqAFGRSRWPOh@i@pAcAt@k@h@a@d@_@bAy@n@Sh@QvBs@p@Uj@Ql@Q~@YxBu@l@MrAQnAKdACj@Bl@Lj@Rn@V\\HVFf@Dn@Cv@IxB]\\At@@v@@`@C\\CZEf@UbAg@|@e@lAo@j@_@ZSXOdCiB~@w@ZYd@_@ZUPGb@Ev@Ij@?^@ZDtAPf@Ht@Nd@Hp@Dz@BbAGjDa@xASvAUj@K^I`Dq@f@A^GvAFn@Nh@FxAHbDVjBXZFV?bBSrBSZENAr@Gz@O\\CTCJAxAKh@EtCQnCSpBO`AIz@Oh@C^Dr@n@l@p@\\p@FZFn@@v@QfAEv@GpDS`IBZBXJZTf@Xd@Rt@TdAHXVR`@VbAhAd@l@\\`@RRd@r@^t@^`@r@\\x@\\f@Fv@KHAl@?nARh@Tr@h@\\^ZXb@Lb@LLJJN`@nATp@t@|AVZ^Pb@Hf@Bh@?^A@?^At@Cd@@^Av@Cj@?dANH@f@Hh@JzA\\l@LvAh@bB`@fATp@N`ANf@Db@BhA@|@C`AGp@KFCRCLCXG|DaAt@Qr@OvAYd@MHCHAlCc@z@IXAL?lAEr@Af@@T@bBPpATd@J@@`@Hb@P??NDh@TrAl@^T|@f@`Ar@~@x@lAlAn@t@~@nAf@p@~AxBrEbGj@v@t@`A~CdEbArAfAtAbEnFdAzARRhA|AxC|Dv@dAfApAfAfAlAv@`Ah@z@\\|@V~@Pf@FPB~@BB?P?p@?x@CPCn@Gr@O`@KZKh@SNGx@a@lAw@vAgAfAw@d@a@`BmAfAy@h@c@PIVOn@Ub@If@Ch@Bb@F`@H^Pf@XdBbAjAr@p@`@t@d@f@^b@f@b@l@Zl@BDXl@vBvEl@xAZp@JTXh@`@~@dA|Bd@z@@@X`@^`@d@\\f@Zf@Rl@Jn@FjAAjEI`CEpCG|AEfAKz@Qv@Ov@UpAa@nGoBxDmApFcBdDcAd@ObA]lBk@pC}@bBg@l@IZEX?XAXBV@XDd@HPHRF`@P`@X`BlA`BpAPLPPX^Xd@Tj@L^Nl@j@|DHd@Lp@Nd@Rd@P`@Xd@TXVXf@f@`BzA@BBBBBBBBBBDBB@D@@@BBDBDBF@DBFBD@FBD@D@DTfAFCHCHC@AB?REJCDALALALAJ?DARAd@AJ?JAzBI\\A^CNAlBKvKg@LAH?ZC`@E\\Cn@Ib@G^Gh@K\\G`@KJCRGt@Sb@OTIl@UPGf@Uf@UTMf@W^U^Uj@_@n@e@PMZWVS`@]`@a@TSX[Z[\\_@^c@V[TYVa@BBHDHDFDB@D@F@F@HBlAJ`AFZBb@@d@DV@rADr@DF@l@Hp@JfAP\\FlARv@Lp@Jh@Hb@Pv@\\`@PFBXNZNRFJB\\Ff@F~@HbF`@zAL~@HxALP@T@PALXPZR^VZd@j@Vb@FLHRJXXbAL^LPNPTNXNZNd@Lj@LlBXt@JL@VHHBNFVLXPTPTRZZ\\d@NVJTHRNf@f@~Ab@`ADHFLJTFHXp@^z@\\~@Rt@T~@HZDP^dBp@tCf@rBNf@FNHJV^FFv@|@b@b@Z\\~@|@n@j@VVTVPRRVNXR^L\\L\\Hf@Hb@DZRdBB\\DXHb@Jd@H\\L^t@pBpAlDb@hAv@vBb@pAj@fBb@xAr@tBRh@Pb@Vf@Vd@Vb@X^RXTRPNJHjA|@xAfAXTd@\\|@p@f@`@XRVLXJ`@Hx@Lr@L`@LjBj@pAb@r@TzBt@r@V`A^v@Zt@Zr@\\j@XD@dAj@PJf@X|@h@JFpAx@x@n@vBbBFFDBl@f@B@FDRPx@p@bCnBnB~A`BrAlA`ATPLHlA|@b@ZnAv@\\RbAl@vBfAn@XjBv@lBp@pC`At@Rh@PxI|C~@Z`@Nx@\\fBx@hAl@dBhAd@ZhDbCt@f@d@VxBbARHNHbDrA~B`AtB|@z@^VLbAl@lAv@t@l@r@n@dBfBnBxBpCzCX`@AK",
+      "distanceKm": 23.05,
+      "durationMinutes": 25
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 201",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Griswold to Stonington on CT 201",
+      "subtitle": "Cossaduck Hill and the southeastern woods",
+      "region": "Southeastern Connecticut",
+      "roadNotes": "CT 201 briefly shares CT 2. Follow the CT 201 signs at Mains Crossing. Stay on the paved road past the Narragansett Trail. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.582039,
+          "lng": -71.899871
+        },
+        {
+          "lat": 41.490973,
+          "lng": -71.902122
+        },
+        {
+          "lat": 41.40432,
+          "lng": -71.944189
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-201/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://portal.ct.gov/dot/ctdot-construction-advisories/2026/pavement-preservation-in-east-haddam-lyme-old-lyme-and-north-stonington",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CT 138 in Griswold",
+      "endName": "CT 184 in Stonington",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 227
+        },
+        {
+          "distanceKm": 0.247849,
+          "elevationFt": 266
+        },
+        {
+          "distanceKm": 0.495699,
+          "elevationFt": 294
+        },
+        {
+          "distanceKm": 0.743548,
+          "elevationFt": 305
+        },
+        {
+          "distanceKm": 0.991398,
+          "elevationFt": 307
+        },
+        {
+          "distanceKm": 1.239247,
+          "elevationFt": 291
+        },
+        {
+          "distanceKm": 1.487097,
+          "elevationFt": 292
+        },
+        {
+          "distanceKm": 1.734946,
+          "elevationFt": 290
+        },
+        {
+          "distanceKm": 1.982796,
+          "elevationFt": 283
+        },
+        {
+          "distanceKm": 2.230645,
+          "elevationFt": 260
+        },
+        {
+          "distanceKm": 2.478495,
+          "elevationFt": 212
+        },
+        {
+          "distanceKm": 2.726344,
+          "elevationFt": 187
+        },
+        {
+          "distanceKm": 2.974194,
+          "elevationFt": 168
+        },
+        {
+          "distanceKm": 3.222043,
+          "elevationFt": 183
+        },
+        {
+          "distanceKm": 3.469892,
+          "elevationFt": 232
+        },
+        {
+          "distanceKm": 3.717742,
+          "elevationFt": 261
+        },
+        {
+          "distanceKm": 3.965591,
+          "elevationFt": 274
+        },
+        {
+          "distanceKm": 4.213441,
+          "elevationFt": 271
+        },
+        {
+          "distanceKm": 4.46129,
+          "elevationFt": 273
+        },
+        {
+          "distanceKm": 4.70914,
+          "elevationFt": 242
+        },
+        {
+          "distanceKm": 4.956989,
+          "elevationFt": 278
+        },
+        {
+          "distanceKm": 5.204839,
+          "elevationFt": 280
+        },
+        {
+          "distanceKm": 5.452688,
+          "elevationFt": 293
+        },
+        {
+          "distanceKm": 5.700538,
+          "elevationFt": 318
+        },
+        {
+          "distanceKm": 5.948387,
+          "elevationFt": 327
+        },
+        {
+          "distanceKm": 6.196237,
+          "elevationFt": 316
+        },
+        {
+          "distanceKm": 6.444086,
+          "elevationFt": 303
+        },
+        {
+          "distanceKm": 6.691935,
+          "elevationFt": 261
+        },
+        {
+          "distanceKm": 6.939785,
+          "elevationFt": 233
+        },
+        {
+          "distanceKm": 7.187634,
+          "elevationFt": 194
+        },
+        {
+          "distanceKm": 7.435484,
+          "elevationFt": 229
+        },
+        {
+          "distanceKm": 7.683333,
+          "elevationFt": 263
+        },
+        {
+          "distanceKm": 7.931183,
+          "elevationFt": 247
+        },
+        {
+          "distanceKm": 8.179032,
+          "elevationFt": 258
+        },
+        {
+          "distanceKm": 8.426882,
+          "elevationFt": 273
+        },
+        {
+          "distanceKm": 8.674731,
+          "elevationFt": 272
+        },
+        {
+          "distanceKm": 8.922581,
+          "elevationFt": 286
+        },
+        {
+          "distanceKm": 9.17043,
+          "elevationFt": 312
+        },
+        {
+          "distanceKm": 9.41828,
+          "elevationFt": 334
+        },
+        {
+          "distanceKm": 9.666129,
+          "elevationFt": 345
+        },
+        {
+          "distanceKm": 9.913978,
+          "elevationFt": 347
+        },
+        {
+          "distanceKm": 10.161828,
+          "elevationFt": 338
+        },
+        {
+          "distanceKm": 10.409677,
+          "elevationFt": 337
+        },
+        {
+          "distanceKm": 10.657527,
+          "elevationFt": 317
+        },
+        {
+          "distanceKm": 10.905376,
+          "elevationFt": 335
+        },
+        {
+          "distanceKm": 11.153226,
+          "elevationFt": 339
+        },
+        {
+          "distanceKm": 11.401075,
+          "elevationFt": 345
+        },
+        {
+          "distanceKm": 11.648925,
+          "elevationFt": 351
+        },
+        {
+          "distanceKm": 11.896774,
+          "elevationFt": 351
+        },
+        {
+          "distanceKm": 12.144624,
+          "elevationFt": 366
+        },
+        {
+          "distanceKm": 12.392473,
+          "elevationFt": 404
+        },
+        {
+          "distanceKm": 12.640323,
+          "elevationFt": 449
+        },
+        {
+          "distanceKm": 12.888172,
+          "elevationFt": 434
+        },
+        {
+          "distanceKm": 13.136022,
+          "elevationFt": 429
+        },
+        {
+          "distanceKm": 13.383871,
+          "elevationFt": 407
+        },
+        {
+          "distanceKm": 13.63172,
+          "elevationFt": 406
+        },
+        {
+          "distanceKm": 13.87957,
+          "elevationFt": 410
+        },
+        {
+          "distanceKm": 14.127419,
+          "elevationFt": 411
+        },
+        {
+          "distanceKm": 14.375269,
+          "elevationFt": 414
+        },
+        {
+          "distanceKm": 14.623118,
+          "elevationFt": 365
+        },
+        {
+          "distanceKm": 14.870968,
+          "elevationFt": 266
+        },
+        {
+          "distanceKm": 15.118817,
+          "elevationFt": 196
+        },
+        {
+          "distanceKm": 15.366667,
+          "elevationFt": 170
+        },
+        {
+          "distanceKm": 15.614516,
+          "elevationFt": 159
+        },
+        {
+          "distanceKm": 15.862366,
+          "elevationFt": 158
+        },
+        {
+          "distanceKm": 16.110215,
+          "elevationFt": 166
+        },
+        {
+          "distanceKm": 16.358065,
+          "elevationFt": 171
+        },
+        {
+          "distanceKm": 16.605914,
+          "elevationFt": 170
+        },
+        {
+          "distanceKm": 16.853763,
+          "elevationFt": 207
+        },
+        {
+          "distanceKm": 17.101613,
+          "elevationFt": 208
+        },
+        {
+          "distanceKm": 17.349462,
+          "elevationFt": 194
+        },
+        {
+          "distanceKm": 17.597312,
+          "elevationFt": 178
+        },
+        {
+          "distanceKm": 17.845161,
+          "elevationFt": 182
+        },
+        {
+          "distanceKm": 18.093011,
+          "elevationFt": 162
+        },
+        {
+          "distanceKm": 18.34086,
+          "elevationFt": 200
+        },
+        {
+          "distanceKm": 18.58871,
+          "elevationFt": 233
+        },
+        {
+          "distanceKm": 18.836559,
+          "elevationFt": 236
+        },
+        {
+          "distanceKm": 19.084409,
+          "elevationFt": 260
+        },
+        {
+          "distanceKm": 19.332258,
+          "elevationFt": 294
+        },
+        {
+          "distanceKm": 19.580108,
+          "elevationFt": 252
+        },
+        {
+          "distanceKm": 19.827957,
+          "elevationFt": 244
+        },
+        {
+          "distanceKm": 20.075806,
+          "elevationFt": 249
+        },
+        {
+          "distanceKm": 20.323656,
+          "elevationFt": 247
+        },
+        {
+          "distanceKm": 20.571505,
+          "elevationFt": 237
+        },
+        {
+          "distanceKm": 20.819355,
+          "elevationFt": 227
+        },
+        {
+          "distanceKm": 21.067204,
+          "elevationFt": 207
+        },
+        {
+          "distanceKm": 21.315054,
+          "elevationFt": 191
+        },
+        {
+          "distanceKm": 21.562903,
+          "elevationFt": 186
+        },
+        {
+          "distanceKm": 21.810753,
+          "elevationFt": 167
+        },
+        {
+          "distanceKm": 22.058602,
+          "elevationFt": 147
+        },
+        {
+          "distanceKm": 22.306452,
+          "elevationFt": 153
+        },
+        {
+          "distanceKm": 22.554301,
+          "elevationFt": 141
+        },
+        {
+          "distanceKm": 22.802151,
+          "elevationFt": 140
+        },
+        {
+          "distanceKm": 23.05,
+          "elevationFt": 132
+        }
+      ]
+    }
+  }
+]

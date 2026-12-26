@@ -2619,5 +2619,50 @@
       "distanceKm": 36.14,
       "durationMinutes": 36
     }
+  },
+  {
+    "title": "Guilford to Pine Orchard on CT 146",
+    "waypoints": [
+      {
+        "lat": 41.288512,
+        "lng": -72.659278
+      },
+      {
+        "lat": 41.270152,
+        "lng": -72.694116
+      },
+      {
+        "lat": 41.272573,
+        "lng": -72.774013
+      },
+      {
+        "lat": 41.268341,
+        "lng": -72.780576
+      }
+    ],
+    "hash": "54b663b61873046a63f94ed57d9db5d6594f24c69afe0743faf8b406a1fe8914",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.268341,
+          "lng": -72.780576
+        },
+        {
+          "lat": 41.272573,
+          "lng": -72.774013
+        },
+        {
+          "lat": 41.270152,
+          "lng": -72.694116
+        },
+        {
+          "lat": 41.288512,
+          "lng": -72.659278
+        }
+      ],
+      "polyline": "cf{zFr}e{LLo@FQNc@Na@hA_D~@kCDMJYl@aBRo@H]OCSCWEQEMEOEMGUMYQSMMEUOIGGGMOGKIOQ]KQKOGI]_@_@[EGIEMEGAIAM?C@O@O@a@FeAPk@JYBQ@O?I?MCIEGEGEKGCEIIEIIKIQGOIQGMGKGIGGIGGGgAy@mBwAq@g@QKKEEAC?I?G@I?KBe@N[FO@K@IAKCIEIEIIEEEECGEGIO[y@GMGIAAACGEMEOCOAQAa@CC?C?C?OAS?OAOAC?m@Eq@GOAu@GWCMASEOGQMSO]a@MOIKSU]YSOUKOGQCKAS?Q@M@KBMDQFWL_@Rq@^}@h@YRk@ZSNMJQRQVKPKJKFMHUFODUHWJ]NQLQHa@TGDk@Z]NQJ{Al@aA`@GBQFODWDe@Fg@FMB}@JI@AIEYCUCQV[HQJYH_@Dq@DaEUoBA]D_@J]Ze@T[Xi@ZgAHa@Bs@CgACi@IoAIeAMy@Mq@I_@gAuCy@_CIWg@uA]qBc@gCGc@?YJm@Vk@t@cBZeADMJ_@PYRW`@a@LQ\\i@R[RYVURO^SJETGh@Ed@Gb@IZO`@YVYTSPMROVMXMVKNGPIJIHKFIHOFSDQBUF[DSFWHOLSNMROTUNOVSTMZONIVOTSBARSLMLOPMTMd@U^SRM`@WRODC`@QbAe@ZODCnAy@l@i@x@_AV[Z_@j@iALQLQNWBOBOBYDo@DiA@KF{B@e@@i@@Y@W@a@@S@S@WB]B[DYBUF[DYNm@Nk@DSFWDWBQ@Q?U?Y?]Cc@Gk@G]Mg@M[IOEIW[[[KMKSEOEWEUASAW@YDk@Bc@@W@KBKFQHSLSFMHQFQHSF[DUFW@S@SAQA]CYA[A{@?{@A[?U@S@OD[??Ha@Hc@Hi@Hc@Hk@Ns@HWLSTQfAu@b@_@Zc@Ji@JkAL{@Lc@^yAp@wEt@cDRq@Xe@V_@xA_Bj@m@V]Vc@d@iAVw@d@yAr@eBh@iAhAoBZe@HMb@g@~@sA~BoDh@q@FKNQhAyApAaBDGj@s@BEBC|AmBn@y@P]N[J_@Jk@LuAFa@DYF[HWBMFIHIDCF?J@RAFADCDEDGFGDKBK@K?SGoA[wGKwCWeGAc@@g@B[D[H]@GLe@Ty@Lg@F[F_@B_@Ba@@c@Au@?u@Ay@?_@@Q@c@Bc@De@D{@BSBc@Be@JmAFaAFaADy@FaABo@Fs@Bm@Be@@_@@g@Ac@Cc@Ec@E_@Ia@Oi@M_@Qe@Yo@[m@GOQ_@[o@Qa@MUK[IUEOGSGYEUCOAKGc@Eq@KsAGcACi@Cg@Ao@@{@?o@@q@DkBBqA@cADsB@uADqBB{@BgA@iA@a@@aABoAB_B@oB?kAAoAA]AgA?O?SA]?i@Au@CeBA{@?a@Ae@@k@@[@Y@ODc@Ba@B]BY?Y?Q?O?YCc@Gi@Ig@Ko@]aBQ{@AGI_@ESMq@Mk@Kc@ESGQK]IWO[Sa@Wc@[i@MSQYMQS]U]QUW]UY]c@]e@WYQWIIQUIIECGEIAK@SBOBUDKBKDEBKDSNGDMDG@M?KAGCKGGIGMI_@WcAU_AKc@IUESEMEIGKGKO[a@{@We@KWq@cBuAkC_BuB_@]o@[WM]Qo@s@_@]WK[Kg@KyC]KAs@IeAIe@?e@?cE`@q@H{DZYBg@?MAKAIAICYOk@a@_BuA]]MQAAIMQYI[I[C]Aa@AW?]Dm@F}@BS?Q@M?UAQAMCSES_@sAK[_B}F_@sAwAwFYiAi@yBK]Kg@[kAAEUw@AEEUKFg@X@SGUIKS}@Ia@G]EWGYC[AQAMG_AAQCSCQG_@S{@Mk@YcAMk@qAiF]uAYkAyA_Ga@aAGQiBsBqBqBIOoA}BKUq@wAMWEK{@}AS[sAoBIOCIGUESCUCQG{@Go@AGGk@Gm@Q{Ba@{ESqBAQKkA_@gDq@kFg@eECQIu@AOUeDEw@U_EQgCOeCG{@?MCQIm@AR",
+      "distanceKm": 14.51,
+      "durationMinutes": 16
+    }
   }
 ]

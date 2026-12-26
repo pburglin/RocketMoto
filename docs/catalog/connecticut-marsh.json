@@ -1,0 +1,352 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 146",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Guilford to Pine Orchard on CT 146",
+    "start": {
+      "lat": 41.288512,
+      "lng": -72.659278
+    },
+    "via": [
+      {
+        "lat": 41.270152,
+        "lng": -72.694116
+      },
+      {
+        "lat": 41.272573,
+        "lng": -72.774013
+      }
+    ],
+    "end": {
+      "lat": 41.268341,
+      "lng": -72.780576
+    },
+    "description": "Follow Boston Street through Guilford, then wind west past salt marshes on Water Street and Leetes Island Road. Stay on CT 146 through Branford to Pine Orchard Road.",
+    "accessNote": "High tides can flood low stretches and rail underpasses even on clear days. Turn back if water covers the road. Keep the coastal waypoints to avoid inland shortcuts. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-146/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://portal.ct.gov/-/media/dot/programs/rip/ctdot-resilience-improvement-plan.pdf#page=47",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Northeast Corridor bridge over Lost Lake, December 2019.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Northeast_Corridor_bridge_over_Lost_Lake%2C_December_2019.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Northeast_Corridor_bridge_over_Lost_Lake%2C_December_2019.JPG",
+        "attribution": "Pi.1415926535",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Rail bridge over Lost Lake — Pi.1415926535, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Mulberry Viaduct, May 2013.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Mulberry_Viaduct%2C_May_2013.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Mulberry_Viaduct%2C_May_2013.JPG",
+        "attribution": "Pi.1415926535",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Mulberry Viaduct near the shoreline — Pi.1415926535, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 14.51,
+    "durationMinutes": 16,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "ed_{FngnzL@SHl@BP?LFz@NdCPfCT~DDv@TdD@NHt@BPf@dEp@jF^fDJjA@PRpB`@zEPzBFl@Fj@@FFn@Fz@BPBTDRFTBHHNrAnBRZz@|ADJLVp@vAJTnA|BHNpBpBhBrBFP`@`AxA~FXjA\\tApAhFLj@XbALj@Rz@F^BPBR@PF~@@L@PBZFXDVF\\H`@R|@AJ?FFTHJf@YJGDT@DTv@@DZjAJf@J\\h@xBXhAvAvF^rA~A|FJZ^rADRBR@L@P?TAL?PCRG|@El@?\\@V@`@B\\HZHZPXHL@@LP\\\\~AtAj@`@XNHBH@J@L@f@?XCzD[p@IbEa@d@?d@?dAHr@HJ@xC\\f@JZJVJ^\\n@r@\\PVLn@Z^\\~AtBtAjCp@bBJVVd@`@z@NZFJFJDHDLDRHTJb@T~@VbAH^FLFHJFFBJ@L?FALEFEROJEDCJEJCTENCRCJAH@FDDBHHPTHHPVVX\\d@\\b@TXV\\PTT\\R\\LPPXLRZh@Vb@R`@NZHVJ\\FPDRJb@Lj@Lp@DRH^@FPz@\\`BJn@Hf@Fh@Bb@?X?N?P?XCXC\\C`@Eb@ANAXAZAj@@d@?`@@z@BdB@t@?h@@\\?R?N@fA@\\@nA?jAAnBC~ACnAA`AA`@AhACfACz@EpBAtAErBAbACpAEjBAp@?n@Az@@n@Bf@Bh@FbAJrADp@Fb@@JBNDTFXFRDNHTJZLTP`@Zn@P^FNZl@Xn@Pd@L^Nh@H`@D^Db@Bb@@b@Af@A^Cd@Cl@Gr@Cn@G`AEx@G`AG`AKlACd@Cb@CREz@Ed@Cb@Ab@AP?^@x@?t@@t@Ab@C`@C^G^GZMf@Ux@Md@AFI\\EZCZAf@@b@VdGJvCZvGFnA?RAJCJEJGFEFEDEBG@S@KAG?EBIHGHCLIVGZEXG`@MtAKj@K^OZQ\\o@x@}AlBCBCDk@r@EFqA`BiAxAOPGJi@p@_CnD_ArAc@f@IL[d@iAnBi@hAs@dBe@xAWv@e@hAWb@W\\k@l@yA~AW^Yd@Sp@u@bDq@vE_@xAMb@Mz@KjAKh@[b@c@^gAt@UPMRIVOr@Ij@Ib@Ih@Ib@I`@??EZANAR?T@Z?z@@z@@ZBX@\\@PARARGVETGZIRGPIPGLMRIRGPCJAJAVCb@Ej@AX@V@RDTDVDNJRJLZZVZDHHNLZLf@F\\Fj@Bb@?\\?X?TAPCPEVGVEROj@Ol@EXGZCTEXCZC\\AVARARA`@AVAXAh@Ad@GzBAJEhAEn@CXCNCNOVMPMPk@hA[^WZy@~@m@h@oAx@EB[NcAd@a@PEBSNa@VSL_@Re@TULQLMNMLSRC@URWNOH[NULWRONUTSNOLMRINGVERGZCTEPGRINGHIJKHQHOFWJYLWLSNQLURWXa@X[Nc@He@Fi@DUFKD_@RSNWTSXSZ]h@MPa@`@SVQXK^EL[dAu@bBWj@Kl@?XFb@b@fC\\pBf@tAHVx@~BfAtCH^Lp@Lx@HdAHnABh@BfACr@I`@[fAYh@UZ[d@K\\E^@\\TnBE`EEp@I^KXIPWZBPBTDX@HHA|@KLCf@Gd@GVENEPGFC`Aa@zAm@PK\\Oj@[FE`@UPIPM\\OVKTINETGLIJGJKJQPWPSLKROj@[XS|@i@p@_@^SVMPGLEJCLAPAR?J@PBNFTJRN\\XRTHJLN\\`@RNPLNFRDL@VBt@FN@p@Fl@DB?N@N@R?N@B?B?B?`@BP@N@NBLDFD@B@@FHFLZx@HNDFBFDDDDHHHDHDJBH@JANAZGd@OJCH?FAH?B?D@JDPJp@f@lBvAfAx@FFHFFFFHFJFLHPFNHPHJDHHHBDJFFDFDHDLBH?N?PAXCj@KdAQ`@GNANABAL?H@F@LDHDDF^Z\\^FHJNJPP\\HNFJLNFFHFTNLDRLXPTLLFNDLDPDVDRBNBI\\Sn@m@`BKXEL_AjCiA~CO`@Ob@GPMn@",
+      "distanceKm": 14.51,
+      "durationMinutes": 16
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 146",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Guilford to Pine Orchard on CT 146",
+      "subtitle": "Salt marshes and shoreline villages",
+      "region": "Connecticut Shoreline",
+      "roadNotes": "High tides can flood low stretches and rail underpasses even on clear days. Turn back if water covers the road. Keep the coastal waypoints to avoid inland shortcuts. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.288512,
+          "lng": -72.659278
+        },
+        {
+          "lat": 41.270152,
+          "lng": -72.694116
+        },
+        {
+          "lat": 41.272573,
+          "lng": -72.774013
+        },
+        {
+          "lat": 41.268341,
+          "lng": -72.780576
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-146/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://portal.ct.gov/-/media/dot/programs/rip/ctdot-resilience-improvement-plan.pdf#page=47",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 1 in Guilford",
+      "endName": "Pine Orchard Road in Branford",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 77
+        },
+        {
+          "distanceKm": 0.245932,
+          "elevationFt": 42
+        },
+        {
+          "distanceKm": 0.491864,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 0.737797,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 0.983729,
+          "elevationFt": 18
+        },
+        {
+          "distanceKm": 1.229661,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 1.475593,
+          "elevationFt": 25
+        },
+        {
+          "distanceKm": 1.721525,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 1.967458,
+          "elevationFt": 14
+        },
+        {
+          "distanceKm": 2.21339,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 2.459322,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 2.705254,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 2.951186,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 3.197119,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 3.443051,
+          "elevationFt": 5
+        },
+        {
+          "distanceKm": 3.688983,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 3.934915,
+          "elevationFt": 18
+        },
+        {
+          "distanceKm": 4.180847,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 4.42678,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 4.672712,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 4.918644,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 5.164576,
+          "elevationFt": 31
+        },
+        {
+          "distanceKm": 5.410508,
+          "elevationFt": 12
+        },
+        {
+          "distanceKm": 5.656441,
+          "elevationFt": 5
+        },
+        {
+          "distanceKm": 5.902373,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 6.148305,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 6.394237,
+          "elevationFt": 56
+        },
+        {
+          "distanceKm": 6.640169,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 6.886102,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 7.132034,
+          "elevationFt": 5
+        },
+        {
+          "distanceKm": 7.377966,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 7.623898,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 7.869831,
+          "elevationFt": 5
+        },
+        {
+          "distanceKm": 8.115763,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 8.361695,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 8.607627,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 8.853559,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 9.099492,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 9.345424,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 9.591356,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 9.837288,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 10.08322,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 10.329153,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 10.575085,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 10.821017,
+          "elevationFt": 38
+        },
+        {
+          "distanceKm": 11.066949,
+          "elevationFt": 44
+        },
+        {
+          "distanceKm": 11.312881,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 11.558814,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 11.804746,
+          "elevationFt": 31
+        },
+        {
+          "distanceKm": 12.050678,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 12.29661,
+          "elevationFt": 46
+        },
+        {
+          "distanceKm": 12.542542,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 12.788475,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 13.034407,
+          "elevationFt": 25
+        },
+        {
+          "distanceKm": 13.280339,
+          "elevationFt": 28
+        },
+        {
+          "distanceKm": 13.526271,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 13.772203,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 14.018136,
+          "elevationFt": 35
+        },
+        {
+          "distanceKm": 14.264068,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 14.51,
+          "elevationFt": 37
+        }
+      ]
+    }
+  }
+]

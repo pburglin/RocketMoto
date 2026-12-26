@@ -23,6 +23,7 @@ import arizonaSr95 from '../docs/catalog/arizona-sr95.json' with { type: 'json' 
 import washingtonSr14 from '../docs/catalog/washington-sr14.json' with { type: 'json' };
 import utahSr313 from '../docs/catalog/utah-sr313.json' with { type: 'json' };
 import alabamaCoffee from '../docs/catalog/alabama-coffee.json' with { type: 'json' };
+import connecticutMarsh from '../docs/catalog/connecticut-marsh.json' with { type: 'json' };
 import alabamaPlateau from '../docs/catalog/alabama-plateau.json' with { type: 'json' };
 import alabamaGulf from '../docs/catalog/alabama-gulf.json' with { type: 'json' };
 import alabamaLake from '../docs/catalog/alabama-lake.json' with { type: 'json' };
@@ -465,6 +466,7 @@ const catalogDrafts = [
   ...washingtonSr14,
   ...utahSr313,
   ...alabamaCoffee,
+  ...connecticutMarsh,
   ...alabamaPlateau,
   ...alabamaGulf,
   ...alabamaLake,
@@ -509,6 +511,7 @@ const REQUIRED_REVERSE_TITLES = [
   washingtonSr14[0].title,
   utahSr313[0].title,
   alabamaCoffee[0].title,
+  connecticutMarsh[0].title,
   alabamaPlateau[0].title,
   alabamaGulf[0].title,
   alabamaLake[0].title,
