@@ -27,3 +27,21 @@ Rider reports identify road candidates. Agency and operator sources cover dirt b
 Fox Valley is a privately managed motorcycle park. [Operator information](https://foxvalleyoffroad.com/foxinfo.htm) gives the address. The [operator’s homepage](https://www.foxvalleyoffroad.com/) reports winter closure. Race days also displace open riding. Verify reopening and permission to publish a route.
 
 Before import, compare both directions with live tracks, independently confirm every road and trail segment, check closures, surface and vehicle rules, secure two licensed photos per ride and test map, GPX, offline and navigation handoffs. No imports approved.
+
+## Initial routing checks · December 26, 2026
+
+OSRM driving, full polyline5, maneuver steps, waypoints in longitude/latitude order. Reversed waypoint order for each return. All eight responses snapped at zero reported distance, had no U-turn maneuvers and passed the 350 m corridor screen against 539 public geometries. These checks do not establish motorcycle access. Recheck state road conditions, photos and live duplicates before importing.
+
+| Candidate | Out / back km | Points out / back | Routing decision |
+| --- | --- | --- | --- |
+| Blackjack | 46.848 / 46.848 | 1023 / 1023 | Exact reverse. Removed West Batey Hollow Road spur and end on IL 84 at Quincy Street. Check northern start relative to Galena before naming. |
+| Rock River | 64.729 / 64.720 | 780 / 775 | Retain separate return. Replaced westward IL 72 excursion with the Byron junction. Both tracks stay on IL 2 including its shared portion with IL 72. |
+| Great River Road | 33.629 / 33.608 | 369 / 408 | Retain separate return. End at Scenic Drive junction to keep both tracks on IL 100 and avoid routing through lodge parking. |
+| Starved Rock | 74.581 / 74.437 | 964 / 936 | Hold. Removed James Court detour, but both tracks still take North 2753rd Road and Green Street through Ottawa. Verify US 6 and IL 71 concurrency and one-way downtown streets. |
+
+Reproduction inputs for each row, in shortlist order.
+
+- blackjack `-90.426555,42.408467;-90.342466,42.293781;-90.285381,42.261028;-90.157206,42.096247`
+- rockriver `-89.104569,42.251278;-89.282016,42.125652;-89.333198,42.006124;-89.482283,41.842644`
+- alton `-90.191422,38.891026;-90.431,38.969812;-90.543335,38.971713`
+- starved `-88.362765,41.675318;-88.80983,41.350471;-88.841552,41.343719;-88.867703,41.327516;-89.010059,41.31335`
