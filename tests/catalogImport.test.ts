@@ -259,6 +259,7 @@ const expectedBatches = {
   'kentucky-harlanky.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-bayoula.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-frenchla.json': { routes: 1, photos: 2, tags: 2 },
+  'louisiana-pointla.json': { routes: 1, photos: 2, tags: 2 },
   'kentucky-ridgeky.json': { routes: 1, photos: 2, tags: 2 },
   'kentucky-ohioky.json': { routes: 1, photos: 2, tags: 2 },
   'kentucky-tenky.json': { routes: 1, photos: 2, tags: 2 },

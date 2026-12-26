@@ -4303,5 +4303,42 @@
       "distanceKm": 63.24,
       "durationMinutes": 59
     }
+  },
+  {
+    "title": "Baldwin to Cypremort Point State Park",
+    "waypoints": [
+      {
+        "lat": 29.840992,
+        "lng": -91.54756
+      },
+      {
+        "lat": 29.776802,
+        "lng": -91.76857
+      },
+      {
+        "lat": 29.734182,
+        "lng": -91.854309
+      }
+    ],
+    "hash": "bb0f5b99c9f09457b746ad3e1e7155c054d1c71c6ff67d350f09f440a4079919",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 29.734182,
+          "lng": -91.854309
+        },
+        {
+          "lat": 29.776802,
+          "lng": -91.76857
+        },
+        {
+          "lat": 29.840992,
+          "lng": -91.54756
+        }
+      ],
+      "polyline": "smntDlhsoPbAaCFYZgD@c@dBkTvAmRPkC@Y?SCUMgAAQAU@S@QBQBODOFOP_@L[HYBUBUbAyLL_ATcANu@P}@FOkBgBcAuAIMeBmCa@g@IGyAyAm@u@iByDc@iAw@gCi@qCq@kCc@sAeAeCsC}ES]_@y@o@gBg@cAa@k@wAoA{DiDIIq@s@_GuIw@sAe@iAMi@eA{FaAwD_AkDy@mC}AgFOe@[m@Q[g@o@{IgJw@aAu@iAyBcDoDcGs@{Au@sBeAaDs@eCSeAyAkJg@eDUaAMg@[eAuD{JmCmH]y@s@kAcD_FcCgDyAaCyAeBgAiA_PeOk@o@o@aAiMiReE_GmE}GKQs@cA_BwBeBwBqAwAwAuAcB{AkBuAy@i@{AaAkBgAwAu@ckAgh@wBaAk@]i@a@w@s@s@}@i@cAa@}@W_AUaAM_AI{@CiAAgS?{ApPAf@?h@Cb@Eb@K`@M\\Q`@YZ]\\g@Zu@Rs@Hk@Bk@?}@Es@g@uGq@sIo@uI]aEuAsQsBsWe@kG}ByYKgAKgAScAUaAW}@c@eAk@sAw@eBw@cBw@gBSk@Uq@Sw@QaAMq@SeBUgBiBqPyCqWo@wFSuBKsAIeAMuBGwBKaCEm@Eo@Ie@Ko@Q}@[aAUm@Wk@a@u@i@w@i@u@[a@gAsA{D_Fs@cAW[wAcCm@sAe@kA_A}C_@iBQgASgBKuAGsAEgDFyDD_C`@cV@aDE}AUcCSwAk@eCk@gByAwDEI{@}BWo@_AiC_@qAYoAQkAOkAKoBCm@?uBLmCRoBx@qE`CmMd@eDRwBLmDB_@AaDKkCOoBg@oEQkBG_BBgBD_AH{@PgATcAf@cBlEsKj@}A@E|@sD^oCHmAFqA@kA?sAGwAGy@WcCSiAe@mBs@wBmB_EeTmc@iE{I_EkIsBgEy@_BmBaDeC{DIMEEoBmCsAeBm@u@cCoCwCwCkD}CsBcBcCeBcC_BoEmCeAk@iAm@qBaA_@OiAe@]Ke@Ka@IWE[EkAIeFWyRaAUAaFU[AmOw@qCKiAA{@BqAV_Bf@}A^q@HyL`@M?iBFwA?uAMwEs@yB]s@QSIg@SgAq@m@k@e@i@S]e@cAoBqFeA{Cw@{B}@cCYu@a@w@AAa@k@UWMOo@g@k@]kIeEoAk@yCaAuCo@eDg@eNaBu@Q}Aw@_As@e@i@_@g@c@y@[y@WcAWyAEaA?}X?mI@uK?i@C{GSeKe@cXg@_Xe@sWWkOAgAEwBAoAEcPI{]CmGE_IW_OY}OCoBMaIAqBAqBAwD?O?gDAuHEqWCyL?k@?eC?oAJ{F@KN{FPwCXwEt@oLj@gJtBq\\b@kHd@}Gt@_Mj@iJVwDb@aHRaDRaCD_ABy@@{AAsAEaBGcAK_BYuCm@iGm@iG]sDMiAwB{T{@kJo@}Gc@sEWcB_@uBYkAm@yBcAwCwAmEi@iBCIoA{D{BiHgAkDmAqD{BgHs@wBWk@a@}@e@o@g@u@{@_A",
+      "distanceKm": 36.68,
+      "durationMinutes": 46
+    }
   }
 ]

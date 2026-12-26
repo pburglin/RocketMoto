@@ -42,3 +42,11 @@ Compare [FHWA HPMS](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/ser
 - Rank 14 remains on hold. The first trial left LA 83 for US 90 and South Lewis Street. An additional anchor south of the interchange introduced U-turns. Rank 15 follows LA 329 but the island gate boundary still needs checking.
 
 The rank 15 test ends at 29.915133, -91.904176, roughly 65 m northeast of the [mapped gate](https://www.openstreetmap.org/node/1044649095). The last junctions are a private service road and an unnamed service road. Neither establishes a public turnaround. Hayes Road at 29.938710, -91.885431 is a possible earlier exit to investigate.
+
+## Cypremort Point · December 26, 2026
+
+Rank 14 now follows the [rider's park visit][swamp] from Baldwin to [Cypremort Point State Park](https://www.lastateparks.com/parks-preserves/cypremort-point-state-park). The original New Iberia option stays unpublished. A two-way anchor at -91.824361,29.967300 corrected the US 90 diversion but that alignment crosses the [Bayou Patout closure](https://wwwapps.dotd.la.gov/administration/announcements/announcement.aspx?key=53041). DOTD projects work through February 2027 while the park lists January 17. Require confirmed reopening before considering that crossing.
+
+The [new track](../louisiana-pointla.json) starts at Main Street in Baldwin and follows the park's eastern approach on LA 83 via Glencoe. Turn at the LA 319 junction (-91.773974,29.780990 in FHWA HPMS state 22) before the closed section. Both directions stay more than 6 km from the [Bayou Patout launch](https://iberiatravel.com/things-to-do/outdoors/paddling-boating/). Beach Lane leads to the final 187 m of vehicle access beside the [day-use lot](https://www.openstreetmap.org/way/630034926). No beach or footpath travel. Gate hours and admission apply.
+
+OSRM forward 36.6845 km and reverse 36.6814 km. The divided approach requires distinct tracks. Maximum snap 0.57 m. No U-turns, repeated edges or duplicate flags against 593 tracks at 350 m. All 148 terrain samples passed the grade screen. Both photos depict the destination.

@@ -18,6 +18,7 @@ module.exports = [
   ...require('../docs/catalog/kentucky-harlanky.json'),
   ...require('../docs/catalog/louisiana-bayoula.json'),
   ...require('../docs/catalog/louisiana-frenchla.json'),
+  ...require('../docs/catalog/louisiana-pointla.json'),
   ...require('../docs/catalog/kentucky-tenky.json'),
   ...require('../docs/catalog/kentucky-musicky.json'),
   ...require('../docs/catalog/kentucky-riverky.json'),
