@@ -1,0 +1,504 @@
+[
+  {
+    "state": "US-IN",
+    "highway": "Tyler Road and Bicycle Bridge Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Battle Ground to Delphi via Tyler Road",
+    "start": {
+      "lat": 40.479312,
+      "lng": -86.882623
+    },
+    "via": [
+      {
+        "lat": 40.488677,
+        "lng": -86.864604
+      },
+      {
+        "lat": 40.503236,
+        "lng": -86.847319
+      },
+      {
+        "lat": 40.56931,
+        "lng": -86.771274
+      }
+    ],
+    "end": {
+      "lat": 40.583406,
+      "lng": -86.6841
+    },
+    "description": "Start on North River Road and take Burnetts Road to Ninth Street. Cross the tracks in Battle Ground and follow Main Street onto Pretty Prairie Road. Turn north on Tyler Road and follow the county roads east to the Tippecanoe River crossing on Bicycle Bridge Road.",
+    "accessNote": "Watch for trains at the crossing. Check county notices at the Tyler Road turn before riding. Check INDOT for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/indiana/lafayette-to-battle-ground-to-delphi",
+      "https://www.tippecanoe.in.gov/m/newsflash/home/detail/766",
+      "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Carroll Bicycle Bridge Rd Tippecanoe River PB050061.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Carroll_Bicycle_Bridge_Rd_Tippecanoe_River_PB050061.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Carroll_Bicycle_Bridge_Rd_Tippecanoe_River_PB050061.jpg",
+        "attribution": "Chris Light",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Bicycle Bridge Road crossing the Tippecanoe River — Chris Light, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Tippecanoe Battlefield Museum - November 2023 - Sarah Stierch 01.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Tippecanoe_Battlefield_Museum_-_November_2023_-_Sarah_Stierch_01.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Tippecanoe_Battlefield_Museum_-_November_2023_-_Sarah_Stierch_01.jpg",
+        "attribution": "Missvain",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "Tippecanoe Battlefield Museum in Battle Ground — Missvain, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 23.32,
+    "durationMinutes": 34,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "wbavFnghqOcBa@wB}@UM}Ay@cAe@SOcAo@aAm@cCmCiDyCkIcIiBeBcBgBiD{D_AsAwAqCw@sAKSkCmEi@y@i@y@_CqDyEqG}@kAa@g@l@eAf@y@nAsBzAeC`CiGv@yBxAwDn@gBDGz@aCcEeA{@i@}@gAuDyGcCaEoIcOwFoJmCoE{BiDiCgDeCuCcCkC_DiCeBwA}DmCoCwBuC{BcEaEaBuAo@k@ACQWeEyGuHsMuCuFiBuDq@gA[e@c@m@QU_@a@W[YYmAqAy@u@g@c@_Ay@a@]WScAq@FWH[W_@IOoA{Ek@{Bo@cCi@sBg@kB_@yAuAuFyAaGOw@COEWEYC_@UoDGeA[yBOq@I[GY]yAQu@sAqFa@aAu@_Bw@{AkDmGqBqDiCwEkMoUKSsLkT{MoVsAeCqEmIUc@Yk@eXwf@CI]o@}KoSyCkFaAPaRE_KgEyC{@qBi@eA[k@Sc@[sBsAaBiAmAu@sCaBkEgCs@_@[O]MSEKCYEyAG[C[EYG[IYMUOWSYWc@i@c@e@a@_@YQ[MYK[Eq@KyDq@QCa@KcDw@q@OgD_@SEQI[Q_@e@MWISIWIa@Ca@GcBGaBQqEAk@Ae@?cD?w@AY?UCSEYIUGQQQOMKEUGQCqA?i@CSEOGOMIIOUWe@Ua@eAoBU][[[Ue@Uc@S{CsAu@[a@Qc@IUCQ?a@@c@D_AHoALe@BW?w@Aw@A{CIcFM{@Ec@CWIyA]aB_@oDq@gB_@k@IwBQoAMs@OcAWaAU_@G_@Ei@A[AqNFiDBkGF?{f@BiK@kF?O?s@?mG?cECiEB{E@w@Cc@?aD@k@@yH@]@kB?k@AmBBmQLiG@eCOgB?kA?sK?eKD{W@oQ@cO?eLAmT?yP@iF?gAAy@KgBEe@EaAGo@WaA_AgCqBaEqBmFoBoEiAoCM[MY_CmFqBgEm@aAiA_DeDuPESwAyI]_CUyBYyAm@uBWoBa@cCOgBKmCCsBHkDYgGOkL?gGZ_OJuDEeKK}B]uBi@qBYo@Ym@_AkAoAmAiAeAKMQYy@gCiEiP}@eDmDqMy@sCaC}IuG_V{AoF",
+      "distanceKm": 23.32,
+      "durationMinutes": 34
+    },
+    "details": {
+      "state": "US-IN",
+      "highway": "Tyler Road and Bicycle Bridge Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Battle Ground to Delphi via Tyler Road",
+      "subtitle": "Wooded bends and a river crossing west of Delphi",
+      "region": "West Central Indiana",
+      "roadNotes": "Watch for trains at the crossing. Check county notices at the Tyler Road turn before riding. Check INDOT for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 40.479312,
+          "lng": -86.882623
+        },
+        {
+          "lat": 40.488677,
+          "lng": -86.864604
+        },
+        {
+          "lat": 40.503236,
+          "lng": -86.847319
+        },
+        {
+          "lat": 40.56931,
+          "lng": -86.771274
+        },
+        {
+          "lat": 40.583406,
+          "lng": -86.6841
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/indiana/lafayette-to-battle-ground-to-delphi",
+        "https://www.tippecanoe.in.gov/m/newsflash/home/detail/766",
+        "https://www.in.gov/indot/travel-conditions/restrictionsclosings/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "North River Road south of Burnetts Road",
+      "endName": "Bicycle Bridge Road at West Franklin Street in Delphi",
+      "direction": "either",
+      "surfaceSourceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 587
+        },
+        {
+          "distanceKm": 0.248085,
+          "elevationFt": 592
+        },
+        {
+          "distanceKm": 0.49617,
+          "elevationFt": 590
+        },
+        {
+          "distanceKm": 0.744255,
+          "elevationFt": 591
+        },
+        {
+          "distanceKm": 0.99234,
+          "elevationFt": 593
+        },
+        {
+          "distanceKm": 1.240426,
+          "elevationFt": 592
+        },
+        {
+          "distanceKm": 1.488511,
+          "elevationFt": 591
+        },
+        {
+          "distanceKm": 1.736596,
+          "elevationFt": 592
+        },
+        {
+          "distanceKm": 1.984681,
+          "elevationFt": 547
+        },
+        {
+          "distanceKm": 2.232766,
+          "elevationFt": 538
+        },
+        {
+          "distanceKm": 2.480851,
+          "elevationFt": 545
+        },
+        {
+          "distanceKm": 2.728936,
+          "elevationFt": 543
+        },
+        {
+          "distanceKm": 2.977021,
+          "elevationFt": 541
+        },
+        {
+          "distanceKm": 3.225106,
+          "elevationFt": 543
+        },
+        {
+          "distanceKm": 3.473191,
+          "elevationFt": 543
+        },
+        {
+          "distanceKm": 3.721277,
+          "elevationFt": 545
+        },
+        {
+          "distanceKm": 3.969362,
+          "elevationFt": 546
+        },
+        {
+          "distanceKm": 4.217447,
+          "elevationFt": 549
+        },
+        {
+          "distanceKm": 4.465532,
+          "elevationFt": 554
+        },
+        {
+          "distanceKm": 4.713617,
+          "elevationFt": 568
+        },
+        {
+          "distanceKm": 4.961702,
+          "elevationFt": 572
+        },
+        {
+          "distanceKm": 5.209787,
+          "elevationFt": 578
+        },
+        {
+          "distanceKm": 5.457872,
+          "elevationFt": 583
+        },
+        {
+          "distanceKm": 5.705957,
+          "elevationFt": 586
+        },
+        {
+          "distanceKm": 5.954043,
+          "elevationFt": 588
+        },
+        {
+          "distanceKm": 6.202128,
+          "elevationFt": 597
+        },
+        {
+          "distanceKm": 6.450213,
+          "elevationFt": 604
+        },
+        {
+          "distanceKm": 6.698298,
+          "elevationFt": 604
+        },
+        {
+          "distanceKm": 6.946383,
+          "elevationFt": 609
+        },
+        {
+          "distanceKm": 7.194468,
+          "elevationFt": 605
+        },
+        {
+          "distanceKm": 7.442553,
+          "elevationFt": 606
+        },
+        {
+          "distanceKm": 7.690638,
+          "elevationFt": 607
+        },
+        {
+          "distanceKm": 7.938723,
+          "elevationFt": 603
+        },
+        {
+          "distanceKm": 8.186809,
+          "elevationFt": 605
+        },
+        {
+          "distanceKm": 8.434894,
+          "elevationFt": 607
+        },
+        {
+          "distanceKm": 8.682979,
+          "elevationFt": 607
+        },
+        {
+          "distanceKm": 8.931064,
+          "elevationFt": 603
+        },
+        {
+          "distanceKm": 9.179149,
+          "elevationFt": 604
+        },
+        {
+          "distanceKm": 9.427234,
+          "elevationFt": 603
+        },
+        {
+          "distanceKm": 9.675319,
+          "elevationFt": 605
+        },
+        {
+          "distanceKm": 9.923404,
+          "elevationFt": 613
+        },
+        {
+          "distanceKm": 10.171489,
+          "elevationFt": 618
+        },
+        {
+          "distanceKm": 10.419574,
+          "elevationFt": 586
+        },
+        {
+          "distanceKm": 10.66766,
+          "elevationFt": 617
+        },
+        {
+          "distanceKm": 10.915745,
+          "elevationFt": 610
+        },
+        {
+          "distanceKm": 11.16383,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 11.411915,
+          "elevationFt": 626
+        },
+        {
+          "distanceKm": 11.66,
+          "elevationFt": 624
+        },
+        {
+          "distanceKm": 11.908085,
+          "elevationFt": 615
+        },
+        {
+          "distanceKm": 12.15617,
+          "elevationFt": 564
+        },
+        {
+          "distanceKm": 12.404255,
+          "elevationFt": 544
+        },
+        {
+          "distanceKm": 12.65234,
+          "elevationFt": 550
+        },
+        {
+          "distanceKm": 12.900426,
+          "elevationFt": 558
+        },
+        {
+          "distanceKm": 13.148511,
+          "elevationFt": 613
+        },
+        {
+          "distanceKm": 13.396596,
+          "elevationFt": 625
+        },
+        {
+          "distanceKm": 13.644681,
+          "elevationFt": 634
+        },
+        {
+          "distanceKm": 13.892766,
+          "elevationFt": 631
+        },
+        {
+          "distanceKm": 14.140851,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 14.388936,
+          "elevationFt": 638
+        },
+        {
+          "distanceKm": 14.637021,
+          "elevationFt": 647
+        },
+        {
+          "distanceKm": 14.885106,
+          "elevationFt": 642
+        },
+        {
+          "distanceKm": 15.133191,
+          "elevationFt": 638
+        },
+        {
+          "distanceKm": 15.381277,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 15.629362,
+          "elevationFt": 613
+        },
+        {
+          "distanceKm": 15.877447,
+          "elevationFt": 563
+        },
+        {
+          "distanceKm": 16.125532,
+          "elevationFt": 531
+        },
+        {
+          "distanceKm": 16.373617,
+          "elevationFt": 557
+        },
+        {
+          "distanceKm": 16.621702,
+          "elevationFt": 581
+        },
+        {
+          "distanceKm": 16.869787,
+          "elevationFt": 634
+        },
+        {
+          "distanceKm": 17.117872,
+          "elevationFt": 633
+        },
+        {
+          "distanceKm": 17.365957,
+          "elevationFt": 629
+        },
+        {
+          "distanceKm": 17.614043,
+          "elevationFt": 626
+        },
+        {
+          "distanceKm": 17.862128,
+          "elevationFt": 635
+        },
+        {
+          "distanceKm": 18.110213,
+          "elevationFt": 639
+        },
+        {
+          "distanceKm": 18.358298,
+          "elevationFt": 638
+        },
+        {
+          "distanceKm": 18.606383,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 18.854468,
+          "elevationFt": 628
+        },
+        {
+          "distanceKm": 19.102553,
+          "elevationFt": 599
+        },
+        {
+          "distanceKm": 19.350638,
+          "elevationFt": 562
+        },
+        {
+          "distanceKm": 19.598723,
+          "elevationFt": 557
+        },
+        {
+          "distanceKm": 19.846809,
+          "elevationFt": 564
+        },
+        {
+          "distanceKm": 20.094894,
+          "elevationFt": 548
+        },
+        {
+          "distanceKm": 20.342979,
+          "elevationFt": 560
+        },
+        {
+          "distanceKm": 20.591064,
+          "elevationFt": 586
+        },
+        {
+          "distanceKm": 20.839149,
+          "elevationFt": 559
+        },
+        {
+          "distanceKm": 21.087234,
+          "elevationFt": 545
+        },
+        {
+          "distanceKm": 21.335319,
+          "elevationFt": 550
+        },
+        {
+          "distanceKm": 21.583404,
+          "elevationFt": 546
+        },
+        {
+          "distanceKm": 21.831489,
+          "elevationFt": 547
+        },
+        {
+          "distanceKm": 22.079574,
+          "elevationFt": 538
+        },
+        {
+          "distanceKm": 22.32766,
+          "elevationFt": 541
+        },
+        {
+          "distanceKm": 22.575745,
+          "elevationFt": 529
+        },
+        {
+          "distanceKm": 22.82383,
+          "elevationFt": 538
+        },
+        {
+          "distanceKm": 23.071915,
+          "elevationFt": 538
+        },
+        {
+          "distanceKm": 23.32,
+          "elevationFt": 541
+        }
+      ]
+    }
+  }
+]

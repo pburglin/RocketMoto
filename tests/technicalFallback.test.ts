@@ -260,6 +260,8 @@ const EXPECTED_IGN_IDS = [
 ];
 
 const indianaIds = {
+  brown: "12e35be0-9afa-4d8d-b7ac-0cd8444747a8",
+  nineveh: "0e320ab0-5a55-4582-a86c-0cd588a42249",
   "sugar": "cd4fbefc-a33f-48dd-bf2a-ee47a3899f3d",
   "bass": "874de169-038e-4441-9913-3c8695112ea4",
   "monroe": "0217e489-bcb6-440b-927f-5b37f4fe1edf"
@@ -951,9 +953,11 @@ for (const [state, ids] of Object.entries({ indiana: indianaIds, idaho: idahoIds
       const distance = draft.distanceKm;
       const entry = await loadTechnicalFallback(id, geometry, distance);
       assert.ok(entry, name);
-      assert.equal(entry.sourceUrl, state === 'arkansas' || state === 'indiana' ? draft.details.surfaceSourceUrl : draft.sources[1]);
+      assert.equal(entry.sourceUrl, state === 'indiana' ? draft.sources[2] : state === 'arkansas' ? draft.details.surfaceSourceUrl : draft.sources[1]);
       if (state === 'indiana') {
         const centers: Record<string, [number, number][][]> = {
+          brown: [[[5.56, 17.8758]]],
+          nineveh: [[[4.2522, 25.2819]]],
           sugar: [[[33.6874, 25.1023], [33.9557, 24.834]], [[45.0126, 13.7771]]],
           bass: [[[18.4402, 42.2126]]],
           monroe: [[[37.9827, 18.8301]]],

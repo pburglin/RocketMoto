@@ -86,6 +86,30 @@ export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
       endKm: 38.11,
     }],
   },
+  '12e35be0-9afa-4d8d-b7ac-0cd8444747a8': {
+    hash: '070c957f8f0a4abfff32caafadbf4def0c4b4cc45a78666ebb062bb7519bd26c',
+    reviewedDistanceKm: 23.44,
+    sourceUrl: 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0',
+    sections: [{
+      id: 'in-brown-bend-1',
+      label: 'Salt Creek Road bend',
+      description: 'Heading changes by about 67°.',
+      startKm: 5.41,
+      endKm: 5.71,
+    }],
+  },
+  '0e320ab0-5a55-4582-a86c-0cd588a42249': {
+    hash: '116fabbe535fd3ea50f3b7e1deac323c9f5334a1a07134f7e096d7e3ac4bee66',
+    reviewedDistanceKm: 29.52,
+    sourceUrl: 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0',
+    sections: [{
+      id: 'in-nineveh-bend-1',
+      label: 'Nineveh Road bend',
+      description: 'Heading changes by about 77°.',
+      startKm: 4.1,
+      endKm: 4.4,
+    }],
+  },
   // Idaho Transportation Department comparison in docs/catalog/research/idaho-state.md
   '1c19946e-1bdf-4717-b2b0-e27b3e00888c': {
     hash: '7e588ef93d29e392dafebc8d4088b370806a5803588aed09b82b8bc673934e1e',
