@@ -70,3 +70,5 @@ Waimea Canyon Drive to Kalalau Lookout remains under review. The state HI 550 co
 Published the four table entries on main 62c6edf. Retained North Shore, windward and Hāna terrain profiles (88, 160 and 235 samples). Withheld Makapuʻu after a coastal sample fell 10 ft below sea level.
 
 Kauaʻi follow-up. Adding only KOKEE RD and KALALAU LOOKOUT RD from [Kauaʻi road centerlines](https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/4) closed the HPMS gap. Maximum offsets 9.14 m outbound and 9.09 m back for the 29.05 km ride. The county parking loop has no direction attribute populated. Confirm the signed approach before publication.
+
+Kauaʻi release 53829e8. End at the Kōkeʻe Road junction (-159.645625,22.149625), excluding the entire parking loop. The revised 28.90 km track reverses exactly. Both directions stay within 9.15 m of HPMS and county KOKEE RD alone, with no U-turns or forward overlap flags against 524 tracks. Omit the terrain profile because the 117 samples include an estimated 15.78% grade near km 2.24. Check [park notices](https://dlnr.hawaii.gov/dsp/parks/kauai/kokee-state-%20park/) for access changes.
