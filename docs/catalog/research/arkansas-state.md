@@ -77,3 +77,11 @@ Applied the same ARDOT main lane and surface checks to three more proposed secti
 | [Talimena](https://www.motorcycleroads.com/motorcycle-roads/arkansas/talimena-national-scenic-byway) | 34.583086, -94.235410 → 34.685878, -94.373490 | 763 | 5 × 1,027 | 3.54 m |
 
 Pig Trail ends about 66 m before AR 16 to avoid asymmetric junction routing. Its historic bridge photo documents Turner Bend and does not identify the current crossing. Scenic 7 follows only the return leg described in the Goblin Trail directions, ridden southbound from AR 43 to AR 74. The mountain panorama is beyond Jasper and labeled accordingly. Talimena ends at the park access junction rather than continuing to Oklahoma. Terrain diagnostics retained 179, 116 and 84 samples respectively.
+
+## Boston Mountains and Crowley’s Ridge
+
+Compared three additional routes with 477 public geometries. No corridor flags. The two releases below have exact reverse traces, four reviewed Commons photos and terrain profiles of 223 and 99 samples respectively.
+
+- [Boston Mountains](https://www.motorcycleroads.com/motorcycle-roads/arkansas/boston-mountains-scenic-drive). Use the southern AR 282 junction north of Alma through West Fork at AR 170. Reject the faster I-49 trace, the AR 74 spur and the divided highway U-turn near I-40. All 1,011 vertices follow US 71. ARDOT surface samples include 1,882 code 5 and 897 code 6 (asphalt over concrete), maximum offset 4.55 m.
+- [Crowley’s Ridge](https://www.bestbikingroads.com/motorcycle-roads/united-states/arkansas/ride/141-jonesboro-crowley-s-ridge). Stay on AR 141 between AR 91 and the northern AR 168 junction. Both photos show nearby state park facilities outside the track. All 509 vertices match in reverse. ARDOT samples include 1,225 code 5 and three code 6, maximum offset 7.15 m.
+- Peel Ferry remains on hold. Removing a misplaced via eliminated a backtrack on AR 14. The 39.85 km approach matches in reverse with 1,030 vertices. One of 1,995 samples exceeded 25 m from the inventory near the AR 14 / AR 125 junction (36.361490, -92.785350). Verify that alignment and a legal turnaround before the ramp. Do not extend the road trace across the lake.

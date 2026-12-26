@@ -1,0 +1,493 @@
+[
+  {
+    "state": "US-AR",
+    "highway": "AR 141",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Crowley’s Ridge from Jonesboro on AR 141",
+    "start": {
+      "lat": 35.845311,
+      "lng": -90.704736
+    },
+    "via": [],
+    "end": {
+      "lat": 36.042724,
+      "lng": -90.670263
+    },
+    "description": "Ride north from AR 91 in Jonesboro and follow AR 141 past Lake Frierson. Stay on the numbered highway through the rolling woodland to the AR 168 junction near Crowley’s Ridge State Park.",
+    "accessNote": "Watch for park traffic and use signed entrances for side trips. The track ends at the highway junction and excludes park drives. Check IDrive Arkansas for closures before departure.",
+    "sources": [
+      "https://www.bestbikingroads.com/motorcycle-roads/united-states/arkansas/ride/141-jonesboro-crowley-s-ridge",
+      "https://gis.ardot.gov/referenced/rest/services/SIR_TIS/Road_Inventory_OnSystem/FeatureServer/0",
+      "https://www.idrivearkansas.com/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Crowleys Ridge SP CCC Pavilion.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Crowleys_Ridge_SP_CCC_Pavilion.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Crowleys_Ridge_SP_CCC_Pavilion.jpg",
+        "attribution": "Kbh3rd",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Civilian Conservation Corps pavilion inside Crowley’s Ridge State Park — Kbh3rd, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Crowley's Ridge State Park-Dining Hall.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Crowley%27s_Ridge_State_Park-Dining_Hall.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Crowley's_Ridge_State_Park-Dining_Hall.jpg",
+        "attribution": "Colinhester",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Dining hall inside Crowley’s Ridge State Park — Colinhester, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 24.49,
+    "durationMinutes": 27,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "e`xyErwrhP[?u@?U?[?gC?}DGq@AkFGqEGgACeAEiDEc@Ac@CQCQEOIQMYUEEa@c@c@c@US[Q[OWG]?[AgA?sBA{DI_EEqCEg@AkBAs@A[AU?]AkBA{BCwCC_AAoBC_@?MAcEEg@AE?kACS?u@C_AA}CE{AEK?u@Cm@AS?S?_ACeDGgBAcEEM?QAgFE}BE{BE_DAcDEoCC_@?_CEO?aBCk@AO?i@AqCCI?K?yEGU?{DEc@Aa@EWEi@UQK_@U_@OYK[E[AiGIsGCYAiNIuAAwDEE?k@?}@AY?{BCa@?oFC{AAQAaA?k@AM?u@AoCC{A?mECcEG{FEeFA_C?QCQCe@QUOuA{@iAk@c@QeAWMC]G}FeAaCe@MCSA]?o@J}AR}Gr@q@Fo@D}BPs@HqCZgAN]D_Gp@M@uD^]BS?w@DeEEyCMoBD_F?g@?cBAsDCiDAkE@YAmBCm@Ek@Eo@?i@?s@@k@?yA?q@@iA?gAA{ABE?s@?cA?G@e@?sA?qAN_AZc@Pq@f@o@f@m@z@W`@c@bA[vAQtAIx@?hBAzBAbC?`DArFArDGv@Mt@Qp@Uj@U`@]`@WTi@^a@Rc@Ha@DiABeFAg@?gBAyHCsEAa@?kDGaECqFC_CCmIAE?kFE[?[?aA?eA?o@@e@?a@FIBq@Pq@VoDhAWDa@He@@_@?]Ca@Ge@SiCcB_@SOCMCc@Go@EyAJSDcAZq@Ro@Tq@X[RYTW^QZELYt@Yj@STMNOHa@P[DQD_@Bm@FiA?k@C_@Ek@OsAk@YIa@Ec@Ag@FMDg@JuAj@gAj@iAj@oE~BcAb@o@Ro@Ji@Fg@AeDQw@Ig@G}@I_BOiAAsA?qABY@m@?mA?iEGo@Ei@AoACeBG{A@g@Du@DeBZ}FlAiCj@UFYDw@Fk@@_DIiACiAE_@Ay@?c@?SBa@B]Fo@JUDuARiAL{BF[@cC@m@Bu@Hq@T_Ad@s@b@aAh@m@Tm@Lo@FuK^_CLq@?_@A_AMaA_@gAg@k@a@o@m@a@g@y@uAq@aAc@e@s@k@g@W}@[gFeAuNkCu@WWM_@Wy@_AsAuBqAgCu@_Bw@aAoAkAqBeBaDkCm@c@i@Q[?SDUDc@R}ApAsApAk@^]RcATa@Fc@BuFFcONuI@qJIwIGqEIwUGkFGyISmBK{@Mo@SmAk@iBaAqA}@s@w@}C}CwBgBeEgDyEmE}A}AgAwAuEmJqAqBu@_AqCeDaDiDcC{BkBiBaH}HgAmAi@o@sEmEeC_CwBeB][Q[Q_@GUOu@}AwJKc@YqAeAiEMo@S}@Mw@SqASoAUy@Wq@_@q@SUMKMKOE{@UWMSQSUa@q@oBsD[c@e@o@c@_@a@Yc@Uq@[oAc@m@Ki@GuBKwBUy@Ou@QuEcBeBu@YSkDcCkCeB[Uq@c@_Am@oBgBcAy@q@g@{Ay@mA}@mAyAYg@k@oAS_@u@}@k@m@aA}@aBeBq@w@m@_A{@aBmCcFsBwDYc@]e@[W_@Yy@a@{@a@k@So@Sg@K}@MgAMqBU_AIs@Ic@I_@Oc@O??}B{@_@Oa@[q@y@YSg@SwAc@u@Yc@Y",
+      "distanceKm": 24.49,
+      "durationMinutes": 27
+    },
+    "details": {
+      "state": "US-AR",
+      "highway": "AR 141",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Crowley’s Ridge from Jonesboro on AR 141",
+      "subtitle": "Past Lake Frierson to the AR 168 junction",
+      "region": "Crowley’s Ridge",
+      "roadNotes": "Watch for park traffic and use signed entrances for side trips. The track ends at the highway junction and excludes park drives. Check IDrive Arkansas for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 35.845311,
+          "lng": -90.704736
+        },
+        {
+          "lat": 36.042724,
+          "lng": -90.670263
+        }
+      ],
+      "sources": [
+        "https://www.bestbikingroads.com/motorcycle-roads/united-states/arkansas/ride/141-jonesboro-crowley-s-ridge",
+        "https://gis.ardot.gov/referenced/rest/services/SIR_TIS/Road_Inventory_OnSystem/FeatureServer/0",
+        "https://www.idrivearkansas.com/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "AR 91 in Jonesboro",
+      "endName": "AR 168 near Crowley’s Ridge State Park",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://gis.ardot.gov/referenced/rest/services/SIR_TIS/Road_Inventory_OnSystem/FeatureServer/0",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 299
+        },
+        {
+          "distanceKm": 0.249898,
+          "elevationFt": 296
+        },
+        {
+          "distanceKm": 0.499796,
+          "elevationFt": 296
+        },
+        {
+          "distanceKm": 0.749694,
+          "elevationFt": 296
+        },
+        {
+          "distanceKm": 0.999592,
+          "elevationFt": 299
+        },
+        {
+          "distanceKm": 1.24949,
+          "elevationFt": 303
+        },
+        {
+          "distanceKm": 1.499388,
+          "elevationFt": 300
+        },
+        {
+          "distanceKm": 1.749286,
+          "elevationFt": 308
+        },
+        {
+          "distanceKm": 1.999184,
+          "elevationFt": 312
+        },
+        {
+          "distanceKm": 2.249082,
+          "elevationFt": 320
+        },
+        {
+          "distanceKm": 2.49898,
+          "elevationFt": 338
+        },
+        {
+          "distanceKm": 2.748878,
+          "elevationFt": 323
+        },
+        {
+          "distanceKm": 2.998776,
+          "elevationFt": 334
+        },
+        {
+          "distanceKm": 3.248673,
+          "elevationFt": 333
+        },
+        {
+          "distanceKm": 3.498571,
+          "elevationFt": 327
+        },
+        {
+          "distanceKm": 3.748469,
+          "elevationFt": 332
+        },
+        {
+          "distanceKm": 3.998367,
+          "elevationFt": 349
+        },
+        {
+          "distanceKm": 4.248265,
+          "elevationFt": 336
+        },
+        {
+          "distanceKm": 4.498163,
+          "elevationFt": 329
+        },
+        {
+          "distanceKm": 4.748061,
+          "elevationFt": 341
+        },
+        {
+          "distanceKm": 4.997959,
+          "elevationFt": 356
+        },
+        {
+          "distanceKm": 5.247857,
+          "elevationFt": 366
+        },
+        {
+          "distanceKm": 5.497755,
+          "elevationFt": 361
+        },
+        {
+          "distanceKm": 5.747653,
+          "elevationFt": 366
+        },
+        {
+          "distanceKm": 5.997551,
+          "elevationFt": 335
+        },
+        {
+          "distanceKm": 6.247449,
+          "elevationFt": 355
+        },
+        {
+          "distanceKm": 6.497347,
+          "elevationFt": 344
+        },
+        {
+          "distanceKm": 6.747245,
+          "elevationFt": 352
+        },
+        {
+          "distanceKm": 6.997143,
+          "elevationFt": 355
+        },
+        {
+          "distanceKm": 7.247041,
+          "elevationFt": 346
+        },
+        {
+          "distanceKm": 7.496939,
+          "elevationFt": 332
+        },
+        {
+          "distanceKm": 7.746837,
+          "elevationFt": 329
+        },
+        {
+          "distanceKm": 7.996735,
+          "elevationFt": 352
+        },
+        {
+          "distanceKm": 8.246633,
+          "elevationFt": 342
+        },
+        {
+          "distanceKm": 8.496531,
+          "elevationFt": 321
+        },
+        {
+          "distanceKm": 8.746429,
+          "elevationFt": 320
+        },
+        {
+          "distanceKm": 8.996327,
+          "elevationFt": 323
+        },
+        {
+          "distanceKm": 9.246224,
+          "elevationFt": 326
+        },
+        {
+          "distanceKm": 9.496122,
+          "elevationFt": 331
+        },
+        {
+          "distanceKm": 9.74602,
+          "elevationFt": 330
+        },
+        {
+          "distanceKm": 9.995918,
+          "elevationFt": 336
+        },
+        {
+          "distanceKm": 10.245816,
+          "elevationFt": 341
+        },
+        {
+          "distanceKm": 10.495714,
+          "elevationFt": 347
+        },
+        {
+          "distanceKm": 10.745612,
+          "elevationFt": 353
+        },
+        {
+          "distanceKm": 10.99551,
+          "elevationFt": 375
+        },
+        {
+          "distanceKm": 11.245408,
+          "elevationFt": 371
+        },
+        {
+          "distanceKm": 11.495306,
+          "elevationFt": 393
+        },
+        {
+          "distanceKm": 11.745204,
+          "elevationFt": 393
+        },
+        {
+          "distanceKm": 11.995102,
+          "elevationFt": 395
+        },
+        {
+          "distanceKm": 12.245,
+          "elevationFt": 375
+        },
+        {
+          "distanceKm": 12.494898,
+          "elevationFt": 372
+        },
+        {
+          "distanceKm": 12.744796,
+          "elevationFt": 399
+        },
+        {
+          "distanceKm": 12.994694,
+          "elevationFt": 361
+        },
+        {
+          "distanceKm": 13.244592,
+          "elevationFt": 371
+        },
+        {
+          "distanceKm": 13.49449,
+          "elevationFt": 375
+        },
+        {
+          "distanceKm": 13.744388,
+          "elevationFt": 387
+        },
+        {
+          "distanceKm": 13.994286,
+          "elevationFt": 374
+        },
+        {
+          "distanceKm": 14.244184,
+          "elevationFt": 355
+        },
+        {
+          "distanceKm": 14.494082,
+          "elevationFt": 365
+        },
+        {
+          "distanceKm": 14.74398,
+          "elevationFt": 404
+        },
+        {
+          "distanceKm": 14.993878,
+          "elevationFt": 416
+        },
+        {
+          "distanceKm": 15.243776,
+          "elevationFt": 434
+        },
+        {
+          "distanceKm": 15.493673,
+          "elevationFt": 446
+        },
+        {
+          "distanceKm": 15.743571,
+          "elevationFt": 448
+        },
+        {
+          "distanceKm": 15.993469,
+          "elevationFt": 440
+        },
+        {
+          "distanceKm": 16.243367,
+          "elevationFt": 430
+        },
+        {
+          "distanceKm": 16.493265,
+          "elevationFt": 443
+        },
+        {
+          "distanceKm": 16.743163,
+          "elevationFt": 378
+        },
+        {
+          "distanceKm": 16.993061,
+          "elevationFt": 370
+        },
+        {
+          "distanceKm": 17.242959,
+          "elevationFt": 370
+        },
+        {
+          "distanceKm": 17.492857,
+          "elevationFt": 382
+        },
+        {
+          "distanceKm": 17.742755,
+          "elevationFt": 386
+        },
+        {
+          "distanceKm": 17.992653,
+          "elevationFt": 365
+        },
+        {
+          "distanceKm": 18.242551,
+          "elevationFt": 360
+        },
+        {
+          "distanceKm": 18.492449,
+          "elevationFt": 344
+        },
+        {
+          "distanceKm": 18.742347,
+          "elevationFt": 358
+        },
+        {
+          "distanceKm": 18.992245,
+          "elevationFt": 343
+        },
+        {
+          "distanceKm": 19.242143,
+          "elevationFt": 377
+        },
+        {
+          "distanceKm": 19.492041,
+          "elevationFt": 357
+        },
+        {
+          "distanceKm": 19.741939,
+          "elevationFt": 355
+        },
+        {
+          "distanceKm": 19.991837,
+          "elevationFt": 343
+        },
+        {
+          "distanceKm": 20.241735,
+          "elevationFt": 329
+        },
+        {
+          "distanceKm": 20.491633,
+          "elevationFt": 311
+        },
+        {
+          "distanceKm": 20.741531,
+          "elevationFt": 328
+        },
+        {
+          "distanceKm": 20.991429,
+          "elevationFt": 372
+        },
+        {
+          "distanceKm": 21.241327,
+          "elevationFt": 384
+        },
+        {
+          "distanceKm": 21.491224,
+          "elevationFt": 391
+        },
+        {
+          "distanceKm": 21.741122,
+          "elevationFt": 403
+        },
+        {
+          "distanceKm": 21.99102,
+          "elevationFt": 397
+        },
+        {
+          "distanceKm": 22.240918,
+          "elevationFt": 357
+        },
+        {
+          "distanceKm": 22.490816,
+          "elevationFt": 345
+        },
+        {
+          "distanceKm": 22.740714,
+          "elevationFt": 335
+        },
+        {
+          "distanceKm": 22.990612,
+          "elevationFt": 346
+        },
+        {
+          "distanceKm": 23.24051,
+          "elevationFt": 354
+        },
+        {
+          "distanceKm": 23.490408,
+          "elevationFt": 356
+        },
+        {
+          "distanceKm": 23.740306,
+          "elevationFt": 370
+        },
+        {
+          "distanceKm": 23.990204,
+          "elevationFt": 341
+        },
+        {
+          "distanceKm": 24.240102,
+          "elevationFt": 343
+        },
+        {
+          "distanceKm": 24.49,
+          "elevationFt": 345
+        }
+      ]
+    }
+  }
+]
