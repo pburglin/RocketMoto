@@ -58,3 +58,17 @@ Reproduce using the Forest Service [motor vehicle trail layer](https://apps.fs.u
 
 - **White Sulphur (rank 4)**. Trail 124 and branches 124A through 124J allow motorcycles seasonally. The map and [Cave Run guide][white] list May 1 through November 30. The [federal pass listing][pass] instead starts May 15. Both exclude December. Do not recommend May 1–14 without ranger confirmation. Check temporary orders and posted directions. Trail 124 has a gap of about 18 m between mileposts 6.554 and 6.564 near -83.58142,38.09826. Branch 124C closes within one meter but lacks verified access from staging. The [road layer](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/1) labels 105, 105B and 1048 highway-legal only. A trail pass does not authorize riding an unplated bike on those roads.
 - **Redbird Crest (rank 9)**. The motorcycle field is open January through December on all eight returned features for 801–804. Trail 801 from milepost 58.194 to 68.720 carries the motorcycle designation. The other seven features use the under-50-inch wheeled OHV designation. Trail 801 has breaks at mileposts 7.094–7.434, 22.736–23.771 and 52.214–58.194. Straight-line endpoint gaps are approximately 0.40, 0.70 and 7.44 km respectively. The last and first points are also about 415 m apart. Verify each connector and Peabody staging access before proposing a circuit. Do not close these gaps with straight lines or generic driving directions.
+
+## Four highway tracks · December 26, 2026
+
+Reproduce with OSRM driving, full polyline5 and steps, longitude,latitude pairs. Checked federal highway inventory junctions and both directions against 581 public tracks. No flagged overlaps at 350 m, repeated edges or U-turns after correction. Maximum waypoint snap below 1 m.
+
+5. **River Dragon** `-83.70715,37.56844;-83.53743,37.412446;-83.432028,37.307033`
+6. **Eastern highlands** `-83.424804,38.18971;-83.218192,38.158473;-82.60832,38.11186`
+7. **Cumberland Falls** `-84.481823,36.840868;-84.23294,36.85693`
+8. **Ridge Runner** `-83.72829,37.542331;-83.85464,37.51146;-83.8921,37.49731;-83.947775,37.421622`
+
+- River Dragon follows KY 11, KY 28 and KY 1833 to the [Buckhorn park approach](https://parks.ky.gov/explore/buckhorn-lake-state-resort-park-7784). Removed a forced stop at Mulberry Street in Booneville that repeated three edges. Preserve the return via Mulberry Street and KY 30. Outbound 63.23 km (2,601 points), return 63.33 km (2,605 points). Confirm the park terminus before publishing.
+- Eastern highlands begins on the US 60 and KY 32 concurrency in Morehead. It follows KY 32 including shared pavement with KY 7 through Sandy Hook, KY 201 and KY 2565 toward Louisa. Removing a redundant county-line waypoint resolved the one-point discrepancy. Exact reversal over 4,102 points, 104.51 km. Fuel availability unverified.
+- Cumberland Falls follows KY 90 from US 27 to just before US 25W. Removed the turn onto US 25W. Exact reversal over 1,222 points, 32.70 km. Check day-use parking separately from the campground.
+- Ridge Runner follows KY 587 and shared KY 399. The [KY 1209 junction](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Owsley.pdf#page=2) waypoint caused a spur and 15 repeated edges. Endpoint-only routing abandoned KY 587 entirely for KY 11 and KY 30. Two interior points preserve the intended highway. Exact reversal over 1,675 points, 36.95 km.
