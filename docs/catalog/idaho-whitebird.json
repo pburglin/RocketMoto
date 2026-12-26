@@ -1,0 +1,93 @@
+[
+  {
+    "state": "US-ID",
+    "highway": "US 95",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Grangeville to White Bird Grade",
+    "start": {
+      "lat": 45.926846,
+      "lng": -116.130656
+    },
+    "via": [],
+    "end": {
+      "lat": 45.762664,
+      "lng": -116.303597
+    },
+    "description": "Ride south on US 95 from the Grangeville plateau. The long descent opens up views across rolling hills toward the Salmon River canyon.",
+    "accessNote": "Follow modern US 95. The track excludes the historic switchbacks and ends on the highway near White Bird. Check Idaho 511 for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/an-elky-summer-journey-from-elk-city-to-elk-river-in-idaho/",
+      "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/FeatureServer/21",
+      "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Primary/FeatureServer/6",
+      "https://511.idaho.gov/"
+    ],
+    "photos": [
+      {
+        "title": "White Bird Grade.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/White_Bird_Grade.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:White_Bird_Grade.jpg",
+        "attribution": "Paul de Anguera",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Valley below White Bird Grade — Paul de Anguera, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "IDyll - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/IDyll_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:IDyll_-_panoramio.jpg",
+        "attribution": "Scott Thompson",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 1,
+        "caption": "Rolling hills along the US 95 corridor — Scott Thompson, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "distanceKm": 25.26,
+    "durationMinutes": 18,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "yaiwGrwxcU?B?F?JDAHAH?NCf@@`@F~@RJF`@X^^HL^h@BFJXPd@Nn@Jr@BLBZDr@@fA@jFAfGEvEAlHGlVCdPChG?|B?F?xABrBHrBJfBXbCZhBf@zBj@fBl@`Bz@fBfAfB|@hA|@`A`Ax@p@d@vAz@fBbAdBz@vBrA`N~HrO~IxBbBn@n@h@n@X`@^f@Vb@HNLV\\p@`@|@hGvNxFnNdAlCr@dBz@hB|@hBx@`BvCbFzAzBj@v@rCzDtMdQlH`KlDzE`GfIpKbOxEdH|@vApEjHdDxF`ChE`B|ChEnIjCpFtBnErA|CjAjCn@zAfBjElB|EvB~FhAxCFPfKfZrCjIhCtHvCrIpDjKrB`GtBhGtBfGxCvIfCrHdCfHvAdE~CdJdCjHtB`GxBlG`B|ExDfLDJ|@fCbEtLxD`Lh@zAr@fBt@pAj@z@j@p@tAjArAx@xAh@bAVv@Hp@Dz@?dAEdAOjAM|ASl@Gt@Ax@?pABtAHTDvJpA~ARpCV|BNlCHhCBtG?zJBxFHdDX~CVdC\\xDv@rDv@zKzBnDx@|Cp@~@Pz@LbAFx@?r@Cp@Iv@UdAi@bAs@hA}@tCyBhDmC~@s@PMl@]x@[bA[hAQhAC|@CrAHr@P~@\\p@`@jA|@`DvChC`Cl@h@p@d@r@Zv@RfB`@hATdCl@LBfHtAnARlAX`A^bAz@x@~@r@pAj@|Af@~AL`@`@hA\\fAXn@d@v@b@l@n@p@|@n@t@^fAt@h@b@b@d@`@l@b@~@^bANh@P~@N|@F^N|A^zFR~EVpFTdDPpAZdBd@xAf@dA\\n@b@l@`AfAv@|@l@x@b@|@`@rAX~Af@dCf@xB^nAd@bAt@jAtAbBjB~B|@nAf@jA^hAF^L~@P`BD`BDrADdAPnBZpBPfATz@h@jAn@t@x@z@z@fA`@h@\\f@Tb@Vl@Tr@TdARnALhAJz@LhANtAVfAVz@t@nBxBpFTj@v@nBj@fAf@v@b@f@HH\\Xn@b@~@^hA`@r@Zf@Vb@\\`@b@f@l@fA|AhChD|@bAl@b@n@^`Bh@nBl@hBn@h@XXNn@`@n@r@v@hA~@~At@tAd@t@Z\\`@^n@d@v@Zl@Rl@Ln@@p@CbAInAMv@Cl@@j@Hr@Nv@`@r@j@j@p@n@bAh@fAf@bAp@vAp@vAr@xA\\r@fA`CbApBv@nAzAhBp@j@r@h@r@^xAj@tBx@~B|@dAd@xA|@~AlAnCrBjAz@h@^x@d@b@Nf@Nz@Pv@Jx@FnFNvDHjBFpEJj@Br@Nf@Hh@RnBz@|@\\f@Jl@Hf@Ad@CrBQp@Ct@Dn@Lj@Np@Z|E~Bp@Zl@\\n@T`@Hl@HbABxA?`AB~@Jv@Nl@Tv@`@dA~@x@hATj@XbAZfAxBrIX~@^bAb@x@p@~@`A~@p@`@t@Zp@P`ALt@@v@EdAOvAQfGu@|@EdA?bABfAJhATdCf@n@Fp@Bf@?h@Gv@O|@[pAc@p@Mx@Ij@Cj@Df@Fl@Nv@X\\LhA`@`FdBfA`@~@ZrBr@pBt@z@XfIrC|EbBvCfAdAd@hAt@`Ap@v@r@`AlAj@~@h@~@",
+      "distanceKm": 25.26,
+      "durationMinutes": 18
+    },
+    "details": {
+      "state": "US-ID",
+      "highway": "US 95",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Grangeville to White Bird Grade",
+      "subtitle": "From prairie to canyon country",
+      "region": "North Central Idaho",
+      "roadNotes": "Follow modern US 95. The track excludes the historic switchbacks and ends on the highway near White Bird. Check Idaho 511 for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 45.926846,
+          "lng": -116.130656
+        },
+        {
+          "lat": 45.762664,
+          "lng": -116.303597
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/an-elky-summer-journey-from-elk-city-to-elk-river-in-idaho/",
+        "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/FeatureServer/21",
+        "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/RoadNetwork_Primary/FeatureServer/6",
+        "https://511.idaho.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "ID 13 junction in Grangeville",
+      "endName": "US 95 near White Bird",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/FeatureServer/21",
+      "direction": "either"
+    }
+  }
+]

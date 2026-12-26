@@ -2936,5 +2936,34 @@
       "distanceKm": 45.62,
       "durationMinutes": 41
     }
+  },
+  {
+    "title": "Grangeville to White Bird Grade",
+    "waypoints": [
+      {
+        "lat": 45.926846,
+        "lng": -116.130656
+      },
+      {
+        "lat": 45.762664,
+        "lng": -116.303597
+      }
+    ],
+    "hash": "41a9c6dba18b1b46722fdc58fde0551a62ed5d8dea2ebfb1349f92550e6db485",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 45.762664,
+          "lng": -116.303597
+        },
+        {
+          "lat": 45.926846,
+          "lng": -116.130656
+        }
+      ],
+      "polyline": "w_ivGrpzdUi@_Ak@_AaAmAw@s@aAq@iAu@eAe@wCgA}EcBgIsC{@YqBu@sBs@_A[gAa@aFeBiAa@]Mw@Ym@Og@Gk@Ek@By@Hq@LqAb@}@Zw@Ni@Fg@?q@Co@GeCg@iAUgAKcACeA?}@DgGt@wAPeANw@Du@AaAMq@Qu@[q@a@aA_Aq@_Ac@y@_@cAY_AyBsI[gAYcAUk@y@iAeA_Aw@a@m@Uw@O_AKaACyA?cACm@Ia@Io@Um@]q@[}E_Cq@[k@Oo@Mu@Eq@BsBPe@Bg@@m@Ig@K}@]oB{@i@Sg@Is@Ok@CqEKkBGwDIoFOy@Gw@K{@Qg@Oc@Oy@e@i@_@kA{@oCsB_BmAyA}@eAe@_C}@uBy@yAk@s@_@s@i@q@k@{AiBw@oAcAqBgAaC]s@s@yAq@wAq@wAg@cAi@gAo@cAk@q@s@k@w@a@s@Ok@Im@Aw@BoALcAHq@Bo@Am@Mm@Sw@[o@e@a@_@[]e@u@u@uA_A_Bw@iAo@s@o@a@YOi@YiBo@oBm@aBi@o@_@m@c@}@cAiCiDgA}Ag@m@a@c@c@]g@Ws@[iAa@_A_@o@c@]YIIc@g@g@w@k@gAw@oBUk@yBqFu@oBW{@WgAOuAMiAK{@MiASoAUeAUs@Wm@Uc@]g@a@i@{@gAy@{@o@u@i@kAU{@QgA[qBQoBEeAEsAEaBQaBM_AG_@_@iAg@kA}@oAkB_CuAcBu@kAe@cA_@oAg@yBg@eCY_Ba@sAc@}@m@y@w@}@aAgAc@m@]o@g@eAe@yA[eBQqAUeDWqFS_F_@{FO}AG_@O}@Q_AOi@_@cAc@_Aa@m@c@e@i@c@gAu@u@_@}@o@o@q@c@m@e@w@Yo@]gAa@iAMa@g@_Bk@}As@qAy@_AcA{@aA_@mAYoASgHuAMCeCm@iAUgBa@w@Ss@[q@e@m@i@iCaCaDwCkA}@q@a@_A]s@QsAI}@BiABiAPcAZy@Zm@\\QL_Ar@iDlCuCxBiA|@cAr@eAh@w@Tq@Hs@By@?cAG{@M_AQ}Cq@oDy@{K{BsDw@yDw@eC]_DWeDYyFI{JCuG?iCCmCI}BOqCW_BSwJqAUEuAIqACy@?u@@m@F}ARkALeANeAD{@?q@Ew@IcAWyAi@sAy@uAkAk@q@k@{@u@qAs@gBi@{AyDaLcEuL}@gCEKyDgLaB}EyBmGuBaGeCkH_DeJwAeEeCgHgCsHyCwIuBgGuBiGsBaGqDkKwCsIiCuHsCkIgKgZGQiAyCwB_GmB}EgBkEo@{AkAkCsA}CuBoEkCqFiEoIaB}CaCiEeDyFqEkH}@wAyEeHqKcOaGgImD{EmHaKuMeQsC{Dk@w@{A{BwCcFy@aB}@iB{@iBs@eBeAmCyFoNiGwNa@}@]q@MWIOWc@_@g@Ya@i@o@o@o@yBcBsO_JaN_IwBsAeB{@gBcAwA{@q@e@aAy@}@aA}@iAgAgB{@gBm@aBk@gBg@{B[iBYcCKgBIsBCsB?yA?G?}BBiGBePFmV@mHDwE@gGAkFAgAEs@C[CMKs@Oo@Qe@KYCG_@i@IM_@_@a@YKGk@a@UEMCMCWASAS@E?C@K@",
+      "distanceKm": 25.26,
+      "durationMinutes": 18
+    }
   }
 ]

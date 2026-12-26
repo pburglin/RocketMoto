@@ -26,6 +26,7 @@ import alabamaCoffee from '../docs/catalog/alabama-coffee.json' with { type: 'js
 import connecticutMarsh from '../docs/catalog/connecticut-marsh.json' with { type: 'json' };
 import connecticutNorthern from '../docs/catalog/connecticut-northern.json' with { type: 'json' };
 import hawaiiWindward from '../docs/catalog/hawaii-windward.json' with { type: 'json' };
+import idahoWhiteBird from '../docs/catalog/idaho-whitebird.json' with { type: 'json' };
 import hawaiiVolcano from '../docs/catalog/hawaii-volcano.json' with { type: 'json' };
 import hawaiiMakapuu from '../docs/catalog/hawaii-makapuu.json' with { type: 'json' };
 import hawaiiKona from '../docs/catalog/hawaii-kona.json' with { type: 'json' };
@@ -477,6 +478,7 @@ const catalogDrafts = [
   ...connecticutMarsh,
   ...connecticutNorthern,
   ...hawaiiWindward,
+  ...idahoWhiteBird,
   ...hawaiiVolcano,
   ...hawaiiMakapuu,
   ...hawaiiKona,
@@ -530,6 +532,7 @@ const REQUIRED_REVERSE_TITLES = [
   connecticutMarsh[0].title,
   connecticutNorthern[0].title,
   hawaiiWindward[0].title,
+  idahoWhiteBird[0].title,
   hawaiiVolcano[0].title,
   hawaiiMakapuu[0].title,
   hawaiiKona[0].title,
