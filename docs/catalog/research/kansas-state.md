@@ -71,3 +71,15 @@ Reproduce with OSRM driving, full polyline5 geometry and steps. Ordered longitud
 ```
 
 Do not force the K-141/K-4 junction at -97.961675,38.565569. It added a 1.24 km out-and-back on Avenue V and a side road. Corrected track measures 128.62 km with 798 points in each direction, exact reversal, no U-turns or repeated edges and no flagged overlap against 575 full tracks at 350 m. Maximum waypoint snap 1.66 m rounded up. The [Kansas corridor plan](https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/kansas/Prairie_Trail_CMPFinal_157e66dd-bd7f-47f1-90e3-14274d79198a.pdf#page=28) describes the entire byway as paved, with gravel on side roads only. Both photos show Lindsborg. The terrain profile retains 516 samples.
+
+## Pony Express geometry · December 26, 2026
+
+Rank 14 starts on K-7 just south of US 36 near Troy. Exclude the eastern mile-marker approach. Follow K-20 through Bendena, Denton and Everest, share US 73 into Horton and continue west on K-20. Turn north on US 75, then west on **US 36** near Fairview through Marysville. [KDOT](https://www.ksdot.gov/home/showpublisheddocument/14467/639050426310030000#page=39) and FHWA records place K-148 at US 36 (-96.862425,39.842227). Disregard Highway 26 in the tourism directions. Ride north on K-148 then east on K-243 to the public road outside [Hollenberg Station](https://www.nps.gov/places/hollenberg-pony-express-station.htm). No assumption of site admission.
+
+OSRM driving, full polyline5 geometry and steps, longitude,latitude:
+
+```
+-95.14313,39.7975;-95.26412,39.740369;-95.424623,39.673165;-95.684323,39.667445;-95.729392,39.789154;-96.862321,39.884354;-96.844045,39.900076
+```
+
+Keep the start on K-7 and the Everest point on South 5th Street. Earlier snaps routed via 180th Road or 195th Access Road and Sunflower Road. Keep the K-148 point to avoid Granite Road. Maximum snap 1.63 m. Westbound 190.12 km (778 points), eastbound 190.04 km (789 points). Save separate tracks for the Fairview ramps, 470 m westbound and 560 m eastbound. No U-turns, repeated edges or flagged overlaps against 576 tracks at 350 m. Pending photo, surface and release checks.
