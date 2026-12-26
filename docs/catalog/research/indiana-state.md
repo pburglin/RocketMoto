@@ -52,3 +52,13 @@ Rank 1 cleared after comparison with [FHWA 2024 HPMS](https://services.arcgis.co
 - Rank 9 follows SR 446 across the Lake Monroe causeway and turns east on SR 58 to Freetown. Both directions trace the same 56.83 km in reverse order.
 - Rank 15 stays on SR 2 through the shared US 421 section and ends before the First Street spur. Separate forward and return paths measure 30.09 km each.
 - Both directions passed checks for repeated edges, U-turns and overlap against 556 tracks. US 12 and SR 2 have separate return geometry. The [2024 FHWA inventory](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) matched both directions of ranks 7 and 9 within 14 m with paved codes throughout. Rank 15 has a 40 m return interval outside the 25 m tolerance near km 19.2, so no percentage is assigned. All three terrain profiles passed the grade check.
+
+### Sugar Creek and Bass Lake · December 26, 2026
+
+- Rank 6 uses the Jamestown to US 41 portion of the rider guide. SR 234 runs through Ladoga past the Shades approach and across Sugar Creek. This 58.90 km point-to-point ride excludes the North Salem loop, park roads and covered bridge. Withheld the terrain profile after a 17.1% sample ending near km 47.17 exceeded the review threshold.
+- Rank 14 follows SR 10 from SR 331 south of Bourbon to the western SR 39 junction in North Judson. The initial route used local roads near Bass Lake. A shaping point on US 35 keeps the revised 60.78 km track on the signed highway in both directions. The museum spur is outside this ride.
+- Both returns matched the forward points in reverse order. No repeated edges, U-turns or flagged overlaps against 559 tracks. The [FHWA pavement inventory](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) matched within 7.4 m on SR 234 and 6.1 m on SR 10 including its US 35 section, with paved codes throughout.
+
+### Redbird review · December 26, 2026
+
+Rank 8. The [DNR property map](https://www.in.gov/dnr/state-parks/files/outdoor-recreation/sp-redbird_property.pdf) identifies Trail 6 as 1.75 miles of difficult single track starting behind the main parking shelter. Trail 4 starts elsewhere off Trail 0. The [property rules](https://www.in.gov/dnr/state-parks/parks-lakes/redbird-state-recreation-area/) require marked routes and a motorized trail pass or permit. Confirm current conditions with the property. Hold Trail 6 until the full track and exit can be checked against georeferenced geometry.
