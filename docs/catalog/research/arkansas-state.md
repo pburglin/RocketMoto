@@ -65,3 +65,15 @@ On 2026-12-26, compared OSRM driving traces against the [ARDOT on-system invento
 All three reverse traces matched point for point. No corridor flags against 472 full public tracks at 350 m tolerance. [ARDOT’s motorcycle feature](https://ardot.gov/wp-content/uploads/2020/10/ARHighwaysMagazine_May2016_web_spreads.pdf) and the inventory support ending Push Mountain at AR 5. Do not join the detached northern section. End Petit Jean at AR 7 in Centerville, before the AR 28 junction. Mount Magazine has a 20.245 km reverse instruction without a route number despite matching geometry. The reverse instruction starts on South Main Street at AR 10 in Havana and changes name straight ahead. ARDOT confirms the junction and continuous AR 309 alignment. The [Paris to Havana motorcycle ride](https://www.motorcycleroads.com/motorcycle-roads/arkansas/from-paris-and-havana-on-the-309) starts farther into Paris. This track begins at AR 109. The [Mena loop](https://www.motowhere.com/maps/route/Mena-Arkansas-Loop) confirms the Oppelo to Centerville section.
 
 Reviewed four Commons landscapes and their licenses for AR 309 and AR 154. Both terrain profiles passed diagnostics with 174 and 178 samples respectively. Push Mountain remains on hold. The two geotagged results within 1 km showed a plant and a nearby bridge without a confirmed connection to the ride.
+
+## Second mainline review
+
+Applied the same ARDOT main lane and surface checks to three more proposed sections. Each OSRM return matched the forward vertices in reverse order. No corridor flags against 474 public tracks. Each candidate passed live routing and Commons checks with two visually reviewed landscape images.
+
+| Ride and motorcycle evidence | Endpoints (latitude, longitude) | Vertices | Surface samples by code | Maximum offset |
+| --- | --- | ---: | --- | ---: |
+| [Pig Trail](https://www.motorcycleroads.com/motorcycle-roads/arkansas/arkansas-pig-trail-arkansas-23) | 35.489093, -93.843354 → 35.811490, -93.795087 | 1,314 | 1 × 335, 5 × 1,885 | 6.79 m |
+| [Scenic 7](https://www.motorcycleroads.com/motorcycle-roads/arkansas/goblin-trail) | 36.219016, -93.115064 → 36.010892, -93.183880 | 770 | 1 × 1, 5 × 1,431 | 14.84 m |
+| [Talimena](https://www.motorcycleroads.com/motorcycle-roads/arkansas/talimena-national-scenic-byway) | 34.583086, -94.235410 → 34.685878, -94.373490 | 763 | 5 × 1,027 | 3.54 m |
+
+Pig Trail ends about 66 m before AR 16 to avoid asymmetric junction routing. Its historic bridge photo documents Turner Bend and does not identify the current crossing. Scenic 7 follows only the return leg described in the Goblin Trail directions, ridden southbound from AR 43 to AR 74. The mountain panorama is beyond Jasper and labeled accordingly. Talimena ends at the park access junction rather than continuing to Oklahoma. Terrain diagnostics retained 179, 116 and 84 samples respectively.

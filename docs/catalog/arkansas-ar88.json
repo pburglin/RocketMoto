@@ -1,0 +1,434 @@
+[
+  {
+    "state": "US-AR",
+    "highway": "AR 88",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Talimena Scenic Drive from Mena to Queen Wilhelmina",
+    "start": {
+      "lat": 34.583086,
+      "lng": -94.23541
+    },
+    "via": [],
+    "end": {
+      "lat": 34.685878,
+      "lng": -94.37349
+    },
+    "description": "Leave US 71 in Mena on AR 88 and climb onto the Ouachita ridge. Follow the byway past AR 272 to the Queen Wilhelmina State Park entrance. This section ends before the Oklahoma line.",
+    "accessNote": "Check ridge visibility and road conditions in Mena. Use designated parking inside the park. The track ends at the entrance and excludes the lodge driveway. Check IDrive Arkansas for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/arkansas/talimena-national-scenic-byway",
+      "https://gis.ardot.gov/referenced/rest/services/SIR_TIS/Road_Inventory_OnSystem/FeatureServer/0",
+      "https://www.idrivearkansas.com/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Talimena National Scenic Byway November 2016 35 (Eagleton Vista).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Talimena_National_Scenic_Byway_November_2016_35_%28Eagleton_Vista%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Talimena_National_Scenic_Byway_November_2016_35_(Eagleton_Vista).jpg",
+        "attribution": "Michael Barera",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Eagleton Vista on the Talimena Scenic Drive — Michael Barera, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Talimena National Scenic Byway November 2016 34 (Grandview Vista).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Talimena_National_Scenic_Byway_November_2016_34_%28Grandview_Vista%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Talimena_National_Scenic_Byway_November_2016_34_(Grandview_Vista).jpg",
+        "attribution": "Michael Barera",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Grandview Vista along the ridge — Michael Barera, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 20.51,
+    "durationMinutes": 22,
+    "tags": [
+      "street",
+      "scenic",
+      "mountains"
+    ],
+    "roadCache": {
+      "polyline": "ioarEhjd~POLMJc@ZmA~@CBmA|@eDdCcDfCaDbCKH_CfBYTcIfGMJYJc@Jq@HgCJS@YFg@Ns@X{@b@c@Xc@\\Yd@WZe@d@ULc@Li@H}CZ}BX_BF_@B_JXoABiAJiFf@mAJwLjAoCVuAJmANk@DsANaBNWBOAWCYEc@S]UYWQ]O]uAqEQg@Qa@]m@aBqCKM][]Ym@]g@]WSc@c@e@m@y@gAi@o@c@c@WMo@a@YKQGKGiA_@g@MwBq@qBg@WAe@?K@_@DWD[HgAZ]HcALk@AU?UCs@QUAe@CS@SBSFQFQJOLo@p@_DdD_A~@SNOJSNYRoAr@e@X_Ab@]Lg@T}@XmA\\wBf@o@Nk@Lm@PoKdCqAZqAZw@P[Hc@J{HfB_@Hk@N{AZeE`A]JYHg@TQN[\\OROTOZM^Y`A]pAKXOf@IPMPWPYNu@ZQLUNUTUNSLOH[LaBRWBU?O?OC[GQK]WMOKQa@q@SSQGS?O?MDKHGHEBGPEPARAVF`B@T@VDPBVDVH^ZpADZ@N?LAJCJEHGJo@f@[VOJKFOFK@w@BQBGBGBIFIJa@bAGJGF[JYNIBGBKJEFCJQ\\OZIFMJc@XQJOLOTm@v@eAzAOPSRQPQNi@\\c@R_A`@UJa@RSHSJQLe@b@QPYTw@z@ONOPa@^c@^e@ZSJs@b@a@VMLONINIPMVGPStAARQtAI`@Ib@W`AW~@Sj@MVc@z@]r@Wb@]n@Sd@a@r@Wb@Ub@Yj@s@tAOPIRORMPOTONc@`@k@b@c@Z[XKLW`@Sh@Wz@Wr@O`@OXU\\MPKLOPWXOPGLMR]l@MTe@l@U^YXMJu@d@UNWN[Ve@b@ORY`@Yj@Wn@Uz@Kb@Oj@Mj@EVYz@m@`BM\\m@lAo@lAm@~@UXUXQVWVWVq@p@SPk@d@u@f@{@h@_@V_Al@a@Tg@Xe@X]T_@Rc@NUH}Bd@aB^w@PYD]F]DiBLiAFYBS@ICOEIGs@k@QGQEK?M@M@ODKHSRGJGNKf@CRCVAPCRGTQj@Wh@KPKPELCLCPAR?P@PBPDVLb@Vr@FNPXV^fAfAj@j@^\\~A|APRNPJPLTNb@Rp@DTDTF|A@l@BhBBtB?^Ar@?ZIbAEVE\\G\\I`@Kb@[`ASl@Uh@M`@O\\{@bCQf@Kb@Ol@s@~BOd@Wr@Yj@e@t@S^ORk@`AUd@Ub@Sd@Qb@[p@{@xAU\\SXU\\Yd@[h@a@l@kAhBWd@[d@_@l@W`@e@l@ONOJWNUJWLWFUDSBq@?_@A[AeAKSAWAY@[@WBg@Ho@TWLa@Vu@j@]RSPe@X{@n@a@Z_Al@IF_@ViAv@e@\\e@\\UNq@l@OPc@j@OTm@pAUh@qBlEm@tAk@rA}@nBeApBsCdFm@dAmAxBWf@y@tAo@lAQXYj@Sh@I\\I^Q|@Eh@Ch@A^?l@Bj@B^D\\BZDb@Fb@@R@h@Ar@Iv@EVGXKXWh@OVc@l@QZSVSXOT_@j@MTMVMXKVWbAo@lC_@|AMl@Qv@Qp@Mn@u@lDQv@]zAQjAIf@Gb@Ib@WjBWbBKp@Gh@Kh@Iv@u@`FEZEXGb@GzA?j@Bz@B`@DXDh@NjAHp@JpA@v@?f@?d@Ab@C`@K|@EZSdAMd@IZQb@a@z@c@x@cAlAe@`@}@x@m@j@OLOPQXQTa@|@Q\\O^Qp@I\\E\\G`@EZO~DGfAC^Gh@ObAE\\Kd@c@hBOd@OZe@hAQ\\O\\KVa@~@MZ]t@I^Oj@UnAObAKd@WbASx@W~@U~@Md@SdAMl@e@hCQbAQ`AU~@Up@OZMXQZi@x@s@`A[^e@r@U\\S\\e@t@MXMXYr@Y~@Sz@G^Ib@QzAIvAAl@?PCXAZIfAGfACXE`@Gj@Y|BEh@YvB]zBSpAOjAW|AE^WdBQ~@Ij@Ov@Mp@Il@Gb@YlBO`A_@bDGp@Kz@K`AK~@W|CIh@El@QtAIh@Kn@Op@_@xAOf@Qh@Ul@Yr@u@dB[p@Qd@}@pBQb@Qf@Qd@g@rAyAhDYh@IRc@`AYv@IXQn@I^}A`G_@xAUhAIb@Gh@Gp@Gl@?RE^CxAGdACVCVMx@c@nAYf@Od@q@fBa@hAW|@Ov@Kn@QlBAZ@dBBtB@xCBfBD~@JhBBx@GfDGlKB~@F~@^lDBV?b@C^KhAGv@ATB^Bb@FZ\\lANl@Hb@Fh@BV",
+      "distanceKm": 20.51,
+      "durationMinutes": 22
+    },
+    "details": {
+      "state": "US-AR",
+      "highway": "AR 88",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Talimena Scenic Drive from Mena to Queen Wilhelmina",
+      "subtitle": "Along the Arkansas ridge on AR 88",
+      "region": "Ouachita Mountains",
+      "roadNotes": "Check ridge visibility and road conditions in Mena. Use designated parking inside the park. The track ends at the entrance and excludes the lodge driveway. Check IDrive Arkansas for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 34.583086,
+          "lng": -94.23541
+        },
+        {
+          "lat": 34.685878,
+          "lng": -94.37349
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/arkansas/talimena-national-scenic-byway",
+        "https://gis.ardot.gov/referenced/rest/services/SIR_TIS/Road_Inventory_OnSystem/FeatureServer/0",
+        "https://www.idrivearkansas.com/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 71 in Mena",
+      "endName": "Queen Wilhelmina State Park entrance",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://gis.ardot.gov/referenced/rest/services/SIR_TIS/Road_Inventory_OnSystem/FeatureServer/0",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 1144
+        },
+        {
+          "distanceKm": 0.247108,
+          "elevationFt": 1154
+        },
+        {
+          "distanceKm": 0.494217,
+          "elevationFt": 1157
+        },
+        {
+          "distanceKm": 0.741325,
+          "elevationFt": 1166
+        },
+        {
+          "distanceKm": 0.988434,
+          "elevationFt": 1200
+        },
+        {
+          "distanceKm": 1.235542,
+          "elevationFt": 1305
+        },
+        {
+          "distanceKm": 1.482651,
+          "elevationFt": 1323
+        },
+        {
+          "distanceKm": 1.729759,
+          "elevationFt": 1346
+        },
+        {
+          "distanceKm": 1.976867,
+          "elevationFt": 1360
+        },
+        {
+          "distanceKm": 2.223976,
+          "elevationFt": 1382
+        },
+        {
+          "distanceKm": 2.471084,
+          "elevationFt": 1413
+        },
+        {
+          "distanceKm": 2.718193,
+          "elevationFt": 1483
+        },
+        {
+          "distanceKm": 2.965301,
+          "elevationFt": 1550
+        },
+        {
+          "distanceKm": 3.21241,
+          "elevationFt": 1631
+        },
+        {
+          "distanceKm": 3.459518,
+          "elevationFt": 1690
+        },
+        {
+          "distanceKm": 3.706627,
+          "elevationFt": 1742
+        },
+        {
+          "distanceKm": 3.953735,
+          "elevationFt": 1828
+        },
+        {
+          "distanceKm": 4.200843,
+          "elevationFt": 1872
+        },
+        {
+          "distanceKm": 4.447952,
+          "elevationFt": 1890
+        },
+        {
+          "distanceKm": 4.69506,
+          "elevationFt": 1930
+        },
+        {
+          "distanceKm": 4.942169,
+          "elevationFt": 1950
+        },
+        {
+          "distanceKm": 5.189277,
+          "elevationFt": 1952
+        },
+        {
+          "distanceKm": 5.436386,
+          "elevationFt": 1978
+        },
+        {
+          "distanceKm": 5.683494,
+          "elevationFt": 2022
+        },
+        {
+          "distanceKm": 5.930602,
+          "elevationFt": 2074
+        },
+        {
+          "distanceKm": 6.177711,
+          "elevationFt": 2091
+        },
+        {
+          "distanceKm": 6.424819,
+          "elevationFt": 2119
+        },
+        {
+          "distanceKm": 6.671928,
+          "elevationFt": 2168
+        },
+        {
+          "distanceKm": 6.919036,
+          "elevationFt": 2207
+        },
+        {
+          "distanceKm": 7.166145,
+          "elevationFt": 2239
+        },
+        {
+          "distanceKm": 7.413253,
+          "elevationFt": 2274
+        },
+        {
+          "distanceKm": 7.660361,
+          "elevationFt": 2296
+        },
+        {
+          "distanceKm": 7.90747,
+          "elevationFt": 2349
+        },
+        {
+          "distanceKm": 8.154578,
+          "elevationFt": 2308
+        },
+        {
+          "distanceKm": 8.401687,
+          "elevationFt": 2293
+        },
+        {
+          "distanceKm": 8.648795,
+          "elevationFt": 2242
+        },
+        {
+          "distanceKm": 8.895904,
+          "elevationFt": 2247
+        },
+        {
+          "distanceKm": 9.143012,
+          "elevationFt": 2242
+        },
+        {
+          "distanceKm": 9.39012,
+          "elevationFt": 2294
+        },
+        {
+          "distanceKm": 9.637229,
+          "elevationFt": 2351
+        },
+        {
+          "distanceKm": 9.884337,
+          "elevationFt": 2407
+        },
+        {
+          "distanceKm": 10.131446,
+          "elevationFt": 2425
+        },
+        {
+          "distanceKm": 10.378554,
+          "elevationFt": 2448
+        },
+        {
+          "distanceKm": 10.625663,
+          "elevationFt": 2451
+        },
+        {
+          "distanceKm": 10.872771,
+          "elevationFt": 2447
+        },
+        {
+          "distanceKm": 11.11988,
+          "elevationFt": 2413
+        },
+        {
+          "distanceKm": 11.366988,
+          "elevationFt": 2452
+        },
+        {
+          "distanceKm": 11.614096,
+          "elevationFt": 2449
+        },
+        {
+          "distanceKm": 11.861205,
+          "elevationFt": 2458
+        },
+        {
+          "distanceKm": 12.108313,
+          "elevationFt": 2420
+        },
+        {
+          "distanceKm": 12.355422,
+          "elevationFt": 2382
+        },
+        {
+          "distanceKm": 12.60253,
+          "elevationFt": 2307
+        },
+        {
+          "distanceKm": 12.849639,
+          "elevationFt": 2268
+        },
+        {
+          "distanceKm": 13.096747,
+          "elevationFt": 2302
+        },
+        {
+          "distanceKm": 13.343855,
+          "elevationFt": 2307
+        },
+        {
+          "distanceKm": 13.590964,
+          "elevationFt": 2374
+        },
+        {
+          "distanceKm": 13.838072,
+          "elevationFt": 2450
+        },
+        {
+          "distanceKm": 14.085181,
+          "elevationFt": 2493
+        },
+        {
+          "distanceKm": 14.332289,
+          "elevationFt": 2512
+        },
+        {
+          "distanceKm": 14.579398,
+          "elevationFt": 2529
+        },
+        {
+          "distanceKm": 14.826506,
+          "elevationFt": 2508
+        },
+        {
+          "distanceKm": 15.073614,
+          "elevationFt": 2470
+        },
+        {
+          "distanceKm": 15.320723,
+          "elevationFt": 2435
+        },
+        {
+          "distanceKm": 15.567831,
+          "elevationFt": 2489
+        },
+        {
+          "distanceKm": 15.81494,
+          "elevationFt": 2511
+        },
+        {
+          "distanceKm": 16.062048,
+          "elevationFt": 2556
+        },
+        {
+          "distanceKm": 16.309157,
+          "elevationFt": 2575
+        },
+        {
+          "distanceKm": 16.556265,
+          "elevationFt": 2505
+        },
+        {
+          "distanceKm": 16.803373,
+          "elevationFt": 2459
+        },
+        {
+          "distanceKm": 17.050482,
+          "elevationFt": 2484
+        },
+        {
+          "distanceKm": 17.29759,
+          "elevationFt": 2525
+        },
+        {
+          "distanceKm": 17.544699,
+          "elevationFt": 2576
+        },
+        {
+          "distanceKm": 17.791807,
+          "elevationFt": 2585
+        },
+        {
+          "distanceKm": 18.038916,
+          "elevationFt": 2567
+        },
+        {
+          "distanceKm": 18.286024,
+          "elevationFt": 2492
+        },
+        {
+          "distanceKm": 18.533133,
+          "elevationFt": 2427
+        },
+        {
+          "distanceKm": 18.780241,
+          "elevationFt": 2349
+        },
+        {
+          "distanceKm": 19.027349,
+          "elevationFt": 2288
+        },
+        {
+          "distanceKm": 19.274458,
+          "elevationFt": 2270
+        },
+        {
+          "distanceKm": 19.521566,
+          "elevationFt": 2271
+        },
+        {
+          "distanceKm": 19.768675,
+          "elevationFt": 2336
+        },
+        {
+          "distanceKm": 20.015783,
+          "elevationFt": 2383
+        },
+        {
+          "distanceKm": 20.262892,
+          "elevationFt": 2452
+        },
+        {
+          "distanceKm": 20.51,
+          "elevationFt": 2507
+        }
+      ]
+    }
+  }
+]
