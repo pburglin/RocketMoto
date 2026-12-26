@@ -265,6 +265,7 @@ const expectedBatches = {
   'massachusetts-otisma.json': { routes: 1, photos: 2, tags: 2 },
   'massachusetts-pondma.json': { routes: 1, photos: 2, tags: 2 },
   'nevada-sr359.json': { routes: 1, photos: 2, tags: 2 },
+  'nevada-sr206.json': { routes: 1, photos: 2, tags: 2 },
   'massachusetts-annma.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-chicotla.json': { routes: 1, photos: 2, tags: 2 },
   'louisiana-bayoula.json': { routes: 1, photos: 2, tags: 2 },

@@ -120,6 +120,7 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.newenglandriders.org/route/ct-201/',
   'https://www.newenglandriders.org/route/cape-ann-north-shore-ride/',
   'https://www.coyotebroad.com/travel/2026FallMotoTravel/fall2026ii.shtml',
+  'https://visitlaketahoe.com/road-trips/best-motorcycle-rides-in-lake-tahoe/',
   'https://www.newenglandriders.org/route/drift-rd-horseneck-beach-dartmouth-loop/',
   'https://www.newenglandriders.org/route/barre-rd-utley-rd-browning-pond-rd/',
   'https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama',

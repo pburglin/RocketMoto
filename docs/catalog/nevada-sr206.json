@@ -1,0 +1,532 @@
+[
+  {
+    "state": "NV",
+    "highway": "SR 206",
+    "surface": "unknown",
+    "difficulty": "Unknown",
+    "title": "Foothill Road through Genoa on SR 206",
+    "start": {
+      "lat": 38.86694,
+      "lng": -119.780212
+    },
+    "via": [
+      {
+        "lat": 38.887196,
+        "lng": -119.818058
+      },
+      {
+        "lat": 38.928134,
+        "lng": -119.838862
+      },
+      {
+        "lat": 38.97134,
+        "lng": -119.838168
+      },
+      {
+        "lat": 39.001041,
+        "lng": -119.835991
+      }
+    ],
+    "end": {
+      "lat": 38.99639,
+      "lng": -119.78062
+    },
+    "description": "From US 395, follow Fairview Lane west to Foothill Road. Ride north along the Carson Range past the Kingsbury Grade junction and into Genoa. Turn east on Genoa Lane for the Carson River crossing and the return to US 395. The two highway junctions are about nine miles apart.",
+    "accessNote": "Watch for turning traffic at Kingsbury Grade and pedestrians in Genoa. Check Nevada 511 for winter road conditions. The track ends just short of US 395. Plan a legal stop away from the highway.",
+    "sources": [
+      "https://visitlaketahoe.com/road-trips/best-motorcycle-rides-in-lake-tahoe/",
+      "https://www.dot.nv.gov/home/showpublisheddocument/1369/638689984329470000",
+      "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://www.nvroads.com/",
+      "https://www.nvroads.com/list/events/traffic",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Douglas County - panoramio (27).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Douglas_County_-_panoramio_%2827%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Douglas_County_-_panoramio_(27).jpg",
+        "attribution": "Patrick Nouhailler's…",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "Snow on the Carson Range from Foothill Road — Patrick Nouhailler's…, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Genoa - panoramio (11).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Genoa_-_panoramio_%2811%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Genoa_-_panoramio_(11).jpg",
+        "attribution": "Patrick Nouhailler's…",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Storefronts in Genoa — Patrick Nouhailler's…, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 24.63,
+    "durationMinutes": 23,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "keflFhqazUFlrA?b@Bd@@d@Bb@Bb@Db@Df@lAfLJnADp@Dz@@n@@x@?l@Al@An@E|@Ev@Gp@Ip@Gl@Kj@If@EVGVWdAcHjWo@`Cm@rBi@|Am@zAUd@GN]p@k@dAINi@|@qBvCuLpQiD`FY^Y^YZWZg@b@q@h@i@`@q@`@eE|BgNtHyC~AcE|BeM|Ge@Rg@Pi@Hg@Hi@Bi@@i@Ci@Gg@Mg@Me@Se@Wc@Yc@_@_ByAq@i@i@]e@Ug@So@Sg@Mc@IQCOA_@Ca@Ak@?q@DYBWB{C`@_BT{G|@}Fv@sC^qDf@YDI@a@Hy@R]J[Lu@Xo@Zq@`@YP]VIF}@t@s@r@y@x@eFjF{C`DSTcCdC_GfGiClCwBxBeAbAmB~Aw@j@w@j@e@XmAt@o@^eAh@eAf@_A^}Aj@wGzBgH|BaJxCmHbCqDjAoDlAaJxCkBn@qQ`GqExAoHbCwC|@e@PKBcBj@IB}@ZSFqAd@aBh@gBl@mDfAeFdBwAf@iA^}@ZsAb@eErA{@Xg@PgFbB_AZoC|@iCz@gKjDUFkIpCiDhA{DpAcAZ{@Vu@Nk@J}@Ju@D{@BmCAyDAaLAiAEe@Ei@Im@K_AYsAi@oD{Ai@U}PgH_DuAyGuCaC_Ao@Wo@SeAU_AQeAKq@Eu@CcA?kAFaBLqKt@}DXcAF_AByA?w@CcAEu@GIAg@GcBYsCe@u@GcAG}A?w@Dg@Du@HkCZe@FwA@w@Ew@Gs@K_KaBoCe@yKiBo@K}Ey@kIuAkDm@UCOESEMEMCOGOGSKKGKGOIKIKGQOgA_A_BwAs@o@o@k@YU][UUMKWQQMQIOIUKUKUKSGUGUGMEQEMAOCMCOCOAMAWAg@Cy@Ck@CWCSCSAQCWEYGQGOEQGMEQIKEQIMGMIMIQMQMMKSOSKUOSKSMQISISISGWGWGa@E[E_@CYA]?_@?Q@]BUBO@OD[FUFQFUFUJYLiAl@y@b@yBjAkE~ByDpBcAj@c@T[Ra@X[TWT[ZWZ[\\c@h@eApAe@j@SVOPs@|@o@t@m@v@_@b@QRQPQRMJSPSNSLu@f@_B`A}A`AuErCyCjBsCfBeDrB[R_CxAyChBqCdBo@`@}@h@QJuAz@WPQJWPMLSPWXUVY\\c@j@QRQPSR]RQJUHMB]BS@_C?eBCC?k@?Ne@@ELm@d@eCXuAb@yBL{@j@aDXgB`@cCl@qDn@wDtAiInAuHd@oCN}@~@yF|@oFRkATsADYZiB^{B^{B^wBhAaHj@cDb@iCF]h@eDDWbBsJP}@v@oEHg@Lo@`BsJTmAHe@Fa@DY?MDa@@e@@k@?mC@oI@oB@uL@yIBoW@oKBaQ@}JByH@aLJc[BwZ?cAF{X@oM?sF",
+      "distanceKm": 24.63,
+      "durationMinutes": 23
+    },
+    "details": {
+      "direction": "either",
+      "shortTitle": "Foothill Road through Genoa on SR 206",
+      "subtitle": "Carson Valley foothills and historic Genoa",
+      "region": "Carson Valley, Nevada",
+      "highway": "SR 206",
+      "state": "NV",
+      "surface": "unknown",
+      "difficulty": "Unknown",
+      "roadNotes": "Watch for turning traffic at Kingsbury Grade and pedestrians in Genoa. Check Nevada 511 for winter road conditions. The track ends just short of US 395. Plan a legal stop away from the highway.",
+      "waypoints": [
+        {
+          "lat": 38.86694,
+          "lng": -119.780212
+        },
+        {
+          "lat": 38.887196,
+          "lng": -119.818058
+        },
+        {
+          "lat": 38.928134,
+          "lng": -119.838862
+        },
+        {
+          "lat": 38.97134,
+          "lng": -119.838168
+        },
+        {
+          "lat": 39.001041,
+          "lng": -119.835991
+        },
+        {
+          "lat": 38.99639,
+          "lng": -119.78062
+        }
+      ],
+      "sources": [
+        "https://visitlaketahoe.com/road-trips/best-motorcycle-rides-in-lake-tahoe/",
+        "https://www.dot.nv.gov/home/showpublisheddocument/1369/638689984329470000",
+        "https://gis.dot.nv.gov/arcgis/rest/services/ArcGISOnline/ALRS_Download/FeatureServer/1",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://www.nvroads.com/",
+        "https://www.nvroads.com/list/events/traffic",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Fairview Lane west of US 395",
+      "endName": "Genoa Lane west of US 395",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · zoom 12 · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 4784
+        },
+        {
+          "distanceKm": 0.248788,
+          "elevationFt": 4781
+        },
+        {
+          "distanceKm": 0.497576,
+          "elevationFt": 4781
+        },
+        {
+          "distanceKm": 0.746364,
+          "elevationFt": 4784
+        },
+        {
+          "distanceKm": 0.995152,
+          "elevationFt": 4792
+        },
+        {
+          "distanceKm": 1.243939,
+          "elevationFt": 4800
+        },
+        {
+          "distanceKm": 1.492727,
+          "elevationFt": 4823
+        },
+        {
+          "distanceKm": 1.741515,
+          "elevationFt": 4848
+        },
+        {
+          "distanceKm": 1.990303,
+          "elevationFt": 4853
+        },
+        {
+          "distanceKm": 2.239091,
+          "elevationFt": 4854
+        },
+        {
+          "distanceKm": 2.487879,
+          "elevationFt": 4839
+        },
+        {
+          "distanceKm": 2.736667,
+          "elevationFt": 4829
+        },
+        {
+          "distanceKm": 2.985455,
+          "elevationFt": 4826
+        },
+        {
+          "distanceKm": 3.234242,
+          "elevationFt": 4811
+        },
+        {
+          "distanceKm": 3.48303,
+          "elevationFt": 4768
+        },
+        {
+          "distanceKm": 3.731818,
+          "elevationFt": 4772
+        },
+        {
+          "distanceKm": 3.980606,
+          "elevationFt": 4789
+        },
+        {
+          "distanceKm": 4.229394,
+          "elevationFt": 4798
+        },
+        {
+          "distanceKm": 4.478182,
+          "elevationFt": 4797
+        },
+        {
+          "distanceKm": 4.72697,
+          "elevationFt": 4780
+        },
+        {
+          "distanceKm": 4.975758,
+          "elevationFt": 4770
+        },
+        {
+          "distanceKm": 5.224545,
+          "elevationFt": 4783
+        },
+        {
+          "distanceKm": 5.473333,
+          "elevationFt": 4798
+        },
+        {
+          "distanceKm": 5.722121,
+          "elevationFt": 4798
+        },
+        {
+          "distanceKm": 5.970909,
+          "elevationFt": 4810
+        },
+        {
+          "distanceKm": 6.219697,
+          "elevationFt": 4807
+        },
+        {
+          "distanceKm": 6.468485,
+          "elevationFt": 4819
+        },
+        {
+          "distanceKm": 6.717273,
+          "elevationFt": 4819
+        },
+        {
+          "distanceKm": 6.966061,
+          "elevationFt": 4832
+        },
+        {
+          "distanceKm": 7.214848,
+          "elevationFt": 4835
+        },
+        {
+          "distanceKm": 7.463636,
+          "elevationFt": 4817
+        },
+        {
+          "distanceKm": 7.712424,
+          "elevationFt": 4816
+        },
+        {
+          "distanceKm": 7.961212,
+          "elevationFt": 4800
+        },
+        {
+          "distanceKm": 8.21,
+          "elevationFt": 4796
+        },
+        {
+          "distanceKm": 8.458788,
+          "elevationFt": 4797
+        },
+        {
+          "distanceKm": 8.707576,
+          "elevationFt": 4796
+        },
+        {
+          "distanceKm": 8.956364,
+          "elevationFt": 4796
+        },
+        {
+          "distanceKm": 9.205152,
+          "elevationFt": 4792
+        },
+        {
+          "distanceKm": 9.453939,
+          "elevationFt": 4789
+        },
+        {
+          "distanceKm": 9.702727,
+          "elevationFt": 4791
+        },
+        {
+          "distanceKm": 9.951515,
+          "elevationFt": 4794
+        },
+        {
+          "distanceKm": 10.200303,
+          "elevationFt": 4797
+        },
+        {
+          "distanceKm": 10.449091,
+          "elevationFt": 4800
+        },
+        {
+          "distanceKm": 10.697879,
+          "elevationFt": 4793
+        },
+        {
+          "distanceKm": 10.946667,
+          "elevationFt": 4792
+        },
+        {
+          "distanceKm": 11.195455,
+          "elevationFt": 4777
+        },
+        {
+          "distanceKm": 11.444242,
+          "elevationFt": 4771
+        },
+        {
+          "distanceKm": 11.69303,
+          "elevationFt": 4758
+        },
+        {
+          "distanceKm": 11.941818,
+          "elevationFt": 4759
+        },
+        {
+          "distanceKm": 12.190606,
+          "elevationFt": 4762
+        },
+        {
+          "distanceKm": 12.439394,
+          "elevationFt": 4762
+        },
+        {
+          "distanceKm": 12.688182,
+          "elevationFt": 4759
+        },
+        {
+          "distanceKm": 12.93697,
+          "elevationFt": 4754
+        },
+        {
+          "distanceKm": 13.185758,
+          "elevationFt": 4756
+        },
+        {
+          "distanceKm": 13.434545,
+          "elevationFt": 4754
+        },
+        {
+          "distanceKm": 13.683333,
+          "elevationFt": 4738
+        },
+        {
+          "distanceKm": 13.932121,
+          "elevationFt": 4726
+        },
+        {
+          "distanceKm": 14.180909,
+          "elevationFt": 4731
+        },
+        {
+          "distanceKm": 14.429697,
+          "elevationFt": 4714
+        },
+        {
+          "distanceKm": 14.678485,
+          "elevationFt": 4712
+        },
+        {
+          "distanceKm": 14.927273,
+          "elevationFt": 4701
+        },
+        {
+          "distanceKm": 15.176061,
+          "elevationFt": 4681
+        },
+        {
+          "distanceKm": 15.424848,
+          "elevationFt": 4680
+        },
+        {
+          "distanceKm": 15.673636,
+          "elevationFt": 4700
+        },
+        {
+          "distanceKm": 15.922424,
+          "elevationFt": 4708
+        },
+        {
+          "distanceKm": 16.171212,
+          "elevationFt": 4704
+        },
+        {
+          "distanceKm": 16.42,
+          "elevationFt": 4696
+        },
+        {
+          "distanceKm": 16.668788,
+          "elevationFt": 4687
+        },
+        {
+          "distanceKm": 16.917576,
+          "elevationFt": 4707
+        },
+        {
+          "distanceKm": 17.166364,
+          "elevationFt": 4701
+        },
+        {
+          "distanceKm": 17.415152,
+          "elevationFt": 4699
+        },
+        {
+          "distanceKm": 17.663939,
+          "elevationFt": 4729
+        },
+        {
+          "distanceKm": 17.912727,
+          "elevationFt": 4731
+        },
+        {
+          "distanceKm": 18.161515,
+          "elevationFt": 4749
+        },
+        {
+          "distanceKm": 18.410303,
+          "elevationFt": 4792
+        },
+        {
+          "distanceKm": 18.659091,
+          "elevationFt": 4798
+        },
+        {
+          "distanceKm": 18.907879,
+          "elevationFt": 4784
+        },
+        {
+          "distanceKm": 19.156667,
+          "elevationFt": 4755
+        },
+        {
+          "distanceKm": 19.405455,
+          "elevationFt": 4720
+        },
+        {
+          "distanceKm": 19.654242,
+          "elevationFt": 4691
+        },
+        {
+          "distanceKm": 19.90303,
+          "elevationFt": 4677
+        },
+        {
+          "distanceKm": 20.151818,
+          "elevationFt": 4676
+        },
+        {
+          "distanceKm": 20.400606,
+          "elevationFt": 4678
+        },
+        {
+          "distanceKm": 20.649394,
+          "elevationFt": 4675
+        },
+        {
+          "distanceKm": 20.898182,
+          "elevationFt": 4673
+        },
+        {
+          "distanceKm": 21.14697,
+          "elevationFt": 4673
+        },
+        {
+          "distanceKm": 21.395758,
+          "elevationFt": 4674
+        },
+        {
+          "distanceKm": 21.644545,
+          "elevationFt": 4674
+        },
+        {
+          "distanceKm": 21.893333,
+          "elevationFt": 4674
+        },
+        {
+          "distanceKm": 22.142121,
+          "elevationFt": 4675
+        },
+        {
+          "distanceKm": 22.390909,
+          "elevationFt": 4676
+        },
+        {
+          "distanceKm": 22.639697,
+          "elevationFt": 4677
+        },
+        {
+          "distanceKm": 22.888485,
+          "elevationFt": 4678
+        },
+        {
+          "distanceKm": 23.137273,
+          "elevationFt": 4680
+        },
+        {
+          "distanceKm": 23.386061,
+          "elevationFt": 4681
+        },
+        {
+          "distanceKm": 23.634848,
+          "elevationFt": 4682
+        },
+        {
+          "distanceKm": 23.883636,
+          "elevationFt": 4684
+        },
+        {
+          "distanceKm": 24.132424,
+          "elevationFt": 4685
+        },
+        {
+          "distanceKm": 24.381212,
+          "elevationFt": 4685
+        },
+        {
+          "distanceKm": 24.63,
+          "elevationFt": 4686
+        }
+      ]
+    }
+  }
+]

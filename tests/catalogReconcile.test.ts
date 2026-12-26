@@ -431,6 +431,7 @@ test('both catalog checks accept reviewed ride articles and exclude unrelated pa
     assert.equal(check(['https://www.newenglandriders.org/route/ct-201/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/cape-ann-north-shore-ride/']), true);
     assert.equal(check(['https://www.coyotebroad.com/travel/2026FallMotoTravel/fall2026ii.shtml']), true);
+    assert.equal(check(['https://visitlaketahoe.com/road-trips/best-motorcycle-rides-in-lake-tahoe/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/drift-rd-horseneck-beach-dartmouth-loop/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/barre-rd-utley-rd-browning-pond-rd/']), true);
     assert.equal(check(['https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama']), true);
