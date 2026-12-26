@@ -1,0 +1,94 @@
+[
+  {
+    "state": "US-WA",
+    "highway": "SR 14",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Columbia River Gorge from Carson to Maryhill on SR 14",
+    "start": {
+      "lat": 45.71549,
+      "lng": -121.82678
+    },
+    "via": [
+      {
+        "lat": 45.722103,
+        "lng": -121.481587
+      }
+    ],
+    "end": {
+      "lat": 45.690549,
+      "lng": -120.837866
+    },
+    "description": "Follow the Washington bank of the Columbia east from the Carson area through Bingen. Stay on SR 14 at the roundabout and finish at the Maryhill Ranch Road junction. The track excludes private Maryhill Loops Road.",
+    "accessNote": "Expect crosswinds in the gorge. Check WSDOT for closures and use signed public pullouts. The start and finish are road reference points, with no parking confirmed.",
+    "sources": [
+      "https://ridermagazine.com/gorgeous-columbia-seattle-to-the-columbia-river-gorge-and-back/",
+      "https://wsdot.wa.gov/about/news/2026/new-sr-14-connection-bingen-puts-train-delays-rearview-mirror"
+    ],
+    "photos": [
+      {
+        "title": "Near Bingen, WA, WA Route 14, BNSF RR, Columbia River, 2008 - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Near_Bingen%2C_WA%2C_WA_Route_14%2C_BNSF_RR%2C_Columbia_River%2C_2008_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Near_Bingen%2C_WA%2C_WA_Route_14%2C_BNSF_RR%2C_Columbia_River%2C_2008_-_panoramio.jpg",
+        "attribution": "Chris English",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 0,
+        "caption": "SR 14 beside the railway near Bingen — Chris English, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "title": "Columbia River, WA side 8-30-13b (2) (10003973443).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Columbia_River%2C_WA_side_8-30-13b_%282%29_%2810003973443%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Columbia_River%2C_WA_side_8-30-13b_(2)_(10003973443).jpg",
+        "attribution": "inkknife_2000 (7.5 million views +)",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "The Columbia River from the Washington shore — inkknife_2000 (7.5 million views +), Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 84.67,
+    "durationMinutes": 72,
+    "tags": [
+      "street",
+      "scenic",
+      "river"
+    ],
+    "roadCache": {
+      "polyline": "yx_vGjhqfVK_AG_ACaA@aADaAJkB@s@?k@Ey@Iq@g@oCIe@Eg@Cg@Ai@Bg@Bg@Hg@Hc@t@mCNo@Js@Fi@DaA?u@Eu@Gu@Ks@Oo@KYGSWk@{BgDc@}@_@cA[iAUkAK_AAOI{AG_BA{A?cBp@m_@JuDZsDfAcKRwBHyB@{BE{BMwB[qCY}CQ}CWwIEeEHcEX_Eh@eFP{AHe@Ha@xCuMxF}UnAcG`D_Op@cDXoAn@yCbAyEjA{EdCeLXqAhDsOj@gCf@uBn@wCjAoFnDgPp@mC`AwC~@eCnAmCzA_CdDgE`BmBlA}AtA{BdAoBnAuDjAoEl@mEV_IBe\\?i[?}@BiE^aClA_FfDmKtAaEfBmB~AwBjAgCp@iCj@mCPqAJkAJoABsA?sACqAOkCyAoRs@gIu@{GKcAImAE_C@kEFuDPiEPmCn@kG~AwN\\yDF}@FmAFuC?oFc@oVOkGGcBQmJCoA?m@EuEM_DSkCWeC]cC_@qBYyAwSaz@aBoGcAeEy@yD[wBSyAaAwIs@gFy@mD_A{CeDoHwF{LuFsLy@gBq@wBk@}B_@iB[wCUgDIsB@}BBoBLmCJmAZoBd@iCF_@lBsHv@iEb@kENsEGgEYsD]uCm@sD}AyGQk@y@wCs@gCy@cDy@_Ee@yC_@cC]}C[aESuDIoD?yDDyCLmCLcBDs@n@yHtAgPfAaN\\qEf@sHZaKHqDA}DKaHOwHUoIUwIU}IOwC[gD[qB_@iBYgAi@eBi@aBoBgEuAqB}LoQeD}Ei@y@e@{@aA_CmBeGkAsE{@uFu@_I]wDMy@S}@Qw@k@oBk@gBiAsCIQgC{EwCmF[w@KWYeA_@uBKcBE}CFsALqAPcAVgAd@wANi@Nq@Nu@Jo@Fk@Dk@?e@?e@C{@A[ASGeBKcEK{CC{AA{@?}@?oA\\wn@@aBDyAD_BH}AD{@?u@Au@EiAMyASoA]iBK{@KcAIgAi@iJy@qNwAkVkBmPASe@mESwBCKWqC_@}FM}BGsAEoAGmAAUEeBEqBE_DCwCCqAAcAEcCCw@Es@Ge@Ec@G_@G[Oo@IUGSSa@Oa@MUKQm@y@WYSQk@c@YOYKoAg@aBu@aAu@SOSUUWa@s@U_@Ui@So@Mc@Kk@e@qC]sCMs@c@aDcAqHOmAIcAIw@E{@E_AASAOIgCIaBMcDEkAWyGYgHMwCMsCu@cSa@wJ_@_K_@{Ji@sJM{BGsBCoB@oBD_EFkDBaBF}AVmEToDNsBf@uFT}ANaARkAt@yEPgAf@qC`@iBZoBNcBHqAJeBDgBAyBEgD@}GA{G@aB\\iINiC~@cLdAsLbAgJbAsKjAkLXyCDi@Bk@HqFHwA\\gD`@}BZ}B\\cC`@wCLaAz@uHPoBd@sEXcC\\}CPaBpAeLlAoKFYV_Bb@yBlAaFhAqEjDgJv@mCfAkEj@yBZeAl@eBTi@r@uAb@y@JOb@w@t@qADIx@yArHqMb@{@b@}@|@yBHSBKDMRy@Pi@^uAJ]v@{CJ]DOf@mBV{@H_@HW~@iDJ_@H[fAcElAqE`AkDVYFAFE@ABEBK?IAK?[DYLq@XiApAwExA_FbAeCdCqFNQx@sBlE}O~@wCl@yBl@_CzBkIxAgFzCeL`BwG@GXsAdCgMzB{K`A_E~@oDj@sC\\mClA}Hf@uCn@}CxD_Oj@gBn@wAfAyBtAsCp@_Bh@gBd@kBl@qC|@gEb@uCZkDNgEBiBAoSMoOFqKF}DJ}CNoCTgFV_HFeB@gAAcAAy@CaAIcB]kEWoDO}BIiBAkA@mBBy@D}@JaADe@Jy@PcAf@_Cp@mCZmAh@aC\\qBLcAJsAFiABkA?_AAw@C}AM{AOoASuAYqAWw@o@mBaBoDaCgFsHkPsAiCwAcCyAiCsA{BiByC}FcLg@_Aa@o@a@q@{@kAa@k@qFsG_AkAq@{@Wa@_@m@i@eAa@_Ak@{A[iA_@uAUkAOcAKy@Gg@Ky@G_AKgBC}@?m@?o@?iABsABy@Ds@LqAXoCR_B\\mC`@sDz@iHdA}IX_DPcBP{CHyABqBBcBBuC?iAC_CG}AQ}DQwBQ{BUqB[yB]qBa@sBc@oBo@qCeAqEm@uC]uBW_BUcB}@oG_AuGi@yDUkBIiAGwAEwAAkA?aA@aADwAJ_BRiBTaBTqAZqA^wAhA}D^aB\\cBvAaJtBaNhAmHZeCX}BZ{CXiDZmEHeAPcCN{AJaARsAXaBXqA~@{DXsAJg@DYPiAH}@NyBHwB@_@JwERuGZyIH{CHaDBwA?qBEaBKwBKsBEuAAs@?s@?_AD{ANeFTuERsFZsIZqEPkARmAVkAZqAjAuDjF_Kv@yAfA}Cx@_DhAiEdBuEz@sBbAeBtCqDjEuEtA{B`BwCn@cBfAsCz@uBj@uApAaDh@qAh@sARg@x@sB`A_CrBiFPk@dBiFRo@lAuDf@aBz@oC\\eARo@n@oBl@aBRi@Zo@Xg@\\s@`@u@nAoBl@y@TWX]^a@nBkBlBcBxAsAhBoC`AgBj@aBn@aCtAiGXgAx@qDp@kCh@iD^cFJwEP_QFcBF}@BUTcCh@uC|A}FdBeGj@qCb@{Cl@wFn@wHv@sHj@wDjDiVr@sF~@}E`AmEzCcLhC}Ir@sCh@uCp@{E~CsUTcBlBoMHk@dFm_@jF}d@|Emb@p@iF`AwFlAeFjBaGjDgItBuDbCoDtHyHfCoCnByChBoCrBoBpCcBzDcCzAsAlAkAX[Za@dB}B^g@lA{BhOs]z@iB|@eBj@aAh@u@b@i@`@e@x@_A~EqFv@{@fH{HtA{AlByBxDcE@AtGkH|FuGzDmEl@{@dAaBtAcDv@_Cf@eBTyAV{APqARcBBa@De@FiAFaBD}A?}AAeCOmT_@uk@OuSSs[I_KOmECg@K}Bi@oH}C{b@KcBE}ACmA?gC?gCDuL?M@gd@@cEJwWHyDj@sJt@mKbAqMh@wG|@iMd@gGN{EG{E[kDc@qCk@aD]wBKkBCcBD_BViD^gEX{D`@wOTqL@cA?_ACcACy@Em@Io@M{@Kg@]sAIYU{@mAwDw@sBaByDiBqEwAaDcA{BeImRiEuJkCwGcB_F_IwYiF}RYgAUmAMq@Ig@Eg@Em@Cy@?qABiAHgAJ_ATsAjBuIJo@NoALkABu@@w@?aAEoAE}@McBkAaL{@eIyEke@{A}NwAoNgAeKoK{dAYoCc@gDg@{BiBkHi@yCMyCBsMOqDOaBmG}q@]cFG{DF{VNuFpAuTbAiQTeELsCD_B?{R?oKL{BPgB`C_Ld@uDd@sIjAwIT{DRsMEeC[wD{@}D{AaE{@uCY_CKeCN_Lj@a^LmJ@c@JqGPqNFeE^mWj@qb@DgD?_@AeEAo@GiEAy@@mAF{AH}@V_DFiB?}@Eg@{@yFEq@?u@Fu@Fk@f@iBLu@DaA?]@sC?q@?g@h@gJ?g@@yBIiBk@iDu@{BmCiFs@aCiA{FcAmDgBwDoAwB]iAWuAkAcJUkDAwCJaDf@eF`@iDZiCf@aCxCaIl@qBZyBBcBQ_CgBmIYqBEcAGsB?{CJeB`@{Av@eB|CiFfAaAx@YdB?vCf@bBFpAUzAeAp@uAd@_BVyADoCY{C{_@}mDe@qDq@wCgHyQyGcPqGsO{AmDeEaJyDgJeFuLeFcMyAqFkDaRe@eCoCaMa@}AsB}HuDwN_B_G_B_GmEwNuKk^sh@}cBc@sAoBkG",
+      "distanceKm": 84.67,
+      "durationMinutes": 72
+    },
+    "details": {
+      "state": "US-WA",
+      "highway": "SR 14",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Columbia River Gorge from Carson to Maryhill on SR 14",
+      "subtitle": "The north bank through Bingen",
+      "region": "Columbia River Gorge, Washington",
+      "roadNotes": "Expect crosswinds in the gorge. Check WSDOT for closures and use signed public pullouts. The start and finish are road reference points, with no parking confirmed.",
+      "waypoints": [
+        {
+          "lat": 45.71549,
+          "lng": -121.82678
+        },
+        {
+          "lat": 45.722103,
+          "lng": -121.481587
+        },
+        {
+          "lat": 45.690549,
+          "lng": -120.837866
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/gorgeous-columbia-seattle-to-the-columbia-river-gorge-and-back/",
+        "https://wsdot.wa.gov/about/news/2026/new-sr-14-connection-bingen-puts-train-delays-rearview-mirror"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 14 near Carson",
+      "endName": "SR 14 at Maryhill Ranch Road"
+    }
+  }
+]

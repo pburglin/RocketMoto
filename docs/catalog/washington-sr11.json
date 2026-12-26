@@ -1,0 +1,564 @@
+[
+  {
+    "state": "US-WA",
+    "highway": "SR 11",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Chuckanut Drive from Cook Road to Fairhaven",
+    "start": {
+      "lat": 48.508428,
+      "lng": -122.368054
+    },
+    "via": [
+      {
+        "lat": 48.617296,
+        "lng": -122.439881
+      }
+    ],
+    "end": {
+      "lat": 48.71767,
+      "lng": -122.499899
+    },
+    "description": "Ride north on SR 11 from Cook Road through farmland, then follow the wooded shoreline above Samish Bay. Stay on Chuckanut Drive past Rock Point Road and finish in Fairhaven at 14th Street.",
+    "accessNote": "Follow posted speed limits through the Chuckanut curves. Watch for cyclists, rockfall and vehicles entering from pullouts. Check WSDOT travel alerts before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/washington/chuckanut-drive",
+      "https://apps.wsdot.wa.gov/about/news/2026/permanent-speed-limit-reductions-now-active-sr-11-chuckanut-drive-south-bellingham",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Samish Bay after dusk 03.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Samish_Bay_after_dusk_03.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Samish_Bay_after_dusk_03.jpg",
+        "attribution": "Feedmepaperr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Samish Bay after dusk — Feedmepaperr, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Padden Creek Bridge from the Interurban Trail.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Padden_Creek_Bridge_from_the_Interurban_Trail.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Padden_Creek_Bridge_from_the_Interurban_Trail.jpg",
+        "attribution": "Andrew Kvalheim",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Padden Creek Bridge seen from the Interurban Trail — Andrew Kvalheim, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 28.68,
+    "durationMinutes": 34,
+    "tags": [
+      "street",
+      "scenic",
+      "coastal"
+    ],
+    "roadCache": {
+      "polyline": "uhagHh_{iVwD|Fa@n@_ClDgBnCyFxIsB~CcDlFaDxEyGrGsEdEg@d@SR}`@f_@iE~DcCzBuClCiJtISPiV`UcQjPgC`CidAv`A_VdUeLjKmNvMgAbAmBfBsIdIcOfNuFfFiE~Do@l@EBi@b@m@b@o@`@o@^q@Zq@Zq@Vq@T{@Ty@P{@L{@J{@DeAFE?E?q@B[Be@@c@@M@a@?oA?aDAsIAuECkLCg@?kPGsF?}DBeIK}A?iD?kC?gZIoQBc\\OgFCK?QAQAOAQEy@OUEUCWAUAU@W@YBiAHoBP_@@eA?U?S?S@UBSBSDUFuA^eCt@aA\\c@P_@Pa@R]V_@Z[\\[^Yb@_BlCsDbHk@jAe@dAeAhCm@zAWl@_C`HQh@_CvGYn@_@h@q@f@aAVqBCoANq@Z}CrBg@V{@^iAf@iAXm@Pg@P}Ar@iAt@qAlAwAfB{@z@kBvB}ArAs@b@y@n@uAfBcBvBo@p@]PsAh@}Aj@iC^mGxAoBTmBFKBIBEDEBCFA@ABAB?DAB?DAD?D?F?D@B?D@BBD@B@BB@@@rA`@bAZf@R~@d@^Rr@^`Az@\\b@Rh@Lt@Dv@?p@Cr@M^QPQJc@B_@Cq@K}@]u@QsAa@_@GW?]FaCf@eBr@k@\\Y\\W^_AvBw@vAsAvAiBbAgAd@kAd@m@b@a@b@oCxD{DdGs@fBG\\C`@ApCPvB@b@E`CCzAGp@S~@a@dB[~@w@zAUh@Qb@Il@@z@H|@@p@Gt@Oz@o@xBi@lA}@rBQb@Ol@Kv@QdDUvEKjB?tAHdBE~AWpCg@rBcB~AsAfByG|LaAxAgApBmA`Cg@lAyJfN_BrBoCvCuArAy@~@o@hAuAzA]b@k@dAU\\aCbC{D`EoD|CkA|@mApAwGtFa@VWRmBbCcCxCYXSH_@Da@B_@JULWT_@d@MX_@j@M\\]j@kB`Bu@h@a@v@yAhDsAxBq@r@qKjJ{A~AEFWr@_@pAWhA]hBMb@IXELCHIV]`AiAvBUZ[VQPsAz@qAv@}@h@[Lg@PYD_@?iBUyFaByBS}@G{@I}B?{EGi@?{E\\cAVaAf@cBdAmDzAsEjBk@XuAX[F[Dk@B[A]A[C[Ew@OC?}@Sm@OiCsAiBeAEESSOOwBuBYWa@_@_@g@Yq@y@sCYqAEe@Ce@@cAFmAJoABiAEaASy@[o@Ya@s@i@w@[_@OYCq@D_@Bk@@eAJkBJsAJcAZA@sGhCw@Ti@J_@Hm@Jq@JSF_@H[Jk@TiAx@sAv@_AZYF{A\\KBoA\\_B`@_@H_@J_Fv@iJvAOBUDsCZk@JoBTWDcCZm@JoATcEj@{DVuDl@yCj@iHx@}Ef@MB}BZI@eHnBmGvBiCn@k@PeD|AOHe@XKDyDzBYPgB|AiA`Aa@ZyAzA]\\{BzDQVMBMBU@SEsBiA]Yg@q@{@uA]o@Ii@O{@QoDMaBU{@aA{B[e@W[c@]cAw@eA{@y@oA{A{Ca@w@k@gAq@o@u@_@MAg@Ke@A]@a@F]Ja@P_@VoClDsAnBeD`FkB|DGJiG`NaFtK_@z@gBxDQV}F~ESTg@PSD]BwECeFA_@?sC?O?Q@mA?m@J[PSVU\\eC|DW`@}@xA[d@U^g@?sDCO?O?e@?]A?oEA}F",
+      "distanceKm": 28.68,
+      "durationMinutes": 34
+    },
+    "details": {
+      "state": "US-WA",
+      "highway": "SR 11",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Chuckanut Drive from Cook Road to Fairhaven",
+      "subtitle": "Samish Bay and the Chuckanut coast",
+      "region": "Northwest Washington",
+      "roadNotes": "Follow posted speed limits through the Chuckanut curves. Watch for cyclists, rockfall and vehicles entering from pullouts. Check WSDOT travel alerts before departure.",
+      "waypoints": [
+        {
+          "lat": 48.508428,
+          "lng": -122.368054
+        },
+        {
+          "lat": 48.617296,
+          "lng": -122.439881
+        },
+        {
+          "lat": 48.71767,
+          "lng": -122.499899
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/washington/chuckanut-drive",
+        "https://apps.wsdot.wa.gov/about/news/2026/permanent-speed-limit-reductions-now-active-sr-11-chuckanut-drive-south-bellingham",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Cook Road at SR 11",
+      "endName": "Old Fairhaven Parkway at 14th Street",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 25
+        },
+        {
+          "distanceKm": 0.249391,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 0.498783,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 0.748174,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 0.997565,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 1.246957,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 1.496348,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 1.745739,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 1.99513,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 2.244522,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 2.493913,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 2.743304,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 2.992696,
+          "elevationFt": 21
+        },
+        {
+          "distanceKm": 3.242087,
+          "elevationFt": 19
+        },
+        {
+          "distanceKm": 3.491478,
+          "elevationFt": 17
+        },
+        {
+          "distanceKm": 3.74087,
+          "elevationFt": 15
+        },
+        {
+          "distanceKm": 3.990261,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 4.239652,
+          "elevationFt": 12
+        },
+        {
+          "distanceKm": 4.489043,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 4.738435,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 4.987826,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 5.237217,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 5.486609,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 5.736,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 5.985391,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 6.234783,
+          "elevationFt": 11
+        },
+        {
+          "distanceKm": 6.484174,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 6.733565,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 6.982957,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 7.232348,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 7.481739,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 7.73113,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 7.980522,
+          "elevationFt": 5
+        },
+        {
+          "distanceKm": 8.229913,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 8.479304,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 8.728696,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 8.978087,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 9.227478,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 9.47687,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 9.726261,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 9.975652,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 10.225043,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 10.474435,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 10.723826,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 10.973217,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 11.222609,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 11.472,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 11.721391,
+          "elevationFt": 45
+        },
+        {
+          "distanceKm": 11.970783,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 12.220174,
+          "elevationFt": 75
+        },
+        {
+          "distanceKm": 12.469565,
+          "elevationFt": 111
+        },
+        {
+          "distanceKm": 12.718957,
+          "elevationFt": 137
+        },
+        {
+          "distanceKm": 12.968348,
+          "elevationFt": 158
+        },
+        {
+          "distanceKm": 13.217739,
+          "elevationFt": 150
+        },
+        {
+          "distanceKm": 13.46713,
+          "elevationFt": 118
+        },
+        {
+          "distanceKm": 13.716522,
+          "elevationFt": 98
+        },
+        {
+          "distanceKm": 13.965913,
+          "elevationFt": 101
+        },
+        {
+          "distanceKm": 14.215304,
+          "elevationFt": 149
+        },
+        {
+          "distanceKm": 14.464696,
+          "elevationFt": 157
+        },
+        {
+          "distanceKm": 14.714087,
+          "elevationFt": 165
+        },
+        {
+          "distanceKm": 14.963478,
+          "elevationFt": 176
+        },
+        {
+          "distanceKm": 15.21287,
+          "elevationFt": 149
+        },
+        {
+          "distanceKm": 15.462261,
+          "elevationFt": 158
+        },
+        {
+          "distanceKm": 15.711652,
+          "elevationFt": 140
+        },
+        {
+          "distanceKm": 15.961043,
+          "elevationFt": 134
+        },
+        {
+          "distanceKm": 16.210435,
+          "elevationFt": 179
+        },
+        {
+          "distanceKm": 16.459826,
+          "elevationFt": 200
+        },
+        {
+          "distanceKm": 16.709217,
+          "elevationFt": 214
+        },
+        {
+          "distanceKm": 16.958609,
+          "elevationFt": 223
+        },
+        {
+          "distanceKm": 17.208,
+          "elevationFt": 206
+        },
+        {
+          "distanceKm": 17.457391,
+          "elevationFt": 181
+        },
+        {
+          "distanceKm": 17.706783,
+          "elevationFt": 184
+        },
+        {
+          "distanceKm": 17.956174,
+          "elevationFt": 179
+        },
+        {
+          "distanceKm": 18.205565,
+          "elevationFt": 212
+        },
+        {
+          "distanceKm": 18.454957,
+          "elevationFt": 224
+        },
+        {
+          "distanceKm": 18.704348,
+          "elevationFt": 196
+        },
+        {
+          "distanceKm": 18.953739,
+          "elevationFt": 194
+        },
+        {
+          "distanceKm": 19.20313,
+          "elevationFt": 179
+        },
+        {
+          "distanceKm": 19.452522,
+          "elevationFt": 180
+        },
+        {
+          "distanceKm": 19.701913,
+          "elevationFt": 164
+        },
+        {
+          "distanceKm": 19.951304,
+          "elevationFt": 134
+        },
+        {
+          "distanceKm": 20.200696,
+          "elevationFt": 135
+        },
+        {
+          "distanceKm": 20.450087,
+          "elevationFt": 165
+        },
+        {
+          "distanceKm": 20.699478,
+          "elevationFt": 209
+        },
+        {
+          "distanceKm": 20.94887,
+          "elevationFt": 243
+        },
+        {
+          "distanceKm": 21.198261,
+          "elevationFt": 231
+        },
+        {
+          "distanceKm": 21.447652,
+          "elevationFt": 240
+        },
+        {
+          "distanceKm": 21.697043,
+          "elevationFt": 223
+        },
+        {
+          "distanceKm": 21.946435,
+          "elevationFt": 176
+        },
+        {
+          "distanceKm": 22.195826,
+          "elevationFt": 148
+        },
+        {
+          "distanceKm": 22.445217,
+          "elevationFt": 120
+        },
+        {
+          "distanceKm": 22.694609,
+          "elevationFt": 109
+        },
+        {
+          "distanceKm": 22.944,
+          "elevationFt": 98
+        },
+        {
+          "distanceKm": 23.193391,
+          "elevationFt": 92
+        },
+        {
+          "distanceKm": 23.442783,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 23.692174,
+          "elevationFt": 107
+        },
+        {
+          "distanceKm": 23.941565,
+          "elevationFt": 134
+        },
+        {
+          "distanceKm": 24.190957,
+          "elevationFt": 142
+        },
+        {
+          "distanceKm": 24.440348,
+          "elevationFt": 170
+        },
+        {
+          "distanceKm": 24.689739,
+          "elevationFt": 206
+        },
+        {
+          "distanceKm": 24.93913,
+          "elevationFt": 234
+        },
+        {
+          "distanceKm": 25.188522,
+          "elevationFt": 224
+        },
+        {
+          "distanceKm": 25.437913,
+          "elevationFt": 193
+        },
+        {
+          "distanceKm": 25.687304,
+          "elevationFt": 162
+        },
+        {
+          "distanceKm": 25.936696,
+          "elevationFt": 122
+        },
+        {
+          "distanceKm": 26.186087,
+          "elevationFt": 95
+        },
+        {
+          "distanceKm": 26.435478,
+          "elevationFt": 73
+        },
+        {
+          "distanceKm": 26.68487,
+          "elevationFt": 116
+        },
+        {
+          "distanceKm": 26.934261,
+          "elevationFt": 170
+        },
+        {
+          "distanceKm": 27.183652,
+          "elevationFt": 177
+        },
+        {
+          "distanceKm": 27.433043,
+          "elevationFt": 125
+        },
+        {
+          "distanceKm": 27.682435,
+          "elevationFt": 95
+        },
+        {
+          "distanceKm": 27.931826,
+          "elevationFt": 102
+        },
+        {
+          "distanceKm": 28.181217,
+          "elevationFt": 110
+        },
+        {
+          "distanceKm": 28.430609,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 28.68,
+          "elevationFt": 106
+        }
+      ]
+    }
+  }
+]

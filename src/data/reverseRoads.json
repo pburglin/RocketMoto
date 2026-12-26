@@ -2148,5 +2148,42 @@
       "distanceKm": 53.25,
       "durationMinutes": 38
     }
+  },
+  {
+    "title": "Columbia River Gorge from Carson to Maryhill on SR 14",
+    "waypoints": [
+      {
+        "lat": 45.71549,
+        "lng": -121.82678
+      },
+      {
+        "lat": 45.722103,
+        "lng": -121.481587
+      },
+      {
+        "lat": 45.690549,
+        "lng": -120.837866
+      }
+    ],
+    "hash": "5f3800d4c3df31bba830f3f20caf91339b213116cba409efcc0852b2bb4bb4ad",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 45.690549,
+          "lng": -120.837866
+        },
+        {
+          "lat": 45.722103,
+          "lng": -121.481587
+        },
+        {
+          "lat": 45.71549,
+          "lng": -121.82678
+        }
+      ],
+      "polyline": "}|zuGtcp`VnBjGb@rArh@|cBtKj^lEvN~A~F~A~FtDvNrB|H`@|AnC`Md@dCjD`RxApFdFbMdFtLxDfJdE`JzAlDpGrOxGbPfHxQp@vCd@pDz_@|mDXzCEnCWxAe@~Aq@tA{AdAqATcBGwCg@eB?y@XgA`A}ChFw@dBa@zAKdB?zCFrBDbAXpBfBlIP~BCbB[xBm@pByC`Ig@`C[hCa@hDg@dFK`D@vCTjDjAbJVtA\\hAnAvBfBvDbAlDhAzFr@`ClChFt@zBj@hDHhBAxB?f@i@fJ?f@?p@ArC?\\E`AMt@g@hBGj@Gt@?t@Dp@z@xFDf@?|@GhBW~CI|@GzAAlA@x@FhE@n@@dE?^EfDk@pb@_@lWGdEQpNKpGAb@MlJk@`^O~KJdCX~Bz@tCzA`Ez@|DZvDDdCSrMUzDkAvIe@rIe@tDaC~KQfBMzB?nK?zRE~AMrCUdEcAhQqAtTOtFGzVFzD\\bFlG|q@N`BNpDCrMLxCh@xChBjHf@zBb@fDXnCnKzdAfAdKvAnNzA|NxEje@z@dIjA`LLbBD|@DnA?`AAv@Ct@MjAOnAKn@kBtIUrAK~@IfAChA?pABx@Dl@Df@Hf@Lp@TlAXfAhF|R~HvYbB~EjCvGhEtJdIlRbAzBvA`DhBpE`BxDv@rBlAvDTz@HX\\rAJf@Lz@Hn@Dl@Bx@BbA?~@AbAUpLa@vOYzD_@fEWhDE~ABbBJjB\\vBj@`Db@pCZjDFzEOzEe@fG}@hMi@vGcApMu@lKk@rJIxDKvWAbEAfd@?LEtL?fC?fCBlAD|AJbB|Czb@h@nHJ|BBf@NlEH~JRr[NtS^tk@NlT@dC?|AE|AG`BGhAEd@C`@SbBQpAWzAUxAg@dBw@~BuAbDeA`Bm@z@{DlE}FtGuGjHA@yDbEmBxBuAzAgHzHw@z@_FpFy@~@a@d@c@h@i@t@k@`A}@dB{@hBiOr]mAzB_@f@eB|B[`@YZmAjA{ArA{DbCqCbBsBnBiBnCoBxCgCnCuHxHcCnDuBtDkDfIkB`GmAdFaAvFq@hF}Elb@kF|d@eFl_@Ij@mBnMUbB_DrUq@zEi@tCs@rCiC|I{CbLaAlE_A|Es@rFkDhVk@vDw@rHo@vHm@vFc@zCk@pCeBdG}A|Fi@tCUbCCTG|@GbBQ~PKvE_@bFi@hDq@jCy@pDYfAuAhGo@`Ck@`BaAfBiBnCyArAmBbBoBjB_@`@Y\\UVm@x@oAnBa@t@]r@Yf@[n@Sh@m@`Bo@nBSn@]dA{@nCg@`BmAtDSn@eBhFQj@sBhFaA~By@rBSf@i@rAi@pAqA`Dk@tA{@tBgArCo@bBaBvCuAzBkEtEuCpDcAdB{@rBeBtEiAhEy@~CgA|Cw@xAkF~JkAtD[pAWjASlAQjA[pE[rISrFUtEOdFEzA?~@?r@@r@DtAJrBJvBD`B?pBCvAI`DIzC[xIStGKvEA^IvBOxBI|@QhAEXKf@YrA_AzDYpAY`BSrAK`AOzAQbCIdA[lEYhD[zCY|B[dCiAlHuB`NwA`J]bB_@`BiA|D_@vA[pAUpAU`BShBK~AEvAA`A?`A@jADvAFvAHhATjBh@xD~@tG|@nGTbBV~A\\tBl@tCdApEn@pCb@nB`@rB\\pBZxBTpBPzBPvBP|DF|AB~B?hACtCCbBCpBIxAQzCQbBY~CeA|I{@hHa@rD]lCS~AYnCMpAEr@Cx@CrA?hA?n@?l@B|@JfBF~@Jx@Ff@Jx@NbATjA^tAZhAj@zA`@~@h@dA^l@V`@p@z@~@jApFrG`@j@z@jA`@p@`@n@f@~@|FbLhBxCrAzBxAhCvAbCrAhCrHjP`CfF`BnDn@lBVv@XpARtANnALzAB|A@v@?~@CjAGhAKrAMbA]pBi@`C[lAq@lCg@~BQbAKx@Ed@K`AE|@Cx@AlB@jAHhBN|BVnD\\jEHbBB`A@x@@bAAfAGdBW~GUfFOnCK|CG|DGpKLnO@nSChBOfE[jDc@tC}@fEm@pCe@jBi@fBq@~AuArCgAxBo@vAk@fByD~No@|Cg@tCmA|H]lCk@rC_AnDaA~D{BzKeCfMYrAAFaBvG{CdLyAfF{BjIm@~Bm@xB_AvCmE|Oy@rBOPeCpFcAdCyA~EqAvEYhAMTKXCNEHIFE@GDCFCJ?J@JDHANERaAjDmApEgAbEIZK^_AhDIVI^Wz@g@lBENK\\w@zCK\\_@tAQh@Sx@ELCJIR}@xBc@|@c@z@sHpMy@xAEHu@pAc@v@KNc@x@s@tAUh@m@dB[dAk@xBgAjEw@lCkDfJiApEmA`Fc@xBW~AGXmAnKqAdLQ`B]|CYbCe@rEQnB{@tHM`Aa@vC]bC[|Ba@|B]fDIvAIpFCj@Eh@YxCkAjLcArKcAfJeArL_AbLOhC]hIA`B@zGA|GDfD@xBEfBKdBIpAObB[nBa@hBg@pCQfAu@xESjAO`AU|Ag@tFOrBUnDWlEG|AC`BGjDE~DAnBBnBFrBLzBh@rJ^zJ^~J`@vJt@bSLrCLvCXfHVxGDjALbDH`BHfC@N@RD~@Dz@Hv@HbANlAbApHb@`DLr@\\rCd@pCJj@Lb@Rn@Th@T^`@r@TVRTRN`At@`Bt@nAf@XJXNj@b@RPVXl@x@JPLTN`@R`@FRHTNn@FZF^Db@Fd@Dr@Bv@DbC@bABpABvCD~CDpBDdB@TFlADnAFrAL|B^|FVpCBJRvBd@lE@RjBlPvAjVx@pNh@hJHfAJbAJz@\\hBRnALxADhA@t@?t@Ez@I|AE~AExAA`B]vn@?nA?|@@z@BzAJzCJbEFdB@R@ZBz@?d@?d@Ej@Gj@Kn@Ot@Op@Oh@e@vAWfAQbAMpAGrAD|CJbB^tBXdAJVZv@vClFfCzEHPhArCj@fBj@nBPv@R|@Lx@\\vDt@~Hz@tFjArElBdG`A~Bd@z@h@x@dD|E|LnQtApBnBfEh@`Bh@dBXfA^hBZpBZfDNvCT|ITvITnINvHJ`H@|DIpD[`Kg@rH]pEgA`NuAfPo@xHEr@MbBMlCExC?xDHnDRtDZ`E\\|C^bCd@xCx@~Dx@bDr@fCx@vCPj@|AxGl@rD\\tCXrDFfEOrEc@jEw@hEmBrHG^e@hC[nBKlAMlCCnBA|BHrBTfDZvC^hBj@|Bp@vBx@fBtFrLvFzLdDnH~@zCx@lDr@fF`AvIRxAZvBx@xDbAdE`BnGvS`z@XxA^pB\\bCVdCRjCL~CDtE?l@BnAPlJFbBNjGb@nV?nFGtCGlAG|@]xD_BvNo@jGQlCQhEGtDAjED~BHlAJbAt@zGr@fIxAnRNjCBpA?rACrAKnAKjAQpAk@lCq@hCkAfC_BvBgBlBuA`EgDlKmA~E_@`CChE?|@?h[Cd\\W~Hm@lEkAnEoAtDeAnBuAzBmA|AaBlBeDfE{A~BoAlC_AdCaAvCq@lCoDfPkAnFo@vCg@tBk@fCiDrOYpAeCdLkAzEcAxEo@xCYnAq@bDaD~NoAbGyF|UyCtMI`@Id@QzAi@dFY~DIbEDdEVvIP|CX|CZpCLvBDzBAzBIxBSvBgAbK[rDKtDq@l_@?bB@zAF~AHzA@NJ~@TjAZhA^bAb@|@zBfDVj@FRJXNn@Jr@Ft@Dt@?t@E`AGh@Kr@On@u@lCIb@If@Cf@Cf@@h@Bf@Df@Hd@f@nCHp@Dx@?j@Ar@KjBE`AA`AB`AF~@J~@",
+      "distanceKm": 84.67,
+      "durationMinutes": 72
+    }
   }
 ]
