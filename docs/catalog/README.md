@@ -1018,3 +1018,11 @@ Pin Center Street at 300 East, remove the Brian Head side road and end at the US
 #### UDOT follow-up on SR 143 and SR 14
 
 Compare [UDOT ALRS](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) WGS84 records 0143PM (1155) and 0014PM (1151) using scripts/catalog-bends.mjs. On SR 143 the paired bends at 16.5557 and 16.7106 km from Parowan match within 0.6 and 1.7 m respectively. Track and centerline heading changes are 124.1°/124.1° and 132.6°/134.6°. The reviewed section spans 16.4 to 16.9 km from Parowan, mirrored from Panguitch. Exclude the 25.7558 km turn at the SR 148 junction from the pair. SR 14 had no corresponding agency bend with these settings.
+
+### Huntington Canyon to the Wasatch Plateau · December 25, 2026
+
+[Reviewed SR 31 ride](utah-sr31.json). [Best Biking Roads](https://www.bestbikingroads.com/motorcycle-roads/united-states/routes/utah) lists UT31 Huntington Canyon. [Recreation.gov](https://www.recreation.gov/camping/gateways/13704) confirms the corridor and [Visit Utah](https://www.visitutah.com/getmedia/3ff4e10f-f3ac-416a-a2c1-5ed923c17102/Scenic-Byway-ADA.pdf#page=31) identifies the paved plateau crossing.
+
+Hold the Fairview approach. OSRM used an unnamed 421.6 m segment near SR 264, up to 124 m from [UDOT ALRS](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0) 0031PM (2465). Adding highway pins introduced a U-turn. The reviewed climb from Huntington stops before the discrepancy. All 3,127 samples matched the agency line within 9.1 m. Three zero-offset pins and 1,450 identical vertices in reverse order, 62.51 km, no off-highway steps or overlap flags against 448 public tracks at 350 m. No parking or turnaround implied.
+
+Checked two Commons photos within 10 m of the track, a public-domain Forest Service canyon view and Braddah n8’s Huntington power plant under CC BY-SA 4.0. Zoom 13 terrain estimates peak at 9,791 ft across 252 samples. Difficulty unverified.
