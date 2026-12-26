@@ -41,3 +41,7 @@ Compared OSRM full tracks against [Census secondary roads](https://tigerweb.geo.
 All six directional checks reported zero waypoint offset, U-turns, repeated exact undirected edges or flagged corridors against 552 live tracks. Check [INDOT restrictions](https://www.in.gov/indot/travel-conditions/restrictionsclosings/) before departure.
 
 Rank 1 held for secondary review. OSRM stays on SR 450 but the federal centerline diverges by up to 481 m between km 25.79 and 27.39. Check independent highway geometry before accepting this section.
+
+### White River review · December 26, 2026
+
+Rank 1 cleared after comparison with [FHWA 2024 HPMS](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0). Query STATE_ID 18 and ROUTE_ID prefix 9000000450 in the envelope -86.82,38.67,-86.51,38.87 returned 672 records without truncation. Maximum offset 8.54 m over 1,996 samples in each direction, including the stretch where Census geometry diverged. The layer identifies 1,980 samples as asphalt (2) and 16 as continuously reinforced concrete (5). Both are paved. Exact reverse, 39.898 km, 1,046 points, 161 terrain samples, no repeated edges, U-turns or corridor flags against 555 public geometries. The ride ends at the US 50/150 junction before downtown Shoals.
