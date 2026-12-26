@@ -465,7 +465,9 @@ test('RM-001 and RM-002 combined reviewed catalog preserves route details and un
           ? credit.licenseUrl
           : credit.licenseUrl.replace(/\/+$/, '') + '/'
         : credit.sourceUrl;
-      const suffix = ` — ${credit.author}, Wikimedia Commons • ${credit.license} ${link}`;
+      const author = credit.author ? credit.author + ", " : "";
+      assert.doesNotMatch(caption, /— (null|undefined),/);
+      const suffix = ` — ${author}Wikimedia Commons • ${credit.license} ${link}`;
       assert.ok(caption.endsWith(suffix) && caption.slice(0, -suffix.length).trim(), caption);
     }
   }
