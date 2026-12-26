@@ -39,3 +39,7 @@ Use full OSRM driving polyline5 with steps for the ordered waypoints in each lin
 - [Cape Ann](../massachusetts-annma.json) uses the Gloucester and Rockport coastal portion of the [New England Riders tour](https://www.newenglandriders.org/route/cape-ann-north-shore-ride/). It excludes the longer inland dirt links and paid attractions. Starting at Route 128 and 127A and removing the Route 133 anchor eliminated backtracking. A Route 127 anchor at -70.653518,42.677939 avoids the Langsford Street shortcut. The final loop includes Washington Street and the Route 128 rotaries. Forward 25.66 km and reverse 25.50 km. No percentage breakdown inferred for the entire loop.
 
 Maximum snap 1.89 m across all three. No U-turns, repeated edges or duplicate flags against 602 full tracks in either direction at 350 m. Terrain profiles retained with 117, 47 and 104 samples respectively. Junctions are routing anchors. Parking is separate.
+
+## Greylock seasonal hold · December 26, 2026
+
+The [state reservation](https://www.mass.gov/locations/mount-greylock-state-reservation) lists May 16 through October 30 for the 2026 summit auto road season. The [rider route](https://www.newenglandriders.org/route/greylock-mountain-rd-rockwell-rd/) crosses the summit. Keep rank 2 unpublished during winter and verify the next season and both gates before release.
