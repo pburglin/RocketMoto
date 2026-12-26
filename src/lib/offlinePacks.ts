@@ -1,4 +1,5 @@
 import { IGN_ELEVATION_SOURCE } from './terrainEstimate.ts';
+import { trackReturnNotice } from './trackReturnNotice.ts';
 import { reviewedRoadGuidance } from './roadGuidance.ts';
 import { haversineKm } from './geo.ts';
 import {
@@ -268,11 +269,14 @@ export function buildOfflineRoutePackage(params: {
       ? ONE_WAY_ROUTE_WARNING
       : '';
   const guidance = reviewedRoadGuidance(route);
+  const returnNotice = effectiveSource === 'waypoints_fallback' ? '' : trackReturnNotice(resolvedTrack, guidance?.text);
+  const withoutReturnNotice = (text: string) => returnNotice ? text?.replaceAll(returnNotice, '').trim() : text;
+  const roadNotes = guidance ? [route.roadNotes, guidance.text].filter(Boolean).join('\n\n') : route.roadNotes;
   const gpxGuidance = guidance && !route.description?.includes(guidance.text) ? guidance.text : '';
   const technicalGpx = formatTechnicalSectionsForGpx(params.provenance);
   const gpxTechnical = technicalGpx && !route.description?.includes(technicalGpx) ? technicalGpx : '';
   const gpxXml = buildGpxTrackXml(
-    { ...route, description: [trackWarning, gpxOneWay, gpxGuidance, route.description, gpxTechnical, warning].filter(Boolean).join(' ') },
+    { ...route, description: [returnNotice, trackWarning, gpxOneWay, gpxGuidance, withoutReturnNotice(route.description), gpxTechnical, warning].filter(Boolean).join(' ') },
     resolvedTrack,
     waypoints,
     { isEstimate: trail && pathStatus === 'approximate_corridor' && !warning && !trackWarning },
@@ -367,7 +371,7 @@ export function buildOfflineRoutePackage(params: {
     ...(terrainSource ? { terrainSource } : {}),
     elevationGainFt: route.elevationGainFt,
     peakElevationFt: route.peakElevationFt,
-    roadNotes: guidance ? [route.roadNotes, guidance.text].filter(Boolean).join('\n\n') : route.roadNotes,
+    roadNotes: returnNotice ? [returnNotice, withoutReturnNotice(roadNotes)].filter(Boolean).join('\n\n') : roadNotes,
     pathStatus,
     trackSource: effectiveSource,
     alignmentChecked: effectiveSource === 'saved_road',

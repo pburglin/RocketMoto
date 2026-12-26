@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { buildOfflineRoutePackage } from '../src/lib/offlinePacks.ts';
+import type { RouteItem } from '../src/types.ts';
 
 const script = readFileSync('public/offline.html', 'utf8').match(/<script>([\s\S]*?)<\/script>/)![1];
 class Element {
@@ -65,5 +67,39 @@ test('RM-301: guidance first appears once and malformed or mismatched items cann
   for (const override of [{ source: 'official' }, { source: undefined }, { source: 'other' },
     { id: 'guidance-other' }, { id: ['guidance-rim'] }, { reportedAt: 'bad' }]) {
     assert.doesNotMatch(renderCard([generic, { ...guidance, ...override }]).text(), /North Rim closed/);
+  }
+});
+
+test('RM-003/301: only resolved tracks lead offline notes and GPX with one return notice in either direction', () => {
+  const spur = Array.from({ length: 8 }, (_, i) => ({ lat: 35 + i * 0.002, lng: -112 }));
+  const track = [
+    { lat: 35, lng: -112.004 }, ...spur, ...spur.slice(0, -1).reverse(), { lat: 35, lng: -111.996 },
+  ];
+  for (const trackPoints of [track, [...track].reverse()]) {
+    const route: RouteItem = {
+      id: 'spur', stageNumber: '01', title: 'Spur', shortTitle: 'Spur', subtitle: '', region: 'Arizona',
+      description: 'Scenic ride.', roadNotes: 'Watch for gravel.', surface: 'paved', difficulty: 'Technical',
+      elevationGainFt: 100, peakElevationFt: 5000, distanceKm: 3.8, durationMinutes: 10,
+      waypoints: trackPoints, startPoint: trackPoints[0], endPoint: trackPoints[trackPoints.length - 1],
+      heroImage: '', heroObjectPosition: '', tags: [], createdBy: 'public-author',
+      createdAt: '2026-01-01T00:00:00Z', baseUpvotes: 0, baseDownvotes: 0,
+    };
+    for (const trackSource of ['saved_road', 'preserved_gpx'] as const) {
+      const pack = buildOfflineRoutePackage({ route, trackPoints, trackSource });
+      assert.equal(pack.trackSource, trackSource);
+      assert.match(pack.roadNotes, /^This track doubles back/);
+      assert.ok(pack.roadNotes.endsWith(route.roadNotes));
+      assert.match(pack.gpxXml, /<desc>This track doubles back/);
+      assert.ok(pack.gpxXml.includes(route.description));
+      const repeated = buildOfflineRoutePackage({
+        route: { ...route, roadNotes: pack.roadNotes, description: pack.roadNotes },
+        trackPoints, trackSource,
+      });
+      assert.equal(repeated.roadNotes, pack.roadNotes);
+      assert.equal(repeated.gpxXml.match(/This track doubles back/g)?.length, 1);
+    }
+    const fallback = buildOfflineRoutePackage({ route, trackPoints, trackSource: 'waypoints_fallback' });
+    assert.equal(fallback.roadNotes, route.roadNotes);
+    assert.doesNotMatch(fallback.gpxXml, /This track doubles back/);
   }
 });

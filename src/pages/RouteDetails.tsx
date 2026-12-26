@@ -67,6 +67,7 @@ import {
   loadTechnicalFallback,
   type ResolvedTechnicalFallback,
 } from '../lib/technicalFallback';
+import { trackReturnNotice } from '../lib/trackReturnNotice';
 import { reviewedRoadGuidance } from '../lib/roadGuidance';
 import { resolveReviewedMapPins } from '../lib/reviewedMapPins';
 import { buildRideBriefing } from '../lib/rideBriefing';
@@ -670,6 +671,14 @@ export function RouteDetails() {
     };
   }, [trackReady, loadedTrack, calculatedRoad, displayProvenance, reversed]);
 
+  const guidance = displayRoute ? reviewedRoadGuidance(displayRoute) : null;
+  const returnNotice = useMemo(() => {
+    if (!trackReady) return '';
+    const original = displayProvenance.preservedTrack;
+    const points = original && original.length >= 2 ? original : displayRoad?.geometry;
+    return points ? trackReturnNotice(points, guidance?.text, distanceUnit) : '';
+  }, [trackReady, displayProvenance.preservedTrack, displayRoad, guidance?.text, distanceUnit]);
+
   const memoizedConfidence = useMemo(
     () => (route ? assessRouteConfidence(route, calculatedRoad?.geometry, provenance, distanceUnit) : null),
     [route, calculatedRoad?.geometry, provenance, distanceUnit],
@@ -743,7 +752,6 @@ export function RouteDetails() {
 
   const activeRoute = displayRoute ?? route;
   const stats = getRouteStats(route);
-  const guidance = reviewedRoadGuidance(activeRoute);
   const creator = state.users.find((u) => u.id === route.createdBy);
   const isAuthor = activeUser?.id === route.createdBy;
   const comments = state.comments.filter((c) => c.routeId === route.id);
@@ -817,7 +825,7 @@ export function RouteDetails() {
     : !hasPreservedGpx && !hasSavedRoadTrack
       ? 'The GPX is an estimate. Straight lines connect the waypoints.'
       : undefined;
-  const advisories = [reversed ? reversedWarningText : '', guidanceText].filter(Boolean);
+  const advisories = [reversed ? reversedWarningText : '', guidanceText, returnNotice].filter(Boolean);
   const navigationWarning = [...advisories, baseNavigationWarning].filter(Boolean).join(' ') || undefined;
 
   const handleDownloadGpx = () => {
@@ -1034,13 +1042,14 @@ export function RouteDetails() {
                 </p>
               )}
 
-              {(normalizedRoadNotes || guidance) && (
+              {(normalizedRoadNotes || guidance || returnNotice) && (
                 <div className="notice notice-warn" style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
                   <AlertTriangle size={17} style={{ flexShrink: 0, marginTop: 2, color: 'var(--accent)' }} aria-hidden="true" />
                   <div className="detail-wrap">
                     <strong style={{ color: 'var(--ink)', display: 'block', marginBottom: '0.2rem' }}>
                       Road guidance notice
                     </strong>
+                    {returnNotice && <p>{returnNotice}</p>}
                     {normalizedRoadNotes && <span>{normalizedRoadNotes}</span>}
                     {guidance && (
                       <>

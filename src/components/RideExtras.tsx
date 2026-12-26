@@ -89,6 +89,7 @@ import {
   type OfflineRoutePackage,
   type OfflineStorageSummary,
 } from '../lib/offlinePacks';
+import { trackReturnNotice } from '../lib/trackReturnNotice';
 import { reviewedRoadGuidance } from '../lib/roadGuidance';
 import {
   filterPublicConditionsForOfflinePack,
@@ -1877,7 +1878,10 @@ export function RideExtras({
       };
     }
     const guidance = reviewedRoadGuidance(route);
-    const liveText = [route.roadNotes, guidance?.text]
+    const returnNotice = !useSavedPack && !resolvedTrack.isFallback
+      ? trackReturnNotice(rideTrack, guidance?.text, distanceUnit)
+      : '';
+    const liveText = [returnNotice, route.roadNotes, guidance?.text]
       .filter((part): part is string => typeof part === 'string' && part.trim().length > 0)
       .join('\n\n')
       .trim();
@@ -1886,7 +1890,7 @@ export function RideExtras({
       heading: 'Road guidance',
       ...splitRideGuidance(liveText),
     };
-  }, [rideModeOpen, useSavedPack, currentSavedPack, route]);
+  }, [rideModeOpen, useSavedPack, currentSavedPack, route, rideTrack, resolvedTrack.isFallback, distanceUnit]);
 
   const rideProgress = useMemo(
     () =>
