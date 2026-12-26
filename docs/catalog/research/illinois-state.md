@@ -45,3 +45,7 @@ Reproduction inputs for each row, in shortlist order.
 - rockriver `-89.104569,42.251278;-89.282016,42.125652;-89.333198,42.006124;-89.482283,41.842644`
 - alton `-90.191422,38.891026;-90.431,38.969812;-90.543335,38.971713`
 - starved `-88.362765,41.675318;-88.80983,41.350471;-88.841552,41.343719;-88.867703,41.327516;-89.010059,41.31335`
+
+Released ranks 1, 2 and 3 on main 91041ad. The Blackjack start is on the road south of Galena. Terrain samples retained in rank order were 189, 260 and 136. Rider accounts linked above document the road corridors. Consult [IDOT closures](https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html) before departure. No current opening guarantee or surface percentages inferred.
+
+Rank 5 remains on hold. Forcing a shared waypoint on the westbound side of East Norris Drive removed the Green Street shortcut but introduced two U-turns on return. A third appeared by Douglas Street near Oswego. Reject this variant and check divided carriageways separately.
