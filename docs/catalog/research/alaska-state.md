@@ -30,3 +30,23 @@ Exclude Trail Creek, Lost Creek and Soda Lake in the Nabesna District. [NPS proh
 [brit]: https://ridermagazine.com/the-final-frontier-how-alaska-stole-this-british-riders-heart/
 [tour]: https://motoquest.com/motorcycle-tours/best-of-alaska-motorcycle-tour/
 [blm]: https://www.blm.gov/visit/white-mountains/trail-update
+
+## Highway alignment review · December 26
+
+Compared full OSRM driving polyline5 routes in both directions to [Alaska DOT&PF Road_Surface](https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22) using the named highway, WGS84 GeoJSON, Pavement_Desc and scripts/audit-surface.mjs. Each sample matched asphalt within 20 m. No forward corridor flagged against 484 complete public tracks at 350 m tolerance. These checks establish alignment, not current road conditions.
+
+| Highway and DOT route | Snapped start → end (longitude, latitude) | Forward / return km | Samples each way | Max separation m, forward / return | Forward SHA-256 prefix |
+|---|---|---|---:|---|---|
+| Glenn 1060000I000 | -149.120574,61.628272 → -145.475455,62.107834 | 221.553 / 221.553 | 11041 | 11.68 / 11.68 | 4feb91aa61379320 |
+| Richardson 1100000I000 | -145.475467,62.107855 → -146.343904,61.131296 | 188.9523 / 188.9523 | 9423 | 12.99 / 12.99 | 22689f93efab4c7f |
+| Seward 1020000X000 | -149.825606,61.070477 → -149.441200,60.120117 | 183.7725 / 183.7728 | 9165 | 17.17 / 17.17 | 82b478f2a8b10a8c |
+| Sterling 1000000X000 | -149.819990,60.490145 → -151.520574,59.639867 | 195.8028 / 195.7956 | 9763 | 11.94 / 12.48 | 9ca2b1036ed06aa9 |
+
+Reject the Glenn start at -149.118342,61.609696. The return passed it on the divided section and turned twice via West Bogard Road. The replacement at the northern Palmer junction removes that detour and ends exactly at the Richardson junction. Glenn and Richardson now reverse exactly. Seward and Sterling need separately stored returns. Confirm endpoints, alerts and motorcycle evidence before import.
+
+Visually reviewed Commons candidates, in route order. Retain attribution and license URLs at import. Scenic subjects do not imply a public stop.
+
+- Glenn. Eric Kilby, [Matanuska River](https://commons.wikimedia.org/?curid=136462581) and [Lion Head](https://commons.wikimedia.org/?curid=136432969), both CC BY-SA 2.0.
+- Richardson. OKJaguar, [Worthington Glacier](https://commons.wikimedia.org/?curid=178358333), CC BY 4.0. QuizzicalEyebrow, [Kaden Lake](https://commons.wikimedia.org/?curid=154320219), CC BY-SA 4.0.
+- Seward. Enrico Blasutto, [Turnagain Arm](https://commons.wikimedia.org/?curid=75247813), CC BY-SA 4.0. Craig Talbert, [Trail Creek](https://commons.wikimedia.org/?curid=78492486), CC BY 2.0.
+- Sterling. Boyd Dwyer, [Ninilchik church](https://commons.wikimedia.org/?curid=54497431), CC BY-SA 2.0. guppy18, [Homer](https://commons.wikimedia.org/?curid=48508706), CC BY-SA 3.0.
