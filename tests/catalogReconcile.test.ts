@@ -432,10 +432,13 @@ test('both catalog checks restrict northern Arizona ride reports to reviewed art
   }
 });
 
-test('Arkansas Tourism evidence accepts only the reviewed Diamond Run map on Drive', () => {
+test('Arkansas Tourism evidence accepts only the reviewed motorcycle maps on Drive', () => {
   const map = 'https://drive.google.com/open?id=1ZiUB4supIbfiA7tlPmO2R9jWonS8zESF&usp=sharing';
   for (const check of [hasRiderSource, hasValidatorRiderSource]) {
     assert.equal(check([map]), true);
+    const spring = 'https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak&usp=sharing';
+    assert.equal(check([spring]), true);
+    assert.equal(check([spring.replace('id=1', 'id=2')]), false);
     assert.equal(check([map.replace('id=1', 'id=2')]), false);
     assert.equal(check([map + '&other=1']), false);
     assert.equal(check(['https://drive.google.com/']), false);

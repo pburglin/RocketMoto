@@ -191,6 +191,7 @@ const expectedBatches = {
   'utah-sr279.json': { routes: 1, photos: 2, tags: 3 },
   'utah-sr46.json': { routes: 1, photos: 2, tags: 3 },
   'utah-sr313.json': { routes: 1, photos: 2, tags: 3 },
+  'arkansas-spring.json': { routes: 1, photos: 2, tags: 3 },
   'oregon-or34.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-us60-east.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-tonalea.json': { routes: 1, photos: 2, tags: 3 },

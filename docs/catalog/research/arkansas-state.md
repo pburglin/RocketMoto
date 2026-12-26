@@ -103,3 +103,15 @@ Both OSRM directions matched across 1,037 vertices. All 2,154 samples fell withi
 The [Arkansas motorcycle guide](https://www.arkansas.com/experiences/discover/all-experiences/motorcycling) links the [Diamond Run map](https://drive.google.com/open?id=1ZiUB4supIbfiA7tlPmO2R9jWonS8zESF&usp=sharing). Both import checks recognize only that specific Drive link as motorcycle evidence. The 49.86 km ride covers the Washington side trip from Murfreesboro via Nashville and Ozan. Of 585 independently routed vertices, 582 fell within 25 m of the published tour. The final three extend to the US 278 / AR 195 junction documented by the [state park guide](https://www.arkansasstateparks.com/sites/default/files/2025-10/oldwashgroupguide.pdf), at most 77 m beyond the mapped turn. The track stops on the public road. Follow posted directions for visitor parking.
 
 Both directions matched vertex for vertex. ARDOT AR 27 and US 278 main lanes covered all 2,496 samples within 5.03 m (9 asphalt, 11 reinforced concrete and 2,476 asphalt overlay). No corridor flags against 481 public rides. Verified 201 terrain samples and two Valis55 Commons photos of the Royston House and Pike County Courthouse.
+
+## Spring River to Greers Ferry Lake
+
+The [motorcycle guide](https://www.arkansas.com/experiences/discover/all-experiences/motorcycling) links the [Hardy to Shirley tour](https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak&usp=sharing). Only reviewed map URLs qualify as Drive evidence. An initial automatic trace retraced US 63. Another used Larkin Road and County Road 15. Retained the Mammoth Spring, AR 289, AR 56 and Brockwell pins to stay on the highway. Of 3,992 outbound vertices, 3,902 were within 25 m of the guide map. The largest deviation (803 m) occurs in Mountain View where the ride stays on the numbered route.
+
+- Outbound 228.05 km, 230 minutes. Of 11,404 samples, one exceeded 25 m from ARDOT main lanes. The 30.94 m offset at 36.236149, -91.600128 follows the paved turn lane to US 167 at Ash Flat.
+- Return 227.99 km, 230 minutes, 3,999 vertices. All 11,401 samples within 25 m of ARDOT main lanes. Checked separate lanes at Hardy, Ash Flat and Brockwell against [Esri imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer). Use the separately routed return for GPX.
+- No corridor flags against 482 live tracks. Verified 914 terrain samples and licensed landscape images of Greers Ferry Lake and the AR 289 bridge over English Creek.
+
+## Great River Road review
+
+The tourism page links a map titled [Great River Off-Road Ride](https://drive.google.com/open?id=178BrGsANHP3t-fDCAmqYGAGcg9oVr8VF). A first screen found long runs beyond 60 m of state highway main lanes near the start and finish. Do not infer motorcycle access or surface from the tour title. Verify local roads and land manager restrictions before import.
