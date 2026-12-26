@@ -3023,5 +3023,87 @@
       "distanceKm": 74.25,
       "durationMinutes": 69
     }
+  },
+  {
+    "title": "Great River Road from Alton to Pere Marquette",
+    "waypoints": [
+      {
+        "lat": 38.891026,
+        "lng": -90.191422
+      },
+      {
+        "lat": 38.969812,
+        "lng": -90.431
+      },
+      {
+        "lat": 38.971713,
+        "lng": -90.543335
+      }
+    ],
+    "hash": "10a0b04f7f7ab690911191c495a2d812fd7aae9f7af38326c9188fc43738ef42",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 38.971713,
+          "lng": -90.543335
+        },
+        {
+          "lat": 38.969812,
+          "lng": -90.431
+        },
+        {
+          "lat": 38.891026,
+          "lng": -90.191422
+        }
+      ],
+      "polyline": "etzlFzfsgPr@eAfDuEtBwCxAyApBaBp@y@`AqB^uAXkCb@eHVcFB]L}BRwELoDByBAqDI}E?UScI{@eOGoDAq@@{ABgDPsODyEA}DKmBGo@WkBkCgPI{@K_AIgBCkBGgD?IAsBI{LAeAAmBBeGVgEBSt@iF\\eCn@aF\\{DLgEEoCWuFCmBBiAj@kHNqE@{A?YGaBMmA{@{EgBeNu@mI[{Am@sBm@uB[iBW_CMmA_@qAk@}@eC}CwAeCoAwCc@cBYmBI_CLoCPyArAmJVoCHwBCyBw@aIMqDEcME_EQkDO}BEgB?s@?a@T{DHqC?yEBmBBaAV_FHeDC}I?YDkAJeBLyA\\}B|AmGVaBNwALkBD_A?K@{B?}AA_E?aAHkAVkCR{Ab@kD`@eD@IP_Bl@oFJkA@uEAwE?sEAqEAuEBgFBqABy@Cs@EqA?UCsD?wFCyFBqFA{FAkBA{A?k@?{F@}A?}C@oFBc@Fs@FgAJgAJgATcBLs@PcAVeATaAt@aCfA{Cj@_B\\oA\\aBVsAX{ATkBFm@NiBLwCBwCGsESsFS{FOwEEyAAcCBeCD_BHiBL{BPmBXcCRyA|@_FhAgGv@iE`@}BZiBZgCb@mDf@aFv@}I^yCPwAd@qD|@kFvAyI~BmNxAuI|@uE`@uB^uAR}@Vy@fA}D|AeFvByG|BmHtAoExB{GjE_NjB{Fh@kB^oA`@mB^gBr@_EH]Ji@b@eBt@eCp@cBv@iBjAoCjAuC`AsCjAsDrA_EtAcE|AyEtCiJH[nAyDl@kBjAwDrEcNxDcKfFcNdEwLbDsJhDqKhEkN~B}HxAuFjAsE|CyLf@uBp@aDhBkIf@wBxBuIrB{IdCgLtCeNbBkJpDqSrAkHdA_HzAwK|AqLxA}Kb@oDPyBTqEFoCAeEKaKIuGG}Bg@kJq@kKa@cGQiBUcBs@uDQu@iAqEsB{Im@{B[eAo@aBWk@o@wAsAiCmBmEgC}Ic@wCQyAWqDIeDAsCB}AR_EXwCz@mElBsHV}@v@gBpAgCfDiGfA{BlAyCdAsDr@sD^eC^qCPgAReATcAXeAfBoGtIkYh@mBf@oBlA_Fp@uCl@kC|@wDnGkXf@}BReA\\oBLu@`@kDNwAx@gFBKVwATeAVeAV{@`@qAd@oAvAqDp@cBp@qB^qAx@uC^oAz@cCbAqB`GqKdDeHjP_b@`GuNdAuC|GoS`L_[~@_C\\{@n@kArCuFlFcLnIsOhAcChCuGtAuCdDeFr_@}j@lCkENUvAeC`@s@Tc@zBmEfBqDRg@j@mAp@{Av@iBRa@??n@}AlBqEb@eA|AcDnAaC\\m@HOr@oATYBCl@s@Z[\\]^]^[\\Wb@]pAcA~@q@nAaAdCkBTSZ[\\a@hA_BtCkEP[z@wAv@{Ad@cAP[`@_AP_@n@aBRo@Lg@",
+      "distanceKm": 33.61,
+      "durationMinutes": 31
+    }
+  },
+  {
+    "title": "Rock River from Rockford to Dixon",
+    "waypoints": [
+      {
+        "lat": 42.251278,
+        "lng": -89.104569
+      },
+      {
+        "lat": 42.125652,
+        "lng": -89.282016
+      },
+      {
+        "lat": 42.006124,
+        "lng": -89.333198
+      },
+      {
+        "lat": 41.842644,
+        "lng": -89.482283
+      }
+    ],
+    "hash": "2820a2efd5411e629a7024f32c92cce58604a9aaf938511d1e9085a99548dbf9",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.842644,
+          "lng": -89.482283
+        },
+        {
+          "lat": 42.006124,
+          "lng": -89.333198
+        },
+        {
+          "lat": 42.125652,
+          "lng": -89.282016
+        },
+        {
+          "lat": 42.251278,
+          "lng": -89.104569
+        }
+      ],
+      "polyline": "okk~Ff_daPaAaGc@}B_@eC}@aG}@_Gw@oF{@oFAKQ}AEu@AeH?eD?s@AQASEUIYWaAQc@Se@U_@Y_@QMQIUCUAQBQFYPMBMBQ@QAOCOEOKe@m@}M_T{CgEo@s@qCiBsFiEWUqHuG}@eAuBwByCsC{F_GsCeFs@sDgAiJcC_UsBmOwDiQwOym@sNij@WeA[_AY{@a@y@_@q@]e@OQY_@g@g@o@e@k@]o@]cA[o@Km@K_AE{^[md@k@}YSuD{@wByAwCaDoFwKsBcEsFoLuI_Q{BmEsBgCsNcKoHgG}E}D_FyDyEqDyKgJaH{HsC{DmD_E_GyFsFyDuHwDeDcBkKoF{HmDgIkCkNqCwE_AaBYoAQqIy@wBa@{@WgBi@yH_DgFcBaEmAiE}@{EcAch@kJi_@iI{JeCcEkAuNaEyI}BcJ_Ck@K_AQkAS}Bc@cJqAWCKAaHgA}@O{@OiKyAeAMwN{BeGm@kGY{E@oB?WEs@Si@U{BgBuByBgGgIcAy@uB_BkAyAw@yAqBiDm@m@yAuA_BiBs@_B_@iAo@cC]gAi@wAi@iAeCgEW]yE{GeAoBu@gCkBeJmCyMkA_Go@aDQy@]mCo@sTWcGq@gG}AgIOw@_DkPw@gEAGa@sDWqDIaB}AeWk@eFy@uEoAmHyBsLMo@k@kCwAyDeBgC_@[qAiA_Ae@g@UeCm@sBQ}@AgJ|A}AXwCf@c@Ds@Fk@@_@?wBEcEWsH[{@EiBCaBC{IOk@A}KSc\\a@oCEgO[[A[E[I[K]S_@WQSKOOSOWO]M[K]Ic@G_@Ea@A]Ac@?a@@cD?]Cc@E]Ia@M[GUe@c@UQSKWG[EkAA{FI}FGsMO_@AeAAyCEgGKaGCiGKgGEcGGiKOs@Dk@DsAb@gD~@eJxDqBh@mF`BcAf@eExBoF|CcEbBeEfAIB{An@c@Xw@f@kAlAqAjBEFeBpCuBtBwClBaE|@eKt@qWrBcDZgCd@uBhAeBxAcLbJuBhCmB`BiDpCc@NwCrA_FrBuDzAq@NeAD_BAgAI_Dy@gBw@oEwB{DeBiNiHaHuFkEsEoFkHqBcE}CeGy@_BoCkF}CgE_FqEqToSkEgDq@e@y@i@qBcAcFsBeC{@}@Ug@I_AKaAA{@@oAL{@Nq@TqAf@kD|AiBl@cCf@yAVkAJqBH_G?kHBeCG{C_@oCq@}Ao@mAk@_CmAeEwB}Am@w@SeDq@iEMoCg@_Bo@oEuBqXuL{DwBsBkB}ByCeAoC[aAm@eBY}@iCgJmAiD{AoF}BoHwCeHgDgGaFoIsHeM{AeCuDkGaGkJcAgBk@gASk@Y{@Q}@SsA[}EUaDKw@Ig@Oq@Sq@So@_@y@mAqBs@cAo@}@uAgBq@u@qAmAcA_A_Aw@wAeAa@Ue@[cBsAuAeBo@_AeA}AcCsDmBiC}D_Gk@w@oC{DiAyA{@cAo@y@m@}@q@{@}@gAcDmDwRwSc@g@]g@c@q@_@w@Uk@Si@YaAMm@YwAMiAKoAAmB?m@@y@DyADuA^yK\\qKN{EJqDNcGLaGFgDBoD@uHA}BA}DA{AAkA?s@C}A?]AcAA{A?ECqB?a@?G?i@Aw@AwACqDC_CAgCE_GCeCCcECgDAqAAgAAgDC_DEaFG}AEe@Gc@Im@Ki@Ok@Uw@Wq@]o@[e@a@i@c@c@eA{@SO}@q@sCsBqEeDeDsA{HkCi@SkHgCsAWqAMyBPuE^eHl@eDDgE?oBIyAEmBUkAa@i@QwA{@yAk@cAk@e@Ss@UgAYs@Ks@Gu@CiCBkHDiCE}BM{Ba@iBa@yCu@cGsA}FcBeEcBqCwA{CyAa@W_CgBeBiBcB}BcD}EmFaIyEyEcEqCqEoCaDeCkGsHeHqHwBwBy@eAs@iAu@oAs@cBqCeIkBsFaAqDeBmIg@aDUeEIwC@{DVyEt@eFZqBx@uHZ}GBeDAwB@SKcBIuAKuAWiCQsAY}Ae@}BYgAe@aBm@gBs@mBk@eBe@mBs@uDYqA]mBY{A{@mDa@iAq@wAq@gAqAeBqC{B}@}@cC{CaEcGgDuEmDqFwAyBqAmBm@qAc@eAa@wAYyA]eDs@iJg@uFYoB_@oCoDcR_AoEaAmDa@{AcAmDAEcAmDYeAe@qBMk@Q{@QcAOoAQiBOkC_@oGOyCQwDYkFIsAKkAEoAs@kLgBe\\KmIGiI]gEOkBGcAQkBSuAEWIe@_@}AiAuEiCqJu@}CaBmGm@sBeKyScC_Hm@kB]oAUgAK{@Gq@CaACcBG_I?UWiLC_B]iN_@uHg@cGmCyM}DsSyA}DqCeE{FmG{L}KcFyFyE}DmGwD}EcEiFyGaF_IqEgKwDgIoGeKkA{Bs@sAMm@EUYyAuATe@Da@DmCLwH?uB?aC@_E@_B@i@?mA?e@Ae@?yAGsBIK?mFByC@}@?[?aG@S?}@?oC?Q@gC?cD@uIF[@[D_B@s@?[?eHDy@?yA@qFD}@?eCB[?I?{@@iB?gA@mABoP@M?S?{B@qEBm@?m@Mu@@qB?a@?]?WCc@@e@FeANw@PoAZ_Dv@qAXkAVs@Pm@Ho@FwADoB?k@AsA@eBCg@Ca@Eg@G}@Wq@Uq@]EAUOa@[][WUw@w@w@w@eBkBk@k@_CcCq@q@_BeBQOOEqAoAwAqAQUUS[QWKg@Oe@MkA[M?QBKCs@Qg@K[I",
+      "distanceKm": 64.72,
+      "durationMinutes": 65
+    }
   }
 ]
