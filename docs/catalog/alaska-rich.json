@@ -1,0 +1,91 @@
+[
+  {
+    "state": "US-AK",
+    "highway": "AK 4",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Richardson Highway over Thompson Pass to Valdez",
+    "start": {
+      "lat": 62.107855,
+      "lng": -145.475467
+    },
+    "via": [],
+    "end": {
+      "lat": 61.131296,
+      "lng": -146.343904
+    },
+    "description": "Ride south from the Glenn Highway junction through Copper Center country. The highway passes Worthington Glacier and crosses Thompson Pass before winding through Keystone Canyon into Valdez.",
+    "accessNote": "Check pass visibility, ice and avalanche closures. The track ends on East Egan Avenue before the harbor. Check Alaska 511 for closures and winter conditions before departure.",
+    "sources": [
+      "https://motoquest.com/motorcycle-tours/best-of-alaska-motorcycle-tour/",
+      "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "https://511.alaska.gov/"
+    ],
+    "photos": [
+      {
+        "title": "View of the Worthington Glacier from the Richardson Highway outside of Valdez, Alaska.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/View_of_the_Worthington_Glacier_from_the_Richardson_Highway_outside_of_Valdez%2C_Alaska.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:View_of_the_Worthington_Glacier_from_the_Richardson_Highway_outside_of_Valdez%2C_Alaska.jpg",
+        "attribution": "OKJaguar",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 0,
+        "caption": "Worthington Glacier from Richardson Highway — OKJaguar, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "title": "A view of Kaden Lake with Little Odyssey in background-July 2024.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/A_view_of_Kaden_Lake_with_Little_Odyssey_in_background-July_2024.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:A_view_of_Kaden_Lake_with_Little_Odyssey_in_background-July_2024.jpg",
+        "attribution": "QuizzicalEyebrow",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Kaden Lake near Thompson Pass — QuizzicalEyebrow, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 188.95,
+    "durationMinutes": 141,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "cmazJtd|vZDA|C}BhBoBd@i@~CuEjd@qs@bBmCfBqCxFqJvKcPdLcVxDmI~i@ulAfEcIbB}BhBsAjFwCdDqBfGcDdCcAz@WfAIzHQlJBpNM|B_@|Bm@nFeCbDgBpC{AbG{CtBsAhMgGzGgDnLeGlDkBzGkDdAk@v@]zDU|@HtBp@tDrBtFhCtGxCpAj@nJpEfCpA~N`IbOdIdMhHdCZnCCnCeAlCaC|B_EzBkFpJa`@bKyb@|Fg^|BkO|Fo^pDcWvEwYR}@hBmHhFqJ\\i@fBsCfDyFlCcGjCeKtJ{m@|Fe^zAyH|A}GtLkb@`Jw\\jDmLd@_BpAaE~A{DlBoDdAuAfAmAdE_EpAq@bBs@rAYtAMbEIdMLlLAxb@Gtg@]|LKtLiCvMcGrKyGrMyHxDyBvb@_V|SeLnMoJzq@cw@jGqJlPy[lP{\\`CaEvFkLpAoCzAqCnDqH|FaLhFmKvAqCzAiC|@aBbAuAjAuAlAoAb@g@bAw@|@m@z@k@xAw@lC_ApBe@fAQv@Gt{@qDpHoDbD}Br\\yTfD_CbCmAzCmAlUeHjEyAxDaBrCiBvCiClCsCjCyDdFsJnFgOpFaPxDaKzCmIhCeGzAsBdB{BhFuFxMcNdN}KbNiJxRkNzRcNhVaQxV_R`IeGzb@_\\tc@o[hQiMjGkEtHoFxIaGpIcHhHaJhF_GhGwH|BeCrCgCxCsAlDgA~D_AhDmApN}IjDwCxJcHbPoLdNyIlCiBxF}DhE{CtK_I`OoJ`f@{\\x\\sTpGuBzQeChZgE`GaArEq@h@MnBo@fDiBtCsClCeDj@_AzAmCvBuEpA{DjHuRhGeRdGoPxHqUzDyKlCiG`BwCvB{CbGwFdDaBzLcC|A]dFSlC\\nBl@jClAzCxBxG|EdD|@rAR~AFpCQpBw@pAq@xA{@rAqA~C{DnIoK~JcMnQeU`G_H~SgWhPuWrVcf@dRu^pBaEnAuBtBkDpAaBtCsC|EeCrCw@jE[|Ec@xKc@rQGbMmBlCe@lKgBlCUnERhFrBzCzArDnBvD|AzIfC~P|EhN~DbH|AvDp@~AVbIn@|Hj@zIrAjKhCjOnEpIbBrCT~ABhEK|KmA`M{Ar@MjIaAlFe@tDg@hDUhBJbBN|Bh@b@NpAf@`BbAvAdAjAjAlDxErB`DzA`C`E|Ff@n@`A`BdBvBxBhD`DxC`@ZpD|B`EjApDVtDO`YyCpNaBdBOfCU`AIf@G`CUlBQz@G~C_@nJiAlTsBlIaA|O}ClIcCtEeAfCQfCRrAf@~AdAdAdAhBvB~AlDjAlDtBvI~CjN`CfIt@~AfBbDtB~Bj@r@dEjFxAjBtB`CrArAhFfEvBbBdHpFnBlAjCbApN~DfPxE`EdAj@NjD|@lDfApHjBtEpBxEhDbHzFzHxGzA~@`Ab@nB^tIQ`C?tBZdAh@tAz@dCdDtCrEbD|DnB`BdBpAvAv@dFvAdRpFdA\\bAd@zBlBpAtAnBxCbE~G|DvFzCbDxNnKbR|LxAbAxAj@xBl@xM`CpQ|CpLpBxTtD`C`A|B`BzXnTpGbF|JtHfFnCbFvBlCl@`QjC|AZfK`BzDh@hFl@~Dr@jDj@xA^`JlFha@vVrEzBnC~@tI~BpNdDlNhDjSfF~FfClFrD`JvI`DlCjB`AvA\\tDZvFRxI\\rMx@~FRzWcC`Mj@~HZzBRdDl@hKbErCbArDJpf@qLfLiC|LiCvQY|BBtAI~@O~@]|B{AhXuVfOiNjDkDxAyAdAqAxCyGjEyMhB{ElB}DtGwIjMiOtBqChFcKxEyKnDeJpRm]xS__@xMw[xH}SlKsYxFmNnG}PlAmEdAsErBeOxD_YjE{[lFm`@lAqFjB_G`GiJrPyR|KcMlE}EpC_E~DgGlEkHn@eAt@w@rByAv@c@tG{BtBy@fBwArBoCt@wAXy@dDoJpKm\\zE_OvBiFlCwFxDsGvHeMzDsGtB{DpGuPrEuMhAeDdCuFfDmHjDmGlLwR`AkAfC}ApCw@`f@wFbQ{Bt@InBSfDE~AJbBVxA^`Af@~A|@|A`AzK`LvBtBjDlDfCbClC`DpA~BlDrGjE`KbIzRpKlWrRxg@tGvPdFjMxBpFdBdF|@dDnAvFtAlJ|C~TtF~_@fBlHhBpFtWri@fXpg@|LjV`IvOdJ|PxHvOnCpFpCzF`AtCdAtC~AnG|C~Qt@vEdEzWfDxTdF~YzEvXpAfFhA~CdDzGtOr\\|A`EpDpOrA|DhCrGvA|Dj@zBd@nCTlBX|Bp@`Gl@|Dl@lDfAhEn@lBl@`BvB~EvAdDxAbD|@vCh@`DpDtT\\pBrD|T|EpYbBnGlBvFpGbRhLp\\zKxZjEfMfEdKxFtJfG~I`HpI|DrFrC|D`HrLdNnUvWhe@|ErIpExKdRhi@bJxWjAnChAlBbAhAxT|UxObPlErCvAh@rPjBbIb@b@BjOdA|I|@pDd@tZpExFt@fHx@xABrAKz@KhAWvAk@vAy@j@c@xAmAnCkDbBwC~AoEjB_Gn@qBbFyPjFqRbGaSdDkKfJy[hE{NtB{GpBeFbEeJxEeIvSqZbC}C`BoBvBaBrCmBbCsAvAi@lB_@pBU|OuAl]oCbMeAlKaAhD]tE]|TsBtCWnCKhGd@fCv@zBt@tQxJ`G|ChBdA|C`CbMrKnGhFjEtDzGxFhB|AnCpBrC`B\\Pf@PtGdChCb@~EDpDOtG_AbCa@|HaB|AOxDg@`B?t@HfA`@bAp@bBfBlBlCnJhM`BrBlA~BzAzDdAtDb@`Cn@hEd@jFz@xQ`@xFj@pFpAnIn@dDlB~J~AhJv@bFf@fHRnGl@|nARdb@TtJb@nJdArHhCnJfAjDvDvLlEvMjBdGlB`FbAhCbHnOpDtKzNpi@pM~e@~@nCfB`Ed@v@rApBdB|B`KjMrCdDfC~CpJzIlIrFpw@hd@zBvAdBrAlBvBzDtF`CnFrBnF|AbGtAbHr@hEn@vFtGll@vHhn@~@nL~@rU|A~]p@dRpAji@t@lc@h@dZ@tGCnGIdGM~HQzF[pHo@vK_BtWw@|K_A~MSnDIrBEtB^xp@Tv`@BvKAxFEdJK`EYvNGnFDfDH|CHhBLjCVrFb@bExAnO|BnX~C``@`ApSnBxh@n@xTNrLRpTZvM\\|HhClZrB~VfAdTvBna@xArXj@dKh@~Gb@`GhBlU`AjJv@`Gt@xDdAfD|@hBZp@~A|Cr@xAfBfD`B~CbBzCl@jBp@tBn@`Dj@~EX|Dp@xIpGd{@zAdNzC|UfCxSjBpS~Dnj@~Dte@|Dbg@x@|QNxQx@xg@NbHh@~QPhCT`Ct@vEdA`Ed@rAdGtL|@|Av@~Bb@~Ap@rCZ|C\\~DZnHRrHx@pW~@nV\\jIRbER|Df@bDr@hDb@bAd@nAz@zAjC|CfApAvAvBfAxBx@vCb@lBZzBPjBLnBv@xL~C~h@bAzOb@lNNjIH|NBrIL|HNzGJ|CV`Gl@`K~AhTvArQb@vE^hCdBtIj@nBfAhDlAhCbCvE~HvM|HvMdMxT`LdRhEvHvF|HlFlFpC|A|Cz@nMlBvB\\zCfAnA|@fAr@hAxAvAjBrBnEjEfLnFpNl@tA|CvHzCnJfCbJj@`Bn@bBv@rAfAvAnA`BvB|Bd@xAf@dA^n@P\\v@tB\\|A\\vAZnBvAzHd@jDJjAJzA`@nF\\nF`@tEPfBTdBXnB^jBh@hCn@zBdBtF`B`F~@dC|@tB^t@^p@|@tAh@t@j@p@h@l@f@f@pAhAbAj@jAf@d@Nd@NfAVp@Hv@Dt@?z@E`AI`ASnAa@j@Wj@Yf@[h@a@d@]^a@dAeAp@y@p@eAh@y@f@_A`AoB`AqBjFmK`I_PzBsE|@{A|@wAr@eAn@{@|ByCl@y@n@}@xAoBbA_Bv@}Ar@aBZw@n@iBdAeDh@iB|@qC|AcF|@kD`@gB\\mBXgBViBTmBRmBNkBJkBJ}AF}ABa@HwEB}ED}P?aJ@wCDwCFwCFkCJyDLuCPcDTeDl@cKj@}ITuDNgDJuCF}CDaIAmCEmCIoDWwFo@}MsA{WmDss@aA{RGsBAuB@yBDiBJcBLaBP{A\\{B`@sBl@qBr@cB`@y@f@w@f@o@h@k@f@_@j@a@l@[r@Q^E`@?`@@`@FdAT|@f@r@l@v@v@n@`Al@fA`@|@`@~@j@rBXtATtAVrBRxBRxDdArWl@dNh@|Nl@bQ^rLXfGTdGh@fL`@dJ^lJVfGX|Fb@tHr@pJhA`PpCda@dCx]f@rHh@|HVdELxCDvB@nEEjEMxDe@tJ]`Hs@fOUdGOdGi@pPg@bQcBx`@g@zNs@~Pg@zMe@zL}A|^c@fOK|DGdECjD?nD?xCBvCDjEH|D?b@@r@BpAFrCRhGNdGTrERlFf@vIp@vHh@vHt@`Ib@xF|AnNvBrR~AtPhDh\\bAzKt@`LzAxUrBtb@NxCr@pH`@xDZhB\\hC`@dCf@lClAjFjGpTnBxGdEnObElPtA`E`B`K`ClM|@dGt@~F`Hxe@xGff@|BjPjBrMvApKTjBTpAx@fEzArGrG|UtA`FhDdM|CnL`@~A\\jBNbARdBNzBLfD|@r^d@lTX`M^tFn@`Fp@jFZ|A^fBlAvCb@fAb@l@j@n@^h@d@\\j@\\r@Tp@Rn@Dp@E|CUfBK~CM|@Iz@Hj@L`@Jv@\\v@v@j@v@`@l@^dA`@jAhA`GZlB^fBd@rAf@lAh@v@n@l@^Rb@Pl@HbADzFEp@Fx@Rn@Vx@l@p@t@|IlKhGpGf@d@h@b@d@Td@Jf@Bn@@h@Mh@W|B_Ax@Or@Uh@ExZQh@?zC?jAV|@j@nApAr@xAb@pA^lA`@~BTtBZbDz@pHfAlJZhCPfAb@nBPd@Rl@`@n@b@z@`@h@f@d@h@Vh@VtBl@pC~@vAj@bB`AbCxAfDvBxB|AlAnAv@|@vAbCpA`Cz@zBbAtCz@zCv@fEd@dDd@xETpDTdHDhFElEEpCMxCgAbPmNnoBaApMu@fLWjHUbIIpHg@jl@Wt{@g@n}@IpNKv]Y~{@IpSKbKM`IIrF_@dMYlJa@bKg@lHq@hMg@|FQxBo@zIo@hGy@tHs@hGwBpPgAbIyAfJm@rFeAfHs@tFi@xE_@nDWpFGbDAjCCxBLtFhA`a@pAhg@P~GJtFCzFQ|D_@lGg@`Ji@nIc@fHc@zHi@zH_@hHWlGa@hKM`FQxH]rG_ApJeHxt@yD`j@iBjWwCbd@eA~Nc@pF_@rEsAxMcAjJc@hEe@~FYxEUpDS~EEdH@vGJrFV`HPbE`@tEfAlM^xDRdFFzC@zCIjDQtCYvDwB|SgCrWmC`W_@lE[fJm@vPm@`Vs@lUqAxa@a@`O_@lMWnFa@vFy@vHy@`F_@`CaL~m@}@xDeAdEu@zBy@hC_CpFaG|MkTvf@mGtN{AlDiExJg@hAwBxE]x@}HhQ{FvMuGbOwA`DsBrEcBnDsMpZkGrNsG~N]z@o\\|u@aOz\\aBxDsQta@uOv^mDnHs@xAqFdMqDxI}IlSyAzDyFzOyFfQmDdKmBvFmKtZsAjEkF~OmGvQkJxXkFzOgAxDU|@S|@{@lEe@vCc@bD{Dp^_Hfo@qAdM}@pJ_@~EY`FSxDOvDItCIbDEbBIrDErFGxLQxg@?lNEvX@jGDdCLhCNpBVhCXlB\\lBNv@Pr@d@`BZ|@Rh@LXTh@\\n@\\l@|@tAjBhC`GlIbDvEpCxDtCtExBfDNR@@",
+      "distanceKm": 188.95,
+      "durationMinutes": 141
+    },
+    "details": {
+      "state": "US-AK",
+      "highway": "AK 4",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Richardson Highway over Thompson Pass to Valdez",
+      "subtitle": "Copper River country to Keystone Canyon",
+      "region": "Southcentral Alaska",
+      "roadNotes": "Check pass visibility, ice and avalanche closures. The track ends on East Egan Avenue before the harbor. Check Alaska 511 for closures and winter conditions before departure.",
+      "waypoints": [
+        {
+          "lat": 62.107855,
+          "lng": -145.475467
+        },
+        {
+          "lat": 61.131296,
+          "lng": -146.343904
+        }
+      ],
+      "sources": [
+        "https://motoquest.com/motorcycle-tours/best-of-alaska-motorcycle-tour/",
+        "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+        "https://511.alaska.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Richardson Highway at the Glenn Highway junction",
+      "endName": "East Egan Avenue in Valdez",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "direction": "either"
+    }
+  }
+]

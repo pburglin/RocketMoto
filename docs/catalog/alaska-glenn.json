@@ -1,0 +1,91 @@
+[
+  {
+    "state": "US-AK",
+    "highway": "AK 1",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Glenn Highway from Palmer to Glennallen",
+    "start": {
+      "lat": 61.628272,
+      "lng": -149.120574
+    },
+    "via": [],
+    "end": {
+      "lat": 62.107834,
+      "lng": -145.475455
+    },
+    "description": "Follow AK 1 along the Matanuska Valley past Glacier View and Lion Head. Continue through the rolling country around Eureka Summit to the Richardson Highway junction.",
+    "accessNote": "Stay on the highway. Glacier access roads and private approaches are excluded. Check Alaska 511 for closures and winter conditions before departure.",
+    "sources": [
+      "https://motoquest.com/motorcycle-tours/best-of-alaska-motorcycle-tour/",
+      "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "https://511.alaska.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Matanuska River Bend.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Matanuska_River_Bend.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Matanuska_River_Bend.jpg",
+        "attribution": "Eric Kilby",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Matanuska River in winter — Eric Kilby, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "Lion Head, Alaska.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Lion_Head%2C_Alaska.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Lion_Head%2C_Alaska.jpg",
+        "attribution": "Eric Kilby",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Lion Head above the valley — Eric Kilby, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 221.55,
+    "durationMinutes": 171,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "uwcwJpbdm[_FLY@UAQAUA[C[E[Ge@Ia@Kg@Os@Ws@[cBaAwBqAk@[_Ai@o@Ye@Qq@Ss@Q}@M{@Iy@Gy@AqA?o@@iFDwB@iZBeC?cA?w@Ak@Ek@Eq@Iq@Mo@Oo@Qm@Uo@Yk@Ym@]g@]g@]eAy@mNgMaFoEsEcE_FmEsBmBk@m@[_@[c@g@u@e@w@_@s@]s@e@iAc@iA[aAYcA_@uAWgAQcA_@oB]uB{Ee[gAeHYkBQaAQ{@YiA[mA[aASk@Qa@]w@[q@[e@_C_Eo@gAeIcNwE_Im@cAq@qAo@mAo@oAw@iBaA_C{AqD_EsJ_EuJsE}KwDcJi@sAkBoE_AcCq@gB]eA]cAw@kCy[gfAc@_Bc@eBg@gCYkBSyAOsAQeBMiBK}AIyASaFw@uS_@wJKiCK}AIsAWqCWmC_@oDa@kDe@kDe@gDSoASeAK]K[M]MYMSOSQQOOSMUIMEOAOAO?O?O@OBOBQBODSFUJMJMJKNKNQZQ\\Mb@Mf@Kj@If@MdAUjBKr@SpAUpAUnAUnAOp@GXIVK^ITIROZOTOPMNMHMFMDO@O@SAMCMESKQMKKMOGIGMKQKQGSIWGYI[Ik@Gc@C[Ew@Gy@[yFUkEU_F[iHGmACu@Cu@?o@?c@?c@@g@@g@Bq@Dg@Bc@Hq@jAaKn@mFR}ALw@Lq@Lu@Ns@Nm@Ng@Le@`@iAdBgFpEqMj@cBRq@Tw@Tw@R}@RaALo@P{@PiAPoAv@aGTcB|@_HTwBN}AJ_BDeADcADkB?iBAuOAoR?aLCw\\AgWCkb@AeBAaBE{AGaBMkCOcCKoAMmAOiAOiAUyAUwAWqAYmA[kA[iASq@Uo@So@Uk@Yq@[o@[o@[k@[e@]i@a@k@]a@]_@{@y@}@q@uFeDkJ{Fy@k@_BsAaAcA_AgAsAgBk@_Ae@}@e@}@g@aAm@wAy@wB_AkCeAqDgAsEeA}EmDyOeFiUgAcFi@kBg@}AoAkDwB}E_D_Gy@oBc@iA[}@cAqDg@cCa@mB]wBYeCy@kHmAaLc@kD[kBS_AYiAa@qAa@mAw@_B_AqAc@g@c@a@{@m@kCiAyFoBoAq@wA}@oA}@wAkAiAgAe@e@a@e@wJmLiBuBs@_Aq@}@o@cAo@cAc@y@s@_Bo@yAy@yB]eA]cAw@qCe@oBk@kCWqASiAUwASwASyAQ{AQ{Aa@wEOyBM}BK_CCw@Cy@EwBCoAE_CCgCImHAcAE_AG{AI{AMoAIs@Iq@iBgKwA_IU}AS_BWoBKy@YkCSyBQaCQ_DIiBIkBO_FEcDC{C?wA?eBLo[@cBL}SH}FHsFV}LHmDJkD^aLJmDFyBj@cRHkCv@gVl@_SLcELeEN{HBgDDeFBuG?kEAeECwDEsDUkMGgDqDcsBUkLIwCI}BGqAImA[oDYoC[gCUyAWwAa@uBc@kBk@uBc@sAa@mA{@uBa@_Aa@{@mAsBwAkBeBsByDoE}EwF}@iAa@o@_@o@g@aA_@}@a@cAoBqFy@{By@oBeAcCqAoCuAeCiBuCkBoCaF{GoHeKyCcEi@w@g@y@i@aAe@{@i@kAi@oAg@oAg@sAc@uAc@uAa@yA]yA_@_B[{A[aBYcBWeBUeBUkBW{BS_CKyAK{AW{Do@mKo@uKyA_VyAqVaAiPaHajAiHwlAc@aHqAkTgH}kAwAcVQ{CMiBCe@Ae@Ac@Am@?q@?o@@s@@y@DeAF_ADq@Hs@Hq@Ho@Hi@Ha@Lk@Jc@J]J_@La@Pe@N]Te@PYR]NQPWTUTUPMVORM\\MVGPCPERAXA~@CbCE`CEfBEbDGlAEr@Ef@Ef@If@Mh@Ob@Qd@SzAu@`@W`@[ZWV[T[Va@Tc@Te@Pe@Pg@Pg@Ne@Je@Je@Li@Hg@Hk@Hk@Hs@Fg@Dm@Dq@Dq@@g@Bm@@}@?w@?k@?q@Am@A{@Es@Cq@Y}EKoBKiBIiAKgAI}@OoAMw@Mw@Ig@Ia@Ko@UcAS_AcEkROw@Os@O}@K}@Io@Go@Ei@Ee@Co@Ey@Cw@Aw@AeBEkHCyBAiAAq@Ao@Cw@Ck@Cm@Eq@Eg@I}@Iw@Ky@Im@Km@Ke@s@sDScAMu@Mu@Kw@Kw@Go@_@_E}@qJ{AsPU}BIq@Ie@I_@I_@Ma@M_@KUQ[QWOSQQa@c@eAeAeAcAeA}@i@e@UWS[Q_@Oa@Me@CMIYIe@Eg@Ge@OsBc@aGEaACo@Am@Ao@?eA?aD@qAAeA?m@Ae@CuAEuAIeDE}AC{@Aw@?gA@oA@_A@aADuAHcBBqA@q@@c@?a@Ak@Ai@Ao@Cg@Ea@Cc@Is@Iu@gC{RM_AM}@Ou@YqAWmAeCiKkAkFWmAWsAYwAUwAU{ASyAS}Ag@cESqAMw@Ms@yVezAeOc}@sB{LyAyIcEoV}AgJo@yDk@yDk@_Em@eEqAmKeDwWgDcXYqBUwAW}AYwA]}A]{A]qA{A}F{B_I{@}C_@mA_@iAc@qAc@oAiAwCoBcFk@}Ae@yAQm@Mi@Ic@My@Ks@MeAs@aHgBqP}AqNm@wFm@yFwFei@IiAImAGuACgACgA?}AAy@@u@?i@BcABiAH}B`@_Mf@wOFgB@w@@w@@u@@eAAs@?k@CeAAq@Co@Ae@IsBM}CIkBGcAG{@MqAc@iEeBkOy@iH[oCMcAKk@Ic@Ok@Se@Q]U[m@m@iAkA]_@W[QWUa@MYMWQc@Wq@K_@Mc@Ok@WoAi@eCa@mBO}@Ic@E_@Gi@Gm@Eo@Eq@KuBEgAGy@Es@Gm@Gk@Ga@I_@Ig@K]K[Wq@Wq@o@eBeBqESu@Kc@Ie@Ig@Gk@Em@Ci@Aa@Ak@?m@?y@FuHFkOLyYFsO@uE@aD?uC?cDAaDAiBAaBAeBCiAA{@Cm@Ei@Ee@Ky@Ku@WiBIi@Gk@Eg@Ck@Cg@Ac@Ac@@o@?eA@}@?q@Ak@Am@Co@GgAOaC[mEIyAGgAEcAC{@C_AAaA?m@?m@?q@BaAB_AFaAHuALiBFy@Du@Bm@@a@@Y@i@?q@Ai@Ai@Cg@Cc@Eo@Gy@QaCa@iFY}DEo@Gi@Gk@O_AKm@I_@I_@Mc@Qi@Se@Q_@QYS[e@o@oAgBq@aAS_@M[K[e@_BMo@Kq@Im@Go@Ec@Ce@Cw@GkCK{BIiBKcCEaAG{@GkAGq@Em@Kw@My@Ks@SaAS}@kGoY{N_q@_C{KQq@Om@Qo@Qk@mAyDqCaJ_AuCi@}Ai@yAoD}Jy@_C[}@Qc@K]K[K_@Ka@K]Ig@G_@Ga@Ga@E]Ee@Eo@Eq@Aa@Ck@Am@?q@Au@G{LI{QG{L[er@C}DAeBCeACcAEaAE_AIaAIaAMiAK{@Kw@Ku@Mq@Mq@Oq@Qs@yBsHiDaL{@yCWcAYgAOy@Q}@s@mEm@gEQkASgAKm@Mi@Om@Kc@Qi@Qi@a@kAyBmG]cAMa@Ma@Ka@Oi@Mk@Km@Ii@Ig@s@cFkFw_@s@_FS{AMs@Os@Qq@Mg@Oi@Qg@M]Sa@O_@Ua@S]Wa@Y_@]]]Y]W_@UuEkBa@Ua@WWU]_@UYWe@Ue@Q_@Ma@M]Ss@Mo@Ie@Kk@OeAQuAc@{Dk@yEi@_FKcAGi@Ci@Ca@Aa@?e@?i@?u@@s@@gA@g@@c@Ba@D]B]FYF[TiAF]Fe@DYB[Ba@B_@@U?a@?c@?a@Ag@Ac@Ce@Ca@IcAe@kFKkAGkAIqAIqBM}CGkAEk@E_@C[G_@E[GYUaAcFaSkDaNUw@Mk@Ie@Ig@Im@Ks@Gm@Gi@Eq@Eo@Cg@Ao@Am@Cw@?k@?q@@m@@m@DaAVkFb@uIDeABs@@e@@c@?c@?g@Am@A_@Ck@Cg@e@sICo@Au@C_AAs@?u@?s@@o@@i@@q@Bi@FiAb@aGd@oGnAkPl@oI^aFHeADw@Dg@Bi@@g@Bc@@a@?i@@m@D{w@?aBA{@Ao@?i@Cy@Cy@EkAIwCM_DI{AEcAG}@I{AMiBm@uGIaAEm@Ce@Cq@Cy@EyAAo@Ci@EeACu@Cs@G{@GcAGaAKcAIaAU{BQeBI}@Eo@Gw@SiDIsAGyAOcCMkBMgB_@wEKkAIeASsBUqBk@cFuAeMMqAIy@KeAG}@Ey@G_AE}@Ey@CmAEsAe@gT]qNOuFOuF}@s]GaCC_AC{@A}@AaAAeB?u@?y@?qA?eA@aA@cAJqKFsEBkC@y@?e@@c@Au@?s@Cs@Ay@E{@Ag@E{@W{FK_CKaCGqAGuACgAAq@Cs@?m@Aq@?s@?s@@}@?}@@}@B_AJyFDuB@aA@aA?{@@}@@aC@iB?w@@q@Bo@Bu@HeBDeADaA@c@@a@?a@?a@?g@Ae@Ag@Ce@[cJc@yLKkCI{AIwAI}AMgBOqBYyDSoCK_BK}AIoBKuBUmFSkFIyBEy@C}@CgACmACkAEiACkAEgAMuCUeHUiHGqCGsCCkCCwC_@whAAkD?cB?iB?oA@uA@aBBkC@eC@eC@iC?oG?gC@iCBeCBiC@aB@wA?uAAcA?kA?aA@_A@qAB}ABcB@oA@aB@eB?aBAmAAkAGuFKkGEeCEaCCmACeAAiAAaA?gA?oC@eA?eAAgAAaAC{ACuAImDEuAE{AKmDWkIMeDIeDKcDEuAEqAGuAEoAGoAEsAa@uHOyCOyCGy@Ei@Ee@Gm@Ec@Gc@Ii@Ie@Kc@_@sB_AaFSaAG]IYIUGOEKKQKKGEMGOGICIAWCSAKAKCOEKGIEQOOSOUQ]MWKYK_@K]I[]yAOm@Qo@Qk@M_@GWEWG_@Ea@Ee@Cc@C_@A_@Ac@Ai@?k@Ae@Aa@C_@C]CWEUIi@Ko@Ii@G_@Ca@CYCc@Ac@A]?[?gA?[A[AWC[EYE]G[Qs@_@eBQs@Mk@EYG]C_@Ca@Em@Ak@Cg@Ca@C]K{@MgAGc@E_@Ia@I_@K]IYOa@Oc@O]O[uDaIs@}Ak@wAK[GYGSEWCSEUCUCWC]Ai@IwDCcACq@Ac@Ca@KuBUqDG{@Gk@Gm@QuAa@gDYyBIm@Gc@G_@Kc@Ka@Ma@K]Ma@K]Ka@Kc@Ia@Ic@Ge@Iq@Iy@OcB]gDIgAEu@Es@Cw@E{@Cw@GaAEw@Gq@KkAc@iF[yCIaAGo@Em@KaBKmBIgBE}@Cw@Cw@Aw@Aw@A{@AkBA_AA{@Ag@Ac@Cg@Ag@GkAGgAQcDGmAIkAGs@Gm@Go@Iq@Ki@Ig@Ou@Ko@OeAGi@Gi@Cg@Ek@Ai@Cm@CiBAuBAoBAy@Au@Cu@Ew@Ew@Es@KqAE_AEcAGqBGmBGoBCw@Cu@Aq@?w@?o@@s@?u@?w@?u@Ao@Cw@Ci@Ae@MaCYeGKcCGaAGaAO}BEaAEw@Ce@Ao@AcACaAA}@AeAGoAKsCC{@Ao@Aw@AcA@sB?mCA}@Cs@Em@Em@Im@Gc@Ga@Mc@Oi@g@cBQm@K_@I]Ki@Ga@E]Iq@KoAm@kIYcEU{CW{Ce@_GQaCOgCImAI}ACy@Cm@?m@Aq@?q@@u@@s@@s@B}@Du@Dq@Bk@Fm@F{@VgCTwBHaAJcAHiADy@Dw@DgADeA@q@?q@@o@?q@Aq@Aq@Aq@Co@Co@Cm@Ae@A[?_@?g@@c@@e@Bg@Bg@Dg@Be@Fe@LcAPkAt@uENeAFc@Fe@Dc@Dg@Be@Dg@^aHBs@Bk@@i@@e@?g@Aa@Aa@Cm@Eg@Gi@Gc@Ic@Kg@I]IYg@mAYw@Ma@Ke@Ga@Ic@QuAQmAIg@K_@KYKWSg@Wc@KQISKUIWI[GYKk@Go@Go@Cs@Au@?k@@m@F_CB_A?cA@cAAcAEyG?u@?u@?i@@a@Bi@Di@Ds@Hq@Hm@Fo@Hq@Fi@B]@]HcBHuAHwARiDHsAFsANiD^oINgDPqDXyEJaBLgBBWrB_[nAgQlAcQ|Ckc@zCoc@lAiQlAeQx@gLdAsOfAuOfAuObAwOrG_bAtAcTj@qIj@oIJ}AJ_B@i@Bk@@g@@i@@q@?s@?eBCaACaACaAEeAQyDCg@Ac@Aa@A[?c@?e@@a@@_@Bi@Bg@PcCPgCb@wGPcCRgCJ{ALwAFs@Fi@Jm@F_@F]H_@Pu@H_@J]Pi@x@_CnKiZr@qBr@mBp@_Bp@_BdDiHjC}Ft@eB\\{@\\_A\\_A^kA^oA^qA\\uAXmATaARgATmARiARmARqANmA`@eDbAgIhGch@r@aGPcBNqALuAPkBJaBJ_BbAmRp@uM\\_HNyCNyCFsAB{ABuA@iA@gAA_A?y@Ay@A_ACeACy@EgAEeAGcA[oEq@uKsHujAq@{JGaAIaAGo@Gm@Gg@Gg@McAM_ASiAQcASeAYkAWcAUy@Og@_@kAcAcD{C{JmAyDk@kBc@_BYeAUaAS_AY{A]mBQmASyAScBWyBMuAKqAK_BKwAG}AM{CK}CIiBGkBGoBAuAAqA?yA@}BBuADwAD}@DcAJgBL}AN}ANsAReBTyA\\sBbAyFp@uDh@aDVaBPmANiAPuANwAPcBFq@Fu@TgCNiBNgBVaDPiBNkAJs@PgAPaAP}@Pu@Pq@Ng@XaA^iApFePh@gBb@_BZmAVeAR}@P}@RcATuATwARyARcBRiBNaBLwAJ}AJgBPkDt@qOb@_JNmCJaB\\yEf@iH~@uML{BFmADoABiA@{@@}@@kA?qAA}@?{@EsBE}AKqB]mHUcFk@}L]kHg@cKu@uOs@mOKeCM}Ca@uJg@cMUgG]cJOkDEsACyACkAAkA?mA@mA?aABcABaABaABw@Dw@Du@Dy@Fy@Fw@PqBPuBH}@F}@Dq@Du@Ds@Bu@Dw@@q@B{@@{@@_A?aA?_A?_BEqFAgAGwIGmJGmJE}DC{CEgDGmDK{DKwDQcFSoEUmEWmEYiEWuD[uD_@}D_@{D]_D_@{Cs@wF}AkKi@cD]kBO_Ak@uCIa@w@wDq@cD}@eE}EuUMk@aAsEeD{OeEgSkB{I{K_i@e@yB_@kB[gBu@gFe@gEWaCQoBQmCQsCEu@eA}QU{DOmCMcCIeBGkBCkBAkBCqOAiO?}B?kA?i@@}@@y@By@Bw@D{@D{@F{@JiAJoANiAVeBXaBr@}DtBsLPgALw@Hs@Ju@Hy@JgAJwAJ{AFyAF}A^_LBm@Do@H}AJyALwAJaAL_AVuBnAuJh@{Df@aErAuLtA_MhD{Zr@sGPyANaBLaBPiCPqCb@aH~@}NFgALiCHmCDgC?}CCmAAoACmAOuFCuAAkAAsAA_A@cA@gABiAFwC@YFmDTuKTyKBu@LkGPkJRmJB}AB{ABwAB{ABsCB{CBiD@gD?gD?gDMwcCCqs@Cm\\Aw]?mA?sA@{@B}@By@Dw@Dw@Do@Fq@H{@Hw@Jw@fBoNjCaT\\gCLeAN}@NaAN_AN{@P_AXqAVmAr@}CxGeZd@uBRaARgAPaANiANeANkAPyANcBPsBHmAHsAFuAFsAZaJrAwb@ZwJLkD@}@B{@?w@?u@?o@Au@Aq@Ci@C{@EmAKqCKqCC{AAkAAoA?qA@sADkJDuJBuJBwDByDDyDD}DTkPVkPBsB?{@A{@?i@Ci@Ce@Ee@Gi@Gm@Ko@Km@Mi@Qm@Um@Uk@Wc@Wc@Y[[W[QUI[K[EY?W@]FWJYLYR]Z[\\g@h@[XUXWZY^a@r@{@|A{@|ASb@O^Qf@Mb@Md@WpAoAhGu@tDSz@Qn@Qj@Qf@MXQ^QZQXQTiAxAmBfC_AjA]`@e@d@e@^_FlDmAz@]Z_@ZQTOR_@f@w@bASRSNOJUHUFSDO?M?QCMCMEOGOIKIKIKKOQIMIOKQKSMYK[IUEUKa@EWGYEa@E_@Eg@C_@Ei@Ac@?a@?e@?m@Bk@Bi@Dg@Dc@De@Jo@Lo@TeA^mBr@iDr@cDr@cDr@aDXwA^eBZwAH_@He@F]Hg@Fe@Fm@Dc@Di@Be@Dm@@i@@i@?c@@a@Ae@?c@Am@Ag@Em@GoAOcDKoBEu@Cy@CeACmAAqA@oA@oA@}@Bs@DcAHyAJwA^sDhBmQZeD^kDNwANcBHgAHcAHmAFiAFgAFqADyADgAB_A@_ABmA@yB@{B?{BC}AA{AEyACyAEmAGkAEgAE}@IoAGiAw@kNE_AE_AE_AC_ACaACaAEeC[mO]cREyBC{@?}@?}@?_A@}@B}@@s@Ds@Bs@Dq@F}@H_AJqAHi@Hs@L}@RkAlAaIf@}CPqANuAJy@Hy@Fy@Fu@Ds@Ds@D{@Du@Bs@B{@@{@BkA@uA?gA?gAAiAAiAEsCOmKO_KAqAA}A?wA?oB@iB@kBB{ADyADmBR_Hd@yPNeFFmB@y@@w@@i@@i@?i@?g@AgAAaAC_AC{@E{@EkAIcAC[Cg@KcAIaAm@{EIk@QwAmBqOUeBSgBI}@I}@GgAEu@Cu@Cw@Aw@C{@?e@?}@@aA@y@Bw@@u@JgCZcJPmFPiFDoABoABoA@oA?uA@uA?qBAoBCaFKmZCyIA}CE}CAmACoAEmBEqBEiBWgIo@}SKeDEsACqACeAAeAAqB?kA?oA@}CBcH@qC?gAAgAAgACeACeACeAEaAGaAGcAG_AKgA_AmJgAaLiBaRcBiQmDs^kAqL_Fqg@WoC}A_PwBwTqDg_@w@cIi@yFm@gGe@{E{@_JcAaK{@cJ_Gim@yDw`@eA}K_AoJo@oG_@cEyCyZ}@iJ_AuJoCaY}@{J]aE]eEyCca@i@{GWkCKgAMcAK}@SuAYkB[gBWyA[wASaASw@e@kB]kA]eAo@mBWs@Yq@mBoEkAiCcByDi@qAe@qASq@Uu@Sw@WeAWgAO{@Q}@O}@MaAMaAIm@K{@Gs@Gs@IgAGaAGeAEkAEmAE{AAm@?q@AyA?}@?_A@aABaA@{@Bu@HmBR_Fh@{LxA{\\TsF\\sH`@wIFiBDgABeA@}@@_A?_A?cA?{@A{@C_AA{@C}@E{@E}@E}@Gu@GcAIcAK{@UsBOiAQgAQ_AO}@S{@Qw@YiAc@}ASm@Sk@Uo@Wm@Wm@Yi@g@aAiAuBu]eo@mFqJ_EmHcCqEkHwMcAcBa@o@a@m@g@q@g@o@k@o@k@m@{KwLwEgFuB}B}EoF}FmGaDmDoAuAi@k@c@k@m@w@w@iAq@eAa@s@a@s@kAwBiLiT{E}Iq@qAq@uAo@uAm@{AgD}J_@wA]qA[qA[qAYuAa@sB_@uB]qB]{BS}AyBcPeA{HaAyGQcAWmAUkAc@mBe@kBa@sA_@qAa@oAc@kAkCwHgDoJcG}PcGyPkAiDm@aBo@aBo@_BaA}BaAwBaAkByWoi@aDsGoAeCg@aAi@_AuA{ByAwBkBcCkBcCeEsF_AmA_AiAy@{@e@c@e@a@{@m@y@i@cAg@]O[MYKmI}ByAc@q@Wq@Yq@]o@a@{@q@{@s@o@m@o@o@c`@m`@sIuIg@g@i@g@i@e@g@a@i@]i@]i@Y[M{@[k@Qi@O_AS_AM_AKeD]eD]gZaD{Dc@i@Kk@Mk@O_A]}@a@w@a@m@c@_As@k@g@w@u@g@m@s@}@g@o@y@qAaBwC]w@_@w@Wo@Wo@u@uBs@yBi@mBc@cBg@yBkAsFgF_VcKse@cCyK{DuO_AgD_AgDeAwDkByGmBuGiAaEkAcEuHeX{B_Is@sCa@gBg@aCc@wB_@yB]{B]}BmMq|@uBuN[uBUyA_@yBc@wBYmAYkAw@sCc@wAc@uAkAiDwR}k@sLc^gBmFm@eB{@iCm@mBw@kCe@oB[oA]aBe@_CYyA_@wBSoA]}BcAcHeAgH{G{d@{CySe@kDe@mDUmBSmBQcBc@uE_@yEUoD[gFWcFiBoa@uBud@{Ay[QwDMiCOeC[qDUaCYeCe@eDi@gDi^svBuNe{@sNy{@uDgTuBwL_Kwk@wCuQcCwKyC_JoKgQqMgRi@u@oCgE}CyEkCuEkCuFeHgTqGkTcMw`@eDcJgDwI_JyTuKgWoCeHeDcJwLm_@oH}UiA{CqAyC{AcCeByBiQ}UwBkC{_@yg@iKoNsD{EoCiDkCcEqByDcByDeA}CkE_OsK__@yC}Kc@aBiA{EuA}Ho@gEwAuMa@wIOwHcBqwAiAcpAkA{y@_@od@AoIT_JtGyh@RsCPmEHyE@_L@_EMkh@Kua@GyWMoa@DsUHeIVgJvEqo@lD{d@jBmYLeTm@cRqBaQiEc[cAgHwCqT]cCqCcTm@qFSiDSkEAkGXoJn@eR^ySfDsdBZsNT}G\\eH~@oNnC}\\`A_Nn@aOXmMXyQh@q_@LuEVwDViDv@mGZ_Df@wBtAiGnB_HvEqP~AoJb@uE\\wEPwCN_DF{FBqZCo~B@e^Bog@MmMc@kOa@yJm@eJkGuq@}BkRqD{SoSshAiGu^s@aIU}CQaDMaDGmDEaJGkNAkCEmG[uG[uDc@}Dg@gDq@kDmEcPi@mByDqMyDeNoCoM}BsLw@kFaE{WkDmLkBkD{B{Cm_@}^oNsMgNqN_XyVyGgGoEeGiCaGyBmIyAmJ}Lop@}CkOyBkL{W}iA}ByMsB{PgA}O{@ePeBk\\_IwxAqAiUu@sMcBm]i@aRAiR\\uUdBga@T}Er@yO\\mHhD}t@r@cTFeUAeWMyXe@qLu@_KkDaXqKsu@cDqP{F}U{Oiq@}Ss{@yE{MaPaa@{CcIgCyIcBsGaEwRmAmIoAaJwAgOaB{WeBy_@q@cNQcFKgCG{AW_IGuDBiFHgENsCb@{HhAqRpCwf@nBk]v@iPN{E?aHQqESkDyBoPmGud@_Isl@qIao@_DiT{CkRmNgm@eKmc@oCoL}Kue@gIc^_BeH_AwD{AmIq@iEm@eEyA_MiN_kAoCuUeAaJaA{K{LwyAc@eFo@oEa@uBe@oBm@eBs@cBiAuBoCcEsNySkF_I_AeBkA{Cm@aBi@mBo@iCi@qCeCuPcCaPcCgP{@qFo@sFsBgQwEe`@iFe]uAcK}@cJ}AeRwAeRk@iIYyEW}FQ_GsBs|@mEstB{Ase@eCqd@qGkhAgDiuAWaF[uEaCyVq@wGaDa_@o@qHi@uGc@mH[qH_E_cBiIeoD]sMQqMIcd@Us}AE_POss@c@_iBEyQ_@wfBa@yfBAqD?sDBoDH}DPyEx@yO|Cui@n@uLPkEDmE?wDGuCIuCOoCSqCuBqU}BqT{AkPmAkMeAcM_Ekq@]uIMeFC_F_@uz@GgRQkn@GeUBcUh@{eAFaON_OPgIXgI`AsS~As]~A{[`@oMJgFDkFD}GnBoaCRyXLeH`@iHjDgc@hBkUn@oMf@eQV_QK{NW}E]mEe@yDk@oDkBqIiCeHqDaFkEwEsCoCcBcBmAqA}AeBoDoDuE}EuBgCqA{AcAoA}@{AiAwCs@sBc@cB[mAWkA]oB[oBSkBSsBWeEIqBE}BCwKAeBIqd@Uo`A?kFDoF|@{q@vAu_AB{GIwc@yBenLiAilFyAy~HKkm@M}t@DmKjBiyAbDiyBLcIPqJJ{H@aIK_Jy@k^IiGGkL?cHAq@?oCK}WEyNCwT?{CCsJCqL?qAQoeAE}UEyO?w@CoLAgHAmBAqC?gAAkFAkFAaDAcHA_CEwNAoJA}EAqDG{UAkJAcGAcGE}QAgGCkTg@m|CEw\\Geb@AcEGqCMoDQ{CWwCeAsJo@oGyBySm@cF[yC_@{D]sEIqBEkACmAAeHAkD?}@GuRAgE@sC@u@HaEPaFBcALiEFiBR_GLeELcEN{EHcCBo@v@mVDuA@WN{E\\cLb@eNNgFB[`AaXPaJ@q@AgGAyAGuWE_d@A_I?oEDmFL}Er@aVDmDBoDAyd@?gAG{U?gAAaDA}EAmCAyGAeLAmIAmAA_E?kEIwb@GeHCsAAa@IyBi@cJ",
+      "distanceKm": 221.55,
+      "durationMinutes": 171
+    },
+    "details": {
+      "state": "US-AK",
+      "highway": "AK 1",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Glenn Highway from Palmer to Glennallen",
+      "subtitle": "Matanuska Valley and Eureka Summit",
+      "region": "Southcentral Alaska",
+      "roadNotes": "Stay on the highway. Glacier access roads and private approaches are excluded. Check Alaska 511 for closures and winter conditions before departure.",
+      "waypoints": [
+        {
+          "lat": 61.628272,
+          "lng": -149.120574
+        },
+        {
+          "lat": 62.107834,
+          "lng": -145.475455
+        }
+      ],
+      "sources": [
+        "https://motoquest.com/motorcycle-tours/best-of-alaska-motorcycle-tour/",
+        "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+        "https://511.alaska.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Glenn Highway in north Palmer",
+      "endName": "Glenn and Richardson highway junction near Glennallen",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "direction": "either"
+    }
+  }
+]

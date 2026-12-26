@@ -1,0 +1,91 @@
+[
+  {
+    "state": "US-AK",
+    "highway": "AK 1",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Sterling Highway from Cooper Landing to Homer",
+    "start": {
+      "lat": 60.490145,
+      "lng": -149.81999
+    },
+    "via": [],
+    "end": {
+      "lat": 59.639867,
+      "lng": -151.520574
+    },
+    "description": "Follow the Kenai River corridor west through Cooper Landing and Soldotna. Turn south along Cook Inlet through Ninilchik and descend into Homer toward Kachemak Bay.",
+    "accessNote": "Watch for construction traffic near Cooper Landing and check for changes to the highway alignment. The track ends in Homer before the spit. Check Alaska 511 for closures and winter conditions before departure.",
+    "sources": [
+      "https://ridermagazine.com/alaska-motorcycle-ride-discovering-americas-last-frontier/",
+      "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "https://511.alaska.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Holy Transfiguration of Our Lord Church, Ninilchik, Alaska, May 15, 2012.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Holy_Transfiguration_of_Our_Lord_Church%2C_Ninilchik%2C_Alaska%2C_May_15%2C_2012.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Holy_Transfiguration_of_Our_Lord_Church%2C_Ninilchik%2C_Alaska%2C_May_15%2C_2012.jpg",
+        "attribution": "Boyd Dwyer from Frederick, MD, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 0,
+        "caption": "Holy Transfiguration church in Ninilchik — Boyd Dwyer from Frederick, MD, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      {
+        "title": "Homer, AK - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Homer%2C_AK_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Homer%2C_AK_-_panoramio.jpg",
+        "attribution": "guppy18",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Kachemak Bay from Homer — guppy18, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 195.8,
+    "durationMinutes": 175,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "mnepJ|ulq[Bz@JbMb@p]H|DL~CRzCVfCfAxHv@zDjAlFh@pD~@hNXrDVpD`B`TLvDFxDCvDAjEFxCRzBh@dDv@vC`BlG~@lD`AbFXjCDjBInBg@`CyApDmAbDUfBIfBAhABlAHvCj@dQZbO@tCC~AKpDAj@YpG_ApJe@vEk@vDGvACnA@z@Dx@PbBb@lBzF`L|ApC`@z@v@tBx@dDb@~CJ~ARfFRjM?^D`CDvCNnJJjFDjDJ~EZtWXnUBrCCfDIpFSzEYfH?tHP|J`@dWL|JRrEj@xGdCjQb@jD\\zDJxB^xHh@vLd@~Jb@lJTxC?vAGdASbBg@|A_BtDm@pBw@fDs@zGw@nNaAxMQrE]dFwApVKvBExAE|A?bB?|BHdCHpB`@xIj@pO?zA?fBApAI`Cy@tK}@tFgAtEeB|E}AbFsA|D_ApEa@tCYjBSdCeC``@aBxUg@jHIlAGhAGxBC|@A~@?x@Bx@L~BxB~Tp@hKb@rKTvKJnI@jHE|I]zM]xN]jNErD@|v@g@pMuA~Iu@vGO|Kd@`PtAfd@jAdb@xAxf@`@|JdAhQz@~Nj@vJbAhQfA~QZpGPnIAhPOdWEvLIhL?~JTtUJ`UO~I_@rIy@jQCnCFbDjDrc@^vE\\pGNzGDbHW|Uc@t^SlIIjDMfDe@~HcAnJkAhIcLvx@mJ`p@}Ifn@yKzy@eB`McC|M{HhZ_EzNaAxCeAvBaAnAcAfAeAx@k@`@q@X{Bp@wMvEa@R{BdAwDtF}DzG_IxMyIhOqFtHkSnOuBbCaBvCsDzJgMb[eKnWkBtEoT|i@wA|Eu@lE_@pEG`FNrQF~PAdEEfDUfFeBr^sAzN_Fpb@iDpZaBxMqAjSQxQV|SPjMz@~k@x@ff@P|F`@jFp@pHx@|FvLlm@bA`Fx@|EXjDT`EJ~D?pDMlEStDi@pGcB|Uy@jYmCrlAkC|gA}DvdBiCfjAy@|`@eAh`@wBjbAwAno@wB|cAiBzr@s@zNeAvMuG~s@M`J~AtrCjA|}Bp@vgACfKK~KKrEOxHUpIi@hMe@|IqM~oBwDvk@KzFB|Hb@bJ|@`Jv@bGbAvF`EvTtAzHbKxj@nA`H`FrXfQtbAxK|l@r@`HRvHC`JoBtZ{Bb^uD`k@StGA~GPxRd@`j@l@lk@@rAfA~z@Zxg@Ptu@C|cAD|LBf\\F`Z?hABfLElSa@|LmC`b@gA~O_B`WaAbNc@~LP`}@?^Vnc@DxVAnIKrKKpGGnDI|Ea@x[UzGBpJxB`h@xBvg@nA|[pAtZBlC@lEG`Fc@nOs@`Qu@vRk@fLWlDe@`Dq@rEgAlE}ApFkJlRqDdIeDbH{DhIa@~@eHhPoApDaBpGs@xDGf@c@zCIz@MpAs@xHOhBmCl\\cBdUg@dHy@fLe@|H[pIMxIAhLC~]BhNRbDFtC`@lK\\`JTzEFfBFrAdArUJ`CzAz^LlFHhFClGSdHWzGQvDWxFo@hNi@fL]hGg@rKKfEAl@ChC?nBApO?P?~NBbGDjSCla@Ad[@zOF|Z?vEAvTBbNLbQf@fOr@`O^pF`@rEn@rEz@fE~CtJ|I~TnD`K|FdO`E`JdFjGxEzExD`IrD`JdMh]vBjFrKxYdEnKlFdN|FxOf@tAdCxGdAxC`K~WjCvIfBdJnAfIzCpRr@lEv@zEtBrMZlBlArH`@jCTvA^bCxAbJvAlJhA|GdAzHx@hHXhDXhDxApTdDnl@ZpF`Cfc@dBp[|Ef~@ZnF@LbGvgAb@tIx@dPxAh^NjGR`JHrCN`INpGHjDN`JNzHP~KH~D?PBfB^vOX|J`@nLjCfd@ZlF|@hKhAhN~A~QxCla@bApTz@nVn@pJt@hIlBlQfBtPhBhQp@hG\\jDn@vG^xCp@zFNnA^jCf@lC~@tDfAhDhArCxAtCdA~AV\\|EzHnE~GhAhBtAvBJP|CfFDFjApBdAdB@DxA|BNVLRR\\vA|B`A`A^t@`@hAn@bCb@~B`@~Dl@dGJhABNFr@d@pELhABXJ|@XpCNrAB^TpBh@vEt@tEj@|BFVv@`DpAdDrAxChB`EhAjCnHpPxH|Pd@fAxAvCbD`HpBnEFLFt@R`@d@t@f@f@|@p@`C`B^@fKtHpItFhcAjr@rFnDxE|CrI|IfDnEbDdF|GhL~BlD|GnLnHzLxFzIzIdLf[|`@|GlIrKvLrHtJnP|SdIpJpJdNbF|IlFfKrLvXpIlSdBvDhGxKrHfLfOrQxLxNr@t@dIvJvBhCrTrW`FvF|ErFl@r@bDbDrBzAbAh@fAf@n@R|B^bJx@dBVxBn@`A\\bCvAtFxEzSxSnEdExN`N|DbEjDhEtI~NhIrPjGxMjBzDfAdCpItPbBhClBbCvBfCxGzGlC|BrBdBhAt@rAz@~Bj@bBPrA?hAK|Bs@pCwAnCiBjBmApAg@`ASnAI~BDhAN|@\\hAj@|Av@bCzBtDjDnF~EzFfFXXdD|CjCdCzHtHzIpJpCjD|F~HdHzK|B`ExMjX`J`SdJpSvBxEr@nBr@tAdCnDvCnCtClBvCvAlIzDlDbB|CtBbBhB~A`CvAxC|@fCx@rCr@zCxAhH|@`E|@hDfAtCnAxC`AjBd@r@lEtGtDtFxJlQbGtJtLpTxF~JlIpOl@dAtFxJjCnE|DvH~ElI`EhHvD`HjBtC|BjCnCnBzBr@hARhADlBGlBc@lAUXGn@InCg@rIsAdC]xEN|BdAfCdC~QtZ|@tAlAhBPV`BbCJJpBvBzDzCrKfHpKrHz@l@HFzCrBzNzJfI|FpNnJlFrDtXzRHHbFdDlAzA|AvBfAhCpArEvAjFn@nC`GnU`DjM|F~TbCbIrDjHfCpDbCfCzGpFvHzDdCzAnFhEfCfCpBfDxAfC~AfE`BnEdBvGbErTlV|qAbC|LlAvDjC|EhBlBpAx@nAh@`EpApFtBzFlCrBxBlB|Cv@jBfAfDj@hC`@`CRnB^rETzEZrIb@hH~@hH|AtGn@nBx@fCvE~IdUfa@Tb@pDlGpGzK`ItNhI~NdLfShGvK|EnInBjDVd@tE`IdIxNlCtEpEfInAnCxA`E~@fDPh@vAbHpAfGbEpStArGt@vCz@vC~D`KzLpZ~DjJp@~A~FfOdBxDzFjN`ApB`A~A|@jAzGxGnHvG~c@la@pEfEpFjEnBpBr@jA|A|BpBnD|G~MvApCfC|EzDjHjAzBdB~BnCnCrCvAxB^xIb@lIZnDLhEP|KXzADnEVnPv@Z@hAFxCNdCPxBf@hCf@vAVzAf@|I`EvCdBzFbEtJjIxJxIvG|F|FzEnExDxJnI|BxBvBbCrBnCxAjCrAtCpAfDzFtQ`EdO^lAzBvHdApDz@nCpBpGrErOnAbEdCjJnErRfAxExClN`ArE`CzKxDbRjDbP|CnOhCfPnA|KbAbMrBtUjA|LTrBl@xCx@hDx@~BtBbFrCdE~A`BfC|A`@TpBhAjDjB|Az@fHzDvGnD`ClAxBv@|Ez@rFn@rEj@~A~@`CjCz@fAvAtCrCpH`EdKjBhFdBrG`A|Ez@lFpA~KlGhh@fArIpA~H~AnHjB|FpBvErAfChBjD`E~HpFxJd@|@~BnE`NnWjMzUzI`PlJhQzDvH`CfEtG|LpDbHjE`IhE`IrEtInB`Cl@p@dBbAxBf@`K~A~B\\~KhBrC~@nCvAfCrBjAjApC`E`CpE~@zBvAbEhB|GfBfIb@`Db@hDhAjNbFvp@|@rMlBnSdAbGpAtHxDhTdKbl@`CdMx@fCz@vBfBtCjDvD~EfElK~IhB|An@j@bA|@tJjIdJtIp]rZbCpCtAjCf@rAj@bB~@hEhAhGjAjGpClOt@hDbA~DvBlG`@|@bBvDrCdEnB`Cv@r@|IzHvDpDpIjHvAtAlB~A~@rAb@j@dCnDjC|DvCxDtCpCxJxHhCfD|@zArBvEl@tAvBhEbAnAlAtAlAbArAr@|@VjANtE`@xFr@nE~@jDv@dH~B|FfBtMhE`Bp@x@Zx@^|@x@z@fAj@pAn@bBt@bDP`APnALzBJ`DHbDH~DL`FVhGj@tFjArI|AvJj@xDrA~In@bDLt@T~@j@tBpAhDn@lAd@|@j@t@t@p@z@v@xAv@lBz@~BbApClANFdDrAhBv@hAd@xBz@f@RjN|FdDdBdAd@r@XvJdEjCtAxCbChA~Aj@|@d@z@rB~Dv@`ChBbGp@pDZfBj@pElA|Mv@nKL|AdAvNVdCXpB^vB^`Bl@pB`A`C~AlC|AnB`HnHvGtH|K|LvIvJpCzC`EzEpErEfBbAhCj@dCQvGUp@@l@Nn@VlBjA`H|EvG~E`ClBlHjFjLxItD~AjCt@vTfEdm@bLhp@`MvJhBnCj@|E|@bJpBhP`E|Cv@jEfAhIrBfd@nL`VbGtDPzAAbBA|@?nGVhGv@zBXbIjAlInAhCXhCh@rBb@~Cz@nGfBvCz@dQzEfKrClKxCfMnD|PtElIfC`_@dKfMxCxE~@lE|@hD`A`Ad@|@p@n@l@~@jAvBlCdB`CTXzAjBdAtAd@l@vOdShClDbBrB|ElGpKbNfBlBz@j@`Ab@xBf@zBBrBg@pEgA~CKbBR`EdBtBbBnBvBzJ`RdEzIlBpBlB~AbA\\dAN|BKxNaA|@GhDYpA@rALpAf@~AjAjEhGzCnE~@vAz@|AzBtGfArEt@nEZdCPdC`C|^b@dEn@nDd@bCj@|BdAzCjDhJxAxCz@rAxB|BhBnAdSvJjDlBzCnAxE|Bt@Zt@Pr@J`ABN?zIMxI]|AFnBn@fAn@z@x@^^b@l@vDbHh@|@hBfCfCdB|Ah@|ALxA@vIoArCc@hLeBpAQfQ{BvCe@xKgBnCYnDeAnJqDvAk@~Bo@n@GbBGv@H`BPdClAr@h@v@z@bBvBzBbDj@`AtAzBz@nAtO~UlCjFbDhJxChLlHjYxA~FzClLzAzFdA~CzAxCpAxBfAlAjB`BlCjAfHxCnGlCtCrAfEjB`FdBdBHzBKrD]xGq@bBDvA`@hBhAfAjAzDbFbFlG|GdIdFzFnHfJnDvE`BbBrA~@zA|@rBv@zE|A`ThHpGtBdBf@zDdBzAjAjEhE|LjMrCxCxJ`KnS~ShFjFvA~AxAfAf@Rx@LxAGlBo@lCcBTMdC}AjCeBlD_C`F_ErHiEVMpAeAx@_@bAg@hBWvJg@`L{@rCUtM{@p@EdBMbCOJAvAIf@En@GjAI~BSvAMnAK~@Gx@GhDSr@I~AO`@E`AIXAVCbBMt@ExDUlBM`@Sp@[|@i@\\[j@m@j@{@v@qAh@mAb@kArAcFXeAT}@pB}HbBwGvFoUdAqCNa@Xw@rAcBlAaBrAeAhAm@rAY|_@s@tAU`Aa@jA{@r@{@z@wA~@iB|@sCz@{E\\iDPkCDsDEyCK}C_@oFsBg\\I_CEsBImFHmYFi\\HoUNgGVkDh@uEtAiGhByEnCaEjKyGjCeCtBsDtA{CbAiD~@_FRuAB[vGqh@vDo[bBwM`AwG~@wEb@wBzAyFVw@tBmFhCaFZm@dBcCr@y@zAgBzCkDxAkBjJsKlEiFvE}FjEgF|@kAhFcGrDkElFoG\\a@dBmCv@iBv@qCp@iCvAkGHa@bFeTrB}I`HaY~AeFnBwEpFkK~FsKpHaOrI_P~LyUbBiDnJuQlCkFdCuDzOkQfI_JfE_FdByAfA{@pC{ArCw@jGsA~Cw@~Cw@tBo@bB}AtBoDrBiEvAgCn@oAjByBnB_B|B}@nC[|DHrBAjCi@z@[rAy@rBkBbAiAdBmClAeC~B}GjDwKr@mB`@s@nAeB|@y@r@e@jDu@hHsAzGuAhEu@fD_A~Ae@jA[dAe@bF{CtDsBzCiBxBcAlAa@lAWzFeA|Bq@z@]tLkItB}A|CgAvEeAlJ{AfD}@vEkDtBcBx@q@dCoC~AoCzBmGtDiKv@yBjAcClAoBx@{A^g@t@gAVe@pAkBhHgLpAoBpDmEtEqFnCsClAoArFoGFItFoGxDoEnA}AdAeB|@uC`AiD`CaJl@cCb@gCN_BHeBByBAeCMgGKmGCu@]sMIeFOkHGcDWiMOeIC}C?}ABsAJqBTgC`@cD~@iE`@sAr@iBxBoFbIyOf@aB`@_CXcCRyC|@kS\\}Dh@}BbBiF~CmJ~@qC|BuG`CyI|@sEp@wDRgARoAXkCRyBVaCR_CPkC`@oI`@}H`@qHViCvBeOHi@~@{FnAmIRiCt@uIj@qHBa@j@sGZwCp@_EZ}Ah@aB|CeJjGkQpA{Df@_B^qBV}BRkCH}BPaFb@gLdAuY^qJt@iQRyGDiCGgCGaBQ_CWeCe@kDS{AUqBMsBEaAA}@?_@?{B?{@@eE@eB@oADyB@Y@e@TcEb@gG@U@G\\{DV_DJyANyADo@b@sFHyADoAByA?iC@wD@}@AuE?oC?eA?o@?eA?yDE}AI_Bk@oHq@cJ]yDS{CEo@i@wGYsDIsCC}AAuB@{C?iK?cK?uA@w@@w@Bm@@e@FeAFgAFi@Dk@LoAHm@Ls@PeATcA\\kAjAiD`@cAZg@\\g@vFoG",
+      "distanceKm": 195.8,
+      "durationMinutes": 175
+    },
+    "details": {
+      "state": "US-AK",
+      "highway": "AK 1",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Sterling Highway from Cooper Landing to Homer",
+      "subtitle": "Kenai River to Kachemak Bay",
+      "region": "Kenai Peninsula",
+      "roadNotes": "Watch for construction traffic near Cooper Landing and check for changes to the highway alignment. The track ends in Homer before the spit. Check Alaska 511 for closures and winter conditions before departure.",
+      "waypoints": [
+        {
+          "lat": 60.490145,
+          "lng": -149.81999
+        },
+        {
+          "lat": 59.639867,
+          "lng": -151.520574
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/alaska-motorcycle-ride-discovering-americas-last-frontier/",
+        "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+        "https://511.alaska.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Sterling Highway in Cooper Landing",
+      "endName": "Lake Street in Homer",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "direction": "either"
+    }
+  }
+]

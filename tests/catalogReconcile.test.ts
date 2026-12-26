@@ -436,6 +436,9 @@ test('Arkansas Tourism evidence accepts only the reviewed motorcycle maps on Dri
   const map = 'https://drive.google.com/open?id=1ZiUB4supIbfiA7tlPmO2R9jWonS8zESF&usp=sharing';
   for (const check of [hasRiderSource, hasValidatorRiderSource]) {
     assert.equal(check([map]), true);
+    const alaska = 'https://motoquest.com/motorcycle-tours/best-of-alaska-motorcycle-tour/';
+    assert.equal(check([alaska]), true);
+    assert.equal(check([alaska.replace('best-of-alaska', 'other')]), false);
     const spring = 'https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak&usp=sharing';
     assert.equal(check([spring]), true);
     const river = 'https://drive.google.com/open?id=178BrGsANHP3t-fDCAmqYGAGcg9oVr8VF&usp=sharing';

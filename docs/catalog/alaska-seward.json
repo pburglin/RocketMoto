@@ -1,0 +1,100 @@
+[
+  {
+    "state": "US-AK",
+    "highway": "AK 1 / AK 9",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Seward Highway along Turnagain Arm",
+    "start": {
+      "lat": 61.070477,
+      "lng": -149.825606
+    },
+    "via": [
+      {
+        "lat": 60.47945,
+        "lng": -149.370485
+      }
+    ],
+    "end": {
+      "lat": 60.120117,
+      "lng": -149.441199
+    },
+    "description": "From south Anchorage, follow the shoreline past Beluga Point and Girdwood. Cross Turnagain Pass and stay on the Seward Highway at the Sterling junction for the run to Resurrection Bay.",
+    "accessNote": "Use marked pullouts only. Check avalanche notices and pass conditions. This route excludes the Whittier tunnel. Check Alaska 511 for closures and winter conditions before departure.",
+    "sources": [
+      "https://ridermagazine.com/alaska-motorcycle-ride-discovering-americas-last-frontier/",
+      "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "https://511.alaska.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Turnagain Arm ENBLA26.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Turnagain_Arm_ENBLA26.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Turnagain_Arm_ENBLA26.jpg",
+        "attribution": "Enrico Blasutto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Turnagain Arm from the Seward Highway — Enrico Blasutto, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Trail Creek from off the highway (46954715284).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Trail_Creek_from_off_the_highway_%2846954715284%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Trail_Creek_from_off_the_highway_(46954715284).jpg",
+        "attribution": "Craig Talbert",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Trail Creek beside the highway — Craig Talbert, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 183.77,
+    "durationMinutes": 146,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "oyvsJ`ymq[NOjC{D`AuAn@gApA{BhBiDbBqDpAaDlFeNnM}\\|EkMpCmHnAeD`GoO|AqDnA_CxAkCzAyBfC{ChH}HnLuMrFmGtB{B~AeBpF{EzCoClAcArAs@d@SvAm@`BeAnAsAl@{@`CeDnKmOrGgJp@cAnDsF`AsAp@y@t@s@p@e@p@c@nG}BfBeAxAgBrF_LrDoH`AiC^sA^cBr@qEj@iE`CkQz@qEx@qDpAkEv@cBr@uAjEaI|@qB\\aA^gA`AqEv@iEf@{CdEwU^uB`AkFnAaHt@mDv@mCv@gBv@yAx@mAt@w@t@i@dHkEpByAtAwBhAuBnDsIdBoDdEeHnF_JhB}CzAgCjBeEvAqEbBuG~ByIjA_Fh@qDVkCRyCbAkQfAkQ\\{FXkFXuETaD\\mDzAoMx@_HRcBNcBNmBLmBRwEPoFJqBJ{ARwAVcBj@gClAaFl@mC\\cBZcB^iCr@_GPgBrAoKRyA|E{_@d@yCb@kBl@iBz@mB~@sAvDcDt@o@V]\\g@`@q@\\o@Zw@Zw@Xy@XgAZsAXuAN}@Lw@J{@JgAJeAHoAFmAJ_DJ}Cr@}R^oL`@iLViHHkBJsBLeCP}BLmBNgBb@kERsBToBf@yDl@}DX_BZgBZcCNuALuAJcBFcBXaJNgFNoF`@wM\\qLZcLHkBHuAN}ALmAReAReAZkAV}@Xs@p@yAnCkFx@iBl@iBb@oBZgBVqBNwBLeC@y@?cCMcEe@yGOgCGiBAW?YAiA@}AHwCNgBN}AXeBVwAPw@rAuEx@gCfCkIXaAl@qBVy@b@wAlAyDnAyDZy@zB_GfEsJ~AkD`@gAv@qBbBqFfCqI|FwR~Msc@lA}Dl@yAh@cAv@uA~@{@rCoCtCmCfA_Bz@sBl@cCh@yCRaBNgBHyBDqB?_HEcHA_DBsA@kAJwCPmCXuCb@yCpH_f@b@kD?ERoCH}BBgB?Q@wAC}AEwDMkJEiEIiECy@KuCWeECS[wDa@}D}De[_@aDIgAEk@KkBGeBE_EUa]AaDB}CD_CLoC^wEdBoQX}DPyDr@yYPgHDaDBqDGmEa@uOI_G@}CBaC|@{k@@_CA_CGgCOgCSuBWmB_A_FgGwT{@_DiCcJeAyDm@sCm@oD]cCWeCg@wIIuD@mDJwHF{AZiGToEbBm[\\qI~@yWDiAR_GVwFb@mHXmD^}DVaCBOZgC^yCb@qCz@gFvA}GzAiGv@uCpC{JdIqYvDwMX_A\\cA`AeCx@gBhAwBzAeC`BuBnBsBrCwCtAyA`@g@`@k@jAmBn@uAn@aBt@}Bj@{Bj@cC`@{B\\_CLaAJcANgBLeBJsBX{FXaGVgFr@gO`@wHb@uGXkDxBeSh@yC|BeNt@uDt@qDjBwGrByGj@iBbAcDvFsQr@uBdDkKnNqc@bEkMpBgGv@cC`@eAZ}@pAiDhAkCh@kAx@iBL[lAsCbHiOlMmVnAcClAsCf@yAb@}Af@}BViA~AeJj@sCfCwMzB_MRiAPqAPyANoAZiDXoD|@iLhBkOfAoJbBqNh@{E\\{CtAsLlKi|@pE_^r@sFd@sCZ_Bb@uBb@iBf@cB`@oAb@qAfBgE`AkBf@_A|@oAr@}@n@u@`A_ApAeApCmBzAaAn@e@v@s@t@w@h@q@bDqEj@y@vAoBvEsGhKsN`@g@b@g@f@i@f@g@nCaCzEeE|@y@x@}@n@{@j@_AxBuEb@mA~@}CNm@TeATiAXeBf@iDRiBTgCNuCHkBH}C@qBVii@@gE?uCAuBAiAE{BEgBIeCOkDUwDSqCS}BeA{J}Fye@mAcM}A}Qq@yHkDya@uBsV]cHSkIMwPQgVI}GYaHwDgn@e@mI_@_Le@yK_AgTU}HMaIIqJQgb@Ken@AiCAqDQiPe@oRw@iRu@mOkBkZ[iGOwEUkJQyJQ}Ik@uYMcFQyIY{MUyJ[mGk@uHiEyb@gFwl@_AgKcIi~@uBoV_@qEQyECmD@yEPgEb@eGj@qEv@yEVaBrAyHtEaXn@sDr@cEzHuc@|@gFv@cFn@cDlDuSHi@p@{D`C}MnAwFv@{Cv@iCpBoGlCeGvD}GbIkMv@oAtXya@lB}CdA{AlAqBdAaBrBiDrAyBtBcD`BsC|BuDfAoBfAwBbAiCX}@zCsIpEgL~@{BbCeF`DcHpA}D~@mDp@kDd@aD^iDZeDT}D`Dup@PoCL_BZcFx@kJdCyWvLalArAsMj@eEt@mEn@wCrBqGfc@{fA~CyGzBkEhDmF~T{YtTyY~SgXnDwGxBcFfCyHvEgOxG{T~BeHzDeK`CyElG}LlBcDx@wAd@u@tEcFhMeInMoGlFyCdGgF~b@yc@`BaBbYmZdEsGpCaFjAcCx@qB`HcRxI}VzCsI~CmI|H}SxRsh@dZgw@pFgO~GuQp@iBjB{Ev@qBtGoMtE{GtAeBb@[~B}BfAaA`BmAzAaAnB_AdFoBpOyDzDy@lOoDnP_EzOwDbCk@dMuCzEoAtEa@nALlAHzC`Ab@V\\Rd@VlAjAv@x@`AvAtAzB`AhBn@dBbA~Cv@~Cx@zDbA~Hp@~HJzH@hDAzCIrD_@|Fc@pEk@bEqAhHcAbDcBbGuBvGwCdJqBtGcClH{BnHmObf@sAdE_ClH_FpOiLx^sYt~@kC~H_DpIsEjKqM`YuM~XsC`GcC~E{F`M{FnLcCzEkAhCwBdE{@xBy@nCYnASfA[vBOrAMxAKzAI|BCdC@~BVdGj@zF`@`Cj@zBxA~E~Npf@xIfXxDtLhCdJzOdj@xKpc@jBlIlAxHdC~R~AhJdB`IzAdGhIlYlBfIbD|PlSflAdCvNfO`|@rJ`n@`G|a@`ClPvAtIPfAlAzFvApE~BnGlDtJpBbGnDtMpDxPdBvFhCvHrHnNzGvN~Pna@fK`WzExNd@tAbE|N`HpWzAlE~AvCrBhDdDfD|CxBXRnItFpCvBtAxAbAzA|@dB|@jBrAxDt@vBj@`BzBbIfBjFnB`FhDtGdKrMbJdL`M|OpElFx@v@~XxUvChCtDhCfA~@nx@nr@zFzEdDhBlHdDjChArEjDtDzEfFdItTt`@f@|@pBnDVb@fOxYvBbDpBbCvCxCrDrC~IdIrLnKzZfYnRxPtTjSfAbAfDpDbFhHvBfDhMrQ`B~Cr@dBt@lBx@tCx@tCp@lDj@nD\\nCZ|CZhELhEJdE@pEIjW?xA?jTC`MGjf@ObWSlHYdHyCzp@wBpa@kFphA_@nIu@hK{@`K}AjNc@nD_A|Ha@vCe@vCaAxFu@dDy@tD}AjFaBtEiIlQ{Q~a@yOp]w@rA}CnFaFxGqGbHsDnEaAtA{@xA}@bCgArDeAdEw@|CiBdJ{BbK_CrLa@hB_BrEwAlC_AxAcAhAuDnC}D`C{@l@{@t@s@x@q@jA{AlCmCtF{E~JgJhS}C|GaDhGiAzCeBvE_A|BiAhEiA`FyBrLoA`DkA|Cy@`By@rA_ClC}BfAeDl@aCCeBY{Do@kBSkBMy@@}BLuFhAkC`AgC`BiAfAsAjBqA|BiAzCuClJw@pEm@fEsCdUgDnTqBzMa@dBw@jDiBxGoAzEsA`Hc@nB]hBa@zBa@fDMdBGdBAnC?zBD`FJrCV|C\\bC`AlEf@hBf@`BR`@b@`A`AvAp@x@p@t@tBtApBrAjIlEjIbFjG~DvFlFdHzGlFrFpBfCfBlCnHpMrHjMhIxNzDbHnBnDjA~BlFnKlFdKnCbFdClD~BjCvArAxAbAlF|DjGdEvDhCnBv@bAV~@B|@Ex@Kx@[f@UjBaBhJaLpFyHvCyDfCwDdBuBv@s@t@e@`Bs@dBa@hB]bBWfPcCdE[vAChDFzBTvDj@hJhAnAJ~RjCjHv@xu@tI~BZ|B`@zBt@~At@~@j@~@l@hA`A`FnEpP|NzMvLjEzDfA`AjAp@hA`@vAVjAFlA?f@Gf@MvAe@lKsFlAYfAKfA?fALrA\\j@Pr@`@t@b@jj@fa@`W|QnExChDtA~ClArCf@vBZdCHlFN`FLxFNdFNxBCx@Mz@SlAe@fAs@tAy@tAmAxDmDxDuBhCk@hDHdC`@~Cr@jHhBdIrBrLxCbNjDdCn@|C~@p@TjJlEnGnDjClB~DtCxp@li@dh@fa@xGhFTNdBtA`BpA~DtDr@z@`CrDfR~]~Rf[xWzb@xYd`@dFvGzJpLdLhJrO`MlBxApDpCbFjErB|ApRzO|B`BlC`BzBdAbCt@xJdC`LbD~EjBzDnBvGhE~HfFpCjBv@x@v@z@fBfCjDfHbD`H|ApCxAdCxCfDlGlGXVdLpLrNrOjKfLb[l]vEtFzC~DzDlGlPxYtDjG`EfDbFpCnX~Nvc@~U`CpAhAn@zS|KrEhCjBpAdB~AlCzCzArBpDtEx@r@z@d@vBl@~@D`A@x@OfAY`Ak@~@y@rAgBl@{@rHiQrDgKfCyHfBcHfAuE~DkJ~EoK|BoEx@qAnCkDtCyEtDaHtTib@bGoKlCeGb@uAd@_BZ{AZiBViBNcCFaB@_BB{DJwMDcIJgHFkFLwDReDTyBLcANaAh@}CnB_K`B{IBy@|DeQlAmGrAcHnCgO`CoMfB_JX}A`I{c@hAwF~Gy^xA}HpD_SdC{MnC}NvOmy@jFcYdEoPnDuL|HiXH]`DsLn@{Dt@}FbB}Q|AcNp@kE~@cEfE_MfE_Px@yDjAyJ\\}EjFoz@VkD^gDfA}FjDaOp@qC~AwHn@_Cp@iBv@yAjAaBjCoChAuAt@yAn@qBl@aExAyPnAaNbCgZrBg[RyChC_`@bDig@\\iFXsE\\iFN{DDwD@_[OcCWyCyA_ISuCIsCFgFX}HA{CMyBIoBYqDgBeIsCqLkHeUe@}Ag@gBe@_DYwCOkDCwDBwEBgEJaEJ{ALoAT}ATiAb@aCfAwCvAsCv@gAh@k@VSXUd@WrA[rEc@tHs@hOy@xHRbNjArFZpCChIWxDUr@El@EzZgB`EIfGZdDb@lFx@jBJ`BGvCe@dDgAbDk@hAClCJjHLzCYjCy@tDqAv@_@dA_@dBChBNtC\\pCRvBOrBa@lCq@z@S`Bc@vAG~AAzGh@dAEx@KrCiAzCiA`A?n@BnBb@hBn@bKxDvJdEfA^vARbAGlBM|BMvA[d@Cr@@xBb@|H~@tIfBb]~E~Ev@`ATf@Bf@Fr@@j@Ml@OjHgAjAGpAHv@FfD`@fEf@JBbAN~@@p@C`GiAtLgCdAUnDq@jDe@|Ks@rCQjG]`HKtDZtJtA|Fz@fBTxFdAlDl@dGz@hCVvCFnGWvGm@fG_CrBy@zCmDpEiH~IsO~CgFb@s@|@wAzJgP~@aBlByCnBeCz@uAvCuCxA}AdAaA|C}BbFaDrEyCjDqBnJqFvFsCpAWx@EpA@~Db@|C\\`GNbDFdBE~De@zUaDnPuAxA\\hDnAxB\\n@Bf@?x@E|@ObA_@x@c@p@e@l@q@~@oAn@gAtA_DrA}DjAuCp@qAxAuAxDqBnEy@pE_@`KXrTdCnCl@tBbAjCrB|C~BtBnAxB~AbMzGJFxAx@xA`A|@d@vARv@Fn@El@Kb@S`@Qh@[t@s@p@y@x@yAfCoFzAmCfAgAxA{@nAYpAGrCB~@?tAM~@Ux@]fCeBbDmBjAa@~@OrGMtBWdDy@bHaCjAa@|FiDdBy@fA_@nASjAInAAbADhARdAX~@\\|@f@tBbB~C|DzAjCtAxCnApDjAxD~Fr[hArFj@bCl@zA~BdEtBbC`FvBvErAhMjCz@Rj@NnDr@hCh@hALbAFbHGfNqAzMd@pJlDvC~@tCn@dFGxBc@tDkBxLmKrLsKxBqAxAM|AChGxA`AHbAM|Ag@xAeAdAqAt@_B`D{Il@cAl@s@f@e@f@]f@Yj@MhAJpBRbEf@vCGnBe@rAi@bAe@bAm@bCgBdG_H~LiQlDwExA_BrAkAzAs@fBe@fJcB~HmA`M}ArFe@xCFzCn@rCjA`C|AxH~EpDvBjCl@n@JhBDhBE|E]bBOz@Ft@NjBn@hAl@jAbAzBnBz@f@dAZ`BCtA_@tAaAfFyGjHkJ|BqA|Bi@hBD@@bBb@`Al@^Z\\XfAtAdAdBdHrNf@bAxFfLjBdDlAjB|@bAf@f@t@f@`Ah@xA`@xAV|LjAzKz@tD\\dHb@hAJ|Aj@tBdBzA~Bz@lBv@fCzAfGhBzGjBfFpBdErE`HzEbGtKhMdCnAfC|@hn@BvMrC~BLpMV`D`@fCFlKkAxIKnDb@|ErAdH~CpD|AhAZdAHxCRbMGtBCvAVb@X`H`FjAl@dAb@`Lf@`LbA~BLv@@x@IvDy@dBg@tFIhLr@lPr@dL^|Bx@~B|AvChCdCpEpFlJlBlDpCxEjD`GvCjFPZtB|DjAzBfKxQtIpOvAhCrIxOfC|EdApB~DnH~@jBrGxL`@r@j@p@j@p@bB~AbBx@dG`BpOvDnCr@hFrAlBd@tBt@r@\\fAz@vCnDvCpDvCpDdA|AlDnG|BtFlHbX`A`D\\hArAdD~@hB^n@rBjCpCzBxBhAbD`AzElB~ClA~DvCt@x@tBvBzAvAdAn@v@Zx@Pl@NvBBj@ElBYd@QbAe@RUdBeAxMcItCeBbFoDlCuAd@IzAM|@DzALp@ZhAn@tBjBnC`DdBrB`AhAxChDlB~BrFpGpBzBnAxApDfEpAxAx@fAdBdClD~DbHjIdHbIlKvLhD~Dn@v@xDtElCfDl@r@tBvBPNjBvBb@h@`BhBhArAhG`H~BvBpBfBdA~@`@TXR\\RjBfAv@Z^P",
+      "distanceKm": 183.77,
+      "durationMinutes": 146
+    },
+    "details": {
+      "state": "US-AK",
+      "highway": "AK 1 / AK 9",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Seward Highway along Turnagain Arm",
+      "subtitle": "South Anchorage to Seward via Turnagain Pass",
+      "region": "Kenai Peninsula",
+      "roadNotes": "Use marked pullouts only. Check avalanche notices and pass conditions. This route excludes the Whittier tunnel. Check Alaska 511 for closures and winter conditions before departure.",
+      "waypoints": [
+        {
+          "lat": 61.070477,
+          "lng": -149.825606
+        },
+        {
+          "lat": 60.47945,
+          "lng": -149.370485
+        },
+        {
+          "lat": 60.120117,
+          "lng": -149.441199
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/alaska-motorcycle-ride-discovering-americas-last-frontier/",
+        "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+        "https://511.alaska.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Seward Highway in south Anchorage",
+      "endName": "Seward Highway near the boat harbor",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "direction": "either"
+    }
+  }
+]

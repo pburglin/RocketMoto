@@ -114,6 +114,7 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://motorcyclecolorado.com/blog/bending-toward-home/',
   // Arkansas Tourism's Diamond Run motorcycle map, including the Washington side trip.
   'https://drive.google.com/open?id=1ZiUB4supIbfiA7tlPmO2R9jWonS8zESF&usp=sharing',
+  'https://motoquest.com/motorcycle-tours/best-of-alaska-motorcycle-tour/',
   // Arkansas Tourism's Spring River to Greers Ferry Lake motorcycle map.
   'https://drive.google.com/open?id=1jdw7GAtGwQlEFMOthXEYozge4Ak&usp=sharing',
   // Arkansas Tourism Great River map. Independently check road access and surfaces.

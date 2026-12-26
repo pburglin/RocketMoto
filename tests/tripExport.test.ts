@@ -22,6 +22,8 @@ import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' 
 import arizonaSr95 from '../docs/catalog/arizona-sr95.json' with { type: 'json' };
 import washingtonSr14 from '../docs/catalog/washington-sr14.json' with { type: 'json' };
 import utahSr313 from '../docs/catalog/utah-sr313.json' with { type: 'json' };
+import alaskaSeward from '../docs/catalog/alaska-seward.json' with { type: 'json' };
+import alaskaSterling from '../docs/catalog/alaska-sterling.json' with { type: 'json' };
 import arkansasSpring from '../docs/catalog/arkansas-spring.json' with { type: 'json' };
 import arizonaSr90 from '../docs/catalog/arizona-sr90.json' with { type: 'json' };
 import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' };
@@ -456,6 +458,8 @@ const catalogDrafts = [
   ...arizonaSr95,
   ...washingtonSr14,
   ...utahSr313,
+  ...alaskaSeward,
+  ...alaskaSterling,
   ...arkansasSpring,
   ...arizonaSr90,
   ...arizonaSr92,
@@ -492,6 +496,8 @@ const REQUIRED_REVERSE_TITLES = [
   arizonaSr95[0].title,
   washingtonSr14[0].title,
   utahSr313[0].title,
+  alaskaSeward[0].title,
+  alaskaSterling[0].title,
   arkansasSpring[0].title,
   arizonaSr90[0].title,
   arizonaSr92[0].title,

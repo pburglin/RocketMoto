@@ -7,6 +7,8 @@ module.exports = [
   ...require('../docs/catalog/arizona-sr95.json'),
   ...require('../docs/catalog/washington-sr14.json'),
   ...require('../docs/catalog/utah-sr313.json'),
+  ...require('../docs/catalog/alaska-seward.json'),
+  ...require('../docs/catalog/alaska-sterling.json'),
   ...require('../docs/catalog/arkansas-spring.json'),
   ...require('../docs/catalog/arizona-sr90.json'),
   ...require('../docs/catalog/arizona-sr92.json'),
