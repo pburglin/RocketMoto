@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 import { sampleTrack, terrariumPixel } from '../scripts/catalog-terrain.mjs';
 
 const SCRIPT_PATH = resolve('scripts/build-terrain-fallback.mjs');
@@ -322,7 +323,7 @@ test('build-terrain-fallback --tile-paths --world withholds all-zero profiles an
       result.stderr,
       new RegExp(`Withheld ${zeroRouteId} \\(all-zero elevation profile; manual review required\\)`),
     );
-    assert.match(result.stderr, /1 retained of 2/);
+    assert.match(stripVTControlCharacters(result.stderr), /1 retained of 2/);
 
     const output = JSON.parse(result.stdout);
     assert.equal(zeroRouteId in output, false);
