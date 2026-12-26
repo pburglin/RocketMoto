@@ -43,3 +43,13 @@ Compared both OSRM driving directions to [Hawaiʻi 2025 HPMS highway centerlines
 | 11 Nāʻālehu to Captain Cook area | 73.67 | 13.58 / 13.58 | Start on the highway at -155.581109,19.061783 to omit a side road. Exact reverse. |
 
 Hold the Hilo to Volcano candidate. Moving the end from Crater Rim Drive to the junction (-155.254443,19.428684) still produced a U-turn on return. Check the junction and forward km 8.68–9.96 against recent highway works before reconsidering. Maximum offsets 148 m outbound and 185 m back.
+
+### Mauna Kea and Waiākea · December 26, 2026
+
+[DLNR’s OHV table][ohv] explicitly names these dirt-bike areas. The [October 2022 Nā Ala Hele layer](https://geodata.hawaii.gov/arcgis/rest/services/Terrestrial/MapServer/34) describes general locations only and directs users to the individual trail sheets. Its transport fields omit motorcycles for both roads. Do not infer closure from that omission or infer current gate status from the OHV table.
+
+Measured consecutive WGS84 vertices from layer 34 using local longitude scaling. Distances below are one way. Junction checks use nearest vertices of the three Mauna Kea Access Road parts (object 85).
+
+- Puʻu Lāʻau Road, HA 27 001 (object 84). The 1,089 vertices span 4.15 mi against 4.2 mi listed. The first vertex meets object 85 at the cabin side. The last vertex is on the Kilohana side, so importing coordinates in file order would invert the proposed approach. Longest vertex spacing 152 m. Verify the current staging point, this sparse section, and permitted turnaround before using the line.
+- Skyline Road, HA 37 002 (object 110). The 1,851 vertices span 5.44 mi against 6.2 mi listed. Only the last vertex meets the Hunter Road side (within 10 m of object 85). Resolve the 0.76 mi discrepancy and confirm the upper riding limit. Do not extend toward the summit or connect directly to object 84.
+- Upper Waiākea. None of the 157 returned trail records identifies a park circuit. Obtain a current signed loop, gate hours and check-in location before publication.
