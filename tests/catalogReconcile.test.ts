@@ -432,6 +432,16 @@ test('both catalog checks restrict northern Arizona ride reports to reviewed art
   }
 });
 
+test('Arkansas Tourism evidence accepts only the reviewed Diamond Run map on Drive', () => {
+  const map = 'https://drive.google.com/open?id=1ZiUB4supIbfiA7tlPmO2R9jWonS8zESF&usp=sharing';
+  for (const check of [hasRiderSource, hasValidatorRiderSource]) {
+    assert.equal(check([map]), true);
+    assert.equal(check([map.replace('id=1', 'id=2')]), false);
+    assert.equal(check([map + '&other=1']), false);
+    assert.equal(check(['https://drive.google.com/']), false);
+  }
+});
+
 test('Utah motorcycle evidence stays scoped to the reviewed video and La Sal article', () => {
   for (const check of [hasRiderSource, hasValidatorRiderSource]) {
     assert.equal(check(['https://www.youtube.com/watch?v=-jzlZXDkLpc']), true);
