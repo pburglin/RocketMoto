@@ -1,0 +1,114 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "KY 11 and KY 587",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Ridge Runner from Beattyville via KY 587",
+    "start": {
+      "lat": 37.56844,
+      "lng": -83.70715
+    },
+    "via": [
+      {
+        "lat": 37.542331,
+        "lng": -83.72829
+      },
+      {
+        "lat": 37.51146,
+        "lng": -83.85464
+      },
+      {
+        "lat": 37.49731,
+        "lng": -83.8921
+      }
+    ],
+    "end": {
+      "lat": 37.421622,
+      "lng": -83.947775
+    },
+    "description": "Follow KY 11 south from Beattyville and turn west onto KY 587. Stay with KY 587 where it shares the road with KY 399. The road winds through wooded hollows and passes New Zion before ending at US 421 near McKee.",
+    "accessNote": "Expect tight bends under tree cover. Check GoKY for roadwork and storm closures before leaving. The finish is a junction opposite a school entrance. Plan parking separately.",
+    "sources": [
+      "https://ridermagazine.com/hills-and-hollers-lee-county-kentucky-motorcycle-ride/",
+      "https://backroadsofappalachia.org/boa_map_trails/stone-cold-beattyville-ky-mckee-ky/",
+      "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Jackson.pdf",
+      "https://goky.ky.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Beattyville Historic District NRHP 100010769 Lee County, KY.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Beattyville_Historic_District_NRHP_100010769_Lee_County%2C_KY.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Beattyville_Historic_District_NRHP_100010769_Lee_County%2C_KY.jpg",
+        "attribution": "Jon Roanhaus",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Beattyville Historic District near the start — Jon Roanhaus, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Lee County Courthouse, Beattyville.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Lee_County_Courthouse%2C_Beattyville.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Lee_County_Courthouse%2C_Beattyville.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Lee County Courthouse in Beattyville — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Lee_County_Courthouse%2C_Beattyville.jpg"
+      }
+    ],
+    "distanceKm": 41.05,
+    "durationMinutes": 59,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "wqhdFt`|}NLj@rA~Gv@fEr@nDNh@HRJRRXHFJFPHRDJ@V@H?^Ej@Ut@[~@WvGgBVOXOTUTWN[L_@H_@d@iCFWDIN_@NSLUn@q@hCaC\\UXOZKRGJA\\Cb@AZA|@?^?\\B^BPDf@N\\NZPb@\\XXNRV\\vAtBhBrCfAdBjAhBp@dAx@pArAtBrAtBnChEvBhD~C|E`CvD`BhChAhBv@lA`@n@jE~GdCzDj@|@bA~AZh@pApBzCxE~AfCd@t@NT~AfCpCjEzDhGhAtArAz@|Al@xAVv@AdC?pBBAjA@`@Bn@Db@Pn@Jl@DNX~@Nb@N^P^RZTVVPXHh@JPHDDHLDN@L?LE\\ELKVMR_@f@ILINENCP?RBh@FZDNPh@Th@fA~Bh@lA\\|@Tt@X|@Hb@DZBb@BxADl@Fd@Hv@Jn@Ll@Rh@Vd@Z`@v@v@d@f@\\b@\\d@Zd@Vf@`@t@d@~@Th@Rh@`@vA`@vAVx@l@~AvAfDPf@FPFTBRBR@f@DrAFpA?f@Cd@Id@Qx@Ut@kAzD_@nAERERGh@Af@B\\D\\Jj@R`A\\bBh@jCh@~BfAnDLf@DVDPPbCHl@FZLj@XfAb@lA`@hAx@rBJVf@t@RX`@^\\PTJRF|AX`@JLD`@P`@VhCtBbBzAb@b@RN`Ax@fBnA|@r@\\\\n@r@dBrBr@t@d@`@RNNFZJTDpALhA@bBMfAM^C\\?f@D^Fr@TfAf@|@X`AHf@?n@AlBWjAMl@K^ETA~A@r@BT@NB^HTFRLZRLJX\\V^P`@L`@Hb@BNDr@D~@@fDFlDXrL@^AXCT\\FL?RA\\E\\ChAIZBF@JFHLNd@ZtABVBVDxAFfAJ~@JzF@`AEr@El@ET?ZDRHRFVH\\@VB~AB\\NhBFv@J`APj@^j@p@r@j@d@j@`@bCtAd@R`@Lp@RXJZLv@`@PNPPjBzBlAtAl@r@PTLVJVLf@VhBJj@Lj@LZLZFJNXHHPVTRnBhBVRhAt@TRPRPRNTJXHXXvAZ|AR|@t@hCFf@BL?Z?ZAXWfBCXAX@T@TFRHPLN^ZJJJJTZHTJVHVJVNTTPVLn@Lp@Hh@Lz@XVDX?VC~@Ul@Ql@SZMj@YTOj@_@RMTGPGH?H?P@NJNLDHHRf@nAf@xANl@F\\F\\@Z?ZCv@@\\Hl@NhAFZHXLTPRNNTNTNTJj@Nh@JRHFFRVNVNZJZBDDVJx@FZHZLVPVRRj@b@j@^TLVJn@PfATn@PTJHFHBPNPPLTr@vAz@tAh@l@fBbBPRPVNXZ`@HJx@v@PTLRJVHVHf@DRDPJVLPNPRPp@f@hAbATR`@VTJXFV@XAr@EXAZ@XBVBVFn@NTFVBn@BZFd@HvAd@t@X\\PPNTZR^Vp@LTLTl@z@Xn@DLLh@T~@f@rBFZDZB\\@Z?\\EnCAXCZETITKRMPaArAc@n@i@`AOZGNI\\I`@E^c@lGGr@U|DCz@Al@?dDCxBE|@OnBIn@G\\O|@Sx@k@vBI`@Mz@ELGJGDA@I@MAKE]WUOy@w@UOWMWGKCMAe@?c@Fq@LWBW?YAq@MYE[Ck@@w@Fi@HkBZkAPW?WESGOKKKGIOWWu@a@wAYy@_@cAwAuD]q@OWSWQOUMm@Um@Sa@KKC_@CI?S@SDc@L]PMFINER@RDRHNJLNJPH|@`@RLRL^\\LLJLHPDN?RCREPSj@Md@Gf@Ex@@f@@h@Df@DZHXJVLTPRRPRPdAt@LLLJPRLVLXH\\D\\B`@?\\A\\E\\EXqAlFi@~BMj@GZEXEl@Cl@EzCDdE@xB@z@FfAD`@BRF\\`@nBB\\?\\EXOv@EZA\\?ZD\\FXHZPb@r@zAJVRj@HZJl@D\\JfAPfCB`@@`@?`@C\\Eb@c@dCE`@CNC`@Ap@AbD?|B@pDJbG@rA@bC@`HA~EAf@Cf@EZGXq@dCKZQd@KVMVQRGFSNSJ_A^ULUPQROVGLkAzCUn@Yx@e@zAI\\I^E^MlAG\\GZKXKVMTU^ORQPSLSLUJ}Af@WJUNQPOXGXE\\?\\B\\BZB\\A\\EXI\\KXQb@Yj@OVOTGHQN[Ty@d@SNSRQVOVM\\M\\W|@]~AYxASv@IZQh@a@dAGLYd@e@r@cAlAQRc@h@cAhAa@b@i@f@IF_@RUJUHoB^IDIDSREFKTEJGVm@dFEf@CZ?\\@ZD\\BLDLJXNVPVr@~@Z^XZPNpAdA^Tx@b@PNPPPRLVLXHZBL@L@\\AXCLCLCJSb@EHS\\EFUROHQBS@y@AIBIBQJKTITCX?Z@ZF\\DNPl@L\\NXPXRTPRdA~@HHJTJVBX@VCXGZMd@Of@Sd@Ub@QVSP_@XcAn@KHUTQTOXKZI^E^E^Er@Ar@AbA?fADhBDbBFzA@j@?LGr@GVQj@KRONUJm@To@Xm@\\_Av@_Av@g@b@QPQRMXCLCLCN?L?\\B\\BLHZNb@h@~@\\j@LVJZBNHl@@^A^A\\ALSjAKh@[vAY|@a@lA_@jAK`@I`@I^Eb@[|DMtAg@jEOpAOfAI`@K^M\\O\\OXwCpEMZMVStAATCV?L?z@@\\@P@JBLNd@LVh@bALVHVFVBV?X?XCXGn@MpAAX?j@Bh@Dv@Hv@Ft@Dl@?h@?ZCZEb@Kt@G^M~@BDZZPRXXHFLBN@ZA`@C|@ONCPAVANBND^Pr@b@dCbBXLdAf@b@Pl@Tj@Jh@F\\H^VZRNLPT`@r@n@jAVn@FPDLLd@ZrAXzAn@nD^nBJ\\NX^h@f@l@`@\\n@d@v@^j@PtARbBTZDJDVJJFFHHLVh@n@dAT\\TZb@d@`@`@VNPFNBJ@JCLCTMJIPSXi@NYZ}@HOLQLOLOJE\\ELAN?P@`@DNDNF\\RXTlAdAVX`@f@dAzATTNJJHLDLDP@R@rFFpABj@@hAD^FNDPJtA`ANJ^RTF\\JPBt@Fb@Bt@@b@?fAEdAI`AMvB]z@CH?NBFBLHHFDLFRJx@FhAJfADPDPHLHLTXvCbCf@d@XXVZTZXj@^z@NXFJHFHFJDJ@J@J@t@A^Bv@JRBh@@h@Ah@CRATEnBc@`@M`@M\\O\\SVWT[R_@n@wApByEx@kBP]^o@DIHIHGHEHCLCP?L@XBRFFDNLBB^h@f@n@NLFDHBLDZD\\FJFLHHHJLR\\R\\R^`@p@JL\\^VVLHLF`@N~A^^J\\LXR|@p@ZVr@r@f@l@TZl@~@h@~@^h@HL`@`@TPJHLDJBLBL@ZA\\EXMt@e@ZM\\GL?L@L@n@L`AXt@TPF^BF?LAn@Sl@WjBm@`AYjAc@XIXELAZ?XBj@JfAVNB`@Fb@@`@?^ENCLCNEj@UXQt@g@ZYv@{@RQRMTGTET?TBRFPJRNf@f@rBvBNNl@l@VPNHNDJBF@RBP@NAJCJCJEJG^_@r@}@TQTOVGVEX?F?NBVHVNhCdBtBlB|@~@h@l@|AzA`@X`Af@n@Vl@P`@J^D^B^B^A|A?ZAVGTKROLM^i@\\i@Pa@`AcBRc@f@gAb@mA`@oANi@\\_BNs@LaAD_@HqAHwB@MBMBKDIHKFGFEHEXGlAQ`B[NCZAXDVJTPhAjAZZ\\V`@R^Nb@Hb@B`@@b@?p@?j@Ed@Id@Kh@UXO`@WZWRQ|@}@x@u@ZW^W^S`@Sb@Ob@Mb@Mb@Gb@Eb@AjDBrEDhABd@@b@B`@DRBL@^J^Lp@XrBbA~F~BfDxA~@`@^N^J^JbCh@fB^`@FPBr@Dp@@j@@b@C\\Gd@KZK\\MJGLIVUp@y@vAmBRWVUNMPINERATAVB^H\\HhBj@XHZJ~@\\VJ^ZZZRVvAlA\\V\\R^R\\N`@N^Nl@PXJ~Aj@|@\\n@Pf@T|@\\j@Pr@PXD^?\\C`@G^IfAO^EX?\\Dv@PbBh@dCbAZPp@ZTLHHJHFJFJHVLn@BR@P@bBDb@BNDNDJRb@HHzAtAp@t@r@|@RRRP`@XLFNFNDP@N@P?LAXIZO^UPGRCb@Ct@G|@Ob@KVKHITMf@i@b@m@HMP_@Na@h@qB@EPe@\\s@HOJKJKb@]h@U\\KXGZCL?J?L@PBRHJDb@Rj@Z~@n@CDAJAD?NBJBLPZPVfApAb@n@z@zAHPBHDRBV@P?LANG|@Ab@@PBRHd@bCfKJh@l@vBPb@P\\T\\Z\\ZV^Tp@Z|An@z@XxAh@ZLPLRNLLLP^p@P^Vp@Ld@DTB\\@X?XAr@Cj@Eh@_@lDQjBIv@KxAGnAEhAAtA@^Bl@@RF\\Lz@VvALb@Ln@Hr@B^@Z?j@A`@Gp@MbAm@tDEZCZ?N@H@J@HDJBFFFTNF@J@JAFCHEFENQLUZm@NUZa@FGNGZE^Al@@\\@r@Bn@Ff@H\\HTJTLJJNRNVHTBX@\\A\\AJCTI`@Mb@Od@s@pBUz@S|@Ih@Gh@Gh@IpAInAElAEnAAh@?p@BjB?b@El@CTEROd@MXORKLWVULSJUDe@FODMFQLEHKPM^Qh@K^GTI`@Gn@Ep@Ab@?b@BlE@h@Bf@Fd@BJJ^FTP\\r@xAL`@J`@F^B`@@b@?b@C`@G`@G`@K^O^S\\UZYT[Ra@N{@ZYL]TCB[\\c@l@MTITMb@ETIl@Ep@Af@DtA@h@?j@Ch@Ep@G\\CLGVoAdE]pAOr@G\\Ij@El@A`@Av@Bx@B`@Fj@Jl@Pr@hAxD`@xAJf@Hf@Dh@Dh@Bh@@h@Cr@GbAIrACf@?X?XBb@Fb@@FHf@p@bDVfAL`@L\\N\\PZPZRX|@lAh@t@PXPXNZRh@Lp@D^@P@NAl@Gl@Ih@[fBAR?J?TBFBNTt@",
+      "distanceKm": 41.05,
+      "durationMinutes": 59
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "KY 11 and KY 587",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Ridge Runner from Beattyville via KY 587",
+      "subtitle": "From the Kentucky River into the wooded hills of Jackson County",
+      "region": "Eastern Kentucky",
+      "roadNotes": "Expect tight bends under tree cover. Check GoKY for roadwork and storm closures before leaving. The finish is a junction opposite a school entrance. Plan parking separately.",
+      "waypoints": [
+        {
+          "lat": 37.56844,
+          "lng": -83.70715
+        },
+        {
+          "lat": 37.542331,
+          "lng": -83.72829
+        },
+        {
+          "lat": 37.51146,
+          "lng": -83.85464
+        },
+        {
+          "lat": 37.49731,
+          "lng": -83.8921
+        },
+        {
+          "lat": 37.421622,
+          "lng": -83.947775
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/hills-and-hollers-lee-county-kentucky-motorcycle-ride/",
+        "https://backroadsofappalachia.org/boa_map_trails/stone-cold-beattyville-ky-mckee-ky/",
+        "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Jackson.pdf",
+        "https://goky.ky.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "KY 11 south of Broadway in Beattyville",
+      "endName": "KY 587 at US 421 near McKee",
+      "direction": "either"
+    }
+  }
+]
