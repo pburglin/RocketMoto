@@ -3356,5 +3356,114 @@
       "distanceKm": 206.76,
       "durationMinutes": 200
     }
+  },
+  {
+    "title": "Kankakee River Loop via Deselm",
+    "waypoints": [
+      {
+        "lat": 41.307042,
+        "lng": -88.146435
+      },
+      {
+        "lat": 41.246643,
+        "lng": -88.092464
+      },
+      {
+        "lat": 41.217084,
+        "lng": -88.031395
+      },
+      {
+        "lat": 41.212789,
+        "lng": -88.011979
+      },
+      {
+        "lat": 41.249063,
+        "lng": -88.012938
+      },
+      {
+        "lat": 41.249221,
+        "lng": -87.97402
+      },
+      {
+        "lat": 41.201613,
+        "lng": -87.973054
+      },
+      {
+        "lat": 41.148024,
+        "lng": -87.875454
+      },
+      {
+        "lat": 41.139451,
+        "lng": -87.894873
+      },
+      {
+        "lat": 41.206229,
+        "lng": -88.03124
+      },
+      {
+        "lat": 41.263821,
+        "lng": -88.211265
+      },
+      {
+        "lat": 41.307042,
+        "lng": -88.146435
+      }
+    ],
+    "hash": "fd431d723784edd92c61cfc143b32647cb2feeee70adcef0be95457aff83f9bd",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.307042,
+          "lng": -88.146435
+        },
+        {
+          "lat": 41.263821,
+          "lng": -88.211265
+        },
+        {
+          "lat": 41.206229,
+          "lng": -88.03124
+        },
+        {
+          "lat": 41.139451,
+          "lng": -87.894873
+        },
+        {
+          "lat": 41.148024,
+          "lng": -87.875454
+        },
+        {
+          "lat": 41.201613,
+          "lng": -87.973054
+        },
+        {
+          "lat": 41.249221,
+          "lng": -87.97402
+        },
+        {
+          "lat": 41.249063,
+          "lng": -88.012938
+        },
+        {
+          "lat": 41.212789,
+          "lng": -88.011979
+        },
+        {
+          "lat": 41.217084,
+          "lng": -88.031395
+        },
+        {
+          "lat": 41.246643,
+          "lng": -88.092464
+        },
+        {
+          "lat": 41.307042,
+          "lng": -88.146435
+        }
+      ],
+      "polyline": "_xb{Ffb_yOg@RIDqAj@]NH`@P|@Jd@Pn@Nd@BLVf@N^DFJRR\\Xf@@@BFHLLR`@h@NRf@p@f@p@\\f@Tf@f@pATx@TdALt@JhAHdBBhF?f@@dA@~@?t@@r@@~@@fDFnF?f@@fA@pABr@?DBp@L~@BPX|APd@NV\\n@b@x@hE~F|AtB~DrFzArBrAhB|AtB`CbDTXd@n@rBpCdOnSpJpMdAvAnCrDzDlFjC|CjAtATVx@fAfAxAdCfDnCrDlBfCbDlFlCzDlCrD~SpYzBxCbB|B|@nA`ErFbKnNhQdVpLfPf[rb@hFdHtBlChBbBx@r@dDhD|@|@x@|@JLr@z@V\\HJvAnBV\\z@lABBNTPYBEhDiFDG@Cf@q@NQb@g@Z[NMlDsCl@u@l@iARo@VgANqABqAAuA?]I_KAwACaDIsLGsJAmIMyUKs[EsHGgOI{OEgGCkGCcF?kACwEAoFEyI?}A?OAkCCiC?w@A}BAgBAqBUad@GmOCsFCkFAy@KmT?C?OCaEAqA?]KwQAuBEqCAcA?a@As@Am@Au@Am@AwAAs@AgDBkAHkALeAPy@XaARs@Ti@Ra@JSf@{@h@y@PY`BqB~AeA`B}@`EsBbE{B\\QfAo@JG|As@LGf@UHE|@i@JGh@U\\Qr@_@v@c@NEz@YNEn@Ob@Kj@OFAHCbBc@h@Mx@UNENEdAWtA]PInCwAtCkBdFqDhAy@ZULIbCeCtBkCZ_@bAmCp@aCd@mDZgBJe@^{AlAkCfAsBRa@BIrC{Hb@sBh@aCh@kCz@cEtCwNrA{GdAeFjCwLfA_EFSlAiDdBeE`@}@xB}E|DiJZs@tA_Dl@yAhBeEfBeEnBiG|GmZf@uFFk@D}@TiG@GJ}FRcHJuFX}JX{Eb@gE^oDReB`@}Cb@yC\\_C@Ib@gCX_Bz@eFBKF]\\kBPcA^sBtCqN\\eBn@}CXiB\\iCd@wCr@oFdBsGPw@lL}e@`AiE~BaSd@oE~@aJhB{PdGcl@`@sFh@gCt@kCp@yAz@{ArAuBhG}J|@wA|MsTpCoEfA}AxAiBdB_BhB}AzC}BlCqBv@o@|@m@\\WnDeCdH}DpEeCt@a@NKl@_@zA_AfCaCn@m@pAiB`@k@|@_B|AwCt@mB~@_DRu@b@uBj@gDf@_Fh@eLJeBDw@|@{Q?EvAe^dAqUPkIb@aTDwCVeNHgCN{Bf@kEb@aDt@}DlAqGb@wB`@wAv@qBFO^oAd@eBZyAb@_Cr@uDvAmHvB_Kv@eCh@_Bn@oAp@sApCqElCkEnA{BvAqCpA_DrA}Cx@}AtA_CtEoGtDoFLQtLiPDGzDsFfBeCzI}Lr@_AhIeLl@{@tAiBlDwEtAoBdEoF~@kAlDoExBsCdC_DfEmFpDsElBeCj@q@lCiDfB{B|AwA`C}ArDwBpAw@zA_AfByAnGsG~DkErAkA~@o@`Be@pAK`CE`BGrASv@Sf@_@h@Uf@g@~@kApEaHvCkE`A}A|@}BtAoDnBsG~AiE~A}DzAiDdEkInCuF~@sBz@wARo@~BqEj@sA^eARw@^{BPqARsAJw@nAiJr@sEz@uE`@iB|BaKd@gC|DkQhAeFjBuIj@iC^iBjAeFt@{CBO@EnA_EnBiFdAmCtAcDj@_BHUpAyCrCcHFOtAeDnBoEp@{CZw@b@eA|DaJb@eAb@iAx@kBFMZs@J_@Pk@^gATo@N]h@gC\\{A^eBvBuK|A_MZiB^uAh@qAFMp@qAl@y@bAcAhFaDpDqBxCcBtAw@dE_CxEoCz@q@|@_Av@iArJoRv@eAl@m@~I{EjIkE|LcHpFmC|C_B~BmANI|BoANBPCtBgAn@Yx@g@\\WdEmCZQTO?c@?c@?K?q@?iIC{N?kBYNU@IBSLo@`@q@l@g@f@c@j@e@n@o@dASd@cAnA}C`CiB|@iA\\iBZqAH{@?G?yBQkD]eBIgBOkDY{AM{AO}AMyAMgAMkFk@yBQMAMAiDY{D]cDW]Ea@Ce@EaAKa@Ck@GkBO_AIkBOk@EaBOaCSg@EkAKaDY}AM{AMeAIUCc@Ei@EkAKYC}AM_AIqAMkAM_BOgAKeCUcAIUCgAKs@Co@@S?O@W?U@]BQ@o@JWBaAHq@DaAJqALqBh@[Nq@VaAd@cB~@[P[P{@d@yCxBwAp@u@d@_@Ns@JQ?QAC\\ClAAp@B\\Ol@ELeCnFSb@_@x@Uh@_ArBCFqArCEHa@|@y@hBy@fBc@`AMX[n@y@jB{@hBm@rAcBvDgCtFs@bB_@~@_AvBUj@_AzBITi@rAGRy@hCCH]hAGTWz@m@fCSt@a@|Ac@hBmBfIeDpNwAhEsDxKqEpMyA`Em@`ByAbEwDdKsHpSiElLsM`^gFvMA@M\\uMx\\iFxMeDnIq@dBoFbN}EjJsBrDkKxR}BdEyInPgSpZeC~DeArBoIpPcB|DoBlFiB|F@FaQhk@mFxQeFdQgAtDm@nBQl@cAlDiBzFYbAm@lBcGFkB@_B@gGTiHF_DBuHFkJFoEDcFDyLHgB@mCBcLH[?oIAy@@K?cEBqRFkA?}A@q@@iHDm[RuKHmDFew@b@oNAyA?uM?HlMCbD?~@Ej@DhEH|J@`U?xC@vKBjECbFDjY@rY?da@@d]?vEAdGAdIDlEN?dACxKKvJGxJG~q@]RAxCCn@Ab@AtpAkAzm@k@MxCEnAElAg@bJo@`KG`AS|DKjBYfEOvBKtBa@zDi@lEYfBUhAwAxH}CvPu@nCy@`Cy@rBy@~As@vAoAhB{@fAuAvAqHvGiIxG}HrGeFfEkB|AeBhBqArByApCmAbCyB~E}CzJg@bBuOli@aIz[sBtIwApFoDhLeBzEu@bC{@pCoGrTsHrWkAxEW~AQjB_@zHOjDc@xJw@rMc@xF[vBg@dBq@~As@bAiAnAsAnAsAvAmCzE{ClGO\\uAxC{CtGGJgHhO{BtEo@zAo@xAoDpISd@sA`DuIxSGLCFqCtI_A|Cu@dBkAjBaAfA{@p@gAr@iAl@mBdAi@\\i@b@a@f@c@`@Y`@[f@k@bAeEhFgCnC{HfH}DrDeCxB_Ax@m@h@sB~BgAjBuApDIPyAnDyBtDuApAoClCyV~UoAtAwAnBkA`CaAdCo@`Ck@hBy@bBq@~@o@r@gA|@s@`@s@ZWLYHkBh@{A^]JoBl@gBh@yBl@cAXiAZsBj@q@RoA\\A?_I~BsDfAuEvAeLlDm@Tm@TmAn@o@\\yAhAMLc@\\QNkCbCeAbAURwAnAo@j@i@d@uChBMFwC|Aw@b@sAr@qEbCuDlBeB|@{@b@gAh@o@^_Ah@WLyEjEwB`CuCdDOPgAlA_AbAs@t@mB~Ao@h@u@`@o@^k@Zq@^mBx@cAd@sF~BoEpBMFaA`@wB|@IDiChAcAb@uD~AgBv@w@\\g@Vk@VoAh@SH_A`@oAh@c@Ro@VkAh@",
+      "distanceKm": 84.73,
+      "durationMinutes": 92
+    }
   }
 ]
