@@ -76,3 +76,9 @@ Compared both directions of six tracks with the [FHWA 2024 centerlines](https://
 | SR 58 | 37.9827 | 18.8301 | 75.3° / 75.6° | 1.7 | 225 |
 
 The first two measurements share one section. Each displayed interval covers the measured center from either start despite small differences between sampled length and routing distance. No difficulty or speed inferred.
+
+### Salt Creek and Nineveh · December 26, 2026
+
+- Rank 2 starts at Salt Creek Road and SR 46. The 23.44 km loop returns via Gatesville Road, Clay Lick Road, Old State Road 46 and SR 46. Removed a duplicated approach from Nashville and an unintended turnaround near Gatesville. The two park landmarks are nearby side trips.
+- Rank 13 originally repeated 11.26 km of the loop within the 350 m corridor tolerance. The revised 29.52 km ride starts south of US 31 in Franklin and ends at Sweetwater Trail and Gatesville Road. It avoids a divided highway U-turn and leaves Clay Lick to the loop.
+- No repeated edges, U-turns or overlap flags on either final track against each other or the 561 live routes. The 357 and 508 point returns are exact reversals. Both elevation profiles passed. The [FHWA inventory](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) has intervals beyond the 25 m matching tolerance, so no pavement percentages are assigned.
