@@ -1,6 +1,8 @@
 // Guest-only browser smoke. No GPS requests or rider account changes.
 const alabama = !!process.env.RM_ALABAMA;
 const separateReturns = {
+  '1c19946e-1bdf-4717-b2b0-e27b3e00888c': 'idaho-clearwater',
+  'e7dfe3ef-caab-4244-88e2-7875184482d1': 'idaho-losttrail',
   '044f2c5d-3630-4216-b291-a61c1d4db0d1': 'connecticut-marsh',
   '251cd9a7-5fcd-4c49-922c-2a55da0a9564': 'arkansas-spring',
   '7a538dad-a198-4225-ae30-2981228a1780': 'alabama-rim',
@@ -42,6 +44,7 @@ async function download(page, button, sections, sourceUrl) {
   const browser = await (safari ? webkit.launch() : chromium.launch({ channel: 'chrome' }));
   try {
     for (const [id, { sections, sourceUrl }] of Object.entries(TECHNICAL_FALLBACK_DATA)) {
+      if (process.env.RM_IDAHO && new URL(sourceUrl).hostname !== 'gisp.itd.idaho.gov') continue;
       if (process.env.RM_CONNECTICUT && !sourceUrl.includes('/CTDOT_State_Routes_and_Local_Roads/')) continue;
       if (alabama && !sourceUrl.includes('/HPMS_National_2024_FullJoin_FHWA/')) continue;
       if (arkansas && new URL(sourceUrl).hostname !== 'gis.ardot.gov') continue;

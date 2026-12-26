@@ -43,6 +43,31 @@ export interface ResolvedTechnicalFallback {
 }
 
 export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
+  // Idaho Transportation Department comparison in docs/catalog/research/idaho-state.md
+  '1c19946e-1bdf-4717-b2b0-e27b3e00888c': {
+    hash: '7e588ef93d29e392dafebc8d4088b370806a5803588aed09b82b8bc673934e1e',
+    reviewedDistanceKm: 42.42,
+    sourceUrl: 'https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/FeatureServer/21',
+    sections: [{
+      id: 'id-clearwater-bend',
+      label: 'Harpster Grade bend',
+      description: 'Heading changes by about 64°.',
+      startKm: 25.64,
+      endKm: 25.94,
+    }],
+  },
+  'e7dfe3ef-caab-4244-88e2-7875184482d1': {
+    hash: '8543cacb17876ab79c03635cd84240d2a78d2268fbc324e07f0b1b821d57a3af',
+    reviewedDistanceKm: 74.22,
+    sourceUrl: 'https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/FeatureServer/21',
+    sections: [{
+      id: 'id-losttrail-bend',
+      label: 'Lost Trail Pass approach bend',
+      description: 'Heading changes by about 61°.',
+      startKm: 66.63,
+      endKm: 66.93,
+    }],
+  },
   // CTDOT comparison in docs/catalog/research/connecticut-state.md
   '044f2c5d-3630-4216-b291-a61c1d4db0d1': {
     hash: '54b663b61873046a63f94ed57d9db5d6594f24c69afe0743faf8b406a1fe8914',

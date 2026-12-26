@@ -259,6 +259,10 @@ const EXPECTED_IGN_IDS = [
   'fc6d2315-b8f0-4cda-88d0-39189f59be29',
 ];
 
+const idahoIds = {
+  clearwater: '1c19946e-1bdf-4717-b2b0-e27b3e00888c',
+  losttrail: 'e7dfe3ef-caab-4244-88e2-7875184482d1',
+};
 const connecticutIds = { marsh: '044f2c5d-3630-4216-b291-a61c1d4db0d1' };
 const alabamaIds = {
   rim: '7a538dad-a198-4225-ae30-2981228a1780',
@@ -286,6 +290,7 @@ test('TECHNICAL_FALLBACK_DATA defines only the expected public roads with distin
       ...EXPECTED_ALL_ROADS_ENTRIES.map((e) => e.id),
       ...EXPECTED_NDOT_ENTRIES.map((e) => e.id),
       ...EXPECTED_IGN_IDS,
+      ...Object.values(idahoIds),
       ...Object.values(connecticutIds),
       ...Object.values(alabamaIds),
       ...Object.values(arkansasIds),
@@ -930,7 +935,7 @@ test('IGN registers two measured bends per reviewed ride and mirrors offsets fro
   }
 });
 
-for (const [state, ids] of Object.entries({ connecticut: connecticutIds, alabama: alabamaIds, arkansas: arkansasIds })) {
+for (const [state, ids] of Object.entries({ idaho: idahoIds, connecticut: connecticutIds, alabama: alabamaIds, arkansas: arkansasIds })) {
   test(state + ' bends match the saved tracks and follow rider direction and units', async () => {
     for (const [name, id] of Object.entries(ids)) {
       const path = new URL('../docs/catalog/' + state + '-' + name + '.json', import.meta.url);
@@ -940,6 +945,13 @@ for (const [state, ids] of Object.entries({ connecticut: connecticutIds, alabama
       const entry = await loadTechnicalFallback(id, geometry, distance);
       assert.ok(entry, name);
       assert.equal(entry.sourceUrl, state === 'arkansas' ? draft.details.surfaceSourceUrl : draft.sources[1]);
+      if (state === 'idaho') {
+        const [forward, reverse] = name === 'clearwater' ? [25.7927, 16.5939] : [66.7794, 7.4125];
+        assert.equal(entry.sections.length, 1);
+        const [{ startKm, endKm }] = entry.sections;
+        assert.ok(startKm < forward && forward < endKm);
+        assert.ok(distance - endKm < reverse && reverse < distance - startKm);
+      }
       if (state === 'connecticut') {
         assert.equal(entry.sections.length, 1);
         const [{ startKm, endKm }] = entry.sections;
