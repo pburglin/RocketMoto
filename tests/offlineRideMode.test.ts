@@ -972,3 +972,22 @@ test('RM-301: Offline content retains packages when the browser refuses deletion
   assert.equal(JSON.parse(h.storageMap.get(index)!)[0].routeId, SAMPLE_PACK.routeId);
   assert.equal(h.swMessages.length, 0);
 });
+
+test('RM-301: a known one-way conflict blocks preview and export but still permits deletion', () => {
+  for (const hash of ['#downloads', '#ride=' + SAMPLE_PACK.routeId, '']) {
+    const key = 'rocketmoto-offline-pack-v1:' + SAMPLE_PACK.routeId;
+    const h = createOfflineHarness({
+      'rocketmoto-offline-packs-index-v1': JSON.stringify([{ routeId: SAMPLE_PACK.routeId }]),
+      [key]: JSON.stringify({ ...SAMPLE_PACK, blockedOneWay: true }),
+    }, Date.parse(SAMPLE_PACK.downloadedAt), hash);
+    const list = h.elementsById.get('offline-packs-container')!;
+    assert.match(list.allText(), /one-way restriction/);
+    assert.equal(h.elementsById.get('ride-mode-panel')!.hidden, true);
+    assert.equal(list.findButtons('Open Ride Mode').length, 0);
+    assert.equal(list.findButtons('Download GPX').length, 0);
+    assert.equal(h.getWatchCount(), 0);
+    list.findButtons('Delete')[0].click();
+    list.findButtons('Confirm delete')[0].click();
+    assert.equal(h.storageMap.has(key), false);
+  }
+});

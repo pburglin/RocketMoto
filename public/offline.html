@@ -1121,6 +1121,7 @@
           return {
             schemaVersion: 1,
             routeId: raw.routeId,
+            blockedOneWay: raw.blockedOneWay === true,
             title: typeof raw.title === 'string' ? raw.title.slice(0, 160) : 'Saved route',
             region: typeof raw.region === 'string' ? raw.region.slice(0, 100) : '',
             surface: typeof raw.surface === 'string' ? raw.surface.slice(0, 32) : '',
@@ -1971,6 +1972,7 @@
         }
 
         function openRideMode(pack) {
+          if (pack.blockedOneWay) return;
           if (state.activePack && state.activePack.routeId !== pack.routeId) {
             stopGpsWatch(false);
           }
@@ -2153,9 +2155,16 @@
             rideBtn.addEventListener('click', function () {
               openRideMode(pack);
             });
-            actions.appendChild(rideBtn);
+            if (pack.blockedOneWay) {
+              var warning = document.createElement('p');
+              warning.className = 'notice notice-warn';
+              warning.textContent = 'This download conflicts with a one-way restriction. Go online to update the offline package or delete this copy.';
+              card.appendChild(warning);
+            } else {
+              actions.appendChild(rideBtn);
+            }
 
-            if (pack.gpxXml) {
+            if (!pack.blockedOneWay && pack.gpxXml) {
               var gpxBtn = document.createElement('button');
               gpxBtn.type = 'button';
               gpxBtn.className = 'secondary';
@@ -2225,6 +2234,13 @@
         function refreshPacks() {
           try {
             state.packs = loadPacksFromStorage();
+            if (state.activePack && state.packs.some(function (item) {
+              return item.routeId === state.activePack.routeId && item.blockedOneWay;
+            })) {
+              closeRideMode();
+              announce('Ride Mode stopped because the saved track conflicts with a one-way restriction.');
+              return;
+            }
             renderStorageSummary(state.packs);
             renderPacksList(state.packs);
           } catch (err) {
@@ -2308,7 +2324,7 @@
             if (evt.persisted) refreshPacks();
           });
           window.addEventListener('storage', function (evt) {
-            if (evt && (evt.key === INDEX_KEY || evt.key === null)) {
+            if (evt && (evt.key === INDEX_KEY || evt.key === null || (typeof evt.key === "string" && evt.key.startsWith(PREFIX)))) {
               state.pendingDeleteId = null;
               if (clearAllConfirm) clearAllConfirm.hidden = true;
               refreshPacks();
@@ -2355,7 +2371,11 @@
           previewBackBtn.addEventListener('click', function () {
             window.location.href = pack ? '/routes/' + encodeURIComponent(pack.routeId) : '/';
           });
-          if (pack) {
+          if (pack && pack.blockedOneWay) {
+            previewNoticeTitleEl.textContent = 'One-way restriction';
+            previewNoticeDetailEl.textContent = 'Update this download from the route page before riding.';
+            previewNoticeEl.hidden = false;
+          } else if (pack) {
             openRideMode(pack);
           } else {
             previewNoticeTitleEl.textContent = 'Saved ride not found in this browser';

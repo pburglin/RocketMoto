@@ -45,7 +45,8 @@ async function checkFile(page, button, track) {
         roadNotes: draft.details.roadNotes + ' ' + 'X'.repeat(650) + ' <img src="invalid"> Fixture end restriction.',
       } : draft.details;
       for (const width of [390, 1366]) {
-        const page = await browser.newPage({ viewport: { width, height: 844 } });
+        const context = await browser.newContext({ viewport: { width, height: 844 } });
+        const page = await context.newPage();
         page.on("pageerror", e => console.log(e.message.slice(0,200)));
         page.setDefaultTimeout(14000);
         await page.context().route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
@@ -85,10 +86,23 @@ async function checkFile(page, button, track) {
           await page.getByText('Offline & Ride Mode', { exact: true }).click();
           await button('Download offline package').click();
           await button('Update offline package').waitFor();
+          const preview = await page.context().newPage();
+          preview.setDefaultTimeout(14000);
+          await preview.goto(origin + '/offline.html#ride=' + id);
+          await preview.locator('#ride-mode-panel').waitFor();
           // Same ride ID and waypoints, but a restriction arrived after reversal was saved.
           await page.evaluate(() => sessionStorage.setItem('fixture-one-way', '1'));
           await page.reload({ waitUntil: 'domcontentloaded' });
           await page.getByText('One-way route. Follow the original direction.', { exact: true }).first().waitFor();
+          await preview.locator('#ride-mode-panel').waitFor({ state: 'hidden' });
+          await preview.getByText(/This download conflicts/).waitFor();
+          await page.context().setOffline(true);
+          const cached = await preview.reload();
+          assert(cached.fromServiceWorker());
+          await preview.getByText(/This download conflicts/).waitFor();
+          assert.equal(await preview.getByRole('button', { name: /Open Ride Mode|Download GPX/ }).count(), 0);
+          await preview.close();
+          await page.context().setOffline(false);
           const switches = page.locator('button[aria-label^="Reverse direction for"]');
           assert.equal(await switches.count(), 2);
           for (const control of await switches.all()) {
@@ -131,7 +145,7 @@ async function checkFile(page, button, track) {
           assert.equal(await page.locator('#gps-toggle-btn').getAttribute('aria-pressed'), 'false');
         }
         console.log(width, entry.title, 'verified');
-        await page.close();
+        await context.close();
       }
     }
   } finally {

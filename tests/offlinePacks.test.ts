@@ -8,6 +8,7 @@ import {
   clearAllOfflinePacks,
   deleteOfflinePack,
   evaluateRideProgress,
+  flagReversedOneWayPack,
   getOfflinePack,
   getOfflineStorageSummary,
   listOfflinePacks,
@@ -1265,4 +1266,21 @@ test('RM-107/301: offline packs drop IGN lookalikes on build and load', () => {
     storage.setItem(`rocketmoto-offline-pack-v1:${pack.routeId}`, JSON.stringify({ ...pack, terrainSource }));
     assert.equal(getOfflinePack(pack.routeId, storage)?.terrainSource, undefined, terrainSource);
   }
+});
+
+test('RM-301: a one-way conflict stays with the matching download and clears on replacement', () => {
+  const storage = makeMemoryStorage();
+  const pack = buildOfflineRoutePackage({ route: SAMPLE_ROUTE, trackPoints: SAMPLE_ROUTE.waypoints, reversed: true });
+  assert.ok(saveOfflinePack(pack, storage).ok);
+  assert.equal(listOfflinePacks(storage)[0].savedReversed, true);
+  assert.equal(flagReversedOneWayPack(pack, { ...storage, setItem() { throw Error('full'); } }), false);
+  assert.equal(getOfflinePack(pack.routeId, storage)?.blockedOneWay, undefined);
+  assert.ok(flagReversedOneWayPack(pack, storage));
+  assert.ok(flagReversedOneWayPack(pack, storage));
+  assert.equal(listOfflinePacks(storage)[0].blockedOneWay, true);
+  assert.deepEqual(listOfflinePacks(storage)[0].trackPoints, pack.trackPoints);
+  const replacement = { ...pack, savedReversed: false, trackPoints: [...pack.trackPoints].reverse() };
+  assert.ok(saveOfflinePack(replacement, storage).ok);
+  assert.equal(flagReversedOneWayPack(pack, storage), false);
+  assert.equal(listOfflinePacks(storage)[0].blockedOneWay, undefined);
 });

@@ -43,6 +43,9 @@ export interface OfflineConditionItem {
 }
 
 export interface OfflineRoutePackage {
+  /** A newer one-way restriction conflicts with this exact downloaded track. */
+  blockedOneWay?: boolean;
+  savedReversed?: boolean;
   schemaVersion: 1;
   routeId: string;
   title: string;
@@ -195,6 +198,7 @@ function buildTechnicalSectionNotes(
 }
 
 export function buildOfflineRoutePackage(params: {
+  reversed?: boolean;
   terrainEstimate?: boolean;
   directUsgsTerrain?: boolean;
   terrainSource?: string;
@@ -358,6 +362,7 @@ export function buildOfflineRoutePackage(params: {
     : undefined;
 
   const basePack: OfflineRoutePackage = {
+    savedReversed: params.reversed === true,
     schemaVersion: 1,
     routeId: route.id,
     title: route.title,
@@ -486,6 +491,24 @@ export function getOfflineStorageSummary(storage?: StorageLike): OfflineStorageS
     quotaBytes: OFFLINE_QUOTA_BYTES,
     percentUsed: Math.min(100, Math.round((totalBytes / OFFLINE_QUOTA_BYTES) * 100)),
   };
+}
+
+// Preserve the original download and index. Never flag a replacement saved by another tab.
+export function flagReversedOneWayPack(pack: OfflineRoutePackage, storage?: StorageLike): boolean {
+  try {
+    const target = storage ?? window.localStorage;
+    const key = OFFLINE_PACK_KEY_PREFIX + pack.routeId;
+    const raw = target.getItem(key);
+    if (!raw) return false;
+    const current = JSON.parse(raw) as OfflineRoutePackage;
+    if (current.schemaVersion !== 1 || current.routeId !== pack.routeId ||
+        current.downloadedAt !== pack.downloadedAt ||
+        JSON.stringify(current.trackPoints) !== JSON.stringify(pack.trackPoints)) return false;
+    if (!current.blockedOneWay) target.setItem(key, JSON.stringify({ ...current, blockedOneWay: true }));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function saveOfflinePack(pack: OfflineRoutePackage, storage?: StorageLike): SaveOfflinePackResult {

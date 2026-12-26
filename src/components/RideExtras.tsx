@@ -83,6 +83,7 @@ import {
   formatBytes,
   getOfflineStorageSummary,
   listOfflinePacks,
+  flagReversedOneWayPack,
   OFFLINE_LICENSE_NOTICE,
   OFFLINE_PLATFORM_LIMITS,
   saveOfflinePack,
@@ -1691,6 +1692,7 @@ export function RideExtras({
     setOfflineError(null);
     const freshConditions = filterPublicConditionsForOfflinePack(conditions, Date.now());
     const pack = buildOfflineRoutePackage({
+      reversed,
       route: offlineElevation ? {
         ...route,
         elevationGainFt: offlineElevation.elevationGainFt,
@@ -1734,14 +1736,26 @@ export function RideExtras({
   const packDirectionMismatch = useMemo(
     () =>
       currentSavedPack
-        ? isPackReversedRelativeToCurrent(currentSavedPack, route.waypoints, effectiveTrackPoints)
+        ? (typeof currentSavedPack.savedReversed === 'boolean' && currentSavedPack.savedReversed !== reversed) ||
+          isPackReversedRelativeToCurrent(currentSavedPack, route.waypoints, effectiveTrackPoints)
         : false,
-    [currentSavedPack, route.waypoints, effectiveTrackPoints],
+    [currentSavedPack, route.waypoints, effectiveTrackPoints, reversed],
   );
 
-  const useSavedPack = Boolean(currentSavedPack && !packDirectionMismatch);
-  const blockedSavedDirection = packDirectionMismatch &&
+  const newlyBlocked = packDirectionMismatch &&
     (route.direction === 'one_way' || provenance?.direction === 'one_way');
+
+  const blockedSavedDirection = newlyBlocked || currentSavedPack?.blockedOneWay === true;
+  const useSavedPack = Boolean(currentSavedPack && !packDirectionMismatch && !blockedSavedDirection);
+  const [flagFailed, setFlagFailed] = useState(false);
+  useEffect(() => {
+    if (!newlyBlocked || !currentSavedPack || currentSavedPack.blockedOneWay) return;
+    if (flagReversedOneWayPack(currentSavedPack)) {
+      setSavedPacks(listOfflinePacks());
+    } else {
+      setFlagFailed(true);
+    }
+  }, [newlyBlocked, currentSavedPack]);
 
   const googleMapsAreaUrl = useMemo(
     () => (currentSavedPack ? offlineMapAreaUrl(currentSavedPack.trackPoints) : null),
@@ -2728,6 +2742,11 @@ export function RideExtras({
             </div>
           )}
 
+          {blockedSavedDirection && flagFailed && (
+            <p className="notice notice-warn" role="alert">
+              Could not flag the old download in storage. Update or delete it before going offline.
+            </p>
+          )}
           {packDirectionMismatch && (
             <div className="notice notice-warn" role="status">
               <strong>Saved offline pack direction mismatch:</strong> The package saved in this browser is oriented for the{' '}
@@ -2833,6 +2852,7 @@ export function RideExtras({
                       <strong>{normalizeDisplayText(pack.title)}</strong>
                       <div className="re-timestamp">
                         Saved {new Date(pack.downloadedAt).toLocaleString()} · {formatBytes(pack.sizeBytes)} · {pack.trackPoints.length} track pts ({pack.pathStatus.replace('_', ' ')}) · {Array.isArray(pack.stops) ? pack.stops.length : 0} stops · {pack.conditions.length} dated notice(s)
+                        {pack.blockedOneWay && <span> · One-way restriction. Update or delete this download.</span>}
                         {pack.routeId === route.id && packDirectionMismatch && (
                           <span> · opposite direction ({reversed ? 'forward' : 'reversed'} saved)</span>
                         )}
@@ -2846,7 +2866,7 @@ export function RideExtras({
                       <button
                         type="button"
                         className="btn btn-secondary btn-sm"
-                        disabled={pack.routeId === route.id && blockedSavedDirection}
+                        disabled={pack.blockedOneWay || (pack.routeId === route.id && blockedSavedDirection)}
                         onClick={() => downloadTextFile(sanitizeGpxFilename(pack.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8')}
                       >
                         GPX
