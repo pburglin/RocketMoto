@@ -6,6 +6,8 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-26
 
+- RM-107/004. [Leetes Island Road bend](catalog/research/connecticut-state.md#shoreline-and-southeastern-release-review) raised live technical coverage to 60/507. Main 9360e8b, Netlify 6b2f8b72f9f1f14c83e4e55b. All 1,216 tests and typecheck passed. Local and production Chromium and WebKit at 390 and 1366 px verified the briefing and GPX notes with identical point sequences across detail, offline and Ride Mode exports for each direction (760 forward, 759 return).
+
 - RM-004/003/107. [CT 146 and CT 201](catalog/research/connecticut-state.md#shoreline-and-southeastern-release-review) published on main df428ae, Netlify 6b2f8abc55e96e204e57fd46. All 1,215 tests, typecheck, backup and rollback checks passed. Chromium and WebKit verified both directions and GPX locally and live at 390 and 1366 px, live Explore and four credited photos. Public audit found 507 unique rides, 148 authorized additions with 266 photos. Surface 378, difficulty 302, elevation 358, direction 105, breakdown 87, technical sections 59.
 
 - RM-004/003/107. [CT 45 and CT 77](catalog/research/connecticut-state.md#first-highway-review) published on main d4b5f9e, Netlify 6b2f89a859d534f6b79ebd02. All 1,211 tests, typecheck, backup and rollback checks passed. Chromium and WebKit verified both directions and GPX locally and live at 390 and 1366 px, live Explore and four credited photos. Public audit found 505 unique rides, 146 authorized additions with 262 photos. Surface 376, difficulty 302, elevation 356, direction 103, breakdown 87, technical sections 59.
