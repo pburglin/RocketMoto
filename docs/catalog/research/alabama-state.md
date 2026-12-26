@@ -31,3 +31,14 @@ Before release verify local orders, compare existing routes in both directions, 
 [rever]: https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama
 [kentuck]: https://www.recreation.gov/activitypass/AP2264
 [flint]: https://www.fs.usda.gov/media/236107
+
+## Motorcycle inventory and junction review · December 26
+
+Run `node scripts/catalog-trail-inventory.mjs` for the [Forest Service management inventory](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_TrailNFSPublish_01/MapServer/0). The separate [motor vehicle map service](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_MVUM_02/MapServer/2) returned zero features for the search envelope −87.5, 33.3 to −85.4, 34.6. This absence establishes neither permission nor prohibition.
+
+**Kentuck · hold for conflicting sources.** The [federal pass page][kentuck] lists motorcycle riding from April through December. All five management records, 6K1 through 6K5, instead carry motorcycle_restricted from January 1 through December 31. The April through December management dates apply to ATVs. Do not route motorcycles here pending a current signed designation or district clarification. Do not include the children's circuit.
+
+**Flint Creek · hold for staging and operations.** The [district guide][flint] and both inventory records support managed motorcycle use. No motorcycle restriction dates appear on 268A or 268B. The [site inventory](https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_RecInfraRecreationSites_02/MapServer/0/query?geometry=-87.2,34.32,-87.15,34.36&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&outFields=*&f=json) lists sunrise to sunset, $3 per operator per day and access via Leola Road. Verify current fees and wet-weather orders before publication.
+
+- A measures 17.744 km over 835 vertices and closes exactly. The site pin lies 40.4 m from the nearest vertex. Confirm signed parking access instead of connecting the pin directly.
+- B measures 8.515 km over 376 vertices and has a 338.6 m endpoint gap. Its ends meet A at zero-based indices 117 and 151, with 492.36 m of A between them. Do not draw a chord, assume direction or count the shared portion twice. Verify signed flow and licensed photos before release.

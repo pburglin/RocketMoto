@@ -1,0 +1,78 @@
+// Non-navigable TrailNFS management review. A management record is not a travel order.
+import { haversineMeters } from './catalog-corridors.mjs';
+
+const layer = 'https://apps.fs.usda.gov/ArcX/rest/services/EDW/EDW_TrailNFSPublish_01/MapServer/0';
+const alabama = {
+  '268A': '3278010402', '268B': '3279010402',
+  '6K1': '5034.005781', '6K2': '5035.005781', '6K3': '3283010402',
+  '6K4': '3284010402', '6K5': '3285010402',
+};
+
+function checkReference(ref) {
+  if (ref?.wkid !== 4326 || (ref.latestWkid !== undefined && ref.latestWkid !== 4326)) {
+    throw Error('Expected WGS84 coordinates');
+  }
+}
+
+function readLine(feature) {
+  const { paths, spatialReference } = feature.geometry ?? {};
+  if (spatialReference) checkReference(spatialReference);
+  if (!Array.isArray(paths) || paths.length !== 1 || !Array.isArray(paths[0]) || paths[0].length < 2) {
+    throw Error('Expected a single continuous trail line');
+  }
+  return paths[0].map(pair => {
+    if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(Number.isFinite) ||
+        Math.abs(pair[0]) > 180 || Math.abs(pair[1]) > 90) throw Error('Invalid trail coordinate');
+    return { lng: pair[0], lat: pair[1] };
+  });
+}
+
+function distance(line) {
+  return line.slice(1).reduce((sum, point, i) => sum + haversineMeters(line[i], point), 0);
+}
+
+export function reviewTrailInventory(data, identities) {
+  checkReference(data?.spatialReference);
+  if (data.error || data.exceededTransferLimit || data.transform ||
+      data.geometryType !== 'esriGeometryPolyline' || !Array.isArray(data.features)) {
+    throw Error('Expected complete trail inventory');
+  }
+  return Object.entries(identities).map(([id, control]) => {
+    const matches = data.features.filter(f => f.attributes?.trail_no === id && f.attributes.trail_cn === control);
+    if (matches.length !== 1) throw Error('Missing or ambiguous trail ' + id);
+    const a = matches[0].attributes;
+    const line = readLine(matches[0]);
+    const restricted = a.motorcycle_restricted?.trim();
+    const managed = a.motorcycle_managed?.trim();
+    const review = restricted ? 'restriction' : a.terra_motorized === 'Y' && managed ? 'managed' : 'unconfirmed';
+    return {
+      id, review, restricted, managed, status: 'needs_review',
+      vertices: line.length, lengthM: distance(line), gapM: haversineMeters(line[0], line.at(-1)),
+    };
+  });
+}
+
+// Measure only the existing line between unambiguous junctions. Never add a connector.
+export function inspectJunctions(main, branch) {
+  const line = readLine(main);
+  const spur = readLine(branch);
+  const matches = [spur[0], spur.at(-1)].map(p =>
+    line.flatMap((q, index) => haversineMeters(p, q) <= 1 ? [index] : []));
+  if (matches.some(m => m.length !== 1) || matches[0][0] === matches[1][0]) return null;
+  const indices = matches.map(m => m[0]);
+  return { indices, sectionM: distance(line.slice(Math.min(...indices), Math.max(...indices) + 1)) };
+}
+
+if (import.meta.main) {
+  const url = new URL(layer + '/query');
+  url.search = new URLSearchParams({
+    where: "security_id='0801' AND trail_no IN (" + Object.keys(alabama).map(id => "'" + id + "'").join(',') + ')',
+    outFields: '*', outSR: '4326', f: 'json', returnGeometry: 'true',
+  }).toString();
+  const res = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw Error('TrailNFS HTTP ' + res.status);
+  const data = await res.json();
+  const records = reviewTrailInventory(data, alabama);
+  const get = id => data.features.find(f => f.attributes.trail_cn === alabama[id] && f.attributes.trail_no === id);
+  console.log(JSON.stringify({ records, flintCreek: inspectJunctions(get('268A'), get('268B')) }, null, 2));
+}
