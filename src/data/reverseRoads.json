@@ -3701,5 +3701,82 @@
       "distanceKm": 96.16,
       "durationMinutes": 92
     }
+  },
+  {
+    "title": "Kansas Route 66 from Galena to Baxter Springs",
+    "waypoints": [
+      {
+        "lat": 37.0795,
+        "lng": -94.61794
+      },
+      {
+        "lat": 37.085999,
+        "lng": -94.618378
+      },
+      {
+        "lat": 37.074927,
+        "lng": -94.639217
+      },
+      {
+        "lat": 37.07519,
+        "lng": -94.738501
+      },
+      {
+        "lat": 37.045984,
+        "lng": -94.740661
+      },
+      {
+        "lat": 37.034513,
+        "lng": -94.740517
+      },
+      {
+        "lat": 37.032521,
+        "lng": -94.734775
+      },
+      {
+        "lat": 37.00112,
+        "lng": -94.74074
+      }
+    ],
+    "hash": "74f618eb21817a7c90a1957be7eb7f37a40c6d5d9f39942709484bcc96b3f832",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 37.00112,
+          "lng": -94.74074
+        },
+        {
+          "lat": 37.032521,
+          "lng": -94.734775
+        },
+        {
+          "lat": 37.034513,
+          "lng": -94.740517
+        },
+        {
+          "lat": 37.045984,
+          "lng": -94.740661
+        },
+        {
+          "lat": 37.07519,
+          "lng": -94.738501
+        },
+        {
+          "lat": 37.074927,
+          "lng": -94.639217
+        },
+        {
+          "lat": 37.085999,
+          "lng": -94.618378
+        },
+        {
+          "lat": 37.0795,
+          "lng": -94.61794
+        }
+      ],
+      "polyline": "_xy`Fr`gaQyB?oB@a@?iAA{BAs@Aw@GE?UEYE[G[IYGm@Se@SGEq@[OK]Sm@c@i@e@e@i@y@cAcAsAOU_B}B_AqAU[GK_@c@}@s@k@c@c@Wi@WSIWKIC]Ka@Ic@GYEa@GGAK?g@AE?OAg@?U?S?kB?K?aA?i@?iAAi@?e@?m@?K?aA?yBA{@AY?C?YA_@AUASAs@Cq@Ck@A}@CwAEY?SA_@Ae@CeACkBGyAGoEOsAEGAe@AEAK?mAEu@Cs@AcBEaEKM?QA_BGy@EMAA?SAQ?EAaAC{BIkEM_CIqAEOAgBGc@Ao@CoEMe@AmDMkEOa@?e@?s@AE?kA?c@?mA?e@Ak@?A?o@C?pAAv@A`B?~A?n@@jAAHAbB?h@Gh@Id@I^?@U~@m@hCUbAEPKb@KZOTMNWRSHODUDe@?kA?u@?S@m@?aC@_A?C?_@?G?wA?iB?y@?G?sA@gCBwCCiABkD@eEBgJBqDBmEBA?mE@uD@wJDkB@}E@C?qJDy@?qF@oE@oL?W?oB@M?gH@]?iB@i@?kTDeB?sD@E?uIHiFD{EPwEXu@@o@Ao@Ei@Ii@QgAi@_@WiBeAkEiC]UUSWWUYU]]o@Wq@ACUs@G[Ie@E[E[A[A[Aw@PuP@wAB}DF}F@wBFqFF_HFcI?WDmD@uBD{EBqBBqB@oBDgNAI?SC]E_@G_@?EK]M[GKWi@yAyBUm@G[EWAs@@m@D_@Pi@R_@NOJCHAFAFADCFEDIDK@M?MAKAM?SDURc@Te@Pq@J[H[N{@D_@B_@Bc@?a@CyAEgAAg@C}@ASCiACmA?gF@mG?aA@gC?W?_C@m@?uA?M?w@?M?G@q@?y@?a@?s@?G?K?[@c@?YAS?G?W@_@?E?y@BwB@eA?y@@g@?w@?KJq@@gAFyH@sAB_GAuGCcSAkICeLAeJF_L?qB@}CBgLFqTB{J@qGBeM?W?mE?G?G?kD?iA?}D?q@?oD@{FCgY?OAgN?eWK}A?[?iC?O?mA?k@?qA?_C?w@?kB?sB?eACsE?o@?o@AgEAe@AsBAcAEsDCuC?OE}DC_CAe@?W?}@AyA?}@AW?K?E?K?cA?g@?iA?yA?g@AgB?u@?[?e@@y@?cC?qD?]?CU?mA?K?KAqC?K?M?qC?M?M?mC?K?MAmC?M?M?qC?I?gDAAoEEc@Ia@M]Q[cB{BwBmCqAiBU]ISIUMe@oB_NIi@}@oGYkAe@sA}DiIYm@oEyJoFeLM[I[G]E]Ce@?k@@YBWD[FYnAsEpAqENs@DOHg@XaCXmCHw@@KBU@O@IBm@@g@`QAvIHV@d@?rB?zDA",
+      "distanceKm": 21.27,
+      "durationMinutes": 28
+    }
   }
 ]
