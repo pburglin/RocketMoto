@@ -51,3 +51,9 @@ Rank 14 follows the [14-mile paved rider guide](https://www.newenglandriders.org
 ## Zoar Road bridge review · December 26, 2026
 
 Rank 11 remains on hold. The [town notice](https://rowe-ma.gov/files/2026_04-Apr.pdf#page=6) projects October 1 reopening after work over Sam Rice Brook. Check actual reopening with Rowe before release. The [bridge contract](https://frcog.org/wp-content/uploads/2026/01/IFB-2025-2182-ROWE-Zoar-Road-Bridge.pdf#page=5) also references Cyrus Stage Road work. Both crossings matter for this track. The 32.28 km westbound and 32.31 km eastbound options cleared duplicate checks against 605 rides including Mohawk Trail. Preserve separate reverse geometry if released.
+
+## Drift Road and Horseneck Beach · December 26, 2026
+
+Rank 10 is a 22.6-mile point-to-point variation of the [30-mile rider guide](https://www.newenglandriders.org/route/drift-rd-horseneck-beach-dartmouth-loop/). Follow Drift Road from Old County Road and take MA 88 toward [Horseneck Beach](https://www.mass.gov/locations/horseneck-beach-state-reservation). Stay on through roads at [East Beach](https://www.savebuzzardsbay.org/places-to-go/east-beach-westport) with resident parking restrictions. Omit Gooseberry Island and Padanaram. Finish on Slocum Road about 130 m before US 6. Rounding the original highway junction to six decimals caused a divided-road U-turn.
+
+Final six-decimal anchors yielded 36.41 km forward and 36.35 km reverse with separate geometry. Maximum snap 0.36 m, no U-turns, repeated edges or duplicate flags at 350 m against 606 full tracks. The 147 terrain samples include a −3 ft estimate at km 12.72 along the river crossing. Terrain cannot establish bridge deck height. Both Commons images were reviewed and credited.

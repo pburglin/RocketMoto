@@ -4592,5 +4592,90 @@
       "distanceKm": 25.5,
       "durationMinutes": 30
     }
+  },
+  {
+    "title": "Drift Road and Horseneck Beach to Dartmouth",
+    "waypoints": [
+      {
+        "lat": 41.620983,
+        "lng": -71.059933
+      },
+      {
+        "lat": 41.607756,
+        "lng": -71.071245
+      },
+      {
+        "lat": 41.571522,
+        "lng": -71.075598
+      },
+      {
+        "lat": 41.554689,
+        "lng": -71.071868
+      },
+      {
+        "lat": 41.528002,
+        "lng": -71.071022
+      },
+      {
+        "lat": 41.511932,
+        "lng": -71.063275
+      },
+      {
+        "lat": 41.499492,
+        "lng": -71.036636
+      },
+      {
+        "lat": 41.54489,
+        "lng": -71.008542
+      },
+      {
+        "lat": 41.63712,
+        "lng": -70.96978
+      }
+    ],
+    "hash": "4bd4c2f137f9882e17d7b957e3594f6c91942b45bad6dacfe665ed67dba61c3f",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.63712,
+          "lng": -70.96978
+        },
+        {
+          "lat": 41.54489,
+          "lng": -71.008542
+        },
+        {
+          "lat": 41.499492,
+          "lng": -71.036636
+        },
+        {
+          "lat": 41.511932,
+          "lng": -71.063275
+        },
+        {
+          "lat": 41.528002,
+          "lng": -71.071022
+        },
+        {
+          "lat": 41.554689,
+          "lng": -71.071868
+        },
+        {
+          "lat": 41.571522,
+          "lng": -71.075598
+        },
+        {
+          "lat": 41.607756,
+          "lng": -71.071245
+        },
+        {
+          "lat": 41.620983,
+          "lng": -71.059933
+        }
+      ],
+      "polyline": "_gc}FbhdpLNITKdBk@BAdCy@HCz@Wh@QTIfA[ZKzAc@PE|C}@fBi@LErBo@vBq@pBo@j@QJE~@[hDgAlBo@fBm@t@UlBq@p@U`@QRKn@YPG`Aa@FCBATInCiAvDyAbC_ArDuAnAc@JEBTVlC@F\\hDpA`M\\hDb@`ExC`Zh@nFD\\zB|Tz@|IFr@BNNE\\GPCPCNCJ?J?J@L@LDNDPFPHRJ^Pr@^NHNHLDLDN@LBL?J?LALCLCREvGeBh@Mh@Of@KbHyAnBc@zA[PEPCNCPCNAL?L?P?R@TBR@RBPBTDTDVFTFRFRFPFLFLFLDLHLJJFtA~@LJLFLHNFNFNFNBLBNBP@R@T@P?R@p@@n@@^?T?X@\\@X@X@XBL@L@NDLBJDPHNFbB|@NHNHxAt@LHLDNFNDPDP@R@X@T?V?rDIR?TCRARANCRCRElDu@PERCTETCRCRAPAN?R?N?`A@R@N?J?JANCPCPCREzEaAvBa@nAUREVEh@Ed@Er@Gn@GnBSRCTATCP?P?X?X@T?XBT@RBL@LB|Dj@PBP@N@NBN@R?P@P?N?NAV??X@R@P@RDz@EbCAbA?T?P?N@L@L@JBNBPDRDRDTp@`DLj@Jn@Lj@N|@h@~CBLDNBLDJDJFHFHHHHJHH`C~Bf@h@PNPPPNRNRNTLTN`DhB|A|@`@Rb@V`@Pf@Pd@PfBn@pAd@tBt@TFRH`@NZJh@RLDLFNHJJRRNNFHNTPZNXLZHVJ`@DTHb@Fl@Dd@BVJnBFz@Dz@B`A@dA@bABtABv@?bA?~@?~@?h@HnBJlBL~B@VFr@Hz@@RBRN|ANhALn@@FPbAXxANz@Ll@BLBJBJDPDPDNBF@FBDDNFHFJFHFHFHFFFHHFDDFFFDHHHHJDHDJBJBH@H@J@L@N@N@P@P@@?N@X@XBVBVDVBVDVFTFVDfAT|@Rj@JHBp@Nr@NNDJBB?LBFBJBRDRBF?F?F?H?H?H?DAD?F?JCLAJCNENENENEPENEVGXGXCPCHA@?B?PAj@Ah@?h@@f@?d@?f@@b@Bd@BL@T@h@DTBPBh@Ff@Ff@Hf@HRBRDRDNDNDLFJFJHBDDDFJFLFJFLFLFLHNHNHLNTLRNPVZTZXZLLPJRLPHTP`@ZLHLFPHRFLDzCr@dGQZG`Ac@ZI^El@Ah@Dx@Pf@Lb@Tn@l@\\VVL`@Lb@Jh@BpCG^@NDv@Tj@LbC^vA^tEnATFf@DbBPbCPbB^\\Fv@t@XXt@r@l@l@\\ZHH\\VtA`Az@n@nA|@d@Xd@Zb@XdA`@lCLdA?bGSbDi@j@K`L{CDAbJeCbOq@lB?rAA|DApCA@Df@`A\\z@v@zBlBnFh@zAhB`FL^NLNDL@l@SdFkBlBo@jBu@fDeAvBg@hAWXE\\?VDXHVTb@f@xCzDh@v@fArAlA|Ap@`Aj@bAj@jABFHVHX`@vCHh@Jf@L^Pd@Rj@\\x@b@x@\\d@d@d@jAjAbA`A\\ZTXXZRb@tAbEZ~@bBhF@@Tr@`AbEd@~ETxCFv@L|ARpCBb@DZF\\H`@Xz@Tv@Nb@FRf@xAHT`@lAf@vA\\fAb@pAZbANb@h@|Af@vAVx@z@jCx@dC|@OvAUrE{@nB]rAWb@IREXGtDu@vFeAzE{@fF}@h@K~Ck@@AbFaAXEjBa@BA~@SVEpA[rBc@lDw@lBc@LEbA[DAJEp@YhBcAn@_@lBgADCBC^UrBiAnJyFRMHGhEeCLI`DqB^UDCtBsAd@[tAw@bBeAb@Wv@e@z@m@JERKHCHAB@F@HDFHDNFXd@fCf@vCn@hDr@xDv@`Eh@lC@D`@tBXrALd@Nf@Pn@ZdAv@lC|@|C|@xCx@tCv@jCp@|Bt@fCh@jB^hATp@HPLXNRVXl@r@Qb@QVCFGLSTA@YTk@j@u@v@s@n@eAlAi@h@m@l@oBjBiBbBmBfBUT}@bAyAhBaC~Co@~@y@nAy@nAQVq@`A_@h@g@z@u@vAs@dB_@rAYdAUdAQ`AO~@KdAKhAGbAC~@A^A^?`@?`@?|@Bz@@ZDdC?v@?RA`AAd@E^C^In@Ih@If@Kh@Of@Wx@gCjGY|@i@bBIXEP]zAWjAMv@M|@CHOdAKfAKxACTKvAO`AOx@Sr@Ux@Wp@Ul@_@t@mBhEwB~Ec@hAUl@AHa@tAKLSv@Wr@Od@OZQRSRSP[P]L]L_@Ng@Rc@T_@ZGFi@n@q@`A[`@]`@a@Xg@VWJiAd@[L{B|@{ClAWJQHIBoDxAmAd@qCjAoCjAcEpBmBbAe@T]PcCjAgClAgBx@qBz@kBr@yB|@{@P{@\\_Bj@uClAY}BUkBSeAQ_AK]IYGSGOKYi@iAe@u@c@c@UWA?OOECi@_@o@_@k@Uw@Kg@IyASoBYMAQCmCa@i@O_@OYSs@a@WOeBg@IAgAQEAwB]e@I_@GeAYw@QmAYy@Q]Im@IWAc@C[CcBIiBIS?]CyAEwBIiDKw@CsDMi@AI@Y@g@F_@Hg@HWDuB^qARaC`@cAPsCh@_APoDn@oCd@_ARm@J[HMBoAVoAVkB^]F}AZ[JYLk@Xy@f@m@`@_E`CYP_@Tm@Vc@Vi@R_A\\mAb@eA`@uCbAaA^C@OFq@RkA`@a@Lc@RMFi@RIDc@RKDsD`BwAn@e@T}Av@k@TeA`@OHGBIFEDWVa@`@EB]^_A~@WVu@v@w@r@QPKJk@h@_@VWR[PKFQJyAr@_@LSDWB_@@o@Bc@Bi@DMBWD}ATi@He@Dm@FS@e@@W?g@CWCe@GYEMEOEIEGEgF}CECg@[s@i@c@YSKGCe@ISCeCEG?yB@W?aA@iBBuAB_BDgAF]Bw@FQBSFc@JqAb@GBa@Tc@Ty@j@g@Zk@\\iAt@IFc@T_Ap@_@RYNODi@P}@Xg@PUH_@Lc@P{A|@kBzAq@h@WLOJE@o@P}Dn@qANC@gDn@WJGBKFSDiBHC@uARs@Pa@F]FY@U@_ACeBEsDGmA?w@?q@@a@DQBo@Fo@LYD[D]CSCSG]OmCmAcAg@CCMKMQOQSa@c@cAUi@EKKOUWWQ]OUG[Eg@C]EaAC}@CmAMMA_@Ea@K}@Yu@W_AU}CaAaA_@e@Qa@S]SYOGIOOi@s@oAyAcAkA{@cAECwAoAa@Y_@Ma@Km@Mw@Kc@Io@Ci@CA?q@AiCCc@@O?s@?m@?k@Ai@Ac@C_@G]C_@ISQ{@w@YWy@s@KGYOKE[KOCMAy@AUAS?k@Cu@Eu@GcAIi@GoBQiAKe@GYEu@Qs@Qu@Om@I{ASQCqAQ]GOEi@OwAq@m@Wg@[YW{@m@oAcAWWWUSWGIMUi@w@KSiC{FISqBoEo@aAKOMO]]iCgBi@]kDaCqBwA_Am@MIEECGQc@gAsDAE]wASw@O]OWQUQS_@c@Y[MKQMMIgEwBiAk@qBcAsAs@SIUIMEy@Q{Dg@QC[Cq@C}@AaBBo@Is@Ok@OKE",
+      "distanceKm": 36.35,
+      "durationMinutes": 62
+    }
   }
 ]

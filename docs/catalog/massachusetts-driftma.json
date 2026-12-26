@@ -1,0 +1,736 @@
+[
+  {
+    "state": "US-MA",
+    "highway": "Drift Road / MA 88 / Horseneck Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Drift Road and Horseneck Beach to Dartmouth",
+    "start": {
+      "lat": 41.620983,
+      "lng": -71.059933
+    },
+    "via": [
+      {
+        "lat": 41.607756,
+        "lng": -71.071245
+      },
+      {
+        "lat": 41.571522,
+        "lng": -71.075598
+      },
+      {
+        "lat": 41.554689,
+        "lng": -71.071868
+      },
+      {
+        "lat": 41.528002,
+        "lng": -71.071022
+      },
+      {
+        "lat": 41.511932,
+        "lng": -71.063275
+      },
+      {
+        "lat": 41.499492,
+        "lng": -71.036636
+      },
+      {
+        "lat": 41.54489,
+        "lng": -71.008542
+      }
+    ],
+    "end": {
+      "lat": 41.63712,
+      "lng": -70.96978
+    },
+    "description": "Follow Drift Road south along the Westport River, then cross toward Horseneck Beach on MA 88. John Reed Road leads to East Beach Road before the ride bends inland through Russells Mills to Slocum Road just south of US 6. This shorter point-to-point version skips Gooseberry Island and Padanaram.",
+    "accessNote": "Check wind and coastal flooding before heading out. Watch for sand on East Beach Road and traffic at beach entrances. East Beach parking requires a resident sticker. The track stays on through roads and ends about 130 m before US 6. Find legal parking off the road.",
+    "sources": [
+      "https://www.newenglandriders.org/route/drift-rd-horseneck-beach-dartmouth-loop/",
+      "https://www.mass.gov/traffic-and-travel-information",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Westport, MA, USA - panoramio (13).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Westport%2C_MA%2C_USA_-_panoramio_%2813%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Westport%2C_MA%2C_USA_-_panoramio_(13).jpg",
+        "attribution": "LEONARDO DASILVA",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Rocky shoreline near Horseneck Beach in Westport — LEONARDO DASILVA, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "Horseneck Beach 2015.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Horseneck_Beach_2015.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Horseneck_Beach_2015.jpg",
+        "attribution": "Tim Pierce",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Summer at Horseneck Beach — Tim Pierce, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 36.41,
+    "durationMinutes": 63,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "cb`}Fp{upLJDj@Nr@Nn@H`BC|@@p@BZBPBzDf@x@PLDTHRHrAr@pBbAhAj@fEvBLHPLLJXZ^b@PRPTNVN\\Rv@\\vA@DfArDPb@BFDDLH~@l@pBvAjD`Ch@\\hCfB\\\\LNJNn@`ApBnEHRhCzFJRh@v@LTFHRVVTVVnAbAz@l@XVf@Zl@VvAp@h@NND\\FpAPPBzARl@Ht@Nr@Pt@PXDd@FhAJnBPh@FbAHt@Ft@Dj@BR?T@x@@L@NBZJJDXNJFx@r@XVz@v@RP^H\\B^Fb@Bh@@j@@l@?r@?N?b@AhCBp@@@?h@Bn@Bb@Hv@Jl@L`@J^L`@XvAnADBz@bAbAjAnAxAh@r@NNFHXN\\R`@Rd@P`A^|C`A~@Tt@V|@X`@J^DL@lAL|@B`AB\\Df@BZDTF\\NVPTVJNDJTh@b@bAR`@NPLPLJBBbAf@lClA\\NRFRB\\BZEXEn@Mn@GPC`@Ep@Av@?lA?rDFdBD~@BTAXA\\G`@Gr@QtASBAhBIREJGFCVKfDo@BApAO|Do@n@QDANKVMp@i@jB{AzA}@b@Q^MTIf@Q|@Yh@QNEXO^S~@q@b@UHGhAu@j@]f@[x@k@b@U`@UFCpAc@b@KRGPCv@G\\CfAG~AEtAChBC`AAV?xBAF?dCDRBd@HFBRJb@Xr@h@f@ZDBfF|CFDHDNDLDXDd@FVBf@BV?d@ARAl@Gd@Eh@I|AUVELCh@Eb@Cn@C^AVCRE^MxAs@PKJGZQVS^Wj@i@JKPQv@s@t@w@VW~@_A\\_@DC`@a@VWDEHGFCNIdAa@j@U|Aw@d@UvAo@rDaBJEb@SHEh@SLGb@S`@MjAa@p@SNGBA`A_@tCcAdAa@lAc@~@]h@Sb@Wl@W^UXQ~DaCl@a@x@g@j@YXMZK|A[\\GjB_@nAWnAWLCZIl@K~@SnCe@nDo@~@QrCi@bAQ`Ca@pAStB_@VEf@I^If@GXAHAh@@rDLv@BhDJvBHxAD\\BR?hBHbBHZBb@BV@l@H\\Hx@PlAXv@PdAX^Fd@HvB\\D@fAPH@dBf@VNr@`@XR^Nh@NlC`@PBL@nBXxARf@Hv@Jj@Tn@^h@^DBNN@?TVb@b@d@t@h@hAJXFNFRHXJ\\P~@RdATjBX|BD^nAk@l@WjCkAv@]d@[xB}@jBs@pB{@fBy@fCmAbCkA\\QjBo@rCsA^SXKbDqAVMpEmBDAxD}ARITKd@SjGgCj@O^MbBq@p@[rAg@|@c@DAh@[d@]d@_@\\a@Zk@Xe@Vi@Vk@To@Nk@Ns@Je@D[`@uA@ITm@b@iAvB_FlBiE^u@Tm@Vq@Ty@Rs@Ny@NaAJwABUJyAJgANeABIL}@Lw@VkA\\{ADQHYh@cBX}@fCkGVy@Ng@Ji@Hg@Hi@Ho@B_@D_@@e@@aA?S?w@EeCA[C{@?}@?a@?a@@_@@_@B_AFcAJiAJeAN_APaATeAXeA^sAr@eBt@wAf@{@^i@p@aAPWx@oAx@oAn@_A`C_DxAiB|@cATUlBgBhBcBnBkBl@m@h@i@b@WZOXMXId@K^MTKDC@ATWR[HSRo@Po@V}@MOm@s@WYOSMYIQUq@_@iAi@kBu@gCq@}Bw@kCy@uC}@yC}@}Cw@mC[eAQo@Og@Me@YsAa@uBAEi@mCw@aEs@yDo@iDg@wCe@gCGYEOGIIEGACAI@IBSJKD{@l@w@d@c@VcBdAuAv@e@ZuBrAEB_@TaDpBMHiEdCIFSLoJxFsBhA_@TCBEBmBfAo@^iBbAq@XKDE@cAZMDmBb@mDv@sBb@qAZWD_ARC@kB`@YDcF`AA@_Dj@i@JgF|@{Ez@wFdAuDt@YFSDc@HsAVoB\\sEz@wAT}@Ny@eC{@kCWy@g@wAi@}AOc@[cAc@qA]gAg@wAa@mAIUg@yAGSOc@Uw@Y{@Ia@G]E[Cc@SqCM}AGw@UyCe@_FaAcEUs@AAcBiF[_AuAcESc@Y[UY][cAaAkAkAe@e@]e@c@y@]y@Sk@Qe@M_@Kg@Ii@a@wCIYIWCGk@kAk@cAq@aAmA}AgAsAi@w@yC{Dc@g@WUYIWE]?YDiAVwBf@gDdAkBt@mBn@eFjBm@RMAOEOMM_@iBaFi@{AmBoFw@{B]{@g@aAAEqC@}D@sA@mB?cOp@cJdCE@aLzCk@JcDh@cGReA?mCMeAa@c@Ye@[e@YoA}@{@o@uAaA]WII][m@m@u@s@YYw@u@]GcB_@cCQcBQg@EUGuEoAwA_@cC_@k@Mw@UOE_@AqCFi@Cc@Ka@MWM]Wo@m@c@Ug@My@Qi@Em@@_@D[HaAb@[FeGP{Cs@MESGQIMGMIa@[UQQISMQKMMY[U[W[OQMSOUIMIOIOGMGMGMGKGMGKEECEKIKGMGOEOESESESCg@Ig@Ig@Gi@GQCUCi@EUAMAe@Cc@Cg@Ae@?g@?i@Ai@?k@@Q@C?A?I@QBYBYFWFODQDODODODODKBM@KBG?E?E@I?I?I?G?G?G?SCSEKCGCMCC?KCOEs@Oq@OICk@K}@SgAUWEUGWGWEWCWEWCYCYAOAA?QAQAOAOAMAKAIAIAKCKCIEKEIIIIGEGGEEIGGIGGGIGIGIGKGIEOCEAGCGEOEQEQCKCKCMMm@O{@YyAQcAAGMo@OiAO}ACSASI{@Gs@AWM_CKmBIoB?i@?_A?_A?cACw@CuAAcAAeACaAE{@G{@KoBCWEe@Gm@Ic@EUKa@IWM[OYQ[OUGIOOSSKKOIMGMEi@S[Ka@OSIUGuBu@qAe@gBo@e@Qg@Qa@Qc@Wa@S}A}@aDiBUOUMSOSOQOQQQOg@i@aC_CIIIKIIGIGIEKEKCMEOCMi@_DO}@Mk@Ko@Mk@q@aDEUESESCQCOAKAMAM?O?Q?U@cADcCB_A@w@AYO@W?O@O?Q?QAS?OAOCOAQAQC}Dk@MCMASCUAYCU?YAY?Q?Q?UBU@SBoBRo@Fs@Fe@Di@DWDSDoATwB`@{E`ASDQBQBOBK@K?O?SAaAAO?S?O?Q@S@SBUBUDSBQDmDt@SDSBOBS@S@UBS?sDHW?U?YASAQAQEOEOGMEMIyAu@OIOIcB}@OGQIKEMCOEMAMAYCYAYA]AYAU?_@?o@Aq@ASAQ?UASAQAOCMCOCOGOGOGMIMGMKuA_AKGMKMIMEMGMGQGSGSGUGWGUEUEQCSCSAUCSAQ?M?M?O@QBOBQBQD{AZoBb@cHxAg@Ji@Ni@LwGdBSDMBMBM@K?M?MCOAMEMEOIOIs@_@_@QSKQIQGOEMEMAKAK?K?OBQBQB]FODCOGs@{@}I{B}TE]i@oFyCaZc@aE]iDqAaM]iDAGWmCCUKDoAb@sDtAcC~@wDxAoChAUHC@GBaA`@QFo@XSJa@Pq@TmBp@u@TgBl@mBn@iDfA_AZKDk@PqBn@wBp@sBn@MDgBh@}C|@QD{Ab@[JgAZUHi@P{@VIBeCx@C@eBj@UJOH",
+      "distanceKm": 36.41,
+      "durationMinutes": 63
+    },
+    "details": {
+      "state": "US-MA",
+      "highway": "Drift Road / MA 88 / Horseneck Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Drift Road and Horseneck Beach to Dartmouth",
+      "subtitle": "River bends, beach roads and the farms of South Dartmouth",
+      "region": "Massachusetts South Coast",
+      "roadNotes": "Check wind and coastal flooding before heading out. Watch for sand on East Beach Road and traffic at beach entrances. East Beach parking requires a resident sticker. The track stays on through roads and ends about 130 m before US 6. Find legal parking off the road.",
+      "waypoints": [
+        {
+          "lat": 41.620983,
+          "lng": -71.059933
+        },
+        {
+          "lat": 41.607756,
+          "lng": -71.071245
+        },
+        {
+          "lat": 41.571522,
+          "lng": -71.075598
+        },
+        {
+          "lat": 41.554689,
+          "lng": -71.071868
+        },
+        {
+          "lat": 41.528002,
+          "lng": -71.071022
+        },
+        {
+          "lat": 41.511932,
+          "lng": -71.063275
+        },
+        {
+          "lat": 41.499492,
+          "lng": -71.036636
+        },
+        {
+          "lat": 41.54489,
+          "lng": -71.008542
+        },
+        {
+          "lat": 41.63712,
+          "lng": -70.96978
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/drift-rd-horseneck-beach-dartmouth-loop/",
+        "https://www.mass.gov/traffic-and-travel-information",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Drift Road at Old County Road, Westport",
+      "endName": "Slocum Road south of US 6, Dartmouth",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 6
+        },
+        {
+          "distanceKm": 0.249384,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 0.498767,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 0.748151,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 0.997534,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 1.246918,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 1.496301,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 1.745685,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 1.995068,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 2.244452,
+          "elevationFt": 41
+        },
+        {
+          "distanceKm": 2.493836,
+          "elevationFt": 31
+        },
+        {
+          "distanceKm": 2.743219,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 2.992603,
+          "elevationFt": 45
+        },
+        {
+          "distanceKm": 3.241986,
+          "elevationFt": 63
+        },
+        {
+          "distanceKm": 3.49137,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 3.740753,
+          "elevationFt": 42
+        },
+        {
+          "distanceKm": 3.990137,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 4.239521,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 4.488904,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 4.738288,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 4.987671,
+          "elevationFt": 60
+        },
+        {
+          "distanceKm": 5.237055,
+          "elevationFt": 70
+        },
+        {
+          "distanceKm": 5.486438,
+          "elevationFt": 62
+        },
+        {
+          "distanceKm": 5.735822,
+          "elevationFt": 48
+        },
+        {
+          "distanceKm": 5.985205,
+          "elevationFt": 41
+        },
+        {
+          "distanceKm": 6.234589,
+          "elevationFt": 39
+        },
+        {
+          "distanceKm": 6.483973,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 6.733356,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 6.98274,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 7.232123,
+          "elevationFt": 44
+        },
+        {
+          "distanceKm": 7.481507,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 7.73089,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 7.980274,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 8.229658,
+          "elevationFt": 86
+        },
+        {
+          "distanceKm": 8.479041,
+          "elevationFt": 92
+        },
+        {
+          "distanceKm": 8.728425,
+          "elevationFt": 93
+        },
+        {
+          "distanceKm": 8.977808,
+          "elevationFt": 84
+        },
+        {
+          "distanceKm": 9.227192,
+          "elevationFt": 57
+        },
+        {
+          "distanceKm": 9.476575,
+          "elevationFt": 38
+        },
+        {
+          "distanceKm": 9.725959,
+          "elevationFt": 39
+        },
+        {
+          "distanceKm": 9.975342,
+          "elevationFt": 48
+        },
+        {
+          "distanceKm": 10.224726,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 10.47411,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 10.723493,
+          "elevationFt": 51
+        },
+        {
+          "distanceKm": 10.972877,
+          "elevationFt": 50
+        },
+        {
+          "distanceKm": 11.22226,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 11.471644,
+          "elevationFt": 41
+        },
+        {
+          "distanceKm": 11.721027,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 11.970411,
+          "elevationFt": 22
+        },
+        {
+          "distanceKm": 12.219795,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 12.469178,
+          "elevationFt": 13
+        },
+        {
+          "distanceKm": 12.718562,
+          "elevationFt": -3
+        },
+        {
+          "distanceKm": 12.967945,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 13.217329,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 13.466712,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 13.716096,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 13.965479,
+          "elevationFt": 7
+        },
+        {
+          "distanceKm": 14.214863,
+          "elevationFt": 5
+        },
+        {
+          "distanceKm": 14.464247,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 14.71363,
+          "elevationFt": 10
+        },
+        {
+          "distanceKm": 14.963014,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 15.212397,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 15.461781,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 15.711164,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 15.960548,
+          "elevationFt": 8
+        },
+        {
+          "distanceKm": 16.209932,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 16.459315,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 16.708699,
+          "elevationFt": 1
+        },
+        {
+          "distanceKm": 16.958082,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 17.207466,
+          "elevationFt": 2
+        },
+        {
+          "distanceKm": 17.456849,
+          "elevationFt": 3
+        },
+        {
+          "distanceKm": 17.706233,
+          "elevationFt": 9
+        },
+        {
+          "distanceKm": 17.955616,
+          "elevationFt": 20
+        },
+        {
+          "distanceKm": 18.205,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 18.454384,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 18.703767,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 18.953151,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 19.202534,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 19.451918,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 19.701301,
+          "elevationFt": 61
+        },
+        {
+          "distanceKm": 19.950685,
+          "elevationFt": 59
+        },
+        {
+          "distanceKm": 20.200068,
+          "elevationFt": 60
+        },
+        {
+          "distanceKm": 20.449452,
+          "elevationFt": 30
+        },
+        {
+          "distanceKm": 20.698836,
+          "elevationFt": 66
+        },
+        {
+          "distanceKm": 20.948219,
+          "elevationFt": 69
+        },
+        {
+          "distanceKm": 21.197603,
+          "elevationFt": 76
+        },
+        {
+          "distanceKm": 21.446986,
+          "elevationFt": 68
+        },
+        {
+          "distanceKm": 21.69637,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 21.945753,
+          "elevationFt": 60
+        },
+        {
+          "distanceKm": 22.195137,
+          "elevationFt": 49
+        },
+        {
+          "distanceKm": 22.444521,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 22.693904,
+          "elevationFt": 72
+        },
+        {
+          "distanceKm": 22.943288,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 23.192671,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 23.442055,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 23.691438,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 23.940822,
+          "elevationFt": 53
+        },
+        {
+          "distanceKm": 24.190205,
+          "elevationFt": 74
+        },
+        {
+          "distanceKm": 24.439589,
+          "elevationFt": 88
+        },
+        {
+          "distanceKm": 24.688973,
+          "elevationFt": 93
+        },
+        {
+          "distanceKm": 24.938356,
+          "elevationFt": 72
+        },
+        {
+          "distanceKm": 25.18774,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 25.437123,
+          "elevationFt": 29
+        },
+        {
+          "distanceKm": 25.686507,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 25.93589,
+          "elevationFt": 26
+        },
+        {
+          "distanceKm": 26.185274,
+          "elevationFt": 5
+        },
+        {
+          "distanceKm": 26.434658,
+          "elevationFt": 23
+        },
+        {
+          "distanceKm": 26.684041,
+          "elevationFt": 24
+        },
+        {
+          "distanceKm": 26.933425,
+          "elevationFt": 42
+        },
+        {
+          "distanceKm": 27.182808,
+          "elevationFt": 54
+        },
+        {
+          "distanceKm": 27.432192,
+          "elevationFt": 65
+        },
+        {
+          "distanceKm": 27.681575,
+          "elevationFt": 64
+        },
+        {
+          "distanceKm": 27.930959,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 28.180342,
+          "elevationFt": 43
+        },
+        {
+          "distanceKm": 28.429726,
+          "elevationFt": 33
+        },
+        {
+          "distanceKm": 28.67911,
+          "elevationFt": 31
+        },
+        {
+          "distanceKm": 28.928493,
+          "elevationFt": 27
+        },
+        {
+          "distanceKm": 29.177877,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 29.42726,
+          "elevationFt": 40
+        },
+        {
+          "distanceKm": 29.676644,
+          "elevationFt": 42
+        },
+        {
+          "distanceKm": 29.926027,
+          "elevationFt": 32
+        },
+        {
+          "distanceKm": 30.175411,
+          "elevationFt": 44
+        },
+        {
+          "distanceKm": 30.424795,
+          "elevationFt": 36
+        },
+        {
+          "distanceKm": 30.674178,
+          "elevationFt": 34
+        },
+        {
+          "distanceKm": 30.923562,
+          "elevationFt": 39
+        },
+        {
+          "distanceKm": 31.172945,
+          "elevationFt": 52
+        },
+        {
+          "distanceKm": 31.422329,
+          "elevationFt": 67
+        },
+        {
+          "distanceKm": 31.671712,
+          "elevationFt": 78
+        },
+        {
+          "distanceKm": 31.921096,
+          "elevationFt": 106
+        },
+        {
+          "distanceKm": 32.170479,
+          "elevationFt": 127
+        },
+        {
+          "distanceKm": 32.419863,
+          "elevationFt": 133
+        },
+        {
+          "distanceKm": 32.669247,
+          "elevationFt": 133
+        },
+        {
+          "distanceKm": 32.91863,
+          "elevationFt": 127
+        },
+        {
+          "distanceKm": 33.168014,
+          "elevationFt": 128
+        },
+        {
+          "distanceKm": 33.417397,
+          "elevationFt": 133
+        },
+        {
+          "distanceKm": 33.666781,
+          "elevationFt": 148
+        },
+        {
+          "distanceKm": 33.916164,
+          "elevationFt": 154
+        },
+        {
+          "distanceKm": 34.165548,
+          "elevationFt": 137
+        },
+        {
+          "distanceKm": 34.414932,
+          "elevationFt": 122
+        },
+        {
+          "distanceKm": 34.664315,
+          "elevationFt": 138
+        },
+        {
+          "distanceKm": 34.913699,
+          "elevationFt": 142
+        },
+        {
+          "distanceKm": 35.163082,
+          "elevationFt": 145
+        },
+        {
+          "distanceKm": 35.412466,
+          "elevationFt": 149
+        },
+        {
+          "distanceKm": 35.661849,
+          "elevationFt": 151
+        },
+        {
+          "distanceKm": 35.911233,
+          "elevationFt": 155
+        },
+        {
+          "distanceKm": 36.160616,
+          "elevationFt": 152
+        },
+        {
+          "distanceKm": 36.41,
+          "elevationFt": 152
+        }
+      ]
+    }
+  }
+]

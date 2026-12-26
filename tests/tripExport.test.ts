@@ -33,6 +33,7 @@ import kentuckyFreedom from '../docs/catalog/kentucky-freedom.json' with { type:
 import kentuckyHarlan from '../docs/catalog/kentucky-harlanky.json' with { type: 'json' };
 import louisianaBoom from '../docs/catalog/louisiana-boomla.json' with { type: 'json' };
 import massachusettsMohawk from '../docs/catalog/massachusetts-mohawkma.json' with { type: 'json' };
+import massachusettsDrift from '../docs/catalog/massachusetts-driftma.json' with { type: 'json' };
 import massachusettsAnn from '../docs/catalog/massachusetts-annma.json' with { type: 'json' };
 import louisianaChicot from '../docs/catalog/louisiana-chicotla.json' with { type: 'json' };
 import louisianaBayou from '../docs/catalog/louisiana-bayoula.json' with { type: 'json' };
@@ -512,6 +513,7 @@ const catalogDrafts = [
   ...kentuckyHarlan,
   ...louisianaBoom,
   ...massachusettsMohawk,
+  ...massachusettsDrift,
   ...massachusettsAnn,
   ...louisianaChicot,
   ...louisianaBayou,
@@ -593,6 +595,7 @@ const REQUIRED_REVERSE_TITLES = [
   kentuckyHarlan[0].title,
   louisianaBoom[0].title,
   massachusettsMohawk[0].title,
+  massachusettsDrift[0].title,
   massachusettsAnn[0].title,
   louisianaChicot[0].title,
   louisianaBayou[0].title,
