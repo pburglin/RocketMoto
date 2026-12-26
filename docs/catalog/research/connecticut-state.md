@@ -62,3 +62,5 @@ The six rider guides above identify paved roads. Compare the 2025 CTDOT state li
 | CT 341 | 21.21 | 4.39 / 5.63 | Keep the Warren junction and separate return. CT 45 is shared for only part of the ride. |
 
 CT 169, 198, 109 and 4 reverse exactly. The six terrain profiles in table order contain 190, 104, 92, 81, 149 and 86 samples. Neither the photos nor the elevation models establish current road conditions.
+
+The six CT 109 and four CT 97 bend matches all fell within 51 m of mapped junctions. No other bends matched both directions and CTDOT. Omit technical sections for this batch.
