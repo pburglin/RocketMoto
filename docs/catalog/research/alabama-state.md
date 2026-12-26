@@ -96,3 +96,21 @@ Both directions now match exactly in reverse point order with no routed U-turns 
 | Bankhead | Pin AL 195 in Double Springs to avoid the Old Cheatham Road diversion. | 79.76 km | 13.94 m | 18 of 3,995 |
 
 Only Gordo has a complete surface breakdown. All four terrain profiles passed the 15% grade screen. The eight Commons photos include nearby landmarks and approach roads, not additional waypoints.
+
+### Second batch bend review
+
+None of the four revised rides supports a technical section under the same two-direction and intersection checks as the first batch. Paint Rock had five track and HPMS matches. Four centers coincided with routing intersections. The fifth, at 39.506 km forward and 4.849 km back, was only 135 m from one. Gordo, Camden and Bankhead had no qualifying matches. Leave these fields unset. This does not imply easy riding.
+
+### Third batch road references
+
+- Coffeeville. Follow [AL 69 from AL 177 in Jackson](https://www.aaroads.com/guides/al-069) toward Coffeeville, then [AL 154 east to US 43 at Nicol Avenue](https://www.aaroads.com/guides/us-043-north-thomasville-al) in Thomasville. Check the junction at Coffeeville for any shared US 84 segment. Avoid the US 43 shortcut through Grove Hill.
+- Lake Guntersville. The [rider description](https://www.motorcycleroads.com/motorcycle-roads/alabama/guntersville-to-scottsboro) follows AL 227, then 67 to AL 35 and the bridge. Verify the county road separately from state highway 67 before accepting the connector.
+- Gulf approach. [US 90](https://www.aaroads.com/guides/us-090-al) shares the AL 16 designation. Check opposing carriageways near Theodore and Irvington separately. The two-lane portion west of Grand Bay needs a safe endpoint before the state line.
+
+### Coffeeville routing trials
+
+Compared both directions with 779 AL 69 and AL 154 inventory records plus the AL 12 inventory for US 84. The statewide query hit the 2,000 feature cap. Restricting to the corridor returned complete results.
+
+- The junction alone produced a U-turn and a diversion over 7 km from the alignment. Two pins farther east on AL 154 alone bypassed Coffeeville via US 43, US 84 and CR 21, over 9 km off alignment.
+- Combining all three pins eliminated both diversions. From Jackson to Thomasville, use longitude/latitude pairs (-87.895817, 31.520681), (-88.077707, 31.784008), (-88.004420, 31.787970), (-87.822915, 31.813161), (-87.741167, 31.913156). Forward distance 87.17 km. No U-turns in either direction or forward corridor flags against 498 rides.
+- Maximum sampled offset 19.66 m forward and 19.67 m back. Missing surface codes at 35 and 36 of 4,362 samples respectively. Do not assign a complete breakdown. Preserve the separate return track through the US 84 concurrency. Review the short College Avenue and West Cleveland Street approach before release. Photo, terrain and publication checks remain open.
