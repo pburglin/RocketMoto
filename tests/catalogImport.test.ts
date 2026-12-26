@@ -240,6 +240,7 @@ const expectedBatches = {
   'hawaii-roundtop.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-waimea.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-windward.json': { routes: 1, photos: 2, tags: 2 },
+  'hawaii-volcano.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-makapuu.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-hana.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-kohala.json': { routes: 1, photos: 2, tags: 2 },

@@ -2907,5 +2907,34 @@
       "distanceKm": 22.98,
       "durationMinutes": 31
     }
+  },
+  {
+    "title": "Hilo to Hawaiʻi Volcanoes National Park",
+    "waypoints": [
+      {
+        "lat": 19.7226,
+        "lng": -155.06423
+      },
+      {
+        "lat": 19.42908,
+        "lng": -155.25306
+      }
+    ],
+    "hash": "dae49a885dd8ca22357e38ccb347adbf99eeef7d68d475fdfa501cc5fe570a6b",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 19.42908,
+          "lng": -155.25306
+        },
+        {
+          "lat": 19.7226,
+          "lng": -155.06423
+        }
+      ],
+      "polyline": "wvquBrzqr\\rBiAzA{@xA{@DChAo@~Aw@lCyAtAs@p@a@|@q@bAcAd@m@`@k@Zm@Vk@Tk@Po@Jc@HYxA{HbC{LRqAJw@Be@?aAEqAAMu@sGu@uFa@_Dg@wDWoAg@{BOe@k@oBWo@[w@k@qA_AgBaAaB{@mASWqBeCwAcB{Ym]}IkKqW{Z[_@a@e@sBaCwAeBi@s@_AmAoB{CiAqBuAwC??u@aBk@oAsYcu@}GyP{GaPkE{JgCeGo@gB_@mA]sACGYaAKc@w@mDWiBGc@QgAEa@EWMgACW}A}L]oCuFcc@KaA{@yGkHuk@Y}BYwBCQO}@Q}@[kASk@AEe@iAeAmBs@eAoA}Aq@s@q@m@EEu@i@_Am@g@WOKo@]OIsIeFwd@qWo@[a@SoAi@}Am@yBq@_Cq@sGcBiBm@QEqC{@eDyAkAq@{@k@}@o@eEiDa@]kAcA_D}BmMkIyOcKif@m[}p@ec@mEwC_GoD{B}Am@Y}As@}Bs@qDw@y_AsUiMyC}IqBsTuFkEgA[Isf@oLGAuGcBaFoA{DmByAaAUQmAeAcEsE}@cA}HoIsMgNyFwFmEsEuJsKk@i@[_@_AuAW[k@q@aAyAiEiGkDiEm@cA{@kAs@_AmLaPuBmCqKuNMQ]u@Ui@O]s@oBc@}AUo@I[Ug@c@{@MUOUMYe@_AcBcBsAmAc@c@qCgCuJeJ]a@_AeAUWgAoAOOMOg@c@u@w@SUEEa@g@oA{As@y@u@}@SUcAoASUmA}AMOkHeJe@m@_@e@sBiCiB}B}CgEIKaC}CkBiCkAgBk@gAOWa@u@u@{Aq@}Ao@_Bk@_BSq@uFmQy@gCq@gBs@cBmAcCqGkLIM_FaJ}BaEqGeLcDcGKW{BaFw@}ByAeFs@sCsCgMu@qC}@}CgAsCkAoCIOm@mA_BsC]m@yBqD_AaBGKkCmEgAaBoA{AeB}As@m@gAy@}BkBaDcCoCuBuA_AqB{@wBg@}BS}BBaBLeBPuFl@cEb@u@FcABaAAcAGOAq@Ky@QGAiA_@gAg@_Am@CAi@c@y@w@{AuAi@g@_DwCiAgAmAkAcC_CSO]YIGaAq@}@k@yAs@kAe@gBs@e@QwEaBuCaAo@UeBm@wG}BkDgAmAc@SGSIiAe@eD_BoAq@]QyCgByEcDmKiHuGiCuDq@gA]_CGg@GkAKyAK{AU[GcAYaDoAuBoAwByA}NkJ_\\qSm@]u@c@gAa@eAc@EAKCKEGCm@UWImC{@qCg@_@CSCaBOuCKS?qB?mRDcA@eBBkDXs@JI@K@QDkAPiAXqCr@}@\\w@Xq@VaAf@_JbFaAl@_CrAyBpAaGfDcEdCuAr@sEbCwExC{DbCgC~AYRWPa@T}E`DiC`BqEbDmEjCkBlAqCjBg@XsTjMyGzDuHpEoI~EcEbC_ItEuKrGeMjHgBbAaE|B{@`@y@^{@\\_AZKBIB_Ct@w@ReAVaARgCb@{@L{APm@F_CNwK`@sAFsADiADS@K?S@I?c@BkOf@oCJ]@s@BiRn@uCJ}CL]@gABsVz@wCJa@@O@I@a@@kBFw@Bs@@m@?w@@o@?a@Ai@?o@Ay@Es@CiAGiAIuD]WCSCQAeAMmAMiAMeLkAeCSUAOCOCc@EyPaBaAGy@GaEO_BA_@@U?uA?O?iA?CAK?S?_@?u@?qCAU?a@?G?wE?oA?[?oA@WAU?}DC{E@a@?W?cIDsB?oHAoB?e@?eA?_[A}A@iC?O?[??L",
+      "distanceKm": 45.62,
+      "durationMinutes": 41
+    }
   }
 ]
