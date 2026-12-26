@@ -716,11 +716,11 @@ Lee Canyon, Taliouine, Middle Atlas and the Strait coast use separate OSRM retur
 
 The 415-route snapshot provided 119 aligned international road caches without path flags, imported tracks or elevation data. Of these, 50 passed at zoom 12 and another three passed at zoom 13. The 10,404 retained samples cover 15 Dutch, 11 British, nine Moroccan, eight Indonesian, six French, two Chinese and two Turkish rides. Keep the other 66 profiles out. A steep change may reflect terrain below a bridge or above a tunnel.
 
-Use public rows with route_id, polyline and numeric distance_km. Generate the tile manifest using the first command. Save [Terrarium](https://registry.opendata.aws/terrain-tiles/) tiles from elevation-tiles-prod/terrarium/{zoom}/{x}/{y}.png as x-y.png and the x-amz-meta-x-imagery-sources response header as a JSON string in x-y.json. Use a separate directory per zoom. This review used 1,129 zoom 12 tiles and 1,454 zoom 13 tiles. Only retry withheld entries at the second zoom.
+Use public rows with route_id, polyline and numeric distance_km. Generate the tile manifest using the first command. Save [Terrarium](https://registry.opendata.aws/terrain-tiles/) tiles from elevation-tiles-prod/terrarium/{zoom}/{x}/{y}.png as `tiles/{zoom}/{x}/{y}.png` and the x-amz-meta-x-imagery-sources response header as a JSON string in `tiles/{zoom}/{x}/{y}.json`. Append `.png` to each manifest key and use that same path under the Terrarium base URL and the cache root. This review used 1,129 zoom 12 tiles and 1,454 zoom 13 tiles. Only retry withheld entries at the second zoom.
 
 ```sh
-node scripts/build-terrain-fallback.mjs rows.json tiles12 12 --world --list-tiles
-node scripts/build-terrain-fallback.mjs rows.json tiles12 12 --world > reviewed12.json
+node scripts/build-terrain-fallback.mjs rows.json tiles 12 --tile-paths --world --list-tiles
+node scripts/build-terrain-fallback.mjs rows.json tiles 12 --tile-paths --world > reviewed12.json
 ```
 
 The importer of these estimates must preserve the encoded track hash, samples and source tag together. The tag records the union of [attribution sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) reported for every sampled tile. It does not imply a specific source for an individual pixel. The app and audit reject stale geometry and unrecognized source tags. Existing profiles and GPX imports take precedence. Saved packs keep the displayed credit text. Updating an older pack requires downloading it again.
@@ -990,3 +990,9 @@ Replace Garrett Lane and South Walnut Road snaps with the Hidden Hollow Road and
 - [SR 14 from Cedar City](utah-sr14.json). [Rider Magazine](https://ridermagazine.com/scenic-utah-three-backroad-byways-one-harley/) and the [UDOT study](https://maps.udot.utah.gov/wadocuments/Apps/Region4/Storymaps/PIN15223/SR_14-Report_4-24-13.pdf) document the plateau crossing. Use 400 East and the US 89 junction to remove local streets and the Lutherwood Road extension. Crossroad routing confirmed US 89. Only SR 14 steps, 64.52 km and 1,181 vertices. DXR’s highway view (CC BY-SA 4.0) and Ken Lund’s lava flow (CC BY-SA 2.0) are within 18 m of track vertices. Zoom 12 failed terrain checks. Discarded a mismatched tile request and rebuilt from isolated zoom 13 tiles, estimating 5,865–9,908 ft.
 
 Both OSRM tracks reverse exactly, with endpoint offsets under 0.1 m and no flags against 445 public tracks at 350 m. All four photos visually reviewed. Difficulty unknown for both rides.
+
+### Terrain cache verification · December 25, 2026
+
+For new runs, use `--tile-paths` for both listing and reading tiles. Omit `--world` for contiguous US coverage. For legacy flat caches, omit `--tile-paths` and keep separate directories per zoom. The generator withholds all-zero profiles for manual review, including potential sea-level routes.
+
+Replaying Cedar Canyon with mismatched zoom tiles now withholds the profile. Correctly keyed tiles reproduced all 1,221 elevation samples across Cedar Canyon, Chino Valley, Flagstaff to Valle, Williams to Tusayan and Dulzura to Campo. No empty or all-zero profiles found among 201 bundled and 73 public database profiles. These checks do not establish road deck height or detect every possible source mismatch.

@@ -1,6 +1,6 @@
 // Offline generator. Input rows are public US road caches screened for alignment.
-// Supply a directory of Terrarium x-y.png files. Missing tiles stop the build.
-// Usage: NODE_PATH=... node scripts/build-terrain-fallback.mjs rows.json tiles [11|12|13] [--world] [--list-tiles] > terrain.json
+// Supply a directory of Terrarium x-y.png files (or zoom/x/y.png with --tile-paths). Missing tiles stop the build.
+// Usage: NODE_PATH=... node scripts/build-terrain-fallback.mjs rows.json tiles [11|12|13] [--world] [--list-tiles] [--tile-paths] > terrain.json
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -12,10 +12,15 @@ const [input, tileDir, level = '11', ...flags] = process.argv.slice(2);
 if (!['11', '12', '13'].includes(level)) throw Error('Expected zoom 11, 12, or 13');
 let world = false;
 let listTiles = false;
+let tilePaths = false;
 for (const flag of flags) {
   if (flag === '--world' && !world) world = true;
   else if (flag === '--list-tiles' && !listTiles) listTiles = true;
-  else throw Error('Expected optional --world and/or --list-tiles flags');
+  else if (flag === '--tile-paths' && !tilePaths) tilePaths = true;
+  else throw Error('Expected optional --world, --list-tiles, and/or --tile-paths flags');
+}
+function tileKey(x, y) {
+  return tilePaths ? level + '/' + x + '/' + y : x + '-' + y;
 }
 const SOURCE_ORDER = ['eudem', 'srtm', 'gmted', 'etopo', 'uk_lidar'];
 const SOURCE_MAP = { eudem: 'eudem', srtm: 'srtm', gmted: 'gmted', etopo1: 'etopo', uk_lidar: 'uk_lidar' };
@@ -41,7 +46,7 @@ function readTileSources(base) {
 }
 function elevation(point, routeSources) {
   const { x, y, px, py } = terrariumPixel(point.lat, point.lng, Number(level));
-  const base = x + '-' + y;
+  const base = tileKey(x, y);
   const name = base + '.png';
   if (!cache.has(name)) {
     const png = PNG.sync.read(readFileSync(join(tileDir, name)));
@@ -73,7 +78,7 @@ for (const { route_id, polyline, distance_km } of rows) {
   if (listTiles) {
     for (const p of points) {
       const { x, y } = terrariumPixel(p.lat, p.lng, Number(level));
-      tiles.add(x + '-' + y);
+      tiles.add(tileKey(x, y));
     }
     continue;
   }
@@ -83,6 +88,10 @@ for (const { route_id, polyline, distance_km } of rows) {
   if (profile.length > 10000 || !reviewTerrainProfile(profile, distance_km).ok ||
       profile.some((p, i) => i && Math.abs(p.elevationFt - profile[i - 1].elevationFt) * 0.3048 > spacing * 150)) {
     console.error('Withheld', route_id);
+    continue;
+  }
+  if (profile.every(p => p.elevationFt === 0)) {
+    console.error('Withheld', route_id, '(all-zero elevation profile; manual review required)');
     continue;
   }
   const digest = createHash('sha256').update(polyline).digest('hex');
