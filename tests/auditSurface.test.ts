@@ -180,3 +180,50 @@ test('auditSurface rejects invalid track and feature geometry inputs', () => {
     auditSurface(validTrack, [makeFeature(1, 'Asphalt', [[[-112.0, Number.NaN], [-112.0, 34.0]]])]),
   );
 });
+
+test('long high-latitude road blocks match an exhaustive search in both directions', async () => {
+  const { projectPointToSegment } = await import('../scripts/catalog-reconcile.mjs');
+  const paths = ['Paved', 'Gravel'].map((surface, index) => ({
+    surface,
+    points: Array.from({ length: 151 }, (_, i) => ({
+      lng: -146 + i * 0.0005,
+      lat: 64 + (index ? 0 : Math.sin(i / 14) * 0.0007),
+    })),
+  }));
+  const features = paths.map(({ surface, points }, i) =>
+    makeFeature(i, surface, [points.map(p => [p.lng, p.lat])]));
+  const endpoints = [{ lat: 64.0003, lng: -146 }, { lat: 64.0003, lng: -145.925 }];
+  for (const track of [endpoints, [...endpoints].reverse()]) {
+    const samples = sampleTrack(track, haversineMeters(track[0], track[1]) / 1000 * 12.5);
+    const counts = new Map<string, number>();
+    let maxMeters = 0;
+    for (const sample of samples) {
+      let nearest = Infinity;
+      let winner = '';
+      for (const { surface, points } of paths) {
+        for (let i = 1; i < points.length; i++) {
+          const { distanceMeters } = projectPointToSegment(sample, points[i - 1], points[i]);
+          if (distanceMeters < nearest) {
+            nearest = distanceMeters;
+            winner = surface;
+          }
+        }
+      }
+      maxMeters = Math.max(maxMeters, nearest);
+      counts.set(winner, (counts.get(winner) ?? 0) + 1);
+    }
+    assert.equal(counts.size, 2);
+    assert.deepEqual(auditSurface(track, features), {
+      samples: samples.length, maxMeters, counts: Object.fromEntries(counts),
+    });
+  }
+});
+
+test('a previous winner cannot displace the first source when the two roads merge', () => {
+  const track = [{ lng: 0, lat: 0 }, { lng: 0.004, lat: 0 }];
+  const early = makeFeature(1, 'A', [[[0.002, 0], [0.004, 0]]]);
+  const full = makeFeature(2, 'B', [[[0, 0], [0.002, 0], [0.004, 0]]]);
+  const result = auditSurface(track, [early, full]);
+  assert.equal(result.counts.A, result.samples / 2);
+  assert.equal(result.counts.B, result.samples / 2);
+});

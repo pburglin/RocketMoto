@@ -111,13 +111,25 @@ function prepareFeatures(features) {
       throw new TypeError(`Invalid geometry.paths at features[${i}].`);
     }
 
-    const segments = [];
+    // Preserve input order for ties while bounding long agency polylines in
+    // small contiguous blocks. A distant block can skip all its projections.
+    const surface = normalizeSurface(feature.attributes);
+    let segments = [];
     let minLat = Infinity;
     let maxLat = -Infinity;
     let minLng = Infinity;
     let maxLng = -Infinity;
     let crossesAntimeridian = false;
     let minCosLat = Infinity;
+
+    function flushBlock() {
+      if (!segments.length) return;
+      prepared.push({ surface, minLat, maxLat, minLng, maxLng, crossesAntimeridian, minCosLat, segments });
+      segments = [];
+      minLat = minLng = minCosLat = Infinity;
+      maxLat = maxLng = -Infinity;
+      crossesAntimeridian = false;
+    }
 
     for (let p = 0; p < paths.length; p += 1) {
       const path = paths[p];
@@ -137,6 +149,7 @@ function prepareFeatures(features) {
         const start = { lat: path[j - 1][1], lng: path[j - 1][0] };
         const end = { lat: path[j][1], lng: path[j][0] };
         const seg = buildSegmentBounds(start, end);
+        if (segments.length === 64) flushBlock();
         segments.push(seg);
 
         if (seg.minLat < minLat) minLat = seg.minLat;
@@ -148,16 +161,7 @@ function prepareFeatures(features) {
       }
     }
 
-    prepared.push({
-      surface: normalizeSurface(feature.attributes),
-      minLat,
-      maxLat,
-      minLng,
-      maxLng,
-      crossesAntimeridian,
-      minCosLat,
-      segments,
-    });
+    flushBlock();
   }
 
   return prepared;
@@ -227,19 +231,24 @@ export function auditSurface(track, features, options) {
   const gaps = trackGaps ? [] : null;
   let activeGap = null;
 
+  let previousSegment = null;
   for (let s = 0; s < sampled.length; s += 1) {
     const point = sampled[s];
     const pointLatRad = point.lat * DEG_TO_RAD;
     const pointCosLat = Math.max(0, Math.cos(pointLatRad));
 
+    // Reproject the previous winner for an upper bound only. Still scan
+    // in source order so an earlier equally close surface wins.
+    const ceiling = previousSegment && prepared.length > 1
+      ? projectPointToSegment(point, previousSegment.start, previousSegment.end).distanceMeters + 1e-6
+      : Infinity;
     let bestMeters = Infinity;
     let bestSurface = UNKNOWN_SURFACE;
 
     for (let f = 0; f < prepared.length; f += 1) {
       const feature = prepared[f];
       if (
-        Number.isFinite(bestMeters) &&
-        bboxLowerBoundMeters(point, pointCosLat, feature) > bestMeters
+        bboxLowerBoundMeters(point, pointCosLat, feature) > Math.min(ceiling, bestMeters)
       ) {
         continue;
       }
@@ -258,6 +267,7 @@ export function auditSurface(track, features, options) {
         if (distanceMeters < bestMeters) {
           bestMeters = distanceMeters;
           bestSurface = feature.surface;
+          previousSegment = seg;
         }
       }
     }

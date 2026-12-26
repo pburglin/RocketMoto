@@ -226,6 +226,8 @@ const expectedBatches = {
   'arkansas-ar27.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-glenn.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-rich.json': { routes: 1, photos: 2, tags: 2 },
+  'alaska-delta.json': { routes: 1, photos: 2, tags: 2 },
+  'alaska-eklutna.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-seward.json': { routes: 1, photos: 2, tags: 2 },
   'alaska-sterling.json': { routes: 1, photos: 2, tags: 2 },
   'arkansas-st-francis.json': { routes: 1, photos: 2, tags: 2 },
@@ -980,7 +982,11 @@ test('Mapzen terrain estimates retain source and sampling limits in the import p
     assert.equal(elevationGainFt, expectedStats.gainFt > 0 ? expectedStats.gainFt : undefined, ride.title);
     assert.equal(peakElevationFt, Number.isFinite(expectedStats.maxFt) && expectedStats.maxFt > 0 ? expectedStats.maxFt : undefined, ride.title);
     assert.match(elevationSource, /estimate/);
-    assert.match(elevationSource, /USGS|Copernicus/);
+    if (elevationSource.includes('ArcticDEM')) {
+      assert.match(elevationSource, /ArcticDEM · Polar Geospatial Center .*NSF-OPP awards 1043681, 1559691, 1542736, 1810976, 2129685/);
+    } else {
+      assert.match(elevationSource, /USGS|Copernicus/);
+    }
     assert.ok(elevationSource.length <= 160);
     assert.equal(elevationSourceUrl, 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md');
     assert.deepEqual(elevationProfile, rows[i].details.elevationProfile);

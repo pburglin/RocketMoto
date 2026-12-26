@@ -2381,5 +2381,34 @@
       "distanceKm": 195.8,
       "durationMinutes": 175
     }
+  },
+  {
+    "title": "Eklutna Lake Road into the Chugach Mountains",
+    "waypoints": [
+      {
+        "lat": 61.451923,
+        "lng": -149.367253
+      },
+      {
+        "lat": 61.410538,
+        "lng": -149.137222
+      }
+    ],
+    "hash": "3e5c1149c478ef5625ccd02b12ddecc2fb9d3136f5c054fc263927e96d203a7c",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 61.410538,
+          "lng": -149.137222
+        },
+        {
+          "lat": 61.451923,
+          "lng": -149.367253
+        }
+      ],
+      "polyline": "{fyuJrjgm[H~@NhCBbBCdBIrBa@tFMjBIjBClB?lBBhBHfBNvBTjCb@lEd@hGF~@DnA@lA?vBErBKnBOdBm@zEm@xEQzAKhAE`CGh@Cz@Al@Bz@Gt@Cj@EnBGvDK`CKdCW`CG`BIfESlCMfASlA[zBSdCa@zFq@lH_@fDOnAUpAWbAg@bAm@tAc@bB_@vBSpCa@zEUhDSjEYbHe@vGIhCAvDK`DKpACVQbBa@xCa@nCCREv@IpAOrAWtAOr@c@hBu@`COl@Kr@M~AWvDSnBYxBw@~E[`C[bEO`B[|BYzAYvAQx@g@fBs@dCk@fC[bA[r@YZaArA]n@[~@e@tAu@bBwAvCcAnCMb@q@bBq@rA_BlCg@v@YVYL_APy@Ro@\\UFSCUQW_@Uq@_@uBMc@Sa@[Y]KYI{@E]@]LUNUV[n@YnAUtAK~@OfAg@xBe@bB[z@]j@g@t@e@z@yAxCw@dBu@lBqAnDcArCYhA_@vB}A~Ie@xCg@fC[tAW|@Sh@e@p@oAxA]R[Ps@X_@b@i@fAiAtCcA`CkChHoBbFmApDsB`Ho@lBkAnDqAvEy@~Ca@bB]`Ac@fA[j@o@fA_@|@qAjDi@jAm@fAcC|Dw@`Bi@vA]n@oA`Bg@dA{@zBcAhCwBzFqAxDuAhDaBrE_@lAWn@Wb@YXs@^iAt@e@^c@f@s@~@w@nAEHcCtDgAvBc@jAa@tAWjAUnAYfBWx@w@`Co@bC_AvEu@~Cc@|Bc@nCUdAqArE}ApF}AbF{@lCm@`Bm@tA]p@i@x@_AdAg@x@y@fBYd@_@^s@t@c@|@_AzBeAhCa@fAYdAUnAKjASpCQnBgA~IOtBK|DYdEKbCKdEEnAApBAnC@vCBrBD|AVvENzDBlA?xACxAA|AF~@\\`CJhAD~@?hAEvBCrC@zALfBZlDPnAR|@Jv@Dt@VpJ`@dRLpCRpCXxC^~C\\zBvArHrAxHbExTl@fE\\|CTnCLzAX`A\\l@dAjAdAnAj@fAZtANbAPfBNrDHr@Pn@V^RR|AdATVT\\Rn@Px@HdA?vAE`GGzASvAY|@iAfCm@lAoAvCQh@Ip@EbA?pAF|C@|@E|@MrBCfABdAVjCF`AB~@?rAEtAMzEIrBKbBYvB[rBS`AS~@]pAqAhG[jCGt@Ar@@n@Dl@d@pCLpADnA?rAGjAIbASbAQx@Wj@[n@u@fA]r@Sj@Sr@oAnFEPQj@Uj@S^SVQPOJUHa@LeB\\i@J[NYTe@d@_@r@a@~@Sv@Ov@O`AKdAEz@CfAAt@@z@HrEFxBFhANtAN|@r@`EL`AJ`ADx@Bx@@z@AbAMbI?n@?\\@~@Bd@Dr@Fl@hAvJHt@Dv@d@tY@r@Bd@HbAHl@Lr@Nl@zB~GZbAP|@Lv@Hr@FbABfA?lAAjAGbAK|@It@Ot@Ol@Ql@aBrE[dAUfAMz@KnAGhAAdA@lADrAf@jIJzBBbBBlB?vBEhBGlAUpDw@tL",
+      "distanceKm": 15.27,
+      "durationMinutes": 23
+    }
   }
 ]

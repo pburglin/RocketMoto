@@ -1,0 +1,353 @@
+[
+  {
+    "state": "US-AK",
+    "highway": "Eklutna Lake Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Eklutna Lake Road into the Chugach Mountains",
+    "start": {
+      "lat": 61.451923,
+      "lng": -149.367253
+    },
+    "via": [],
+    "end": {
+      "lat": 61.410538,
+      "lng": -149.137222
+    },
+    "description": "Leave Old Glenn Highway and climb through a wooded valley toward Eklutna Lake. The paved road winds between mountain slopes and ends near the state park day-use area.",
+    "accessNote": "Stay on the public road. Chugach State Park excludes motorcycles from its off-road vehicle trails. Check posted parking fees and return by road. Check Alaska 511 for closures and winter conditions before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/alaska/eklutna-lake-road?s=32",
+      "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "https://511.alaska.gov/",
+      "https://dnr.alaska.gov/parks/aspunits/chugach/recops.htm",
+      "https://dnr.alaska.gov/parks/aspunits/chugach/eklutnalkcamp.htm",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Eklutna Lake ENBLA09.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Eklutna_Lake_ENBLA09.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Eklutna_Lake_ENBLA09.jpg",
+        "attribution": "Enrico Blasutto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Eklutna Lake in the Chugach Mountains — Enrico Blasutto, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Backcountry skating on Eklutna Lake. Chugach State Park, Alaska (39843035741).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Backcountry_skating_on_Eklutna_Lake._Chugach_State_Park%2C_Alaska_%2839843035741%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Backcountry_skating_on_Eklutna_Lake._Chugach_State_Park%2C_Alaska_(39843035741).jpg",
+        "attribution": "Paxson Woelber",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "order": 1,
+        "caption": "Eklutna Lake in winter — Paxson Woelber, Wikimedia Commons • CC BY 2.0 https://creativecommons.org/licenses/by/2.0/"
+      }
+    ],
+    "distanceKm": 15.27,
+    "durationMinutes": 23,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "oiavJhhtn[v@uLTqDFmADiB?wBCmBCcBK{Bg@kIEsAAmA@eAFiAJoAL{@TgAZeA`BsEPm@Nm@Nu@Hu@J}@FcA@kA?mACgAGcAIs@Mw@Q}@[cA{B_HOm@Ms@Im@IcACe@As@e@uYEw@Iu@iAwJGm@Es@Ce@A_A?]?o@LcI@cAA{@Cy@Ey@KaAMaAs@aEO}@OuAGiAGyBIsEA{@@u@BgAD{@JeANaANw@Rw@`@_A^s@d@e@XUZOh@KdB]`@MTINKPQRWR_@Tk@Pk@DQnAoFRs@Rk@\\s@t@gAZo@Vk@Py@RcAHcAFkA?sAEoAMqAe@qCEm@Ao@@s@Fu@ZkCpAiG\\qAR_ARaAZsBXwBJcBHsBL{EDuA?sAC_AGaAWkCCeABgALsBD}@A}@G}C?qADcAHq@Pi@nAwCl@mAhAgCX}@RwAF{ADaG?wAIeAQy@So@U]UW}AeASSW_@Qo@Is@OsDQgBOcA[uAk@gAeAoAeAkA]m@YaAM{AUoC]}Cm@gEcEyTsAyHwAsH]{B_@_DYyCSqCMqCa@eRWqJEu@Kw@S}@QoA[mDMgBA{ABsCDwB?iAE_AKiA]aCG_A@}AByA?yACmAO{DWwEE}ACsBAwC@oC@qBDoAJeEJcCXeEJ}DNuBfA_JPoBRqCJkAToAXeA`@gAdAiC~@{Bb@}@r@u@^_@Xe@x@gBf@y@~@eAh@y@\\q@l@uAl@aBz@mC|AcF|AqFpAsETeAb@oCb@}Bt@_D~@wEn@cCv@aCVy@XgBToAVkA`@uAb@kAfAwBbCuDDIv@oAr@_Ab@g@d@_@hAu@r@_@XYVc@Vo@^mA`BsEtAiDpAyDvB{FbAiCz@{Bf@eAnAaB\\o@h@wAv@aBbC}Dl@gAh@kApAkD^}@n@gAZk@b@gA\\aA`@cBx@_DpAwEjAoDn@mBrBaHlAqDnBcFjCiHbAaChAuCh@gA^c@r@YZQ\\SnAyAd@q@Ri@V}@ZuAf@gCd@yC|A_J^wBXiAbAsCpAoDt@mBv@eBxAyCd@{@f@u@\\k@Z{@d@cBf@yBNgAJ_ATuAXoAZo@TWTO\\M\\Az@DXH\\JZXR`@Lb@^tBTp@V^TPRBTGn@]x@S~@QXMXWf@w@~AmCp@sAp@cBLc@bAoCvAwCt@cBd@uAZ_A\\o@`AsAX[Zs@ZcAj@gCr@eCf@gBPy@XwAX{AZ}BNaBZcEZaCv@_FXyBRoBVwDL_BJs@Nm@t@aCb@iBNs@VuANsAHqADw@BS`@oC`@yCPcBBWJqAJaD@wDHiCd@wGXcHRkETiD`@{ERqC^wBb@cBl@uAf@cAVcATqANoA^gDp@mH`@{FReCZ{BRmALgARmCHgEFaBVaCJeCJaCFwDDoBBk@Fu@Fs@Bu@?y@Ak@DaCJiAP{Al@yEl@{ENeBJoBDsB?wBAmAEoAG_Ae@iGc@mEUkCOwBIgBCiB?mBBmBHkBLkB`@uFHsBBeBCcBOiCI_A",
+      "distanceKm": 15.27,
+      "durationMinutes": 23
+    },
+    "details": {
+      "state": "US-AK",
+      "highway": "Eklutna Lake Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Eklutna Lake Road into the Chugach Mountains",
+      "subtitle": "Old Glenn Highway to the Eklutna Lake approach",
+      "region": "Southcentral Alaska",
+      "roadNotes": "Stay on the public road. Chugach State Park excludes motorcycles from its off-road vehicle trails. Check posted parking fees and return by road. Check Alaska 511 for closures and winter conditions before departure.",
+      "waypoints": [
+        {
+          "lat": 61.451923,
+          "lng": -149.367253
+        },
+        {
+          "lat": 61.410538,
+          "lng": -149.137222
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/alaska/eklutna-lake-road?s=32",
+        "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+        "https://511.alaska.gov/",
+        "https://dnr.alaska.gov/parks/aspunits/chugach/recops.htm",
+        "https://dnr.alaska.gov/parks/aspunits/chugach/eklutnalkcamp.htm",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Old Glenn Highway at Eklutna Lake Road",
+      "endName": "Eklutna Lake Road near the day-use area",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/22",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · estimate · ArcticDEM · Polar Geospatial Center (NSF-OPP awards 1043681, 1559691, 1542736, 1810976, 2129685)",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 128
+        },
+        {
+          "distanceKm": 0.24629,
+          "elevationFt": 178
+        },
+        {
+          "distanceKm": 0.492581,
+          "elevationFt": 244
+        },
+        {
+          "distanceKm": 0.738871,
+          "elevationFt": 305
+        },
+        {
+          "distanceKm": 0.985161,
+          "elevationFt": 361
+        },
+        {
+          "distanceKm": 1.231452,
+          "elevationFt": 414
+        },
+        {
+          "distanceKm": 1.477742,
+          "elevationFt": 465
+        },
+        {
+          "distanceKm": 1.724032,
+          "elevationFt": 518
+        },
+        {
+          "distanceKm": 1.970323,
+          "elevationFt": 547
+        },
+        {
+          "distanceKm": 2.216613,
+          "elevationFt": 596
+        },
+        {
+          "distanceKm": 2.462903,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 2.709194,
+          "elevationFt": 671
+        },
+        {
+          "distanceKm": 2.955484,
+          "elevationFt": 709
+        },
+        {
+          "distanceKm": 3.201774,
+          "elevationFt": 731
+        },
+        {
+          "distanceKm": 3.448065,
+          "elevationFt": 748
+        },
+        {
+          "distanceKm": 3.694355,
+          "elevationFt": 761
+        },
+        {
+          "distanceKm": 3.940645,
+          "elevationFt": 759
+        },
+        {
+          "distanceKm": 4.186935,
+          "elevationFt": 833
+        },
+        {
+          "distanceKm": 4.433226,
+          "elevationFt": 923
+        },
+        {
+          "distanceKm": 4.679516,
+          "elevationFt": 1035
+        },
+        {
+          "distanceKm": 4.925806,
+          "elevationFt": 1130
+        },
+        {
+          "distanceKm": 5.172097,
+          "elevationFt": 1219
+        },
+        {
+          "distanceKm": 5.418387,
+          "elevationFt": 1280
+        },
+        {
+          "distanceKm": 5.664677,
+          "elevationFt": 1323
+        },
+        {
+          "distanceKm": 5.910968,
+          "elevationFt": 1354
+        },
+        {
+          "distanceKm": 6.157258,
+          "elevationFt": 1363
+        },
+        {
+          "distanceKm": 6.403548,
+          "elevationFt": 1350
+        },
+        {
+          "distanceKm": 6.649839,
+          "elevationFt": 1367
+        },
+        {
+          "distanceKm": 6.896129,
+          "elevationFt": 1385
+        },
+        {
+          "distanceKm": 7.142419,
+          "elevationFt": 1393
+        },
+        {
+          "distanceKm": 7.38871,
+          "elevationFt": 1383
+        },
+        {
+          "distanceKm": 7.635,
+          "elevationFt": 1414
+        },
+        {
+          "distanceKm": 7.88129,
+          "elevationFt": 1401
+        },
+        {
+          "distanceKm": 8.127581,
+          "elevationFt": 1384
+        },
+        {
+          "distanceKm": 8.373871,
+          "elevationFt": 1369
+        },
+        {
+          "distanceKm": 8.620161,
+          "elevationFt": 1366
+        },
+        {
+          "distanceKm": 8.866452,
+          "elevationFt": 1341
+        },
+        {
+          "distanceKm": 9.112742,
+          "elevationFt": 1322
+        },
+        {
+          "distanceKm": 9.359032,
+          "elevationFt": 1300
+        },
+        {
+          "distanceKm": 9.605323,
+          "elevationFt": 1345
+        },
+        {
+          "distanceKm": 9.851613,
+          "elevationFt": 1360
+        },
+        {
+          "distanceKm": 10.097903,
+          "elevationFt": 1350
+        },
+        {
+          "distanceKm": 10.344194,
+          "elevationFt": 1355
+        },
+        {
+          "distanceKm": 10.590484,
+          "elevationFt": 1372
+        },
+        {
+          "distanceKm": 10.836774,
+          "elevationFt": 1359
+        },
+        {
+          "distanceKm": 11.083065,
+          "elevationFt": 1353
+        },
+        {
+          "distanceKm": 11.329355,
+          "elevationFt": 1295
+        },
+        {
+          "distanceKm": 11.575645,
+          "elevationFt": 1264
+        },
+        {
+          "distanceKm": 11.821935,
+          "elevationFt": 1256
+        },
+        {
+          "distanceKm": 12.068226,
+          "elevationFt": 1226
+        },
+        {
+          "distanceKm": 12.314516,
+          "elevationFt": 1208
+        },
+        {
+          "distanceKm": 12.560806,
+          "elevationFt": 1186
+        },
+        {
+          "distanceKm": 12.807097,
+          "elevationFt": 1134
+        },
+        {
+          "distanceKm": 13.053387,
+          "elevationFt": 1140
+        },
+        {
+          "distanceKm": 13.299677,
+          "elevationFt": 1087
+        },
+        {
+          "distanceKm": 13.545968,
+          "elevationFt": 1059
+        },
+        {
+          "distanceKm": 13.792258,
+          "elevationFt": 1029
+        },
+        {
+          "distanceKm": 14.038548,
+          "elevationFt": 1033
+        },
+        {
+          "distanceKm": 14.284839,
+          "elevationFt": 1072
+        },
+        {
+          "distanceKm": 14.531129,
+          "elevationFt": 1043
+        },
+        {
+          "distanceKm": 14.777419,
+          "elevationFt": 1040
+        },
+        {
+          "distanceKm": 15.02371,
+          "elevationFt": 1049
+        },
+        {
+          "distanceKm": 15.27,
+          "elevationFt": 970
+        }
+      ]
+    }
+  }
+]
