@@ -1,0 +1,105 @@
+[
+  {
+    "state": "UT",
+    "highway": "SR 279",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Potash Road along the Colorado River on SR 279",
+    "start": {
+      "lat": 38.60557,
+      "lng": -109.602489
+    },
+    "via": [
+      {
+        "lat": 38.57424,
+        "lng": -109.632735
+      }
+    ],
+    "end": {
+      "lat": 38.523943,
+      "lng": -109.654271
+    },
+    "description": "Ride southwest from US 191 along the Colorado River. Pass the climbing cliffs at Wall Street, the Corona Arch trailhead and Jug Handle Arch. The track ends on the paved state highway before the industrial site.",
+    "accessNote": "Allow room for climbers, parked vehicles and trucks. Choose a legal pullout for the return before reaching industrial access. Stay off mine property. This ride excludes the unpaved continuation and Shafer Trail.",
+    "sources": [
+      "https://ridermagazine.com/moab-utah-a-red-rock-adventure-for-every-motorcyclist/",
+      "https://www.discovermoab.com/trail/potash-lower-colorado-river-scenic-byway-%28u-279%29/681e961cc610f14d9362aa64/",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+      "https://www.udottraffic.utah.gov/",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0"
+    ],
+    "photos": [
+      {
+        "title": "Sandstone cliffs reflected in the Colorado River near Moab (September 2026).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Sandstone_cliffs_reflected_in_the_Colorado_River_near_Moab_%28September_2026%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Sandstone_cliffs_reflected_in_the_Colorado_River_near_Moab_(September_2026).jpg",
+        "attribution": "Ben1152000",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Sunrise along Potash Road — Ben1152000, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Petroglyphs, Potash Road, near Moab, Utah.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Petroglyphs%2C_Potash_Road%2C_near_Moab%2C_Utah.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Petroglyphs%2C_Potash_Road%2C_near_Moab%2C_Utah.jpg",
+        "attribution": "Ken Lund from Las Vegas, Nevada, USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Rock art near Potash Road — Ken Lund from Las Vegas, Nevada, USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 24.45,
+    "durationMinutes": 37,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "polyline": "ycsjFpv}{SbLbF`@Nh@Nb@Fl@Hd@B\\Bv@Cp@Gd@Gj@Mh@Q~@e@z@m@l@e@`AeAbCeCpEqEzW_XlAgAhA_AvLwGnWaNjBgA`EoC~FcEdB{A`p@as@~@y@|@i@n@[xKgClASt@EpJ\\dADdBXrC|@dDrA|OxF`FpA|IvEdCpArA`AtCxCbJlJfChCpE~EhEjEJJHHdJlJvBhC~CdFnAjBr@z@bErE~CfC|AhApBjAjF`Dr@\\hKtErEpBjF|AxAZnB^`AXlAd@pF~BbEnBhAt@tG~EhVvQfGrEjDdCdErDv@dAl@dAj@nAf@pAb@~AVvARvAJlAF`BBvAC|AIxAMfAU`BMt@yFvViC|JaBzFiCxH{ClIiBrD}A~B{AjBeB`B{ErEsCbCyGtDcCv@iCt@sCn@gEn@yBRsBHiBBiFSwP_AiLw@kHc@qIS}Kv@aF\\cCDsHAqKQoDLsEHkCBqDFgKn@yBXwFj@oGf@mDRuCJ{HXeEJQ@]@SBK@YBq@H{@R_A\\o@\\QNYRYRGDcA`AST[X_@^yAzAoCtCyA~AOP]b@U^U^c@hAWt@[hASpAMjAKjAs@lJIzAEz@A`ABtAFpANlAZbB^`BdC`Kh@dBZbA\\z@p@`B^r@Zf@dAhBn@hAdAhB|LxRh@~@X\\lDhE`A~@`A`A`Ar@pA`A^VrBxAh@`@pAv@bKhGrA~@xDfBnErAhF^vBApBQdEk@dEy@`Bc@~@U|B{@rAm@r@_@vBmA`CaBrAeA`A_AdBmBpDaF~NmTn@cAj@s@pC{C|@{@lA_ArAw@bBy@fG_ClA_@t@O~@I|@EjAD|@Jv@T~@^j@ZfAr@nBtAlAhAv@t@j@r@l@|@p@hAb@`AxDnJ\\|@Xl@V`@n@v@`@b@`@^r@b@p@ZfC~@tG|BjA\\dAPxARvALvFVfCZbAP`APhEjAvAf@lD`AnARlALdADjA?t@Ap@GfAK|@MtEiAnNgDpAYzOuD",
+      "distanceKm": 24.45,
+      "durationMinutes": 37
+    },
+    "details": {
+      "state": "UT",
+      "highway": "SR 279",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Potash Road along the Colorado River on SR 279",
+      "subtitle": "Between sandstone cliffs and the Colorado River",
+      "region": "Southeastern Utah",
+      "roadNotes": "Allow room for climbers, parked vehicles and trucks. Choose a legal pullout for the return before reaching industrial access. Stay off mine property. This ride excludes the unpaved continuation and Shafer Trail.",
+      "waypoints": [
+        {
+          "lat": 38.60557,
+          "lng": -109.602489
+        },
+        {
+          "lat": 38.57424,
+          "lng": -109.632735
+        },
+        {
+          "lat": 38.523943,
+          "lng": -109.654271
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/moab-utah-a-red-rock-adventure-for-every-motorcyclist/",
+        "https://www.discovermoab.com/trail/potash-lower-colorado-river-scenic-byway-%28u-279%29/681e961cc610f14d9362aa64/",
+        "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+        "https://www.udottraffic.utah.gov/",
+        "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Potash Road near US 191",
+      "endName": "SR 279 on the Potash approach",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+      "direction": "either"
+    }
+  }
+]

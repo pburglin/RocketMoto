@@ -21,6 +21,7 @@ import turkeyHighways from '../docs/catalog/turkey-highways.json' with { type: '
 import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' };
 import arizonaSr95 from '../docs/catalog/arizona-sr95.json' with { type: 'json' };
 import washingtonSr14 from '../docs/catalog/washington-sr14.json' with { type: 'json' };
+import utahSr313 from '../docs/catalog/utah-sr313.json' with { type: 'json' };
 import arizonaSr90 from '../docs/catalog/arizona-sr90.json' with { type: 'json' };
 import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' };
 import arizonaUs70 from '../docs/catalog/arizona-us70.json' with { type: 'json' };
@@ -453,6 +454,7 @@ const catalogDrafts = [
   ...arizonaSr86,
   ...arizonaSr95,
   ...washingtonSr14,
+  ...utahSr313,
   ...arizonaSr90,
   ...arizonaSr92,
   ...arizonaUs70,
@@ -487,6 +489,7 @@ const REQUIRED_REVERSE_TITLES = [
   arizonaSr86[0].title,
   arizonaSr95[0].title,
   washingtonSr14[0].title,
+  utahSr313[0].title,
   arizonaSr90[0].title,
   arizonaSr92[0].title,
   arizonaUs70[0].title,

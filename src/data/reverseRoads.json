@@ -2185,5 +2185,42 @@
       "distanceKm": 84.67,
       "durationMinutes": 72
     }
+  },
+  {
+    "title": "Dead Horse Point via Sevenmile Canyon on SR 313",
+    "waypoints": [
+      {
+        "lat": 38.672403,
+        "lng": -109.686641
+      },
+      {
+        "lat": 38.611329,
+        "lng": -109.817006
+      },
+      {
+        "lat": 38.4711,
+        "lng": -109.741119
+      }
+    ],
+    "hash": "7babacc5b15b55945ae5e31bd444bda62130f17db19473742d1e54329744fc3f",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 38.4711,
+          "lng": -109.741119
+        },
+        {
+          "lat": 38.611329,
+          "lng": -109.817006
+        },
+        {
+          "lat": 38.672403,
+          "lng": -109.686641
+        }
+      ],
+      "polyline": "k{xiF~xx|SYFkATQBU@i@Be@EUCa@KcAQa@Gg@A_@Fe@HE?I@Q@UEECECIGi@k@YIe@?i@La@R]`@KJGHEDKRKPGLYf@IPILKRURWJWFY@e@Ca@Ie@]Wc@Qe@Sk@UqAWm@WYyCgBaBqA{B_Bc@Q_@Ic@?g@Bm@Be@Aa@Ak@G_KmAkEc@m@GuBOcDSs@Em@Ma@Qc@]g@o@m@aA[]YM_@Ga@KUQWYg@{@GGKICAUIQAK@IB_@Jo@X[H]DY@I?a@G[IMEqAk@oAa@}@S}@M_MwAs@K[IaAYq_Aw[w@Wu@Sk@KkAOu@G_e@wEa@Cw@@i@BaDZkCTcIp@iBPe@DeANoARYHSNSDkAb@uOfGkAh@EBq@b@UNm@l@_@d@[d@Yr@Uz@M`AKbA}AxZUzDOfBK|@UjAWdAELO`@Yp@]r@e@z@g@z@iWra@_EpGg@r@_@b@a@^e@b@[ReAt@kAt@aAd@oEbCuWpN}BpAuAv@_An@yB`BmHlFuZdU[XYXW^]l@Uh@Sf@Of@Ol@Qp@{BnKeGbZwZ|yAeAbFkDtRs@rEc@xCKl@S~@QjAOrAGrACjA?rF?l@qB@_GDmVHeBJmAT_AZcAb@kDfBgBt@y@R{@Nw@DeA?wAOoAYiAi@wAu@wLwGw@_@}@YaAQkAMqA?cBJuUdBkAN}@Vs@Zi@Xc@^a@^aB`B{@r@_Af@eA`@cAT{Cp@{@^gAj@sAdA}AtA{DfD{@j@_Af@gAd@wB|@w@`@EBw@d@OL[Vi@j@w@dAkApBsG|Kk@bAeI`Nm@~@aAnAeAnA{B~B}AnAgBnA}HvEkNfI}{@xg@oF~CeCtAqAf@iAXe@JeBRgBDqBGgCUyDQsB?iIXiB?iBSkBc@gBs@mVwKwAo@kJeEaNcGaKqEeIoD_EgB_By@eAo@i@i@_@_@_AuAm@yAg@iBY}BIoCIoFKgB]yBs@uBcAeBkAmAiCkBcE{COMWSkA_AgAqAy@{Ao@eB_AuCcAeDgBuFgAeC{@yA_BgCoEaHwI{Mw@oAo@mAe@sA_@gBOeBAwADaBBu@BUFyAR_CZqBJi@@EDOBOFOzDwKt@aCZeBPmBBsA?oAq@qTAMcCyy@]wKAc@A[EqAcAe^OkHI{FKcLAcBIsBS_B_@yAs@_BgAwAkAaAmE_DaAcAw@qAMUGOEKKYAEESGUEOCOGe@KeAEk@QkIUoKIwBMkB]oBq@kBsPi\\{@_Bi@qAk@_BGSISiC{HSs@Ke@Mo@Eo@Ci@?g@@o@Bc@Fm@Jk@Le@L]r@oB^_AfAyCJa@DY@Y?Y?YCSCQGYKYOSQUOMQKKEWCSAS@O@QDQJMHGDMLKNKNGRIRGVETEXaAvIGl@Cv@Cl@ErBCh@El@Mj@IZIVi@tAQl@M`@Kj@Ip@Gh@Ef@Cb@O`GG~AEd@I^MVMNKHQFO@M?M?KCIGIKKQGOEYAW?[@e@D]Fa@Hq@@k@Ai@I_AGi@W}AC_@Ea@Ae@?_@?]BYD]Fc@\\wCFc@BUDk@Bo@?M@a@?c@?}@CqF?m@@s@@{@@u@Ds@HkBp@uLFkA?y@?k@Ag@Aa@Gm@Ik@Mq@WgAw@{BwAoD[s@[o@Uc@[a@WY_@[]Wc@Ua@SaBk@uEyAa@O_@Sa@WYUa@[a@[e@k@[c@U]c@u@{AgCeCeEyBeDoAiB_BaC{AcCm@{@e@w@Ym@Sk@Og@Mq@Ko@Ii@AMIq@MuAMgBUgCO}@Os@Qq@Ma@Yo@Ug@w@oA_EaH}@wA{m@{dAQYMWWg@a@y@k@mAi@wAkKg[CGg@uAs@uBO]Yc@]c@][g@e@s@o@cAcAOOMOCCOUCGOY[aA",
+      "distanceKm": 36.05,
+      "durationMinutes": 53
+    }
   }
 ]

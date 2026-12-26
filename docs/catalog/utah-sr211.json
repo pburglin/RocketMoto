@@ -1,0 +1,591 @@
+[
+  {
+    "state": "UT",
+    "highway": "SR 211",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Newspaper Rock and Indian Creek on SR 211",
+    "start": {
+      "lat": 38.072794,
+      "lng": -109.355592
+    },
+    "via": [
+      {
+        "lat": 38.01547,
+        "lng": -109.538501
+      }
+    ],
+    "end": {
+      "lat": 38.06673,
+      "lng": -109.553999
+    },
+    "description": "Leave US 191 and follow SR 211 through Photograph Gap. The road descends to Newspaper Rock and winds between sandstone walls along Indian Creek. This section ends before the Needles district of Canyonlands.",
+    "accessNote": "Check UDOT Traffic before leaving US 191. Plan fuel for the return. Use designated parking at Newspaper Rock and leave rock art untouched. The endpoint is on the highway, outside the park.",
+    "sources": [
+      "https://www.youtube.com/watch?v=-jzlZXDkLpc",
+      "https://www.blm.gov/sites/default/files/documents/files/BLMUtah_NewspaperRock_Brochure.pdf",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+      "https://www.udottraffic.utah.gov/",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Photograph Gap Utah.jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Photograph_Gap_Utah.jpeg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Photograph_Gap_Utah.jpeg",
+        "attribution": "Ntsimp",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 0,
+        "caption": "Photograph Gap on SR 211 — Ntsimp, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Photograph_Gap_Utah.jpeg"
+      },
+      {
+        "title": "Bears Ears National Monument Welcome Sign Route 211 Utah 2025-05-17 14-34-20.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Bears_Ears_National_Monument_Welcome_Sign_Route_211_Utah_2025-05-17_14-34-20.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Bears_Ears_National_Monument_Welcome_Sign_Route_211_Utah_2025-05-17_14-34-20.jpg",
+        "attribution": "G. Edward Johnson",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+        "order": 1,
+        "caption": "Bears Ears National Monument sign along SR 211 — G. Edward Johnson, Wikimedia Commons • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "distanceKm": 29.73,
+    "durationMinutes": 31,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "polyline": "}akgFlomzShApGJl@`FdY|Fp\\d^`sB~Lds@Jh@lIne@hHdb@Ll@hArDbBtCNPrAlAbCnAlDlAtH`CrBl@zAd@~DnA~rAra@tD~ArLjHxFjD|YxQtQvKjaA`m@xn@f`@~AfB`ArBx@xDDTlUhxApBlJlKnc@dJ~_@jC|KnDtNfKbc@vFrUbAhE~CvMjGvVv@|CZjA`@hAxAjD|D|JHXHd@L|@z@|GJb@J\\P\\PZ`LhP`AbANRTZ^r@~@dBJNJJLHZPx@X`Bp@PLp@|@n@dAHJDBpAx@rAfAx@hAh@jA`@tA\\`Bv@zERrCBPFJJFJDH@J?JEHE`AsATULEL?LDJJFLBN?b@AXETOl@kRne@[|@W~@EZAXAZ?\\?d@Bd@rA~RLdCAtBAj@Gj@Mh@]jAOf@s@nBYt@[p@]p@g@h@eAl@iAH_A?q@GOA??UCcAISAOAc@Aw@C[@[BYH[J[RYTk@r@eAxAS^O`@Kb@Kd@StAIf@Kb@QZUXm@n@uAbBuA`Bk@n@k@n@SZQZQ^M`@[~@WbAe@nCO`AKb@M^]r@_@l@eArAoCzCkBdBcF~EeCrAkAd@s@Vu@PuCf@iARuA\\]LSLQLg@d@c@h@mA`BmA|Ag@j@s@`@i@TiClAg@`@e@b@}C`DeAv@cHxDuVzNoCxAmAt@g@\\ULUJOFQBOBM?_@?QCQCa@GkA]kAa@e@Og@Og@Ig@Ks@Iu@G[CYAu@@k@Jg@Pg@Xe@ZgAz@a@\\c@X_@N_@Jc@Fa@BYD[@YAYAwASyFaAu@Ka@Ec@Ca@Aa@?YBYDYLKFKFQPOTSf@Qh@u@pCOZSVWR[JQFQBQBQ?e@?QCQC_@I_@MuE}A}GwBi@MGCUCUCQ?K@[D[JYNWVWZaCvD]`@_@Zc@Te@NIBK@K@K@YAWCcHaAc@Ee@Cc@Bc@Fe@Le@P{D|A}CvA[NYTWVS\\a@v@[z@M^K^I`@K`@K`Ac@dEQ|@KXMTS\\W\\YXu@r@mK|IQNEFWRIHKHWXS\\O^Kb@QlA]|CKl@Oj@e@pA[z@]x@OXOVQTURm@b@k@d@e@Ze@^u@j@YP[Nc@Hc@BU?O?e@Ec@Ia@O}Ag@wJgEm@UWGYG}ASuAKo@CW?S@O@]D]JYJKDKHUTi@l@e@j@SRSPk@Zm@VWHWFs@Nu@HYDYBw@Bc@?e@CiOiAsAI[@[@[F[F}H|BYHQBI@YDYB[BK@M?QAOAQCOEQGOG_@Q]SYU[WMKKMYYW]sFoH]_@OOGGGEQMQMMGMCMEOAMCO?MAO@]BOBMDuOjE_@FOBOB]B_ABq@@{F@q@@Y@WBe@LQHQJSJQNyBxByB`CqCnC",
+      "distanceKm": 29.73,
+      "durationMinutes": 31
+    },
+    "details": {
+      "state": "UT",
+      "highway": "SR 211",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Newspaper Rock and Indian Creek on SR 211",
+      "subtitle": "Through Photograph Gap into Indian Creek",
+      "region": "Southeastern Utah",
+      "roadNotes": "Check UDOT Traffic before leaving US 191. Plan fuel for the return. Use designated parking at Newspaper Rock and leave rock art untouched. The endpoint is on the highway, outside the park.",
+      "waypoints": [
+        {
+          "lat": 38.072794,
+          "lng": -109.355592
+        },
+        {
+          "lat": 38.01547,
+          "lng": -109.538501
+        },
+        {
+          "lat": 38.06673,
+          "lng": -109.553999
+        }
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=-jzlZXDkLpc",
+        "https://www.blm.gov/sites/default/files/documents/files/BLMUtah_NewspaperRock_Brochure.pdf",
+        "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+        "https://www.udottraffic.utah.gov/",
+        "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 211 west of US 191",
+      "endName": "Indian Creek west of Newspaper Rock",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 6057
+        },
+        {
+          "distanceKm": 0.249832,
+          "elevationFt": 6052
+        },
+        {
+          "distanceKm": 0.499664,
+          "elevationFt": 6069
+        },
+        {
+          "distanceKm": 0.749496,
+          "elevationFt": 6083
+        },
+        {
+          "distanceKm": 0.999328,
+          "elevationFt": 6115
+        },
+        {
+          "distanceKm": 1.24916,
+          "elevationFt": 6134
+        },
+        {
+          "distanceKm": 1.498992,
+          "elevationFt": 6154
+        },
+        {
+          "distanceKm": 1.748824,
+          "elevationFt": 6166
+        },
+        {
+          "distanceKm": 1.998655,
+          "elevationFt": 6197
+        },
+        {
+          "distanceKm": 2.248487,
+          "elevationFt": 6218
+        },
+        {
+          "distanceKm": 2.498319,
+          "elevationFt": 6230
+        },
+        {
+          "distanceKm": 2.748151,
+          "elevationFt": 6245
+        },
+        {
+          "distanceKm": 2.997983,
+          "elevationFt": 6267
+        },
+        {
+          "distanceKm": 3.247815,
+          "elevationFt": 6287
+        },
+        {
+          "distanceKm": 3.497647,
+          "elevationFt": 6305
+        },
+        {
+          "distanceKm": 3.747479,
+          "elevationFt": 6322
+        },
+        {
+          "distanceKm": 3.997311,
+          "elevationFt": 6347
+        },
+        {
+          "distanceKm": 4.247143,
+          "elevationFt": 6374
+        },
+        {
+          "distanceKm": 4.496975,
+          "elevationFt": 6403
+        },
+        {
+          "distanceKm": 4.746807,
+          "elevationFt": 6400
+        },
+        {
+          "distanceKm": 4.996639,
+          "elevationFt": 6373
+        },
+        {
+          "distanceKm": 5.246471,
+          "elevationFt": 6357
+        },
+        {
+          "distanceKm": 5.496303,
+          "elevationFt": 6369
+        },
+        {
+          "distanceKm": 5.746134,
+          "elevationFt": 6381
+        },
+        {
+          "distanceKm": 5.995966,
+          "elevationFt": 6372
+        },
+        {
+          "distanceKm": 6.245798,
+          "elevationFt": 6399
+        },
+        {
+          "distanceKm": 6.49563,
+          "elevationFt": 6403
+        },
+        {
+          "distanceKm": 6.745462,
+          "elevationFt": 6378
+        },
+        {
+          "distanceKm": 6.995294,
+          "elevationFt": 6358
+        },
+        {
+          "distanceKm": 7.245126,
+          "elevationFt": 6331
+        },
+        {
+          "distanceKm": 7.494958,
+          "elevationFt": 6312
+        },
+        {
+          "distanceKm": 7.74479,
+          "elevationFt": 6289
+        },
+        {
+          "distanceKm": 7.994622,
+          "elevationFt": 6295
+        },
+        {
+          "distanceKm": 8.244454,
+          "elevationFt": 6289
+        },
+        {
+          "distanceKm": 8.494286,
+          "elevationFt": 6288
+        },
+        {
+          "distanceKm": 8.744118,
+          "elevationFt": 6311
+        },
+        {
+          "distanceKm": 8.99395,
+          "elevationFt": 6318
+        },
+        {
+          "distanceKm": 9.243782,
+          "elevationFt": 6319
+        },
+        {
+          "distanceKm": 9.493613,
+          "elevationFt": 6312
+        },
+        {
+          "distanceKm": 9.743445,
+          "elevationFt": 6295
+        },
+        {
+          "distanceKm": 9.993277,
+          "elevationFt": 6301
+        },
+        {
+          "distanceKm": 10.243109,
+          "elevationFt": 6310
+        },
+        {
+          "distanceKm": 10.492941,
+          "elevationFt": 6317
+        },
+        {
+          "distanceKm": 10.742773,
+          "elevationFt": 6320
+        },
+        {
+          "distanceKm": 10.992605,
+          "elevationFt": 6326
+        },
+        {
+          "distanceKm": 11.242437,
+          "elevationFt": 6326
+        },
+        {
+          "distanceKm": 11.492269,
+          "elevationFt": 6356
+        },
+        {
+          "distanceKm": 11.742101,
+          "elevationFt": 6399
+        },
+        {
+          "distanceKm": 11.991933,
+          "elevationFt": 6431
+        },
+        {
+          "distanceKm": 12.241765,
+          "elevationFt": 6465
+        },
+        {
+          "distanceKm": 12.491597,
+          "elevationFt": 6474
+        },
+        {
+          "distanceKm": 12.741429,
+          "elevationFt": 6482
+        },
+        {
+          "distanceKm": 12.991261,
+          "elevationFt": 6500
+        },
+        {
+          "distanceKm": 13.241092,
+          "elevationFt": 6517
+        },
+        {
+          "distanceKm": 13.490924,
+          "elevationFt": 6532
+        },
+        {
+          "distanceKm": 13.740756,
+          "elevationFt": 6542
+        },
+        {
+          "distanceKm": 13.990588,
+          "elevationFt": 6552
+        },
+        {
+          "distanceKm": 14.24042,
+          "elevationFt": 6563
+        },
+        {
+          "distanceKm": 14.490252,
+          "elevationFt": 6578
+        },
+        {
+          "distanceKm": 14.740084,
+          "elevationFt": 6594
+        },
+        {
+          "distanceKm": 14.989916,
+          "elevationFt": 6609
+        },
+        {
+          "distanceKm": 15.239748,
+          "elevationFt": 6617
+        },
+        {
+          "distanceKm": 15.48958,
+          "elevationFt": 6613
+        },
+        {
+          "distanceKm": 15.739412,
+          "elevationFt": 6587
+        },
+        {
+          "distanceKm": 15.989244,
+          "elevationFt": 6538
+        },
+        {
+          "distanceKm": 16.239076,
+          "elevationFt": 6485
+        },
+        {
+          "distanceKm": 16.488908,
+          "elevationFt": 6454
+        },
+        {
+          "distanceKm": 16.738739,
+          "elevationFt": 6408
+        },
+        {
+          "distanceKm": 16.988571,
+          "elevationFt": 6374
+        },
+        {
+          "distanceKm": 17.238403,
+          "elevationFt": 6327
+        },
+        {
+          "distanceKm": 17.488235,
+          "elevationFt": 6269
+        },
+        {
+          "distanceKm": 17.738067,
+          "elevationFt": 6242
+        },
+        {
+          "distanceKm": 17.987899,
+          "elevationFt": 6227
+        },
+        {
+          "distanceKm": 18.237731,
+          "elevationFt": 6225
+        },
+        {
+          "distanceKm": 18.487563,
+          "elevationFt": 6202
+        },
+        {
+          "distanceKm": 18.737395,
+          "elevationFt": 6175
+        },
+        {
+          "distanceKm": 18.987227,
+          "elevationFt": 6148
+        },
+        {
+          "distanceKm": 19.237059,
+          "elevationFt": 6152
+        },
+        {
+          "distanceKm": 19.486891,
+          "elevationFt": 6138
+        },
+        {
+          "distanceKm": 19.736723,
+          "elevationFt": 6088
+        },
+        {
+          "distanceKm": 19.986555,
+          "elevationFt": 6096
+        },
+        {
+          "distanceKm": 20.236387,
+          "elevationFt": 6061
+        },
+        {
+          "distanceKm": 20.486218,
+          "elevationFt": 6067
+        },
+        {
+          "distanceKm": 20.73605,
+          "elevationFt": 6030
+        },
+        {
+          "distanceKm": 20.985882,
+          "elevationFt": 6025
+        },
+        {
+          "distanceKm": 21.235714,
+          "elevationFt": 6027
+        },
+        {
+          "distanceKm": 21.485546,
+          "elevationFt": 5989
+        },
+        {
+          "distanceKm": 21.735378,
+          "elevationFt": 5969
+        },
+        {
+          "distanceKm": 21.98521,
+          "elevationFt": 5952
+        },
+        {
+          "distanceKm": 22.235042,
+          "elevationFt": 5918
+        },
+        {
+          "distanceKm": 22.484874,
+          "elevationFt": 5921
+        },
+        {
+          "distanceKm": 22.734706,
+          "elevationFt": 5895
+        },
+        {
+          "distanceKm": 22.984538,
+          "elevationFt": 5876
+        },
+        {
+          "distanceKm": 23.23437,
+          "elevationFt": 5849
+        },
+        {
+          "distanceKm": 23.484202,
+          "elevationFt": 5824
+        },
+        {
+          "distanceKm": 23.734034,
+          "elevationFt": 5833
+        },
+        {
+          "distanceKm": 23.983866,
+          "elevationFt": 5790
+        },
+        {
+          "distanceKm": 24.233697,
+          "elevationFt": 5767
+        },
+        {
+          "distanceKm": 24.483529,
+          "elevationFt": 5759
+        },
+        {
+          "distanceKm": 24.733361,
+          "elevationFt": 5757
+        },
+        {
+          "distanceKm": 24.983193,
+          "elevationFt": 5752
+        },
+        {
+          "distanceKm": 25.233025,
+          "elevationFt": 5753
+        },
+        {
+          "distanceKm": 25.482857,
+          "elevationFt": 5720
+        },
+        {
+          "distanceKm": 25.732689,
+          "elevationFt": 5678
+        },
+        {
+          "distanceKm": 25.982521,
+          "elevationFt": 5647
+        },
+        {
+          "distanceKm": 26.232353,
+          "elevationFt": 5656
+        },
+        {
+          "distanceKm": 26.482185,
+          "elevationFt": 5666
+        },
+        {
+          "distanceKm": 26.732017,
+          "elevationFt": 5614
+        },
+        {
+          "distanceKm": 26.981849,
+          "elevationFt": 5608
+        },
+        {
+          "distanceKm": 27.231681,
+          "elevationFt": 5593
+        },
+        {
+          "distanceKm": 27.481513,
+          "elevationFt": 5590
+        },
+        {
+          "distanceKm": 27.731345,
+          "elevationFt": 5547
+        },
+        {
+          "distanceKm": 27.981176,
+          "elevationFt": 5550
+        },
+        {
+          "distanceKm": 28.231008,
+          "elevationFt": 5543
+        },
+        {
+          "distanceKm": 28.48084,
+          "elevationFt": 5505
+        },
+        {
+          "distanceKm": 28.730672,
+          "elevationFt": 5503
+        },
+        {
+          "distanceKm": 28.980504,
+          "elevationFt": 5505
+        },
+        {
+          "distanceKm": 29.230336,
+          "elevationFt": 5491
+        },
+        {
+          "distanceKm": 29.480168,
+          "elevationFt": 5451
+        },
+        {
+          "distanceKm": 29.73,
+          "elevationFt": 5425
+        }
+      ]
+    }
+  }
+]

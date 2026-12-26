@@ -5,34 +5,7 @@ const fs = require('node:fs');
 const { decodePolyline5 } = require('./catalog-corridors.mjs');
 const { buildGoogleMapsSegments } = require('../src/lib/trailFidelity.ts');
 const entries = require('../src/data/reverseRoads.json');
-const drafts = [
-  ...require('../docs/catalog/turkey-aegean.json'),
-  ...require('../docs/catalog/turkey-coasts.json'),
-  ...require('../docs/catalog/turkey-highways.json'),
-  ...require('../docs/catalog/arizona-sr86.json'),
-  ...require('../docs/catalog/arizona-sr95.json'),
-  ...require('../docs/catalog/washington-sr14.json'),
-  ...require('../docs/catalog/arizona-sr90.json'),
-  ...require('../docs/catalog/arizona-sr92.json'),
-  ...require('../docs/catalog/arizona-us70.json'),
-  ...require('../docs/catalog/arizona-us89.json'),
-  ...require('../docs/catalog/arizona-us93-south.json'),
-  ...require('../docs/catalog/arizona-us60-west.json'),
-  ...require('../docs/catalog/arizona-us93.json'),
-  ...require('../docs/catalog/netherlands-oesterdam.json'),
-  ...require('../docs/catalog/netherlands-lauwersmeer.json'),
-  ...require('../docs/catalog/netherlands-maasduinen.json'),
-  ...require('../docs/catalog/netherlands-achterhoek.json'),
-  ...require('../docs/catalog/netherlands-brabant.json'),
-  ...require('../docs/catalog/netherlands-flevoland.json'),
-  ...require('../docs/catalog/netherlands-highways.json'),
-  ...require('../docs/catalog/netherlands-veluwe-ijssel.json'),
-  ...require('../docs/catalog/france-highways.json'),
-  ...require('../docs/catalog/nevada-spring-mountains.json'),
-  ...require('../docs/catalog/morocco-highways.json'),
-  ...require('../docs/catalog/nevadasr225.json'),
-  ...require('../docs/catalog/utah-little-cottonwood.json'),
-];
+const drafts = require('./reverse-road-fixtures.cjs');
 const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
 const id = '11111111-1111-4111-8111-111111111111';
 const stressGuidance = process.env.RM_TEST_GUIDANCE === '1';

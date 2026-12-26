@@ -1,0 +1,695 @@
+[
+  {
+    "state": "UT",
+    "highway": "SR 313",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Dead Horse Point via Sevenmile Canyon on SR 313",
+    "start": {
+      "lat": 38.672403,
+      "lng": -109.686641
+    },
+    "via": [
+      {
+        "lat": 38.611329,
+        "lng": -109.817006
+      }
+    ],
+    "end": {
+      "lat": 38.4711,
+      "lng": -109.741119
+    },
+    "description": "Climb through Sevenmile Canyon from US 191. At the fork follow signs for Dead Horse Point State Park. Ride across the mesa and through the park entrance toward the overlook. The track ends before the parking loop.",
+    "accessNote": "A motorcycle entry fee applies. Check park hours and fees before departure. Follow posted entrance and exit lanes. Continue to signed parking to stop and plan fuel for the return to US 191.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/utah/sr-313-to-dead-horse-point",
+      "https://stateparks.utah.gov/parks/dead-horse-point/park-fees/",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+      "https://www.udottraffic.utah.gov/",
+      "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "View of Utah State Route 313 near the intersection with US 191 20110815 1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/View_of_Utah_State_Route_313_near_the_intersection_with_US_191_20110815_1.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:View_of_Utah_State_Route_313_near_the_intersection_with_US_191_20110815_1.jpg",
+        "attribution": "DXR",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "SR 313 near US 191 — DXR, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Dead Horse Point State Park (27575331272).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Dead_Horse_Point_State_Park_%2827575331272%29.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Dead_Horse_Point_State_Park_(27575331272).jpg",
+        "attribution": "m01229 from USA",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "order": 1,
+        "caption": "Colorado River bend from Dead Horse Point State Park — m01229 from USA, Wikimedia Commons • CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/"
+      }
+    ],
+    "distanceKm": 36.05,
+    "durationMinutes": 53,
+    "tags": [
+      "street",
+      "scenic",
+      "desert"
+    ],
+    "roadCache": {
+      "polyline": "oe`kFndn|SZ`ANXBFNTBBLNNNbAbAr@n@f@d@\\Z\\b@Xb@N\\r@tBf@tABFjKf[h@vAj@lA`@x@Vf@LVPXzm@zdA|@vA~D`Hv@nATf@Xn@L`@Pp@Nr@N|@TfCLfBLtAHp@@LHh@Jn@Lp@Nf@Rj@Xl@d@v@l@z@zAbC~A`CnAhBxBdDdCdEzAfCb@t@T\\Zb@d@j@`@Z`@ZXT`@V^R`@NtExA`Bj@`@Rb@T\\V^ZVXZ`@Tb@Zn@Zr@vAnDv@zBVfALp@Hj@Fl@@`@@f@?j@?x@GjAq@tLIjBEr@At@Az@Ar@?l@BpF?|@?b@A`@?LCn@Ej@CTGb@]vCGb@E\\CX?\\?^@d@D`@B^V|AFh@H~@@h@Aj@Ip@G`@E\\Ad@?Z@VDXFNJPHJHFJBL?L?NAPGJILOLWH_@De@F_BNaGBc@Dg@Fi@Hq@Jk@La@Pm@h@uAHWH[Lk@Dm@Bi@DsBBm@Bw@Fm@`AwIDYDUFWHSFSJOJOLMFELIPKPENARAR@VBJDPJNLPTNRJXFXBPBR?X?XAXEXK`@gAxC_@~@s@nBM\\Md@Kj@Gl@Cb@An@?f@Bh@Dn@Ln@Jd@Rr@hCzHHRFRj@~Ah@pAz@~ArPh\\p@jB\\nBLjBHvBTnKPjIDj@JdAFd@BNDNFTDR@DJXDJFNLTv@pA`AbAlE~CjA`AfAvAr@~A^xAR~AHrB@bBJbLHzFNjHbAd^DpA@Z@b@\\vKbCxy@@Lp@pT?nACrAQlB[dBu@`C{DvKGNCNENADKh@[pBS~BGxACTCt@E`B@vANdB^fBd@rAn@lAv@nAvIzMnE`H~AfCz@xAfAdCfBtFbAdD~@tCn@dBx@zAfApAjA~@VRNLbEzChCjBjAlAbAdBr@tB\\xBJfBHnFHnCX|Bf@hBl@xA~@tA^^h@h@dAn@~Ax@~DfBdInD`KpE`NbGjJdEvAn@lVvKfBr@jBb@hBRhB?hIYrB?xDPfCTpBFfBEdBSd@KhAYpAg@dCuAnF_D|{@yg@jNgI|HwEfBoA|AoAzB_CdAoA`AoAl@_AdIaNj@cArG}KjAqBv@eAh@k@ZWNMv@e@DCv@a@vB}@fAe@~@g@z@k@zDgD|AuArAeAfAk@z@_@zCq@bAUdAa@~@g@z@s@`BaB`@_@b@_@h@Yr@[|@WjAOtUeBbBKpA?jAL`AP|@Xv@^vLvGvAt@hAh@nAXvANdA?v@Ez@Ox@SfBu@jDgBbAc@~@[lAUdBKlVI~FEpBA?m@?sFBkAFsANsAPkAR_AJm@b@yCr@sEjDuRdAcFvZ}yAdGcZzBoKPq@Nm@Ng@Rg@Ti@\\m@V_@XYZYtZeUlHmFxBaB~@o@tAw@|BqAtWqNnEcC`Ae@jAu@dAu@ZSd@c@`@_@^c@f@s@~DqGhWsa@f@{@d@{@\\s@Xq@Na@DMVeATkAJ}@NgBT{D|AyZJcALaAT{@Xs@Ze@^e@l@m@TOp@c@DCjAi@tOgGjAc@RER?l@Id@ETCf@MZMDA`@QhBQbIq@jCU`D[h@Cv@A`@B~d@vEt@FjANj@Jt@Rv@Vp_Av[`AXZHr@J~LvA|@L|@RnA`@pAj@LDZH`@FH?XA\\EZIn@Y^KHCJAP@THB@JHFFf@z@VXTP`@J^FXLZ\\l@`Af@n@b@\\`@Pl@Lr@DbDRtBNl@FjEb@~JlAj@F`@@d@@l@Cf@Cb@?^Hb@PzB~A`BpAxCfBVXVl@TpARj@Pd@Vb@d@\\`@Hd@BXAVGVKTSJSHMHQXg@FMJQJSDEFIJK\\a@`@Sh@Md@?XHh@j@HFDBDBTDPAHAD?d@I^Gf@@`@FbAP`@JTBd@Dh@CTAPCjAUXG",
+      "distanceKm": 36.05,
+      "durationMinutes": 53
+    },
+    "details": {
+      "state": "UT",
+      "highway": "SR 313",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Dead Horse Point via Sevenmile Canyon on SR 313",
+      "subtitle": "From the canyon floor to the state park",
+      "region": "Southeastern Utah",
+      "roadNotes": "A motorcycle entry fee applies. Check park hours and fees before departure. Follow posted entrance and exit lanes. Continue to signed parking to stop and plan fuel for the return to US 191.",
+      "waypoints": [
+        {
+          "lat": 38.672403,
+          "lng": -109.686641
+        },
+        {
+          "lat": 38.611329,
+          "lng": -109.817006
+        },
+        {
+          "lat": 38.4711,
+          "lng": -109.741119
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/utah/sr-313-to-dead-horse-point",
+        "https://stateparks.utah.gov/parks/dead-horse-point/park-fees/",
+        "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+        "https://www.udottraffic.utah.gov/",
+        "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOT_Routes_ALRS/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "SR 313 west of US 191",
+      "endName": "Dead Horse Point overlook approach",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Pavement_Condition_2025/FeatureServer/0",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 4499
+        },
+        {
+          "distanceKm": 0.248621,
+          "elevationFt": 4515
+        },
+        {
+          "distanceKm": 0.497241,
+          "elevationFt": 4522
+        },
+        {
+          "distanceKm": 0.745862,
+          "elevationFt": 4530
+        },
+        {
+          "distanceKm": 0.994483,
+          "elevationFt": 4539
+        },
+        {
+          "distanceKm": 1.243103,
+          "elevationFt": 4548
+        },
+        {
+          "distanceKm": 1.491724,
+          "elevationFt": 4541
+        },
+        {
+          "distanceKm": 1.740345,
+          "elevationFt": 4538
+        },
+        {
+          "distanceKm": 1.988966,
+          "elevationFt": 4538
+        },
+        {
+          "distanceKm": 2.237586,
+          "elevationFt": 4549
+        },
+        {
+          "distanceKm": 2.486207,
+          "elevationFt": 4554
+        },
+        {
+          "distanceKm": 2.734828,
+          "elevationFt": 4559
+        },
+        {
+          "distanceKm": 2.983448,
+          "elevationFt": 4569
+        },
+        {
+          "distanceKm": 3.232069,
+          "elevationFt": 4581
+        },
+        {
+          "distanceKm": 3.48069,
+          "elevationFt": 4586
+        },
+        {
+          "distanceKm": 3.72931,
+          "elevationFt": 4591
+        },
+        {
+          "distanceKm": 3.977931,
+          "elevationFt": 4585
+        },
+        {
+          "distanceKm": 4.226552,
+          "elevationFt": 4605
+        },
+        {
+          "distanceKm": 4.475172,
+          "elevationFt": 4609
+        },
+        {
+          "distanceKm": 4.723793,
+          "elevationFt": 4616
+        },
+        {
+          "distanceKm": 4.972414,
+          "elevationFt": 4614
+        },
+        {
+          "distanceKm": 5.221034,
+          "elevationFt": 4648
+        },
+        {
+          "distanceKm": 5.469655,
+          "elevationFt": 4696
+        },
+        {
+          "distanceKm": 5.718276,
+          "elevationFt": 4795
+        },
+        {
+          "distanceKm": 5.966897,
+          "elevationFt": 4822
+        },
+        {
+          "distanceKm": 6.215517,
+          "elevationFt": 4852
+        },
+        {
+          "distanceKm": 6.464138,
+          "elevationFt": 4870
+        },
+        {
+          "distanceKm": 6.712759,
+          "elevationFt": 4862
+        },
+        {
+          "distanceKm": 6.961379,
+          "elevationFt": 4955
+        },
+        {
+          "distanceKm": 7.21,
+          "elevationFt": 4970
+        },
+        {
+          "distanceKm": 7.458621,
+          "elevationFt": 4995
+        },
+        {
+          "distanceKm": 7.707241,
+          "elevationFt": 5020
+        },
+        {
+          "distanceKm": 7.955862,
+          "elevationFt": 5051
+        },
+        {
+          "distanceKm": 8.204483,
+          "elevationFt": 5029
+        },
+        {
+          "distanceKm": 8.453103,
+          "elevationFt": 5050
+        },
+        {
+          "distanceKm": 8.701724,
+          "elevationFt": 5055
+        },
+        {
+          "distanceKm": 8.950345,
+          "elevationFt": 5105
+        },
+        {
+          "distanceKm": 9.198966,
+          "elevationFt": 5097
+        },
+        {
+          "distanceKm": 9.447586,
+          "elevationFt": 5092
+        },
+        {
+          "distanceKm": 9.696207,
+          "elevationFt": 5109
+        },
+        {
+          "distanceKm": 9.944828,
+          "elevationFt": 5127
+        },
+        {
+          "distanceKm": 10.193448,
+          "elevationFt": 5132
+        },
+        {
+          "distanceKm": 10.442069,
+          "elevationFt": 5120
+        },
+        {
+          "distanceKm": 10.69069,
+          "elevationFt": 5119
+        },
+        {
+          "distanceKm": 10.93931,
+          "elevationFt": 5116
+        },
+        {
+          "distanceKm": 11.187931,
+          "elevationFt": 5126
+        },
+        {
+          "distanceKm": 11.436552,
+          "elevationFt": 5167
+        },
+        {
+          "distanceKm": 11.685172,
+          "elevationFt": 5228
+        },
+        {
+          "distanceKm": 11.933793,
+          "elevationFt": 5267
+        },
+        {
+          "distanceKm": 12.182414,
+          "elevationFt": 5258
+        },
+        {
+          "distanceKm": 12.431034,
+          "elevationFt": 5316
+        },
+        {
+          "distanceKm": 12.679655,
+          "elevationFt": 5357
+        },
+        {
+          "distanceKm": 12.928276,
+          "elevationFt": 5384
+        },
+        {
+          "distanceKm": 13.176897,
+          "elevationFt": 5430
+        },
+        {
+          "distanceKm": 13.425517,
+          "elevationFt": 5465
+        },
+        {
+          "distanceKm": 13.674138,
+          "elevationFt": 5493
+        },
+        {
+          "distanceKm": 13.922759,
+          "elevationFt": 5528
+        },
+        {
+          "distanceKm": 14.171379,
+          "elevationFt": 5559
+        },
+        {
+          "distanceKm": 14.42,
+          "elevationFt": 5550
+        },
+        {
+          "distanceKm": 14.668621,
+          "elevationFt": 5540
+        },
+        {
+          "distanceKm": 14.917241,
+          "elevationFt": 5553
+        },
+        {
+          "distanceKm": 15.165862,
+          "elevationFt": 5538
+        },
+        {
+          "distanceKm": 15.414483,
+          "elevationFt": 5516
+        },
+        {
+          "distanceKm": 15.663103,
+          "elevationFt": 5519
+        },
+        {
+          "distanceKm": 15.911724,
+          "elevationFt": 5525
+        },
+        {
+          "distanceKm": 16.160345,
+          "elevationFt": 5549
+        },
+        {
+          "distanceKm": 16.408966,
+          "elevationFt": 5587
+        },
+        {
+          "distanceKm": 16.657586,
+          "elevationFt": 5639
+        },
+        {
+          "distanceKm": 16.906207,
+          "elevationFt": 5679
+        },
+        {
+          "distanceKm": 17.154828,
+          "elevationFt": 5711
+        },
+        {
+          "distanceKm": 17.403448,
+          "elevationFt": 5716
+        },
+        {
+          "distanceKm": 17.652069,
+          "elevationFt": 5734
+        },
+        {
+          "distanceKm": 17.90069,
+          "elevationFt": 5766
+        },
+        {
+          "distanceKm": 18.14931,
+          "elevationFt": 5788
+        },
+        {
+          "distanceKm": 18.397931,
+          "elevationFt": 5808
+        },
+        {
+          "distanceKm": 18.646552,
+          "elevationFt": 5845
+        },
+        {
+          "distanceKm": 18.895172,
+          "elevationFt": 5849
+        },
+        {
+          "distanceKm": 19.143793,
+          "elevationFt": 5859
+        },
+        {
+          "distanceKm": 19.392414,
+          "elevationFt": 5868
+        },
+        {
+          "distanceKm": 19.641034,
+          "elevationFt": 5884
+        },
+        {
+          "distanceKm": 19.889655,
+          "elevationFt": 5914
+        },
+        {
+          "distanceKm": 20.138276,
+          "elevationFt": 5954
+        },
+        {
+          "distanceKm": 20.386897,
+          "elevationFt": 5981
+        },
+        {
+          "distanceKm": 20.635517,
+          "elevationFt": 6003
+        },
+        {
+          "distanceKm": 20.884138,
+          "elevationFt": 6021
+        },
+        {
+          "distanceKm": 21.132759,
+          "elevationFt": 6039
+        },
+        {
+          "distanceKm": 21.381379,
+          "elevationFt": 6048
+        },
+        {
+          "distanceKm": 21.63,
+          "elevationFt": 6047
+        },
+        {
+          "distanceKm": 21.878621,
+          "elevationFt": 6087
+        },
+        {
+          "distanceKm": 22.127241,
+          "elevationFt": 6126
+        },
+        {
+          "distanceKm": 22.375862,
+          "elevationFt": 6136
+        },
+        {
+          "distanceKm": 22.624483,
+          "elevationFt": 6131
+        },
+        {
+          "distanceKm": 22.873103,
+          "elevationFt": 6167
+        },
+        {
+          "distanceKm": 23.121724,
+          "elevationFt": 6176
+        },
+        {
+          "distanceKm": 23.370345,
+          "elevationFt": 6191
+        },
+        {
+          "distanceKm": 23.618966,
+          "elevationFt": 6195
+        },
+        {
+          "distanceKm": 23.867586,
+          "elevationFt": 6193
+        },
+        {
+          "distanceKm": 24.116207,
+          "elevationFt": 6180
+        },
+        {
+          "distanceKm": 24.364828,
+          "elevationFt": 6159
+        },
+        {
+          "distanceKm": 24.613448,
+          "elevationFt": 6147
+        },
+        {
+          "distanceKm": 24.862069,
+          "elevationFt": 6134
+        },
+        {
+          "distanceKm": 25.11069,
+          "elevationFt": 6120
+        },
+        {
+          "distanceKm": 25.35931,
+          "elevationFt": 6118
+        },
+        {
+          "distanceKm": 25.607931,
+          "elevationFt": 6132
+        },
+        {
+          "distanceKm": 25.856552,
+          "elevationFt": 6129
+        },
+        {
+          "distanceKm": 26.105172,
+          "elevationFt": 6117
+        },
+        {
+          "distanceKm": 26.353793,
+          "elevationFt": 6088
+        },
+        {
+          "distanceKm": 26.602414,
+          "elevationFt": 6072
+        },
+        {
+          "distanceKm": 26.851034,
+          "elevationFt": 6049
+        },
+        {
+          "distanceKm": 27.099655,
+          "elevationFt": 6041
+        },
+        {
+          "distanceKm": 27.348276,
+          "elevationFt": 6053
+        },
+        {
+          "distanceKm": 27.596897,
+          "elevationFt": 6056
+        },
+        {
+          "distanceKm": 27.845517,
+          "elevationFt": 6041
+        },
+        {
+          "distanceKm": 28.094138,
+          "elevationFt": 6035
+        },
+        {
+          "distanceKm": 28.342759,
+          "elevationFt": 6039
+        },
+        {
+          "distanceKm": 28.591379,
+          "elevationFt": 6020
+        },
+        {
+          "distanceKm": 28.84,
+          "elevationFt": 6004
+        },
+        {
+          "distanceKm": 29.088621,
+          "elevationFt": 5998
+        },
+        {
+          "distanceKm": 29.337241,
+          "elevationFt": 6007
+        },
+        {
+          "distanceKm": 29.585862,
+          "elevationFt": 5996
+        },
+        {
+          "distanceKm": 29.834483,
+          "elevationFt": 5976
+        },
+        {
+          "distanceKm": 30.083103,
+          "elevationFt": 5955
+        },
+        {
+          "distanceKm": 30.331724,
+          "elevationFt": 5951
+        },
+        {
+          "distanceKm": 30.580345,
+          "elevationFt": 5964
+        },
+        {
+          "distanceKm": 30.828966,
+          "elevationFt": 5954
+        },
+        {
+          "distanceKm": 31.077586,
+          "elevationFt": 5946
+        },
+        {
+          "distanceKm": 31.326207,
+          "elevationFt": 5938
+        },
+        {
+          "distanceKm": 31.574828,
+          "elevationFt": 5928
+        },
+        {
+          "distanceKm": 31.823448,
+          "elevationFt": 5941
+        },
+        {
+          "distanceKm": 32.072069,
+          "elevationFt": 5950
+        },
+        {
+          "distanceKm": 32.32069,
+          "elevationFt": 5931
+        },
+        {
+          "distanceKm": 32.56931,
+          "elevationFt": 5911
+        },
+        {
+          "distanceKm": 32.817931,
+          "elevationFt": 5894
+        },
+        {
+          "distanceKm": 33.066552,
+          "elevationFt": 5893
+        },
+        {
+          "distanceKm": 33.315172,
+          "elevationFt": 5900
+        },
+        {
+          "distanceKm": 33.563793,
+          "elevationFt": 5902
+        },
+        {
+          "distanceKm": 33.812414,
+          "elevationFt": 5920
+        },
+        {
+          "distanceKm": 34.061034,
+          "elevationFt": 5959
+        },
+        {
+          "distanceKm": 34.309655,
+          "elevationFt": 6002
+        },
+        {
+          "distanceKm": 34.558276,
+          "elevationFt": 6009
+        },
+        {
+          "distanceKm": 34.806897,
+          "elevationFt": 5992
+        },
+        {
+          "distanceKm": 35.055517,
+          "elevationFt": 5962
+        },
+        {
+          "distanceKm": 35.304138,
+          "elevationFt": 5928
+        },
+        {
+          "distanceKm": 35.552759,
+          "elevationFt": 5913
+        },
+        {
+          "distanceKm": 35.801379,
+          "elevationFt": 5933
+        },
+        {
+          "distanceKm": 36.05,
+          "elevationFt": 5935
+        }
+      ]
+    }
+  }
+]

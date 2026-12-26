@@ -431,3 +431,12 @@ test('both catalog checks restrict northern Arizona ride reports to reviewed art
     }
   }
 });
+
+test('Utah motorcycle evidence stays scoped to the reviewed video and La Sal article', () => {
+  for (const check of [hasRiderSource, hasValidatorRiderSource]) {
+    assert.equal(check(['https://www.youtube.com/watch?v=-jzlZXDkLpc']), true);
+    assert.equal(check(['https://www.youtube.com/watch?v=00000000000']), false);
+    assert.equal(check(['https://motorcyclecolorado.com/blog/bending-toward-home/']), true);
+    assert.equal(check(['https://motorcyclecolorado.com/blog/']), false);
+  }
+});
