@@ -1,6 +1,6 @@
 # RM-001 · Arkansas motorcycle shortlist
 
-15 candidates for review, including three designated motorcycle trails. Rank favors distinctive roads, strong access evidence and geographic variety. AR 309 and AR 154 cleared for import.
+15 candidates for review, including three designated motorcycle trails. Rank favors distinctive roads, strong access evidence and geographic variety. AR 309 and AR 154 published and verified.
 
 [Arkansas Tourism’s motorcycle guide](https://www.arkansas.com/experiences/discover/all-experiences/motorcycling) supplies the road selections and linked maps. Proposed paved sections below often shorten a larger tour. Check each against the linked map before tracing. Never transfer whole-tour mileage or duration to a section.
 

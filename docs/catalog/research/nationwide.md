@@ -8,7 +8,7 @@ Ranked proposals alone do not establish public access. Verify motorcycle designa
 |---|---|
 | [Alaska](alaska-state.md) | — |
 | [Alabama](alabama-state.md) | — |
-| [Arkansas](arkansas-state.md) | — |
+| [Arkansas](arkansas-state.md) | [Mount Magazine](https://rocketmoto.us/routes/4cdfc191-cec5-4f2d-b06f-62fa033708a0), [Petit Jean Mountain](https://rocketmoto.us/routes/2ef8813d-71e1-4cd4-a5fd-9cf2e9491a74) |
 | [Connecticut](connecticut-state.md) | — |
 | [Hawaii](hawaii-state.md) | — |
 | [Idaho](idaho-state.md) | — |
