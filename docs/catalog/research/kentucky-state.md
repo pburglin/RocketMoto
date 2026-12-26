@@ -46,4 +46,8 @@ OSRM driving, full polyline5 geometry with steps. Both directions checked agains
 
 The [winter notice](https://z93country.com/archives/572346/state-news/) excludes KY 77, KY 715 and Sky Bridge Road from the seasonal gravel-road closures. All three have low winter maintenance priority. The [KY 192 ride guide][guide] covers the paved run through to Somerset. Check [GoKY](https://goky.ky.gov/) and posted restrictions before departure. No real-time opening guarantee. Two licensed photos per ride. KY 192 retained 230 terrain samples. The Gorge profile failed two grade checks, peaking at 20.15% near km 3.74, and is withheld.
 
-Black Mountain still needs parking and access review before release.
+## Black Mountain pass · December 26, 2026
+
+The Kentucky-only endpoint above is superseded. The [public gravel pull-off](https://www.openstreetmap.org/way/1388905328) borders VA 160 immediately east of the line. Finish on the paved road at the pull-off entrance instead of asking riders to stop at the border. [Motorcycle guide](https://www.driftlessroadsusa.com/product-page/dragon-slayer-hwy-160-loop) and [rider account][coal] support the interstate crossing. Check posted conditions, GoKY and Virginia 511. No guarantee of parking availability.
+
+Final coordinates `-82.988642,36.977932;-82.87056,36.91512`. Removing the rounded Benham waypoint preserved the forward polyline and resolved the reverse discrepancy. Both directions measure 18.74 km and reverse exactly across 935 points, with no U-turns, repeated edges or flagged overlap against 580 tracks. No summit road. Retained 76 elevation samples. Both photos show the corridor, at the border and in Lynch.

@@ -248,6 +248,7 @@ const expectedBatches = {
   'illinois-alton.json': { routes: 1, photos: 2, tags: 2 },
   'kansas-stone.json': { routes: 1, photos: 2, tags: 2 },
   'kentucky-gorge.json': { routes: 1, photos: 2, tags: 2 },
+  'kentucky-blackmt.json': { routes: 1, photos: 2, tags: 2 },
   'kentucky-snake.json': { routes: 1, photos: 2, tags: 2 },
   'kansas-prairie.json': { routes: 1, photos: 2, tags: 2 },
   'kansas-landsky.json': { routes: 1, photos: 2, tags: 2 },

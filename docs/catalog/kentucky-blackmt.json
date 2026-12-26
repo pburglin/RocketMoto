@@ -1,0 +1,403 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "KY 160 and VA 160",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Black Mountain from Cumberland to the Virginia overlook",
+    "start": {
+      "lat": 36.977932,
+      "lng": -82.988642
+    },
+    "via": [],
+    "end": {
+      "lat": 36.91512,
+      "lng": -82.87056
+    },
+    "description": "Take KY 160 east through Benham and Lynch. Follow the tight bends up Black Mountain and cross the state line on VA 160. The track ends beside the gravel pull-off just inside Virginia.",
+    "accessNote": "Stay on paved Route 160. Skip the summit road. Use the pull-off only if open and clear. Watch for loose gravel at the entrance and avoid stopping on the highway. Check GoKY and Virginia 511 for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/coal-country-curves-eastern-kentucky-motorcycle-tour/",
+      "https://www.driftlessroadsusa.com/product-page/dragon-slayer-hwy-160-loop",
+      "https://goky.ky.gov/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "https://www.openstreetmap.org/way/1388905328",
+      "https://www.511virginia.org/"
+    ],
+    "photos": [
+      {
+        "title": "2017-06-12 13 14 55 \"Welcome to Kentucky\" sign along northbound Kentucky State Route 160 just north of the Virginia state line in Harlan County, Kentucky.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/2017-06-12_13_14_55_%22Welcome_to_Kentucky%22_sign_along_northbound_Kentucky_State_Route_160_just_north_of_the_Virginia_state_line_in_Harlan_County%2C_Kentucky.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:2017-06-12_13_14_55_%22Welcome_to_Kentucky%22_sign_along_northbound_Kentucky_State_Route_160_just_north_of_the_Virginia_state_line_in_Harlan_County%2C_Kentucky.jpg",
+        "attribution": "Famartin",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Kentucky state line on the return ride — Famartin, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "First and Pirate in Lynch.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/First_and_Pirate_in_Lynch.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:First_and_Pirate_in_Lynch.jpg",
+        "attribution": "Nyttend",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 1,
+        "caption": "Historic houses along First Street in Lynch — Nyttend, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:First_and_Pirate_in_Lynch.jpg"
+      }
+    ],
+    "distanceKm": 18.74,
+    "durationMinutes": 18,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "_gu`F~uoyNFWVsADQFUVoAHWZqAXoA^qARo@Tk@HUd@{@NWZc@`@o@\\k@DGPc@Va@JSFOJWHULc@FQZqAFUHk@NiAHw@b@_E`@}DJaAFo@Fc@Jy@PuALeAT{ATaBFYPu@Ts@Pg@^w@\\o@Tk@\\u@Rs@Vw@Py@Jm@F_@L_AF{@Bk@@s@@eACgBU}HCiA@e@Bc@De@Fc@Ja@L_@L_@NYRYRWTSTQVOVKTIZGvAYpAWd@K`@Kh@Q^Q^UZWVYV]R]NYRk@Ng@DYL_AHeAPaDDcAFoAHwADsAFuA@IFcAHsAB]DUD]Ji@Lg@HYJWJWRa@Ta@\\e@|AeBj@s@NSLWHQj@iAl@oAn@wAZs@P_@JSd@eAvA_Dn@{AbAiCz@{BVo@h@yAh@qAHWHYB[@O@U?GA_BA_@Ak@IqACWIs@Ic@]uBI]Su@c@iBWm@IQKMU_@e@s@Q]IMGUCIESG]CSCYAa@@e@B]D_@H]J[L[FMXg@LUJYHYF[D]?_@A_@C]Im@e@aDYwBe@kDa@wCq@uDqAaHIc@Ku@g@sEGu@IeAAc@?a@@c@HmAD]XaCDa@@[?SBkC@qD?o@Aa@Aa@E_@McAa@qCEYi@}DYsBKaAEs@O}CCc@Am@?y@BaADs@Fq@d@gDFa@\\aCF]H[`@cADK@IBY@_@BgEAeC?k@@a@FgAB_@Da@D_@D_@H]d@wBF]@OB[@k@Aw@GiAAa@AY?[@[BYDYHk@d@cD@INaAjAeHRaAJw@NoAPmBLoAH}@@K@U?OCk@E[E[GYYgAOm@EUCW?W@WDe@N}BFi@F[BMf@_BbBuFTs@Re@Tc@`ByCHOP_@Je@`@aDbByMjAeJHg@DQDOHSNUzAwB\\k@LULYHYBMJw@Hw@B[@[BmA?m@@e@BeBF{@D]FUJSTWNOPMt@_@\\U\\YNULUD[B[?_@C_@I{@i@iFCc@@gA@UBWFa@DOJUJUV_@JKHMh@g@XSFEt@_@dA[v@_@XOj@YPKXSPGR?L?R?VCXINIPSFIHOJUDMPc@VcAJi@P_A@Q@M?[AMAYGg@_@kCC[CICe@AW?E@SDWFYLWfBaDV]X[JIb@UVKdA_@PIJIJKBM@E?EAOGu@AO@]D[BMFK@CLQRUf@_@DE~@q@ZYFIFMDQPaAF]DOJQJM\\WvAeAj@[LKRQl@u@NOHGTIPAb@CJCJGFENQLUHYNk@V_BRuAFq@Jq@PcA^_BVmADa@DkA@y@?c@?_CBq@D}@DWNk@Ne@To@FUFWBW@W?UAa@A_@@S@QBMFMFGHAJCH@LDJFb@^PJTN\\JXD\\D^@TBJBFFDDBFBN?DCLGLINo@z@ITER?P@PBVFXHTXt@R^R\\T\\TVZXXRPPPRDJBL?`@@NBNH\\@HAHMVIPGPEL?J?J@HFNJDJBF?RCpCa@p@EL@ZB^FVNl@d@LDJBL?L@X@VBV?VKJKHSTy@Xo@lA_BbCaCXQ`@K\\D^Z^r@d@pAVfBLl@Rh@^RVFTERMh@k@X_@NYf@iANWRQRM`@OlBSNGJKLYJq@?e@C]c@{BYsASu@Ok@Si@CSAS@UBKBMFKFGPGNEVCJAt@ArB@XARCTAR?T@TARCPININMZ]LMHOHO@G@ICSACGK]]]YY_@U[OWKW]{@Ic@EYAM?M@KBKBGLQNQJIZUNENENAvAGVEJAf@QXMPOFGDIFUDW?MAg@?MKw@OgB?[?e@Di@DYVaAXkARy@FWL[LOLIFAPCF@l@JP@R@`AE`@Aj@?t@d@j@`BZrA\\bA`AjAh@x@ZTPBXCHANOFIh@q@T_@\\g@NQNOPMFCJCHAJ?TDVJb@\\RJR?NGFEDEBEDSLw@FUHWR[JKNIJCPAPI^S\\a@\\g@JILGPGNGFCDGDIDGBKBOBY@]A_ABa@D]B]@]A[Aa@C_AEi@M}ACYC]?]Bw@DaABWDODKDKROHCFAJ?F?NBPDTJp@\\d@Xl@ZRF\\DZFFBHDb@\\JDJ@JAHCHENMVYVWTQPI~Au@NGLEJAJ?P?P@PBJFLFJJd@^XfA\\l@FJHJJHJDt@VLDRLHFPRDJDN@\\@\\Cx@MlA?V?NBJDHFDJDPFt@DZFFDPPZb@LPFFFDJBfANFBHDFDLP\\f@PPPP|@p@NNLNFHFNFPFRDZBX@ZCt@E\\Ed@If@Q`AMd@IVKVKTOTGHGF]XGFQPa@`@WZWd@U`@KTGRERAJARBPHT`@bAXl@JPFHPNFDVB^CNCNENINKTYRYh@y@\\e@|@aANONKPIZKn@Ox@EJCXENIj@[x@i@^[l@m@xAeAhBsAf@YXMf@Mh@GP?LB@?LDFFLRHPJ^Nd@JTPVd@^`@Rj@RTJZR|@z@\\RRJRDNBR@L?T?RGJEJIHMBKBMBI?KAMCMEWEOSe@",
+      "distanceKm": 18.74,
+      "durationMinutes": 18
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "KY 160 and VA 160",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Black Mountain from Cumberland to the Virginia overlook",
+      "subtitle": "Coal towns and a winding climb to the Kentucky–Virginia pass",
+      "region": "Eastern Kentucky",
+      "roadNotes": "Stay on paved Route 160. Skip the summit road. Use the pull-off only if open and clear. Watch for loose gravel at the entrance and avoid stopping on the highway. Check GoKY and Virginia 511 for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 36.977932,
+          "lng": -82.988642
+        },
+        {
+          "lat": 36.91512,
+          "lng": -82.87056
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/coal-country-curves-eastern-kentucky-motorcycle-tour/",
+        "https://www.driftlessroadsusa.com/product-page/dragon-slayer-hwy-160-loop",
+        "https://goky.ky.gov/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+        "https://www.openstreetmap.org/way/1388905328",
+        "https://www.511virginia.org/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "East Main Street at KY 1254 in Cumberland",
+      "endName": "VA 160 beside the gravel overlook just past the Kentucky line",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 1445
+        },
+        {
+          "distanceKm": 0.249867,
+          "elevationFt": 1450
+        },
+        {
+          "distanceKm": 0.499733,
+          "elevationFt": 1455
+        },
+        {
+          "distanceKm": 0.7496,
+          "elevationFt": 1460
+        },
+        {
+          "distanceKm": 0.999467,
+          "elevationFt": 1468
+        },
+        {
+          "distanceKm": 1.249333,
+          "elevationFt": 1478
+        },
+        {
+          "distanceKm": 1.4992,
+          "elevationFt": 1499
+        },
+        {
+          "distanceKm": 1.749067,
+          "elevationFt": 1511
+        },
+        {
+          "distanceKm": 1.998933,
+          "elevationFt": 1518
+        },
+        {
+          "distanceKm": 2.2488,
+          "elevationFt": 1583
+        },
+        {
+          "distanceKm": 2.498667,
+          "elevationFt": 1552
+        },
+        {
+          "distanceKm": 2.748533,
+          "elevationFt": 1539
+        },
+        {
+          "distanceKm": 2.9984,
+          "elevationFt": 1549
+        },
+        {
+          "distanceKm": 3.248267,
+          "elevationFt": 1555
+        },
+        {
+          "distanceKm": 3.498133,
+          "elevationFt": 1576
+        },
+        {
+          "distanceKm": 3.748,
+          "elevationFt": 1595
+        },
+        {
+          "distanceKm": 3.997867,
+          "elevationFt": 1587
+        },
+        {
+          "distanceKm": 4.247733,
+          "elevationFt": 1591
+        },
+        {
+          "distanceKm": 4.4976,
+          "elevationFt": 1620
+        },
+        {
+          "distanceKm": 4.747467,
+          "elevationFt": 1627
+        },
+        {
+          "distanceKm": 4.997333,
+          "elevationFt": 1626
+        },
+        {
+          "distanceKm": 5.2472,
+          "elevationFt": 1638
+        },
+        {
+          "distanceKm": 5.497067,
+          "elevationFt": 1653
+        },
+        {
+          "distanceKm": 5.746933,
+          "elevationFt": 1671
+        },
+        {
+          "distanceKm": 5.9968,
+          "elevationFt": 1678
+        },
+        {
+          "distanceKm": 6.246667,
+          "elevationFt": 1700
+        },
+        {
+          "distanceKm": 6.496533,
+          "elevationFt": 1712
+        },
+        {
+          "distanceKm": 6.7464,
+          "elevationFt": 1724
+        },
+        {
+          "distanceKm": 6.996267,
+          "elevationFt": 1749
+        },
+        {
+          "distanceKm": 7.246133,
+          "elevationFt": 1758
+        },
+        {
+          "distanceKm": 7.496,
+          "elevationFt": 1757
+        },
+        {
+          "distanceKm": 7.745867,
+          "elevationFt": 1762
+        },
+        {
+          "distanceKm": 7.995733,
+          "elevationFt": 1794
+        },
+        {
+          "distanceKm": 8.2456,
+          "elevationFt": 1811
+        },
+        {
+          "distanceKm": 8.495467,
+          "elevationFt": 1826
+        },
+        {
+          "distanceKm": 8.745333,
+          "elevationFt": 1834
+        },
+        {
+          "distanceKm": 8.9952,
+          "elevationFt": 1870
+        },
+        {
+          "distanceKm": 9.245067,
+          "elevationFt": 1884
+        },
+        {
+          "distanceKm": 9.494933,
+          "elevationFt": 1916
+        },
+        {
+          "distanceKm": 9.7448,
+          "elevationFt": 1950
+        },
+        {
+          "distanceKm": 9.994667,
+          "elevationFt": 1935
+        },
+        {
+          "distanceKm": 10.244533,
+          "elevationFt": 1981
+        },
+        {
+          "distanceKm": 10.4944,
+          "elevationFt": 2036
+        },
+        {
+          "distanceKm": 10.744267,
+          "elevationFt": 2097
+        },
+        {
+          "distanceKm": 10.994133,
+          "elevationFt": 2163
+        },
+        {
+          "distanceKm": 11.244,
+          "elevationFt": 2220
+        },
+        {
+          "distanceKm": 11.493867,
+          "elevationFt": 2240
+        },
+        {
+          "distanceKm": 11.743733,
+          "elevationFt": 2352
+        },
+        {
+          "distanceKm": 11.9936,
+          "elevationFt": 2383
+        },
+        {
+          "distanceKm": 12.243467,
+          "elevationFt": 2405
+        },
+        {
+          "distanceKm": 12.493333,
+          "elevationFt": 2460
+        },
+        {
+          "distanceKm": 12.7432,
+          "elevationFt": 2530
+        },
+        {
+          "distanceKm": 12.993067,
+          "elevationFt": 2548
+        },
+        {
+          "distanceKm": 13.242933,
+          "elevationFt": 2600
+        },
+        {
+          "distanceKm": 13.4928,
+          "elevationFt": 2678
+        },
+        {
+          "distanceKm": 13.742667,
+          "elevationFt": 2711
+        },
+        {
+          "distanceKm": 13.992533,
+          "elevationFt": 2754
+        },
+        {
+          "distanceKm": 14.2424,
+          "elevationFt": 2812
+        },
+        {
+          "distanceKm": 14.492267,
+          "elevationFt": 2862
+        },
+        {
+          "distanceKm": 14.742133,
+          "elevationFt": 2891
+        },
+        {
+          "distanceKm": 14.992,
+          "elevationFt": 2924
+        },
+        {
+          "distanceKm": 15.241867,
+          "elevationFt": 2993
+        },
+        {
+          "distanceKm": 15.491733,
+          "elevationFt": 3029
+        },
+        {
+          "distanceKm": 15.7416,
+          "elevationFt": 3099
+        },
+        {
+          "distanceKm": 15.991467,
+          "elevationFt": 3130
+        },
+        {
+          "distanceKm": 16.241333,
+          "elevationFt": 3192
+        },
+        {
+          "distanceKm": 16.4912,
+          "elevationFt": 3242
+        },
+        {
+          "distanceKm": 16.741067,
+          "elevationFt": 3291
+        },
+        {
+          "distanceKm": 16.990933,
+          "elevationFt": 3368
+        },
+        {
+          "distanceKm": 17.2408,
+          "elevationFt": 3389
+        },
+        {
+          "distanceKm": 17.490667,
+          "elevationFt": 3451
+        },
+        {
+          "distanceKm": 17.740533,
+          "elevationFt": 3514
+        },
+        {
+          "distanceKm": 17.9904,
+          "elevationFt": 3567
+        },
+        {
+          "distanceKm": 18.240267,
+          "elevationFt": 3611
+        },
+        {
+          "distanceKm": 18.490133,
+          "elevationFt": 3639
+        },
+        {
+          "distanceKm": 18.74,
+          "elevationFt": 3712
+        }
+      ]
+    }
+  }
+]
