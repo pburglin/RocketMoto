@@ -4144,5 +4144,34 @@
       "distanceKm": 187.69,
       "durationMinutes": 216
     }
+  },
+  {
+    "title": "US 421 from Garrett Hollow Road to Harlan",
+    "waypoints": [
+      {
+        "lat": 36.7645038,
+        "lng": -83.1447789
+      },
+      {
+        "lat": 36.84225,
+        "lng": -83.32478
+      }
+    ],
+    "hash": "2a8d5aae9ceae2f72f74b0d0ac93a9353e90e37793177226965ac7d86db0da51",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 36.84225,
+          "lng": -83.32478
+        },
+        {
+          "lat": 36.7645038,
+          "lng": -83.1447789
+        }
+      ],
+      "polyline": "awz_Fzjq{NC\\|C\\`CThDZJ@fAFb@@jA@d@AhACfCKvESxO]lIK`DIj@AfBGj@Cd@Gl@Ij@KZGd@Mp@S`@Mn@St@]x@c@v@c@t@i@v@k@x@q@n@o@PSNQX_@r@}@p@eA`@m@bAcB`@o@n@cAZg@FQd@m@v@{@\\[\\]`@Y`@Y`@Wb@Wd@SPKPGhDoAnE}AZ]nHoCv@[rGaCzDwA`C_Ax@Y`EuAj@QpHeBr@QdBm@rAo@jBiANKnBcB~AuAtEmE~@y@b@a@t@y@l@cAf@oAPo@Lm@h@qDj@}DdBqLR{ADYHy@@ODe@DaABc@@o@?M?U?U?c@Au@EeAG{@Ek@Is@WcBSaAK]?AOk@[cAKYGMq@_BgAgBs@oA]w@Sk@Sq@_@gCI}A@iB?{AEgEIy@WsAYgAc@gAoBkCYYaAk@k@W}@[a@OcB_@o@U{Aw@iHcFaA}@c@q@U]c@aAM_@Ka@EOI[[uBE_AAgA@kAZsCR_ALs@~@_FTkAr@aFNqAFm@Bq@Dw@@oCKaEG_AOkAOiAE[]cB[qAwBcHi@kBMg@Og@Oy@Oy@G{@Cw@Aw@B_AFu@J_AN_ATy@b@eAh@eAd@q@j@m@hAu@t@_@xGmCbCq@tCe@bDOvB@~ADnAJlANzAV|A\\xRjDvBZfAJnA@rAKpA[nAm@lA{@r@q@v@s@~BkBhEuCpB{@bB_@lAMHAjCKfHMxBQzBi@fB{@vBiBxAeBt@cBt@_C`@kCj@_Hn@gG^cDrAmLpAgOtBqR\\iCn@aCj@aBn@mAjBkBrBeBhEeDfCoAfBoAvAyANUz@iAd@}@hAyCl@iCrA}Hh@eDzAiJ|@_GXoBBOZaCx@eH`@yDP{ARyAnAqK~BmSTuBRwBFiAHiADiADiAFmB\\eK`@yNLcDZcDV{Cd@{ChAqGnBaL~@}D~@eD`AuC~AiDfE}ItH}NpCmG`CcErAkBhBuB~BwBxB}AfB_A|By@zAm@vAa@vA[dDk@hGcAhEs@nB_@nBc@dBcAhBmA|AgBz@_Br@kBx@wCvBgHtCkIr@aC\\iBJaBB}BKoBUsBc@kBa@wA_AsB_B_DgByDu@}BMw@My@CMCUWsBUqBi@yEQiCIiCKeC_@{Fq@iGW_Bu@{D]gCq@yFQ{AM{A_AyIEk@CuA?k@PiF@W\\oHBk@Bk@?k@Ci@Ei@CMOeAEQAGCOaBsIWsASyAIk@Em@IiAAa@IqAEm@Gk@UwAq@kDIm@Gk@Ck@GyAAyABcCIuAUaCEi@Ek@Ak@@uAFg@Hg@XiAv@_BJYH_@Da@@a@GgAGc@SkAk@wDEc@Aa@?c@Bc@H_@Ja@DOTs@FW`@qAt@sCZiAr@sCRgAXgBn@_FTeBNiATuBLmA@g@?i@ByASeCOiAQcAGk@",
+      "distanceKm": 23.25,
+      "durationMinutes": 17
+    }
   }
 ]

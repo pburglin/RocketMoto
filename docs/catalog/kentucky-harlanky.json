@@ -1,0 +1,87 @@
+[
+  {
+    "state": "US-KY",
+    "highway": "US 421",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "US 421 from Garrett Hollow Road to Harlan",
+    "start": {
+      "lat": 36.7645038,
+      "lng": -83.1447789
+    },
+    "via": [],
+    "end": {
+      "lat": 36.84225,
+      "lng": -83.32478
+    },
+    "description": "Join US 421 at KY 3462 near the Virginia line. Follow the bends north through Cranks, then stay on US 421 toward Harlan. The track ends at Island Street, just outside downtown.",
+    "accessNote": "Both ends mark junctions. Arrange parking separately. Watch for traffic entering on the bends and check GoKY for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/coal-country-curves-eastern-kentucky-motorcycle-tour/",
+      "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Harlan.pdf",
+      "https://goky.ky.gov/"
+    ],
+    "photos": [
+      {
+        "title": "Harlan Kentucky Aerial view.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Harlan_Kentucky_Aerial_view.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Harlan_Kentucky_Aerial_view.jpg",
+        "attribution": "U.S. Army Corps of Engineers, photographer not specified or unknown",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "order": 0,
+        "caption": "US 421 beside downtown Harlan — U.S. Army Corps of Engineers, photographer not specified or unknown, Wikimedia Commons • Public domain https://commons.wikimedia.org/wiki/File:Harlan_Kentucky_Aerial_view.jpg"
+      },
+      {
+        "title": "Main Street Harlan Kentucky.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Main_Street_Harlan_Kentucky.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Main_Street_Harlan_Kentucky.jpg",
+        "attribution": "MariAdkins",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Main Street in nearby downtown Harlan — MariAdkins, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 23.22,
+    "durationMinutes": 17,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "cqk_FzenzNFj@PbANhARdCCxA?h@Af@MlAUtBOhAUdBo@~EYfBSfAs@rC[hAu@rCa@pAGVUr@ENK`@I^Cb@?b@@`@Db@j@vDRjAFb@FfAA`@E`@I^KXw@~AYhAIf@Gf@AtA@j@Dj@Dh@T`CHtACbC@xAFxABj@Fj@Hl@p@jDTvAFj@Dl@HpA@`@HhADl@Hj@RxAVrA`BrIBN@FDPNdABLDh@Bh@?j@Cj@Cj@]nHAVQhF?j@BtADj@~@xILzAPzAp@xF\\fCt@zDV~Ap@hG^zFJdCHhCPhCh@xETpBVrBBTBLLx@Lv@t@|BfBxD~A~C~@rB`@vAb@jBTrBJnBC|BK`B]hBs@`CuCjIwBfHy@vCs@jB{@~A}AfBiBlAeBbAoBb@oB^iEr@iGbAeDj@wAZwA`@{Al@}Bx@gB~@yB|A_CvBiBtBsAjBaCbEqClGuH|NgE|I_BhDaAtC_AdD_A|DoB`LiApGe@zCWzC[bDMbDa@xN]dKGlBEhAEhAIhAGhASvBUtB_ClSoApKSxAQzAa@xDy@dH[`CCNYnB}@~F{AhJi@dDsA|Hm@hCiAxCe@|@{@hAOTwAxAgBnAgCnAiEdDsBdBkBjBo@lAk@`Bo@`C]hCuBpRqAfOsAlL_@bDo@fGk@~Ga@jCu@~Bu@bByAdBwBhBgBz@{Bh@yBPgHLkCJI@mALcB^qBz@iEtC_CjBw@r@s@p@mAz@oAl@qAZsAJoAAgAKwB[yRkD}A]{AWmAOoAK_BEwBAcDNuCd@cCp@yGlCu@^iAt@k@l@e@p@i@dAc@dAUx@O~@K~@Gt@C~@@v@Bv@Fz@Nx@Nx@Nf@Lf@h@jBvBbHZpA\\bBDZNhANjAF~@J`EAnCEv@Cp@Gl@OpAs@`FUjA_A~EMr@S~@[rCAjA@fAD~@ZtBHZDNJ`@L^b@`AT\\b@p@`A|@hHbFzAv@n@TbB^`@N|@Zj@V`Aj@XXnBjCb@fAXfAVrAHx@DfE?zAAhBH|A^fCRp@Rj@\\v@r@nAfAfBp@~AFLJXZbANj@?@J\\R`AVbBHr@Dj@Fz@DdA@t@?b@?T?T?LAn@Cb@E`AEd@ANIx@EXSzAeBpLk@|Di@pDMl@Qn@g@nAm@bAu@x@c@`@_Ax@uElE_BtAoBbBOJkBhAsAn@eBl@s@PqHdBk@PaEtAy@XaC~@{DvAsG`Cw@ZoHnCc@@aIzCe@PgAd@c@TeAn@a@Z_Av@_@^[ZSVSVUXYd@o@bAa@l@gAhBc@p@[f@OPMR]d@u@|@QRYX_@\\g@b@a@Z_@Xe@ZgAl@i@Vc@RkAd@{@Xi@L[FODq@Ji@He@Fg@De@@iBB_DHmIRyO\\yI^qADqA?g@?i@Cy@EUAyC[_H}@",
+      "distanceKm": 23.22,
+      "durationMinutes": 17
+    },
+    "details": {
+      "state": "US-KY",
+      "highway": "US 421",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "US 421 from Garrett Hollow Road to Harlan",
+      "subtitle": "Mountain curves through Cranks and the approach to downtown Harlan",
+      "region": "Eastern Kentucky",
+      "roadNotes": "Both ends mark junctions. Arrange parking separately. Watch for traffic entering on the bends and check GoKY for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 36.7645038,
+          "lng": -83.1447789
+        },
+        {
+          "lat": 36.84225,
+          "lng": -83.32478
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/coal-country-curves-eastern-kentucky-motorcycle-tour/",
+        "https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Harlan.pdf",
+        "https://goky.ky.gov/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 421 at KY 3462 (Garrett Hollow Road)",
+      "endName": "US 421 at Island Street in Harlan",
+      "direction": "either"
+    }
+  }
+]
