@@ -33,3 +33,21 @@ The [2026 Forest Service fee schedule](https://www.fs.usda.gov/media/260123) lis
 - **Moccasin Gap** charges $3 per OHV parking vehicle including one OHV pass. The trail fee is $3 per OHV. Verify additional units at the kiosk.
 
 Before approval, check district orders, posted closures, trailhead access, state registration and equipment requirements, plate requirements on connectors and current fees. Preserve designated trail vertices and prevent road snapping. For every candidate, compare against live catalog geometry in both directions, confirm endpoints and surface independently, obtain two licensed photos with attribution and verify map, GPX, offline and navigation handoffs.
+
+## Repeatable trail review
+
+The number-only search also returned Colorado 2508. Use [the Arkansas identities](arkansas-mvum.json) with the administrative organization and route control number. Run from the repository root with Node 24.2 or later.
+
+```sh
+node scripts/catalog-mvum.mjs --live docs/catalog/research/arkansas-mvum.json
+```
+
+The read-only report preserves source order and measures consecutive vertices. It never adds connectors or generates import approval. December 25 results follow.
+
+| Trail | Vertices | Measured km | Separation between ends |
+| --- | ---: | ---: | ---: |
+| Mill Creek 2508 | 6,608 | 41.66 | 178 m |
+| Brock Creek 2331 | 97 | 0.81 | 645 m |
+| Black Oak Ridge 2305B | 471 | 5.89 | 858 m |
+
+See [access review](arkansas-access.md) for the first two. The third also needs verified staging, permitted direction, current restrictions and a complete itinerary. No photos cleared for any of these tracks. The [Moccasin Gap gallery](https://www.recreation.gov/camping/poi/10158788) shows staging without verified reuse terms or identification of the specific trail.
