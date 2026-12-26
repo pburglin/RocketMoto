@@ -1,0 +1,573 @@
+[
+  {
+    "state": "US-AL",
+    "highway": "AL 25",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Alabama Dragon from Vincent to Leeds",
+    "start": {
+      "lat": 33.391164,
+      "lng": -86.408945
+    },
+    "via": [],
+    "end": {
+      "lat": 33.540641,
+      "lng": -86.534263
+    },
+    "description": "Follow AL 25 north from the US 231 split near Vincent. Pass Calcis and climb through the wooded bends around Coosa Mountain and Thomson Gap before descending toward Leeds.",
+    "accessNote": "Watch for traffic near the rail crossing and limited sight lines on the ridge. The track ends where Dunnavant Road meets Parkway Drive. Check ALGO Traffic for closures before departure.",
+    "sources": [
+      "https://greatmotorcycleroads.com/alabama-motorcycle-roads/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://algotraffic.com/",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Calcis Store and Railroad.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Calcis_Store_and_Railroad.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Calcis_Store_and_Railroad.jpg",
+        "attribution": "Dofftoubab",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Calcis store and railroad crossing — Dofftoubab, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Imogene Wright Faletta Welcome Center in downtown Leeds.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Imogene_Wright_Faletta_Welcome_Center_in_downtown_Leeds.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Imogene_Wright_Faletta_Welcome_Center_in_downtown_Leeds.jpg",
+        "attribution": "Jordanhunterjackson",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Visitor center sign in nearby downtown Leeds — Jordanhunterjackson, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 29.55,
+    "durationMinutes": 32,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "wuxjE|vknOOJcAf@w@\\wBz@k@Rk@Ng@JuBXoBVcHdAyDn@I@mALm@Fa@Bc@BgB@gCAwECa@?]@c@De@Hi@Lc@Lc@Pc@Pa@T_@VYR[Xg@f@IJCB{@|AkAbC_@t@e@|@eAvBc@v@W`@QZEDW`@q@dAg@v@a@p@KVoA`CYf@Yd@W\\SRUR]Xe@^EB[RcAn@WPSPUTYXQTmA`BaAvAe@n@c@h@e@h@a@b@STs@t@s@l@gAt@_CrAi@ZcFpCmAr@{@h@o@f@WVSR{@fA{@hAuArBSZqCpEmAjBmDzF]h@q@fAa@h@_C`DyBrCqAbBWXUTa@ZULKBMFGBC?E@ODUBWBO?K@wB?yC?aFAmRCkA?sAB]DQBSFSHYPGDSRKLQTGNKTOd@Mb@IZELQx@Ef@Ef@K`BM~@GZIZQd@O^IRCDk@jAWf@IN_@~@Ut@Id@G^EZKbA?BAf@?ZCxG?~CCxEA|AAn@G`AGh@I^Ib@Ux@u@fCq@dCw@vCeApDg@bBwBvH_@nAw@nCc@bBK`@Kr@Gh@C^AHAZ?~@@^JxAJz@Hl@Lj@Lj@HV\\hAL^DNDJV~@X|@jA|DZfARl@Th@Xl@x@xARZf@z@v@nAh@r@RTFFbAbA`AfANPNTJRFLDPFZDR@b@?f@ARCTKh@GRUf@Wb@eArAq@~@e@r@GHc@v@[n@w@`BSf@Uf@OZGJEFMNMPIHSPQJQFUH_@FkAF]FYHKDMFWNcAr@OHi@VQDy@PUFQHMFMLUXILKTIRETENEj@AZAr@ClB?tAArCAj@Cd@CPCTI\\EJKPADY\\eAlAk@n@QRSZIPOZELGNQv@c@bCGZK^GNININGJMJKL[TOHWLmAh@gAd@a@RuAp@q@`@OJOLSRORY^U`@q@lAOZy@fBUn@CHM`@c@zAsAhFg@pBcAxDGVIRO\\QVIHIHOJ_@NQF]@}B@{@@u@@]@q@DeAPm@Lo@P[LgDxAm@Xo@VUJ]Pq@Xo@Xa@RUNWRQR]\\Y\\y@|@oAtAKJeCnCoDxDWX{@~@_@`@g@j@mDtDoDxDIJmApAo@r@_AbAu@x@aAdAgAlAaBfBMJc@b@o@h@o@f@k@d@YVQRU^KRIRQl@Ov@KvAObDIbAI`BIx@Gd@Ov@G\\]fAO`@Q`@Q^OXOVQTURMJEBWPUJ]LYHcD|@iA\\g@LUF_@Fg@FO@oAHc@Bo@FiARsAXyBh@u@Ja@FUBI@S?EAc@Ak@Gs@Oq@O_@Im@I_@?M@K@MDIDQLGFU\\MVQ\\wAxCw@zAe@hAABW~@Mj@ENK`@EJOd@CHQXKLKJIFQLUJMDw@\\A@WLQLEB[XKLMLe@j@gDvDa@d@_@`@cA~@yAjAwB|A[TWTQPSTMRMTINITQl@I^C\\Ej@?P?\\?jB?L?X?tB?lA?b@?hA?p@AbBAZANCNCLELGNQXQNg@^[P[RUPSTIPINIVCNCHQ`AEd@C\\AZ?X@^Bd@Fd@HpAFx@BV@JBb@@VHx@Bn@Bd@@t@A^C\\CTCVIf@Ol@Up@ELO\\KRUZWTKFWLGB[FUBW@oABkFJU@}@@s@B{BD{BF_@@e@@a@@[?QA[EGAKCo@OKCc@Mk@IQAKAU?SBQBSDODQHWLa@\\KL]b@KRMPKR{CnFw@rAyBzDKPU^{AnCMVWh@M\\GVEVA@Il@AJO~AWdCQfAKf@I^Mb@K\\]v@_@v@o@fAYd@aAvAq@z@cCxCSZMVKXMf@Id@A\\AL@XD^BNNl@d@lBVlAJf@N~@XxAF^@PBT?`@GpA@XBXFXJb@J`@Hn@D\\Bb@HbCFd@FXJZd@|@Pb@FZLn@b@jCp@zEZdB\\bBNn@~@fDr@rCLn@HZ~@rCdAnD`A~CFNR`@`@r@`@p@^z@Tl@Rn@T|@\\xAHTDLNV^f@PVP\\Zp@Pd@Pj@Hb@@DAP?FCFCHCDEBGBC?EAEACCEGEOEWGi@GYCIIWGKGIOSGEOM_@UYWWYgBsCEEQW[a@IIOKUO]Ou@YMEm@WyAs@WOWWIOKSIYGSWq@GKQSa@]KKKQYo@MSMSYa@q@{@KIi@e@WUOSQSeFwHoAoBYe@W_@aBqCUYOOSSMIQGa@S_Bq@e@SwCiAe@OUE[C[@K?KBIBIDIFMN_AtAc@r@KRSd@EVGb@ATAT?J?b@@nCAbAEz@CLIn@EVGVIZSh@eAzBUh@KToCdGw@dBEJuA~CCNAL?NDPBBBDPLRN\\TVP@?f@Z\\VTNTTNRLPFPJ\\DZ@XAZCb@Ed@?@WlBOdAARETKt@ENGLGNKLKJIFQHMDKBA@OBMBeBXsBb@gAR_AJ{BRyAPIB]HMDe@RqAr@k@\\k@ZgAn@[Po@XQHQHUFc@HWBkAFY@gCHqAHq@HWFm@PQFYLQJQLQNKLQXIPCF]`AEL_@h@OLe@\\iAr@MH?@GFOLq@x@ML_@X_@TkBfAa@RYLa@PyAf@mBl@cA^WJgA^iA^a@H{@NWBU@e@?S?c@CoAIWCy@M]Ge@O[K[O_Ai@UMi@]c@[uA}@cCaB_C_Bo@c@mDaCu@e@UICAMAIAG?I@MBULGDEFEFIPGTALAX?TJx@F`@BT?D?HALAJEFGDEDGBIDK?IASK][g@c@a@]c@c@iAeAe@e@yCmCkAiAg@]mAaA_Ao@OK]SYOWMOESGG?K@IBEBCBINABAJAF?HBb@TfBd@hDHj@L|@h@|Df@fDFd@@`@@p@?`@GZCJIJGDGBIBI?GAKGOOKQSe@[w@Uc@KMSUGEIEMEy@OGCGAECIGIISUQSQUKMMMSKSGSAQDQHMNKN]t@_@v@EJk@fAc@l@WV_@RODUBu@?e@EiBGm@C[Cg@Me@WuAkAc@_@yDeDsE}DaDoCk@y@[}@Ok@cA{DCIW_Ao@uBW_@[_@wBoAuAu@]Ss@o@aCgDeDsFS_@}AiCeEeHcAkBk@y@y@sAa@g@e@Ug@Qk@EmCYwFk@m@I_AK}@]mAs@}AaAw@i@cCeB_@W{@y@y@gA]_@s@o@gBqAmBsAs@_@aAu@a@[[W]YMKWQKI",
+      "distanceKm": 29.55,
+      "durationMinutes": 32
+    },
+    "details": {
+      "state": "US-AL",
+      "highway": "AL 25",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Alabama Dragon from Vincent to Leeds",
+      "subtitle": "Ridge bends on AL 25",
+      "region": "Central Alabama",
+      "roadNotes": "Watch for traffic near the rail crossing and limited sight lines on the ridge. The track ends where Dunnavant Road meets Parkway Drive. Check ALGO Traffic for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 33.391164,
+          "lng": -86.408945
+        },
+        {
+          "lat": 33.540641,
+          "lng": -86.534263
+        }
+      ],
+      "sources": [
+        "https://greatmotorcycleroads.com/alabama-motorcycle-roads/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://algotraffic.com/",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "AL 25 at the US 231 split near Vincent",
+      "endName": "Dunnavant Road at Parkway Drive in Leeds",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 426
+        },
+        {
+          "distanceKm": 0.248319,
+          "elevationFt": 456
+        },
+        {
+          "distanceKm": 0.496639,
+          "elevationFt": 462
+        },
+        {
+          "distanceKm": 0.744958,
+          "elevationFt": 457
+        },
+        {
+          "distanceKm": 0.993277,
+          "elevationFt": 463
+        },
+        {
+          "distanceKm": 1.241597,
+          "elevationFt": 496
+        },
+        {
+          "distanceKm": 1.489916,
+          "elevationFt": 464
+        },
+        {
+          "distanceKm": 1.738235,
+          "elevationFt": 493
+        },
+        {
+          "distanceKm": 1.986555,
+          "elevationFt": 498
+        },
+        {
+          "distanceKm": 2.234874,
+          "elevationFt": 486
+        },
+        {
+          "distanceKm": 2.483193,
+          "elevationFt": 455
+        },
+        {
+          "distanceKm": 2.731513,
+          "elevationFt": 453
+        },
+        {
+          "distanceKm": 2.979832,
+          "elevationFt": 474
+        },
+        {
+          "distanceKm": 3.228151,
+          "elevationFt": 458
+        },
+        {
+          "distanceKm": 3.476471,
+          "elevationFt": 461
+        },
+        {
+          "distanceKm": 3.72479,
+          "elevationFt": 483
+        },
+        {
+          "distanceKm": 3.973109,
+          "elevationFt": 488
+        },
+        {
+          "distanceKm": 4.221429,
+          "elevationFt": 502
+        },
+        {
+          "distanceKm": 4.469748,
+          "elevationFt": 523
+        },
+        {
+          "distanceKm": 4.718067,
+          "elevationFt": 537
+        },
+        {
+          "distanceKm": 4.966387,
+          "elevationFt": 555
+        },
+        {
+          "distanceKm": 5.214706,
+          "elevationFt": 516
+        },
+        {
+          "distanceKm": 5.463025,
+          "elevationFt": 533
+        },
+        {
+          "distanceKm": 5.711345,
+          "elevationFt": 548
+        },
+        {
+          "distanceKm": 5.959664,
+          "elevationFt": 592
+        },
+        {
+          "distanceKm": 6.207983,
+          "elevationFt": 581
+        },
+        {
+          "distanceKm": 6.456303,
+          "elevationFt": 549
+        },
+        {
+          "distanceKm": 6.704622,
+          "elevationFt": 549
+        },
+        {
+          "distanceKm": 6.952941,
+          "elevationFt": 555
+        },
+        {
+          "distanceKm": 7.201261,
+          "elevationFt": 551
+        },
+        {
+          "distanceKm": 7.44958,
+          "elevationFt": 526
+        },
+        {
+          "distanceKm": 7.697899,
+          "elevationFt": 508
+        },
+        {
+          "distanceKm": 7.946218,
+          "elevationFt": 492
+        },
+        {
+          "distanceKm": 8.194538,
+          "elevationFt": 510
+        },
+        {
+          "distanceKm": 8.442857,
+          "elevationFt": 494
+        },
+        {
+          "distanceKm": 8.691176,
+          "elevationFt": 479
+        },
+        {
+          "distanceKm": 8.939496,
+          "elevationFt": 518
+        },
+        {
+          "distanceKm": 9.187815,
+          "elevationFt": 496
+        },
+        {
+          "distanceKm": 9.436134,
+          "elevationFt": 482
+        },
+        {
+          "distanceKm": 9.684454,
+          "elevationFt": 518
+        },
+        {
+          "distanceKm": 9.932773,
+          "elevationFt": 523
+        },
+        {
+          "distanceKm": 10.181092,
+          "elevationFt": 528
+        },
+        {
+          "distanceKm": 10.429412,
+          "elevationFt": 516
+        },
+        {
+          "distanceKm": 10.677731,
+          "elevationFt": 518
+        },
+        {
+          "distanceKm": 10.92605,
+          "elevationFt": 529
+        },
+        {
+          "distanceKm": 11.17437,
+          "elevationFt": 529
+        },
+        {
+          "distanceKm": 11.422689,
+          "elevationFt": 520
+        },
+        {
+          "distanceKm": 11.671008,
+          "elevationFt": 507
+        },
+        {
+          "distanceKm": 11.919328,
+          "elevationFt": 510
+        },
+        {
+          "distanceKm": 12.167647,
+          "elevationFt": 479
+        },
+        {
+          "distanceKm": 12.415966,
+          "elevationFt": 494
+        },
+        {
+          "distanceKm": 12.664286,
+          "elevationFt": 504
+        },
+        {
+          "distanceKm": 12.912605,
+          "elevationFt": 472
+        },
+        {
+          "distanceKm": 13.160924,
+          "elevationFt": 476
+        },
+        {
+          "distanceKm": 13.409244,
+          "elevationFt": 483
+        },
+        {
+          "distanceKm": 13.657563,
+          "elevationFt": 503
+        },
+        {
+          "distanceKm": 13.905882,
+          "elevationFt": 511
+        },
+        {
+          "distanceKm": 14.154202,
+          "elevationFt": 506
+        },
+        {
+          "distanceKm": 14.402521,
+          "elevationFt": 525
+        },
+        {
+          "distanceKm": 14.65084,
+          "elevationFt": 506
+        },
+        {
+          "distanceKm": 14.89916,
+          "elevationFt": 499
+        },
+        {
+          "distanceKm": 15.147479,
+          "elevationFt": 520
+        },
+        {
+          "distanceKm": 15.395798,
+          "elevationFt": 541
+        },
+        {
+          "distanceKm": 15.644118,
+          "elevationFt": 555
+        },
+        {
+          "distanceKm": 15.892437,
+          "elevationFt": 576
+        },
+        {
+          "distanceKm": 16.140756,
+          "elevationFt": 573
+        },
+        {
+          "distanceKm": 16.389076,
+          "elevationFt": 561
+        },
+        {
+          "distanceKm": 16.637395,
+          "elevationFt": 562
+        },
+        {
+          "distanceKm": 16.885714,
+          "elevationFt": 559
+        },
+        {
+          "distanceKm": 17.134034,
+          "elevationFt": 604
+        },
+        {
+          "distanceKm": 17.382353,
+          "elevationFt": 653
+        },
+        {
+          "distanceKm": 17.630672,
+          "elevationFt": 709
+        },
+        {
+          "distanceKm": 17.878992,
+          "elevationFt": 750
+        },
+        {
+          "distanceKm": 18.127311,
+          "elevationFt": 791
+        },
+        {
+          "distanceKm": 18.37563,
+          "elevationFt": 830
+        },
+        {
+          "distanceKm": 18.62395,
+          "elevationFt": 879
+        },
+        {
+          "distanceKm": 18.872269,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 19.120588,
+          "elevationFt": 956
+        },
+        {
+          "distanceKm": 19.368908,
+          "elevationFt": 988
+        },
+        {
+          "distanceKm": 19.617227,
+          "elevationFt": 1018
+        },
+        {
+          "distanceKm": 19.865546,
+          "elevationFt": 990
+        },
+        {
+          "distanceKm": 20.113866,
+          "elevationFt": 914
+        },
+        {
+          "distanceKm": 20.362185,
+          "elevationFt": 827
+        },
+        {
+          "distanceKm": 20.610504,
+          "elevationFt": 745
+        },
+        {
+          "distanceKm": 20.858824,
+          "elevationFt": 686
+        },
+        {
+          "distanceKm": 21.107143,
+          "elevationFt": 631
+        },
+        {
+          "distanceKm": 21.355462,
+          "elevationFt": 600
+        },
+        {
+          "distanceKm": 21.603782,
+          "elevationFt": 606
+        },
+        {
+          "distanceKm": 21.852101,
+          "elevationFt": 641
+        },
+        {
+          "distanceKm": 22.10042,
+          "elevationFt": 652
+        },
+        {
+          "distanceKm": 22.348739,
+          "elevationFt": 646
+        },
+        {
+          "distanceKm": 22.597059,
+          "elevationFt": 628
+        },
+        {
+          "distanceKm": 22.845378,
+          "elevationFt": 641
+        },
+        {
+          "distanceKm": 23.093697,
+          "elevationFt": 640
+        },
+        {
+          "distanceKm": 23.342017,
+          "elevationFt": 651
+        },
+        {
+          "distanceKm": 23.590336,
+          "elevationFt": 684
+        },
+        {
+          "distanceKm": 23.838655,
+          "elevationFt": 733
+        },
+        {
+          "distanceKm": 24.086975,
+          "elevationFt": 802
+        },
+        {
+          "distanceKm": 24.335294,
+          "elevationFt": 854
+        },
+        {
+          "distanceKm": 24.583613,
+          "elevationFt": 869
+        },
+        {
+          "distanceKm": 24.831933,
+          "elevationFt": 834
+        },
+        {
+          "distanceKm": 25.080252,
+          "elevationFt": 871
+        },
+        {
+          "distanceKm": 25.328571,
+          "elevationFt": 916
+        },
+        {
+          "distanceKm": 25.576891,
+          "elevationFt": 928
+        },
+        {
+          "distanceKm": 25.82521,
+          "elevationFt": 884
+        },
+        {
+          "distanceKm": 26.073529,
+          "elevationFt": 833
+        },
+        {
+          "distanceKm": 26.321849,
+          "elevationFt": 781
+        },
+        {
+          "distanceKm": 26.570168,
+          "elevationFt": 722
+        },
+        {
+          "distanceKm": 26.818487,
+          "elevationFt": 714
+        },
+        {
+          "distanceKm": 27.066807,
+          "elevationFt": 717
+        },
+        {
+          "distanceKm": 27.315126,
+          "elevationFt": 741
+        },
+        {
+          "distanceKm": 27.563445,
+          "elevationFt": 747
+        },
+        {
+          "distanceKm": 27.811765,
+          "elevationFt": 716
+        },
+        {
+          "distanceKm": 28.060084,
+          "elevationFt": 696
+        },
+        {
+          "distanceKm": 28.308403,
+          "elevationFt": 689
+        },
+        {
+          "distanceKm": 28.556723,
+          "elevationFt": 671
+        },
+        {
+          "distanceKm": 28.805042,
+          "elevationFt": 665
+        },
+        {
+          "distanceKm": 29.053361,
+          "elevationFt": 653
+        },
+        {
+          "distanceKm": 29.301681,
+          "elevationFt": 656
+        },
+        {
+          "distanceKm": 29.55,
+          "elevationFt": 639
+        }
+      ]
+    }
+  }
+]

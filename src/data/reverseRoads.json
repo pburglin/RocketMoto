@@ -2410,5 +2410,42 @@
       "distanceKm": 15.27,
       "durationMinutes": 23
     }
+  },
+  {
+    "title": "Little River Canyon Rim Parkway",
+    "waypoints": [
+      {
+        "lat": 34.396157,
+        "lng": -85.630125
+      },
+      {
+        "lat": 34.36712,
+        "lng": -85.695772
+      },
+      {
+        "lat": 34.35286,
+        "lng": -85.676439
+      }
+    ],
+    "hash": "d3501a8579ec1df86c6e5d5665add339e1ce83f5c185c8cd69ea09a83dc27896",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 34.35286,
+          "lng": -85.676439
+        },
+        {
+          "lat": 34.36712,
+          "lng": -85.695772
+        },
+        {
+          "lat": 34.396157,
+          "lng": -85.630125
+        }
+      ],
+      "polyline": "kptpEvt|iOURMLW^Sd@Qf@Sf@Qd@IHIHIFKBO@MCKCq@Yg@KM@MDKDGFQTYd@Q^CDGVEZIj@IvAErAAj@?j@Dj@FZPf@X`@Td@Nh@?L?LAF?DEJELEJIHKHKDODS@SCQCMCSKKGIGIISc@Ya@IIOGUESBMBMFKFIHQVMX[`@_@\\YJ]DU@[Ae@G_@Ae@@c@Hi@NmAf@a@N[J_@HWDa@HQBi@Hc@Be@A]E[KUQWc@Wc@Uc@[c@_@W]Qa@Me@EeAGeACc@@e@@m@LaF~Aa@Ne@X[\\[`@q@jAwAlCWj@Sh@Wv@U`AMb@Uf@UZ_@^iAh@e@Vc@XWVOXGXCT?V?ZDRVjA\\xAJf@Dh@A\\G^GPMTSVi@b@_@\\[^U^Q`@Md@GXCn@?p@DjAFr@B^F`@DTFZTr@|@~CHd@Dd@Cj@Id@Ml@I^Eb@?d@Bb@TnAXtAXnAXrADf@BZ?F@l@CZELEJMZURQHUFY@UCYIWSc@m@mDcF]g@_@k@]o@Oe@Qo@G]M_@MQYQWE_AE_GA_E?c@Ca@Ic@Qa@Um@i@c@a@eAeAWYEE[a@Qe@E[?MD[HYNWNMRGXEh@Bf@LlAZd@Ff@D`@@r@BjDBfCFl@@ZCf@QLMRg@Bk@Ak@Ek@WsBKeBEk@Ak@Bk@Hi@Lg@^qAPe@Ni@Fk@Ek@Qg@Uc@Sg@Sm@Ie@Iy@Gu@Ac@De@Fa@N]PUlB_C^]ZQPGPCf@@jADl@Aj@M^Q\\[\\c@R[T]Ja@D[Bg@Fa@J[JQZWXWXYP_@JYPs@V}@Tg@Xc@X]^a@|DqD|AyA^[`@[`@Mb@Kd@I|C[~@I^Ab@@\\Dh@Jh@NfGhBd@Jd@Fd@@j@Al@A|@Ml@M\\Q`@[Vg@Na@d@oAfAiD`@iATg@Xg@X_@\\_@|@y@|CkC|@_AZa@n@iAhB_ErBsEDe@E[IQQWgBwBIISSWOe@MUAS@aBTeEz@c@FaBFu@A[CWC]Im@]wEgEa@]_B_A{@g@QQSSMUQYKa@c@eBYw@Qo@[s@[_@c@k@{A}AmAyAq@_Ak@}@o@}AYaAk@mBe@mB[s@M]S]QWMMIIOIUEUBWH?@q@t@UTUJWNSF]Fm@H{@BeCWuBUuCa@q@CsABcC@gAGMC_@Sg@g@AEW_@OWK[AM?IBQDKPQPKRKh@EdEHhBDd@@fCShCYpAOh@Od@YLOXa@NYTa@VSROJIdCs@XKVQLOPUJYFU@[A_@Ca@AwADqBLgCHaC@k@@k@?]KyDIaCIgAS_AQk@k@kBk@gASQ_@c@W_@IYI[C[IgAi@}HIiAIy@M_@MYOWY_@UUSISEM?aCDiB@mA@o@Eg@Ks@[q@]wDwBOKk@_@i@a@_@_@{@}@c@k@_@s@IYG[Cy@HsHFy@Jw@Pw@r@wB^q@Z_@j@c@~AcA`BuAz@}@PWDMBOBM?M?OC]G[I[OWQUSS_As@MKSSIMEIKY?{@DYNWX]d@Y^IX?^D\\L`@TnCxANDT?NOFY?i@A]Cq@Ky@Q_AEMEMM_@OWe@k@y@w@_CmBkB{AmBuAe@Yw@_@_BaA_@][a@Wc@K[}B{G_@_Ac@_A_@o@]_@a@[e@OYEUAU@YH]F]RQPIBKBSGMIKI]Wo@m@k@m@s@i@u@_@e@M]EW?U@[Hs@XmFfCeEvBeAf@_A\\]BW@YIWOUUMWQY_@a@WOYIe@?uBN[@[E]OWQQWOYc@}@GOWm@cAuC_AcCEKk@yAQi@Mm@C[Ac@Dg@Fa@Lm@RcADk@BYCa@EYWw@OY_@a@k@g@aAw@s@k@a@Sc@McAUg@Ug@_@[a@SUe@kA_CoFOYOWQU_@]_@[WKYKWEc@B]HYJIH[^iDdDqBhBsApAqBhBgBdBm@p@{CdEcChCg@h@k@b@a@XcCvAoA`Ag@b@QVWb@Sf@St@a@~AKXOVGJORQJMDm@P",
+      "distanceKm": 18.37,
+      "durationMinutes": 28
+    }
   }
 ]

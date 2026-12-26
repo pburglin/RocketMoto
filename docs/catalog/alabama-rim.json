@@ -1,0 +1,404 @@
+[
+  {
+    "state": "US-AL",
+    "highway": "AL 176",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Little River Canyon Rim Parkway",
+    "start": {
+      "lat": 34.396157,
+      "lng": -85.630125
+    },
+    "via": [
+      {
+        "lat": 34.36712,
+        "lng": -85.695772
+      }
+    ],
+    "end": {
+      "lat": 34.35286,
+      "lng": -85.676439
+    },
+    "description": "From AL 35 near Little River Falls, follow AL 176 along the western rim. Ride past Mushroom Rock and the canyon overlooks toward Eberhart Point. The track ends at the fork before the steep county-road descent.",
+    "accessNote": "Expect blind bends, narrow pavement and little shoulder. Use designated overlooks for stops. The route excludes the descent to Canyon Mouth. Check ALGO Traffic for closures before departure.",
+    "sources": [
+      "https://ridermagazine.com/alabama-motorcycle-roads-little-river-canyon-national-preserve/",
+      "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+      "https://algotraffic.com/",
+      "https://www.nps.gov/liri/planyourvisit/scenic-drive-little-river-canyon-rim-parkway.htm",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Little River Canyon Falls Park Overlook.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Little_River_Canyon_Falls_Park_Overlook.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Little_River_Canyon_Falls_Park_Overlook.jpg",
+        "attribution": "Snarblox",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Little River Falls from the canyon overlook — Snarblox, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Early Fall - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Early_Fall_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Early_Fall_-_panoramio.jpg",
+        "attribution": "Rick Shu",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Early autumn along Little River Canyon — Rick Shu, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 18.37,
+    "durationMinutes": 28,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "__}pEhssiOl@QLEPKNSFKNWJY`@_BRu@Rg@Vc@PWf@c@nAaAbCwA`@Yj@c@f@i@bCiCzCeEl@q@fBeBpBiBrAqApBiBhDeDZ_@HIXK\\Ib@CVDXJVJ^Z^\\PTNVNX~BnFd@jARTZ`@f@^f@TbATb@L`@Rr@j@`Av@j@f@^`@NXVv@DXB`@CXEj@SbAMl@G`@Ef@@b@BZLl@Ph@j@xADJ~@bCbAtCVl@FNb@|@NXPVVP\\NZDZAtBOd@?XHVN^`@PXLVTTVNXHVA\\C~@]dAg@dEwBlFgCr@YZITAV?\\Dd@Lt@^r@h@j@l@n@l@\\VJHLHRFPDLCJCJENQZ[XITAT@XDd@N`@Z\\^^n@b@~@^~@|BzGJZVb@Z`@^\\~A`Av@^d@XlBtAjBzA~BlBx@v@d@j@NVL^DLDLP~@Jx@Bp@@\\?h@GXONU?OEoCyAa@U]M_@EY?_@He@XY\\OVEX?z@JXDHHLRRLJ~@r@RRPTNVHZFZB\\?N?LCLCNELQV{@|@aBtA_BbAk@b@[^_@p@s@vBQv@Kv@Gx@IrHBx@FZHX^r@b@j@z@|@^^h@`@j@^NJvDvBp@\\r@Zf@Jn@DlAAhBA`CEL?RDRHTTX^NVLXL^Hx@HhAh@|HHfABZHZHXV^^b@RPj@fAj@jBPj@R~@HfAH`CJxD?\\Aj@Aj@I`CMfCEpB@vAB`@@^AZGTKXQTMNWPYJeCr@KHSNWRU`@OXY`@MNe@Xi@NqANiCXgCRe@AiBEeEIi@DSJQJQPEJCP?H@LJZNVV^@Df@f@^RLBfAFbCArACp@BtC`@tBTdCVz@Cl@I\\GRGVOTKTUp@u@?AVITCTDNHHHLLPVR\\L\\Zr@d@lBj@lBX`An@|Aj@|@p@~@lAxAzA|Ab@j@Z^Zr@Pn@Xv@b@dBJ`@PXLTRRPPz@f@~A~@`@\\vEfEl@\\\\HVBZBt@@`BGb@GdE{@`BURAT@d@LVNRRHHfBvBPVHPDZEd@sBrEiB~Do@hA[`@}@~@}CjC}@x@]^Y^Yf@Uf@a@hAgAhDe@nAO`@Wf@a@Z]Pm@L}@Lm@@k@@e@Ae@Ge@KgGiBi@Oi@K]Ec@A_@@_AH}CZe@Hc@Ja@La@Z_@Z}AxA}DpD_@`@Y\\Yb@Uf@W|@Qr@KXQ^YXYV[VKPKZG`@Cf@EZK`@U\\SZ]b@]Z_@Pk@Lm@@kAEg@AQBQF[P_@\\mB~BQTO\\G`@Ed@@b@Ft@Hx@Hd@Rl@Rf@Tb@Pf@Dj@Gj@Oh@Qd@_@pAMf@Ih@Cj@@j@Dj@JdBVrBDj@@j@Cj@Sf@MLg@P[Bm@AgCGkDCs@Ca@Ag@Ee@GmA[g@Mi@CYDSFOLOVIXEZ?LDZPd@Z`@DDVXdAdAb@`@l@h@`@Tb@P`@Hb@B~D?~F@~@DVDXPLPL^F\\Pn@Nd@\\n@^j@\\f@lDbFb@l@VRXHTBXATGPITSL[DKDMB[Am@?GC[Eg@YsAYoAYuAUoACc@?e@Dc@H_@Lm@He@Bk@Ee@Ie@}@_DUs@G[EUGa@C_@Gs@EkA?q@Bo@FYLe@Pa@T_@Z_@^]h@c@RWLUFQF_@@]Ei@Kg@]yAWkAES?[?WBUFYNYVWb@Yd@WhAi@^_@T[Tg@Lc@TaAVw@Ri@Vk@vAmCp@kAZa@Z]d@Y`@O`F_Bl@Md@Ab@AdABdAFd@D`@L\\P^VZb@Tb@Vb@Vb@TPZJ\\Dd@@b@Ch@IPC`@IVE^IZK`@OlAg@h@Ob@Id@A^@d@FZ@TA\\EXK^]Za@LYPWHIJGLGLCRCTDNFHHX`@Rb@HHHFJFRJLBPBRBRANEJEJIHIDKDMDK?E@G?M?MOi@Ue@Ya@Qg@G[Ek@?k@@k@DsAHwAHk@D[FWBEP_@Xe@PUFGJELELAf@Jp@XJBLBNAJCHGHIHIPe@Rg@Pg@Re@V_@LMTS",
+      "distanceKm": 18.37,
+      "durationMinutes": 28
+    },
+    "details": {
+      "state": "US-AL",
+      "highway": "AL 176",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Little River Canyon Rim Parkway",
+      "subtitle": "Little River Falls to the Eberhart Point area",
+      "region": "Lookout Mountain",
+      "roadNotes": "Expect blind bends, narrow pavement and little shoulder. Use designated overlooks for stops. The route excludes the descent to Canyon Mouth. Check ALGO Traffic for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 34.396157,
+          "lng": -85.630125
+        },
+        {
+          "lat": 34.36712,
+          "lng": -85.695772
+        },
+        {
+          "lat": 34.35286,
+          "lng": -85.676439
+        }
+      ],
+      "sources": [
+        "https://ridermagazine.com/alabama-motorcycle-roads-little-river-canyon-national-preserve/",
+        "https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0",
+        "https://algotraffic.com/",
+        "https://www.nps.gov/liri/planyourvisit/scenic-drive-little-river-canyon-rim-parkway.htm",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "AL 176 at AL 35 near Little River Falls",
+      "endName": "AL 176 at the rim parkway fork near Eberhart Point",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 1246
+        },
+        {
+          "distanceKm": 0.248243,
+          "elevationFt": 1244
+        },
+        {
+          "distanceKm": 0.496486,
+          "elevationFt": 1239
+        },
+        {
+          "distanceKm": 0.74473,
+          "elevationFt": 1201
+        },
+        {
+          "distanceKm": 0.992973,
+          "elevationFt": 1217
+        },
+        {
+          "distanceKm": 1.241216,
+          "elevationFt": 1259
+        },
+        {
+          "distanceKm": 1.489459,
+          "elevationFt": 1250
+        },
+        {
+          "distanceKm": 1.737703,
+          "elevationFt": 1231
+        },
+        {
+          "distanceKm": 1.985946,
+          "elevationFt": 1241
+        },
+        {
+          "distanceKm": 2.234189,
+          "elevationFt": 1249
+        },
+        {
+          "distanceKm": 2.482432,
+          "elevationFt": 1224
+        },
+        {
+          "distanceKm": 2.730676,
+          "elevationFt": 1252
+        },
+        {
+          "distanceKm": 2.978919,
+          "elevationFt": 1250
+        },
+        {
+          "distanceKm": 3.227162,
+          "elevationFt": 1228
+        },
+        {
+          "distanceKm": 3.475405,
+          "elevationFt": 1192
+        },
+        {
+          "distanceKm": 3.723649,
+          "elevationFt": 1204
+        },
+        {
+          "distanceKm": 3.971892,
+          "elevationFt": 1196
+        },
+        {
+          "distanceKm": 4.220135,
+          "elevationFt": 1155
+        },
+        {
+          "distanceKm": 4.468378,
+          "elevationFt": 1178
+        },
+        {
+          "distanceKm": 4.716622,
+          "elevationFt": 1178
+        },
+        {
+          "distanceKm": 4.964865,
+          "elevationFt": 1162
+        },
+        {
+          "distanceKm": 5.213108,
+          "elevationFt": 1192
+        },
+        {
+          "distanceKm": 5.461351,
+          "elevationFt": 1213
+        },
+        {
+          "distanceKm": 5.709595,
+          "elevationFt": 1260
+        },
+        {
+          "distanceKm": 5.957838,
+          "elevationFt": 1236
+        },
+        {
+          "distanceKm": 6.206081,
+          "elevationFt": 1202
+        },
+        {
+          "distanceKm": 6.454324,
+          "elevationFt": 1190
+        },
+        {
+          "distanceKm": 6.702568,
+          "elevationFt": 1176
+        },
+        {
+          "distanceKm": 6.950811,
+          "elevationFt": 1184
+        },
+        {
+          "distanceKm": 7.199054,
+          "elevationFt": 1183
+        },
+        {
+          "distanceKm": 7.447297,
+          "elevationFt": 1173
+        },
+        {
+          "distanceKm": 7.695541,
+          "elevationFt": 1176
+        },
+        {
+          "distanceKm": 7.943784,
+          "elevationFt": 1200
+        },
+        {
+          "distanceKm": 8.192027,
+          "elevationFt": 1189
+        },
+        {
+          "distanceKm": 8.44027,
+          "elevationFt": 1174
+        },
+        {
+          "distanceKm": 8.688514,
+          "elevationFt": 1181
+        },
+        {
+          "distanceKm": 8.936757,
+          "elevationFt": 1186
+        },
+        {
+          "distanceKm": 9.185,
+          "elevationFt": 1175
+        },
+        {
+          "distanceKm": 9.433243,
+          "elevationFt": 1172
+        },
+        {
+          "distanceKm": 9.681486,
+          "elevationFt": 1175
+        },
+        {
+          "distanceKm": 9.92973,
+          "elevationFt": 1207
+        },
+        {
+          "distanceKm": 10.177973,
+          "elevationFt": 1174
+        },
+        {
+          "distanceKm": 10.426216,
+          "elevationFt": 1190
+        },
+        {
+          "distanceKm": 10.674459,
+          "elevationFt": 1177
+        },
+        {
+          "distanceKm": 10.922703,
+          "elevationFt": 1170
+        },
+        {
+          "distanceKm": 11.170946,
+          "elevationFt": 1177
+        },
+        {
+          "distanceKm": 11.419189,
+          "elevationFt": 1177
+        },
+        {
+          "distanceKm": 11.667432,
+          "elevationFt": 1184
+        },
+        {
+          "distanceKm": 11.915676,
+          "elevationFt": 1180
+        },
+        {
+          "distanceKm": 12.163919,
+          "elevationFt": 1155
+        },
+        {
+          "distanceKm": 12.412162,
+          "elevationFt": 1166
+        },
+        {
+          "distanceKm": 12.660405,
+          "elevationFt": 1201
+        },
+        {
+          "distanceKm": 12.908649,
+          "elevationFt": 1178
+        },
+        {
+          "distanceKm": 13.156892,
+          "elevationFt": 1202
+        },
+        {
+          "distanceKm": 13.405135,
+          "elevationFt": 1177
+        },
+        {
+          "distanceKm": 13.653378,
+          "elevationFt": 1190
+        },
+        {
+          "distanceKm": 13.901622,
+          "elevationFt": 1182
+        },
+        {
+          "distanceKm": 14.149865,
+          "elevationFt": 1182
+        },
+        {
+          "distanceKm": 14.398108,
+          "elevationFt": 1173
+        },
+        {
+          "distanceKm": 14.646351,
+          "elevationFt": 1193
+        },
+        {
+          "distanceKm": 14.894595,
+          "elevationFt": 1213
+        },
+        {
+          "distanceKm": 15.142838,
+          "elevationFt": 1222
+        },
+        {
+          "distanceKm": 15.391081,
+          "elevationFt": 1225
+        },
+        {
+          "distanceKm": 15.639324,
+          "elevationFt": 1175
+        },
+        {
+          "distanceKm": 15.887568,
+          "elevationFt": 1201
+        },
+        {
+          "distanceKm": 16.135811,
+          "elevationFt": 1169
+        },
+        {
+          "distanceKm": 16.384054,
+          "elevationFt": 1178
+        },
+        {
+          "distanceKm": 16.632297,
+          "elevationFt": 1174
+        },
+        {
+          "distanceKm": 16.880541,
+          "elevationFt": 1189
+        },
+        {
+          "distanceKm": 17.128784,
+          "elevationFt": 1180
+        },
+        {
+          "distanceKm": 17.377027,
+          "elevationFt": 1168
+        },
+        {
+          "distanceKm": 17.62527,
+          "elevationFt": 1175
+        },
+        {
+          "distanceKm": 17.873514,
+          "elevationFt": 1165
+        },
+        {
+          "distanceKm": 18.121757,
+          "elevationFt": 1176
+        },
+        {
+          "distanceKm": 18.37,
+          "elevationFt": 1191
+        }
+      ]
+    }
+  }
+]

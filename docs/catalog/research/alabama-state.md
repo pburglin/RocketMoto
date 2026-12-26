@@ -42,3 +42,17 @@ Run `node scripts/catalog-trail-inventory.mjs` for the [Forest Service managemen
 
 - A measures 17.744 km over 835 vertices and closes exactly. The site pin lies 40.4 m from the nearest vertex. Confirm signed parking access instead of connecting the pin directly.
 - B measures 8.515 km over 376 vertices and has a 338.6 m endpoint gap. Its ends meet A at zero-based indices 117 and 151, with 492.36 m of A between them. Do not draw a chord, assume direction or count the shared portion twice. Verify signed flow and licensed photos before release.
+
+## First road batch · December 26
+
+Compared both OSRM directions at about 20 m intervals with [FHWA HPMS 2024](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0), STATE_ID 1 and RouteSigning 4. [Field 49 code 6](https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page06.cfm) indicates an asphalt overlay. Nulls remain unknown. The road guides and inventory support paved road descriptions but the drafts omit exact pavement percentages. No overlap flags against 491 public tracks.
+
+| Highway | Samples per direction | Maximum offset | Forward null samples | Terrain samples |
+|---|---:|---:|---:|---:|
+| AL 176 | 921 | 12.80 m | 1 | 75 |
+| AL 25 | 1,480 | 3.19 m | 1,107 | 120 |
+| AL 281 | 2,121 | 6.63 m | 13 | 171 |
+
+- **Little River Canyon.** Follow the [NPS scenic drive](https://www.nps.gov/liri/planyourvisit/scenic-drive-little-river-canyon-rim-parkway.htm) described in [Rider][canyon]. Removed a 4.9 m AL 35 stub and ended before the county road diverges near Eberhart Point. Retained a shaping point and a separate return line. Excludes the steep descent to Canyon Mouth.
+- **Alabama Dragon.** [Ride guide][al] identifies the paved ridge route. Start at the US 231 split, end at Parkway Drive and exclude the downtown Leeds alley and US 78 overlap. The Leeds visitor center photo shows the nearby town, not an added stop. No authoritative truck exclusion confirmed, so do not claim an absence of trucks.
+- **Cheaha.** Follow [AL 281](https://www.aaroads.com/guides/al-281) from the US 78 approach to Adams Gap as a point-to-point motorcycle ride. Exclude the unverified AL 49 and AL 9 connectors and all park and forest road extensions. Both this track and the Dragon reverse exactly.
