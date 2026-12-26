@@ -78,3 +78,11 @@ Use the ordered anchors in the linked files with OSRM driving, full polyline5 an
 - [Vivian to Homer](../louisiana-boomla.json) follows LA 2 through the [byway towns](https://boomorbustbyway.com/tour-the-towns/) and continues to the US 79 bypass junction. The initial LA 2 Spur and LA 160 detours caused 27 repeated edges. The revised line stays on LA 2 including signed concurrencies. Forward 933 vertices and reverse 936, each 100.19 km with separate return geometry. Maximum snap 1.49 m. The [Plain Dealing crossing work](https://wwwapps.dotd.la.gov/administration/announcements/announcement.aspx?key=53030) was scheduled for October 26–28.
 
 No repeated edges, U-turns or duplicate flags against 598 tracks at 350 m in either direction. Terrain grade checks passed on 249, 138 and 402 samples respectively. Check Louisiana 511 before riding. Historic and downtown photos illustrate the area without promising site access.
+
+## Kisatchie trail geometry · December 26, 2026
+
+Query the [USFS motor vehicle trail layer](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_02/MapServer/2) in EPSG 4326 with envelope -93.5,30.9,-92.35,32.3. Seven features returned without truncation. The following are research holds. Motorcycle designations do not establish current conditions. Check posted orders and the Forest Service OHV hotline (318-473-7069).
+
+- [Hickman][living]. Both 1005 and 1004 designate motorcycles January–December. The 1,161-point 1005 line has endpoints 1.93 km apart. Both match Little Creek (1004) exactly on its 3,207-vertex path at zero-based indices 668 and 963 respectively. Following 1005 then 1004 indices 962 down through 668 gives 1,456 points with only the start repeated. The estimate of 12.84 miles differs from the leaflet's 12.5. Check the shared section, yellow markings, staging off LA 3130, travel direction and wet-weather status before publishing.
+- [Boy Scout][claiborne]. Trail 2011 permits motorcycles January–December. The 22 parts have eight ends more than a meter from any other end. Check junctions against Woodworth and North before assembling a loop.
+- [Sandstone][sand]. Trail 3007 has motorcycle dates May 1–December 31 and one 33.361-mile line with endpoints about 6.46 km apart. Resolve the leaflet's different seasonal dates and isolate North Loop and Lotus Camp access. Do not draw a direct connector.
