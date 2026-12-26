@@ -7,7 +7,11 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
 (async () => {
   const browser = process.env.RM_WEBKIT ? await webkit.launch() : await chromium.launch({ channel: 'chrome' });
   try {
-    for (const [width, unit, id] of [
+    const selected = process.env.RM_TERRAIN_IDS?.split(',').map(id => id.trim());
+    const cases = selected ? selected.map(id => {
+      assert.ok(Object.hasOwn(catalog, id), 'Unknown terrain route ' + id);
+      return process.env.RM_WEBKIT ? [390, 'mi', id] : [1366, 'km', id];
+    }) : [
       [390, 'mi', 'bcaea0c6-8a5c-4d1f-ac91-4259731839cb'],
       [1366, 'km', 'bcaea0c6-8a5c-4d1f-ac91-4259731839cb'],
       [390, 'mi', 'ddfd0d3c-a0c8-4198-ba24-a791d51122ff'],
@@ -18,7 +22,9 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       ...Object.entries(catalog)
         .filter(([, entry]) => entry[2] === 'ign-bdtopo')
         .map(([id], i) => [i % 2 ? 1366 : 390, i % 2 ? 'km' : 'mi', id]),
-    ]) {
+    ];
+    for (const [width, unit, id] of cases) {
+      console.log(width, id);
       const page = await browser.newPage({ viewport: { width, height: 844 } });
       page.setDefaultTimeout(16000);
       await page.addInitScript(u => localStorage.setItem('rocketmoto.guestDistanceUnit.v1', u), unit);

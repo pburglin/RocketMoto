@@ -1043,3 +1043,28 @@ Use [UDOT ALRS](https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/service
 For SR 20 and SR 62 remove junction overshoots and the initial unnamed interchange segment on SR 20. Corrected OSRM routes contain only intended highway steps and reverse exactly (463 and 754 points respectively). No overlap flags at 350 m against 449 decoded tracks. Reviewed two western SR 20 views by Famartin (CC BY-SA 3.0) and Kingston Canyon and reservoir images by Ken Lund (CC BY-SA 2.0). Zoom 13 terrain yielded 133 and 278 samples. Difficulty unknown.
 
 Hold SR 72 pending appropriate photos. Its 2,856 samples matched asphalt within 15.8 m but a nearby image title referred to Monroe, leaving its location uncertain. Hold Monte Cristo for [winter closure](https://ogdenvalley.udot.utah.gov/recreation/scenic/) and Eccles Canyon for motorcycle-specific evidence.
+
+### Reviewed pin terrain additions · December 25, 2026
+
+Match the saved track digest, ID and title to [reviewed navigation pins](../../src/data/reviewedRoutePins.ts). Retain the original navigation warnings. Elevation describes the stored path even when external directions diverge. These additions leave the original geometry and pins intact.
+
+For 20 tracks, use the Terrain cache verification procedure above at zoom 13 with [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), including international tile attribution outside the US. Retain five of seven US and five of thirteen international results. Eight failed generation. Hold Atlantic Highway and Zeeland Bridge for road height evidence because terrain dips below sea level.
+
+For three French tracks, use the [IGN BD TOPO](https://www.data.gouv.fr/datasets/bd-topo-r) WFS procedure above and [auditIgnRoad](../../scripts/ign-road-audit.mjs), December 2026, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Require explicit non-private status for this batch. The earlier Gorges de la Bourne estimate used roads marked Libre with unspecified private status near D531. This stricter filter reproduces five of six earlier profiles and leaves the earlier batch unchanged. Dordogne and Vosges stayed within 7 and 12 m and below 11.35% and 11.49% adjacent change respectively. Withhold Gorges du Tarn because four points exceeded 25 m.
+
+| Route | Samples | Source tag |
+|---|---:|---|
+| [Silver State Highway](https://rocketmoto.us/routes/2dcf2f4a-b723-4857-b4fb-6ea021e5b18b) | 683 | Mapzen / USGS |
+| [Wheeler Peak Scenic Drive](https://rocketmoto.us/routes/7ff8e544-a103-467c-89b8-60b2852fe3ae) | 87 | Mapzen / USGS |
+| [Lamoille Canyon Scenic Byway](https://rocketmoto.us/routes/a707e261-d698-4249-be4f-fb27e42408c9) | 200 | Mapzen / USGS |
+| [Klamath River Highway (CA-96)](https://rocketmoto.us/routes/1ea529c1-61ca-4100-bcd1-45929ca2d16b) | 446 | Mapzen / USGS |
+| [Valley of Fire Scenic Drive (Mouse's Tank Rd)](https://rocketmoto.us/routes/35f1a7eb-d977-4d15-967c-0baf0decaf92) | 36 | Mapzen / USGS |
+| [Glencoe & Glen Etive (A82)](https://rocketmoto.us/routes/3919db83-9be6-4f19-811b-76c55d828c0b) | 165 | world:eudem,srtm,gmted,etopo |
+| [Gallipoli Peninsula (Eceabat to Cape Helles)](https://rocketmoto.us/routes/45c59d6f-51f0-4fdd-8c1e-fa3d3d949bc3) | 172 | world:eudem |
+| [Lombok Mandalika & South Coast](https://rocketmoto.us/routes/3b124890-a3ba-43d8-a896-0fe8e2ab3688) | 83 | world:srtm,gmted |
+| [El Kelaa M'Gouna Valley of Roses](https://rocketmoto.us/routes/bab2fb09-7c9b-42d0-b4b1-1e0cfb012850) | 300 | world:srtm |
+| [Borobudur & Menoreh Hills (Central Java)](https://rocketmoto.us/routes/82dd7d1c-7dec-41b2-90dc-30c55877fd5b) | 164 | world:srtm |
+| [Dordogne Valley Scenic Run (Sarlat to Rocamadour)](https://rocketmoto.us/routes/12fd4d65-edff-4113-bb52-ed5403d1fb0b) | 286 | ign-bdtopo |
+| [Route des Cretes (Vosges Mountains)](https://rocketmoto.us/routes/7338b7e8-e97d-4eaa-8f8f-9cb0146100c1) | 352 | ign-bdtopo |
+
+2974 samples. Set RM_TERRAIN_IDS to the comma-separated route IDs above and RM_PREVIEW to the site origin for scripts/test-terrain.cjs. Repeat with RM_WEBKIT=1.
