@@ -55,3 +55,11 @@ Rank 5 remains on hold. Forcing a shared waypoint on the westbound side of East 
 Supersedes the rank 5 hold above. Start on IL 71 southwest of Oswego to avoid a turnaround on the divided approach. Use distinct waypoints at Ottawa. Follow the shared US 6 segment into the signed IL 23 and IL 71 corridor. Southbound uses La Salle Street after the curve from Columbus. Northbound follows Columbus Street to East Norris Drive. Compare the [city downtown plan](https://www.cityofottawa.org/wp-content/uploads/pdfs/OttawaDowntownPlan.pdf) for street context, and follow current posted signs.
 
 Both OSRM tracks stay on IL 71 until the short IL 178 connection at Starved Rock. No U-turns or interstate legs. Maximum waypoint snap 0.51 m. Outbound 71.3005 km and 937 points, return 71.2103 km and 929 points. Neither direction flagged against 542 public geometries. Retained 287 terrain samples. Reproduce with the forward waypoints in [the draft](../illinois-starved.json) and the matching return in [reverse roads](../../../src/data/reverseRoads.json).
+
+### Elizabeth ridge roads · December 26, 2026
+
+Rank 6 follows the [Mount Carroll rider directions](https://www.motorcycleroads.com/motorcycle-roads/illinois/mt-carroll-to-elizabeth). The unconstrained route went to Stockton. A first correction diverted onto Reusch Road. Junction waypoints keep the revised ride on Elizabeth Road with its short Zion jog (13.46 km combined), Massbach (5.78 km), Albrecht (0.44 km) and Derinda (12.44 km) between IL 78 and US 20. Total 37.905 km, 625 points and 153 terrain samples.
+
+Rank 10 follows [Elizabeth Scales Mound Road](https://www.motorcycleroads.com/motorcycle-roads/illinois/elizabeth-scales-mound-road). A separate westbound turn check located CR 3 at 42.467975, -90.253089. End there, 555 m before the original Franklin Street transition. CR 4 covers 19.972 km with 451 points and 81 terrain samples. Long Hollow Overlook and the historic district are nearby regional photos, outside the track.
+
+Both routes reversed exactly with zero reported waypoint offset and no U-turns. Neither direction flagged against 543 public tracks at 350 m tolerance. Check county conditions before riding.

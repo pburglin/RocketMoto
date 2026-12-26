@@ -1,0 +1,728 @@
+[
+  {
+    "state": "US-IL",
+    "highway": "Elizabeth Road and South Derinda Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Mount Carroll to Elizabeth via Derinda Road",
+    "start": {
+      "lat": 42.100999,
+      "lng": -89.97779
+    },
+    "via": [
+      {
+        "lat": 42.197837,
+        "lng": -90.095834
+      },
+      {
+        "lat": 42.222314,
+        "lng": -90.150478
+      },
+      {
+        "lat": 42.256313,
+        "lng": -90.175269
+      }
+    ],
+    "end": {
+      "lat": 42.314762,
+      "lng": -90.218399
+    },
+    "description": "Leave Mount Carroll on IL 78 and turn onto Elizabeth Road. Follow the short jog on Zion Road, then take Massbach Road through the hills. Take East Albrecht Road to South Derinda Road and turn west on US 20 into Elizabeth.",
+    "accessNote": "Watch for farm equipment beyond the crests. Stay on Derinda Road past the Reusch Road junction. Check Getting Around Illinois for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/illinois/mt-carroll-to-elizabeth",
+      "https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Elizabeth Village Center - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Elizabeth_Village_Center_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Elizabeth_Village_Center_-_panoramio.jpg",
+        "attribution": "Bohao Zhao",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Village center in Elizabeth — Bohao Zhao, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "Downtown HotelMG 8147.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Downtown_HotelMG_8147.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Downtown_HotelMG_8147.jpg",
+        "attribution": "PeteBobb",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Mount Carroll Historic District near the start — PeteBobb, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 37.9,
+    "durationMinutes": 54,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "gz}_GdxddPu@?M?S?iB?mFE[?m@AC?Y?Q@G@EBIDMHIJGLGPGX?DABAL@j@Dl@F~@?V@RAXCf@Gh@OdASt@Wp@S^MPOROLKJi@^w@^o@PmANs@@W?YAc@Ci@Ec@Ae@EeAEk@Cg@A_@?[@WBWDOB]Ja@Ja@Rk@ZgAx@u@|@u@tAsHrNuBrDmAxAsBnAeBXcBFaN@qKG_CFwBl@sCdBsJ~FoFlDApD?rv@Cnk@YbD_GfSg@fCEV]vBu@|Mk@zKc@tCCRYbAcA~CyAnCiB`CgLrMkKjMyBfD}E~KeBdEsO~_@_HbMk@`AWd@m@p@o@r@_E`C}InE}CjByApB_C|EwCnHuDjKu@rBiAdDuBhGkBjFoD|Jq@lBmAlDQ`@o@lB_AdCq@fAo@v@oAlAeAl@yAj@}BTmG@af@WsBZuBdAuCtCw@t@oLvLsCvCoEpEmBzB_AzAq@tA{HzOiAzAuA~AaD|BaEtBwF|C{EdDuC~ByA~AsAbB}ElIkJ`P{DbHaLhX{FjOeArDYrAId@gFZ_GXwAAaBQcCc@uCcAeKsFECgAk@eA[u@IIAy@B{@PeAb@u@h@i@p@}@hBY~@kAjHiCjPg@rBe@dAaApA_@TmAn@oDlA_Af@gAdAu@tAe@|ASpAwAfLQz@a@lAu@lAw@z@q@`@KF]NYH_@Fs@Di@@kFNa@B_@Hg@PQFKHg@n@SZQ\\MZOp@G\\Ef@A^@n@@b@Db@RvA\\tCPjBFfABXBfAHnM@dD@v@?ZPrTBfC@lD@t@FpJ@@?\\DpG?`DAzBKpEGfCGdECtR?xABtHBvEAx@Ad@E^GTMd@Qf@Yd@W\\EDQN]Va@NSF]DgCL_@B_@FYF[HSHULYPWR_@^]b@a@t@c@jAiCvIaBpFWv@c@`Aq@hA_@f@OPaCbCkDxDgHnJk@l@YXQHWNYNs@TQ@}@BoEBiH@C?mG@Q@_@DgAZYNOHYRc@d@a@h@e@n@uDjFeBrCmAhCoDzIc@~@i@dAa@n@m@z@iInKoA|Ag@h@kAx@QNYJ@p@?l@EvBGpDAbACrFF|HBp@q@Mg@GqACiMDe@B]@e@DiBZ{Cr@s@T}@b@m@\\q@d@oBdBeA~@oB`Bw@j@u@Z_AVSDw@DkCB}EFeADSBg@HgAZ{@^u@f@e@^c@d@_C`DaCbDmBjCcB`CqJxMo@`Ae@x@Yl@]v@Ur@qBzGk@|AyDtM}EdPu@zCu@dDWlAe@|Bg@vBcDpO[fAQb@U`@Y`@]^c@ZSHQFUHQDk@BcFDaBBO?iB?uEDg@?{I?cIHyF@uCBiBAcAAYEaB_@oAo@sBoAkAy@YU_@]Y][i@e@}@MWoAeDy@mBg@w@]e@MM][YO}BaAeBu@{@]eAg@gB_Am@]oE{B}CqAi@UgBm@mCu@GAsIsB{Cu@SE[Mq@Qs@]]U]W][o@s@qAkBe@q@c@g@c@_@q@c@{@YUEoAAgBDaAByAHa@Fc@L[Ni@^_@Xc@h@[d@[n@[v@k@fB]bAi@nAa@z@o@`Ak@r@gAbAeB~Ag@d@mGzFuDdD{BtBwCjCqAjA{@x@oCfC[VGFi@f@iAbAKJwDhDaB|AWToU~SiB`BsChCgC`CcAhAu@|@{@tAcK`QuCzEw@rA_BjCeBjCk@t@s@dAmAzAW^[b@Ud@m@pA_A`C]v@a@n@QPQRURuClB}@d@WJ_@FW@O?MAOC]MeAa@qB_Ak@YWSw@u@[a@e@q@]s@a@aA_AaCkBcFm@yAUa@_@k@Y_@[]i@c@m@a@_@Qa@Oi@Mg@GYCuCK}@CwDGeAEcACiEIoAEqAGgCE{CIuBEeGMcEIYCs@DW?HpF@vDGfAIt@WdB]fCi@xDSpAKfAIlAM~DIzBMpAGp@Ox@w@vDWjAa@bBi@|BOt@e@zBg@fCYnBKx@MlAG|@ChC@`ADdBDjCIhHEfBIvAMtCAj@OrFAfA?\\?~@@fAD~@Dz@Fh@n@bFLbAV|AR~@Tz@\\bAZz@lBlERd@Xl@\\`AXnA@LJjAD|@@dA?x@ClAEn@Gd@Qv@M\\Qb@S\\WX_A|@",
+      "distanceKm": 37.9,
+      "durationMinutes": 54
+    },
+    "details": {
+      "state": "US-IL",
+      "highway": "Elizabeth Road and South Derinda Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Mount Carroll to Elizabeth via Derinda Road",
+      "subtitle": "Farm country and the rolling approach to Elizabeth",
+      "region": "Northwestern Illinois",
+      "roadNotes": "Watch for farm equipment beyond the crests. Stay on Derinda Road past the Reusch Road junction. Check Getting Around Illinois for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 42.100999,
+          "lng": -89.97779
+        },
+        {
+          "lat": 42.197837,
+          "lng": -90.095834
+        },
+        {
+          "lat": 42.222314,
+          "lng": -90.150478
+        },
+        {
+          "lat": 42.256313,
+          "lng": -90.175269
+        },
+        {
+          "lat": 42.314762,
+          "lng": -90.218399
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/illinois/mt-carroll-to-elizabeth",
+        "https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "IL 78 in Mount Carroll",
+      "endName": "US 20 in Elizabeth",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 797
+        },
+        {
+          "distanceKm": 0.249342,
+          "elevationFt": 786
+        },
+        {
+          "distanceKm": 0.498684,
+          "elevationFt": 731
+        },
+        {
+          "distanceKm": 0.748026,
+          "elevationFt": 717
+        },
+        {
+          "distanceKm": 0.997368,
+          "elevationFt": 727
+        },
+        {
+          "distanceKm": 1.246711,
+          "elevationFt": 740
+        },
+        {
+          "distanceKm": 1.496053,
+          "elevationFt": 769
+        },
+        {
+          "distanceKm": 1.745395,
+          "elevationFt": 804
+        },
+        {
+          "distanceKm": 1.994737,
+          "elevationFt": 829
+        },
+        {
+          "distanceKm": 2.244079,
+          "elevationFt": 846
+        },
+        {
+          "distanceKm": 2.493421,
+          "elevationFt": 838
+        },
+        {
+          "distanceKm": 2.742763,
+          "elevationFt": 861
+        },
+        {
+          "distanceKm": 2.992105,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 3.241447,
+          "elevationFt": 836
+        },
+        {
+          "distanceKm": 3.490789,
+          "elevationFt": 838
+        },
+        {
+          "distanceKm": 3.740132,
+          "elevationFt": 837
+        },
+        {
+          "distanceKm": 3.989474,
+          "elevationFt": 843
+        },
+        {
+          "distanceKm": 4.238816,
+          "elevationFt": 863
+        },
+        {
+          "distanceKm": 4.488158,
+          "elevationFt": 874
+        },
+        {
+          "distanceKm": 4.7375,
+          "elevationFt": 863
+        },
+        {
+          "distanceKm": 4.986842,
+          "elevationFt": 858
+        },
+        {
+          "distanceKm": 5.236184,
+          "elevationFt": 859
+        },
+        {
+          "distanceKm": 5.485526,
+          "elevationFt": 860
+        },
+        {
+          "distanceKm": 5.734868,
+          "elevationFt": 848
+        },
+        {
+          "distanceKm": 5.984211,
+          "elevationFt": 845
+        },
+        {
+          "distanceKm": 6.233553,
+          "elevationFt": 830
+        },
+        {
+          "distanceKm": 6.482895,
+          "elevationFt": 831
+        },
+        {
+          "distanceKm": 6.732237,
+          "elevationFt": 834
+        },
+        {
+          "distanceKm": 6.981579,
+          "elevationFt": 831
+        },
+        {
+          "distanceKm": 7.230921,
+          "elevationFt": 826
+        },
+        {
+          "distanceKm": 7.480263,
+          "elevationFt": 819
+        },
+        {
+          "distanceKm": 7.729605,
+          "elevationFt": 790
+        },
+        {
+          "distanceKm": 7.978947,
+          "elevationFt": 734
+        },
+        {
+          "distanceKm": 8.228289,
+          "elevationFt": 671
+        },
+        {
+          "distanceKm": 8.477632,
+          "elevationFt": 631
+        },
+        {
+          "distanceKm": 8.726974,
+          "elevationFt": 625
+        },
+        {
+          "distanceKm": 8.976316,
+          "elevationFt": 628
+        },
+        {
+          "distanceKm": 9.225658,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 9.475,
+          "elevationFt": 681
+        },
+        {
+          "distanceKm": 9.724342,
+          "elevationFt": 646
+        },
+        {
+          "distanceKm": 9.973684,
+          "elevationFt": 635
+        },
+        {
+          "distanceKm": 10.223026,
+          "elevationFt": 630
+        },
+        {
+          "distanceKm": 10.472368,
+          "elevationFt": 633
+        },
+        {
+          "distanceKm": 10.721711,
+          "elevationFt": 638
+        },
+        {
+          "distanceKm": 10.971053,
+          "elevationFt": 646
+        },
+        {
+          "distanceKm": 11.220395,
+          "elevationFt": 653
+        },
+        {
+          "distanceKm": 11.469737,
+          "elevationFt": 680
+        },
+        {
+          "distanceKm": 11.719079,
+          "elevationFt": 676
+        },
+        {
+          "distanceKm": 11.968421,
+          "elevationFt": 682
+        },
+        {
+          "distanceKm": 12.217763,
+          "elevationFt": 704
+        },
+        {
+          "distanceKm": 12.467105,
+          "elevationFt": 722
+        },
+        {
+          "distanceKm": 12.716447,
+          "elevationFt": 725
+        },
+        {
+          "distanceKm": 12.965789,
+          "elevationFt": 740
+        },
+        {
+          "distanceKm": 13.215132,
+          "elevationFt": 805
+        },
+        {
+          "distanceKm": 13.464474,
+          "elevationFt": 846
+        },
+        {
+          "distanceKm": 13.713816,
+          "elevationFt": 879
+        },
+        {
+          "distanceKm": 13.963158,
+          "elevationFt": 897
+        },
+        {
+          "distanceKm": 14.2125,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 14.461842,
+          "elevationFt": 905
+        },
+        {
+          "distanceKm": 14.711184,
+          "elevationFt": 890
+        },
+        {
+          "distanceKm": 14.960526,
+          "elevationFt": 891
+        },
+        {
+          "distanceKm": 15.209868,
+          "elevationFt": 882
+        },
+        {
+          "distanceKm": 15.459211,
+          "elevationFt": 874
+        },
+        {
+          "distanceKm": 15.708553,
+          "elevationFt": 879
+        },
+        {
+          "distanceKm": 15.957895,
+          "elevationFt": 878
+        },
+        {
+          "distanceKm": 16.207237,
+          "elevationFt": 856
+        },
+        {
+          "distanceKm": 16.456579,
+          "elevationFt": 835
+        },
+        {
+          "distanceKm": 16.705921,
+          "elevationFt": 786
+        },
+        {
+          "distanceKm": 16.955263,
+          "elevationFt": 758
+        },
+        {
+          "distanceKm": 17.204605,
+          "elevationFt": 695
+        },
+        {
+          "distanceKm": 17.453947,
+          "elevationFt": 679
+        },
+        {
+          "distanceKm": 17.703289,
+          "elevationFt": 679
+        },
+        {
+          "distanceKm": 17.952632,
+          "elevationFt": 685
+        },
+        {
+          "distanceKm": 18.201974,
+          "elevationFt": 712
+        },
+        {
+          "distanceKm": 18.451316,
+          "elevationFt": 783
+        },
+        {
+          "distanceKm": 18.700658,
+          "elevationFt": 841
+        },
+        {
+          "distanceKm": 18.95,
+          "elevationFt": 853
+        },
+        {
+          "distanceKm": 19.199342,
+          "elevationFt": 865
+        },
+        {
+          "distanceKm": 19.448684,
+          "elevationFt": 897
+        },
+        {
+          "distanceKm": 19.698026,
+          "elevationFt": 906
+        },
+        {
+          "distanceKm": 19.947368,
+          "elevationFt": 910
+        },
+        {
+          "distanceKm": 20.196711,
+          "elevationFt": 913
+        },
+        {
+          "distanceKm": 20.446053,
+          "elevationFt": 917
+        },
+        {
+          "distanceKm": 20.695395,
+          "elevationFt": 906
+        },
+        {
+          "distanceKm": 20.944737,
+          "elevationFt": 935
+        },
+        {
+          "distanceKm": 21.194079,
+          "elevationFt": 925
+        },
+        {
+          "distanceKm": 21.443421,
+          "elevationFt": 934
+        },
+        {
+          "distanceKm": 21.692763,
+          "elevationFt": 939
+        },
+        {
+          "distanceKm": 21.942105,
+          "elevationFt": 950
+        },
+        {
+          "distanceKm": 22.191447,
+          "elevationFt": 956
+        },
+        {
+          "distanceKm": 22.440789,
+          "elevationFt": 942
+        },
+        {
+          "distanceKm": 22.690132,
+          "elevationFt": 943
+        },
+        {
+          "distanceKm": 22.939474,
+          "elevationFt": 931
+        },
+        {
+          "distanceKm": 23.188816,
+          "elevationFt": 946
+        },
+        {
+          "distanceKm": 23.438158,
+          "elevationFt": 920
+        },
+        {
+          "distanceKm": 23.6875,
+          "elevationFt": 895
+        },
+        {
+          "distanceKm": 23.936842,
+          "elevationFt": 844
+        },
+        {
+          "distanceKm": 24.186184,
+          "elevationFt": 826
+        },
+        {
+          "distanceKm": 24.435526,
+          "elevationFt": 789
+        },
+        {
+          "distanceKm": 24.684868,
+          "elevationFt": 769
+        },
+        {
+          "distanceKm": 24.934211,
+          "elevationFt": 767
+        },
+        {
+          "distanceKm": 25.183553,
+          "elevationFt": 706
+        },
+        {
+          "distanceKm": 25.432895,
+          "elevationFt": 658
+        },
+        {
+          "distanceKm": 25.682237,
+          "elevationFt": 647
+        },
+        {
+          "distanceKm": 25.931579,
+          "elevationFt": 637
+        },
+        {
+          "distanceKm": 26.180921,
+          "elevationFt": 638
+        },
+        {
+          "distanceKm": 26.430263,
+          "elevationFt": 674
+        },
+        {
+          "distanceKm": 26.679605,
+          "elevationFt": 689
+        },
+        {
+          "distanceKm": 26.928947,
+          "elevationFt": 730
+        },
+        {
+          "distanceKm": 27.178289,
+          "elevationFt": 770
+        },
+        {
+          "distanceKm": 27.427632,
+          "elevationFt": 817
+        },
+        {
+          "distanceKm": 27.676974,
+          "elevationFt": 903
+        },
+        {
+          "distanceKm": 27.926316,
+          "elevationFt": 941
+        },
+        {
+          "distanceKm": 28.175658,
+          "elevationFt": 933
+        },
+        {
+          "distanceKm": 28.425,
+          "elevationFt": 931
+        },
+        {
+          "distanceKm": 28.674342,
+          "elevationFt": 952
+        },
+        {
+          "distanceKm": 28.923684,
+          "elevationFt": 957
+        },
+        {
+          "distanceKm": 29.173026,
+          "elevationFt": 956
+        },
+        {
+          "distanceKm": 29.422368,
+          "elevationFt": 935
+        },
+        {
+          "distanceKm": 29.671711,
+          "elevationFt": 855
+        },
+        {
+          "distanceKm": 29.921053,
+          "elevationFt": 816
+        },
+        {
+          "distanceKm": 30.170395,
+          "elevationFt": 783
+        },
+        {
+          "distanceKm": 30.419737,
+          "elevationFt": 726
+        },
+        {
+          "distanceKm": 30.669079,
+          "elevationFt": 666
+        },
+        {
+          "distanceKm": 30.918421,
+          "elevationFt": 661
+        },
+        {
+          "distanceKm": 31.167763,
+          "elevationFt": 717
+        },
+        {
+          "distanceKm": 31.417105,
+          "elevationFt": 724
+        },
+        {
+          "distanceKm": 31.666447,
+          "elevationFt": 791
+        },
+        {
+          "distanceKm": 31.915789,
+          "elevationFt": 846
+        },
+        {
+          "distanceKm": 32.165132,
+          "elevationFt": 851
+        },
+        {
+          "distanceKm": 32.414474,
+          "elevationFt": 855
+        },
+        {
+          "distanceKm": 32.663816,
+          "elevationFt": 891
+        },
+        {
+          "distanceKm": 32.913158,
+          "elevationFt": 954
+        },
+        {
+          "distanceKm": 33.1625,
+          "elevationFt": 992
+        },
+        {
+          "distanceKm": 33.411842,
+          "elevationFt": 1001
+        },
+        {
+          "distanceKm": 33.661184,
+          "elevationFt": 996
+        },
+        {
+          "distanceKm": 33.910526,
+          "elevationFt": 1006
+        },
+        {
+          "distanceKm": 34.159868,
+          "elevationFt": 995
+        },
+        {
+          "distanceKm": 34.409211,
+          "elevationFt": 991
+        },
+        {
+          "distanceKm": 34.658553,
+          "elevationFt": 994
+        },
+        {
+          "distanceKm": 34.907895,
+          "elevationFt": 1022
+        },
+        {
+          "distanceKm": 35.157237,
+          "elevationFt": 1034
+        },
+        {
+          "distanceKm": 35.406579,
+          "elevationFt": 1036
+        },
+        {
+          "distanceKm": 35.655921,
+          "elevationFt": 1024
+        },
+        {
+          "distanceKm": 35.905263,
+          "elevationFt": 1005
+        },
+        {
+          "distanceKm": 36.154605,
+          "elevationFt": 1017
+        },
+        {
+          "distanceKm": 36.403947,
+          "elevationFt": 1021
+        },
+        {
+          "distanceKm": 36.653289,
+          "elevationFt": 976
+        },
+        {
+          "distanceKm": 36.902632,
+          "elevationFt": 947
+        },
+        {
+          "distanceKm": 37.151974,
+          "elevationFt": 939
+        },
+        {
+          "distanceKm": 37.401316,
+          "elevationFt": 934
+        },
+        {
+          "distanceKm": 37.650658,
+          "elevationFt": 936
+        },
+        {
+          "distanceKm": 37.9,
+          "elevationFt": 895
+        }
+      ]
+    }
+  }
+]

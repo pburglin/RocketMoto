@@ -1,0 +1,415 @@
+[
+  {
+    "state": "US-IL",
+    "highway": "Elizabeth Scales Mound Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Elizabeth to Stagecoach Trail on County Road 4",
+    "start": {
+      "lat": 42.313318,
+      "lng": -90.2384
+    },
+    "via": [],
+    "end": {
+      "lat": 42.467975,
+      "lng": -90.253089
+    },
+    "description": "From US 20 west of Elizabeth, follow Elizabeth Scales Mound Road north through open farmland. Sweep over a series of ridges and finish at the Stagecoach junction south of Scales Mound.",
+    "accessNote": "Watch for deer at dawn and dusk. The village lies beyond the end of this track. Check Getting Around Illinois for closures before departure.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/illinois/elizabeth-scales-mound-road",
+      "https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Long Hollow Overlook - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Long_Hollow_Overlook_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Long_Hollow_Overlook_-_panoramio.jpg",
+        "attribution": "Bohao Zhao",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Nearby farmland from Long Hollow Overlook, west of the start — Bohao Zhao, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "Scales Mound IL Scales Mound Historic District William Allan Store1.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Scales_Mound_IL_Scales_Mound_Historic_District_William_Allan_Store1.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Scales_Mound_IL_Scales_Mound_Historic_District_William_Allan_Store1.JPG",
+        "attribution": "IvoShandor",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "order": 1,
+        "caption": "Scales Mound Historic District beyond the finish — IvoShandor, Wikimedia Commons • CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ],
+    "distanceKm": 19.97,
+    "durationMinutes": 21,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "gigaG~twePm@l@SXk@~@U^MRyAhCu@zAaAvBuBzEg@jAi@x@QVc@`@]XEDc@Vg@Ra@LUDWDYF[@a@?_@?QAcBKgACkB@i@@cBN_C\\yDr@wCl@wDx@}Cz@}G`CsBp@{@T_AZk@NiAV]Fc@Fo@FuCFuADqADuA@sADkDDwAFwIP}ABcDBuBDu@Ac@Cm@Eo@Ki@O_@M{@_@k@]k@c@IGeA}@{AoA_@Ya@Wg@Y{@a@mBy@qCeAoB}@}A_A_Ay@e@c@MOOQkA_BuA}BYe@eCeEkEkHu@sAg@cAa@{@Wo@qB}FiCkHKQM][s@Sc@k@{@W]SWm@k@i@a@a@W_@Oi@Uc@KiASm@GSCWEiBSmBUsDc@gCYaHw@oBW}B_@sA]YKo@Q_A]}B_Aw@]IGYM]S[U]WaB_BqCuCg@c@c@]i@Y_@O_@Oc@KaAQoBYGAuCc@oB]uBg@sEuA{Bw@cA_@}@]_Aa@aAg@cAk@gAq@kCgBuA}@q@c@_Ao@_R_Mk@]a@S]KWI]IYC]A]?a@Bc@FYFw@VYNs@n@q@r@yBvBuBvB]^}BxBoClCG@MNmCfCcCrBy@l@u@b@_Ah@o@Zu@\\{FrB]RKHQJYXWX]f@U`@Wh@Wz@Q|@Kv@Eb@C^Ah@?n@Dz@Hv@XvC\\~DHdAHlABh@?l@GjAIv@Kp@Oh@K`@Qb@O\\Wd@o@x@y@t@iB`BoAlAy@dAc@z@]v@K\\]jAeDxMw@hCc@`BqArCmBdEy@`B_@p@k@t@a@d@}@z@UTa@T{@b@{@Zm@Na@J{AVg@Dm@?y@CmBKoAImCOw@EmBKkACa@BcAR[Ja@Pg@\\o@f@i@n@W\\m@dAmAxBa@l@a@h@STYTSNs@^[JYHy@HwBDuCHcBHc@BYD]Ds@N{@Xc@To@^y@n@}EtDs@d@eAl@a@R{@\\eBj@aEz@sAVIBYHoCj@_B`@_@Jo@T{An@i@ZgAt@q@j@YXwAvAqA`BuDvEsA`Bg@r@_@`@e@b@i@Vg@Rm@PUD]Dg@@a@?k@CQCu@Si@Wc@Wq@k@qAoA{AwAaD}CeA_A[Ug@YSISKi@QYGg@Ie@Cg@Ae@@cKb@}H^gNj@o@@}JZoCHe@@k@Dk@Hk@Lk@Ni@TEBg@Zg@\\c@`@y@z@yBdCoCzCsAlAo@h@{BzA{CtBmBlAiB`AsAn@uAj@qAl@_Br@GDMFk@Vm@T[Hi@Jg@Dk@@Q?g@Cm@GYIa@Om@Wg@YaAo@w@i@mBwAUQwEkDqCsBgAu@y@c@gAg@w@]{@WcAWo@My@OgAKqAKo@GcAEe@GKEk@Si@YWQy@u@i@k@W_@Yg@Sc@O_@[eA{@wCu@uBu@yB]}@[k@[e@[a@m@i@q@a@c@Q[Kq@KMA_ACA?U?gBAmD@aG?}EPaBJiAD}Ih@{AH}F\\q@BiADaBHgE^sE\\yCb@M@]D{El@U@e@Bm@@}AAiBKgDMcJ_@yBGoAGkFI{AE",
+      "distanceKm": 19.97,
+      "durationMinutes": 21
+    },
+    "details": {
+      "state": "US-IL",
+      "highway": "Elizabeth Scales Mound Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Elizabeth to Stagecoach Trail on County Road 4",
+      "subtitle": "Ridge views south of Scales Mound",
+      "region": "Northwestern Illinois",
+      "roadNotes": "Watch for deer at dawn and dusk. The village lies beyond the end of this track. Check Getting Around Illinois for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 42.313318,
+          "lng": -90.2384
+        },
+        {
+          "lat": 42.467975,
+          "lng": -90.253089
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/illinois/elizabeth-scales-mound-road",
+        "https://idot.illinois.gov/travel-and-maps/roadways/road-closures.html",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "US 20 at Elizabeth Scales Mound Road",
+      "endName": "Stagecoach Trail at County Road 4",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 747
+        },
+        {
+          "distanceKm": 0.249625,
+          "elevationFt": 694
+        },
+        {
+          "distanceKm": 0.49925,
+          "elevationFt": 666
+        },
+        {
+          "distanceKm": 0.748875,
+          "elevationFt": 620
+        },
+        {
+          "distanceKm": 0.9985,
+          "elevationFt": 647
+        },
+        {
+          "distanceKm": 1.248125,
+          "elevationFt": 687
+        },
+        {
+          "distanceKm": 1.49775,
+          "elevationFt": 730
+        },
+        {
+          "distanceKm": 1.747375,
+          "elevationFt": 726
+        },
+        {
+          "distanceKm": 1.997,
+          "elevationFt": 736
+        },
+        {
+          "distanceKm": 2.246625,
+          "elevationFt": 740
+        },
+        {
+          "distanceKm": 2.49625,
+          "elevationFt": 746
+        },
+        {
+          "distanceKm": 2.745875,
+          "elevationFt": 742
+        },
+        {
+          "distanceKm": 2.9955,
+          "elevationFt": 759
+        },
+        {
+          "distanceKm": 3.245125,
+          "elevationFt": 765
+        },
+        {
+          "distanceKm": 3.49475,
+          "elevationFt": 784
+        },
+        {
+          "distanceKm": 3.744375,
+          "elevationFt": 817
+        },
+        {
+          "distanceKm": 3.994,
+          "elevationFt": 851
+        },
+        {
+          "distanceKm": 4.243625,
+          "elevationFt": 830
+        },
+        {
+          "distanceKm": 4.49325,
+          "elevationFt": 867
+        },
+        {
+          "distanceKm": 4.742875,
+          "elevationFt": 902
+        },
+        {
+          "distanceKm": 4.9925,
+          "elevationFt": 918
+        },
+        {
+          "distanceKm": 5.242125,
+          "elevationFt": 924
+        },
+        {
+          "distanceKm": 5.49175,
+          "elevationFt": 893
+        },
+        {
+          "distanceKm": 5.741375,
+          "elevationFt": 908
+        },
+        {
+          "distanceKm": 5.991,
+          "elevationFt": 877
+        },
+        {
+          "distanceKm": 6.240625,
+          "elevationFt": 915
+        },
+        {
+          "distanceKm": 6.49025,
+          "elevationFt": 958
+        },
+        {
+          "distanceKm": 6.739875,
+          "elevationFt": 961
+        },
+        {
+          "distanceKm": 6.9895,
+          "elevationFt": 1007
+        },
+        {
+          "distanceKm": 7.239125,
+          "elevationFt": 1026
+        },
+        {
+          "distanceKm": 7.48875,
+          "elevationFt": 998
+        },
+        {
+          "distanceKm": 7.738375,
+          "elevationFt": 959
+        },
+        {
+          "distanceKm": 7.988,
+          "elevationFt": 911
+        },
+        {
+          "distanceKm": 8.237625,
+          "elevationFt": 950
+        },
+        {
+          "distanceKm": 8.48725,
+          "elevationFt": 1004
+        },
+        {
+          "distanceKm": 8.736875,
+          "elevationFt": 1033
+        },
+        {
+          "distanceKm": 8.9865,
+          "elevationFt": 1052
+        },
+        {
+          "distanceKm": 9.236125,
+          "elevationFt": 1035
+        },
+        {
+          "distanceKm": 9.48575,
+          "elevationFt": 1040
+        },
+        {
+          "distanceKm": 9.735375,
+          "elevationFt": 1048
+        },
+        {
+          "distanceKm": 9.985,
+          "elevationFt": 1053
+        },
+        {
+          "distanceKm": 10.234625,
+          "elevationFt": 1067
+        },
+        {
+          "distanceKm": 10.48425,
+          "elevationFt": 1058
+        },
+        {
+          "distanceKm": 10.733875,
+          "elevationFt": 1044
+        },
+        {
+          "distanceKm": 10.9835,
+          "elevationFt": 1071
+        },
+        {
+          "distanceKm": 11.233125,
+          "elevationFt": 1075
+        },
+        {
+          "distanceKm": 11.48275,
+          "elevationFt": 1089
+        },
+        {
+          "distanceKm": 11.732375,
+          "elevationFt": 1105
+        },
+        {
+          "distanceKm": 11.982,
+          "elevationFt": 1099
+        },
+        {
+          "distanceKm": 12.231625,
+          "elevationFt": 1107
+        },
+        {
+          "distanceKm": 12.48125,
+          "elevationFt": 1118
+        },
+        {
+          "distanceKm": 12.730875,
+          "elevationFt": 1103
+        },
+        {
+          "distanceKm": 12.9805,
+          "elevationFt": 1115
+        },
+        {
+          "distanceKm": 13.230125,
+          "elevationFt": 1128
+        },
+        {
+          "distanceKm": 13.47975,
+          "elevationFt": 1135
+        },
+        {
+          "distanceKm": 13.729375,
+          "elevationFt": 1112
+        },
+        {
+          "distanceKm": 13.979,
+          "elevationFt": 1099
+        },
+        {
+          "distanceKm": 14.228625,
+          "elevationFt": 1106
+        },
+        {
+          "distanceKm": 14.47825,
+          "elevationFt": 1117
+        },
+        {
+          "distanceKm": 14.727875,
+          "elevationFt": 1114
+        },
+        {
+          "distanceKm": 14.9775,
+          "elevationFt": 1125
+        },
+        {
+          "distanceKm": 15.227125,
+          "elevationFt": 1137
+        },
+        {
+          "distanceKm": 15.47675,
+          "elevationFt": 1130
+        },
+        {
+          "distanceKm": 15.726375,
+          "elevationFt": 1115
+        },
+        {
+          "distanceKm": 15.976,
+          "elevationFt": 1105
+        },
+        {
+          "distanceKm": 16.225625,
+          "elevationFt": 1090
+        },
+        {
+          "distanceKm": 16.47525,
+          "elevationFt": 1079
+        },
+        {
+          "distanceKm": 16.724875,
+          "elevationFt": 1101
+        },
+        {
+          "distanceKm": 16.9745,
+          "elevationFt": 1097
+        },
+        {
+          "distanceKm": 17.224125,
+          "elevationFt": 1037
+        },
+        {
+          "distanceKm": 17.47375,
+          "elevationFt": 984
+        },
+        {
+          "distanceKm": 17.723375,
+          "elevationFt": 919
+        },
+        {
+          "distanceKm": 17.973,
+          "elevationFt": 864
+        },
+        {
+          "distanceKm": 18.222625,
+          "elevationFt": 861
+        },
+        {
+          "distanceKm": 18.47225,
+          "elevationFt": 895
+        },
+        {
+          "distanceKm": 18.721875,
+          "elevationFt": 876
+        },
+        {
+          "distanceKm": 18.9715,
+          "elevationFt": 867
+        },
+        {
+          "distanceKm": 19.221125,
+          "elevationFt": 899
+        },
+        {
+          "distanceKm": 19.47075,
+          "elevationFt": 921
+        },
+        {
+          "distanceKm": 19.720375,
+          "elevationFt": 922
+        },
+        {
+          "distanceKm": 19.97,
+          "elevationFt": 921
+        }
+      ]
+    }
+  }
+]
