@@ -172,6 +172,13 @@ const EXPECTED_UDOT_SOURCE_URL =
 
 const EXPECTED_UDOT_ENTRIES = [
   {
+    title: 'Parowan to Panguitch via Brian Head',
+    id: '11fae06e-74a0-4e28-a827-94bc8544e4f2',
+    reviewedDistanceKm: 75.79,
+    hash: 'ae4a5dd4087a882ecdf48559a0c1777bfa1214d4c37d11c5014e32be46f537c8',
+    ranges: [[16.4, 16.9]],
+  },
+  {
     title: 'Colorado River Scenic Byway',
     id: '239071f0-77ab-4b21-93f4-321e1668c13a',
     reviewedDistanceKm: 96.26,
@@ -249,7 +256,7 @@ const EXPECTED_IGN_IDS = [
   'fc6d2315-b8f0-4cda-88d0-39189f59be29',
 ];
 
-test('TECHNICAL_FALLBACK_DATA defines only the thirty-six expected public roads with distinct labels and no mileposts or difficulty', () => {
+test('TECHNICAL_FALLBACK_DATA defines only the thirty-seven expected public roads with distinct labels and no mileposts or difficulty', () => {
   const routeIds = Object.keys(TECHNICAL_FALLBACK_DATA).sort();
   assert.deepEqual(
     routeIds,

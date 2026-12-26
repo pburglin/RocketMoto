@@ -423,6 +423,22 @@ export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
       },
     ],
   },
+  // UDOT ALRS — Parowan to Panguitch via Brian Head (SR 143)
+  '11fae06e-74a0-4e28-a827-94bc8544e4f2': {
+    reviewedDistanceKm: 75.79,
+    hash: 'ae4a5dd4087a882ecdf48559a0c1777bfa1214d4c37d11c5014e32be46f537c8',
+    sourceUrl: TECHNICAL_UDOT_SOURCE_URL,
+    sections: [
+      {
+        id: 'sr143-brian-head-paired-bends',
+        label: 'Brian Head paired bends',
+        startKm: 16.4,
+        endKm: 16.9,
+        description:
+          'Two successive bends on SR 143 change heading by roughly 125 and 135 degrees.',
+      },
+    ],
+  },
   // UDOT ALRS — Colorado River Scenic Byway (SR 128)
   '239071f0-77ab-4b21-93f4-321e1668c13a': {
     reviewedDistanceKm: 96.26,
