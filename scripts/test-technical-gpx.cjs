@@ -1,4 +1,9 @@
 // Guest-only browser smoke. No GPS requests or rider account changes.
+const alabama = !!process.env.RM_ALABAMA;
+const separateReturns = {
+  '251cd9a7-5fcd-4c49-922c-2a55da0a9564': 'arkansas-spring',
+  '7a538dad-a198-4225-ae30-2981228a1780': 'alabama-rim',
+};
 const arkansas = !!process.env.RM_ARKANSAS;
 const safari = !!process.env.RM_WEBKIT;
 const { chromium, webkit } = require('playwright');
@@ -36,6 +41,7 @@ async function download(page, button, sections, sourceUrl) {
   const browser = await (safari ? webkit.launch() : chromium.launch({ channel: 'chrome' }));
   try {
     for (const [id, { sections, sourceUrl }] of Object.entries(TECHNICAL_FALLBACK_DATA)) {
+      if (alabama && !sourceUrl.includes('/HPMS_National_2024_FullJoin_FHWA/')) continue;
       if (arkansas && new URL(sourceUrl).hostname !== 'gis.ardot.gov') continue;
       for (const width of arkansas ? [safari ? 390 : 1366] : [390, 1366]) {
         let forward;
@@ -50,9 +56,9 @@ async function download(page, button, sections, sourceUrl) {
           const notes = reversed ? [...sections].reverse() : sections;
           await page.getByText(notes[0].label, { exact: true }).first().waitFor({ state: 'attached' });
           const points = await download(page, button('Download GPX track'), notes, sourceUrl);
-          if (reversed && id === '251cd9a7-5fcd-4c49-922c-2a55da0a9564') {
+          if (reversed && separateReturns[id]) {
             const road = require('../src/data/reverseRoads.json').find(r =>
-              r.title === require('../docs/catalog/arkansas-spring.json')[0].title);
+              r.title === require('../docs/catalog/' + separateReturns[id] + '.json')[0].title);
             const line = require('../src/lib/polyline.ts').decodePolyline5(road.reverse.polyline);
             assert.deepEqual(points.map(pair => pair.map(Number)), line.map(p => [p.lat, p.lng]));
           } else if (reversed) assert.deepEqual(points, [...forward].reverse());

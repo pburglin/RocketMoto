@@ -56,3 +56,21 @@ Compared both OSRM directions at about 20 m intervals with [FHWA HPMS 2024](http
 - **Little River Canyon.** Follow the [NPS scenic drive](https://www.nps.gov/liri/planyourvisit/scenic-drive-little-river-canyon-rim-parkway.htm) described in [Rider][canyon]. Removed a 4.9 m AL 35 stub and ended before the county road diverges near Eberhart Point. Retained a shaping point and a separate return line. Excludes the steep descent to Canyon Mouth.
 - **Alabama Dragon.** [Ride guide][al] identifies the paved ridge route. Start at the US 231 split, end at Parkway Drive and exclude the downtown Leeds alley and US 78 overlap. The Leeds visitor center photo shows the nearby town, not an added stop. No authoritative truck exclusion confirmed, so do not claim an absence of trucks.
 - **Cheaha.** Follow [AL 281](https://www.aaroads.com/guides/al-281) from the US 78 approach to Adams Gap as a point-to-point motorcycle ride. Exclude the unverified AL 49 and AL 9 connectors and all park and forest road extensions. Both this track and the Dragon reverse exactly.
+
+### Verified highway bends
+
+Compared heading changes on routed tracks in both directions against the matching FHWA HPMS route. Joined agency line sections only at unique endpoint matches within 1 cm. Required forward centers within 8 m of HPMS, angles within 10 degrees, and a return bend within 10 m of each forward center. Excluded centers within 150 m of mapped routing intersections in either direction. Both centers must fall inside the displayed windows. Angles describe geometry only.
+
+Section | Forward km | Return km | Track ° | HPMS ° | Offset m | Nearest junction m
+---|---:|---:|---:|---:|---:|---:
+Rim Parkway sharp bend | 4.4834 | 13.9022 | 97.9 | 90.8 | 2.0 | 208
+Canyon bend A | 8.8049 | 9.5806 | 65.2 | 65.1 | 4.7 | 670
+Canyon bend B | 10.4004 | 7.9851 | 63.2 | 67.1 | 0.1 | 437
+Canyon bend C | 13.4404 | 4.9451 | 61.7 | 62.4 | 3.7 | 536
+Eberhart approach bend | 17.5636 | 0.8219 | 66.2 | 68.7 | 2.9 | 546
+Talladega paired bends | 31.0652 | 11.331 | 84.3 | 86.2 | 5.1 | 673
+Talladega paired bends | 31.3938 | 11.0024 | 74.9 | 74.7 | 2.2 | 538
+Dragon linked bends | 24.7454 | 4.815 | 64.1 | 64.6 | 4.1 | 317
+Dragon linked bends | 24.8942 | 4.6663 | 100.2 | 103.5 | 4.8 | 306
+Dragon quarter turn | 25.4946 | 4.0659 | 94.5 | 95.6 | 0.9 | 380
+Dragon sharp bend | 26.0048 | 3.5556 | 101.8 | 101.2 | 1.5 | 191

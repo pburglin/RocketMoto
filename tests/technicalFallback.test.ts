@@ -259,6 +259,12 @@ const EXPECTED_IGN_IDS = [
   'fc6d2315-b8f0-4cda-88d0-39189f59be29',
 ];
 
+const alabamaIds = {
+  rim: '7a538dad-a198-4225-ae30-2981228a1780',
+  sky: '758a9b00-7233-4650-9d02-f62f6b893962',
+  dragon: '9483df98-75c5-4a82-9315-bc27cbc372ba',
+};
+
 const arkansasIds = {
   "ar154": "2ef8813d-71e1-4cd4-a5fd-9cf2e9491a74",
   "ar23": "da6d5bc9-8290-4fa2-bf55-a3fd6c60aa41",
@@ -279,6 +285,7 @@ test('TECHNICAL_FALLBACK_DATA defines only the expected public roads with distin
       ...EXPECTED_ALL_ROADS_ENTRIES.map((e) => e.id),
       ...EXPECTED_NDOT_ENTRIES.map((e) => e.id),
       ...EXPECTED_IGN_IDS,
+      ...Object.values(alabamaIds),
       ...Object.values(arkansasIds),
       ...EXPECTED_UDOT_ENTRIES.map((e) => e.id),
     ].sort(),
@@ -921,28 +928,33 @@ test('IGN registers two measured bends per reviewed ride and mirrors offsets fro
   }
 });
 
-test('Arkansas bends match the saved tracks and follow rider direction and units', async () => {
-  for (const [name, id] of Object.entries(arkansasIds)) {
-    const path = new URL('../docs/catalog/arkansas-' + name + '.json', import.meta.url);
-    const [draft] = JSON.parse(readFileSync(path, 'utf8'));
-    const geometry = decodePolyline5(draft.roadCache.polyline);
-    const distance = draft.distanceKm;
-    const entry = await loadTechnicalFallback(id, geometry, distance);
-    assert.ok(entry, name);
-    assert.equal(entry.sourceUrl, draft.details.surfaceSourceUrl);
-    assert.equal(await loadTechnicalFallback(id, geometry, distance + 1), null);
-    assert.equal(await loadTechnicalFallback(id, geometry.slice(1), distance), null);
-    for (const reversed of [false, true]) {
-      const ordered = reversed ? [...entry.sections].reverse() : entry.sections;
-      for (const unit of ['km', 'mi'] as const) {
-        const result = formatTechnicalFallbackSections(entry, distance, unit, reversed);
-        assert.ok(result);
-        for (const [i, bend] of ordered.entries()) {
-          const section = result.technicalSections[i];
-          assert.equal(section.label, bend.label);
-          assert.ok(section.description?.includes(formatDistance(reversed ? distance - bend.endKm : bend.startKm, unit)));
+for (const [state, ids] of Object.entries({ alabama: alabamaIds, arkansas: arkansasIds })) {
+  test(state + ' bends match the saved tracks and follow rider direction and units', async () => {
+    for (const [name, id] of Object.entries(ids)) {
+      const path = new URL('../docs/catalog/' + state + '-' + name + '.json', import.meta.url);
+      const [draft] = JSON.parse(readFileSync(path, 'utf8'));
+      const geometry = decodePolyline5(draft.roadCache.polyline);
+      const distance = draft.distanceKm;
+      const entry = await loadTechnicalFallback(id, geometry, distance);
+      assert.ok(entry, name);
+      assert.equal(entry.sourceUrl, state === 'alabama' ? draft.sources[1] : draft.details.surfaceSourceUrl);
+      if (state === 'alabama') {
+        assert.equal(entry.sections.length, { rim: 5, sky: 1, dragon: 3 }[name]);
+      }
+      assert.equal(await loadTechnicalFallback(id, geometry, distance + 1), null);
+      assert.equal(await loadTechnicalFallback(id, geometry.slice(1), distance), null);
+      for (const reversed of [false, true]) {
+        const ordered = reversed ? [...entry.sections].reverse() : entry.sections;
+        for (const unit of ['km', 'mi'] as const) {
+          const result = formatTechnicalFallbackSections(entry, distance, unit, reversed);
+          assert.ok(result);
+          for (const [i, bend] of ordered.entries()) {
+            const section = result.technicalSections[i];
+            assert.equal(section.label, bend.label);
+            assert.ok(section.description?.includes(formatDistance(reversed ? distance - bend.endKm : bend.startKm, unit)));
+          }
         }
       }
     }
-  }
-});
+  });
+}
