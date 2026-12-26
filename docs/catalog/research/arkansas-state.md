@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | 1 | [Pig Trail](https://drive.google.com/open?id=1VXHC_VFRL9Pv1Q2JGswRemzHkB8yqH_S) | Ozark to Brashears via AR 23 | Retain the Mulberry River crossing. Exclude the Oark spur. |
 | 2 | [Talimena ridge](https://drive.google.com/open?id=1ioCdRiq0uM2C44qHPqgxQvM5j0U) | Mena to Queen Wilhelmina State Park via AR 88 | Check ridge closures and legal parking before the Oklahoma border. |
-| 3 | [Push Mountain](https://drive.google.com/open?id=15WleHpxTVrmCcYp3XcDczL3WBmY) | AR 14 junction near Big Flat to AR 201 near Mountain Home via AR 341 | Verify both junctions and White River crossing. |
+| 3 | [Push Mountain](https://drive.google.com/open?id=15WleHpxTVrmCcYp3XcDczL3WBmY) | AR 14 junction near Big Flat to AR 5 near Norfork via AR 341 | Use only the contiguous southern section. Check White River crossing photos. |
 | 4 | Mill Creek Blue Loop · USFS 2508 | 35.761936, -93.861892 to 35.762320, -93.859977 | Endpoints differ. Resolve the short link to staging without closing the gap automatically. |
 | 5 | [Mount Magazine](https://drive.google.com/open?id=1exB12f1V3gKkI4p0lr7PWOpfzzk7u3Ec) | Paris to Havana via AR 309 | Check park through road and avoid lodge driveways. |
 | 6 | [Scenic 7](https://drive.google.com/open?id=1MrdAQEjTA5G92WKFa-RgMWn7RyU) | Harrison to Jasper via AR 7 and Pruitt | Verify the Buffalo River bridge approach and compare with Grand Canyon tours. |
@@ -51,3 +51,15 @@ The read-only report preserves source order and measures consecutive vertices. I
 | Black Oak Ridge 2305B | 471 | 5.89 | 858 m |
 
 See [access review](arkansas-access.md) for the first two. The third also needs verified staging, permitted direction, current restrictions and a complete itinerary. No photos cleared for any of these tracks. The [Moccasin Gap gallery](https://www.recreation.gov/camping/poi/10158788) shows staging without verified reuse terms or identification of the specific trail.
+
+## Mainline checks
+
+On 2026-12-26, compared OSRM driving traces against the [ARDOT on-system inventory](https://gis.ardot.gov/referenced/rest/services/SIR_TIS/Road_Inventory_OnSystem/FeatureServer/0). Query TypeRoad = 1 and AH_Route equal to the listed highway, in WGS84. Sample with scripts/audit-surface.mjs at about 20 m. SurfaceType 1 and 5 indicate asphalt and asphalt over asphalt, 3 indicates reinforced concrete. Inventory describes construction, not current road conditions or closures.
+
+| Section | Start → finish (latitude, longitude) | Distance | Vertices | Surface samples by code | Maximum offset |
+| --- | --- | ---: | ---: | --- | ---: |
+| AR 341 | 36.010795, -92.342517 → 36.219862, -92.284051 | 41.938 km | 1,015 | 1 × 30, 3 × 13, 5 × 2,056 | 5.40 m |
+| AR 309 | 35.277077, -93.730623 → 35.110095, -93.530265 | 43.128 km | 1,081 | 1 × 972, 5 × 1,185 | 5.62 m |
+| AR 154 | 35.101229, -92.767653 → 35.112811, -93.169002 | 44.100 km | 908 | 5 × 2,204 | 3.62 m |
+
+All three reverse traces matched point for point. No corridor flags against 472 full public tracks at 350 m tolerance. [ARDOT’s motorcycle feature](https://ardot.gov/wp-content/uploads/2020/10/ARHighwaysMagazine_May2016_web_spreads.pdf) and the inventory support ending Push Mountain at AR 5. Do not join the detached northern section. End Petit Jean at AR 7 in Centerville, before the AR 28 junction. Mount Magazine has a 20.245 km reverse instruction without a route number despite matching geometry. Check that instruction and the Havana junction before release. All three still need licensed photos and final review.
