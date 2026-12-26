@@ -12,6 +12,7 @@ module.exports = [
   ...require('../docs/catalog/connecticut-northern.json'),
   ...require('../docs/catalog/hawaii-windward.json'),
   ...require('../docs/catalog/illinois-alton.json'),
+  ...require('../docs/catalog/kansas-glacial.json'),
   ...require('../docs/catalog/indiana-dunes.json'),
   ...require('../docs/catalog/indiana-valpo.json'),
   ...require('../docs/catalog/indiana-ohioin.json'),

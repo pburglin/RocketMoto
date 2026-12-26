@@ -3624,5 +3624,82 @@
       "distanceKm": 30.09,
       "durationMinutes": 28
     }
+  },
+  {
+    "title": "Glacial Hills from Leavenworth to the Nebraska line",
+    "waypoints": [
+      {
+        "lat": 39.328623,
+        "lng": -94.915994
+      },
+      {
+        "lat": 39.353678,
+        "lng": -94.987322
+      },
+      {
+        "lat": 39.558621,
+        "lng": -95.127326
+      },
+      {
+        "lat": 39.565951,
+        "lng": -95.143123
+      },
+      {
+        "lat": 39.718113,
+        "lng": -95.143562
+      },
+      {
+        "lat": 39.850328,
+        "lng": -95.178004
+      },
+      {
+        "lat": 39.965332,
+        "lng": -95.271927
+      },
+      {
+        "lat": 40.000014,
+        "lng": -95.331308
+      }
+    ],
+    "hash": "bdb2d45ef79d7c00e3c64d1e0f299700757c4b4e5106028d2f9cbc4a2814e843",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 40.000014,
+          "lng": -95.331308
+        },
+        {
+          "lat": 39.965332,
+          "lng": -95.271927
+        },
+        {
+          "lat": 39.850328,
+          "lng": -95.178004
+        },
+        {
+          "lat": 39.718113,
+          "lng": -95.143562
+        },
+        {
+          "lat": 39.565951,
+          "lng": -95.143123
+        },
+        {
+          "lat": 39.558621,
+          "lng": -95.127326
+        },
+        {
+          "lat": 39.353678,
+          "lng": -94.987322
+        },
+        {
+          "lat": 39.328623,
+          "lng": -94.915994
+        }
+      ],
+      "polyline": "}ncsF|kzdQjCgClD_CvHoDhLkGhD}BlCyB~AoBrBqDrCkHnA}DjByFrBmGj@kC`BeTP}Ab@kBtAeEhD_I|BoFhCsHfCuIdCiI`CwFvBsGjCuIzBqEvGmMbFcJ~CiGDGNSxAkBNQZc@R_@JO\\m@NUlByCxJ}LdK}KzD{EpBqDdB{DvAsEvLs^xAmElE}MnFmP|CoIFQhDwItDkHxDuGfD{EtGeIhGoGzHkGpPmMdEkCtCsAvCiAjDy@|ASvBWvK}@hBQlEa@jCk@zAe@lEwBjCgBtAsAfEcF`@g@d@g@|FeHdGwI|HqIfH}IfCiDjFiI`Ts\\pE{G`LeQnGyJhJwNfUe^bn@w_AlD{DvFaGbCuC`AcAvFqGrAeArAm@xAg@nB]zBExMg@hTo@nCOfAGfk@mBlTu@nD]xCo@tCeAjDcBzDaDjDqE|CsFzUgk@bBcDvBaDfB_BhCkBjF}BjDk@bCO~k@sAjWy@jQo@rT]bBAdBeHj@oBlJk`@jC{G`@eAVo@b@mAZ{@xDgKv@eAhHaKFIn_@w^xBcCbOwN~CaDlLuLjY_[~CeDtg@_g@`EeEtPaQdVaWfF{EtE_DjDoBhG_CdCo@lEy@tBYrBSfDKhDCza@S|f@OfACjDApAAvg@[tl@[vb@?rVAf^Ane@B`EJrEd@hJjAbFh@`CPzAHvADlBFdC@bCA`ZE~VErEAf`@KtHMnGSjKOz{@NxRCdJAzLCfDAlFC|MCjQGryAMnU@pUCpl@Al_@Eh]CbA?zX?j^AhAQbAa@hBgAhD{BdCqAbG{BtAo@lAy@jI}GnAu@jBk@n@GzHBd\\FnAOlAk@z@{@rI_NzAgCf@w@~@w@z@e@jAWt@?~c@RnB?zY?bCB|HDtBLtBh@pDv@|CLjBUxC_A~ASjDIbGBF?|\\KnNAdSAxWAra@MrBCfMCfB?zHA`D?dFCrKEJ?J?xk@EF?jG@~H?|D@vE@fEFlFFN?lCPpEh@`KrAbGh@vEJjFA?fL?rL?lH?dE?dGvEAbC@xJE~DAvHCbB?ZAJ?LAB?JEVOTW\\UPMVIb@AbA?d@AdA?xECb@?fAAnBAhAA\\?J?jAAT?Aq@@gE?cFDsMBeM?Q?O@aE?M@mF?Y@wE?Y@yM@qE?m@?gC@[P?\\?HHd@?D?F?H?F?D?F?h@ANIZ?`@?f@?hAA\\?X?L?F?R?p@?lA?jAAnA?l@Pr@Hj@Ll@Rd@Rb@VvCrBrB|Ap@\\j@V~@V|@LbBFlG@tMC~B?~BLvCXjD`@jDv@xI~BlLbDrBl@xDn@lDb@b@FVB|F`@zDPnDd@xBRr@FvCPxCDnJMjDB~D@~TBpQ?`OCtUErQ@pp@EpXaAlEKzEa@tCKf@EzAIZ?vYuA~EQ~AIdCSxDi@|A_@tAc@~CyAtA{@nA_AhAcAt@u@\\a@LMdAwAzAcCf@_Aj@oAp@aBX{@f@eBl@_Cz@mFR}BLoBFeBD}@@qAt@_[l@mHZ{Bt@uE~AoGzEyNzAsCfG}HbKcJvDiDnHyGtEiEhBiBlC_DpCwDhFsIhAcB~@oAXa@\\e@z@_AzAiBnDmCjC}AzEaBzC]bXk@xK@|g@CjPAbSQtCg@tMmC`YmClJcAxAWhCu@hDyAzCmBnByA~AgBjAuAfAcBbAeB|@iBhBiFzAcFtQsq@pAeEbCeFrDwF|ByCfEiE|Y{YvE}CrBaAhDeA|AWzCWxCKrb@BtLN`NA|AE~AMlBYxBc@lBm@vBaAlBiAhBsAnBgBjAwAbAwAvBkDpFqJv@eAdAyAxA{AxAwA~AkAdAo@nAq@bAc@tBs@nBe@nBWjD]nBBpYf@~Ir@tINtA?hBCj@AD?PAvCIzDWb@GxF_@vGWjAKnAQnAUpA_@fBm@fBy@|RkLdQoKh@]rA}@~@s@xBqBjEgF`BeCn@iA`AsBnA_DFSbAuC`AyD\\}ATsAF[XgBXaCVeDdAcQJiBFeAPcCt@kGp@wEjBqK`DyQ`@uCPaBNeBNuBHuBDcBBwEDsFFuMFgKBwD?aAB_ADaAF_ANyARqAP{@b@iBh@_Bf@oAf@cAz@wAfc@}n@fA{AdAeB|@mBFOl@eBh@{B`@aCTcCHoBBgCAmJEuU?cEAiC?q@A_NAuICcR?s@EoZ@}BDeAD{@JaBHeANmALaAPeALu@TeAZoAd@cBlAqDfEgMlGkRz@eCrDwK`B_FbGoQh@uAx@cBl@aAt@aAlAqAtAkAl@a@v@c@x@]n@Wl@QjAWfCg@vGqAhCi@lA[tAe@p@W`Ae@dB}@zA}@`@UvGcEjHsEtEyCpGaEhDwB`CyAfBmA~@u@nAsAz@iA~AuC~@_C`@qANo@`@sBVoBJgBHiAVkHn@eNDiALaCPcEPmDTsEJuDDeDDyCCyCCwB?UI{DEeBE}BCcAA}@EoBCmBC}AEuBAkBI{EAICmB?IAo@Ai@Aw@AWAm@CkBCiBGqDAiAGuDAu@CoAEoBCmBEsCCmBA]CoBAOCiB?UEaCA[?_@IgD?I?OASCiAGwECaBE}AEwAI_BAYAM",
+      "distanceKm": 96.16,
+      "durationMinutes": 92
+    }
   }
 ]
