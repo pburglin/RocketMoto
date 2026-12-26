@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { ignBends } from '../src/data/ignBends.ts';
 import { formatDistance } from '../src/lib/geo.ts';
+import type { TechnicalSection } from '../src/lib/routeConfidence.ts';
 import { encodePolyline5 } from '../src/lib/polyline.ts';
 import {
   formatTechnicalFallbackSections,
@@ -231,7 +233,23 @@ const EXPECTED_UDOT_ENTRIES = [
   },
 ] as const;
 
-test('TECHNICAL_FALLBACK_DATA defines only the twenty-three expected public roads with distinct labels and no mileposts or difficulty', () => {
+const EXPECTED_IGN_IDS = [
+  '053966aa-8fbb-4fce-a1aa-b71d1c764f00',
+  '13fc232b-6c34-470d-9f02-d03d2026677f',
+  '285ac939-3939-41d2-a08f-3f67ca7d7467',
+  '3030a588-b48c-49bf-baae-19199e1aebc7',
+  '3405b3d8-bdb8-43e8-bda3-3a896f9f7600',
+  '4ed48587-4b51-428a-82a3-bfc7a679794d',
+  '577e28e0-0067-4e07-9073-5f6097bdfe66',
+  'bccf6ba5-5231-41ba-bbf8-8bf4f326ae13',
+  'c57a8368-a017-4da0-a210-85d56a71bd6d',
+  'e1136515-6d78-4d1a-af85-8819ba5f174a',
+  'ecef3784-cf70-4a5d-819e-8d2668428f65',
+  'f2734df6-0215-4df9-9757-225e94a40bab',
+  'fc6d2315-b8f0-4cda-88d0-39189f59be29',
+];
+
+test('TECHNICAL_FALLBACK_DATA defines only the thirty-six expected public roads with distinct labels and no mileposts or difficulty', () => {
   const routeIds = Object.keys(TECHNICAL_FALLBACK_DATA).sort();
   assert.deepEqual(
     routeIds,
@@ -240,6 +258,7 @@ test('TECHNICAL_FALLBACK_DATA defines only the twenty-three expected public road
       'bcaea0c6-8a5c-4d1f-ac91-4259731839cb',
       ...EXPECTED_ALL_ROADS_ENTRIES.map((e) => e.id),
       ...EXPECTED_NDOT_ENTRIES.map((e) => e.id),
+      ...EXPECTED_IGN_IDS,
       ...EXPECTED_UDOT_ENTRIES.map((e) => e.id),
     ].sort(),
   );
@@ -645,6 +664,7 @@ test('loadTechnicalFallback suppresses changed tracks and distance drift across 
     ...EXPECTED_ALL_ROADS_ENTRIES,
     ...EXPECTED_NDOT_ENTRIES,
     ...EXPECTED_UDOT_ENTRIES,
+    ...ignBends.map(({ id, distance }) => ({ id, reviewedDistanceKm: distance })),
   ]) {
     assert.equal(
       await loadTechnicalFallback(expected.id, SAMPLE_GEOMETRY, expected.reviewedDistanceKm, signal),
@@ -731,7 +751,7 @@ test('formatTechnicalFallbackSections formats forward and reversed offsets and u
       );
       for (let i = 0; i < expected.ranges.length; i += 1) {
         const [startKm, endKm] = expected.ranges[i];
-        const sec = forward.technicalSections[i];
+        const sec: TechnicalSection = forward.technicalSections[i];
         assert.match(
           sec.description ?? '',
           new RegExp(
@@ -757,7 +777,7 @@ test('formatTechnicalFallbackSections formats forward and reversed offsets and u
       const reversedRanges = [...expected.ranges].reverse();
       for (let i = 0; i < reversedRanges.length; i += 1) {
         const [startKm, endKm] = reversedRanges[i];
-        const sec = reversed.technicalSections[i];
+        const sec: TechnicalSection = reversed.technicalSections[i];
         assert.match(
           sec.description ?? '',
           new RegExp(
@@ -795,7 +815,7 @@ test('formatTechnicalFallbackSections formats forward and reversed offsets and u
       );
       for (let i = 0; i < expected.ranges.length; i += 1) {
         const [startKm, endKm] = expected.ranges[i];
-        const sec = forward.technicalSections[i];
+        const sec: TechnicalSection = forward.technicalSections[i];
         assert.match(
           sec.description ?? '',
           new RegExp(
@@ -821,7 +841,7 @@ test('formatTechnicalFallbackSections formats forward and reversed offsets and u
       const reversedRanges = [...expected.ranges].reverse();
       for (let i = 0; i < reversedRanges.length; i += 1) {
         const [startKm, endKm] = reversedRanges[i];
-        const sec = reversed.technicalSections[i];
+        const sec: TechnicalSection = reversed.technicalSections[i];
         assert.match(
           sec.description ?? '',
           new RegExp(
@@ -830,6 +850,51 @@ test('formatTechnicalFallbackSections formats forward and reversed offsets and u
         );
         assert.equal(sec.milepost, undefined);
         assert.equal(sec.difficulty, undefined);
+      }
+    }
+  }
+});
+
+test('IGN registers two measured bends per reviewed ride and mirrors offsets from either start', () => {
+  const source = 'https://www.data.gouv.fr/datasets/bd-topo-r';
+  assert.deepEqual(ignBends.map(({ id }) => id).sort(), EXPECTED_IGN_IDS);
+  for (const { id, title, hash, distance, sections } of ignBends) {
+    const entry = TECHNICAL_FALLBACK_DATA[id];
+    assert.ok(entry, title);
+    assert.equal(entry.hash, hash);
+    assert.equal(entry.reviewedDistanceKm, distance);
+    assert.equal(entry.sourceUrl, source);
+    assert.equal(sections.length, 2);
+    assert.equal(entry.sections.length, 2);
+    assert.ok(sections[0].endKm < sections[1].startKm);
+    for (const [index, bend] of sections.entries()) {
+      const registered = entry.sections[index];
+      assert.equal(registered.startKm, bend.startKm);
+      assert.equal(registered.endKm, bend.endKm);
+      assert.ok(0 <= bend.startKm && bend.startKm < bend.km);
+      assert.ok(bend.km < bend.endKm && bend.endKm <= distance);
+      assert.equal(bend.angle, Math.round(bend.trackTurn / 5) * 5);
+      assert.ok(Math.abs(bend.trackTurn - bend.roadTurn) <= 6);
+      assert.ok(bend.offsetM >= 0 && bend.offsetM <= 10);
+    }
+
+    for (const reversed of [false, true]) {
+      const ordered = reversed ? [...sections].reverse() : sections;
+      for (const unit of ['km', 'mi'] as const) {
+        const result = formatTechnicalFallbackSections(entry, distance, unit, reversed);
+        assert.ok(result, title);
+        assert.equal(result.technicalSourceUrl, source);
+        assert.equal(result.technicalSections.length, 2);
+        for (const [i, bend] of ordered.entries()) {
+          const section: TechnicalSection = result.technicalSections[i];
+          const start = reversed ? distance - bend.endKm : bend.startKm;
+          const end = reversed ? distance - bend.startKm : bend.endKm;
+          assert.equal(section.label, bend.label);
+          const text = section.description ?? '';
+          assert.ok(text.startsWith(`Est. ${formatDistance(start, unit)}–${formatDistance(end, unit)} from current start.`), text);
+          assert.ok(text.includes(`${bend.angle}°`), text);
+          assert.equal(/winter closure/i.test(text), bend.winter, bend.label);
+        }
       }
     }
   }

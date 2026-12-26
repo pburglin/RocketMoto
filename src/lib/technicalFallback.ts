@@ -1,3 +1,4 @@
+import { ignBends } from '../data/ignBends.ts';
 import { formatDistance } from './geo.ts';
 import { encodePolyline5 } from './polyline.ts';
 import { isValidLatLng, sanitizeHttpsUrl, type TechnicalSection } from './routeConfidence.ts';
@@ -40,6 +41,22 @@ export interface ResolvedTechnicalFallback {
 }
 
 export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
+  ...Object.fromEntries(ignBends.map(({ id, hash, distance, sections }) => [
+    id,
+    {
+      hash,
+      reviewedDistanceKm: distance,
+      sourceUrl: 'https://www.data.gouv.fr/datasets/bd-topo-r',
+      sections: sections.map(({ label, startKm, endKm, angle, winter }) => ({
+        id: `ign-${id}-${Math.round(startKm * 1000)}`,
+        label,
+        startKm,
+        endKm,
+        description: `The road changes direction by about ${angle}° here.` +
+          (winter ? ' IGN records a seasonal winter closure. Check current restrictions.' : ''),
+      })),
+    },
+  ])),
   'af7a1540-5980-4676-a2be-c293038b7706': {
     reviewedDistanceKm: 27.374,
     hash: '2ef1be427acefcf5ebcd6f39f48f48c9baeffcfae6cd6b0ed259971eeac4a340',
@@ -682,7 +699,7 @@ export async function resolveTechnicalFallback(
 }
 
 /**
- * Loads derived read-only technical section fallback data for the 23 known public routes.
+ * Loads derived read-only technical section fallback data for reviewed public routes.
  * Performs no external network requests and keeps unknown/private route IDs local.
  * Fails closed to null when unavailable, missing, stale, invalid, or aborted.
  */

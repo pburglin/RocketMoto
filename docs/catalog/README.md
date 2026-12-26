@@ -940,3 +940,28 @@ Six profiles use 1,000 road elevation estimates from [© IGN BD TOPO](https://ww
 3. Reject offsets above 25 m, missing heights and absolute adjacent changes above 15% of spacing. Retain only complete profiles passing reviewTerrainProfile. Bind the samples to the encoded track hash and tag ign-bdtopo. The app and reconciliation check coordinates against a metropolitan France bounding box, including Corsica. A changed track suppresses the estimate.
 
 Withheld Annecy, Cap Corse, Bavella, Nesque, both Grandes Alpes sections and Aubisque for missing or distant matches. Piana reached 16% and was also withheld.
+
+### French bend and winter review · December 25, 2026
+
+[IGN BD TOPO](https://www.data.gouv.fr/datasets/bd-topo-r) via Géoplateforme WFS BDTOPO_V3:troncon_de_route, December 2026, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). See [matched features](../../src/data/ignBends.ts).
+
+Compare track and named in-service, freely accessible, non-private road bends using headings 60 m either side. Require turns from 85° to under 176°, centers under 10 m apart and turn estimates within 8°. Prioritize seasonal restrictions then larger turns, separating selections by at least 3 km. Round angles to 5° and windows of ±180 m to tenths of a kilometer. Gorges de la Bourne had no qualifying match.
+
+Sample each track every 20 m. Count samples beyond 20 m of an eligible road and nearby matches without Double sens separately. Junctions and roundabouts can affect matches. These flags cannot establish legal travel direction or current access. A dash means no winter record identified in this check.
+
+| Ride | Samples | Beyond 20 m | Other direction codes | Winter inventory |
+|---|---:|---:|---:|---|
+| Col de la Madeleine (Aigueblanche to La Chambre) | 2511 | 0 | 19 | D213 [{"cycle": "Hiver"}] |
+| Lac d'Annecy & Col de la Forclaz | 1717 | 68 | 156 | — |
+| Corniche des Cevennes (Saint-Jean-du-Gard to Florac) | 3037 | 2 | 52 | — |
+| Gorges de la Bourne (Pont-en-Royans to Villard-de-Lans) | 1271 | 0 | 32 | — |
+| Cap Corse (Corsica) | 6165 | 19 | 85 | — |
+| Col de Bavella (Corsica) | 1995 | 4 | 8 | — |
+| Combe Laval & Vercors Balcony Roads | 1605 | 0 | 1 | — |
+| Col de la Bonette (Cime de la Bonette) | 2489 | 0 | 10 | null [{"cycle": "Hiver"}], M2205 [{"cycle": "Hiver"}] |
+| Gorges de la Nesque & Mont Ventoux | 3941 | 186 | 29 | D974 [{"fin": "30 avril", "cycle": "annuel", "debut": "15 novembre", "periode": "Fermeture hivernale"}] |
+| Route des Grandes Alpes (South: Briancon to Menton) | 13304 | 59 | 355 | D902 [{"cycle": "Hiver"}], null [{"cycle": "Hiver"}], M2205 [{"cycle": "Hiver"}] |
+| Calanques de Piana (Corsica West Coast) | 2035 | 1 | 6 | — |
+| Col de Peyresourde (Bagneres-de-Luchon to Loudenvielle) | 1488 | 0 | 30 | — |
+| Col d'Aubisque & Cirque du Litor | 2542 | 15 | 79 | D918 [{"cycle": "Hiver"}] |
+| Route des Grandes Alpes (North: Thonon to Briancon) | 17537 | 3542 | 813 | D1090 [{"cycle": "Hiver"}], D902 [{"cycle": "Hiver"}] |
