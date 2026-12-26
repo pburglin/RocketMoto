@@ -189,6 +189,8 @@ const expectedBatches = {
   'washington-sr14.json': { routes: 1, photos: 2, tags: 3 },
   'oregon-or34.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-us60-east.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-tonalea.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-mesa.json': { routes: 1, photos: 2, tags: 3 },
   'oregon-us101.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-echo-cliffs.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },

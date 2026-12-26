@@ -104,6 +104,9 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.hdforums.com/forum/road-trips/1453638-3-20-to-yuma.html',
   // Reviewed PNW Moto motorcycle trip report covering Arizona (2015).
   'https://pnwmoto.com/t/so-i-went-to-arizona-last-summer-2015.179/',
+  // Reviewed US 160 through Tuba City and SR 87 north from Winslow.
+  'https://www.harley-davidson.com/us/en/content/stories/grand-canyon-monument-valley-zion-motorcycle-ride.html',
+  'https://pillionpapers.blogspot.com/2018/07/cross-country-bmw-motorcycle-trip-begins.html',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

@@ -418,3 +418,16 @@ test('only the reviewed REVER itinerary supplies Seven Springs motorcycle eviden
     assert.equal(check(['https://www.youtube.com/watch?v=zIourV0aC80']), false);
   }
 });
+
+test('both catalog checks restrict northern Arizona ride reports to reviewed articles', () => {
+  for (const url of [
+    'https://www.harley-davidson.com/us/en/content/stories/grand-canyon-monument-valley-zion-motorcycle-ride.html',
+    'https://pillionpapers.blogspot.com/2018/07/cross-country-bmw-motorcycle-trip-begins.html',
+  ]) {
+    for (const check of [hasRiderSource, hasValidatorRiderSource]) {
+      assert.equal(check([url]), true);
+      assert.equal(check([new URL('other.html', url).href]), false);
+      assert.equal(check([url + '?other']), false);
+    }
+  }
+});
