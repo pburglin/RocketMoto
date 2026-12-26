@@ -32,3 +32,12 @@ The OSRM driving profile modeled every leg at 15 km/h for a 600-minute total. [B
 | 125 | 329 | 94 | 1333 | 0.75 |
 
 For a draft declaring timing.provider as valhalla, retain timing.osrmMinutes. Run scripts/catalog-validate-candidates.mjs with --live-commons --live-osrm --live-valhalla against a complete index before import. The extra lookup sends the same public road pins to the [Valhalla server](https://valhalla.openstreetmap.de/). Use only on individually reviewed paved routes. The original distance, polyline, OSRM minutes and normal checks must still match. Require the same ordered vertices within 10 m, leg ends within 15 m, length within 1%, consistent totals and no time restriction, ferry or toll flags. Reject corrections unless the original model averages below 30 km/h and at least twice the replacement duration. Reject a replacement exceeding 110 km/h average. No automatic timing changes to user routes.
+
+## Follow-up time checks
+
+Screening 472 public rides for paved routes longer than 25 km averaging under 30 km/h left seven. Check the route type, road conditions, urban traffic, duplicate geometry and source before considering any timing change. Slow averages alone do not establish errors.
+
+- Tazekka National Park, Ait Benhaddou and Tanger Med to Fnideq in Morocco
+- Evo Triangle and A487 Machynlleth to Dolgellau in Wales
+- Bandung to Subang via Lembang in Indonesia
+- Highway of Legends in Colorado
