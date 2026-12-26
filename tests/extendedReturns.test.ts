@@ -6,6 +6,7 @@ interface ExtendedReturnFixture {
   title: string;
   id: string;
   reviewedAt?: string;
+  alternative?: 'evoTriangle';
   sourceCount?: number;
   landmarks?: readonly string[];
   pins: readonly { lat: number; lng: number }[];
@@ -27,6 +28,7 @@ const EXTENDED_RETURNS: readonly ExtendedReturnFixture[] = [
   },
   {
     title: 'Evo Triangle (North Wales)',
+    alternative: 'evoTriangle',
     id: '3bb578be-2d0b-4d08-8584-5638469af958',
     pins: [
       { lat: 53.0258, lng: -3.5535 },
@@ -112,7 +114,7 @@ test('Extended return advisories match exact id, title, and pins in both directi
 
       assert.ok(guidance, `Expected guidance for ${ride.title}`);
       assert.equal(guidance.reviewedAt, ride.reviewedAt ?? REVIEWED_AT, `${ride.title} reviewedAt mismatch`);
-      assert.equal(guidance.alternative, undefined, `${ride.title} must not attach an alternative geometry`);
+      assert.equal(guidance.alternative, ride.alternative, `${ride.title} preview mismatch`);
 
       assert.ok(
         guidance.text.includes('returns to the same junction'),

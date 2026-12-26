@@ -1,6 +1,7 @@
 import { useId, useMemo } from 'react';
 import { AlertTriangle, Download, ExternalLink } from 'lucide-react';
 import { RouteMap } from './RouteMap';
+import evoTriangleRaw from '../data/evoTriangle.json';
 import burrTrailRaw from '../data/burrTrail.json';
 import poudreRaw from '../data/poudre.json';
 import tamiamiRaw from '../data/tamiami.json';
@@ -14,7 +15,7 @@ import {
 } from '../lib/trailFidelity';
 import type { DistanceUnit, LatLng } from '../types';
 
-export type AlternativePreviewId = 'tamiami' | 'poudre' | 'burrTrail';
+export type AlternativePreviewId = 'tamiami' | 'poudre' | 'burrTrail' | 'evoTriangle';
 
 interface AlternativeDirectionData {
   waypoints: LatLng[];
@@ -101,6 +102,25 @@ const ALTERNATIVE_CONFIGS: Record<AlternativePreviewId, AlternativeConfig> = {
       accessNote:
         'Ends on CO 14 just west of US 287. The Fort Collins approach is excluded. Check COtrip, weather, and winter restrictions before riding.',
       gpxFilename: 'co-14-poudre-canyon-alternative-walden-to-us-287',
+    },
+  },
+  evoTriangle: {
+    heading: 'Closed Evo Triangle loop',
+    downloadLabel: 'Download loop GPX',
+    warningLead: 'Use the loop GPX below to return to Cerrigydrudion. The main planner and offline package keep the original open track.',
+    sourceCredit: { label: 'Welsh Government road safety', url: 'https://www.gov.wales/safety-improvements-evo-triangle' },
+    dataset: evoTriangleRaw as AlternativeDataset,
+    forward: {
+      directionLabel: 'Clockwise from Cerrigydrudion',
+      corridor: 'A5 west, A543 northeast and B4501 south',
+      accessNote: 'Follow Ffordd Tan Lan back to the A5. Check closures and observe posted limits.',
+      gpxFilename: 'evo-triangle-loop-clockwise',
+    },
+    reverse: {
+      directionLabel: 'Counterclockwise from Cerrigydrudion',
+      corridor: 'Ffordd Tan Lan, B4501 north, A543 southwest and A5 east',
+      accessNote: 'Follow signs through the village. Check closures and observe posted limits.',
+      gpxFilename: 'evo-triangle-loop-counterclockwise',
     },
   },
   burrTrail: {

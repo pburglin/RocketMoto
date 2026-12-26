@@ -455,3 +455,25 @@ Both saved polyline5 strings matched OSRM driving with all three original pins, 
 - [Machynlleth to Dolgellau](https://rocketmoto.us/routes/cc03dd1c-c946-44cc-a714-758421619b03) runs 35,479.2 m. The middle pin snaps 27.39 m away on an unnamed road. The track leaves and rejoins [the A487](https://www.openstreetmap.org/?mlat=52.66805&mlon=-3.86818#map=16/52.66805/-3.86818). Both the original and the endpoint-only result (26,845.1 m) include B4405 and A470.
 
 No access, road surface or author intent established by routing. Display the return warning only for matching IDs, titles and pin sequences in either direction.
+
+## Seven slow estimates and the Evo Triangle loop · December 25, 2026 (Arizona)
+
+All seven public listings agree with their road cache times and distances. The independent Valhalla check used the original ordered waypoints and auto costing. No replacement qualified. Keep the existing estimates. These comparisons cannot establish current access or actual trip time.
+
+| Ride | Saved km / minutes | Comparison km / minutes | First failed check |
+|---|---|---|---|
+| A487 | 35.48 / 77 | 33.892 / 111 | Break offset up to 27 m |
+| Ounila Valley | 70.52 / 201 | 62.236 / 206 | Break offset up to 54 m |
+| Bandung | 86.73 / 189 | 82.093 / 229 | Break offset up to 63 m |
+| Evo Triangle | 49.43 / 147 | 46.133 / 115 | Break offset up to 116 m |
+| Highway of Legends | 106.50 / 214 | 109.325 / 89 | Time restriction signal |
+| Tanger Med | 32.83 / 77 | 34.704 / 66 | Break offset up to 219 m |
+| Tazekka | 54.78 / 112 | 47.559 / 116 | Break offset up to 204 m |
+
+Offsets rounded to the nearest metre. The time restriction signal concerns the comparison trip only. No closure inferred.
+
+### Closed Evo Triangle preview
+
+The [saved ride](https://rocketmoto.us/routes/3bb578be-2d0b-4d08-8584-5638469af958) keeps its B4501 retrace and distinct finish. Use the [separate track](../src/data/evoTriangle.json) for the [A5, A543 and B4501 circuit](https://www.drivingroads.co.uk/evo-triangle/) also described in a [motorcycle guide](https://www.rideholloway.com/scenic-roads/evo-triangle.html). Review [Welsh Government safety guidance](https://www.gov.wales/safety-improvements-evo-triangle). The A5 junction with Ffordd Tan Lan identifies the start and finish, without a parking claim.
+
+Discarded the first draft because two misplaced pins routed onto side roads. OSRM driving with the seven final pins and full geometry returned 33,141.4 m in each direction. All 842 vertices reverse exactly, with only the first and last repeated. No U-turn maneuvers. The village connection includes 203.2 m of Ffordd Tan Lan and a short B5105 reference on the northbound approach. The two Google Maps links share a handoff pin and may recalculate. The loop GPX is independent of the main planner and offline downloads.

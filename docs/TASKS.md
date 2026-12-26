@@ -4,6 +4,9 @@
 
 Work top to bottom within each priority. Keep IDs stable when reordering. Update this file at handoff, review, release or blockage. Unchecked means queued unless marked in progress, in review or blocked. Record the next action and evidence beside each active ID. Check off only after verification. Keep a dated completion history.
 
+## Delivery review · 2026-12-26
+- RM-003/107. [Evo Triangle loop and seven timing checks](road-evidence.md#closed-evo-triangle-preview). Preserve all seven estimates and original tracks. Separate closed loop passed Chrome and WebKit locally in both directions. 1,123 tests and typecheck passed. Verify live links and GPX.
+
 ## Delivery review · 2026-12-25
 - RM-001/003/107. [CO 141 and three time corrections](catalog/research/colorado-passes.md#unaweep-canyon-and-timing-review) passed 1,122 tests, typecheck, Chrome and WebKit local checks, backup and separate rollback trials. Main 49b3b29, Netlify 6b2f64b7a9343bdc1bc6c861. Live Chrome and WebKit confirmed matching card and detail times on all four plus maps, GPX both ways and both credits on CO 141. 472 distinct public rides, 113 authorized additions with 196 photos. Surface 343, difficulty 302, elevation 325, direction 70, breakdown 67, technical sections 49. Review remaining slow travel estimates individually.
 - RM-301. Signed-in account menu opens Offline content at /offline.html#downloads. Shared Ride Mode page manages browser-local packages without a second cache. Supports GPX, route links, storage summary, removal confirmation and failed deletions. 1,112 tests and typecheck passed. Main af2ce80, Netlify 6b2f62d151bcaf6d6c5f094e. Local signed-in demo menu passed Chrome and WebKit at 390 and 1366 px with local server stopped for reload. Live isolated Chrome 1366 and WebKit 390 opened the direct link and verified disconnected reload, Seven Springs GPX (1,868 points), Ride Mode, cancel, deletion and empty reload. No authenticated production session used.

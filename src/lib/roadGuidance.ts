@@ -5,7 +5,7 @@ import { waypointsMatchExact } from './polyline.ts';
 
 export interface RoadGuidance {
   hideReviewedPins?: boolean;
-  alternative?: 'tamiami' | 'poudre' | 'burrTrail';
+  alternative?: 'tamiami' | 'poudre' | 'burrTrail' | 'evoTriangle';
   reviewedAt: string;
   text: string;
   sources: readonly { label: string; url: string }[];
@@ -241,6 +241,7 @@ const tazekkaNationalPark: RoadGuidance = {
 };
 
 const evoTriangle: RoadGuidance = {
+  alternative: 'evoTriangle',
   reviewedAt: '2026-12-25T22:42:00Z',
   text: 'This ride is not a closed loop. It doubles back on B4501 and returns to the same junction. Check road access and plan fuel through to the separate finish.',
   sources: [
