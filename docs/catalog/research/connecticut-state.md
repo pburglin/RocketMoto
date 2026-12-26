@@ -64,3 +64,11 @@ The six rider guides above identify paved roads. Compare the 2025 CTDOT state li
 CT 169, 198, 109 and 4 reverse exactly. The six terrain profiles in table order contain 190, 104, 92, 81, 149 and 86 samples. Neither the photos nor the elevation models establish current road conditions.
 
 The six CT 109 and four CT 97 bend matches all fell within 51 m of mapped junctions. No other bends matched both directions and CTDOT. Omit technical sections for this batch.
+
+### Northern corridor and local roads
+
+The three New England Riders guides above list paved surfaces. Used [CTDOT state routes](https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0) and [local roads](https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/1) for the 2025 alignment comparisons. No U-turns or forward overlap flags against 513 tracks. None has evidence for exact surface percentages.
+
+- Quinebaug to Ellington, 49.77 km. The guide title omits the 3.67 km [CT 171 connector](https://corcohighways.org/?p=9923208) between CT 197 and CT 190. Keep Bigelow Hollow Road, then CT 190 to Stafford Springs and CT 140 to CT 83. Maximum offsets 13.84 m forward and 11.84 m back. Separate return for the Stafford Springs roundabout. Terrain profile contains 201 samples.
+- Redding to Weston, 15.19 km. CTDOT confirms Umpawaug Road spelling. Stay on CT 53 and Valley Forge Road to the Lyons Plain junction. No reservoir access tracks. Maximum offset 3.51 m, exact return and 62 terrain samples.
+- Westbrook to Killingworth, 11.53 km. Include Kelseytown Road and Kelseytown Bridge Road between Chittenden Hill and Iron Works. The initial route left Roast Meat Hill for CT 80 and CT 81, departing by 1.45 km. Retain the pin north of CT 80. Maximum revised offset 3.43 m, exact return and 48 terrain samples. Both photos depict nearby landmarks off the track.

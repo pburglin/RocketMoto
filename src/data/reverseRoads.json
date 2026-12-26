@@ -2738,5 +2738,50 @@
       "distanceKm": 21.21,
       "durationMinutes": 23
     }
+  },
+  {
+    "title": "Quinebaug to Ellington via Stafford Springs",
+    "waypoints": [
+      {
+        "lat": 42.023995,
+        "lng": -71.950144
+      },
+      {
+        "lat": 41.984518,
+        "lng": -72.116339
+      },
+      {
+        "lat": 41.953089,
+        "lng": -72.307476
+      },
+      {
+        "lat": 41.911046,
+        "lng": -72.45448
+      }
+    ],
+    "hash": "5d2aa404f6bf6972f7d92bd4d1e8eabf1fe2dd5a006a160084702767ddf2c9ce",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 41.911046,
+          "lng": -72.45448
+        },
+        {
+          "lat": 41.953089,
+          "lng": -72.307476
+        },
+        {
+          "lat": 41.984518,
+          "lng": -72.116339
+        },
+        {
+          "lat": 42.023995,
+          "lng": -71.950144
+        }
+      ],
+      "polyline": "awx~FngfyLB?Ck@AYAYGuBC_AM}CMyEEeASiGK{CKmD?KEw@EiBAYAIC_AGcBCeAGuAEw@IkAEq@AM{@yLWqDyA{SS}CI{@KaAQ{@Qu@Uq@Um@}C_HSm@Ow@K{@KsDGiCCe@AMIaAQeAWoAUw@Qc@Qc@We@e@u@_@g@cCuC[i@Us@Os@Is@Eo@Gy@Ky@Mk@Oc@Yc@[c@k@o@o@w@c@q@e@cAUq@Ww@GS}@qCGMK_@o@sBq@yB_@{AWsAOmA?CC[Ec@Ci@I}AAiDBoBLcBZyBj@uDDU`@kCPcBDeA@gBMuBYiBYeAK[GQeA{CmBiFCI{@_C}AoEa@oA]mACKUmAYmCm@{HESM{@[oAYq@k@oAmAoBeAiBUk@Ww@EIc@iBeBkHu@iCiAcDAGSi@kAiDIOiAgDISoAwD[iAEQIo@E[OmBSoCc@wGMoAOaAQy@Sw@m@wA}@cCa@yAW_AaF{Qm@aCm@cCcAmEQo@Qo@c@yAOk@e@kAy@qAw@cAOUOUSa@Ma@EQ_@qA]sAK_ACs@DqB?Q@UFmD?CBeA@y@@S?Y@WB_CBuDBmB?W?A@eA?{@@eA?A@aBHeLD{EDiEDyCCqDKoHOsJK}GQcMEuAGm@MuAe@kDG]yAeKGg@OkA[eCOmAQo@[{@y@iBiBmEcBgESg@KWY{@Oe@Mq@Ki@_@qBUoAy@{Fm@kDE]Ig@Ek@Am@Hs@`@{D@q@C[CQWq@c@s@gBiCgCwDs@sAmAgCO]aB}Cq@kA{@_B[g@]g@yBwAwCmBmB_BAACC_@[yCsCyC}CqC{Cg@a@IGkA{@qAm@yBu@k@Yc@YCC[]eAsAe@k@YWWQa@M_@Ia@CgBCc@IIESIWYUk@M[Wu@a@kAq@_BaAoBc@k@m@e@gBqAsA_AiAcAe@i@kA{AOQYUc@SwAYo@Mk@YQUAAi@{@k@iAOc@EOAKCIAIAGAE?CAIAKAMAOAMAi@?E?I?E?E@M@W@O?Q?K@KAG?E?E?GAOCUCQMu@EUEYGWCYCQAUAKU_EAYAWAYAW?YAY?W@Q@c@BaAD_A@W?W@[?[?m@@o@?m@?o@?i@?M?K?M?I@K?Q@G?G@G?E?A@G@I@G@E@G@E@G`@}AJ_@Lg@H_@H]Lc@d@kBRo@J_@FODQHQFOFMFMFMJSR[Va@JQHMLSBGBIDIDI@IBKFY@OBOJqABS@QBWDk@BU@Q@K?O@W@K?E?GDk@@K?I?G?G?IAGAK?EEe@CSAK?GAG?E?E?G?G?G?G?K@K@e@@Q?G?I?K?G?G?IAM?MCMAIAGCIAEEGIKEE[[GGCCCCCCACCCCCCGKQ[m@GMEIKUEIEICGAGCGEKEOCOIYGUAGCGCKGMA@A@E@C@_@FE@E@G@EBC?@CBG@GBE@I@G@K@I?I@M?Q?G?C?C?GAIAOAQAK?CAOa@gF?IKqACi@C]C]AUASAe@Ce@A[AQAQAUAUCSAQAOG{@??B?@?@A@??A@A@C?A?A?C?A?C?AAA?A?AAAA?AAA?AAA?MGOGICA?M@AWAQAOAICGAC?AGQC[Eo@?GAE?EAI?A?MAMAe@ASAE?EAE?EAEAEAG??CIACm@eBCICI??CGCK?AEMCMEOCMCOESCUAKAK?AAM?MAKAQ?OA[?k@AY?w@AW?G?G?EAIAKASAK?GAECMCOEWMg@I]CKQm@EMM_@Oc@[cAQe@m@iBCGe@wA]eAUs@Qi@Oe@EQGYIWIa@UiACUEUIc@Ks@Ik@Gq@Gm@Gw@Cm@CU?SCk@EsA@yD?}@AMAg@C_@?OIc@AKSs@_@cAa@iA]_AOy@CaA@w@Fk@Lg@bAiDZeAb@wAf@cBTaApCeL^{AfAiEl@}Br@qCDQ~@eD~ByItAqFTy@x@cDnAaFZmAh@wBH[Z_ABIRg@Xi@X{@Lu@@s@Am@K{@Qo@Si@[e@_@c@c@_@o@i@KI_Aw@YUgAiAs@{@S_@_@o@oEwHgDsFQYiAsB[k@cAgCm@kBGSQk@kAmEUu@WaAW}@YaA{@wCw@_COa@i@{AmBwE}AsDuAcD{@oBc@cAaA_Cq@aBiAiCM[Ys@}@uBk@wAY{@Oi@IYI_@Ko@E[Ga@KkAEu@Ao@As@?a@?U?g@B{F@]@}ADuGBsF@uDBkFBoE@_A@o@LoCPkBLkAv@sGr@eGf@kE\\}CBW@W@Y@_@?_@?[AYCa@AWCWCYCUEWEWEUI]K[Uu@[}@mBuF[aA[cAK[I[Os@Mq@Kq@Gc@Gc@Iq@Eg@Ci@C[Cm@AU?WA_@?c@@g@?W?G@S@[F{ADq@JiBRgENsDHoADm@Ds@Fc@D]D]F_@Ha@Jo@Hc@Fc@Dc@Be@BU?U@Q?Q?SAUAc@Ao@AWAICk@C]E_@Ec@Gg@k@cESuAIe@Ic@Gc@Kc@Kc@_@uAc@gBU_AI[G]Ii@Ge@Ee@C_@A_@A_@?e@AsAAqBCqBAkAA[AiAAm@?m@@s@@eB@cBD{C@gABqAByB@m@?o@?QAQAYCWEWEWEYI[K[IWO[Q]_@s@Yk@[k@[i@o@kA[i@Yk@KUKWIUIYWaAI]I]K]Oe@Oa@O_@S_@Ua@Yc@o@}@g@s@oAkBc@o@c@k@y@cAeAsAo@y@k@s@g@o@e@q@Ya@Wc@S[MUKWYk@Um@s@gBQe@y@wBUi@MYOWOSOS_@c@mAyAqA}Ai@o@i@m@UWU[MQMQGMIQIQQc@aAkCUg@sBkFo@eBm@aBc@wAaAyD_AcEKa@CKCUEYEWAOC_@GmAIgBKsCCe@Ck@CYC[E]Ii@G]G[K[K]GOQa@KWQYQWU]SUWWYYKIYS]U_@UmAg@{A]{A[s@Wi@[{@s@y@w@yCwCiFqFwCyC}A}A}CcDsAuAEGQS{@}@ECEGWY{@aAo@eAiAaCM[g@iAaAqBuAwCgB_E[m@Ww@]yAIu@GoACqJA}@CuBCaBIeAM{@[kAiGgNmAoCEICIISa@}@Ys@e@o@k@k@GGwAoAu@m@e@c@QQ[]yA_BsB_Cu@w@s@w@e@g@Le@Hm@Fc@FaADmAAeAKiAM}@Qs@e@uAs@qBYy@W}@UaAKu@Ky@I_A?AAiBFiALs@Tq@^g@hBeBb@i@Vk@VaALkADeAAk@?k@CgDFkAZcCbBiNVwBZeDLkB\\}F@MP_CJg@Hi@VkAj@iB^wAFy@BiAG}@OqA_@aDEgABwAPwBp@eFTcB|@qGZ{B@OBUFy@?U@i@?_@CeCAgB?k@@g@Bc@F_@FYPe@P]zBmD`BwBNMd@_@bCmBdDiCf@a@v@w@n@w@DGl@u@z@eA??r@}@fAaBp@yAZu@^gAlAyFjAcGK}@[iBSwBIuAKcBUoDQ{C?U?]J_ATiB`@aDHy@Bi@?W?SC_@SoBGk@?CCi@A_@?[Bs@B{@Fg@Lm@`@wBrA{KRkBBg@@[?YE_@GYGSKWWc@]k@U_@Wg@O_@a@qAo@sB_@sAGYG[CSEk@E_AMoDCcCAo@@g@Bs@Bo@Dm@Fq@Hg@Lc@Rs@Ra@Re@Ni@PgAHu@DeALyEFuBDoB@UB]B_@Dc@DURoAx@_Fj@uDFg@@EBY@IJaAN}BHw@Z_BTuALu@L{@Hk@DOT_B`@kC?EHk@j@{DBUDWT{AXuANe@Vq@\\u@`@y@\\_A\\aARq@lAgEl@mBRq@Ne@j@aCDM`@iABGdCsE^o@jCsE|ByCV]fAwAtC{C`BkBX]pCaDl@{@\\g@xAoCfAcDdA}DhBwH~@}EbDqOzAgHNu@Lc@HYBIRe@Te@f@_A^m@~AuBPYFKXg@BKXs@DKDKBKJ[Pu@Nk@Lk@Lm@DW@KBK@ID]Fe@De@Di@LaDGeDUqCE_@_@oBi@eBcAoC]y@yJiVIU_CeGQk@yAaEg@{Aw@wBuA}DCG{@iCu@mCYsAmAsFIU[oA_AsDa@wAa@yA_@kAWu@a@}@uAaC[k@qBiDgAgBm@oAq@}AuAuDo@oBU}@a@}AQy@i@{Ci@qCe@oCKc@WoBa@aFMoAUu@cAaCUu@Ko@G}@JeBBy@As@Ec@Ko@Wk@Wc@a@_@y@s@k@m@gAmA_B}BiAoBqBsDoAoBg@o@i@e@SOe@]k@]qBcAwBgA}C}@{Ag@uB_AmAk@cAe@s@Uq@S[Gs@Me@I_Dg@u@OSG_@Me@[s@q@k@cASq@Kk@MyAAMIwAW}DGq@WwCQkBG{@C]?g@?[Bk@Hm@ZmAFQT{@P_ADi@@k@CkBU}F?cBNcCXaF\\qGLmEHuDLyCl@eLEoAM}@_@iB]y@]o@gB_Cc@e@c@u@e@cA_@_A_@kAUw@Os@M}@OiAIu@Ka@Qk@g@qAk@mAQUSYm@}@qAyBQY_@q@c@aAIUM_@Mc@[cBu@mEACEWUcAg@mBi@_BGQkAsDc@oAQa@Ya@g@g@mA_A_@a@_@k@Se@Ym@{@iBKWw@_B_@u@qCeGcAwBsCyGgAaCaA}BcAcCo@}AWm@m@_BaBaEe@_AEICG_A_BcEgHcBeCOWO[k@qAa@cAc@k@i@c@{@w@{@m@gD{BgBeAm@_@}CgBoAw@_F}DkA}@mAw@e@Wa@O{Aa@y@Wm@WYWu@o@{AwAw@w@WQWQiAc@eBu@gCkA_Ao@cB}AQQKQKUGUCQASAUDWFYPe@Zu@Vm@HYDUBS@YA]Gk@Mu@Kg@[mBq@qDW{@c@{@m@s@eEyDqCuB{@q@u@k@_As@s@k@k@e@e@e@_@i@[m@[u@iC_GGKMYiCcGUi@GOo@yAMWIY@C",
+      "distanceKm": 49.78,
+      "durationMinutes": 55
+    }
   }
 ]

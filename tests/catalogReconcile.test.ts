@@ -416,6 +416,9 @@ test('only the reviewed REVER itinerary supplies Seven Springs motorcycle eviden
     assert.equal(check(['https://www.rever.co/article/phoenix-motorcycle-rides']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-45-lake-waramaug/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-77/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-197-ct-190-ct-140/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/ct-53-valley-forge-rd/']), true);
+    assert.equal(check(['https://www.newenglandriders.org/route/chittenden-hill-rd-iron-works-rd-roast-meat-hill-rd/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-169/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-198/']), true);
     assert.equal(check(['https://www.newenglandriders.org/route/ct-109/']), true);

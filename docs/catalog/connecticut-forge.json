@@ -1,0 +1,352 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "CT 53 and Valley Forge Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Redding to Weston via Valley Forge Road",
+    "start": {
+      "lat": 41.320702,
+      "lng": -73.424067
+    },
+    "via": [
+      {
+        "lat": 41.259136,
+        "lng": -73.37434
+      }
+    ],
+    "end": {
+      "lat": 41.224143,
+      "lng": -73.346404
+    },
+    "description": "Follow CT 53 south from Umpawaug Road through the wooded hills of Redding. Turn onto Valley Forge Road for the run along Saugatuck Reservoir.",
+    "accessNote": "Stay on the public roads. The reservoir photos show the landscape and do not indicate public access to the dam or shoreline. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/ct-53-valley-forge-rd/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/1",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "Saugatuck Reservoir.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Saugatuck_Reservoir.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Saugatuck_Reservoir.jpg",
+        "attribution": "Benjamin Carter",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Saugatuck Reservoir from above — Benjamin Carter, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "Saugatuck spillway 107.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Saugatuck_spillway_107.JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Saugatuck_spillway_107.JPG",
+        "attribution": "Pedro Xing",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "order": 1,
+        "caption": "Saugatuck spillway — Pedro Xing, Wikimedia Commons • CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+      }
+    ],
+    "distanceKm": 15.19,
+    "durationMinutes": 21,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "kme{Flsc_MXK@?NGn@WlAg@hGiCjAm@bAi@xBqA`CuABAl@_@hAq@`BeA^UdAw@NMbAw@dBsAtBcBtAeANKzBeBPM~@{@l@o@b@w@Tm@HSLe@J[r@_D^gBDQRiAF_@LmAJuAToFFw@Jm@No@Ri@Tc@Xc@`@a@dByAb@g@Xg@Xi@Rk@Pm@pIe\\Pm@J_@J[N[Xk@Zc@^g@b@c@dA}@TSLM@?FGzCkCxAoApDaD@?|@y@XQVOd@SDAj@Ob@E\\C`@Ad@AlCAhACVAZEdAYtA]HE^MTMXSVU^e@t@kA`@q@b@q@h@m@z@cA~BkC`DoDVYbBeBNMd@c@b@]\\W^SZONGtBgAd@OVIn@OT_@TIRIVKTKf@]TMXOTMNEDAHCREHAJAH@N@NDLDZP`@XLHF@HDJ?H?JAHCFEFEHGJMJO`@m@Ta@NYP_@HQDQBQ@M@O?OAMAMG][aBCKCMAM?M?O?OBSBSDOBKFKHIFIJGDA@CDABAFCJAL?Z@l@BP@L?HALANENELEHGHEHIJKJMXi@JQFSTm@Re@Rg@JYHSDQJa@Dc@N{AFc@F]J[DKFKHGFGRINCLCx@ETETIRIPKRUBDDFTXVZTT\\VXPXHZJ^F^Dx@@rADT?TA`@KRINMVURWJOHOFODOLi@TaBDYHa@H]FWH_@HYHUHUHWd@oARc@j@eAb@o@~@kAn@w@pEsF^g@t@sA^w@l@oAh@cAT_@VWVSNK^Qf@SfAa@bG{Bb@QVIRGRGTEPCZCTAV?V@P@PBPBVHXHXJPHNHRNRNRPZXLPV\\PXV^RTJLNNNJJHLHTLPDPFRDRBN@R@N?PANAVEd@Kx@SzEwAfD_AnA_@VKVMXSRMLOLMLSVe@|FiMFOFOBKFQDY@O@Q@e@?_@?W@OBODUDSHSFMHMNSPQjCsBXQRQVOPIRGTGXEXCnCEx@?d@BX?n@Dj@Bb@@T?hBIr@ANAR?P@P@T@RDF@bARL@PBT@V@Z?p@@X@X@v@BpAJx@Fn@@Z@j@@R@D?AU?G@G@IN{@Nk@Pq@BODSBQ@M@Q?M?O?SAOCUCQEW]oAW}@GWQk@KYCKGSMYGQKSWe@UYMOOSe@a@QOMKIIGGIKIKGKKQIOIQEMGSSm@Ma@ESKc@CSCS?O?Y?WBW@OHc@Lo@b@gBBMDKHSFMHQJQRYPSNQVOXOZKXGd@GnBGLANCHCHEFGLKJQZu@n@iB\\aAXs@HULWHMHMJKPKNITGNCP?R?XDXDN@R@NALCLEJEJGXUfBkBPOLMROZOTKXIjAUzB[fFw@z@Ml@IZGRGPELEJGLINKNOFMHOFOFSFS@I@OBS?S?]AYA[E]GWGUIOEKOOOMe@[KIKIOQKOIQGQIUEUCSCWA]C}@?mAA{A?{A@u@Bo@BYD]Fa@T_Bb@eCPaAHYJYLYRc@LSz@{Ar@gAfA_Bt@_ANQLONMBCHEHGFCLEFABAHAh@Ej@CN?DAHCFCNKd@c@l@g@JILIJGJGJAPCVALAv@C|BK`@CZCNAPEPE~@[XIXIxA[LELIHIHIr@aAXc@HKDMDQBK@KJuAJg@DMFMLMJIVOTMXQTQRUz@gAZ]TShAiAPONOLMHMHOFQDQBW@EDm@B_@@WFe@P}AHi@He@Ji@d@uB@AFSHSJUJQJKJKHEJCJAJ?tADd@BF@nCH~CJ|@DtADR@NBJBPDNHv@^z@d@NHNFTJ`@NZHVFNBZDb@B|@DdAFjBJV@`@DPBR@ZB~@Hl@Bx@B`ABhA@n@A|@EXCfB@\\?b@?NAVA|@G`CQF?`@Cf@At@AlA?X?p@?\\@PBRBVD`@H\\F|B~@\\R\\X^Zb@^|@p@bB`ABBb@Rd@Nh@LhB^r@P\\H\\HHMPMHL",
+      "distanceKm": 15.19,
+      "durationMinutes": 21
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "CT 53 and Valley Forge Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Redding to Weston via Valley Forge Road",
+      "subtitle": "Saugatuck Reservoir",
+      "region": "Southwestern Connecticut",
+      "roadNotes": "Stay on the public roads. The reservoir photos show the landscape and do not indicate public access to the dam or shoreline. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.320702,
+          "lng": -73.424067
+        },
+        {
+          "lat": 41.259136,
+          "lng": -73.37434
+        },
+        {
+          "lat": 41.224143,
+          "lng": -73.346404
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/ct-53-valley-forge-rd/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/1",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Umpawaug Road in Redding",
+      "endName": "Lyons Plain Road in Weston",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 368
+        },
+        {
+          "distanceKm": 0.249016,
+          "elevationFt": 366
+        },
+        {
+          "distanceKm": 0.498033,
+          "elevationFt": 368
+        },
+        {
+          "distanceKm": 0.747049,
+          "elevationFt": 373
+        },
+        {
+          "distanceKm": 0.996066,
+          "elevationFt": 375
+        },
+        {
+          "distanceKm": 1.245082,
+          "elevationFt": 377
+        },
+        {
+          "distanceKm": 1.494098,
+          "elevationFt": 354
+        },
+        {
+          "distanceKm": 1.743115,
+          "elevationFt": 367
+        },
+        {
+          "distanceKm": 1.992131,
+          "elevationFt": 330
+        },
+        {
+          "distanceKm": 2.241148,
+          "elevationFt": 329
+        },
+        {
+          "distanceKm": 2.490164,
+          "elevationFt": 325
+        },
+        {
+          "distanceKm": 2.73918,
+          "elevationFt": 326
+        },
+        {
+          "distanceKm": 2.988197,
+          "elevationFt": 320
+        },
+        {
+          "distanceKm": 3.237213,
+          "elevationFt": 338
+        },
+        {
+          "distanceKm": 3.48623,
+          "elevationFt": 311
+        },
+        {
+          "distanceKm": 3.735246,
+          "elevationFt": 309
+        },
+        {
+          "distanceKm": 3.984262,
+          "elevationFt": 294
+        },
+        {
+          "distanceKm": 4.233279,
+          "elevationFt": 301
+        },
+        {
+          "distanceKm": 4.482295,
+          "elevationFt": 290
+        },
+        {
+          "distanceKm": 4.731311,
+          "elevationFt": 300
+        },
+        {
+          "distanceKm": 4.980328,
+          "elevationFt": 310
+        },
+        {
+          "distanceKm": 5.229344,
+          "elevationFt": 325
+        },
+        {
+          "distanceKm": 5.478361,
+          "elevationFt": 303
+        },
+        {
+          "distanceKm": 5.727377,
+          "elevationFt": 285
+        },
+        {
+          "distanceKm": 5.976393,
+          "elevationFt": 315
+        },
+        {
+          "distanceKm": 6.22541,
+          "elevationFt": 330
+        },
+        {
+          "distanceKm": 6.474426,
+          "elevationFt": 331
+        },
+        {
+          "distanceKm": 6.723443,
+          "elevationFt": 375
+        },
+        {
+          "distanceKm": 6.972459,
+          "elevationFt": 404
+        },
+        {
+          "distanceKm": 7.221475,
+          "elevationFt": 381
+        },
+        {
+          "distanceKm": 7.470492,
+          "elevationFt": 334
+        },
+        {
+          "distanceKm": 7.719508,
+          "elevationFt": 308
+        },
+        {
+          "distanceKm": 7.968525,
+          "elevationFt": 301
+        },
+        {
+          "distanceKm": 8.217541,
+          "elevationFt": 335
+        },
+        {
+          "distanceKm": 8.466557,
+          "elevationFt": 372
+        },
+        {
+          "distanceKm": 8.715574,
+          "elevationFt": 371
+        },
+        {
+          "distanceKm": 8.96459,
+          "elevationFt": 362
+        },
+        {
+          "distanceKm": 9.213607,
+          "elevationFt": 321
+        },
+        {
+          "distanceKm": 9.462623,
+          "elevationFt": 306
+        },
+        {
+          "distanceKm": 9.711639,
+          "elevationFt": 330
+        },
+        {
+          "distanceKm": 9.960656,
+          "elevationFt": 317
+        },
+        {
+          "distanceKm": 10.209672,
+          "elevationFt": 320
+        },
+        {
+          "distanceKm": 10.458689,
+          "elevationFt": 354
+        },
+        {
+          "distanceKm": 10.707705,
+          "elevationFt": 335
+        },
+        {
+          "distanceKm": 10.956721,
+          "elevationFt": 299
+        },
+        {
+          "distanceKm": 11.205738,
+          "elevationFt": 303
+        },
+        {
+          "distanceKm": 11.454754,
+          "elevationFt": 306
+        },
+        {
+          "distanceKm": 11.70377,
+          "elevationFt": 299
+        },
+        {
+          "distanceKm": 11.952787,
+          "elevationFt": 301
+        },
+        {
+          "distanceKm": 12.201803,
+          "elevationFt": 252
+        },
+        {
+          "distanceKm": 12.45082,
+          "elevationFt": 199
+        },
+        {
+          "distanceKm": 12.699836,
+          "elevationFt": 167
+        },
+        {
+          "distanceKm": 12.948852,
+          "elevationFt": 176
+        },
+        {
+          "distanceKm": 13.197869,
+          "elevationFt": 139
+        },
+        {
+          "distanceKm": 13.446885,
+          "elevationFt": 135
+        },
+        {
+          "distanceKm": 13.695902,
+          "elevationFt": 141
+        },
+        {
+          "distanceKm": 13.944918,
+          "elevationFt": 155
+        },
+        {
+          "distanceKm": 14.193934,
+          "elevationFt": 162
+        },
+        {
+          "distanceKm": 14.442951,
+          "elevationFt": 158
+        },
+        {
+          "distanceKm": 14.691967,
+          "elevationFt": 147
+        },
+        {
+          "distanceKm": 14.940984,
+          "elevationFt": 146
+        },
+        {
+          "distanceKm": 15.19,
+          "elevationFt": 129
+        }
+      ]
+    }
+  }
+]

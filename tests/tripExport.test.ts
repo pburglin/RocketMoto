@@ -24,6 +24,7 @@ import washingtonSr14 from '../docs/catalog/washington-sr14.json' with { type: '
 import utahSr313 from '../docs/catalog/utah-sr313.json' with { type: 'json' };
 import alabamaCoffee from '../docs/catalog/alabama-coffee.json' with { type: 'json' };
 import connecticutMarsh from '../docs/catalog/connecticut-marsh.json' with { type: 'json' };
+import connecticutNorthern from '../docs/catalog/connecticut-northern.json' with { type: 'json' };
 import connecticutBaltic from '../docs/catalog/connecticut-baltic.json' with { type: 'json' };
 import connecticutKent from '../docs/catalog/connecticut-kent.json' with { type: 'json' };
 import alabamaPlateau from '../docs/catalog/alabama-plateau.json' with { type: 'json' };
@@ -469,6 +470,7 @@ const catalogDrafts = [
   ...utahSr313,
   ...alabamaCoffee,
   ...connecticutMarsh,
+  ...connecticutNorthern,
   ...connecticutBaltic,
   ...connecticutKent,
   ...alabamaPlateau,
@@ -516,6 +518,7 @@ const REQUIRED_REVERSE_TITLES = [
   utahSr313[0].title,
   alabamaCoffee[0].title,
   connecticutMarsh[0].title,
+  connecticutNorthern[0].title,
   connecticutBaltic[0].title,
   connecticutKent[0].title,
   alabamaPlateau[0].title,

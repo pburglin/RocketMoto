@@ -9,6 +9,7 @@ module.exports = [
   ...require('../docs/catalog/utah-sr313.json'),
   ...require('../docs/catalog/alabama-coffee.json'),
   ...require('../docs/catalog/connecticut-marsh.json'),
+  ...require('../docs/catalog/connecticut-northern.json'),
   ...require('../docs/catalog/connecticut-baltic.json'),
   ...require('../docs/catalog/connecticut-kent.json'),
   ...require('../docs/catalog/alabama-plateau.json'),

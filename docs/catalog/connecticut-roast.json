@@ -1,0 +1,312 @@
+[
+  {
+    "state": "US-CT",
+    "highway": "Chittenden Hill Road and Roast Meat Hill Road",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Westbrook to Killingworth via Roast Meat Hill",
+    "start": {
+      "lat": 41.328541,
+      "lng": -72.493299
+    },
+    "via": [
+      {
+        "lat": 41.336414,
+        "lng": -72.53157
+      },
+      {
+        "lat": 41.351749,
+        "lng": -72.548857
+      },
+      {
+        "lat": 41.37515,
+        "lng": -72.5508
+      }
+    ],
+    "end": {
+      "lat": 41.390739,
+      "lng": -72.551805
+    },
+    "description": "Take Chittenden Hill Road into Clinton, then use Kelseytown Road and Kelseytown Bridge Road to reach Iron Works Road. Follow Roast Meat Hill Road north to CT 148.",
+    "accessNote": "Keep the waypoint north of CT 80 to avoid a detour onto CT 81. Watch for oncoming traffic on the narrower local roads. Check CTroads for closures before departure.",
+    "sources": [
+      "https://www.newenglandriders.org/route/chittenden-hill-rd-iron-works-rd-roast-meat-hill-rd/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+      "https://ctroads.org/",
+      "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/1",
+      "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    ],
+    "photos": [
+      {
+        "title": "WestbrookCT DoanesMillDam2.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/WestbrookCT_DoanesMillDam2.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:WestbrookCT_DoanesMillDam2.jpg",
+        "attribution": "Magicpiano",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 0,
+        "caption": "Nearby Doane’s Sawmill dam off the route — Magicpiano, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      {
+        "title": "ClintonCT HubbellCarterHouse.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/ClintonCT_HubbellCarterHouse.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:ClintonCT_HubbellCarterHouse.jpg",
+        "attribution": "Magicpiano",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Hubbell Carter House in nearby Clinton — Magicpiano, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 11.53,
+    "durationMinutes": 24,
+    "tags": [
+      "street",
+      "scenic"
+    ],
+    "roadCache": {
+      "polyline": "k~f{FbzmyLUbEIpAARC^Iz@Cn@El@APAd@GvD?\\AVBp@Jv@NbAPnANjBP`BHz@B\\?b@Ar@GxACf@I|@SpA[hBQ`AMp@Eb@A`@Ct@Az@C`AGlACb@Gd@Sr@OXKRMLMFQFy@Jo@HQFEDCLAN@^APGHGFQLULKFELELCNI`AAZ?VBTJb@D^Fv@BLDHFHZPLFt@^NDPF|CR`AH|BRVJTTLXFRPp@ZhAV|@\\p@FFLPPTTj@^vAPr@Jd@FZVtATjALf@XbAXz@FT?VMp@GZC^?P@RFZHR`@x@j@fA^j@d@l@j@f@eKpJWTs@p@gBbBwArAiDhDYXg@f@_@`@u@t@e@d@{A|AGFo@l@ONORR\\Td@j@vAdAvCb@nAJj@Bd@?r@?r@IlBw@|F?@C\\CXf@xD~@`GP|@FVi@JUDa@NODKDKFOJOLqAbAo@h@OLKJILOTORILKHIHKDKBMBO@M@q@@c@@]?SAOAMCKCKASIiBa@KCa@KI?w@Cw@?_@?U@Q@SDQDODUHODQJQJMHWPq@f@c@XYNQFIBq@RUH]NYJKHKFsAbAs@`@A@k@\\oAn@C@sFxByBx@e@PcBj@i@RcAZSF}Bh@mBb@GBQDo@T}An@SJs@ZmAf@q@Zk@h@Wp@Sv@KzACXAJQpCUxAa@z@c@b@s@v@A@u@x@q@n@aA|@kAp@c@Ts@b@}BjBA@m@z@y@pAGHKLCBaAdBkAbBaBhCEJu@xAi@dAe@v@m@v@U\\Qf@Gb@?BAvC?`@@hAAv@ARGr@GxAYxA[lBCAmDeAKCQGmCo@_AOoAYKAy@Qu@Ma@CS?UBK@g@N_Cr@w@Pw@LWBQBU?UAQAWEo@MWEQEMEOIICKC]MMC_@KUA[CUAU?]@e@FwAXcCh@yGbBeBb@_Cj@_Cp@qCd@[@eCFq@D}@JcCRe@@S?[?U?a@D]ByAPcBRE?I@c@DoAH[Ba@B_@Fk@Lc@La@JUFC@SBO@S?]A[AQ?QBG@YDUFcCd@]HkAT_@FsBb@gATq@Lc@BYAKASCQMCAe@c@g@e@sAMSCe@EWC[?UH_@Nc@Pc@RgAd@QF[L}@\\c@LYHc@A}A?M?i@?G?A?i@A{@@G?[?e@Aq@Dk@PC@i@XSJw@NkB?aAHs@Am@Eq@BO@c@D}A?oAKw@Gc@GIA_AQ]Ga@Iq@YGCc@GOC}@BiALUBoAR_@@q@?qAB{BEqA@mAAOCs@Is@Oc@E}@Ei@Bo@Jc@La@Fc@Dk@Ao@?S@G?",
+      "distanceKm": 11.53,
+      "durationMinutes": 24
+    },
+    "details": {
+      "state": "US-CT",
+      "highway": "Chittenden Hill Road and Roast Meat Hill Road",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Westbrook to Killingworth via Roast Meat Hill",
+      "subtitle": "Iron Works Road and the Killingworth hills",
+      "region": "Lower Connecticut River Valley",
+      "roadNotes": "Keep the waypoint north of CT 80 to avoid a detour onto CT 81. Watch for oncoming traffic on the narrower local roads. Check CTroads for closures before departure.",
+      "waypoints": [
+        {
+          "lat": 41.328541,
+          "lng": -72.493299
+        },
+        {
+          "lat": 41.336414,
+          "lng": -72.53157
+        },
+        {
+          "lat": 41.351749,
+          "lng": -72.548857
+        },
+        {
+          "lat": 41.37515,
+          "lng": -72.5508
+        },
+        {
+          "lat": 41.390739,
+          "lng": -72.551805
+        }
+      ],
+      "sources": [
+        "https://www.newenglandriders.org/route/chittenden-hill-rd-iron-works-rd-roast-meat-hill-rd/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/0",
+        "https://ctroads.org/",
+        "https://services1.arcgis.com/FCaUeJ5SOVtImake/ArcGIS/rest/services/CTDOT_State_Routes_and_Local_Roads/FeatureServer/1",
+        "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "Old Horse Hill Road in Westbrook",
+      "endName": "CT 148 in Killingworth",
+      "direction": "either",
+      "elevationSource": "Mapzen Terrain Tiles · USGS 3DEP · terrain estimates at 250 m intervals or less, December 2026",
+      "elevationSourceUrl": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "elevationProfile": [
+        {
+          "distanceKm": 0,
+          "elevationFt": 233
+        },
+        {
+          "distanceKm": 0.245319,
+          "elevationFt": 214
+        },
+        {
+          "distanceKm": 0.490638,
+          "elevationFt": 193
+        },
+        {
+          "distanceKm": 0.735957,
+          "elevationFt": 216
+        },
+        {
+          "distanceKm": 0.981277,
+          "elevationFt": 274
+        },
+        {
+          "distanceKm": 1.226596,
+          "elevationFt": 286
+        },
+        {
+          "distanceKm": 1.471915,
+          "elevationFt": 207
+        },
+        {
+          "distanceKm": 1.717234,
+          "elevationFt": 142
+        },
+        {
+          "distanceKm": 1.962553,
+          "elevationFt": 125
+        },
+        {
+          "distanceKm": 2.207872,
+          "elevationFt": 130
+        },
+        {
+          "distanceKm": 2.453191,
+          "elevationFt": 170
+        },
+        {
+          "distanceKm": 2.698511,
+          "elevationFt": 167
+        },
+        {
+          "distanceKm": 2.94383,
+          "elevationFt": 178
+        },
+        {
+          "distanceKm": 3.189149,
+          "elevationFt": 177
+        },
+        {
+          "distanceKm": 3.434468,
+          "elevationFt": 148
+        },
+        {
+          "distanceKm": 3.679787,
+          "elevationFt": 164
+        },
+        {
+          "distanceKm": 3.925106,
+          "elevationFt": 190
+        },
+        {
+          "distanceKm": 4.170426,
+          "elevationFt": 236
+        },
+        {
+          "distanceKm": 4.415745,
+          "elevationFt": 244
+        },
+        {
+          "distanceKm": 4.661064,
+          "elevationFt": 267
+        },
+        {
+          "distanceKm": 4.906383,
+          "elevationFt": 286
+        },
+        {
+          "distanceKm": 5.151702,
+          "elevationFt": 297
+        },
+        {
+          "distanceKm": 5.397021,
+          "elevationFt": 297
+        },
+        {
+          "distanceKm": 5.64234,
+          "elevationFt": 287
+        },
+        {
+          "distanceKm": 5.88766,
+          "elevationFt": 297
+        },
+        {
+          "distanceKm": 6.132979,
+          "elevationFt": 307
+        },
+        {
+          "distanceKm": 6.378298,
+          "elevationFt": 311
+        },
+        {
+          "distanceKm": 6.623617,
+          "elevationFt": 312
+        },
+        {
+          "distanceKm": 6.868936,
+          "elevationFt": 319
+        },
+        {
+          "distanceKm": 7.114255,
+          "elevationFt": 324
+        },
+        {
+          "distanceKm": 7.359574,
+          "elevationFt": 320
+        },
+        {
+          "distanceKm": 7.604894,
+          "elevationFt": 312
+        },
+        {
+          "distanceKm": 7.850213,
+          "elevationFt": 311
+        },
+        {
+          "distanceKm": 8.095532,
+          "elevationFt": 293
+        },
+        {
+          "distanceKm": 8.340851,
+          "elevationFt": 308
+        },
+        {
+          "distanceKm": 8.58617,
+          "elevationFt": 301
+        },
+        {
+          "distanceKm": 8.831489,
+          "elevationFt": 309
+        },
+        {
+          "distanceKm": 9.076809,
+          "elevationFt": 314
+        },
+        {
+          "distanceKm": 9.322128,
+          "elevationFt": 323
+        },
+        {
+          "distanceKm": 9.567447,
+          "elevationFt": 315
+        },
+        {
+          "distanceKm": 9.812766,
+          "elevationFt": 335
+        },
+        {
+          "distanceKm": 10.058085,
+          "elevationFt": 333
+        },
+        {
+          "distanceKm": 10.303404,
+          "elevationFt": 335
+        },
+        {
+          "distanceKm": 10.548723,
+          "elevationFt": 343
+        },
+        {
+          "distanceKm": 10.794043,
+          "elevationFt": 343
+        },
+        {
+          "distanceKm": 11.039362,
+          "elevationFt": 347
+        },
+        {
+          "distanceKm": 11.284681,
+          "elevationFt": 356
+        },
+        {
+          "distanceKm": 11.53,
+          "elevationFt": 382
+        }
+      ]
+    }
+  }
+]
