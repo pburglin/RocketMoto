@@ -74,3 +74,12 @@ Dragon linked bends | 24.7454 | 4.815 | 64.1 | 64.6 | 4.1 | 317
 Dragon linked bends | 24.8942 | 4.6663 | 100.2 | 103.5 | 4.8 | 306
 Dragon quarter turn | 25.4946 | 4.0659 | 94.5 | 95.6 | 0.9 | 380
 Dragon sharp bend | 26.0048 | 3.5556 | 101.8 | 101.2 | 1.5 | 191
+
+### Second road batch screening
+
+All four initial tracks cleared the comparison against 494 published rides, but none is ready for navigation. Recheck each revised geometry in both directions.
+
+- Paint Rock. The HPMS AL 65 southern endpoint sent the forward router onto US 72 with a U-turn. Return stayed within 5.01 m of the AL 65 line. Start on AL 65 north of the divided junction and verify the northern destination separately.
+- Gordo. The AL 159 trace reverses exactly but departs by 181 m near the beginning. Inspect the Gordo junctions and freeway changes before accepting the route.
+- Camden. The quickest route between Monroeville and Camden follows AL 21, AL 47 and AL 265, reaching 18.5 km from the selected AL 41 centerline. Require intermediate points on the intended highway.
+- Bankhead. The AL 33 and AL 195 inventory alone cannot validate a transfer via US 278 and Old Cheatham Road in Double Springs. Verify the intervening roads independently and compare alternatives.
