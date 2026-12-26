@@ -6,6 +6,7 @@ Work top to bottom within each priority. Keep IDs stable when reordering. Update
 
 ## Delivery review · 2026-12-26
 
+- RM-107. [17 ARDOT-matched bends](catalog/research/arkansas-bends.md) in 15 sections across seven Arkansas rides. Main b605558, Netlify 6b2f731d6212f1063fe9f291. All 1,153 tests and typecheck passed. Chrome 1366 and WebKit 390 verified both directions locally and live, including identical GPX tracks and ordered notes across detail, offline and Ride Mode exports. Technical coverage 56/484, up from 49.
 - RM-004/107. Published [Great River Road through St. Francis National Forest](https://rocketmoto.us/routes/94e3d146-d49b-48c0-bf59-c6c33fb5f990) after [mixed surface review](catalog/research/arkansas-state.md#st-francis-national-forest-section), backup and rollback verification. Main ebb5745, Netlify 6b2f718604b70d994a4ad1df. All 1,152 tests and typecheck passed. Chrome and WebKit at 390 and 1366 px verified Explore, the 44% paved and 56% unpaved display, direct links and both GPX directions. Both browsers displayed both photo credits. Public index 484 distinct routes including 125 verified additions and 220 photos.
 
 - RM-004. [Arkansas junction review](catalog/research/arkansas-access.md#junction-review--december-26) measured the 259.23 m Fisher Road section from live Forest Service records. All 1,149 tests and typecheck passed. All three trail identities rechecked live. Hold for direction, staging, current restrictions and licensed photos. No navigation changes.
