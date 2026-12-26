@@ -243,6 +243,8 @@ const expectedBatches = {
   'idaho-salmon.json': { routes: 1, photos: 2, tags: 2 },
   'idaho-pine.json': { routes: 1, photos: 2, tags: 2 },
   'hawaii-windward.json': { routes: 1, photos: 2, tags: 2 },
+  'idaho-clearwater.json': { routes: 1, photos: 2, tags: 2 },
+  'idaho-losttrail.json': { routes: 1, photos: 2, tags: 2 },
   'idaho-elkriver.json': { routes: 1, photos: 2, tags: 2 },
   'idaho-lochsa.json': { routes: 1, photos: 2, tags: 2 },
   'idaho-whitebird.json': { routes: 1, photos: 2, tags: 2 },
