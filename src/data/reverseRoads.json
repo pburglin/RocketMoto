@@ -2111,5 +2111,42 @@
       "distanceKm": 120.4,
       "durationMinutes": 96
     }
+  },
+  {
+    "title": "Quartzsite to the Parker approach on SR 95",
+    "waypoints": [
+      {
+        "lat": 33.67557,
+        "lng": -114.21709
+      },
+      {
+        "lat": 33.89425,
+        "lng": -114.216936
+      },
+      {
+        "lat": 34.135541,
+        "lng": -114.280514
+      }
+    ],
+    "hash": "37154746ca482d49905705a6b86569d51e7183ed6cc85e6642d4b783782c0a0a",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 34.135541,
+          "lng": -114.280514
+        },
+        {
+          "lat": 33.89425,
+          "lng": -114.216936
+        },
+        {
+          "lat": 33.67557,
+          "lng": -114.21709
+        }
+      ],
+      "polyline": "cbjoEdloxTDAbB[pEm@dE]jAEjQm@`Ok@lBGjbAoDlI[xe@eB`DM~dAyDVCh@EfBSxB[|AY|A]lAYnA_@vBu@LE~Am@~Aq@dBy@fBaAp@a@t@c@`DyBdEwC~AkArByAXSfXoRvHoFvNcK|@o@nN}JlPoLx@k@v@k@pBuAvCoBfAo@fAm@|@e@fAe@nAk@xAk@|Ag@~Ae@tD}@bEs@vC[vCSnEGvC@|^d@tILbGFr\\d@rDDtsAdBp@?nCDjACnAEn@CbCU`AOt@OtAa@lBq@~As@|CkBtAaApCkB`JqG`MoItBwAtBuAxAaAnA}@tA}@x@i@|@m@`BgAlAy@|@k@l@a@~@m@hBmAlCkBjC_BxEeDnBwAjBiAhBaAxAcAlBuA|@u@|AiAhByA`Aq@`@W\\O~@]`@Od@Md@KbAInAKn@O`@GbAOf@Or@U`@Sd@Sl@a@b@[^[b@a@`@g@f@s@Xe@^o@`@{@z@eBj@iAtAuCbBkDzAaD|CoG~BaFdFiK\\s@lAkCpD{GbAoAb@g@lBwAbAw@~CeCfAmAxBiDv@}An@sBn@gCjC_Nn@{Cz@gEvAgHl@qCr@cDfAwFLw@BIFa@L?j@?|A?v@AtD?zCCrB@HCn@?jI?hG?fGDpE?rF@fJAnK@`K@~IChKC|FBtF@xJCnN@xC?zI?tMApQArMB~P?lE?jDAxJAvZ?dUAfD@|@?`A?|E?xE?lK@jHAlH?`R@zMAnO?vU?tK?pR@|I?zJ?~T?~X@|I?rJ?hX?bQ?dJ@zL?xW?~H@~J?xX?bE?fE?pK?|G?xH@tSAvM@~S@rR?hV?jV?rU@~F@rAAtD?nE?h@?xI?bQ@|R?fX?dV?dUBfWApI?v@?|G@pG@bC@pI?bJ?zI@nI?zJ@bKAxN?jBAhT@nJ?xJ@pCEnD@hIAv_@CzE?dP?vVAbV@bC?dA?~MAbLBhI?vDBrA@nFAlJ@tHApG@`EAp[?dN@pB?hK?d@?fDBbJAhA?tE?pF?zB?hf@?zB@fAA|S@pDA`r@@j@?hD?hGArY?~H@z@AdB?fR@rM?V?|C?b@?tE?X?b@?tH@`CAT?R?jA?nT?dSA`IBhIA`S@lBAnD@`IAl@@xC?~C?nK?bB?~D@`B?tF?hF?zD?z@?vEB`DAjB?X?nA?dGAnF@",
+      "distanceKm": 53.25,
+      "durationMinutes": 38
+    }
   }
 ]

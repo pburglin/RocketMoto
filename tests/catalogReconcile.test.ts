@@ -4,9 +4,11 @@ import {
   DUP_ENDPOINT_METERS,
   classifyEndpointMatch,
   collectLiveDistanceMismatches,
+  hasRiderSource,
   isEndpointDup,
   reconcileEntriesAgainstCatalog,
 } from '../scripts/catalog-reconcile.mjs';
+import { hasRiderSource as hasValidatorRiderSource } from '../scripts/catalog-validate-candidates.mjs';
 
 const A = { lat: 34.1000, lng: -112.1000 };
 const B = { lat: 34.2500, lng: -111.9500 };
@@ -359,4 +361,28 @@ test('collectLiveDistanceMismatches uses shared >1 km and >5% ride briefing thre
   assert.equal(mismatches[1].routeDistanceKm, 168);
   assert.equal(mismatches[1].cacheDistanceKm, 150.365);
   assert.equal(mismatches[1].ratio, 0.105);
+});
+
+test('hasRiderSource allows only the exact reviewed HDForums Quartzsite–Parker rider account', () => {
+  const reviewedUrl = 'https://www.hdforums.com/forum/road-trips/1453638-3-20-to-yuma.html';
+  const rejectedUrls = [
+    'https://www.hdforums.com/forum/road-trips/9999999-unrelated-thread.html',
+    'https://www.hdforums.com/forum/road-trips/',
+    'https://www.hdforums.com/',
+    'https://hdforums.com/forum/road-trips/1453638-3-20-to-yuma.html',
+    `${reviewedUrl}?page=2`,
+    `${reviewedUrl}#post1`,
+    `${reviewedUrl}/`,
+    'http://www.hdforums.com/forum/road-trips/1453638-3-20-to-yuma.html',
+  ];
+
+  for (const [label, check] of [
+    ['catalog-reconcile', hasRiderSource],
+    ['catalog-validate-candidates', hasValidatorRiderSource],
+  ] as const) {
+    assert.equal(check([reviewedUrl]), true, `${label} should accept exact reviewed URL`);
+    for (const url of rejectedUrls) {
+      assert.equal(check([url]), false, `${label} should reject ${url}`);
+    }
+  }
 });

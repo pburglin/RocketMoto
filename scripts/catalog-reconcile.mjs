@@ -105,6 +105,8 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://nevadarider.com/rides-secret-pass/',
   'https://nevadarider.com/rides-paradise-valley/',
   'https://nevadarider.com/rides-jiggs/',
+  // Reviewed HDForums rider account mentioning refueling at Quartzsite and riding back up to Parker (SR 95).
+  'https://www.hdforums.com/forum/road-trips/1453638-3-20-to-yuma.html',
 ]);
 
 const MOTORCYCLE_RIDER_DOMAINS = [

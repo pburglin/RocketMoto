@@ -19,6 +19,7 @@ import turkeyAegean from '../docs/catalog/turkey-aegean.json' with { type: 'json
 import turkeyCoasts from '../docs/catalog/turkey-coasts.json' with { type: 'json' };
 import turkeyHighways from '../docs/catalog/turkey-highways.json' with { type: 'json' };
 import arizonaSr86 from '../docs/catalog/arizona-sr86.json' with { type: 'json' };
+import arizonaSr95 from '../docs/catalog/arizona-sr95.json' with { type: 'json' };
 import arizonaSr90 from '../docs/catalog/arizona-sr90.json' with { type: 'json' };
 import arizonaSr92 from '../docs/catalog/arizona-sr92.json' with { type: 'json' };
 import arizonaUs70 from '../docs/catalog/arizona-us70.json' with { type: 'json' };
@@ -449,6 +450,7 @@ const catalogDrafts = [
   ...turkeyCoasts,
   ...turkeyHighways,
   ...arizonaSr86,
+  ...arizonaSr95,
   ...arizonaSr90,
   ...arizonaSr92,
   ...arizonaUs70,
@@ -481,6 +483,7 @@ const REQUIRED_REVERSE_TITLES = [
   'Safranbolu to Kastamonu via Araç',
   'Urla area to Çeşme',
   arizonaSr86[0].title,
+  arizonaSr95[0].title,
   arizonaSr90[0].title,
   arizonaSr92[0].title,
   arizonaUs70[0].title,

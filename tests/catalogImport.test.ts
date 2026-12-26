@@ -183,6 +183,7 @@ const expectedBatches = {
   'arizona-sr86.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr90.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-sr92.json': { routes: 1, photos: 2, tags: 3 },
+  'arizona-sr95.json': { routes: 1, photos: 2, tags: 3 },
   'arizona-echo-cliffs.json': { routes: 3, photos: 6, tags: 9 },
   'arizona-rim-highways.json': { routes: 2, photos: 4, tags: 6 },
   'arizona-us93-south.json': { routes: 2, photos: 4, tags: 6 },

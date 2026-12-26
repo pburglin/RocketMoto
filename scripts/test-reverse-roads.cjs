@@ -10,6 +10,7 @@ const drafts = [
   ...require('../docs/catalog/turkey-coasts.json'),
   ...require('../docs/catalog/turkey-highways.json'),
   ...require('../docs/catalog/arizona-sr86.json'),
+  ...require('../docs/catalog/arizona-sr95.json'),
   ...require('../docs/catalog/arizona-sr90.json'),
   ...require('../docs/catalog/arizona-sr92.json'),
   ...require('../docs/catalog/arizona-us70.json'),
