@@ -281,23 +281,29 @@ export function RouteDetails() {
   const currentLookupKey = id ? makeRouteRefreshKey(navKey, id) : '';
   const [previewScope, setPreviewScope] = useState<string | null>(null);
   const directionScopeKey = `${navKey}::${id ?? ''}::${waypointsKey}`;
+  // A saved preference can predate a one-way restriction in the stage metadata.
+  const isOneWayRoute = route?.direction === 'one_way' || provenance.direction === 'one_way';
+  const canReverse = trackReady && !isOneWayRoute;
+  const directionRestriction = isOneWayRoute
+    ? 'One-way route. Follow the original direction.'
+    : activeTrackError ? 'Reload track details to check direction.' : 'Checking route direction…';
   const reversed = useMemo(() => {
-    if (!route) return false;
+    if (!route || !canReverse) return false;
     if (reversedState?.key === rideKey) return reversedState.reversed;
     return readRoutePreferences(rideKey).reversed;
-  }, [route, rideKey, reversedState]);
+  }, [route, rideKey, reversedState, canReverse]);
   const directionStorageFailed = Boolean(route && directionStorageError?.key === rideKey && directionStorageError.failed);
   const reversedRef = useRef(reversed);
   reversedRef.current = reversed;
 
   const toggleReversed = useCallback(() => {
-    if (!route) return;
+    if (!route || !canReverse) return;
     const nextReversed = !reversedRef.current;
     reversedRef.current = nextReversed;
     setReversedState({ key: rideKey, reversed: nextReversed });
     const saved = patchRoutePreferences(rideKey, { reversed: nextReversed });
     setDirectionStorageError({ key: rideKey, failed: !saved });
-  }, [route, rideKey]);
+  }, [route, rideKey, canReverse]);
 
   // On missing valid route ID in live mode, check existence via indexed query and
   // hydrate full state only if present. Shares in-flight promises across StrictMode
@@ -762,12 +768,9 @@ export function RouteDetails() {
   const difficultyLabel = formatDifficultyLabel(route.difficulty);
   const metaLine = formatRouteMeta([normalizeDisplayText(route.region), surfaceLabel, difficultyLabel]);
 
-  const isOneWayRoute = (provenance.direction ?? route.direction) === 'one_way';
   const reversedWarningText = activeReverseRoad
     ? reverseNotice
-    : isOneWayRoute
-      ? 'This route is marked one-way. Reversed one-way roads and access are not verified.'
-      : 'Reversed view: one-way roads and access are not verified.';
+    : 'Reversed view: one-way roads and access are not verified.';
   const effectiveDistanceFromUserKm = reversed && activeLocation
     ? haversineKm(activeLocation.coords, activeRoute.startPoint)
     : stats.distanceFromUserKm;
@@ -1116,7 +1119,7 @@ export function RouteDetails() {
                           distanceUnit={distanceUnit}
                           theme={theme}
                           reversed={reversed}
-                          onReverse={toggleReversed}
+                          onReverse={canReverse ? toggleReversed : undefined}
                         />
                       </Suspense>
                     )}
@@ -1211,6 +1214,7 @@ export function RouteDetails() {
                   type="button"
                   className={`btn ${reversed ? 'btn-primary' : 'btn-secondary'} btn-sm`}
                   onClick={toggleReversed}
+                  disabled={!canReverse}
                   aria-pressed={reversed}
                   aria-label="Reverse direction for map, navigation, GPX export, and ride planner"
                 >
@@ -1218,7 +1222,7 @@ export function RouteDetails() {
                   <span>{reversed ? 'Reversed direction' : 'Reverse direction'}</span>
                 </button>
                 <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }} role="status" aria-live="polite">
-                  {reversed ? 'Viewing start-to-end reversed' : 'Viewing original direction'}
+                  {!canReverse ? directionRestriction : reversed ? 'Viewing start-to-end reversed' : 'Viewing original direction'}
                 </span>
               </div>
               {directionStorageFailed && (
@@ -1345,6 +1349,7 @@ export function RouteDetails() {
                   type="button"
                   className={`btn ${reversed ? 'btn-primary' : 'btn-secondary'} btn-sm`}
                   onClick={toggleReversed}
+                  disabled={!canReverse}
                   aria-pressed={reversed}
                   aria-label="Reverse direction for ride planner, stops, weather, and map"
                 >
@@ -1352,7 +1357,7 @@ export function RouteDetails() {
                   <span>{reversed ? 'Reversed direction' : 'Reverse direction'}</span>
                 </button>
                 <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                  {reversed ? 'Planner using reversed track' : 'Planner using original track'}
+                  {!canReverse ? directionRestriction : reversed ? 'Planner using reversed track' : 'Planner using original track'}
                 </span>
               </div>
               {directionStorageFailed && (

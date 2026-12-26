@@ -62,7 +62,7 @@ export const plan: FAQTopic[] = [
         question: 'How do I plan stops from the other end of the route?',
         answer: <>
           <p>Open the route you want to ride. Tap <strong>Reverse direction</strong> and check the new start before opening <strong>Fuel, stops &amp; weather</strong>.</p>
-          <p>Review stop order and fuel gaps again. Check one-way restrictions and access before riding in reverse.</p>
+          <p>Routes marked one-way stay in their original direction, even if you previously saved a reversal. Update any older offline package before riding. On other routes, review stop order, fuel gaps and posted restrictions before riding in reverse.</p>
         </>,
       },
       {

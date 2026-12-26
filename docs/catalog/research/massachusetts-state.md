@@ -57,3 +57,13 @@ Rank 11 remains on hold. The [town notice](https://rowe-ma.gov/files/2026_04-Apr
 Rank 10 is a 22.6-mile point-to-point variation of the [30-mile rider guide](https://www.newenglandriders.org/route/drift-rd-horseneck-beach-dartmouth-loop/). Follow Drift Road from Old County Road and take MA 88 toward [Horseneck Beach](https://www.mass.gov/locations/horseneck-beach-state-reservation). Stay on through roads at [East Beach](https://www.savebuzzardsbay.org/places-to-go/east-beach-westport) with resident parking restrictions. Omit Gooseberry Island and Padanaram. Finish on Slocum Road about 130 m before US 6. Rounding the original highway junction to six decimals caused a divided-road U-turn.
 
 Final six-decimal anchors yielded 36.41 km forward and 36.35 km reverse with separate geometry. Maximum snap 0.36 m, no U-turns, repeated edges or duplicate flags at 350 m against 606 full tracks. The 147 terrain samples include a −3 ft estimate at km 12.72 along the river crossing. Terrain cannot establish bridge deck height. Both Commons images were reviewed and credited.
+
+## Winter motorcycle trail review · December 26, 2026
+
+Hold ranks 3, 6, 9, 12 and 15. [DCR regulations](https://www.mass.gov/info-details/recreation-vehicle-safety-regulations-at-massachusetts-forests-and-parks) limit the season to no earlier than May 1 through no later than the last Sunday in November. Massachusetts ORV registration applies. Verify opening with the forest before release, then trace designated motorcycle trails and signed direction from the current map. Check every connection back to staging, including road registration requirements.
+
+| Rank | [DCR designated riding areas](https://www.mass.gov/info-details/find-a-state-park-ohv-riding-trail) | Check before mapping |
+| --- | --- | --- |
+| 3 | Freetown–Fall River | Expert motorcycle singletrack. Verify seasonal start and trailhead with 508-644-5522. |
+| 6 | October Mountain | Motorcycle and ATV network. Confirm shared sections and closures with 413-243-1778. |
+| 9, 12, 15 | F. Gilbert Hills, Wrentham, Franklin | Intermediate to expert motorcycle singletrack. Confirm each signed circuit individually with 508-543-9084. Preserve posted one-way restrictions in route metadata. |

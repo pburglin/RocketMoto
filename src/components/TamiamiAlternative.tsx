@@ -57,7 +57,7 @@ export interface TamiamiAlternativeProps {
   distanceUnit: DistanceUnit;
   theme: 'dark' | 'light';
   reversed: boolean;
-  onReverse: () => void;
+  onReverse?: () => void;
 }
 
 const ALTERNATIVE_CONFIGS: Record<AlternativePreviewId, AlternativeConfig> = {
@@ -267,7 +267,7 @@ export default function TamiamiAlternative({
         </p>
       </div>
 
-      <button type="button" className="btn btn-ghost btn-sm" onClick={onReverse}>
+      <button type="button" className="btn btn-ghost btn-sm" disabled={!onReverse} onClick={onReverse}>
         Switch direction for preview and saved route
       </button>
 

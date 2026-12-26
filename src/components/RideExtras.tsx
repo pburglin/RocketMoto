@@ -1740,6 +1740,8 @@ export function RideExtras({
   );
 
   const useSavedPack = Boolean(currentSavedPack && !packDirectionMismatch);
+  const blockedSavedDirection = packDirectionMismatch &&
+    (route.direction === 'one_way' || provenance?.direction === 'one_way');
 
   const googleMapsAreaUrl = useMemo(
     () => (currentSavedPack ? offlineMapAreaUrl(currentSavedPack.trackPoints) : null),
@@ -2755,7 +2757,9 @@ export function RideExtras({
           <div className="re-actions-row">
             <div role="status" aria-atomic="true" style={{ flex: '1 1 16rem' }}>
               <strong>{offlineStatusText[offlineStatus]}</strong>
-              {offlineStatus === 'ready' && (currentSavedPack
+              {offlineStatus === 'ready' && (blockedSavedDirection
+                ? ' This saved ride runs against the one-way direction. Update or delete it before going offline.'
+                : currentSavedPack
                 ? ' This ride is saved in this browser. Keep a separate GPX backup.'
                 : ' Download this ride before leaving coverage.')}
               {offlineStatus === 'missing' && ' While online, choose Check again to restore the page. Keep a GPX backup.'}
@@ -2763,7 +2767,7 @@ export function RideExtras({
               {['uncontrolled', 'timeout', 'unknown'].includes(offlineStatus) &&
                 ' Reload while online and check again. Export GPX before leaving coverage.'}
             </div>
-            {offlineStatus === 'ready' && currentSavedPack && (
+            {offlineStatus === 'ready' && currentSavedPack && !blockedSavedDirection && (
               <a
                 href={`/offline.html#ride=${encodeURIComponent(currentSavedPack.routeId)}`}
                 className="btn btn-secondary btn-sm"
@@ -2842,6 +2846,7 @@ export function RideExtras({
                       <button
                         type="button"
                         className="btn btn-secondary btn-sm"
+                        disabled={pack.routeId === route.id && blockedSavedDirection}
                         onClick={() => downloadTextFile(sanitizeGpxFilename(pack.title), pack.gpxXml, 'application/gpx+xml;charset=utf-8')}
                       >
                         GPX

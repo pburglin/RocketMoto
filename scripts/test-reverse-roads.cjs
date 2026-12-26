@@ -52,6 +52,7 @@ async function checkFile(page, button, track) {
         // Serve synthetic catalog rows inside this isolated page. WebKit can
         // reject a cross-origin preflight before Playwright sees the fixture.
         await page.addInitScript(({ id, draft, details }) => {
+          if (sessionStorage.getItem('fixture-one-way')) details.direction = 'one_way';
           const geo = p => ({ type: 'Point', coordinates: [p.lng, p.lat] });
           const network = window.fetch.bind(window);
           window.fetch = async (input, init) => {
@@ -80,6 +81,24 @@ async function checkFile(page, button, track) {
           const urls = await page.locator('a[href*="google.com/maps/dir/"]').evaluateAll(links => links.map(a => a.href));
           for (const segment of buildGoogleMapsSegments(track.waypoints)) assert(urls.includes(segment.url), entry.title);
         }
+        if (process.env.RM_TEST_ONE_WAY === '1') {
+          await page.getByText('Offline & Ride Mode', { exact: true }).click();
+          await button('Download offline package').click();
+          await button('Update offline package').waitFor();
+          // Same ride ID and waypoints, but a restriction arrived after reversal was saved.
+          await page.evaluate(() => sessionStorage.setItem('fixture-one-way', '1'));
+          await page.reload({ waitUntil: 'domcontentloaded' });
+          await page.getByText('One-way route. Follow the original direction.', { exact: true }).first().waitFor();
+          const switches = page.locator('button[aria-label^="Reverse direction for"]');
+          assert.equal(await switches.count(), 2);
+          for (const control of await switches.all()) {
+            assert(await control.isDisabled());
+            assert.equal(await control.getAttribute('aria-pressed'), 'false');
+          }
+          await checkFile(page, button('Download GPX track'), draft.roadCache);
+          const links = await page.locator('a[href*="google.com/maps/dir/"]').evaluateAll(nodes => nodes.map(a => a.href));
+          for (const segment of buildGoogleMapsSegments(draft.details.waypoints)) assert(links.includes(segment.url));
+        }
         await page.waitForFunction(() => !!navigator.serviceWorker.controller);
         await page.getByText('Offline & Ride Mode', { exact: true }).click();
         if (stressGuidance) {
@@ -87,7 +106,14 @@ async function checkFile(page, button, track) {
           await checkGuidance(page, '.rm-ride-guidance', false);
           await button('Exit Ride Mode').click();
         }
-        await button('Download offline package').click();
+        if (process.env.RM_TEST_ONE_WAY === '1') {
+          await page.getByText(/This saved ride runs against the one-way direction/).waitFor();
+          assert.equal(await page.getByRole('link', { name: 'Check saved ride' }).count(), 0);
+          assert(await button('GPX').isDisabled());
+          await button('Update offline package (current direction)').click();
+        } else {
+          await button('Download offline package').click();
+        }
         await button('Update offline package').waitFor();
         if (stressGuidance) {
           await button('Enter Ride Mode').click();
@@ -97,7 +123,8 @@ async function checkFile(page, button, track) {
         await page.context().setOffline(true);
         const response = await page.goto(origin + '/offline.html');
         assert(response.fromServiceWorker());
-        await checkFile(page, button('Download GPX'), { ...entry.reverse, reverseCheck: true });
+        await checkFile(page, button('Download GPX'), process.env.RM_TEST_ONE_WAY === '1'
+          ? draft.roadCache : { ...entry.reverse, reverseCheck: true });
         if (stressGuidance) {
           await button('Open Ride Mode').click();
           await checkGuidance(page, '#ride-road-guidance', true);
