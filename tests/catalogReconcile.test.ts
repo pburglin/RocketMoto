@@ -440,3 +440,13 @@ test('Utah motorcycle evidence stays scoped to the reviewed video and La Sal art
     assert.equal(check(['https://motorcyclecolorado.com/blog/']), false);
   }
 });
+
+test('North Pass and Willow Creek reports permit only the reviewed articles', () => {
+  for (const check of [hasRiderSource, hasValidatorRiderSource]) {
+    for (const slug of ['reconsidering-north-cochetopa-pass', 'a-blast-to-home']) {
+      const url = 'https://motorcyclecolorado.com/blog/' + slug + '/';
+      assert.equal(check([url]), true);
+      assert.equal(check([url + 'unrelated/']), false);
+    }
+  }
+});

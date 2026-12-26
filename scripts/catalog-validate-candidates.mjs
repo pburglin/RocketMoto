@@ -104,6 +104,9 @@ const EXACT_RIDER_SOURCES = new Set([
   'https://www.hdforums.com/forum/road-trips/1453638-3-20-to-yuma.html',
   // Reviewed PNW Moto motorcycle trip report covering Arizona (2015).
   'https://pnwmoto.com/t/so-i-went-to-arizona-last-summer-2015.179/',
+  // North Pass and Willow Creek Pass rider reports.
+  'https://motorcyclecolorado.com/blog/reconsidering-north-cochetopa-pass/',
+  'https://motorcyclecolorado.com/blog/a-blast-to-home/',
   // Motorcycle accounts for the SR 211 approach and SR 46 through La Sal.
   'https://www.youtube.com/watch?v=-jzlZXDkLpc',
   'https://motorcyclecolorado.com/blog/bending-toward-home/',

@@ -1,0 +1,125 @@
+[
+  {
+    "state": "CO",
+    "highway": "CO 139",
+    "surface": "paved",
+    "difficulty": "Unknown",
+    "title": "Douglas Pass from Loma toward Rangely on CO 139",
+    "start": {
+      "lat": 39.17821,
+      "lng": -108.813313
+    },
+    "via": [
+      {
+        "lat": 39.488858,
+        "lng": -108.750807
+      },
+      {
+        "lat": 39.607074,
+        "lng": -108.800418
+      },
+      {
+        "lat": 39.841703,
+        "lng": -108.738011
+      },
+      {
+        "lat": 40.034652,
+        "lng": -108.771466
+      }
+    ],
+    "end": {
+      "lat": 40.087105,
+      "lng": -108.776932
+    },
+    "description": "Ride north from Loma and follow Douglas Pass Road into the Book Cliffs. Stay on CO 139 over the pass and descend toward CO 64. Downtown Rangely is west of the junction and beyond this track.",
+    "accessNote": "Plan fuel before leaving Loma. Check for road work and changing conditions on the pass. Check COtrip for closures and weather before departure. The routing service models slow travel on parts of this highway. Check travel time before setting out.",
+    "sources": [
+      "https://www.motorcycleroads.com/motorcycle-roads/colorado/loma-to-rangely-on-rt-139",
+      "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
+      "https://www.cotrip.org/"
+    ],
+    "photos": [
+      {
+        "title": "Rd SR139 from Fruita to Rangely - panoramio.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Rd_SR139_from_Fruita_to_Rangely_-_panoramio.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Rd_SR139_from_Fruita_to_Rangely_-_panoramio.jpg",
+        "attribution": "Frans-Banja Mulder",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "order": 0,
+        "caption": "Rock formations along CO 139 — Frans-Banja Mulder, Wikimedia Commons • CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+      },
+      {
+        "title": "Hays Canyon Mesa 1885.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Hays_Canyon_Mesa_1885.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Hays_Canyon_Mesa_1885.jpg",
+        "attribution": "Chris Light",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "order": 1,
+        "caption": "Hays Canyon Mesa from the highway — Chris Light, Wikimedia Commons • CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "distanceKm": 115.15,
+    "durationMinutes": 274,
+    "tags": [
+      "street",
+      "scenic",
+      "mountains"
+    ],
+    "roadCache": {
+      "polyline": "y~bnFdrcwSuAGw@GcBKaAOcC_@i@Gm@CgA?a@?gJC}PCoNAuRAwF@G?}@B}DBiDHmDF}@?S?g@?c@?a@@C?e@?iCAqBAgAAaBAeE?}@AuM@wC?m@?_B?yM?Q?aE?sUAw\\BaG@qB@iC@{ICuJ@ol@?at@GI?O?E?kMCgl@AkUAsrAQI?i@?m@?]?iADgsAnPgFt@k@Ja@JiBf@oD|Ac[bOsE~BqBvAaAx@kDzCeGpFMJaD`CmBbA}Ah@{Bd@sBNeBFoCQyCi@_oA}ZqB_@c@I_AKyFYkC?yBJud@lC{BPgl@pDas@fEiADyACoBUi_AkN]Ea`@}Fek@iIen@}Im_@qFiBGcCBo_@zAwz@vDgSz@iSx@qA?eAEqB]i@Ok@Qm@WwQyJ{@a@_AYYGSCs@Eu@@q@Fu@Jo@Rm@Vi@Zo@b@aKbI}@r@gIlGeBpAg@Ze@VaAZy@PqAJiA@kAI}IeAoAQeAUaNuEu@e@g@c@a@i@a@q@Sg@YgAQiAGq@As@@M?}@FuAh@iI@{@?eACsAIaAKy@SaAa@{A{@}BeD}GkBwD{[ko@sOgXu@_Ai@e@i@_@cAa@s@Ms@EyBFw@@mAEkAMcAQuBg@{Bm@uE}BgBeAy@q@q@q@y@kAm@yAYcAQ_AU_CKwCWwKI_AMw@Oq@_@oAa@q@Yc@cAgAgD}CcBqA_CuA_NqEo@Ya@G[CkTCmBOwGq@cEa@cGq@{D[cHo@yFgAeFcAaBSoEWwHUwD]yKZaDS_Cc@gDu@uCw@UGgBe@eBa@_D}@iCu@wCe@sDCqB]wGiByCu@w@W]Su@m@_AkAaEgF{@w@}BsAuCgB_Ay@eCiCqAaAgJqGoBcBkAwAkDcFqDgGqEkHeA{AyAqAkBqAmCiBg@a@eAiAqB{BgBgCoAcCIOeHaOcAuBuAoC}A{BsEyFsCwDu@m@kBuA_AcAy@oAcAkAe@a@aAw@gAm@_@SqCmAa@Sq@]q@e@u@w@yAmBcAgAm@k@aAi@o@]cA]cASgAMg@?aA?}AReAXiDlAaBf@gDv@_BZg@Rw@d@o@f@}AtAeAz@yA|A_BrBwB|CmCxDoAdBo@dAmCpEaCtDeBbCwEjHqCpEsCnE{AtBqFxHaBzBm@|@c@|@aAfCg@jAo@bA_AbA}A|A_CdCaA`Ao@b@s@b@eA`@oBr@aA^}Aj@cBf@uFlAo@Ng@Xg@\\]X_@`@]h@Uh@gAvCkAbD_@x@W^a@h@a@f@c@Zy@f@sAr@qBjAqAv@eAl@iBhAcBlAoAz@gDnBg@\\q@l@_A`AyB`C_BbByA|AgAfA{ArAiDvCaCnB}BxA}B|Aw@b@yHlEuCzA{@d@q@PgAVk@Ta@Ta@Zi@j@y@bAyAtBy@hAo@p@g@f@eA|@aJlIyBxB}CzCaAbAwA~Aa@l@c@v@eBnDgBfDgBrDk@hA[f@[^]Zc@Zo@ZeAj@cAn@cB`BeAbAiB`ByAlAs@f@mCpAwAr@q@Vy@Vs@P}ANoAFaCL}ADc@Di@J{@XeBv@oBz@eBz@wBdAiA\\o@Je@He@JqAf@_CdAo@Pm@Je@D_AAiAIqBUcAIs@?k@Dk@Ny@TiBh@{@Vc@Do@FeGHk@@i@Ci@KaA[iEcBeBs@oAq@mBqAy@a@aA]sAa@yAe@kBe@g@Ee@Ae@Fc@Fa@N]Ru@d@aAn@w@`@c@Pi@PEBaAVkCr@q@XsEtBeBz@y@d@m@d@o@h@y@l@eAj@cD~AaFzBqAn@_Bx@s@d@{AjA_CtBq@l@k@p@S\\]l@_@p@[d@a@\\[R]L]Hg@Fe@DgADoA@aB?eD?c@Dq@No@PSB]CQEa@MkAm@uAy@g@c@aAcASMWIe@Ig@CUAOFSHORQZOl@I^Cp@?h@Hj@Hl@Jj@L^Rd@X`@~@fA\\d@HRDVCXI\\_@`AS^UT_@R[PQPOVW^SR[LY?g@@UBSJSNOb@MdAKl@[|@[t@Q\\[`@k@h@c@h@Yf@SROLSFQ?k@CW?e@Be@Lc@Nk@\\]VWNoAV]HQJQRKXG\\?z@?l@GZMTUN]Hi@No@Xe@X[Xi@h@YP]HY?i@Eo@Me@Gg@Aa@B]Fi@Pc@Rc@Xe@b@QXUn@Mv@Kt@Cr@B~@N|BJn@L`@Xd@Zb@PZJb@Df@?f@MhBCj@?~@@jADj@Hr@T|@~@vBn@dBXl@^l@f@n@f@f@r@d@`@Jf@DhA?P@LFHJBHBJ?LCJGRQR[Pa@PaCd@[PSR}@lAUXSFW?[Gc@Sk@Wk@c@g@_@g@e@YYUQQCQ?KFKRGVBb@HXN\\VZf@d@t@l@~A~Ah@^lAv@XVNVHX@N?DCTGTIFGBI@KASCYQiAu@m@_@o@[{HgDs@[cA[gAYuAa@kAi@kAk@yEeCkAy@{AiAa@c@k@s@iBeBqAkA[]_@a@Ye@a@s@[aAWeA_@qBQaAMu@Es@?_BDuCHsAHgAR{A\\aBh@cCTsATsAPaANo@XaAXu@^w@jAiBdCmCdAmANYHWB_@E]Qk@o@wAu@gBYy@Sq@]sC[oBO}@Iu@GaBC]G]c@_Bq@}BMa@Ua@OQUSOMIGMK_Aa@e@Ko@KsCUm@I]Ku@Q_@Ea@Ek@BwAPe@Bg@@e@Cy@Eo@Ka@Oe@U]YY[U_@Se@Qq@Ig@Im@Gm@?q@BeBA{@OcAK_@KWMKSGSDQJs@j@q@b@m@Zg@Rw@Tw@Ha@@[Gi@Y]UeB{Ao@e@cB{@}@e@]Q[[U[OYOe@Gg@Ey@AyAAy@GsBAiDCi@Ek@a@eBIc@Aa@@g@T}CBi@A[IWQS[KYAYFm@XgCpBuAz@y@Xu@NoAZYNQNS\\MZStAOj@M`@S\\YV]Vc@Pm@L}@PqEl@k@Dg@@_@AYCYE_@M{A}@e@O[GeAKg@MiAa@[A]DyAT]?YEYIcCoBm@Sq@Wk@Om@UYG[AY@UHYNq@f@]JSBYAUGa@UY]U[Wi@Oc@S[QQQGYCi@?]Ce@KoD{@i@Q[O]USOU]M_@Om@M_AEwACe@G_@IWS_@WYe@o@e@q@kAoB[a@QOUM]Ig@E}@Es@Cg@Cq@Ga@KsAq@s@[m@Wm@Oe@GoBQ{BYg@M}BcAc@I]C]CsADs@BsALm@BqAGSE}De@{BUg@Ga@Ac@@_@Fc@Pa@TUVmB`DUTYV_@RuAd@m@Z{@Za@Lg@Fe@Cq@Mo@O}Bm@gASa@M]UQQ[e@Yg@[c@_@Ys@e@g@Us@SmAWkAMs@CaDD}@?i@CsAOyB_@sAOq@CaA?{DTqABoAAcBMcJe@yBEkCEs@CeDWuDS}@B_AH_@F_@LUHa@Rc@XkBtAcBpAaAp@yAnAq@`@m@Zm@X_Cv@k@NkARgALoFh@oCTiEf@sCV}ARoNnB{En@gBHaJ?}CEgJk@uEc@yAEc@BE?q@Hi@Ns@X_Bx@{CbBeC`BaAj@oBv@wBj@_BZuB\\{BNqE^gBJmI`@uMz@sa@`CiBJkDJaFHkCJgDL}P~@YByIx@oD\\iGv@aHjAyMbC{B\\yAJeQj@y@@{@Gy@QoA_@_AYsEsAmAY[GO?}@I_JaAaT{@eDIyA@]@cBFkBTkJ~Ac@HeJ|AyA^wBj@}ClAm@P_BRm@Bq@Cy@SsXsIeF}AUIoFwAcASuK_AiUyBs@Qw@g@q@s@kAgBc@q@aA{@kAs@UOuHiEgGcEyHcFmBkAkBw@}CeA}C}@gO}EgFmAkCm@qAMaDLaADY@yBDcEd@_B^aGnAoCf@}@Fy@Gm@MYGaAg@SOUSaAcA_@g@a@u@c@iAc@gAoAaCu@cAmAsAuAcAuM_IeSwLcB_AiBu@uAk@}QwHaAa@mA]wGkAoDs@}Ag@y@[w@a@EEg@_@wH}GmA_AsAaAoQ_MaBy@cBe@o\\eFeEa@eJs@qFgAaC_@aCYcD[sB_@}DoCo@c@u@YeNqBuAWcBu@aAm@cA_AwHgHmB_B{D}CoJwFKG}BmAaBk@yBm@uY{FwAQ{AM_B?cAH_CNqLt@oCTq@@o@Go@G}@Y{@c@{C}B}GkFmCcCsAcBqB}CgHyKaPmWqCgEwF_JMO{@sA}@cAsP{OoAiAoCgCgAy@gBaAoGoD[SOK}AaAiHeEgSmKaHiDoAm@gCyAgAw@cAeA{FeHeBcBiByAaC}AaKeGiEgCcEqB_IkDsCiAmCu@aJuA{CGeCByC^}MnBG@sFl@mFr@eTxCsLnBoEVq`@d@aHFkJk@}CM{BAgADqFRwCJiB?iDIeDGG@sBLyAPuA`@eEzAcPpGuBx@{DrBuFtCqAt@{BjA}Af@oBPgCIkC]_K}A_BIwAF{ARu@ZcAd@y@h@cK~HyKpJmAz@wMtGmBl@{@PkBPsHZwBH}AC_AKwA]q@Y[OIEoDsBsB_A{Ac@w@M_BAiAHaAJoLvBsBp@oE`Cu@^oAb@kCp@oDx@cSfE{Bl@g@LwBj@sGbBeCz@cDpA{A^_U`EcB`@_Cr@uBz@cCvA}AhAqAdAaA~@qAvAyDlEqBxBaTbXiT~Xw@`AoDtEqArAc[vZgB`BuA~@iAj@m@TgTpFyHpCwFbDwRxKwFzCkPvIgAb@gBn@mAVcALwABuDQoUsA_CCcBD_BRsC`@{SdDaHlAuA^uAt@wClBcB|@{@^qCbA}Al@G@iEvA{Cx@{HhAwA\\uBt@kDxBqBlB{AnAiAp@_Bb@oBPaBEoCUgBK_ABgBXcBf@wBv@yH`CkBj@uB`@uATmBLyABsHBqWQy@K{@SiU{Ks@k@g@k@oB_CaIiJwAqAyBkB}PiN_BcA{DcBuLeFcN{F_DkAmAOo@Eme@}B{@@aAFgAVw@^eDpByAdAs@\\iAXk@HqADo@CeLkAgBIU@_B@qBPiCd@gO|CiEx@sCh@wGvAw@JuAH_AEwAQy_@_HkFgAqDo@iXyEqBQmBJiB^{HdCeBZyAHiC]gAe@qJaH}AcAsCi@kAK_AA}AJk@LqA`@{Ax@sClBqE~CwDnCiGhEmVzPgCzA{B|@gBf@gBZoBVmBHiKJ_\\DyRNmBB",
+      "distanceKm": 115.15,
+      "durationMinutes": 274
+    },
+    "details": {
+      "state": "CO",
+      "highway": "CO 139",
+      "surface": "paved",
+      "difficulty": "Unknown",
+      "shortTitle": "Douglas Pass from Loma toward Rangely on CO 139",
+      "subtitle": "Through the Book Cliffs to the Rangely approach",
+      "region": "Western Colorado",
+      "roadNotes": "Plan fuel before leaving Loma. Check for road work and changing conditions on the pass. Check COtrip for closures and weather before departure. The routing service models slow travel on parts of this highway. Check travel time before setting out.",
+      "waypoints": [
+        {
+          "lat": 39.17821,
+          "lng": -108.813313
+        },
+        {
+          "lat": 39.488858,
+          "lng": -108.750807
+        },
+        {
+          "lat": 39.607074,
+          "lng": -108.800418
+        },
+        {
+          "lat": 39.841703,
+          "lng": -108.738011
+        },
+        {
+          "lat": 40.034652,
+          "lng": -108.771466
+        },
+        {
+          "lat": 40.087105,
+          "lng": -108.776932
+        }
+      ],
+      "sources": [
+        "https://www.motorcycleroads.com/motorcycle-roads/colorado/loma-to-rangely-on-rt-139",
+        "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
+        "https://www.cotrip.org/"
+      ],
+      "distanceVerifiedBy": "OSRM driving estimate, © OpenStreetMap contributors (ODbL)",
+      "startName": "CO 139 near Hawkeye Road",
+      "endName": "CO 139 south of CO 64",
+      "surfaceBreakdown": {
+        "paved": 100
+      },
+      "surfaceSourceUrl": "https://dtdapps.codot.gov/server/rest/services/Webapps/HighwaySegments/MapServer/2",
+      "direction": "either"
+    }
+  }
+]
