@@ -8,6 +8,7 @@ module.exports = [
   ...require('../docs/catalog/washington-sr14.json'),
   ...require('../docs/catalog/utah-sr313.json'),
   ...require('../docs/catalog/alabama-coffee.json'),
+  ...require('../docs/catalog/alabama-plateau.json'),
   ...require('../docs/catalog/alabama-gulf.json'),
   ...require('../docs/catalog/alabama-lake.json'),
   ...require('../docs/catalog/alabama-rim.json'),

@@ -234,6 +234,7 @@ const expectedBatches = {
   'alabama-gordo.json': { routes: 1, photos: 2, tags: 2 },
   'alabama-paint.json': { routes: 1, photos: 2, tags: 2 },
   'alabama-coffee.json': { routes: 1, photos: 2, tags: 2 },
+  'alabama-plateau.json': { routes: 1, photos: 2, tags: 2 },
   'alabama-gulf.json': { routes: 1, photos: 2, tags: 2 },
   'alabama-lake.json': { routes: 1, photos: 2, tags: 2 },
   'alabama-rim.json': { routes: 1, photos: 2, tags: 2 },

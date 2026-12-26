@@ -2582,5 +2582,42 @@
       "distanceKm": 42.15,
       "durationMinutes": 45
     }
+  },
+  {
+    "title": "Swaim to Scottsboro via Skyline",
+    "waypoints": [
+      {
+        "lat": 34.867999,
+        "lng": -86.202932
+      },
+      {
+        "lat": 34.851771,
+        "lng": -86.103059
+      },
+      {
+        "lat": 34.673488,
+        "lng": -86.029973
+      }
+    ],
+    "hash": "d9292c1d0f76004997657ba9410fb970e4703ff01ab114aab4873b393e7cf34a",
+    "reverse": {
+      "waypoints": [
+        {
+          "lat": 34.673488,
+          "lng": -86.029973
+        },
+        {
+          "lat": 34.851771,
+          "lng": -86.103059
+        },
+        {
+          "lat": 34.867999,
+          "lng": -86.202932
+        }
+      ],
+      "polyline": "idsrEhvalOAb@?RCfEEvFAfB?T?L?NExG?P?RA~B?LGlH?LALGbHOfWCpEAxBAh@?RAl@CjCE`FCfDGvL?t@C~DK`MGrCMrCUdDM`BARStBq@fFy@bFaApECNiBnIg@zB_@dBYrA_@lBMr@WbAc@nBiA|EkBnIiBnIiBpImBfJmC|LkCzL}AjHaAnE_@fBi@bCkBrImBlIkArF[xA}@~Dk@tC{@bFm@hFc@hF]jF[pFGn@GbAObC]xDe@fHEx@QrBUjDAPEd@G~@M@a@DM@i@HyAf@m@TOFaBv@IRq@TWJ{D|AyG~BwG~BwDzAWL}CrAMH[NMFyBfA}CfBc@TiUvKkAp@}Af@}A^aBZsANM@aBJaB@cBAcBIaBSaBWyFaAIAm@IaAQ}B_@aBS_AIa@EaBIcBCcB@aBFcBL_BTgHnAgEt@{AXwI~AUHOBwB\\cKjBeHpA_Ez@_EdAiEpAk@Po@XYJyDvAg@RcA`@s@XmErBqDlBeGnDEByFvDqB~AiAx@_F|DkG~EsCzBmLjJeAz@o@d@uFnEuFlEmDtBuD~A}DdAcEl@eEPgEIcEa@_E}@yDyAqDkBwOcIkGeDgGoDoGwCqGyCyDuAaE_AcEi@gEQwA@oBBcBLgD\\]DeHv@cAH}@Hi@DkKx@eEVgEF}VXeDBwCD}DD_A@qIH_DDgEJeEZ_AJa@DcBV_BXaB^_H`B_Ez@aAN{Cd@[DyBXa@DQ@O@QBg@B{ERo@BaBJqCNyBJu@BQ@S@i@Dk@Bw@FsAF{CR_CJcBJsI`@wH`@u@DcADaCHqDPS@_@@mBD_C?y@Aw@CG?{AGuAIa@CMAi@EcBSaBU_Cc@WG{@S[I[Im@QkA[_G}Aq@Q}Cy@_FqAkA[y@SmA[_Be@kFuAg@OqA[w@QeBg@y]kJuBk@qA]gAY}DeAwEmAgIwBu@Ui@QyBk@i@Oi@OmJeCsDcAyBk@mIyBgh@cNu@UGAmCs@oBg@eFsAi@OcAYc@K_Cm@{EqAg@O}JkCcG}Ay@UwEoAwNyDkEkAqG}A_B]gAQA?It@MvAsBpWMdBGp@I`AcAlMs@dJMdBOdBGr@SrBSnAGn@G^Mp@On@On@kAlEW~@Ol@Qn@uAjFOp@CHSdACNKp@Kp@QbBGp@Ep@IdBA`@CtAAbA@bADfBHvBNzCJdBDp@L`ATbBDZDRLp@@DJh@`@~APl@X|@JZFNTj@Vj@n@tAh@fAlA|BFNf@bAVh@Th@Vj@Rl@Xz@^lA`@~ANn@Lp@F`@F^\\dCh@hEHp@VbBZvCNbBFr@FfBBr@?r@?fBCtAAr@KfBOdBYbCUpAs@bEO`AKp@Ip@IbAGp@Er@Cr@EfBAtA@t@@tA?RA`@TfH\\|KLlEBr@FxCFfB@r@@fB?r@Ar@Ar@Er@GtAShCa@|EMdBEp@GfBObHCdAMvHEbACr@Er@Ep@Gp@Cr@?X?X@`@?vAE`GBfBBr@Dr@Dp@D`@Hp@Lp@H^Pn@^jAl@hBVj@Vj@Xf@n@~@Zd@PZTl@L\\H^H`@F`@B`@B`@?`@?b@C`@C`@E`@I`@K^K\\Wl@s@pA}CvF_@v@Ql@G^E`@?L?R@`@D`@F^H\\Rl@j@xARn@P`ADr@@r@Ar@C`@UvCOfBIbAKbAE`@UpAI^S~@s@nCe@|Ai@xAm@vAWh@{@~Ae@t@_B|B{@hAoD`FqC|Dc@t@Yf@EHm@hAmDnHyJvScCdFMZGLINWh@iBxDKTKR]v@Yh@oAlCsAjCu@pA[f@[d@oAbB]b@_AdA_@`@mAhAqAfAgAx@gAt@e@Xq@^uDjBa@PoAj@e@T_Ad@m@X",
+      "distanceKm": 36.14,
+      "durationMinutes": 36
+    }
   }
 ]

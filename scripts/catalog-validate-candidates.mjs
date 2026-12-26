@@ -56,6 +56,7 @@ const ESTEREL_MOTORCYCLE_ITINERARY =
 const EXACT_RIDER_SOURCES = new Set([
   // REVER's Carefree dual-sport itinerary follows Seven Springs Road north.
   'https://www.rever.co/article/phoenix-motorcycle-rides',
+  'https://www.rever.co/common-tread/explore/motorcycle-roads/us-routes/alabama',
   // Historical US 93 ride through Kingman. Excludes the former dam crossing.
   'https://motorcyclemojo.com/2010/03/riding-arizona/',
   // US 89 through Cameron and the Echo Cliffs to Page.
