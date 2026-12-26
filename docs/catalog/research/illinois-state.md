@@ -87,3 +87,7 @@ Rank 12 closes at Walnut Street and South Fifth in Murphysboro. Take IL 127 sout
 Rank 13 covers the first part of the rider account. Use Spillway Road at Broken Handle Lane, Grassy Road, Giant City Road, South Church Road and Baptist Hill Road to the Crackers Neck junction. Removed the campground spur. Ends before the shared IL 127 corridor. The 21.348 km track reverses exactly with 490 points and 87 terrain samples. Photos show walking destinations only. Check [park hours](https://dnr.illinois.gov/parks/park.giantcity.html) and [DNR closures](https://dnr.illinois.gov/closures/currentclosuresofdnrsitesandareas.html).
 
 All four directional checks had zero reported waypoint offset and no U-turn maneuvers or corridor flags against 547 public tracks.
+
+Rank 14. [Census local roads](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/8) gives a 154-point River Rd centerline. Endpoint-only routing took Wheeler Road instead. Adding interior controls produced 6.919 km and 94 points, exact reverse, no U-turns or corridor flags against 549 rides. OSRM labels the northern endpoint Genoa Road. Reconcile that name with the rider account and confirm surface and access before publication.
+
+- River Road controls (longitude, latitude) `-88.939853,42.174089;-88.946450,42.184605;-88.954699,42.203678;-88.942813,42.224946`
