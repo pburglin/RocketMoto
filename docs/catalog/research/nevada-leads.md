@@ -137,8 +137,8 @@ Checked against [docs/catalog/research/public-2026-12-25.md](public-2026-12-25.m
   - `birdandhike.com` — *Rainbow Canyon (SR 317)* (*non-allowlisted trail/road guide; canonical deep URL pending direct resolution*).
   - *Allowlisted-domain gap (uncertain):* **No allowlisted motorcycle-domain page surfaced in `search_web`.** Source one before staging.
 - **Official access — CRITICAL HOLD:**
-  - **Active flood closure reported by NDOT (`dot.nv.gov` / [Nevada 511](https://www.nvroads.com/)):** **`SR 317` CLOSED in both directions between `US-93` and Kane Springs Road (Caliente to Elgin) due to flooding / storm damage.**
-  - **Date uncertainty:** Search summaries did not expose the exact date of the latest closure or any confirmed reopening date. **Do NOT publish or mark open until live reopening is confirmed on Nevada 511 (`nvroads.com`) and NDOT press releases.**
+  - **Verified December 26, 2026.** [Nevada 511](https://www.nvroads.com/list/events/traffic) lists a flood closure in both directions south of Kershaw-Ryan State Park through Kane Springs Road beginning November 2, 2026 at 5:52 AM. Campground access from US 93 remains available. This does not provide through access to Elgin.
+  - Search by **317**. Searches for Rainbow Canyon and Elgin missed the closure. Verify reopening before proceeding with a ride.
 - **Provisional pins (verify exact highway centerline against NDOT ALRS after reopening):**
   - **Start (North — US-93 junction, Caliente):** `37.600, -114.500` *(uncertain — approx. `37°36'N, 114°30'W`)*
   - **End (South — Elgin / Kane Springs Rd area):** `37.350, -114.467` *(uncertain — approx. `37°21'N, 114°28'W`)*
