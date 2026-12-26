@@ -1243,3 +1243,25 @@ test('RM-301: offline packs preserve trusted international terrainSource, bound 
   });
   assert.equal(untrustedPack.terrainSource, undefined);
 });
+
+const ignCredit = '© IGN BD TOPO · road elevation estimate · December 2026';
+
+test('RM-107/301: offline packs preserve the exact IGN credit through reload', () => {
+  const storage = makeMemoryStorage();
+  const pack = buildOfflineRoutePackage({
+    route: SAMPLE_ROUTE, terrainEstimate: true, terrainSource: ignCredit,
+  });
+  assert.equal(pack.terrainSource, ignCredit);
+  assert.equal(saveOfflinePack(pack, storage).ok, true);
+  assert.equal(getOfflinePack(pack.routeId, storage)?.terrainSource, ignCredit);
+});
+
+test('RM-107/301: offline packs drop IGN lookalikes on build and load', () => {
+  const storage = makeMemoryStorage();
+  for (const terrainSource of [`${ignCredit} extra`, ignCredit.replace('December', 'November'), '© IGN BD TOPO · arbitrary']) {
+    const pack = buildOfflineRoutePackage({ route: SAMPLE_ROUTE, terrainEstimate: true, terrainSource });
+    assert.equal(pack.terrainSource, undefined, terrainSource);
+    storage.setItem(`rocketmoto-offline-pack-v1:${pack.routeId}`, JSON.stringify({ ...pack, terrainSource }));
+    assert.equal(getOfflinePack(pack.routeId, storage)?.terrainSource, undefined, terrainSource);
+  }
+});

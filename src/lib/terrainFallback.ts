@@ -1,3 +1,4 @@
+import { IGN_ELEVATION_SOURCE } from './terrainEstimate.ts';
 import { encodePolyline5 } from './polyline.ts';
 import { isValidLatLng, type RouteProvenanceMeta } from './routeConfidence.ts';
 import type { LatLng } from '../types.ts';
@@ -12,6 +13,11 @@ export const THREE_DEP_ELEVATION_SOURCE =
   'USGS 3DEP · 1/3 arc-second terrain estimate · December 2026';
 export const THREE_DEP_ELEVATION_SOURCE_URL =
   'https://www.usgs.gov/3d-elevation-program';
+
+export const IGN_SOURCE_TAG = 'ign-bdtopo';
+export { IGN_ELEVATION_SOURCE };
+export const IGN_ELEVATION_SOURCE_URL =
+  'https://www.data.gouv.fr/datasets/bd-topo-r';
 
 export const WORLD_SOURCE_PREFIX = 'world:';
 const WORLD_SOURCE_CREDITS = [
@@ -33,7 +39,10 @@ const METERS_PER_FOOT = 0.3048;
 const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 
 export type WorldTerrainSourceTag = `${typeof WORLD_SOURCE_PREFIX}${string}`;
-export type TerrainFallbackSourceTag = typeof THREE_DEP_SOURCE_TAG | WorldTerrainSourceTag;
+export type TerrainFallbackSourceTag =
+  | typeof THREE_DEP_SOURCE_TAG
+  | typeof IGN_SOURCE_TAG
+  | WorldTerrainSourceTag;
 export type TerrainFallbackEntry =
   | readonly [hash: string, elevationsFt: readonly number[]]
   | readonly [hash: string, elevationsFt: readonly number[], sourceTag: TerrainFallbackSourceTag];
@@ -78,6 +87,30 @@ function isInUsTerrainBounds(point: LatLng | undefined): boolean {
   );
 }
 
+export function isTerrainFallbackEligible(
+  data: unknown,
+  routeId: string,
+  geometry: readonly LatLng[],
+): boolean {
+  if (!Array.isArray(geometry) || geometry.length < 2 || !geometry[0]) return false;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+  if (!Object.prototype.hasOwnProperty.call(data, routeId)) return false;
+  const entry = (data as Record<string, unknown>)[routeId];
+  if (!Array.isArray(entry)) return false;
+  if (entry.length === 2 || (entry.length === 3 && entry[2] === THREE_DEP_SOURCE_TAG)) {
+    return isInUsTerrainBounds(geometry[0]);
+  }
+  if (entry.length === 3 && entry[2] === IGN_SOURCE_TAG) {
+    // Metropolitan France, including Corsica.
+    for (const point of geometry) {
+      if (!isValidLatLng(point) || point.lat < 41 || point.lat > 51.5 ||
+          point.lng < -5.5 || point.lng > 10) return false;
+    }
+    return true;
+  }
+  return hasWorldTerrainEntry(data, routeId);
+}
+
 function bytesToLowerHex(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
   let out = '';
@@ -119,6 +152,9 @@ export async function resolveTerrainFallback(
     if (sourceTag === THREE_DEP_SOURCE_TAG) {
       elevationSource = THREE_DEP_ELEVATION_SOURCE;
       elevationSourceUrl = THREE_DEP_ELEVATION_SOURCE_URL;
+    } else if (sourceTag === IGN_SOURCE_TAG) {
+      elevationSource = IGN_ELEVATION_SOURCE;
+      elevationSourceUrl = IGN_ELEVATION_SOURCE_URL;
     } else {
       const worldSource = formatWorldElevationSource(sourceTag);
       if (!worldSource) return null;
@@ -211,9 +247,7 @@ export async function loadTerrainFallback(
     if (!first) return null;
     const { default: data } = await import('../data/terrain.json');
     if (signal.aborted) return null;
-    if (!isInUsTerrainBounds(first) && !hasWorldTerrainEntry(data, routeId)) {
-      return null;
-    }
+    if (!isTerrainFallbackEligible(data, routeId, geometry)) return null;
     return await resolveTerrainFallback(data, routeId, geometry, distanceKm, signal);
   } catch {
     return null;

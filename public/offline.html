@@ -1003,6 +1003,7 @@
 
         function normalizeTerrainSource(raw) {
           if (typeof raw !== 'string') return '';
+          if (raw === '© IGN BD TOPO · road elevation estimate · December 2026') return raw;
           var trimmed = raw.trim();
           if (trimmed.indexOf(TERRAIN_SOURCE_PREFIX) !== 0) return '';
           return trimmed.slice(0, TERRAIN_SOURCE_MAX_CHARS);

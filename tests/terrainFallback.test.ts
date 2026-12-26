@@ -4,14 +4,18 @@ import { encodePolyline5 } from '../src/lib/polyline.ts';
 import {
   ELEVATION_SOURCE,
   ELEVATION_SOURCE_URL,
+  IGN_ELEVATION_SOURCE,
+  IGN_ELEVATION_SOURCE_URL,
+  IGN_SOURCE_TAG,
   THREE_DEP_ELEVATION_SOURCE,
   THREE_DEP_ELEVATION_SOURCE_URL,
   THREE_DEP_SOURCE_TAG,
   hasWorldTerrainEntry,
+  isTerrainFallbackEligible,
   isWorldTerrainTag,
   resolveTerrainFallback,
 } from '../src/lib/terrainFallback.ts';
-import { applyReviewedBriefingFallbacks } from '../scripts/catalog-reconcile.mjs';
+import { applyReviewedBriefingFallbacks, loadBundledTerrainData } from '../scripts/catalog-reconcile.mjs';
 import type { LatLng } from '../src/types.ts';
 
 async function sha256Hex(value: string): Promise<string> {
@@ -269,6 +273,48 @@ test('resolveTerrainFallback accepts exact 3dep source tag and returns USGS 3DEP
   );
 });
 
+test('resolveTerrainFallback accepts exact ign-bdtopo tag and returns IGN road attribution', async () => {
+  assert.equal(IGN_SOURCE_TAG, 'ign-bdtopo');
+  assert.equal(IGN_ELEVATION_SOURCE, '© IGN BD TOPO · road elevation estimate · December 2026');
+  assert.equal(IGN_ELEVATION_SOURCE_URL, 'https://www.data.gouv.fr/datasets/bd-topo-r');
+
+  const hash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
+  const result = await resolveTerrainFallback(
+    { r: [hash, [1000, 1123, 1000], IGN_SOURCE_TAG] },
+    'r', SAMPLE_GEOMETRY, 0.5, new AbortController().signal,
+  );
+  assert.ok(result);
+  assert.equal(result.elevationSource, IGN_ELEVATION_SOURCE);
+  assert.equal(result.elevationSourceUrl, IGN_ELEVATION_SOURCE_URL);
+  assert.deepEqual(result.sources, [IGN_ELEVATION_SOURCE_URL]);
+  assert.deepEqual(result.elevationProfile, [
+    { distanceKm: 0, elevationFt: 1000 },
+    { distanceKm: 0.25, elevationFt: 1123 },
+    { distanceKm: 0.5, elevationFt: 1000 },
+  ]);
+});
+
+test('resolveTerrainFallback rejects IGN climbs and descents above 15% grade', async () => {
+  const hash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
+  const signal = new AbortController().signal;
+  for (const samples of [[1000, 1124], [1124, 1000]]) {
+    assert.equal(
+      await resolveTerrainFallback({ r: [hash, samples, IGN_SOURCE_TAG] }, 'r', SAMPLE_GEOMETRY, 0.25, signal),
+      null,
+    );
+  }
+});
+
+test('bundled terrain entries use only supported source tags', () => {
+  for (const [id, entry] of Object.entries(loadBundledTerrainData())) {
+    assert.ok(Array.isArray(entry) && (entry.length === 2 || entry.length === 3), id);
+    if (entry.length === 3) {
+      const tag = entry[2];
+      assert.ok(tag === THREE_DEP_SOURCE_TAG || tag === IGN_SOURCE_TAG || isWorldTerrainTag(tag), id);
+    }
+  }
+});
+
 test('resolveTerrainFallback rejects invalid source tags and unexpected tuple lengths', async () => {
   const hash = await sha256Hex(encodePolyline5(SAMPLE_GEOMETRY));
   const samples = [1000, 1020, 1040];
@@ -280,6 +326,11 @@ test('resolveTerrainFallback rejects invalid source tags and unexpected tuple le
     [hash, samples, '3DEP'],
     [hash, samples, ' 3dep'],
     [hash, samples, '3dep '],
+    [hash, samples, 'IGN-BDTOPO'],
+    [hash, samples, ' ign-bdtopo'],
+    [hash, samples, 'ign-bdtopo '],
+    [hash, samples, 'ign-bd-topo'],
+    [hash, samples, 'ign-bdtopo', 'extra'],
     [hash, samples, 'mapzen'],
     [hash, samples, ''],
     [hash, samples, undefined],
@@ -374,6 +425,7 @@ test('resolveTerrainFallback rejects non-canonical world tags and mismatched has
     'world: eudem',
     'world:eudem, srtm',
     'world:3dep',
+    'world:ign-bdtopo',
     'world:eudem,unknown',
     'world:copernicus',
     'eudem',
@@ -481,4 +533,42 @@ test('applyReviewedBriefingFallbacks preserves US bounds for untagged/3dep and a
   assert.equal(byId.get('intl-bad-hash')?.elevationProfile, undefined);
   assert.equal(byId.get('us-untagged')?.elevationProfile?.length, samples.length);
   assert.equal(byId.get('us-3dep')?.elevationProfile?.length, samples.length);
+});
+
+const corsica = [
+  { lat: 41.92, lng: 8.73 },
+  { lat: 41.922, lng: 8.731 },
+];
+
+test('terrain eligibility keeps IGN separate from world and US sources', () => {
+  const data = {
+    ign: ['hash', [100, 110], IGN_SOURCE_TAG],
+    world: ['hash', [100, 110], 'world:eudem'],
+    us: ['hash', [100, 110], THREE_DEP_SOURCE_TAG],
+  };
+  assert.equal(hasWorldTerrainEntry(data, 'ign'), false);
+  assert.equal(isTerrainFallbackEligible(data, 'world', corsica), true);
+  assert.equal(isTerrainFallbackEligible(data, 'us', corsica), false);
+  assert.equal(isTerrainFallbackEligible(data, 'us', SAMPLE_GEOMETRY), true);
+  assert.equal(isTerrainFallbackEligible(data, 'ign', SAMPLE_GEOMETRY), false);
+  assert.equal(isTerrainFallbackEligible(data, 'ign', [
+    { lat: 41, lng: -5.5 }, { lat: 51.5, lng: 10 },
+  ]), true);
+  for (const point of [
+    { lat: 40.999, lng: 8 }, { lat: 51.501, lng: 8 },
+    { lat: 45, lng: -5.501 }, { lat: 45, lng: 10.001 },
+  ]) {
+    assert.equal(isTerrainFallbackEligible(data, 'ign', [corsica[0], point, corsica[1]]), false);
+  }
+});
+
+test('reconciliation accepts Corsica and rejects matching IGN hashes outside France', async () => {
+  for (const geometry of [corsica, SAMPLE_GEOMETRY, [...corsica, { lat: 42, lng: 10.01 }]]) {
+    const hash = await sha256Hex(encodePolyline5(geometry));
+    const [route] = await applyReviewedBriefingFallbacks(
+      [{ id: 'ign', cacheAligned: true, decodedGeometry: geometry, cacheDistanceKm: 0.25 }],
+      { terrainData: { ign: [hash, [100, 110], IGN_SOURCE_TAG] }, technicalData: {} },
+    );
+    assert.equal(route.elevationProfile?.length, geometry === corsica ? 2 : undefined);
+  }
 });

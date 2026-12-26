@@ -1,3 +1,4 @@
+import { IGN_ELEVATION_SOURCE } from './terrainEstimate.ts';
 import { reviewedRoadGuidance } from './roadGuidance.ts';
 import { haversineKm } from './geo.ts';
 import {
@@ -114,6 +115,7 @@ const TERRAIN_SOURCE_MAX_CHARS = 360;
 
 function normalizeTerrainSource(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
+  if (value === IGN_ELEVATION_SOURCE) return value;
   const trimmed = value.trim();
   if (!trimmed.startsWith(WORLD_TERRAIN_SOURCE_PREFIX)) return undefined;
   return trimmed.slice(0, TERRAIN_SOURCE_MAX_CHARS);

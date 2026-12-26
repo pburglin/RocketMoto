@@ -15,6 +15,9 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       [390, 'km', '042d4b28-8061-4cd8-85e3-5a032f010c83'],
       [390, 'km', '14b5cd76-2f9d-4ea9-bc46-5a376885a062'],
       [1366, 'mi', '04474a57-6f35-4e75-97e6-443754b5d844'],
+      ...Object.entries(catalog)
+        .filter(([, entry]) => entry[2] === 'ign-bdtopo')
+        .map(([id], i) => [i % 2 ? 1366 : 390, i % 2 ? 'km' : 'mi', id]),
     ]) {
       const page = await browser.newPage({ viewport: { width, height: 844 } });
       page.setDefaultTimeout(16000);
@@ -23,11 +26,13 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       await page.goto(origin + '/routes/' + id, { waitUntil: 'domcontentloaded' });
       const card = page.locator('.rm-elev-card');
       const direct = catalog[id][2] === '3dep';
-      const source = card.getByRole('link', { name: direct ? /USGS 3DEP/ : /Mapzen Terrain Tiles/ });
+      const ign = catalog[id][2] === 'ign-bdtopo';
+      const source = card.getByRole('link', { name: ign ? /IGN BD TOPO/ : direct ? /USGS 3DEP/ : /Mapzen Terrain Tiles/ });
       await source.waitFor();
       const worldCredit = await source.innerText();
       if (catalog[id][2]?.includes('uk_lidar')) assert.match(worldCredit, /Environment Agency.*2015. All rights reserved/);
       if (catalog[id][2]?.includes('gmted')) assert.match(worldCredit, /USGS GMTED2010/);
+      if (ign) assert.equal(await source.getAttribute('href'), 'https://www.data.gouv.fr/datasets/bd-topo-r');
       if (direct) assert.equal(await source.getAttribute('href'), 'https://www.usgs.gov/3d-elevation-program');
       assert.match(await card.innerText(), /Terrain estimates can differ from road height/);
       assert.match(await card.innerText(), unit === 'mi' ? / ft/ : / m\b/);
@@ -67,7 +72,7 @@ const origin = process.env.RM_PREVIEW || 'http://127.0.0.1:44151';
       await page.context().setOffline(true);
       const response = await page.goto(origin + '/offline.html');
       assert(response.fromServiceWorker());
-      const attribution = catalog[id][2]?.startsWith('world:')
+      const attribution = ign || catalog[id][2]?.startsWith('world:')
         ? worldCredit
         : direct ? 'Terrain estimates (USGS 3DEP)' : 'Terrain estimates (Mapzen / USGS)';
       await button('Open Ride Mode').waitFor();

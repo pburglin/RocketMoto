@@ -921,3 +921,22 @@ Both OSRM directions measured 96,669 m. All 2,082 vertices agree after reversal,
 The [road photo](https://commons.wikimedia.org/wiki/File:View_of_I-25_-_panoramio.jpg) is titled I-25. Its recorded location (36.647804, −121.236906) is within 4 m of the CA 25 line. The image shows a two-lane ranch road. The [Bear Valley School photograph](https://commons.wikimedia.org/wiki/File:Bear_Valley_School_-_Pinnacles_NP_California.jpg) is approximately 42 m from the line. Measured with 100 subdivisions per decoded segment. Both images passed visual review and Commons metadata checks.
 
 [Maricopa Highway](research/ojai-ca33.json) remains separate and unpublished. Caltrans reported winter equipment requirements on the mountain segment. The research file retains two reviewed highway photographs, the rider source and 365 elevation samples for recheck.
+
+### French road heights · December 25, 2026
+
+Six profiles use 1,000 road elevation estimates from [© IGN BD TOPO](https://www.data.gouv.fr/datasets/bd-topo-r), December 2026, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). These elevations describe the recorded road network. They cannot establish winter access or closures.
+
+| Saved ride | Samples | Maximum offset, rounded up (m) | Maximum adjacent change (%) |
+|---|---:|---:|---:|
+| Col de la Madeleine | 202 | 5 | 11.11 |
+| Corniche des Cevennes | 244 | 6 | 12.08 |
+| Gorges de la Bourne | 103 | 3 | 6.49 |
+| Combe Laval | 130 | 9 | 10.42 |
+| Col de la Bonette | 201 | 18 | 12.74 |
+| Col de Peyresourde | 120 | 12 | 12.08 |
+
+1. Select aligned public French road caches without a profile or path warning. Query [IGN WFS](https://data.geopf.fr/wfs) GetFeature 2.0.0 for BDTOPO_V3:troncon_de_route in CRS:84, GeoJSON. Group consecutive vertices into boxes spanning up to 0.025° longitude and 0.02° latitude. Pad each side by 0.001°. Require complete results for every box and deduplicate by cleabs.
+2. Keep in-service roads, ramps and roundabouts marked Libre for light vehicles, excluding private features, Pas de Z and segments with negative endpoints. Use sampleTrack from scripts/catalog-terrain.mjs at equal spacing up to 250 m. For each point project to the closest eligible segment, scaling longitude by cosine of latitude. Interpolate endpoint elevations at the projected position and round to feet.
+3. Reject offsets above 25 m, missing heights and absolute adjacent changes above 15% of spacing. Retain only complete profiles passing reviewTerrainProfile. Bind the samples to the encoded track hash and tag ign-bdtopo. The app and reconciliation check coordinates against a metropolitan France bounding box, including Corsica. A changed track suppresses the estimate.
+
+Withheld Annecy, Cap Corse, Bavella, Nesque, both Grandes Alpes sections and Aubisque for missing or distant matches. Piana reached 16% and was also withheld.

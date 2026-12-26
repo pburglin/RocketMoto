@@ -17,7 +17,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluateExtremeDetour } from './catalog-detour.mjs';
 import {
-  hasWorldTerrainEntry,
+  isTerrainFallbackEligible,
   resolveTerrainFallback,
 } from '../src/lib/terrainFallback.ts';
 import {
@@ -1505,26 +1505,17 @@ async function applyReviewedBriefingFallbacks(routes, options = {}) {
 
     let nextElevationProfile = route.elevationProfile;
     let appliedTerrain = false;
-    if (!hasExistingProfile && terrainData) {
-      const first = geometry[0];
-      const inTerrainBounds =
-        first &&
-        first.lat > 24 &&
-        first.lat < 49 &&
-        first.lng > -125 &&
-        first.lng < -67;
-      if (inTerrainBounds || hasWorldTerrainEntry(terrainData, route.id)) {
-        const terrain = await resolveTerrainFallback(
-          terrainData,
-          route.id,
-          geometry,
-          cacheDistanceKm,
-          signal,
-        );
-        if (terrain?.elevationProfile?.length) {
-          nextElevationProfile = terrain.elevationProfile;
-          appliedTerrain = true;
-        }
+    if (!hasExistingProfile && isTerrainFallbackEligible(terrainData, route.id, geometry)) {
+      const terrain = await resolveTerrainFallback(
+        terrainData,
+        route.id,
+        geometry,
+        cacheDistanceKm,
+        signal,
+      );
+      if (terrain?.elevationProfile?.length) {
+        nextElevationProfile = terrain.elevationProfile;
+        appliedTerrain = true;
       }
     }
 
