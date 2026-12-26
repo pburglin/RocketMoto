@@ -45,3 +45,10 @@ Rank 1 held for secondary review. OSRM stays on SR 450 but the federal centerlin
 ### White River review · December 26, 2026
 
 Rank 1 cleared after comparison with [FHWA 2024 HPMS](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0). Query STATE_ID 18 and ROUTE_ID prefix 9000000450 in the envelope -86.82,38.67,-86.51,38.87 returned 672 records without truncation. Maximum offset 8.54 m over 1,996 samples in each direction, including the stretch where Census geometry diverged. The layer identifies 1,980 samples as asphalt (2) and 16 as continuously reinforced concrete (5). Both are paved. Exact reverse, 39.898 km, 1,046 points, 161 terrain samples, no repeated edges, U-turns or corridor flags against 555 public geometries. The ride ends at the US 50/150 junction before downtown Shoals.
+
+### Dunes, Lake Monroe and La Porte · December 26, 2026
+
+- Rank 7 follows US 12 east for 18.45 km. Starting in Burns Harbor avoids the divided-road U-turn near Portage. The two westbound photos show the nearby approach. The track stays inland.
+- Rank 9 follows SR 446 across the Lake Monroe causeway and turns east on SR 58 to Freetown. Both directions trace the same 56.83 km in reverse order.
+- Rank 15 stays on SR 2 through the shared US 421 section and ends before the First Street spur. Separate forward and return paths measure 30.09 km each.
+- Both directions passed checks for repeated edges, U-turns and overlap against 556 tracks. US 12 and SR 2 have separate return geometry. The [2024 FHWA inventory](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0) matched both directions of ranks 7 and 9 within 14 m with paved codes throughout. Rank 15 has a 40 m return interval outside the 25 m tolerance near km 19.2, so no percentage is assigned. All three terrain profiles passed the grade check.
