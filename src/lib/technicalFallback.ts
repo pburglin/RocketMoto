@@ -68,6 +68,18 @@ export const TECHNICAL_FALLBACK_DATA: TechnicalFallbackMap = {
       endKm: 66.93,
     }],
   },
+  '07404e0c-4551-40ed-8ba1-8b70fcbe536e': {
+    hash: '095f60e5287ff245bd37d1bab66a0ef799051e38e72af0bcda8178987579ee86',
+    reviewedDistanceKm: 79.76,
+    sourceUrl: 'https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/HPMS/FeatureServer/21',
+    sections: [{
+      id: 'id-elkcity-bend',
+      label: 'Elk City approach bend',
+      description: 'Heading changes by about 65°.',
+      startKm: 75.85,
+      endKm: 76.25,
+    }],
+  },
   // CTDOT comparison in docs/catalog/research/connecticut-state.md
   '044f2c5d-3630-4216-b291-a61c1d4db0d1': {
     hash: '54b663b61873046a63f94ed57d9db5d6594f24c69afe0743faf8b406a1fe8914',

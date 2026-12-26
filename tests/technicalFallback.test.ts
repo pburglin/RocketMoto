@@ -260,6 +260,7 @@ const EXPECTED_IGN_IDS = [
 ];
 
 const idahoIds = {
+  elkcity: '07404e0c-4551-40ed-8ba1-8b70fcbe536e',
   clearwater: '1c19946e-1bdf-4717-b2b0-e27b3e00888c',
   losttrail: 'e7dfe3ef-caab-4244-88e2-7875184482d1',
 };
@@ -946,7 +947,12 @@ for (const [state, ids] of Object.entries({ idaho: idahoIds, connecticut: connec
       assert.ok(entry, name);
       assert.equal(entry.sourceUrl, state === 'arkansas' ? draft.details.surfaceSourceUrl : draft.sources[1]);
       if (state === 'idaho') {
-        const [forward, reverse] = name === 'clearwater' ? [25.7927, 16.5939] : [66.7794, 7.4125];
+        const centers: Record<string, [number, number]> = {
+          clearwater: [25.7927, 16.5939],
+          losttrail: [66.7794, 7.4125],
+          elkcity: [76.019, 3.617],
+        };
+        const [forward, reverse] = centers[name];
         assert.equal(entry.sections.length, 1);
         const [{ startKm, endKm }] = entry.sections;
         assert.ok(startKm < forward && forward < endKm);
