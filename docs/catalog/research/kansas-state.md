@@ -59,3 +59,15 @@ Before import, compare both directions with live tracks, independently confirm e
 
 - **School Creek, rank 4.** The [USACE brochure][school] separates the campground from the ORV area. Reject campground loops A and B as motorcycle tracks. Dirt bikes must remain loaded or trailered there. Start at ORV staging. The 2021 rules specify a single rider, handlebars, maximum width of 50 inches, helmets, hours from 8 am to dark and a staging and parking limit of 10 mph. Keep to designated terrain and out of the lake. Recheck posted rules and closures before release. The schematic alone does not establish a navigable loop.
 - **Perry Lake, rank 8.** [USACE][perry] identifies a motorcycle and ATV riding area covering over 140 acres. That establishes the use of the area only. No current georeferenced perimeter, directional loop or opening status verified. Require a matching motorcycle trace from the correct staging area before publishing. Exclude unrelated hiking, equestrian and mountain bike trails.
+
+## Prairie Trail geometry · December 26, 2026
+
+Rank 11 follows the [state itinerary](https://www.travelks.com/things-to-do/byways-and-highways/byways/prairie-trail/) from I-70 exit 225 to US 56 south of Canton. Use K-156, K-140, K-141 and K-4. In Lindsborg take South Cole Street to Smoky Valley Road. Turn south at Roxbury onto 27th Avenue, signed Main Street through Canton. The [local visitor guide](https://www.visitlindsborg.com/prairie-trail-scenic-byway) calls the approach K-86. Use the street names returned in both driving directions. State park side trips are excluded.
+
+Reproduce with OSRM driving, full polyline5 geometry and steps. Ordered longitude,latitude pairs:
+
+```
+-98.110269,38.858954;-98.215632,38.740087;-97.980279,38.671479;-97.666654,38.551186;-97.427401,38.551072;-97.42712,38.376869
+```
+
+Do not force the K-141/K-4 junction at -97.961675,38.565569. It added a 1.24 km out-and-back on Avenue V and a side road. Corrected track measures 128.62 km with 798 points in each direction, exact reversal, no U-turns or repeated edges and no flagged overlap against 575 full tracks at 350 m. Maximum waypoint snap 1.66 m rounded up. Pending surface evidence, licensed images and release checks.
