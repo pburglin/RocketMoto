@@ -18,7 +18,7 @@ Scenery, riding interest, geographic variety and strength of evidence guide thes
 | 12 | Black Mountain overlook approach · US 421 at Virginia line toward Harlan | Mountain views toward Black Mountain. [Rider][coal] | Verify exact mountain crossing, safe start and descent endpoint. |
 | 13 | Russell Cave Road · Lexington to the northern end of KY 353 | Quiet horse farms. [Ride guide][guide] | Confirm northern junction and exclude private farm entrances. |
 | 14 | Country Music Highway · Paintsville to Prestonsburg on US 23 | Valley scenery and regional music stops. [Rider][coal] | Verify signed public stops and highway access. |
-| 15 | Freedom Ridge · McKee circuit returning to McKee | Longer Appalachian backroad option. [Rider][lee] | Report mentions this loop. Obtain organizer alignment and check overlap with KY 587. |
+| 15 | Freedom Ridge · McKee circuit returning to McKee | Longer Appalachian backroad option. [Rider][lee] | Organizer overview and KY 587 comparison reviewed below. Verify trailhead and remaining track differences. |
 
 For both dirt candidates, the [Daniel Boone pass page][pass] requires a helmet and a pass per OHV. White Sulphur opening dates conflict. Redbird has year-round motorcycle designations on individual segments subject to closures. See the motor vehicle review below.
 
@@ -100,3 +100,11 @@ Reproduce using OSRM driving with steps and full polyline5 geometry, longitude,l
 
 - Ranks 10, 11, 13 and 14 follow paved public roads. No assumption of private farm access or attraction admission. Use [GoKY](https://goky.ky.gov/) for changing conditions. The [Boone County inventory](https://transportation.ky.gov/Planning/State%20Primary%20Road%20System%20Lists/Boone.pdf) and the [state tourism guide](https://www.kentuckytourism.com/things-to-do/music/country/country-music-highway) supplement the rider accounts. [US 23 motorcycle context](https://www.jadomoto.com/blogs/guides/best-motorcycle-roads-kentucky) covers the broader corridor.
 - Each ride has two credited photos. Russell Cave photos show horse country near the road. The Prestonsburg bridge and house illustrate the area, outside the through track. Retain 437 Ohio River and 129 Russell Cave terrain samples. Withhold KY 10 and US 23 profiles after two and four grade flags respectively.
+
+## Freedom Ridge comparison · December 26, 2026
+
+The [organizer map](https://backroadsofappalachia.org/routes/hills-and-valleys-scenic-ride) labels the endpoints 1732 and 1736 US 421 in McKee. They are about 43 m apart. The legacy GPX URL returned 404 and the current download returned 403. The 284-point overview spans approximately 177.4 km with individual gaps up to 2.35 km. Do not use it as a navigation track.
+
+For comparison only, route every twelfth overview point starting at index zero plus the last point with OSRM driving, full polyline5 and steps. The forward trial measures 187.81 km (7,368 points) and the reverse 187.75 km (7,364 points). Every overview point lies within approximately 120 m of a trial vertex. Neither direction flagged a duplicate against 588 live rides or the candidate KY 587 track at 350 m. All 25 repeated edges in each direction have zero length at polyline5 precision. No U-turn instructions.
+
+Hold publication. The forward trial starts with 48 m of Cox Cemetery Road. Check whether the trailhead actually requires this spur. Compare KY 3328 and the return connector near KY 52 against a detailed source. Verify the intervening roads independently before treating this as a closed loop. The organizer’s 118-mile description alone cannot resolve these differences.
